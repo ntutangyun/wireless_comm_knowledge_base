@@ -1519,7 +1519,7 @@ window.SOURCES_DATA = {
     {
       "id": "arxiv-cs-dc-recent",
       "name": "arxiv cs.DC /recent — distributed & edge computing",
-      "url": "https://arxiv.org/list/cs.DC/recent",
+      "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
       "kind": "html",
       "category": "academia",
       "topics_hint": [
@@ -1527,7 +1527,48 @@ window.SOURCES_DATA = {
         "compute-offloading",
         "edge-federated-learning"
       ],
-      "notes": "cs.DC is dominated by HPC and datacentre work. 2026-11-05: ask the fetch only for papers whose title/abstract names a wireless link, mobile/MEC edge, or a bandwidth-constrained device–edge hop.",
+      "notes": "cs.DC is dominated by HPC and datacentre work. 2026-11-05: ask the fetch only for papers whose title/abstract names a wireless link, mobile/MEC edge, or a bandwidth-constrained device–edge hop. 2026-12-07 (user-approved): part of the every-run /recent sweep (SKILL.md Workflow step 2a); SKIP-EXEMPT, never auto-skip on cf>=3.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-cs-ni-recent",
+      "name": "arxiv cs.NI /recent — networking & internet architecture",
+      "url": "https://arxiv.org/list/cs.NI/recent?skip=0&show=2000",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "compute-offloading",
+        "edge-orchestration",
+        "edge-ai-networking"
+      ],
+      "notes": "Added 2026-12-07 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Offloading, MEC and edge-cloud scheduling papers are filed here without matching the search listings' phrases (AeroGLIDER 2611.36975). The WiFi scout reads the same listing for Wi-Fi; judge it here only for the wireless-link gate. SKIP-EXEMPT: never auto-skip on cf>=3.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-eess-iv-recent",
+      "name": "arxiv eess.IV /recent — image & video processing",
+      "url": "https://arxiv.org/list/eess.IV/recent?skip=0&show=2000",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "compute-offloading",
+        "task-oriented-communication"
+      ],
+      "notes": "Added 2026-12-07 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Device-edge-cloud video generation, streaming and analytics over constrained links. Most of the listing is medical imaging and codecs: take only titles naming edge, cloud, device, streaming, bandwidth, wireless or split. SKIP-EXEMPT: never auto-skip on cf>=3.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-cs-it-recent",
+      "name": "arxiv cs.IT /recent — information theory",
+      "url": "https://arxiv.org/list/cs.IT/recent?skip=0&show=2000",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "over-the-air-computation",
+        "task-oriented-communication",
+        "edge-federated-learning"
+      ],
+      "notes": "Added 2026-12-07 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). AirComp, integrated sensing-communication-computation and wireless FL theory. Pure PHY papers with no computation target route to the cellular scout. SKIP-EXEMPT: never auto-skip on cf>=3.",
       "technology": "edge-ai"
     },
     {
