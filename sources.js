@@ -39,16 +39,6 @@ window.SOURCES_DATA = {
       "technology": "wifi"
     },
     {
-      "id": "ieee-xplore-search",
-      "name": "IEEE Xplore — recent 802.11 papers",
-      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=802.11&searchWithin=publishedYear&searchWithin=",
-      "kind": "browser",
-      "category": "academia",
-      "topics_hint": [],
-      "notes": "JS-rendered; needs the claude-in-chrome browser plugin. Higher-quality (peer-reviewed) than arxiv but lower volume.",
-      "technology": "wifi"
-    },
-    {
       "id": "sigcomm-papers",
       "name": "SIGCOMM accepted papers (current year)",
       "url": "",
@@ -86,46 +76,6 @@ window.SOURCES_DATA = {
       "category": "academia",
       "topics_hint": [],
       "notes": "",
-      "technology": "wifi"
-    },
-    {
-      "id": "ieee-802-11-wg",
-      "name": "IEEE 802.11 working group public reports",
-      "url": "https://www.ieee802.org/11/Reports/",
-      "kind": "html",
-      "category": "standards",
-      "topics_hint": [],
-      "notes": "Official WG status pages. Watch for new TGxx_update.htm files. 2026-07-26 (user-approved 11b): SKIP-EXEMPT — never auto-skip on cf>=3, reset the counter manually instead. The page is a session-report archive: it only changes at plenary/interim boundaries, so between sessions it reads as 'failing' while working perfectly. Worse, when a session DOES land, the outcomes usually reach the KB first via faster channels (D2.0 approval + Wi-Fi 9 SG arrived 07-22 via news; the Session 218 report file appeared here only on 07-26), so this source is a confirmation-of-record channel, not a discovery channel — and auto-skipping it would silently drop the authoritative record. cf reset 3 -> 0 on 2026-07-26.",
-      "technology": "wifi"
-    },
-    {
-      "id": "ieee-mentor",
-      "name": "IEEE 802.11 Mentor (proposals & contributions)",
-      "url": "https://mentor.ieee.org/802.11/documents?is_year=2026",
-      "kind": "browser",
-      "category": "standards",
-      "topics_hint": [],
-      "notes": "JS-rendered list filtered to current year (is_year=YYYY). New contribution numbers (11-YY-NNNN-…) appear here first. Per-doc .docx is 418/403 to anonymous downloaders, so we never fetch the body — Step 4a clusters new rows by Group (TGbn / TGbp / TGbi / TGbq / TGbr / TGbt / TGm / WNG SC) into per-group daily digests. State key: state.sources.ieee-mentor.last_dcn_seen — the highest DCN ingested last run; rows whose DCN is greater are new. 2026-09-24 (user-approved 11b): SKIP-EXEMPT — never auto-skip on cf>=3; reset the counter manually instead. Between plenaries/interims the upload stream is agendas and minutes only, so three content-lull runs push cf to 3 while the curl fetch is fully healthy (09-21/09-23/09-24); auto-skipping it would miss the first new contributions of the next session. cf reset 3 -> 0 on 2026-09-24.",
-      "technology": "wifi"
-    },
-    {
-      "id": "ofinno-standards-readout",
-      "name": "Ofinno — The Standards Readout",
-      "url": "https://ofinno.com/standards-readout/",
-      "kind": "browser",
-      "category": "standards",
-      "topics_hint": [],
-      "notes": "Excellent post-plenary / post-interim summaries. Cadence aligned with IEEE 802.11 sessions (Jan / Mar / May / Jul / Sep / Nov). 2026-05-28: URL updated — /the-standards-readout-2/ landing now 404s; articles live under /standards-readout/<slug>/.",
-      "technology": "wifi"
-    },
-    {
-      "id": "standards-get-program",
-      "name": "IEEE 802 GET program — newly free 802.11 standards",
-      "url": "https://ieeexplore.ieee.org/browse/standards/get-program/page/series?id=93",
-      "kind": "browser",
-      "category": "standards",
-      "topics_hint": [],
-      "notes": "Lists all 802 standards currently free under the 6-month-after-publication GET rule. Page changes once or twice a year when a new amendment crosses the threshold. The scout watches for *new* 802.11 entries (not download attempts — PDFs are gated behind ieee.org login). When a new 802.11/be/bf/bk/bn/bp amendment goes free, surface it as a public-side news entry and remind the user to add the PDF to patent_pipeline/standards_archive/. Direct PDF downloads stay private.",
       "technology": "wifi"
     },
     {
@@ -376,11 +326,11 @@ window.SOURCES_DATA = {
     {
       "id": "siliconangle-networking",
       "name": "SiliconANGLE — networking",
-      "url": "https://siliconangle.com/category/networking/",
-      "kind": "browser",
+      "url": "https://siliconangle.com/tag/networking/feed/",
+      "kind": "rss",
       "category": "industry",
       "topics_hint": [],
-      "notes": "Added 2026-05-04. Strong enterprise + agentic-networking coverage; surfaced HPE Discover Aruba/Mist convergence and the agentic-AI-at-edge piece (2026-04-10) during the 2026-05-04 scan. Playwright (the category landing page is JS-heavy).",
+      "notes": "Added 2026-05-04. Strong enterprise + agentic-networking coverage; surfaced HPE Discover Aruba/Mist convergence and the agentic-AI-at-edge piece (2026-04-10) during the 2026-05-04 scan. 2026-12-08 (user-approved): /category/networking/ is a 404; switched to the tag RSS feed, which is dated and returns 200 to curl. Read the feed, not the tag page: that page pads its list with unrelated sitewide stories. Most items are earnings and datacentre networking; take only Wi-Fi / WLAN / campus-wireless ones.",
       "technology": "wifi"
     },
     {
@@ -1172,19 +1122,6 @@ window.SOURCES_DATA = {
       "technology": "uwb"
     },
     {
-      "id": "ieee-mentor-802-15",
-      "name": "IEEE 802.15 Mentor — TG4ab (NG UWB) + IG FG UWB contributions",
-      "url": "https://mentor.ieee.org/802.15/documents?is_year=2026&is_group=04ab",
-      "kind": "html",
-      "category": "standards",
-      "topics_hint": [
-        "uwb-ranging",
-        "uwb-security"
-      ],
-      "notes": "Added 2026-10-23 (user-instructed): the UWB scout had no IEEE Mentor coverage while TG4ab is the busiest group on 802.15 Mentor (78 of the 200 most recent 2026 uploads on 2026-10-23, all P802.15.4ab SA-ballot recirculation comment resolutions against D5.0 — Huawei, Samsung, Apple, Qorvo, Qualcomm, Calterah). Mirrors the WiFi scout's ieee-mentor source; procedure is SKILL.md 'Step 4a-UWB'. FETCH: direct curl with a Chrome UA plus Sec-Fetch-Mode: navigate / Sec-Fetch-Site: same-origin / Sec-Fetch-Dest: document (the group filter returned 'No revisions found' without the Sec-Fetch headers; the unfiltered listing works either way). GROUPS: is_group=04ab (TG4ab, NG UWB — the amendment) and is_group=fguw (IG FG UWB, Future Generation UWB interest group, chaired-agenda by Calterah; fetch both each run). 'n' is a PAGE INDEX (n=1 newest, ~100 rows/page), same trap as 802.11. DCN format 15-YY-NNNN-RR; filename group code appears as 15-26-0448-00-04ab-<slug>.docx. Per-DCN lookup: https://mentor.ieee.org/802.15/documents?is_dcn=<NNNN>&is_year=<year>. UNLIKE 802.11, the 802.15 .docx bodies are NOT account-gated: DCN 448 downloaded 200/80 KB with the same curl and read via zipfile — so digest entries here may be body-grounded (source_quality: full) when the bodies were read. Watermark keys in state: last_dcn_seen + last_upload_seen (diff on both — late uploads on low DCNs are invisible to the DCN watermark alone). SKIP-EXEMPT like the 802.11 source: between plenaries the stream is agendas/minutes, so cf would climb while the fetch is healthy; reset cf manually. Next plenary: November 2026 (TG4ab agenda DCN 450).",
-      "technology": "uwb"
-    },
-    {
       "id": "fira-news",
       "name": "FiRa Consortium News",
       "url": "https://www.firaconsortium.org/news",
@@ -1207,7 +1144,7 @@ window.SOURCES_DATA = {
         "uwb-fi-ra",
         "uwb-ranging"
       ],
-      "notes": "\"Added 2026-07-26 (user-approved 11a/11b). Seasonal query mirroring the WiFi scout's ces/mwc/computex-coverage pattern: UWB's yield is event-driven, and between events the standing sources read as dry (arxiv-uwb, fira-news, ieee-802-15-4z all at or near auto-skip on 2026-07-26 with zero fresh items). Plugfests are where 802.15.4ab interop and MMS/NBA feature claims first get independently tested, which is exactly the substance the vendor press releases omit. NEXT: Plugfest",
+      "notes": "\"Added 2026-07-26 (user-approved 11a/11b). Seasonal query mirroring the WiFi scout's ces/mwc/computex-coverage pattern: UWB's yield is event-driven, and between events the standing sources read as dry (arxiv-uwb and fira-news both at or near auto-skip on 2026-07-26 with zero fresh items). Plugfests are where 802.15.4ab interop and MMS/NBA feature claims first get independently tested, which is exactly the substance the vendor press releases omit. NEXT: Plugfest",
       "technology": "uwb"
     },
     {
@@ -1245,16 +1182,6 @@ window.SOURCES_DATA = {
         "uwb-security"
       ],
       "notes": "2026-05-28: hit cf=3 (auto-skip) but KEPT ENABLED on rare/high-impact grounds. UWB-security papers are rare but consequential when they land (PR-RTT, Ghost Peak). Reset cf next time it produces.",
-      "technology": "uwb"
-    },
-    {
-      "id": "ieee-802-15-4z",
-      "name": "IEEE 802.15.4z UWB Standard",
-      "kind": "web-search",
-      "category": "standards",
-      "topics_hint": [
-        "uwb-ranging"
-      ],
       "technology": "uwb"
     },
     {
@@ -1569,6 +1496,47 @@ window.SOURCES_DATA = {
         "edge-federated-learning"
       ],
       "notes": "Added 2026-12-07 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). AirComp, integrated sensing-communication-computation and wireless FL theory. Pure PHY papers with no computation target route to the cellular scout. SKIP-EXEMPT: never auto-skip on cf>=3.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-eess-sp-recent",
+      "name": "arxiv eess.SP /recent — signal processing",
+      "url": "https://arxiv.org/list/eess.SP/recent?skip=0&show=2000",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "over-the-air-computation",
+        "edge-federated-learning",
+        "task-oriented-communication"
+      ],
+      "notes": "Added 2026-12-08 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Read by title (about 180 papers a week). AirComp, ISAC-assisted federated learning and task-oriented transmission. Pure PHY papers with no computation target route to the cellular scout. SKIP-EXEMPT: never auto-skip on cf>=3.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-cs-ai-recent",
+      "name": "arxiv cs.AI /recent — artificial intelligence (keyword check)",
+      "url": "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "compute-offloading",
+        "edge-ai-networking",
+        "edge-orchestration"
+      ],
+      "notes": "Added 2026-12-08 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). KEYWORD CHECK ONLY: about 1,650 papers a week, so curl the page and filter titles with the pattern in step 2a; never read the whole listing into context. SKIP-EXEMPT: never auto-skip on cf>=3.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-cs-ro-recent",
+      "name": "arxiv cs.RO /recent — robotics (keyword check)",
+      "url": "https://arxiv.org/list/cs.RO/recent?skip=0&show=2000",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "compute-offloading",
+        "on-device-inference"
+      ],
+      "notes": "Added 2026-12-08 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). KEYWORD CHECK ONLY: about 700 papers a week, so curl and filter titles with the pattern in step 2a. Cloud- or edge-assisted robot policies whose design depends on link delay. SKIP-EXEMPT: never auto-skip on cf>=3.",
       "technology": "edge-ai"
     },
     {
