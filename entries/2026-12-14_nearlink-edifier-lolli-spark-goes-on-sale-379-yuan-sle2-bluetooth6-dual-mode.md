@@ -18,7 +18,7 @@ novelty_score: 3
 
 IT之家 reported on 2026-12-09 that Edifier (漫步者) has put its Lolli Spark in-ear true-wireless earbuds on sale at 379 yuan, with a JD.com listing. Sina Tech had reported the JD.com listing a day earlier (2026-12-08). The headline and lede call it the first third-party-brand in-ear SparkLink earphone, and IT之家 attributes that wording to Edifier's own announcement. The product had earlier appeared in this KB only as a certification and alliance test-listing entry (2026-10-13) and as a CEIC2026 show item with no price or date (2026-11-02); this report is the retail landing with price, colours and battery figures.
 
-The earbuds run dual-mode SparkLink SLE 2.0 and Bluetooth V6.0 (A2DP, AVRCP and HFP are listed for the Bluetooth side). The audio chip is HiSilicon's Tingting (谛听) part, described as a three-core design of one DSP and two MCUs. Over SparkLink the earbuds use the L2HC 4.0 codec for 48 kHz/24-bit audio on a 2.3 Mbps link, with HWA Lossless Gold certification; Bluetooth mode uses AAC and SBC. Edifier gives about 10 m range for Bluetooth and about 100 m for SparkLink mode, and cites Polar coding for interference resistance. Adaptive active noise cancellation is rated up to -50 dB with about 200,000 noise samples per second. Battery with ANC off is about 11 hours (36 hours with case) on Bluetooth and about 10 hours (33 hours with case) on SparkLink. Other listed items are AI translation and Q&A, wear detection, IP54 and three colours (Jade Black, Pearl White, Sky Blue).
+The earbuds run dual-mode SparkLink SLE 2.0 and Bluetooth V6.0 (A2DP, AVRCP and HFP are listed for the Bluetooth side). The audio chip is HiSilicon's Diting (谛听) part, described as a three-core design of one DSP and two MCUs. Over SparkLink the earbuds use the L2HC 4.0 codec for 48 kHz/24-bit audio on a 2.3 Mbps link, with HWA Lossless Gold certification; Bluetooth mode uses AAC and SBC. Edifier gives about 10 m range for Bluetooth and about 100 m for SparkLink mode, and cites Polar coding for interference resistance. Adaptive active noise cancellation is rated up to -50 dB with about 200,000 noise samples per second. Battery with ANC off is about 11 hours (36 hours with case) on Bluetooth and about 10 hours (33 hours with case) on SparkLink. Other listed items are AI translation and Q&A, wear detection, IP54 and three colours (Jade Black, Pearl White, Sky Blue).
 
 ## Summary (ZH)
 
@@ -29,7 +29,7 @@ IT之家于2026年12月9日报道，漫步者Lolli Spark入耳式真无线耳机
 ## Key technical points (EN)
 
 - **Radio**: SparkLink SLE 2.0 plus Bluetooth V6.0 dual mode.
-- **Chip**: HiSilicon Tingting audio chip, one DSP and two MCUs (vendor description).
+- **Chip**: HiSilicon Diting (谛听) audio chip, one DSP and two MCUs (vendor description).
 - **Codec and link**: L2HC 4.0, 48 kHz/24-bit, 2.3 Mbps, HWA Lossless Gold; lossless playback applies in SparkLink mode, with AAC and SBC in Bluetooth mode.
 - **Range (vendor claim)**: about 10 m Bluetooth versus about 100 m SparkLink, with Polar coding cited.
 - **ANC**: adaptive, up to -50 dB, about 200,000 samples per second.
