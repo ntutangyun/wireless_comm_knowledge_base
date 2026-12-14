@@ -1301,6 +1301,20 @@ window.SOURCES_DATA = {
       "technology": "nearlink"
     },
     {
+      "id": "nearlink-academic",
+      "name": "NearLink / SparkLink peer-reviewed papers (OpenAlex probe)",
+      "url": "https://api.openalex.org/works?search=NearLink%20OR%20SparkLink%20OR%20%E6%98%9F%E9%97%AA&filter=from_publication_date:{since}&sort=publication_date:desc&per-page=50",
+      "kind": "direct-api",
+      "category": "academia",
+      "topics_hint": [
+        "nearlink-slb",
+        "nearlink-sle",
+        "nearlink-coexistence"
+      ],
+      "notes": "Named probe = OpenAlex (user-approved 2026-12-11): plain curl GET, no key; set {since} to the last probe date minus 14 days. Returns venue, publication_date and a reconstructable abstract (abstract_inverted_index), so date_published and venue are verifiable without opening gated IEEE/ACM pages; DOI goes in url. Run the three terms separately if the OR query returns noise. The query_hint web search stays as a secondary sweep. Replaces the structurally dead arxiv-nearlink channel. Source of most NearLink academic yield since 2026-08-19 (state.json history).",
+      "technology": "nearlink"
+    },
+    {
       "id": "huawei-nearlink",
       "name": "Huawei NearLink",
       "kind": "web-search",
