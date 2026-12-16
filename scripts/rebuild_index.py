@@ -1155,6 +1155,16 @@ def main(argv: list[str]) -> int:
         print(f"  Warnings ({len(warnings)}):")
         for w in warnings:
             print(f"    - {w}")
+
+    # ---------- feed/: the daily feed the Short-Range Wireless WorkBench's Insights pulls ----------
+    # Written from the same entries by scripts/write_feed.py (published by GitHub Pages at
+    # <site>/feed/index.json). A failure here is reported but does not stop the rebuild.
+    try:
+        import write_feed  # this script's folder is on sys.path when it is run as a script
+        if write_feed.main([str(data_root), "--out", str(data_root / "feed")]) != 0:
+            print("  Feed: write_feed.py reported a problem (see above); feed/ may be stale")
+    except Exception as e:  # noqa: BLE001 - the site's own files are already written
+        print(f"  Feed: not written ({type(e).__name__}: {e})")
     return 1 if any("missing fields" in w for w in warnings) else 0
 
 

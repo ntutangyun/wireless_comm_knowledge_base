@@ -41,8 +41,10 @@ wifi_knowledge_base/
 ├── kb.js             ← viewer payload (loaded directly when over file://)
 ├── kb.json           ← viewer payload (loaded via fetch when over http(s)://)
 ├── index.json        ← canonical manifest (entries summary, schema_version)
+├── feed/             ← the daily feed for the WorkBench's Insights (derived; see below)
 ├── scripts/
-│   └── rebuild_index.py
+│   ├── rebuild_index.py
+│   └── write_feed.py
 └── entries/          ← one Markdown file per finding
     └── YYYY-MM-DD_<source-slug>.md
 ```
@@ -134,6 +136,14 @@ Test the URL in a private-browser window before committing — if it 404s when o
 4. Open a pull request.
 
 The rebuilder normalises topic spellings (e.g. `wifi 7` → `802.11be`, `multi-link` → `MLO`) so don't worry too much about getting tags exactly right.
+
+## The daily feed (`feed/`)
+
+`python scripts/rebuild_index.py` also writes `feed/`, by `scripts/write_feed.py`: the same entries, split by the day and the month they were found, for the Short-Range Wireless WorkBench's Insights, which fetches it on a schedule from where GitHub Pages publishes it (`<site>/feed/index.json`). `feed/` is derived too; commit it with the rest. The same entries always give the same bytes, so a day's commit changes only the files of the days and the month that gained entries. To make an uploadable zip instead (for a server that cannot reach this site):
+
+```
+python scripts/write_feed.py . --out feed --zip kb-feed.zip
+```
 
 ## Viewing locally
 
