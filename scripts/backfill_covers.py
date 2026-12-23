@@ -151,7 +151,15 @@ def screenshot(url: str, out: Path) -> bool:
         return False
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch()
+            browser = None
+            for channel in (None, "msedge", "chrome"):  # Playwright's own Chromium, else an installed browser
+                try:
+                    browser = pw.chromium.launch(channel=channel) if channel else pw.chromium.launch()
+                    break
+                except Exception:
+                    continue
+            if browser is None:
+                return False
             try:
                 page = browser.new_page(viewport={"width": 1200, "height": 630}, user_agent=UA)
                 page.goto(url, timeout=TIMEOUT * 1000, wait_until="domcontentloaded")
