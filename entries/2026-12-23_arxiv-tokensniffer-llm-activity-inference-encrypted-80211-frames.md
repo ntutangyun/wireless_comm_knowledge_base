@@ -21,14 +21,14 @@ Huang, Sun, Hao, Peng and Lin (Zhengzhou University, HKUST (Guangzhou), Nanjing 
 
 The authors report that each service's response-chunking policy shows in frame lengths and its sending pace in inter-arrival times, and that both survive link-layer encryption. The pipeline has three stages: a LightGBM detector separates LLM traffic from ordinary apps, a multi-scale gated temporal encoder identifies the deployment, and a task recognizer trained per deployment classifies the task.
 
-The models are trained on 70,884 LLM sessions across nine deployments, with testing at a different location and with a different client wireless adapter. The authors report macro-F1 of 95.15% for LLM detection, 89.05% for deployment identification and 62.68% for eight-way task recognition. They note that all measurements come from a single AP on one 2.4 GHz channel in one corridor, with streamed outputs and thinking mode disabled, and discuss frame-size obfuscation, token batching and traffic shaping as countermeasures. The results are the authors' own and have not been independently reproduced.
+The dataset has 70,884 LLM sessions across nine deployments (56,707 for training, 7,088 for validation and 7,089 for testing); the test set was collected at a different location and with a different client wireless adapter. The authors report macro-F1 of 95.15% for LLM detection, 89.05% for deployment identification and 62.68% for eight-way task recognition. They note that all measurements come from a single AP on one 2.4 GHz channel in one corridor, with streamed outputs and thinking mode disabled, and discuss frame-size obfuscation, token batching and traffic shaping as countermeasures. The results are the authors' own and have not been independently reproduced.
 
 ## Summary (ZH)
 Huang、Sun、Hao、Peng 与 Lin（郑州大学、香港科技大学（广州）、南京航空航天大学）研究附近观察者仅凭加密的 Wi-Fi 帧能了解用户使用云端 LLM 服务的哪些信息。其系统 TokenSniffer 是被动的：既不需要访问用户设备，也不需要 Wi-Fi 凭据，仅使用 802.11 帧的方向、长度与时间。它检测 LLM 使用、识别模型与服务商（文中称"部署"），并识别任务类别。
 
 作者报告各服务的响应分块策略体现在帧长上、发送节奏体现在帧间到达时间上，两者在链路层加密后依然可见。流程分三级：LightGBM 检测器区分 LLM 流量与普通应用，多尺度门控时序编码器识别部署，按部署单独训练的任务识别器给出任务类别。
 
-模型在 9 个部署的 70,884 个 LLM 会话上训练，测试时换了位置和客户端无线网卡。作者报告 macro-F1：LLM 检测 95.15%，部署识别 89.05%，八类任务识别 62.68%。作者指出全部测量来自同一走廊内单个 AP 的一个 2.4 GHz 信道，输出为流式且关闭思考模式；并讨论了帧长混淆、token 批量发送与流量整形等缓解措施。结果为作者自述，尚无独立复现。
+数据集含 9 个部署、共 70,884 个 LLM 会话（训练 56,707、验证 7,088、测试 7,089）；测试集在另一位置、用另一款客户端无线网卡采集。作者报告 macro-F1：LLM 检测 95.15%，部署识别 89.05%，八类任务识别 62.68%。作者指出全部测量来自同一走廊内单个 AP 的一个 2.4 GHz 信道，输出为流式且关闭思考模式；并讨论了帧长混淆、token 批量发送与流量整形等缓解措施。结果为作者自述，尚无独立复现。
 
 ## Key technical points (EN)
 - Inputs are limited to what stays visible under WPA2/WPA3: frame direction, frame length and capture time.
