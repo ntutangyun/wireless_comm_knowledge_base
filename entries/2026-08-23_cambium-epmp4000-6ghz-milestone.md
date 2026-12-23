@@ -12,6 +12,8 @@ topics: [6GHz, FWA, PtMP, WISP, spectrum, products]
 topic_primary: spectrum-policy
 topics_secondary: [wifi7-deployment]
 novelty_score: 1
+cover: "https://mmx.prnewswire.com/media/MS263785/Cambium-Networks-logo.jpg?id=OA2891935&p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

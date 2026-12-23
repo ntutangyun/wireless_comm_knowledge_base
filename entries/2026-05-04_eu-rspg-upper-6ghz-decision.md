@@ -11,6 +11,8 @@ topics: [products, security]
 topic_primary: spectrum-policy
 topics_secondary: []
 novelty_score: 3
+cover: "https://cdn.wifinowglobal.com/uploads/2026/01/Screenshot-2026-01-25-at-12.38.36.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

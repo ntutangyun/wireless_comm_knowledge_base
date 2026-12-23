@@ -12,6 +12,8 @@ topics: [AI-air-interface, two-sided-models, CSI-feedback, neural-transceiver, T
 topic_primary: cellular-ai
 topics_secondary: [5g-nr, 6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.22918v1/Fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

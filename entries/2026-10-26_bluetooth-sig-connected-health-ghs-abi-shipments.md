@@ -12,6 +12,8 @@ topics: [healthcare, Generic-Health-Sensor, GHS, remote-patient-monitoring, wear
 topic_primary: bt-le
 topics_secondary: [bt-security]
 novelty_score: 2
+cover: "https://www.bluetooth.com/wp-content/uploads/2025/10/1200x628-Bluetooth-Healthier-AdobeStock_393707483.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [6G, RAN, core-network, LLM-agent, ReAct, network-slicing]
 topic_primary: cellular-ai
 topics_secondary: [6g-vision, network-slicing, open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2602.23623v1/ReAct_Framework.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

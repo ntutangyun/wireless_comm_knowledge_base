@@ -12,6 +12,8 @@ topics: [BLE, security, flooding, spam, denial-of-service, IoMT, SMT, formal-met
 topic_primary: bt-security
 topics_secondary: [bt-le]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.21016v1/figures/BLE_Section_4_figure02.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [LEO, beam-placement, antenna-pattern, graph-coloring, 3GPP-TR-37.842]
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.18930v1/Figure1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

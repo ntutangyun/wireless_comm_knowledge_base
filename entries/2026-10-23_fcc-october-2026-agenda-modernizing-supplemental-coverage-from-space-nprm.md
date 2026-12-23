@@ -12,6 +12,8 @@ topics: [FCC, SCS, direct-to-device, NPRM, MSS, licensed-spectrum, 482-MHz]
 topic_primary: sat-direct-device
 topics_secondary: [ngso-regulation]
 novelty_score: 2
+cover: "https://www.benton.org/sites/all/themes/benton_foundation/images/benton-logo.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

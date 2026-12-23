@@ -12,6 +12,8 @@ topics: [OpenWrt, WPA3, GCMP-256, SAE-EXT-KEY, 802.11r, hostapd, MLO, client int
 topic_primary: security-privacy
 topics_secondary: [mlo, roaming-mobility]
 novelty_score: 3
+cover: "https://forum.openwrt.org/uploads/default/original/3X/2/9/2965b316403db302c535cae40139e8c49bbad6e3.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topic_primary: bt-le
 topics_secondary: [energy-power-save]
 technology: bluetooth
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.21270v1/Fig/BLEvsESB.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [Wi-Fi-8, 802.11bn, 802.11be, test-equipment, channel-emulation]
 topic_primary: wifi8-uhr
 topics_secondary: [wifi7-deployment]
 novelty_score: 1
+cover: "https://mmx.prnewswire.com/media/MS1966014/VIAVI-Solutions-Vertex-6-0.jpg?id=OA2835083&p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

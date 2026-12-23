@@ -12,6 +12,8 @@ topics: [NR-V2X, PC5, sidelink, resource-selection, graph-attention, constrained
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.17456v1/figures/V2XScenario.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

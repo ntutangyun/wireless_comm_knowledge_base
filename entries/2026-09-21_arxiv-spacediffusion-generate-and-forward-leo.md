@@ -12,6 +12,8 @@ topics: [generate-and-forward, diffusion-model, on-orbit-AI, uplink-relay, DDIM,
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 4
+cover: "https://arxiv.org/html/2609.20899v1/compare2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

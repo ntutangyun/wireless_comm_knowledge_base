@@ -12,6 +12,8 @@ topics: [Wi-Fi 7, 802.11be, MLO, 320 MHz, venue Wi-Fi, managed Wi-Fi, stadium]
 topic_primary: wifi7-deployment
 topics_secondary: [mlo]
 novelty_score: 2
+cover: "https://www.sportsvideo.org/wp-content/uploads/2026/11/Hornets_SpectrumCenter_Lockup_1920x1080-951x535.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

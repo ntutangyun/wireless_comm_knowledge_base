@@ -12,6 +12,8 @@ topics: [CV-QKD, finite-size-key, secret-key-rate, hybrid-noise, satellite-quant
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.28353v1/figs/sat_pass.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

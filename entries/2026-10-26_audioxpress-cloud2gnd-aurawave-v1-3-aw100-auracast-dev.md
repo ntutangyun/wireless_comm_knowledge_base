@@ -12,6 +12,8 @@ topics: [Auracast, LE-Audio, Aurawave, Cloud2GND, nRF5340, USB-Audio-Class-2, br
 topic_primary: bt-le-audio
 topics_secondary: [bt-le]
 novelty_score: 2
+cover: "https://cdn.xingosoftware.com/audioxpress/images/fetch/dpr_1/https%3A%2F%2Faudioxpress.com%2Fassets%2Fupload%2Fimages%2F1%2F20261023134237_Cloud2GND-Ezurio-FirmwareV1-3-TWeb.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

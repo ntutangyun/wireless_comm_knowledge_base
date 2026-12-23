@@ -11,6 +11,8 @@ topics: [802.11be, products]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 2
+cover: "https://img.digitimes.com/newsshow/20260504pd204_files/2_b.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

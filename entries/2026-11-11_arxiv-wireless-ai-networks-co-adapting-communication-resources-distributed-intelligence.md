@@ -12,6 +12,8 @@ topics: [wireless-federated-learning, distributed-AI, resource-aware-AI, power-a
 topic_primary: edge-federated-learning
 topics_secondary: [edge-ai-networking]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.11774v1/mag_fig1_.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

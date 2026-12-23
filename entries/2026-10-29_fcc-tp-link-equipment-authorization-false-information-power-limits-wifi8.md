@@ -12,6 +12,8 @@ topics: [TP-Link, FCC, equipment authorization, Office of Engineering and Techno
 topic_primary: spectrum-policy
 topics_secondary: [wifi8-uhr]
 novelty_score: 2
+cover: "https://cdn.mos.cms.futurecdn.net/D7vVaTuz74BdY2ggEWuQj7-1920-80.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

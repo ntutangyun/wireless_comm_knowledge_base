@@ -12,6 +12,8 @@ topics: [sensing-csi, multi-station, self-supervised, CroSSL, data-augmentation,
 topic_primary: sensing-csi
 topics_secondary: [ai-for-wifi]
 novelty_score: 3
+cover: "https://arxiv.org/html/2603.11858v2/office_image1_crop.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

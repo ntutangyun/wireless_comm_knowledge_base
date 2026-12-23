@@ -12,6 +12,8 @@ topics: [802.15.4ab, MMS, anchor-density, FCC-Part-15, deployment-cost, warehous
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 2
+cover: "https://cdn.wifinowglobal.com/uploads/2026/09/SquareEmbedUR-e1789472062598.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

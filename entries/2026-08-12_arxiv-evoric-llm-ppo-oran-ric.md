@@ -12,6 +12,8 @@ topics: [O-RAN, RIC, LLM, PPO, RLFT, IAB]
 topic_primary: open-ran
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.06789v1/system_model3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [LEO traffic engineering, inter-satellite link failure, fast reroute, SR
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.16766v1/fig2_0.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

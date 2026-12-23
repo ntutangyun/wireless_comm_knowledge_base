@@ -11,6 +11,8 @@ topics: [5G-core, LTE, security, fuzzing, control-plane]
 topic_primary: cellular-security
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.30985v1/protocol.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [Wi-Fi 7, MLO, TXOP sharing, Cloud VR, OFDMA, Trigger Frame, OMNeT++, 80
 topic_primary: mlo
 topics_secondary: [rtwt-latency, wifi7-deployment]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.12231v1/CloudVRWi-Fi.drawio.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

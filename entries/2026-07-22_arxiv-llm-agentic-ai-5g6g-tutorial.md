@@ -12,6 +12,8 @@ topics: [LLM, agentic-AI, 6G, standardization, survey]
 topic_primary: cellular-ai
 topics_secondary: [6g-vision]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.16066v1/survey-structure-terminal3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -11,6 +11,8 @@ topics: [802.11be, MLO, MAC-layer, scheduling]
 topic_primary: mlo
 topics_secondary: [ai-for-wifi]
 novelty_score: 4
+cover: "https://arxiv.org/html/2603.18602v1/MLOMAC.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

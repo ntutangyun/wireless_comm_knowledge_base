@@ -12,6 +12,8 @@ topics: [OneWeb, Eutelsat, Airbus, LEO, manufacturing]
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 2
+cover: "https://mnd-assets.mynewsdesk.com/image/upload/c_limit,dpr_auto,f_auto,q_auto:good,w_600/zv8fu78wlfuqyynwnr3aj6"
+cover_kind: share
 ---
 
 ## Summary (EN)

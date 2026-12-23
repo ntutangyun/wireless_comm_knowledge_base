@@ -12,6 +12,8 @@ topics: [flight-software, cFS, onboard-security, trust-boundaries, component-iso
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.14532v1/core_issue.drawio.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

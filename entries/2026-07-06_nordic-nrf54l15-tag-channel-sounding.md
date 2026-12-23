@@ -12,6 +12,8 @@ topics: [BLE, channel-sounding, Matter, Aliro, Find-My, products]
 topic_primary: bt-channel-sounding
 topics_secondary: [bt-le, bt-location]
 novelty_score: 1
+cover: "https://www.cnx-software.com/wp-content/uploads/2026/06/nRF54L15-Tag-front-side.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

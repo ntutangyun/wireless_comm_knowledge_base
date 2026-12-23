@@ -12,6 +12,8 @@ topics: [3GPP, lunar-surface-communications, Artemis, coverage-planning, ITU-R-P
 topic_primary: ntn
 topics_secondary: [5g-nr, cellular-spectrum]
 novelty_score: 4
+cover: "https://arxiv.org/html/2610.34554v2/candidates_pole.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

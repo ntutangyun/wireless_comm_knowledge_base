@@ -12,6 +12,8 @@ topics: [UniFi, Ubiquiti, CVE, UniFi-OS, authentication-bypass, CRLF, privilege-
 topic_primary: security-privacy
 topics_secondary: [wifi7-deployment]
 novelty_score: 2
+cover: "https://pubcdn.beyondmachines.net/media_upload/events/upload/2026/08/27/gDR-q7mXkmo.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

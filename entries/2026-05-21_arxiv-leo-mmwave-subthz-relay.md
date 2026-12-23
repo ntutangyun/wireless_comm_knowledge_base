@@ -12,6 +12,8 @@ topic_primary: leo-constellations
 topics_secondary: [ntn]
 technology: satellite
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.02061v1/vision.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

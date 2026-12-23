@@ -12,6 +12,8 @@ topics: [2 GHz MSS, direct-to-device, EU spectrum policy, mobile satellite servi
 topic_primary: ngso-regulation
 topics_secondary: [sat-direct-device]
 novelty_score: 3
+cover: "https://api.brusselstimes.com/wp-content/uploads/2026/12/004018e8-9290878-1024x683.jpeg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [space-data-center, in-orbit-computing, dawn-dusk-orbit, inter-satellite
 topic_primary: sat-ai
 topics_secondary: [leo-constellations, ntn]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.32260v1/Figure1_arch.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [network-slicing, O-RAN, multi-agent-RL, multi-objective-RL, LLM-coordin
 topic_primary: network-slicing
 topics_secondary: [open-ran, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.23909v1/figures/diagram.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

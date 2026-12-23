@@ -12,6 +12,8 @@ topics: [3GPP, change request, security audit, retrieval, knowledge graph, LLM]
 topic_primary: cellular-security
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.39386v1/fig1_motivation.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

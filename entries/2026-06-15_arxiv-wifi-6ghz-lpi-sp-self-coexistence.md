@@ -11,6 +11,8 @@ topics: [802.11ax, 6GHz, LPI, SP, AFC, OBSS-PD, spatial-reuse, spectrum]
 topic_primary: spectrum-policy
 topics_secondary: [mapc-cosr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.13711v1/figures_ns3/6ghz_power_regimes_v3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

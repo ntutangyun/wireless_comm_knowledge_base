@@ -11,6 +11,8 @@ topics: [Wi-Fi-7, Wi-Fi-8, enterprise, market-forecast, AIOps]
 topic_primary: wifi7-deployment
 topics_secondary: [wifi8-uhr]
 novelty_score: 1
+cover: "https://cdn.wifinowglobal.com/uploads/2026/08/SquareRoundupImage-e1786284144440.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

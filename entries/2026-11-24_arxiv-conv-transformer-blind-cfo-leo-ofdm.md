@@ -12,6 +12,8 @@ topics: [LEO, CFO, Doppler, OFDM, Transformer, deep-learning, synchronization]
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.23987v1/fig1background.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

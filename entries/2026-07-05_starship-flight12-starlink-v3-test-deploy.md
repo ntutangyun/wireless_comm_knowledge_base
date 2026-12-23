@@ -12,6 +12,8 @@ topics: [Starlink, Starship, LEO, constellation-capacity, D2D]
 topic_primary: starlink
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://www.spacex.com/assets/images/share.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

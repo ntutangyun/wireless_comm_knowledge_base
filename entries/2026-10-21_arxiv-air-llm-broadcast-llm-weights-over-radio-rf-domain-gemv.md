@@ -12,6 +12,8 @@ topics: [over-the-air-weights, RF-computing, MIMO-broadcast, memory-free-inferen
 topic_primary: over-the-air-computation
 topics_secondary: [edge-ai-networking, on-device-inference]
 novelty_score: 4
+cover: "https://arxiv.org/html/2610.00465v1/system_introduction.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

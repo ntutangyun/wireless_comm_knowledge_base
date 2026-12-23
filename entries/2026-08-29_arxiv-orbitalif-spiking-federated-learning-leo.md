@@ -12,6 +12,8 @@ topics: [federated-learning, spiking-neural-network, neuromorphic, inter-satelli
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.24073v1/fig_constellation.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [computation-offloading, vision-language-model, private-5G, 5G-SA, MEC, 
 topic_primary: compute-offloading
 topics_secondary: [edge-orchestration]
 novelty_score: 4
+cover: "https://arxiv.org/html/2611.37337v1/fig5_policy_emb.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

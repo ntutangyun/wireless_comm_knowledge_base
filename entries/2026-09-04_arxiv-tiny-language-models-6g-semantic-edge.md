@@ -12,6 +12,8 @@ topics: [tiny-language-models, semantic-communication, model-compression, quanti
 topic_primary: cellular-ai
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2609.03747v1/graphical_abstract.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [SES, meoSphere, optical-communications, MEO, Mynaric-CONDOR, Cailabs, K
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 2
+cover: "https://www.ses.com/social-share-default.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

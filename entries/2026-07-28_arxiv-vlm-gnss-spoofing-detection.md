@@ -12,6 +12,8 @@ topics: [GNSS, spoofing, security, autonomous-vehicles, VLM]
 topic_primary: sat-ai
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2607.23962v1/images/Experiment_setup.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

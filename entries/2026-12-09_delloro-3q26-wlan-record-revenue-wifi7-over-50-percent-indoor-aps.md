@@ -12,6 +12,8 @@ topics: [802.11be, Wi-Fi-7, Wi-Fi-8, enterprise-WLAN, market-data]
 topic_primary: wifi7-deployment
 topics_secondary: [wifi8-uhr]
 novelty_score: 2
+cover: "https://mmx.prnewswire.com/media/MS254566/DELL-ORO-GROUP-LOGO.jpg?id=OA3111915&p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

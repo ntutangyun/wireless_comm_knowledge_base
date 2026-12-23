@@ -12,6 +12,8 @@ topics: [UWB, indoor-positioning, event-report, 802.15.4ab, omlox, DL-TDoA, Pinp
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 2
+cover: "https://cdn.wifinowglobal.com/uploads/2026/10/UWB_in_action_2026_square_thumbnail_600.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [6G, x-haul, analog-radio-over-fiber, ROADM, FSO, RAN-densification]
 topic_primary: 6g-vision
 topics_secondary: [open-ran, mec]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.13098v1/vision.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

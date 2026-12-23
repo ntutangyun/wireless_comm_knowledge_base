@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, Europe, policy, standardization, ecosystem]
 topic_primary: nearlink-sle
 topics_secondary: [nearlink-automotive]
 novelty_score: 2
+cover: "https://merics.org/sites/default/files/2026-07/582342185.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

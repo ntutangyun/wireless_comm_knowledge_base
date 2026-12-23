@@ -12,6 +12,8 @@ topics: [GNSS, spoofing, UAV-swarm, pseudorange, Doppler, likelihood-ratio-test,
 topic_primary: sat-ai
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.26023v2/figures/fig_concept.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

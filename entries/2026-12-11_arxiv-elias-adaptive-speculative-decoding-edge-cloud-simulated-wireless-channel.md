@@ -12,6 +12,8 @@ topics: [speculative-decoding, edge-cloud-collaboration, draft-model-deployment,
 topic_primary: compute-offloading
 topics_secondary: [edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.13901v1/motivation-exp-1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

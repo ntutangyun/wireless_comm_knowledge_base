@@ -12,6 +12,8 @@ topics: [5G-NR, O-RAN, SRS, positioning, xApp, OpenAirInterface]
 topic_primary: 5g-nr
 topics_secondary: [open-ran, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2607.18549v1/arch.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

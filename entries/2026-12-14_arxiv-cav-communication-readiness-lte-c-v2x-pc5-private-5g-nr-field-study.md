@@ -12,6 +12,8 @@ topics: [C-V2X, PC5, private 5G, NR n48, TDD, uplink, CAV, J2735, field measurem
 topic_primary: 5g-nr
 topics_secondary: [4g-lte, redcap-iot]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.11668v1/figure03_physical_testbed.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [NTN, HAPS, beamforming, GNN, energy-efficiency, cell-edge]
 topic_primary: ntn
 topics_secondary: [cellular-massive-mimo, cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.00244v2/system_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [NTN, channel-estimation, regenerative-payload, PUSCH, DM-RS, NTN-TDL, J
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.20271v1/anna_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [6G, testbed, ISAC, NTN, multi-orbit satellite, ITRI, Taiwan, JOINER, 6G
 topic_primary: 6g-vision
 topics_secondary: [ntn]
 novelty_score: 2
+cover: "https://mmx.prnewswire.com/media/MS2042658/20261124204526EST_image_1.jpg?id=OA3099996&p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

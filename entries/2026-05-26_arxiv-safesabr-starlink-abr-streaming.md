@@ -12,6 +12,8 @@ technology: satellite
 topic_primary: starlink
 topics_secondary: [sat-ai, leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.23560v2/Fig/abr_streaming.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

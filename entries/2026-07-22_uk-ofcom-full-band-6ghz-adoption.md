@@ -11,6 +11,8 @@ topics: [6GHz, spectrum, AFC, Ofcom, regulation]
 topic_primary: spectrum-policy
 topics_secondary: []
 novelty_score: 2
+cover: "https://cdn.wifinowglobal.com/uploads/2026/07/SquareOfcom-e1784617582300.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

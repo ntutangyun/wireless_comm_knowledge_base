@@ -12,6 +12,8 @@ topics: [UNSW-IoTSAT, subsystem-fusion, hierarchical-transformer, intrusion-dete
 topic_primary: sat-ai
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.10746v1/Intro_Figure.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

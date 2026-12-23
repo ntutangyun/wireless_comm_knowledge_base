@@ -11,6 +11,8 @@ topics: [WiFi-sensing, 802.11bf, agentic-AI]
 topic_primary: sensing-csi
 topics_secondary: [ai-for-wifi]
 novelty_score: 5
+cover: "https://arxiv.org/html/2602.11200v2/Concept_NeurIPS.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

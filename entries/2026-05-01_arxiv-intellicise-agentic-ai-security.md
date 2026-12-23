@@ -11,6 +11,8 @@ topics: [agentic-AI, security]
 topic_primary: agentic-wifi
 topics_secondary: [security-privacy]
 novelty_score: 4
+cover: "https://arxiv.org/html/2602.15290v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

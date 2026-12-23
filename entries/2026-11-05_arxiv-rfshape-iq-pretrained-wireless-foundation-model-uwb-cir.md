@@ -12,6 +12,8 @@ topics: [wireless foundation model, IQ samples, channel impulse response, CIR, D
 topic_primary: uwb-ranging
 topics_secondary: [uwb-radar]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.03947v1/System_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [post-quantum-cryptography, 5G-core, service-based-architecture, TLS-1.3
 topic_primary: cellular-security
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.27735v1/clienthello1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

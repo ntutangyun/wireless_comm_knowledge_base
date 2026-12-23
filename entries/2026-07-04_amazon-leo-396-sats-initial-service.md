@@ -12,6 +12,8 @@ topics: [Amazon-Leo, LEO-broadband, Globalstar, direct-to-device, FCC]
 topic_primary: leo-constellations
 topics_secondary: [sat-direct-device, ngso-regulation]
 novelty_score: 2
+cover: "https://image.theregister.com/5266621.jpg?imageId=5266621&x=0&y=0&cropw=100&croph=84.87&panox=0&panoy=0&panow=100&panoh=84.87&width=1200&height=683"
+cover_kind: share
 ---
 
 ## Summary (EN)

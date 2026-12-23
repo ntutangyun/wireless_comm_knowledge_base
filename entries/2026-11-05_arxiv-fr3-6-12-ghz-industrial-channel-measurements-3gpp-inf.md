@@ -12,6 +12,8 @@ topics: [FR3, upper-mid-band, channel-measurement, indoor-factory, TR-38.901, pa
 topic_primary: cellular-spectrum
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.00426v2/zess_floorplan.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

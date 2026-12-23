@@ -12,6 +12,8 @@ topics: [NearLink, SLE, NearLink-audio, E2.0, certification, HiSilicon, OpenHarm
 topic_primary: nearlink-sle
 topics_secondary: [nearlink-coexistence]
 novelty_score: 2
+cover: "https://img1.mydrivers.com/img/20260625/9530340f69b6415bbe73da281c8ba4ca.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

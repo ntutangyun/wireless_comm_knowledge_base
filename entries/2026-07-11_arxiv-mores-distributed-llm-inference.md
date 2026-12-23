@@ -12,6 +12,8 @@ topics: [LLM, edge-inference, computation-offloading, MEC, inference-time-scalin
 topic_primary: mec
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.08116v1/Fig_mores_intro.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

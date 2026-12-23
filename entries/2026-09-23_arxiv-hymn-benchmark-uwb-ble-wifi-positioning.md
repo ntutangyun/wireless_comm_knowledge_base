@@ -12,6 +12,8 @@ topics: [UWB, BLE, WiFi-FTM, indoor-positioning, benchmark, deep-learning, senso
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.25835v1/spatial_heatmap_fused.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

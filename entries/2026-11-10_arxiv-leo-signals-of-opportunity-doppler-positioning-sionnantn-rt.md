@@ -12,6 +12,8 @@ topics: [LEO, Doppler-positioning, signals-of-opportunity, GNSS-denied, ray-trac
 topic_primary: leo-constellations
 topics_secondary: [ntn]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.03440v1/DDOP_illustration_v14_con_v9.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

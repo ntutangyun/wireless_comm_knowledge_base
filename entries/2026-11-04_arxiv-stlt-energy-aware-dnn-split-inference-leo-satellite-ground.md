@@ -12,6 +12,8 @@ topics: [split-inference, LEO, satellite-edge, DNN-partitioning, energy-aware, w
 topic_primary: compute-offloading
 topics_secondary: [edge-orchestration, edge-ai-networking]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.01233v1/figures/scenario.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

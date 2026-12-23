@@ -12,6 +12,8 @@ topics: [5G-NR, PUSCH, channel-prediction, transformer, PatchTST, DMRS, LDPC, de
 topic_primary: cellular-ai
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.36959v1/SingleSubcarrier_Tracking.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

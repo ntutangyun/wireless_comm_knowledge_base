@@ -12,6 +12,8 @@ topics: [Agentic-RAN, Dragonwing, RAN-automation, uplink-adaptation, beamforming
 topic_primary: cellular-ai
 topics_secondary: [open-ran]
 novelty_score: 2
+cover: "https://s7d1.scene7.com/is/image/dmqualcommprod/RANHeroImage"
+cover_kind: share
 ---
 
 ## Summary (EN)

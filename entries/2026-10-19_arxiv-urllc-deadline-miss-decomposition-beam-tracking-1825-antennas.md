@@ -12,6 +12,8 @@ topics: [URLLC, deadline-miss, beam-tracking, beam-sweeping, mmWave, hyper-massi
 topic_primary: cellular-massive-mimo
 topics_secondary: [6g-vision, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.22411v1/Fig2_QTB_Decomposition_EDF.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

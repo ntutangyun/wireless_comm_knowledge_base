@@ -12,6 +12,8 @@ topics: [smart-glasses, VLM, split-inference, INT8, privacy, thermal, Mentra-Liv
 topic_primary: on-device-inference
 topics_secondary: [edge-ai-networking]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.14089v1/motivation.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

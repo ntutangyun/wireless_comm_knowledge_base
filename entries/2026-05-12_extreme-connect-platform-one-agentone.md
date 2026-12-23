@@ -11,6 +11,8 @@ topics: [Wi-Fi 7, 802.11be, Extreme, agentic-AI, Platform ONE, enterprise]
 topic_primary: wifi7-deployment
 topics_secondary: [agentic-wifi]
 novelty_score: 3
+cover: "https://images.siliconangle.com/blogs.dir/1/files/2026/05/nabil.jpeg"
+cover_kind: share
 ---
 
 ## Summary (EN)

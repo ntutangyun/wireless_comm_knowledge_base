@@ -12,6 +12,8 @@ topics: [LLM-agents, software-repair, satellite-constellation, intermittent-cont
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.29227v1/Fig/1_intro.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

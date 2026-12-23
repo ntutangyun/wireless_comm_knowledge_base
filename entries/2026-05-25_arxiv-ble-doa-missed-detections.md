@@ -12,6 +12,8 @@ topics: [bt-location, BLE, direction-finding, AoA, DoA, RSSI, maximum-likelihood
 topic_primary: bt-location
 topics_secondary: [bt-le]
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.23536v2/cost_fcn_alpha_CI.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

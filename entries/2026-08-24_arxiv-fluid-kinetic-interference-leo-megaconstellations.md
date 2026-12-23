@@ -12,6 +12,8 @@ topics: [LEO-mega-constellation, interference-modeling, stochastic-geometry, kin
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.20651v1/images/System_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

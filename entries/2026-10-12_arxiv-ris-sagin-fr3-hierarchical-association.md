@@ -12,6 +12,8 @@ topics: [RIS, FR3, upper-mid-band, SAGIN, LEO, UAV, matching-theory, user-associ
 topic_primary: ntn
 topics_secondary: [cellular-massive-mimo]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.09010v1/model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

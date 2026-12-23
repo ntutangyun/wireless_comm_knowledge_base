@@ -12,6 +12,8 @@ topics: [movable antenna, PMI, Type II codebook, FDD, limited feedback, DP-QPMA,
 topic_primary: cellular-massive-mimo
 topics_secondary: [5g-nr, 6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.00428v2/FPAbeam.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

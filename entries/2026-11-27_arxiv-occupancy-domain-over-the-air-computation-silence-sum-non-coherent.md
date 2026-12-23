@@ -12,6 +12,8 @@ topics: [over-the-air-computation, non-coherent-aggregation, occupancy-domain-co
 topic_primary: over-the-air-computation
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.11289v1/ODC_BOC.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

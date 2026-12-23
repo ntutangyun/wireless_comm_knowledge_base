@@ -12,6 +12,8 @@ topics: [BLE, UWB, FiRa, neighbor-discovery, advertising, scanning, energy-model
 topic_primary: bt-le
 topics_secondary: [bt-location]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.33423v1/Figures/schematic_overview.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

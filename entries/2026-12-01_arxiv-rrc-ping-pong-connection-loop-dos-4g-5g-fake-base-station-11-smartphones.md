@@ -12,6 +12,8 @@ topics: [RRC, fake-base-station, denial-of-service, pre-authentication, srsRAN, 
 topic_primary: cellular-security
 topics_secondary: [5g-nr, 4g-lte]
 novelty_score: 4
+cover: "https://arxiv.org/html/2611.37545v1/Pictures/RRC_Flow.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

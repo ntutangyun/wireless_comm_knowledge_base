@@ -12,6 +12,8 @@ topics: [BLE-advertising, spam-attack, Flipper-Zero, dataset, intrusion-detectio
 topic_primary: bt-security
 topics_secondary: [bt-le]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.15408v1/figures/spectrum_open.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

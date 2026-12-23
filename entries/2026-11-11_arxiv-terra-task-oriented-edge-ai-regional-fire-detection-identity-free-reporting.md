@@ -12,6 +12,8 @@ topics: [task-oriented-communication, unsourced-random-access, edge-AI, DeepSets
 topic_primary: task-oriented-communication
 topics_secondary: [compute-offloading]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.37909v1/figures/distributed_edge_ai_wildfire_detection_system.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

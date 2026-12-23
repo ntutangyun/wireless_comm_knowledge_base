@@ -12,6 +12,8 @@ topics: [UWB, multicast-audio, clock-synchronization, acoustic-delay-compensatio
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.28245v1/figures/uwb-multicast-audio-fig01-clock-ablation.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

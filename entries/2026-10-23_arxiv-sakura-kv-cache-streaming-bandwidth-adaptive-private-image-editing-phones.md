@@ -12,6 +12,8 @@ topics: [diffusion-transformer, KV-cache, cloud-edge-collaboration, bandwidth-ad
 topic_primary: compute-offloading
 topics_secondary: [on-device-inference, edge-ai-networking]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.29733v1/qual_grid_3x4_0921.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

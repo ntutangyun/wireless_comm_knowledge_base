@@ -11,6 +11,8 @@ topics: [ISAC, 6G, AI-native, evaluation-methodology]
 topic_primary: 6g-vision
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.14806v1/figures/system_architecture2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

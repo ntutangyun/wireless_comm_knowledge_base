@@ -12,6 +12,8 @@ topics: [FR3, upper-mid-band, 7GHz, spectrum-sharing, inter-operator, MU-MIMO, b
 topic_primary: cellular-spectrum
 topics_secondary: [cellular-massive-mimo, 6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.23170v2/figs/system_figure.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

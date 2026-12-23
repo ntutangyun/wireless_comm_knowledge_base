@@ -12,6 +12,8 @@ topics: [cell-free massive MIMO, distance bounding, relay attack, ToA, CIR, AP s
 topic_primary: cellular-security
 topics_secondary: [cellular-massive-mimo]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.25185v1/MA_CDB_figures/FeasibilityRegion.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [Bluetooth-Channel-Sounding, NXP, KW43, MCX-W70, automotive-digital-key,
 topic_primary: bt-channel-sounding
 topics_secondary: [bt-location, bt-security]
 novelty_score: 2
+cover: "https://www.nxp.com/assets/images/en/blogs/BL-ADVANCING-SECURE-MCX-W70-KW43-OG.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

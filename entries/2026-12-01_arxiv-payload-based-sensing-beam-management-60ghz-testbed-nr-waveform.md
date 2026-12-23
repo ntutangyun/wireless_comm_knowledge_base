@@ -12,6 +12,8 @@ topics: [ISAC, 5G-NR, mmWave, 60GHz, beam-management, Kalman-filter, PDSCH, test
 topic_primary: 5g-nr
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.35817v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

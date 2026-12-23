@@ -11,6 +11,8 @@ topics: [802.11be, 802.11bn, MAC-layer, scheduling, XR]
 topic_primary: rtwt-latency
 topics_secondary: [ai-for-wifi]
 novelty_score: 5
+cover: "https://arxiv.org/html/2603.16119v1/rtc-arch.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

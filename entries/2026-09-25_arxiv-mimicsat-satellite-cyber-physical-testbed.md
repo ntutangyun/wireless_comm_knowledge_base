@@ -12,6 +12,8 @@ topics: [testbed, cybersecurity, CubeSat, software-in-the-loop, hardware-in-the-
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://arxiv.org/html/2609.28228v1/images/mimicsat_operating_modes.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

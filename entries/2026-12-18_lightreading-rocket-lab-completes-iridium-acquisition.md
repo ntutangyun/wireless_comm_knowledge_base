@@ -12,6 +12,8 @@ topics: [Iridium, Rocket Lab, L-band, LEO constellation, PNT, acquisition]
 topic_primary: leo-constellations
 topics_secondary: [ngso-regulation, sat-iot]
 novelty_score: 3
+cover: "https://eu-images.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf3253c29056fe0aa/64885212c62638785f0518fc/LR_generic_image.png?disable=upscale&width=1200&height=630&fit=crop"
+cover_kind: share
 ---
 
 ## Summary (EN)

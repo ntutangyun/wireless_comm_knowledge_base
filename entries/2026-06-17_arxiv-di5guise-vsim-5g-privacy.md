@@ -12,6 +12,8 @@ topics: [5G-NR, security, privacy, eSIM, vSIM, TEE, 5G-AKA, attestation]
 topic_primary: cellular-security
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.16943v2/nas-crop.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

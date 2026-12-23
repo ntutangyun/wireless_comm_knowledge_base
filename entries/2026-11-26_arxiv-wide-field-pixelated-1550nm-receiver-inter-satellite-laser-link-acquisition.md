@@ -12,6 +12,8 @@ topics: [inter-satellite-links, optical-ISL, link-acquisition, InGaAs-pixel-arra
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.28071v1/figures_en/figB_concept_receiver.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

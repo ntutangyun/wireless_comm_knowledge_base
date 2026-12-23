@@ -12,6 +12,8 @@ topics: [collaborative-inference, model-partitioning, embodied-intelligence, pri
 topic_primary: compute-offloading
 topics_secondary: [edge-orchestration]
 novelty_score: 4
+cover: "https://arxiv.org/html/2611.11023v1/arch2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

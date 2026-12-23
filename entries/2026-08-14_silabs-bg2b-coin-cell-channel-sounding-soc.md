@@ -12,6 +12,8 @@ topics: [BLE, Channel-Sounding, Bluetooth-6, low-power, secure-ranging, CAN-FD, 
 topic_primary: bt-channel-sounding
 topics_secondary: [bt-le, bt-security]
 novelty_score: 2
+cover: "https://www.cnx-software.com/wp-content/uploads/2026/08/Silicon-Labs-BG2B.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

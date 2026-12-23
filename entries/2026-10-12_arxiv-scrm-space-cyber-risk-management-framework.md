@@ -12,6 +12,8 @@ topics: [satellite-security, risk-management, SATCOM, NIST-controls]
 topic_primary: sat-ai
 topics_secondary: [ngso-regulation]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.03970v1/adaptedinfrstructureGraph.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

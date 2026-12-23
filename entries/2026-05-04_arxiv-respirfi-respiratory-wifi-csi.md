@@ -11,6 +11,8 @@ topics: [WiFi-sensing, 802.11bf, PHY-layer]
 topic_primary: sensing-csi
 topics_secondary: []
 novelty_score: 4
+cover: "https://arxiv.org/html/2604.20397v1/introv7.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

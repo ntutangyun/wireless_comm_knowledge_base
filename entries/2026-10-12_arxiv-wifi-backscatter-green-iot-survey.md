@@ -12,6 +12,8 @@ topics: [backscatter, green IoT, battery-free, OFDM]
 topic_primary: amp-iot
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.34448v1/WiFi_overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

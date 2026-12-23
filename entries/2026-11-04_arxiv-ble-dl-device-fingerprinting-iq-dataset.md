@@ -12,6 +12,8 @@ topics: [BLE, RF-fingerprinting, deep-learning, IQ-dataset, domain-generalizatio
 topic_primary: bt-security
 topics_secondary: [bt-le]
 novelty_score: 2
+cover: "https://arxiv.org/html/2611.00332v1/Testbed.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

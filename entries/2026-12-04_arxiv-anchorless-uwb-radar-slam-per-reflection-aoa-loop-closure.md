@@ -12,6 +12,8 @@ topics: [UWB, UWB-radar, SLAM, angle-of-arrival, 802.15.4z, Qorvo-QM33120W, loop
 topic_primary: uwb-radar
 topics_secondary: [uwb-ranging]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.01307v1/teaser.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

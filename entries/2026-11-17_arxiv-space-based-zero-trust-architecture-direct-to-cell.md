@@ -12,6 +12,8 @@ topics: [direct-to-cell, zero trust, RF fingerprint authentication, on-board com
 topic_primary: sat-direct-device
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.17826v1/jiagou.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

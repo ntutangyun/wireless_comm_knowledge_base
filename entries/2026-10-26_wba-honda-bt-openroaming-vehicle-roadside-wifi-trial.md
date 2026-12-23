@@ -12,6 +12,8 @@ topics: [OpenRoaming, WBA, automotive, roadside Wi-Fi, vehicle connectivity, BT,
 topic_primary: roaming-mobility
 topics_secondary: [security-privacy]
 novelty_score: 3
+cover: "https://wballiance.com/wp-content/uploads/2026/10/Honda.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

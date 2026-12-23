@@ -12,6 +12,8 @@ topics: [MEC, edge-LLM, handover, KV-cache, resource-allocation, water-filling]
 topic_primary: mec
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.10545v1/handover_concept.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

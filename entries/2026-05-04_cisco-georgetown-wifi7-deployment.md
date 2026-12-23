@@ -11,6 +11,8 @@ topics: [802.11be, products]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 3
+cover: "https://newsroom.cisco.com/c/dam/r/newsroom/en/us/assets/a/y2026/m02/Georgetown-x-Cisco-partnership_1200x675_03.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

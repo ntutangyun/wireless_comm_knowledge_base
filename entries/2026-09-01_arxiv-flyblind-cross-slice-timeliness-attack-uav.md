@@ -12,6 +12,8 @@ topics: [5G-SA, network-slicing, soft-isolation, UAV, BVLOS, ground-control-stat
 topic_primary: cellular-security
 topics_secondary: [network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.27604v2/fig_teaser.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

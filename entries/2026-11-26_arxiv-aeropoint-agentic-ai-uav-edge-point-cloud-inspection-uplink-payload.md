@@ -12,6 +12,8 @@ topics: [uav, lidar, knowledge-graph, llm-router, payload-reduction, jetson-nano
 topic_primary: compute-offloading
 topics_secondary: [edge-ai-networking, task-oriented-communication]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.31671v1/Figures/Concept.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

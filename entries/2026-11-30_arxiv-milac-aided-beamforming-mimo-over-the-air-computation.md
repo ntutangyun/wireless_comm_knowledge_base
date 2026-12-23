@@ -12,6 +12,8 @@ topics: [AirComp, MiLAC, microwave-linear-analog-computer, MIMO, beamforming, RF
 topic_primary: over-the-air-computation
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.13353v1/SystemModel.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

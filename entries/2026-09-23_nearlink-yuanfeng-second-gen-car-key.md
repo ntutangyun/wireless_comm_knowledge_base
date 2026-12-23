@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, SLE, digital-car-key, automotive, ranging, Bluetoo
 topic_primary: nearlink-automotive
 topics_secondary: [nearlink-sle]
 novelty_score: 2
+cover: "https://inews.gtimg.com/om_ls/O8E4r94TBZWtttATvYIKp9hB1G7orGbkQ2zPatbRdoTwgAA_330330/0"
+cover_kind: share
 ---
 
 ## Summary (EN)

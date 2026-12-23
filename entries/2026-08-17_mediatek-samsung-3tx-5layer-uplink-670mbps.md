@@ -12,6 +12,8 @@ topics: [uplink-MIMO, 3Tx, carrier-aggregation, M90-modem, vRAN, massive-MIMO, u
 topic_primary: 5g-nr
 topics_secondary: [cellular-massive-mimo]
 novelty_score: 2
+cover: "https://www.mediatek.com/hubfs/MediaTek%20Assets/Images/Static%20Images/Ghosted%20M%201200X%20630.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

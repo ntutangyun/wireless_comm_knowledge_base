@@ -12,6 +12,8 @@ topics: [UWB, Apple, home-key, smart-lock, Aliro, Matter, Thread, LG]
 topic_primary: uwb-fi-ra
 topics_secondary: [uwb-ranging]
 novelty_score: 2
+cover: "https://www.apple.com/newsroom/images/2026/10/introducing-apple-home-collection-a-new-lineup-of-smart-home-accessories/tile/Apple-Home-Collection-lineup-261013-lp.jpg.og.jpg?202612180928"
+cover_kind: share
 ---
 
 ## Summary (EN)

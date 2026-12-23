@@ -11,6 +11,8 @@ topics: [802.11bn, MAPC, Co-SR, Co-BF, Co-TDMA, Co-RTWT, UHR, Wi-Fi-8]
 topic_primary: mapc-cosr
 topics_secondary: [rtwt-latency, wifi8-uhr, mlo]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.13759v2/Photos/francesc.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

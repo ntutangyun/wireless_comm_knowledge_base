@@ -12,6 +12,8 @@ topics: [LEO, direct-to-device, MU-MIMO, MMSE-precoding, spatial-degrees-of-free
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.41248v1/Figs/fig1_system.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

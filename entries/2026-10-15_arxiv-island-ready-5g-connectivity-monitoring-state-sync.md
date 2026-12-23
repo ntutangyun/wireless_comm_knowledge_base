@@ -12,6 +12,8 @@ topics: [5G-core, Open5GS, UERANSIM, Kubernetes, Raft, resilience, island-operat
 topic_primary: 5g-nr
 topics_secondary: [mec]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.16284v1/cities.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

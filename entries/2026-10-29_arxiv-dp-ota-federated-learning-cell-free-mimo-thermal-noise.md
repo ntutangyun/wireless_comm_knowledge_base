@@ -12,6 +12,8 @@ topics: [cell-free-massive-MIMO, over-the-air-computation, federated-learning, d
 topic_primary: cellular-massive-mimo
 topics_secondary: [cellular-ai, cellular-security]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.37424v1/1.regime_transition.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

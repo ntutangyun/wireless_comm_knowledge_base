@@ -12,6 +12,8 @@ topics: [wireless-physical-neural-network, reconfigurable-intelligent-surface, a
 topic_primary: over-the-air-computation
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.15405v1/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

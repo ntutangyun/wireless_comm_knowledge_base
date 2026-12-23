@@ -12,6 +12,8 @@ topics: [FCC, direct-to-cell, VLEO, EchoStar, MSS, spectrum]
 topic_primary: sat-direct-device
 topics_secondary: [starlink, ngso-regulation]
 novelty_score: 3
+cover: "https://www.satellitetoday.com/wp-content/uploads/2026/10/Starlink-Mobile-V2-satellite.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

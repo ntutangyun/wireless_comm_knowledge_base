@@ -12,6 +12,8 @@ topics: [UWB, UWB-IMU-fusion, NLOS, multipath, rectified-flow, TDoA, invariant-E
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2612.01080v1/FIg.1_revised_conventional.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

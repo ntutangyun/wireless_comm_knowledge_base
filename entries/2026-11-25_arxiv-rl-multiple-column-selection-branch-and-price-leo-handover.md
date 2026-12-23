@@ -12,6 +12,8 @@ topics: [LEO, handover, branch-and-price, column-generation, reinforcement-learn
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.29129v1/Motiv_1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

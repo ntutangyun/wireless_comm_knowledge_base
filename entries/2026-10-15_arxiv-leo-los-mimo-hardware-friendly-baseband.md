@@ -12,6 +12,8 @@ topics: [LoS-MIMO, OFDM, effective-channel-throughput, LDPC, space-to-Earth-down
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.19639v1/figure_all_1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

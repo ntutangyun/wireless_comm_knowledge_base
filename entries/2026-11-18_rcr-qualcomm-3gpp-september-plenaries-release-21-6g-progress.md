@@ -12,6 +12,8 @@ topics: [3GPP, Release-21, 6G, reference-device-types, 1024-QAM, 5G-to-6G-migrat
 topic_primary: 6g-vision
 topics_secondary: [5g-nr, ntn]
 novelty_score: 3
+cover: "https://rcrwireless.com/wp-content/uploads/2026/10/building-6g-standard-release-21.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

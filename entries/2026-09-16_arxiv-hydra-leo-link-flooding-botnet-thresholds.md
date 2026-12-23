@@ -12,6 +12,8 @@ topics: [LEO, link-flooding-attack, botnet, DDoS, inter-satellite-links, network
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.15693v1/forpaper_illustration.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [infrastructure-sharing, stochastic-geometry, Cox-process, heterogeneous
 topic_primary: leo-constellations
 topics_secondary: [ngso-regulation, starlink]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.12265v2/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

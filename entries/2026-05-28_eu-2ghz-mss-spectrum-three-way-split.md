@@ -12,6 +12,8 @@ topics: [MSS, 2GHz, spectrum-policy, direct-to-device, IRIS2, NGSO, EU]
 topic_primary: ngso-regulation
 topics_secondary: [sat-direct-device]
 novelty_score: 1
+cover: "https://spacenews.com/wp-content/uploads/2026/05/European-Commission-image.webp"
+cover_kind: share
 ---
 
 ## Summary (EN)

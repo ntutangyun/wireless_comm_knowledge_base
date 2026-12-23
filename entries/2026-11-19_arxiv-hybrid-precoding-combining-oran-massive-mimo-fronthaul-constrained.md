@@ -12,6 +12,8 @@ topics: [O-RAN, hybrid-beamforming, massive-MIMO, fronthaul-capacity, O-RU, mmWa
 topic_primary: cellular-massive-mimo
 topics_secondary: [open-ran]
 novelty_score: 2
+cover: "https://arxiv.org/html/2611.15199v1/Proposed_vs_Legacy_FLOPs_Nt.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

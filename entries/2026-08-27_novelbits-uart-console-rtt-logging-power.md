@@ -12,6 +12,8 @@ topics: [BLE, power-measurement, nRF54L15, RTT, UART, coin-cell, Joulescope, nRF
 topic_primary: bt-le
 topics_secondary: []
 novelty_score: 2
+cover: "https://storage.ghost.io/c/86/70/8670d5a8-12b7-448c-b3db-a85bc1fcdea7/content/images/size/w1200/2026/07/featured-image-1.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

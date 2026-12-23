@@ -12,6 +12,8 @@ topics: [UE-CoMIMO, collaborative-MIMO, multi-device-cooperation, agentic-contro
 topic_primary: cellular-ai
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.02290v1/fig1_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

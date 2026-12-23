@@ -12,6 +12,8 @@ topics: [cell-free-MIMO, RHS, UAV, 6G]
 topic_primary: cellular-massive-mimo
 topics_secondary: [6g-vision]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.03752v1/figures/geo.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

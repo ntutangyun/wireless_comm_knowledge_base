@@ -12,6 +12,8 @@ topics: [knowledge-distillation, vector-quantization, cloud-edge-inference, 6G, 
 topic_primary: task-oriented-communication
 topics_secondary: [compute-offloading]
 novelty_score: 4
+cover: "https://arxiv.org/html/2610.08412v1/architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

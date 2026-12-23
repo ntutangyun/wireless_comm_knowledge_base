@@ -12,6 +12,8 @@ topics: [5G-A, 5G-Advanced, differentiated-QoS, high-speed-rail, private-network
 topic_primary: network-slicing
 topics_secondary: [5g-nr, cellular-ai]
 novelty_score: 2
+cover: "https://www-file.huawei.com/dam/asset/view/20260625203528101009071475902575.png?dataMode=LATEST_RECORD"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [India-Mobile-Congress, Ericsson, Nokia, 6G-spectrum, manufacturing, 5G-
 topic_primary: cellular-spectrum
 topics_secondary: [5g-nr, 6g-vision]
 novelty_score: 2
+cover: "https://telecomlead.com/wp-content/uploads/2026/10/IMC-2026.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

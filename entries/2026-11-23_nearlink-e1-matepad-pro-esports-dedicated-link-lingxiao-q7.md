@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, e-sports dedicated link, HarmonyOS, router, Wi-Fi]
 topic_primary: nearlink-slb
 topics_secondary: []
 novelty_score: 2
+cover: "https://x0.ifengimg.com/res/2026/E5317E648592A679118FD5F37463E1874F1BAD2A_size19_w720_h380.webp"
+cover_kind: share
 ---
 
 ## Summary (EN)

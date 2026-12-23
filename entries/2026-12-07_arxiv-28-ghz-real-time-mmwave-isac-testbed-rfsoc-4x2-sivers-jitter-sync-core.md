@@ -12,6 +12,8 @@ topics: [ISAC, mmWave, 28 GHz, RFSoC 4x2, Sivers EVK02004, Golay sequences, real
 topic_primary: 6g-vision
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.40974v1/BS_HSCD_New.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

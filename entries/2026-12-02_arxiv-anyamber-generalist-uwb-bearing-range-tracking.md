@@ -12,6 +12,8 @@ topics: [UWB, localization, ranging-bias, graph-neural-network, pose-graph-optim
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.41250v1/teasing.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

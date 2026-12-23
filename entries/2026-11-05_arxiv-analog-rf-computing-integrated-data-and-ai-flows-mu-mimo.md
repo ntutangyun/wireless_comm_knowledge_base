@@ -12,6 +12,8 @@ topics: [analog-RF-computing, mixer-based-MVM, MU-MIMO, WMMSE, AI-flow, multicas
 topic_primary: over-the-air-computation
 topics_secondary: [edge-ai-networking, compute-offloading]
 novelty_score: 4
+cover: "https://arxiv.org/html/2610.20841v1/system_model_vector.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

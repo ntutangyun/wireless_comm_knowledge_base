@@ -12,6 +12,8 @@ topics: [6G, cellular-ai, federated-RL, OFDMA, multi-cell, resource-allocation, 
 topic_primary: cellular-ai
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.21418v1/eval_return_curve_with_CI_Mbps.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

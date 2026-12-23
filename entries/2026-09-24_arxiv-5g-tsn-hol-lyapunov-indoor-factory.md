@@ -12,6 +12,8 @@ topics: [5G-TSN, URLLC, "3GPP TR 38.901", Indoor-Factory, Lyapunov-scheduling, e
 topic_primary: 5g-nr
 topics_secondary: [redcap-iot]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.26011v1/Figures/inf-environment-and-channel.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

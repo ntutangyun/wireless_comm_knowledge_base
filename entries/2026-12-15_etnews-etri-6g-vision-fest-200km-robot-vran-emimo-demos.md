@@ -12,6 +12,8 @@ topics: [6G, ETRI, Korea, vRAN, extreme massive MIMO, E-MIMO, AI traffic predict
 topic_primary: 6g-vision
 topics_secondary: [cellular-massive-mimo, open-ran]
 novelty_score: 3
+cover: "https://img.etnews.com/news/article/2026/12/09/news-p.v1.20261209.59174403e71e4400a8280ba8f560dac0_P1.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

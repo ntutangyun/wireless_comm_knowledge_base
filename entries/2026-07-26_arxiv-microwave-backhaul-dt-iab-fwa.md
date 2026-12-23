@@ -12,6 +12,8 @@ topics: [5G, IAB, FWA, digital-twin, energy-efficiency, backhaul]
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai, mec]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.21310v2/FWAIAB.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

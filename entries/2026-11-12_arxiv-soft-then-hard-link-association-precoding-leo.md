@@ -12,6 +12,8 @@ topics: [LEO, link association, precoding, Sinkhorn, optimal transport, Doppler,
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.10482v1/fig_system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

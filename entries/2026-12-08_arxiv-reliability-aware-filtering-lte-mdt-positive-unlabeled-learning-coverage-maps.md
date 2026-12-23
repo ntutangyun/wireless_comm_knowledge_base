@@ -12,6 +12,8 @@ topics: [MDT, minimization of drive tests, coverage maps, RSRP, GNSS positioning
 topic_primary: 4g-lte
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.07507v2/qualitative.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [LEO, Cox-point-process, service-region, Voronoi, stochastic-geometry, W
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.29119v1/fig01.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

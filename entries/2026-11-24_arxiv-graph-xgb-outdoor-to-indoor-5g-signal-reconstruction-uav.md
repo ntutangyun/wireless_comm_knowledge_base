@@ -12,6 +12,8 @@ topics: [in-building-coverage, outdoor-to-indoor, UAV-RF-sensing, graph-neural-n
 topic_primary: 5g-nr
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.26828v1/Graph_XGB_framework.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

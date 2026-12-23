@@ -12,6 +12,8 @@ topics: [CSI-feedback, adversarial-attack, pilot-injection, FDD, massive-MIMO, a
 topic_primary: cellular-security
 topics_secondary: [cellular-massive-mimo, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.40229v1/fig1_system.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

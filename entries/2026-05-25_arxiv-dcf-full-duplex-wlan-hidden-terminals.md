@@ -11,6 +11,8 @@ topics: [DCF, full-duplex, CSMA-CA, hidden-terminal, 802.11ac, Bianchi-model, sa
 topic_primary: wifi8-uhr
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2605.23276v1/fig1a.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

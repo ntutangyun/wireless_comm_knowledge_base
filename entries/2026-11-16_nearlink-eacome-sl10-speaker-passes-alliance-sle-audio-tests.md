@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, SLE, NearLink-audio, E2.0, conformance-testing, sp
 topic_primary: nearlink-sle
 topics_secondary: [nearlink-slb]
 novelty_score: 3
+cover: "https://x0.ifengimg.com/res/2026/C0A97D2E1313D6B20DC72CF7EE135811BA35F711_size9_w720_h380.webp"
+cover_kind: share
 ---
 
 ## Summary (EN)

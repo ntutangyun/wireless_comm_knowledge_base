@@ -12,6 +12,8 @@ topics: [Auracast, hearing-aids, assistive-listening, broadcast-audio, LE-Audio,
 topic_primary: bt-le-audio
 topics_secondary: [bt-le]
 novelty_score: 3
+cover: "https://www.bluetooth.com/wp-content/uploads/2026/10/Auracast-AdobeStock_622353061-1200x628-2.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

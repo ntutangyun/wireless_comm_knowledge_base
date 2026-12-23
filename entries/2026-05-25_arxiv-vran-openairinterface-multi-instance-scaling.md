@@ -12,6 +12,8 @@ topics: [open-ran, vRAN, OpenAirInterface, 5G, virtualization, hardware-accelera
 topic_primary: open-ran
 topics_secondary: [5g-nr]
 novelty_score: 2
+cover: "https://arxiv.org/html/2605.22638v1/pictures/arch_T2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

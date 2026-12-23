@@ -12,6 +12,8 @@ topics: [channel-measurement, 12.75 GHz, 25.5 GHz, 2.55 GHz, mid-band, FR3, 3GPP
 topic_primary: cellular-spectrum
 topics_secondary: [6g-vision, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.15119v1/graphics/pinn_antennas.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

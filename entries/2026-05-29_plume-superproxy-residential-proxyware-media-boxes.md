@@ -12,6 +12,8 @@ topics: [Wi-Fi-security, residential-proxy, proxyware, IoT-security, AI-anomaly-
 topic_primary: security-privacy
 topics_secondary: [ai-for-wifi]
 novelty_score: 1
+cover: "https://cdn.wifinowglobal.com/uploads/2026/05/Screenshot-2026-05-28-at-10.55.04.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

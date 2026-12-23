@@ -12,6 +12,8 @@ topics: [O-RAN, xApp-conflict, Near-RT-RIC, PRB-slicing, per-UE-scheduling, OCUD
 topic_primary: open-ran
 topics_secondary: [network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.32254v1/figs/Complete_setup.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

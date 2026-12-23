@@ -12,6 +12,8 @@ topic_primary: nearlink-slb
 topics_secondary: [nearlink-sle]
 technology: nearlink
 novelty_score: 2
+cover: "https://n.sinaimg.cn/spider20251126/79/w1260h419/20251126/7a7d-fa47418443ed472293d7327991dbed72.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

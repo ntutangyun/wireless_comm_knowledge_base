@@ -12,6 +12,8 @@ topics: [Wi-Fi 8, 802.11bn, Türk Telekom, WBA, operator trial, UEQM, mesh, Wi-F
 topic_primary: wifi8-uhr
 topics_secondary: [wifi7-deployment]
 novelty_score: 3
+cover: "https://wballiance.com/wp-content/uploads/2022/09/WBA_Yoast-Social-Cards_1200x630px_WBA.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

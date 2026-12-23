@@ -12,6 +12,8 @@ topics: [LEO, spatial-reuse, beam-leakage, satellite-scheduling, branch-and-boun
 topic_primary: leo-constellations
 topics_secondary: [starlink]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.06726v1/FinalResultPlot/tn-ntn.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

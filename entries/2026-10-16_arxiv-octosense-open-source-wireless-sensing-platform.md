@@ -12,6 +12,8 @@ topics: [WiFi-sensing, CSI, benchmark, Widar3.0, reproducibility, open-source]
 topic_primary: sensing-csi
 topics_secondary: [ai-for-wifi]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.12405v2/Octosensehelp.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

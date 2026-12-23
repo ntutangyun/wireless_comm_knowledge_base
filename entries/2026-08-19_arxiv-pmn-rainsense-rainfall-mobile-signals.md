@@ -12,6 +12,8 @@ topics: [ISAC, rainfall-sensing, perceptive-mobile-network, delay-Doppler, CSI, 
 topic_primary: 6g-vision
 topics_secondary: [cellular-ai, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.16088v1/overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

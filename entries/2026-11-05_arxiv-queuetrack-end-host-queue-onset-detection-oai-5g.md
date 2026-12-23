@@ -12,6 +12,8 @@ topics: [congestion-control, queue-buildup-indicator, OpenAirInterface, 5G-SA, R
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai, mec]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.02038v1/SystemModel_USRP_v2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

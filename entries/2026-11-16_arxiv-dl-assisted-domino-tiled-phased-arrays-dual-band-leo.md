@@ -12,6 +12,8 @@ topics: [phased array, domino tiling, sidelobe level, Tabu search, CNN surrogate
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.15390v1/Slide0_1.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

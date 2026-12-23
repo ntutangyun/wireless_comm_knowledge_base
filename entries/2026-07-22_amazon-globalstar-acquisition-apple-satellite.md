@@ -12,6 +12,8 @@ topics: [Globalstar, Amazon-Leo, Apple, direct-to-device, MSS, acquisition]
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://assets.aboutamazon.com/dims4/default/944d42d/2147483647/strip/true/crop/2000x1000+0+63/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F2e%2F65%2F6985350c4da493ba687438e84e87%2Famazon-globalstar-apple-amazon-news-ds-04-14-26.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

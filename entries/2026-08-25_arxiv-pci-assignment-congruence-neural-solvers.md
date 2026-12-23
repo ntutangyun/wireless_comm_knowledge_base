@@ -12,6 +12,8 @@ topics: [PCI, physical-cell-identity, network-planning, interference-management,
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.21485v1/sysmod.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

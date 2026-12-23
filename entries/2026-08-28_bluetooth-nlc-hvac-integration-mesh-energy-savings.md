@@ -12,6 +12,8 @@ topics: [Bluetooth-mesh, NLC, networked-lighting-control, HVAC, DALI-gateway, oc
 topic_primary: bt-mesh
 topics_secondary: [bt-le]
 novelty_score: 2
+cover: "https://www.bluetooth.com/wp-content/uploads/2025/03/1200x628%20-%20Bluetooth%20-%20NLC%20-%20GettyImages-1378510878.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

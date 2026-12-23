@@ -12,6 +12,8 @@ topics: [5G, massive MIMO, FDD, sub-1GHz, coverage]
 topic_primary: cellular-massive-mimo
 topics_secondary: [5g-nr]
 novelty_score: 2
+cover: "https://www-file.huawei.com/dam/asset/view/260703-01.png?dataMode=LATEST_RECORD"
+cover_kind: share
 ---
 
 ## Summary (EN)

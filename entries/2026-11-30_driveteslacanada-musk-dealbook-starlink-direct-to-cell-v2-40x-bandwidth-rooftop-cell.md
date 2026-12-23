@@ -12,6 +12,8 @@ topics: [Starlink, direct-to-cell, V2, rooftop cell, 800 MHz, indoor coverage, D
 topic_primary: sat-direct-device
 topics_secondary: [starlink]
 novelty_score: 2
+cover: "https://driveteslacanada.ca/wp-content/uploads/2026/10/Starlink_Mobile_e3e0b49e13-scaled.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

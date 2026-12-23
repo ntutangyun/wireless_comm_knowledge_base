@@ -12,6 +12,8 @@ topics: [beam-hopping, DVB-S2X, demand-forecasting, FARIMA, fractional-Brownian-
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.07901v2/imgs/try6_.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

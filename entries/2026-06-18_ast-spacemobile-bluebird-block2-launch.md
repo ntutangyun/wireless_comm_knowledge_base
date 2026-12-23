@@ -12,6 +12,8 @@ topics: [direct-to-device, AST SpaceMobile, BlueBird, Block-2, D2D, phased-array
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://spaceflightnow.com/wp-content/uploads/2026/06/20260617_BlueBird_8-10_liftoff_MC-1.jpeg"
+cover_kind: share
 ---
 
 ## Summary (EN)

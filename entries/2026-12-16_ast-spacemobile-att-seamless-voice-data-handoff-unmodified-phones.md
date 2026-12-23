@@ -12,6 +12,8 @@ topics: [AST SpaceMobile, AT&T, BlueBird, handoff, direct-to-device, voice conti
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://s.yimg.com/lo/mysterio/api/c83c41d4cc2cbc8c6799d018fedf729160126b09f7320f0e1b61d98ae5ac990e/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fbusiness-wire.com%2Ff23d736418e9a1d1cbf39b9b46cb8927.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [UWB, FiRa, LE-UWB, interoperability]
 topic_primary: uwb-fi-ra
 topics_secondary: [uwb-ranging]
 novelty_score: 1
+cover: "https://www.sparkmicro.com/wp-content/uploads/2026/07/pexels-steve-29586675-scaled.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

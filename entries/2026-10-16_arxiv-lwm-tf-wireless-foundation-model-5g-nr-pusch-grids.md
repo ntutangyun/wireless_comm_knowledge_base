@@ -12,6 +12,8 @@ topics: [foundation-model, masked-autoencoder, PUSCH, resource-grid, self-superv
 topic_primary: cellular-ai
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.21013v2/fig_channel_compare.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

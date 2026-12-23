@@ -12,6 +12,8 @@ topics: [network-slicing, 6G, VNF-placement, multi-domain-orchestration, LLM-age
 topic_primary: network-slicing
 topics_secondary: [6g-vision, cellular-ai, mec]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.41563v1/figures/Orion-arch.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

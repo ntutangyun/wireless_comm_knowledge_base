@@ -12,6 +12,8 @@ topics: [token-communication, vqgan, codebook, bit-error-rate, lpips, object-det
 topic_primary: task-oriented-communication
 topics_secondary: [edge-ai-networking]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.26038v1/Fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

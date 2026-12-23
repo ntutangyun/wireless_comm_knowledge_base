@@ -12,6 +12,8 @@ topics: [LEO, NGSO, beam-hopping, scheduling, PSO, Starlink, resource-allocation
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.14151v1/BH_system.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

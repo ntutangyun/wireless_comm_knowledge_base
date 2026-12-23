@@ -12,6 +12,8 @@ topics: [traffic-splitting, inter-satellite-link, congestion, load-balancing, fl
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.34329v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

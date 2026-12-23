@@ -12,6 +12,8 @@ topics: [BLE, Find-My, privacy, tracking, MAC-randomization, security]
 topic_primary: bt-security
 topics_secondary: [bt-location, bt-le]
 novelty_score: 4
+cover: "https://arxiv.org/html/2606.21067v1/fig1_3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

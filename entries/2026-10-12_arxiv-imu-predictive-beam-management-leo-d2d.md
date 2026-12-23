@@ -12,6 +12,8 @@ topics: [LEO, direct-to-device, beam-management, IMU, multiband]
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.01635v1/model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

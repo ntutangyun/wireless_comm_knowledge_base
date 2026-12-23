@@ -12,6 +12,8 @@ topics: [rotatable-antenna, satellite-selection, submodularity, Minorization-Max
 topic_primary: leo-constellations
 topics_secondary: [starlink]
 novelty_score: 2
+cover: "https://arxiv.org/html/2609.00929v1/Fig1_sysMod.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

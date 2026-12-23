@@ -11,6 +11,8 @@ topics: [802.11be, products, agentic-AI]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 3
+cover: "https://webresources.vistancenetworks.com/images/assets/RUCKUS-Nokia+16-9.jpg/Zz0wMjJlNjUxMDM3NzExMWYxYjc1YzZlZDNkMzBmNTUyNA=="
+cover_kind: share
 ---
 
 ## Summary (EN)

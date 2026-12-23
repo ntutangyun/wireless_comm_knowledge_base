@@ -12,6 +12,8 @@ topics: [802.11bn, Wi-Fi-8, UHR, products, TP-Link]
 topic_primary: wifi7-deployment
 topics_secondary: [wifi8-uhr]
 novelty_score: 1
+cover: "https://cdn.mos.cms.futurecdn.net/tQ7S82oU4xbTZfR4arZDE3-1920-80.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

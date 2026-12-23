@@ -12,6 +12,8 @@ topics: [direct-to-cell, NR-NTN, Open RAN, dual-mode, shared baseband, shared RF
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.14828v1/fg001_system_scenario_clean.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

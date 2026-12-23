@@ -12,6 +12,8 @@ topics: [Globalstar, Globalstar-2-R, MDA-Space, HIBLEO, electric-orbit-raising, 
 topic_primary: leo-constellations
 topics_secondary: [sat-direct-device]
 novelty_score: 2
+cover: "https://mmx.prnewswire.com/media/MS1549657/MDA-Space-MDA-SPACE-AND-GLOBALSTAR-COMPLETE-INITIAL-ON-ORBIT-FUN.jpg?id=OA3067503&p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

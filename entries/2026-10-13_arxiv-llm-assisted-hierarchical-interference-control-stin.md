@@ -12,6 +12,8 @@ topics: [LEO, interference, spectrum-sharing, LLM, satellite-terrestrial]
 topic_primary: leo-constellations
 topics_secondary: [sat-ai, ngso-regulation]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.13108v1/fig1_scenario.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

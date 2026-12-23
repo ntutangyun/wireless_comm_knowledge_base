@@ -12,6 +12,8 @@ topics: [BLE, RSSI, device-free-sensing, material-identification, path-loss-expo
 topic_primary: bt-location
 topics_secondary: [bt-le]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.29110v1/figures/complete-ble-testbed.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

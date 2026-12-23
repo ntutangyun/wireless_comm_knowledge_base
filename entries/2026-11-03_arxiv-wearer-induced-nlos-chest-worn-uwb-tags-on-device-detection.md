@@ -12,6 +12,8 @@ topics: [UWB, NLOS detection, wearer-induced NLOS, on-device ML, link indicators
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.41799v1/Intro_4.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

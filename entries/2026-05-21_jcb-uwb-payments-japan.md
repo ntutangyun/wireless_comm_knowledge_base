@@ -12,6 +12,8 @@ topic_primary: uwb-fi-ra
 topics_secondary: [uwb-ranging, uwb-security]
 technology: uwb
 novelty_score: 3
+cover: "https://www.cmgassets.com/s3fs-public/styles/opengraph/public/2026-03/payments-contactless-smartphone-digital-jonas-leupe-via-unsplash.jpg?h=a0def058&itok=H-MpfhOV"
+cover_kind: share
 ---
 
 ## Summary (EN)

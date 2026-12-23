@@ -12,6 +12,8 @@ topics: [channel-knowledge-map, network-planning, IRS-deployment, base-station-r
 topic_primary: 6g-vision
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.23724v1/figure_agent1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -11,6 +11,8 @@ topics: [OpenWiFi, deployment, enterprise-WiFi]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 1
+cover: "https://cdn.wifinowglobal.com/uploads/2026/07/Screenshot-2026-07-01-at-13.07.37.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [6G, computing-network-convergence, CNC, MARL, orchestration, edge-compu
 topic_primary: 6g-vision
 topics_secondary: [cellular-ai, mec]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.15073v1/Figures/fig6.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

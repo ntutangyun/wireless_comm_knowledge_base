@@ -12,6 +12,8 @@ topics: [task-oriented-communication, information-value, Shapley-value, neurosym
 topic_primary: task-oriented-communication
 topics_secondary: [compute-offloading]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.35533v1/updatedsystemfigure.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

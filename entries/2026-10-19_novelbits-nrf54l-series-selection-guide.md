@@ -12,6 +12,8 @@ topics: [nRF54L, SoC-selection, channel-sounding, 802.15.4, Matter, wireless-MCU
 topic_primary: bt-le
 topics_secondary: [bt-channel-sounding]
 novelty_score: 2
+cover: "https://storage.ghost.io/c/86/70/8670d5a8-12b7-448c-b3db-a85bc1fcdea7/content/images/size/w1200/2026/10/featured-image.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

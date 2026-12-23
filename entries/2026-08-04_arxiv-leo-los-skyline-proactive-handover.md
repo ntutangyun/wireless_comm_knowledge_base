@@ -12,6 +12,8 @@ topics: [LEO, handover, machine-learning, LoS, terminal]
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.00125v1/graphs/usecase.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

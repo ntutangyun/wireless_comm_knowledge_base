@@ -12,6 +12,8 @@ topics: [LEO, traffic-prediction, diffusion-model, Transformer, spatio-temporal]
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.29856v1/traffic_analysis.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

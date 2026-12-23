@@ -12,6 +12,8 @@ topics: [RSSI, CSI, WiFi-sensing, privacy, human-localization]
 topic_primary: sensing-csi
 topics_secondary: [security-privacy]
 novelty_score: 1
+cover: "https://arxiv.org/html/2609.17204v1/framework.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

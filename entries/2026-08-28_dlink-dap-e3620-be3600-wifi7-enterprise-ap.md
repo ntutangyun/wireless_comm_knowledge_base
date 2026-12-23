@@ -12,6 +12,8 @@ topics: [802.11be, Wi-Fi-7, MLO, 4K-QAM, Multi-RU, access-point, enterprise]
 topic_primary: wifi7-deployment
 topics_secondary: [mlo]
 novelty_score: 1
+cover: "https://mmx.prnewswire.com/media/MS1971451/20260818060216EDT_image_1.jpg?id=OA2893914&p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

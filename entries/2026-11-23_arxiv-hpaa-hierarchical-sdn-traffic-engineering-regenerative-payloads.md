@@ -12,6 +12,8 @@ topics: [LEO, regenerative-payload, SDN, traffic-engineering, modem-banks, max-m
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.24777v1/Figure_1_System_Model_Updated_Grid.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [radio-map, world-model, latent-dynamics, transmit-power, antenna-downti
 topic_primary: cellular-ai
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.29382v1/figs/prob_for.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

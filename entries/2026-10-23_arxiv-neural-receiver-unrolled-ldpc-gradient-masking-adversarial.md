@@ -12,6 +12,8 @@ topics: [neural-receiver, adversarial-attack, LDPC, belief-propagation, gradient
 topic_primary: cellular-security
 topics_secondary: [cellular-ai, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.30345v1/figures/figure_2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [speculative-decoding, device-server-collaboration, small-language-model
 topic_primary: compute-offloading
 topics_secondary: [on-device-inference, edge-ai-networking]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.35957v1/gsm8k_latency_seed3_sample20_temp0.0_10BW_0309.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

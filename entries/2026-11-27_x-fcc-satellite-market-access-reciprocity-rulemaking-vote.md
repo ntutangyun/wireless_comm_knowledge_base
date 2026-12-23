@@ -12,6 +12,8 @@ topics: [satellite regulation, market access, FCC, reciprocity, EU Digital Netwo
 topic_primary: ngso-regulation
 topics_secondary: []
 novelty_score: 2
+cover: "https://image.theregister.com/4094220.jpg?imageId=4094220&x=0&y=15.84&cropw=100&croph=71.67&panox=0&panoy=15.84&panow=100&panoh=71.67&width=1200&height=683"
+cover_kind: share
 ---
 
 ## Summary (EN)

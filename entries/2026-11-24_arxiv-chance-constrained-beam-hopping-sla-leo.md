@@ -12,6 +12,8 @@ topics: [LEO, beam-hopping, SLA, chance-constraint, second-order-cone, bandwidth
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.26270v1/beam_hopping_fig_plotcolors.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

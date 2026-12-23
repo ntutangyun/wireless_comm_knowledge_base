@@ -12,6 +12,8 @@ topics: [Globalstar, C-3, FCC, MSS-spectrum, direct-to-device, Amazon, MDA-Space
 topic_primary: sat-direct-device
 topics_secondary: [ngso-regulation, leo-constellations]
 novelty_score: 2
+cover: "https://www.satellitetoday.com/wp-content/uploads/2022/08/Globalstar.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

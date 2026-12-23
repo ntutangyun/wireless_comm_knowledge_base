@@ -12,6 +12,8 @@ topics: [BLE, direction-finding, AoA, CTE, NLOS, machine-learning]
 topic_primary: bt-location
 topics_secondary: [bt-le]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.19497v1/kit1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

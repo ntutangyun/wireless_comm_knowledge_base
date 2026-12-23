@@ -12,6 +12,8 @@ topics: [6GHz, standard-power, AFC, Japan, spectrum]
 topic_primary: spectrum-policy
 topics_secondary: []
 novelty_score: 3
+cover: "https://cdn.wifinowglobal.com/uploads/2026/12/Square3.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

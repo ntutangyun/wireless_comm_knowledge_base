@@ -12,6 +12,8 @@ topics: [RedCap, NR-Light, private-5G, agritech, IoT, Rel-17]
 topic_primary: redcap-iot
 topics_secondary: [5g-nr]
 novelty_score: 2
+cover: "https://www.mobileeurope.co.uk/wp-content/uploads/2026/08/Boldyn-Networks.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

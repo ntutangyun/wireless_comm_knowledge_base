@@ -12,6 +12,8 @@ topics: [WiFi, XR, VR, bitrate-adaptation, DRL, airtime-fairness, cross-layer, A
 topic_primary: ai-for-wifi
 topics_secondary: [rtwt-latency]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.24389v3/casasnovas_fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

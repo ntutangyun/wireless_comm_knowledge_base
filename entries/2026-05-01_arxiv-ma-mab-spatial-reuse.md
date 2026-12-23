@@ -11,6 +11,8 @@ topics: [802.11bn, MAPC, MAC-layer, scheduling]
 topic_primary: mapc-cosr
 topics_secondary: [ai-for-wifi]
 novelty_score: 4
+cover: "https://arxiv.org/html/2412.03076v2/agents_operation.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

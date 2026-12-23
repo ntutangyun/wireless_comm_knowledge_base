@@ -12,6 +12,8 @@ topics: [802.11be, Wi-Fi-7, enterprise-WLAN, market-data]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 2
+cover: "https://www.idc.com/wp-content/uploads/2026/09/Blog-Category_Connectivity-v4.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

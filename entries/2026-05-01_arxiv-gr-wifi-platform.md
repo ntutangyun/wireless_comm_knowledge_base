@@ -11,6 +11,8 @@ topics: [802.11ax, 802.11be, MU-MIMO, PHY-layer]
 topic_primary: mapc-cosr
 topics_secondary: []
 novelty_score: 4
+cover: "https://arxiv.org/html/2501.06176v1/figures/figGrTrx.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

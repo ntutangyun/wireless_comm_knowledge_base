@@ -12,6 +12,8 @@ topics: [orbital computing, LLM serving, LEO constellation, simulation, KV cache
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.35599v1/Figures/network_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [6G, field-trial, upper-6GHz, pre-standard, Ericsson, Telia, Sweden, Nor
 topic_primary: 6g-vision
 topics_secondary: [cellular-spectrum]
 novelty_score: 3
+cover: "https://assets.telecomtv.com/assets/telecomtv/1920x1080-ttv-website-thumbnail-14435.jpg?w=1200"
+cover_kind: share
 ---
 
 ## Summary (EN)

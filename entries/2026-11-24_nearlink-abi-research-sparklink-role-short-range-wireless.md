@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, SLB, SLE, market-analysis, ecosystem, chipsets]
 topic_primary: nearlink-sle
 topics_secondary: [nearlink-slb]
 novelty_score: 2
+cover: "https://go.abiresearch.com/hubfs/185153613241/applicationoctet-stream-Aug-28-2026-01-21-45-8842-PM.jpeg"
+cover_kind: share
 ---
 
 ## Summary (EN)

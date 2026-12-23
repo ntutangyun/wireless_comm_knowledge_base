@@ -12,6 +12,8 @@ topics: [Wi-Fi 8, 5G CPE, fixed wireless access, Broadcom BCM6719, UNISOC V620, 
 topic_primary: wifi8-uhr
 topics_secondary: [5g-nr]
 novelty_score: 2
+cover: "https://omo-oss-image1.thefastimg.com/portal-saas/pg2024071616375143688/cms/image/64e9fe16-65c3-4f32-900e-9e9b10f18a81.png?vf=B7gH3s"
+cover_kind: share
 ---
 
 ## Summary (EN)

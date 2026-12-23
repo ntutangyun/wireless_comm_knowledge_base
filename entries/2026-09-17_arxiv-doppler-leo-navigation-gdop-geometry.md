@@ -12,6 +12,8 @@ topics: [Doppler-positioning, GDOP, LEO-navigation, GNSS-alternative]
 topic_primary: leo-constellations
 topics_secondary: [ngso-regulation]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.11296v1/figures/varalt_cz_scatter.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

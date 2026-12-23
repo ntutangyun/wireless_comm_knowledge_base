@@ -12,6 +12,8 @@ topics: [Loft-Orbital, Marlan-Space, Orbitworks, Altair, Mistral-AI, BlackSky, e
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://www.satellitetoday.com/wp-content/uploads/2026/09/Altair-Satellites-in-build-in-cleanroom-1024x683-1.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

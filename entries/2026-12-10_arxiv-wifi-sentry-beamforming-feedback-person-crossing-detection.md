@@ -12,6 +12,8 @@ topics: [802.11ax, Wi-Fi-sensing, beamforming-feedback, CSI]
 topic_primary: sensing-csi
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.14048v1/trial-signals.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

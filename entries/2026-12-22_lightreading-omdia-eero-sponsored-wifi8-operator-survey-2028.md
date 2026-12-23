@@ -12,6 +12,8 @@ topics: [Wi-Fi 8, operator survey, Omdia, whole-home coverage, deployment timeli
 topic_primary: wifi8-uhr
 topics_secondary: [wifi7-deployment]
 novelty_score: 2
+cover: "https://eu-images.contentstack.com/v3/assets/blt23eb5bbc4124baa6/blt01f5d1b6311f8fda/69160961b9583d5f23b8e212/wifi_logo_and_words_on_dark_background.jpg?disable=upscale&width=1200&height=630&fit=crop"
+cover_kind: share
 ---
 
 ## Summary (EN)

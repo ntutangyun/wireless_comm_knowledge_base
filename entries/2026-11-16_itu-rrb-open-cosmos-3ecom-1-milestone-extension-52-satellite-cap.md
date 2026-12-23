@@ -12,6 +12,8 @@ topics: [ITU, Radio-Regulations-Board, NGSO, milestone, Open-Cosmos, Liechtenste
 topic_primary: ngso-regulation
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://newspaceeconomy.ca/wp-content/uploads/2026/11/a65927df-926a-4e46-8226-545aa692886d.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

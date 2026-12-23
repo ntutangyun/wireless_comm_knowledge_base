@@ -12,6 +12,8 @@ topics: [UWB, concurrent transmissions, DL-TDoA, 802.15.4z, STS, channel impulse
 topic_primary: uwb-ranging
 topics_secondary: [uwb-security]
 novelty_score: 4
+cover: "https://arxiv.org/html/2611.09619v1/fp_detection_v8_smaller.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

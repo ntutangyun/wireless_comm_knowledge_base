@@ -11,6 +11,8 @@ topics: [O-RAN, jamming, network-slicing, URLLC, RIC-xApp]
 topic_primary: cellular-security
 topics_secondary: [open-ran, network-slicing]
 novelty_score: 2
+cover: "https://arxiv.org/html/2605.30622v1/figs/Fig1_revised.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

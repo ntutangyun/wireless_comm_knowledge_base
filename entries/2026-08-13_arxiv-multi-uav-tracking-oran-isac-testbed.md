@@ -12,6 +12,8 @@ topics: [ISAC, O-RAN, UAV, SRS, passive-radar, xApp]
 topic_primary: open-ran
 topics_secondary: [6g-vision]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.10784v1/sapient_feed_mt.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

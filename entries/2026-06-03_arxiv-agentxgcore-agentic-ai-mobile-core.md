@@ -12,6 +12,8 @@ topics: [agentic-AI, mobile-core, 5G-core, LLM-agents, MCP, ReAct, network-autom
 topic_primary: cellular-ai
 topics_secondary: [network-slicing, mec]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.00417v1/figuras/evolution_ia_3gpp.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

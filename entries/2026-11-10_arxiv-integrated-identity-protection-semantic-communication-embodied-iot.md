@@ -12,6 +12,8 @@ topics: [semantic-communication, task-oriented-communication, physical-layer-aut
 topic_primary: task-oriented-communication
 topics_secondary: [edge-ai-networking]
 novelty_score: 2
+cover: "https://arxiv.org/html/2611.06788v2/fig1_feature.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

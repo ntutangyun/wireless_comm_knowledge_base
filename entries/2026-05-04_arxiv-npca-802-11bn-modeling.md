@@ -11,6 +11,8 @@ topics: [802.11bn, MAC-layer, scheduling]
 topic_primary: mapc-cosr
 topics_secondary: []
 novelty_score: 4
+cover: "https://arxiv.org/html/2504.15774v2/Fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [UWB, anchor self-calibration, two-way ranging, dataset, NLOS, DW1000, i
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.11579v1/fig_views_b_mobile_assisted.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

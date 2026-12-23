@@ -12,6 +12,8 @@ topics: [LEO, NTN, channel-model, delay-Doppler, K-factor, TR-38.811, QuaDRiGa, 
 topic_primary: ntn
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.02350v1/fig/f1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

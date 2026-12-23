@@ -12,6 +12,8 @@ topics: [802.11be, products, URWB, outdoor]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 1
+cover: "https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/0/9/4/9/4/5/shutterstock_1367707322-d57d4629923db881.jpg?func=bound&height=1200&org_if_sml=1&q=85&width=1200"
+cover_kind: share
 ---
 
 ## Summary (EN)

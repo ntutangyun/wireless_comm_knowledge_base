@@ -12,6 +12,8 @@ topics: [5G, MEC, edge computing, CDN, web cache, multicast, MBS, non-3GPP acces
 topic_primary: mec
 topics_secondary: [5g-nr, ntn]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.41159v1/figures/5g-edge-computing-1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

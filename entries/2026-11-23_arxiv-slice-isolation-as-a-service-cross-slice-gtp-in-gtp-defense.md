@@ -12,6 +12,8 @@ topics: [network-slicing, UPF, GTP-in-GTP, cross-slice-attack, MINLP, Free5GC, C
 topic_primary: cellular-security
 topics_secondary: [network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.23826v1/Methodology.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

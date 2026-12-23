@@ -12,6 +12,8 @@ topics: [Wi-Fi sensing, CSI, 802.11, passive transponder, RF fingerprinting, ESP
 topic_primary: sensing-csi
 topics_secondary: [ai-for-wifi]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.01254v1/OV1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

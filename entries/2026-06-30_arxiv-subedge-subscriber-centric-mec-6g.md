@@ -12,6 +12,8 @@ topics: [6G, MEC, edge-AI, mobility, container-migration, network-slicing]
 topic_primary: mec
 topics_secondary: [6g-vision, cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.30554v1/subedge_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

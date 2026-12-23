@@ -12,6 +12,8 @@ topics: [ISAC, 3GPP, Release-19, Release-20, TR-38.765, TS-23.137, SenF, NsAP, U
 topic_primary: 6g-vision
 topics_secondary: [5g-nr, cellular-ai]
 novelty_score: 4
+cover: "https://arxiv.org/html/2610.22995v1/figures/isac_uav_concept_crop.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

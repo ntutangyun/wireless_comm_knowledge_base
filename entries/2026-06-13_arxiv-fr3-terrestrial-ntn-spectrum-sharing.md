@@ -12,6 +12,8 @@ topics: [6G, FR3, upper-midband, spectrum-sharing, NTN, ray-tracing, RFI]
 topic_primary: cellular-spectrum
 topics_secondary: [6g-vision, ntn]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.13511v1/ray_type_cbar.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

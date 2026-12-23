@@ -12,6 +12,8 @@ topics: [Starlink, LEO, weather, telemetry, measurement, reliability]
 topic_primary: starlink
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.01724v1/Figure_3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

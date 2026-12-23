@@ -12,6 +12,8 @@ topics: [generative-AI, diffusion-model, DDIM, solar-energy-harvesting, onboard-
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.01062v1/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [satellite interference, NGSO, GSO, EPFD, W3H taxonomy, avoidance, detec
 topic_primary: ngso-regulation
 topics_secondary: [sat-ai, ntn]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.09499v1/Survey_Structure.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

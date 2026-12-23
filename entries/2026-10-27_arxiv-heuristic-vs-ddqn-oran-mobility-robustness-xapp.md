@@ -12,6 +12,8 @@ topics: [O-RAN, handover, mobility-robustness, xApp, Event-A3, DDQN, NSGA-II, CR
 topic_primary: open-ran
 topics_secondary: [cellular-ai, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.32257v1/figures/osm_basemap_gnb_ue_initial_locations.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

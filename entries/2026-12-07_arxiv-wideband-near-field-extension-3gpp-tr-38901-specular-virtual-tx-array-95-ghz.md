@@ -12,6 +12,8 @@ topics: [TR 38.901, near-field, spherical wave, wavefront curvature, specular re
 topic_primary: 6g-vision
 topics_secondary: [cellular-massive-mimo]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.05750v1/ETSI_TAP/Fig01_ImagePrinciple.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

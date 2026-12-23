@@ -12,6 +12,8 @@ topics: [telecom-LLM, RAG, embedding, reranker, instruction-tuning, 3GPP, open-s
 topic_primary: cellular-ai
 topics_secondary: [6g-vision, open-ran]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.15436v1/figure/Embedding_performance.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

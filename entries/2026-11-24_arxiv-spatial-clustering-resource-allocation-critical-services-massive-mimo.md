@@ -12,6 +12,8 @@ topics: [massive-MIMO, user-clustering, pilot-contamination, critical-services, 
 topic_primary: cellular-massive-mimo
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2611.27832v1/SystemModel.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

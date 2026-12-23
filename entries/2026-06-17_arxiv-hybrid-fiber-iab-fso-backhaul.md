@@ -12,6 +12,8 @@ topics: [5G-NR, 6G, IAB, backhaul, FSO, fiber-placement, energy-efficiency, mobi
 topic_primary: 5g-nr
 topics_secondary: [6g-vision]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.18017v1/single_heatmap_load_3_2_drop_000.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

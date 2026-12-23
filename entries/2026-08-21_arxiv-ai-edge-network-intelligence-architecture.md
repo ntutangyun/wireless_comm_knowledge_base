@@ -12,6 +12,8 @@ topics: [O-RAN, ETSI-MEC, 3GPP-Edge-App, network-intelligence, reference-archite
 topic_primary: open-ran
 topics_secondary: [mec]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.09640v1/intelligence_plane.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

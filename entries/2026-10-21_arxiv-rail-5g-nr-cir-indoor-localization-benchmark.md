@@ -12,6 +12,8 @@ topics: [5G-NR, positioning, SRS, CIR, channel-charting, fingerprinting, TDoA, d
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.25201v1/fig/environment.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

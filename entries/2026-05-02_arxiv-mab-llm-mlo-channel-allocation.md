@@ -11,6 +11,8 @@ topics: [802.11be, MLO, scheduling, agentic-AI]
 topic_primary: mlo
 topics_secondary: [agentic-wifi, ai-for-wifi]
 novelty_score: 2
+cover: "https://arxiv.org/html/2506.04594v1/Scen_3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

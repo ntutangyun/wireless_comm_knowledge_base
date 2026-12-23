@@ -12,6 +12,8 @@ topics: [resource-allocation, dimensioning, capacity-planning, attenuation, Mont
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.02124v1/rb_distribution_mean_m0p5_corr_0p05.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

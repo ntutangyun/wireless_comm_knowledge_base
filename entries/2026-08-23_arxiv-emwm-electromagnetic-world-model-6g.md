@@ -12,6 +12,8 @@ topics: [world-model, channel-prediction, environment-reconstruction, digital-tw
 topic_primary: 6g-vision
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.17769v1/fig0.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

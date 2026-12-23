@@ -12,6 +12,8 @@ topics: [O-RAN, survey, RAN-data, telemetry, xApp, rApp, dApp, agentic-AI, E2, O
 topic_primary: open-ran
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.34262v1/Figures/section_4.drawio.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

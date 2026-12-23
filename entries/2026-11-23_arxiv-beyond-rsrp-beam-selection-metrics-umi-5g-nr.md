@@ -12,6 +12,8 @@ topics: [beam-management, RSRP, RSRQ, SINR, SLNR, UMi, Sionna, codebook, 5G-NR]
 topic_primary: 5g-nr
 topics_secondary: [cellular-massive-mimo]
 novelty_score: 2
+cover: "https://arxiv.org/html/2611.23552v1/3D_UE_topology.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

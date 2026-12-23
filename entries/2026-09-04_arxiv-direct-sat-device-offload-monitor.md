@@ -12,6 +12,8 @@ topics: [direct-to-device, task-offloading, Doppler-compensation, dueling-double
 topic_primary: sat-direct-device
 topics_secondary: [sat-ai]
 novelty_score: 4
+cover: "https://arxiv.org/html/2609.02955v1/Fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

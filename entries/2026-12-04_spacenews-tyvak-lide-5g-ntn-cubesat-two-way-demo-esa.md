@@ -12,6 +12,8 @@ topics: [5G NTN, 3GPP Release 17, CubeSat, ESA, LIDE, TDD, TIDE, gNB]
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://spacenews.com/wp-content/uploads/2026/12/TOLM-Logo-Vertical_Color-square.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

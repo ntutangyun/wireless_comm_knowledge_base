@@ -12,6 +12,8 @@ topics: [BLE, RSSI, fingerprinting, indoor-localization, asset-tracking, multila
 topic_primary: bt-location
 topics_secondary: [bt-le]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.22680v1/shop_floor.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

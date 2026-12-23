@@ -12,6 +12,8 @@ topics: [Starlink, downlink-signal-analysis, convolutional-code, CRC, quasi-cycl
 topic_primary: starlink
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.29387v2/record_overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

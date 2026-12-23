@@ -12,6 +12,8 @@ topics: [Starlink, PNT, pseudorange, time of arrival, Ku-band, fused LEO GNSS, p
 topic_primary: starlink
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.13655v1/allocation.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

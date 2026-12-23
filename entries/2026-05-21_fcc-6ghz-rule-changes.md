@@ -11,6 +11,8 @@ topics: [6-GHz, AFC, LPI, spectrum]
 topic_primary: spectrum-policy
 topics_secondary: [wifi7-deployment]
 novelty_score: 2
+cover: "https://cdn.wifinowglobal.com/uploads/2026/05/Screenshot-2026-05-12-at-09.41.35.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [stochastic geometry, Cox process, Walker constellation, orbital planes,
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.11793v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

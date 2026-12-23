@@ -11,6 +11,8 @@ topics: [agentic-AI, generative-AI, MAC-layer, scheduling]
 topic_primary: ai-for-wifi
 topics_secondary: [agentic-wifi]
 novelty_score: 4
+cover: "https://arxiv.org/html/2602.13210v1/Motivation-v5.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

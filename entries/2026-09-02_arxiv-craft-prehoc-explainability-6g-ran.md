@@ -12,6 +12,8 @@ topics: [AI-RAN, small-language-models, explainability, GRPO, LoRA, cold-start, 
 topic_primary: cellular-ai
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.00590v1/Figures/qwen4b_craft_grpo_acc_f1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

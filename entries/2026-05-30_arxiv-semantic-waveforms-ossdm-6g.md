@@ -12,6 +12,8 @@ topic_primary: 6g-vision
 topics_secondary: [cellular-ai]
 technology: cellular
 novelty_score: 3
+cover: "https://arxiv.org/html/2602.13316v1/figures/SystemModel.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

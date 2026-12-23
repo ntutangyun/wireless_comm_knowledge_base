@@ -12,6 +12,8 @@ topics: [Wi-Fi HaLow, 802.11ah, sub-GHz, Japan, 850 MHz, 920 MHz, regulatory cer
 topic_primary: amp-iot
 topics_secondary: [spectrum-policy, energy-power-save]
 novelty_score: 2
+cover: "https://businessnetwork.jp/wp-content/uploads/2026/11/261118_morse_01.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

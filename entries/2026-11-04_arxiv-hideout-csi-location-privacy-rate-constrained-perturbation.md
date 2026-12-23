@@ -12,6 +12,8 @@ topics: [CSI-feedback, location-privacy, adversarial-perturbation, MRT-beamformi
 topic_primary: cellular-security
 topics_secondary: [5g-nr, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.00088v1/clean_csi_bbox_kuleuven_cnn.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

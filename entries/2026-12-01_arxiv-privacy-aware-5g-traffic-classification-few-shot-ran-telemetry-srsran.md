@@ -12,6 +12,8 @@ topics: [traffic-classification, RAN-telemetry, srsRAN, Open5GS, few-shot, zero-
 topic_primary: cellular-ai
 topics_secondary: [open-ran, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.34947v1/figs/5g_arch.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

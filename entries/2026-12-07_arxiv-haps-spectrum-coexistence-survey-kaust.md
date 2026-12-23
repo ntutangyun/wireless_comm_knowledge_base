@@ -12,6 +12,8 @@ topics: [HAPS, spectrum coexistence, survey, NTN, epfd, feeder link, HIBS, ITU-R
 topic_primary: ntn
 topics_secondary: [ngso-regulation]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.02750v1/figL_sepdist.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

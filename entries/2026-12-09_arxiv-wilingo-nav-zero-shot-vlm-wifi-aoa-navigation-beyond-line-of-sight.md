@@ -12,6 +12,8 @@ topics: [Wi-Fi sensing, CSI, angle of arrival, SpotFi, robot navigation, vision-
 topic_primary: sensing-csi
 topics_secondary: []
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.09771v1/fig2_method.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

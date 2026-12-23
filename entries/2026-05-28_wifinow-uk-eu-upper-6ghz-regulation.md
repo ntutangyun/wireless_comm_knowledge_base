@@ -12,6 +12,8 @@ topics: [6GHz, spectrum-policy, AFC, Ofcom, RSPG, IMT, Wi-Fi-7]
 topic_primary: spectrum-policy
 topics_secondary: [wifi7-deployment]
 novelty_score: 1
+cover: "https://cdn.wifinowglobal.com/uploads/2026/05/Screenshot-2026-05-26-at-21.19.28.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

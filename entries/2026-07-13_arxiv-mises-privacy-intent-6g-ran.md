@@ -12,6 +12,8 @@ topics: [6G, intent-based-networking, O-RAN, privacy, O1-interface]
 topic_primary: cellular-security
 topics_secondary: [cellular-ai, open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2607.08809v2/figures/phase2_sweep_v3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

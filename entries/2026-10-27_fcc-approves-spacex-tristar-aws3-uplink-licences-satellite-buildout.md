@@ -12,6 +12,8 @@ topics: [AWS-3, 1695-1710-MHz, uplink-only, FCC, licence-transfer, build-out-con
 topic_primary: ngso-regulation
 topics_secondary: [sat-direct-device, starlink]
 novelty_score: 2
+cover: "https://cdn.teslanorth.com/wp-content/uploads/2026/10/spacex-low-band-spectrum-1200x675.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

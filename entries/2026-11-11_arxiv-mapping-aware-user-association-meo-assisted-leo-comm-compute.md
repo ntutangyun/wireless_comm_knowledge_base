@@ -12,6 +12,8 @@ topics: [LEO, MEO, user association, satellite edge computing, communication-com
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.11208v1/fig_system.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

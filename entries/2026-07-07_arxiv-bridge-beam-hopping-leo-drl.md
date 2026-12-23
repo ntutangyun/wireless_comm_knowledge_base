@@ -12,6 +12,8 @@ topics: [LEO, beam-hopping, DRL, digital-twin, QoS, adversarial-robustness]
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.03859v1/sce_1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

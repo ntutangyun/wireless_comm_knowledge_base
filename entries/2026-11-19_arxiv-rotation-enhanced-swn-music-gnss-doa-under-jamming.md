@@ -12,6 +12,8 @@ topics: [GNSS, DOA estimation, MUSIC, jamming, spoofing detection, antenna array
 topic_primary: sat-ai
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.22574v1/fig1_DIP.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

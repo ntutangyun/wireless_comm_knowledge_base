@@ -12,6 +12,8 @@ topics: [O-RAN, anomaly detection, root cause analysis, LLM, time-series foundat
 topic_primary: open-ran
 topics_secondary: [cellular-ai]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.20180v1/images/motivation_results/motivation_results.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

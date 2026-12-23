@@ -12,6 +12,8 @@ topics: [Wi-Fi-router, NPU, Docker, Home-Assistant, Frigate, tri-core-architectu
 topic_primary: home-edge-ai
 topics_secondary: []
 novelty_score: 2
+cover: "https://press.asus.com/assets/w_1200,h_630/9362e07c-2159-4a71-b388-886d4513e075/ROG_GT_BE_19000AI_2400x2400_7.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

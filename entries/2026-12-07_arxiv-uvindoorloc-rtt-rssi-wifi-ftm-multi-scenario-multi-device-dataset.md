@@ -12,6 +12,8 @@ topics: [Wi-Fi FTM, 802.11mc, round trip time, RTT, RSSI, indoor localization, f
 topic_primary: ftm-ranging
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.00110v1/RTT.drawio.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

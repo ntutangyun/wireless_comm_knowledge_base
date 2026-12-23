@@ -12,6 +12,8 @@ topics: [stochastic-geometry, binomial-point-process, shadowed-Rician, serial-tr
 topic_primary: leo-constellations
 topics_secondary: [ntn]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.31373v1/figure1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

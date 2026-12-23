@@ -12,6 +12,8 @@ topics: [UWB, CCC, Digital-Key, digital-key, BLE, NFC, secure-ranging, interoper
 topic_primary: uwb-fi-ra
 topics_secondary: [uwb-ranging]
 novelty_score: 2
+cover: "https://carconnectivity.org/wp-content/uploads/2026/06/CCC-Update-Tile-Assets-1024x576.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

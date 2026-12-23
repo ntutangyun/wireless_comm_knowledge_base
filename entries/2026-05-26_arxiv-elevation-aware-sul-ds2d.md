@@ -12,6 +12,8 @@ technology: satellite
 topic_primary: sat-direct-device
 topics_secondary: [ntn, leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2602.19427v1/fig_elev_vs_snr.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

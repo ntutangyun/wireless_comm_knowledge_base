@@ -11,6 +11,8 @@ topics: [random-access, slotted-ALOHA, reinforcement-learning, MAC-layer, distri
 topic_primary: ai-for-wifi
 topics_secondary: []
 novelty_score: 1
+cover: "https://arxiv.org/html/2606.00266v1/svi_hist2d_vertical.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

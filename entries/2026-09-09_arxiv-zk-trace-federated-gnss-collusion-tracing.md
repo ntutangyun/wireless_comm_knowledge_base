@@ -12,6 +12,8 @@ topics: [GNSS-interference-monitoring, federated-learning, model-watermarking, t
 topic_primary: sat-ai
 topics_secondary: [ngso-regulation]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.08763v1/zktrace_overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

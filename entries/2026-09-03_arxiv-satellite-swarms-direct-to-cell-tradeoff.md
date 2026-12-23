@@ -12,6 +12,8 @@ topics: [direct-to-cell, satellite-swarm, distributed-antenna, sum-rate, beamfor
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.01380v1/figures/antsubok.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

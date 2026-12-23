@@ -12,6 +12,8 @@ topics: [Bluetooth-6.0, channel-sounding, ranging, angle-estimation, positioning
 topic_primary: bt-channel-sounding
 topics_secondary: [bt-location]
 novelty_score: 2
+cover: "https://ml-eu.globenewswire.com/media/effcbef3-2259-4e94-8096-2f5d747300c0/small/mic-logo-4c-png.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

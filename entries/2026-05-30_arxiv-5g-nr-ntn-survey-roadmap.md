@@ -12,6 +12,8 @@ topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 technology: satellite
 novelty_score: 3
+cover: "https://arxiv.org/html/2601.04882v2/Images/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

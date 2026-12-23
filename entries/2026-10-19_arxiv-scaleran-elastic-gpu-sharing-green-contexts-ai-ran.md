@@ -12,6 +12,8 @@ topics: [AI-RAN, GPU-sharing, Green-Contexts, LDPC, NVIDIA-Aerial, cuPHY, O-Clou
 topic_primary: open-ran
 topics_secondary: [cellular-ai, mec]
 novelty_score: 4
+cover: "https://arxiv.org/html/2610.23072v1/Figures/LDPC.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

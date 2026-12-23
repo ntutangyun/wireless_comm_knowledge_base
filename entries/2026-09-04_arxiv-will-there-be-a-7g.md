@@ -12,6 +12,8 @@ topics: [7G, post-6G, standardization, readiness-framework, spectrum-governance,
 topic_primary: 6g-vision
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2609.01877v1/6g_7g_timeline1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

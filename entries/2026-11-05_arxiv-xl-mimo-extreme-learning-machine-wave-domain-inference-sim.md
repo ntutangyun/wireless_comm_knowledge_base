@@ -12,6 +12,8 @@ topics: [extreme-learning-machine, stacked-intelligent-metasurface, XL-MIMO, wav
 topic_primary: over-the-air-computation
 topics_secondary: [task-oriented-communication]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.35469v1/NL_ELM_Journal_system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

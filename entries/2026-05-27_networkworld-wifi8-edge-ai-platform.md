@@ -12,6 +12,8 @@ topics: [802.11bn, Wi-Fi-8, NPCA, SMD-roaming, OFDMA, WPA3, edge-AI]
 topic_primary: wifi8-uhr
 topics_secondary: [wifi-for-ai, ai-for-wifi, roaming-mobility, security-privacy]
 novelty_score: 1
+cover: "https://www.networkworld.com/wp-content/uploads/2026/05/4170841-0-68251700-1778690558-shutterstock_482236276.jpg?quality=50&strip=all&w=1024"
+cover_kind: share
 ---
 
 ## Summary (EN)

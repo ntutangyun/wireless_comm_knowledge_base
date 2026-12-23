@@ -11,6 +11,8 @@ topics: [O-RAN, reinforcement-learning, scheduling, industrial-5G]
 topic_primary: cellular-ai
 topics_secondary: [open-ran, network-slicing]
 novelty_score: 2
+cover: "https://arxiv.org/html/2605.30630v1/Architecture_fig.PNG"
+cover_kind: figure
 ---
 
 ## Summary (EN)

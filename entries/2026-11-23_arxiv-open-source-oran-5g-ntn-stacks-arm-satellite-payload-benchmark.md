@@ -12,6 +12,8 @@ topics: [NTN, regenerative-payload, O-RAN, near-RT-RIC, OpenAirInterface, srsRAN
 topic_primary: leo-constellations
 topics_secondary: [sat-direct-device]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.25206v1/oran_ntn_testbed.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

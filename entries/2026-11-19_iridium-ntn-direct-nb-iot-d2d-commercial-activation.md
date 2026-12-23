@@ -12,6 +12,8 @@ topics: [Iridium-NTN-Direct, NB-IoT, 3GPP-NTN, L-band, direct-to-device, nRF9151
 topic_primary: sat-iot
 topics_secondary: [sat-direct-device]
 novelty_score: 3
+cover: "https://mmx.prnewswire.com/media/MS941942/IRIDIUM-Logo.jpg?id=OA3083386&p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

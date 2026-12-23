@@ -12,6 +12,8 @@ topics: [direct-to-cell, Doppler, handover, LTE, Starlink, radio-link-failure]
 topic_primary: sat-direct-device
 topics_secondary: [starlink]
 novelty_score: 4
+cover: "https://arxiv.org/html/2611.11065v1/figs/ntnTwoCellOffset_20261014_125847_fig3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

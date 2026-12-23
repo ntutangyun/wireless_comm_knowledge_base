@@ -12,6 +12,8 @@ topics: [token-communication, task-oriented-communication, split-inference, queu
 topic_primary: task-oriented-communication
 topics_secondary: [compute-offloading, edge-ai-networking]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.16730v1/Visio-system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

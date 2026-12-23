@@ -12,6 +12,8 @@ topics: [LEO, leader-follower cluster, stochastic geometry, beam steering, propo
 topic_primary: leo-constellations
 topics_secondary: [ntn]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.18052v1/figures/RundongLi.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

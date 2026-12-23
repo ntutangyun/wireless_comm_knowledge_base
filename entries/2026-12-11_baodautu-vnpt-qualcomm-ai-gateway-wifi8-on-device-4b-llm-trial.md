@@ -12,6 +12,8 @@ topics: [Wi-Fi-8, gateway, XGS-PON, edge-AI, Qualcomm]
 topic_primary: wifi8-uhr
 topics_secondary: [wifi-for-ai]
 novelty_score: 3
+cover: "https://media.baodautu.vn/thumb_x470x250/Images/huutuan/2026/11/19/vnpt-va-qualcomm-ra-mat-vnpt-ai-gateway-wi-fi-81795060131.jpeg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [AST-SpaceMobile, direct-to-device, BlueBird, Block-2, digital-cells, ga
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://s.yimg.com/lo/mysterio/api/b9dd15bbe4f45b711da528a9fe2d516a59e5c3c337dd45364b33fd3fb213ef86/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fbusiness-wire.com%2Fea89d0591022779631a6bdb04ea67150"
+cover_kind: share
 ---
 
 ## Summary (EN)

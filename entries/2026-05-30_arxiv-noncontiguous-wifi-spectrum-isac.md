@@ -12,6 +12,8 @@ topic_primary: sensing-csi
 topics_secondary: [mmwave-bq]
 technology: wifi
 novelty_score: 3
+cover: "https://arxiv.org/html/2602.18086v2/jekni1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

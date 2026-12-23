@@ -12,6 +12,8 @@ topics: [WPA3, SAE, 802.11r, fast-transition, GCMP-256, SAE-EXT-KEY, hostapd, Op
 topic_primary: security-privacy
 topics_secondary: [roaming-mobility]
 novelty_score: 2
+cover: "https://forum.openwrt.org/uploads/default/original/3X/2/9/2965b316403db302c535cae40139e8c49bbad6e3.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -11,6 +11,8 @@ topics: [WiFi-6E, 6GHz, high-density, measurement, band-steering]
 topic_primary: wifi7-deployment
 topics_secondary: [spectrum-policy, rtwt-latency]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.16008v1/ND_stadium_target_compressed.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

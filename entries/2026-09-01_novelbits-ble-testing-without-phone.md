@@ -12,6 +12,8 @@ topics: [BLE, testing, AT-commands, BleuIO, GATT, advertising-data, data-length-
 topic_primary: bt-le
 topics_secondary: []
 novelty_score: 2
+cover: "https://storage.ghost.io/c/86/70/8670d5a8-12b7-448c-b3db-a85bc1fcdea7/content/images/size/w1200/2026/08/featured-image-8.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

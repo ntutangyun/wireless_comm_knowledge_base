@@ -12,6 +12,8 @@ topics: [cognitive satellite-terrestrial network, GEO, mmWave, beamforming, GNN,
 topic_primary: sat-ai
 topics_secondary: [ngso-regulation]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.00748v1/graphconstruct.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

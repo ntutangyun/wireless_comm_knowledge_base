@@ -12,6 +12,8 @@ topics: [WiFi-sensing, CSI, object detection, WiFire, WiFireNet, 802.11a]
 topic_primary: sensing-csi
 topics_secondary: [ai-for-wifi]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.18736v1/images/overview_layout.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [network-slicing, offline-RL, multi-agent-RL, conservative-Q-learning, e
 topic_primary: network-slicing
 topics_secondary: [cellular-ai, mec]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.13982v1/Eldee2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

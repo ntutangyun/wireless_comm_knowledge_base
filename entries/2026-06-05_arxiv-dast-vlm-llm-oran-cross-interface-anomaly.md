@@ -12,6 +12,8 @@ topics: [O-RAN, anomaly-detection, LLM, VLM, security, zero-shot]
 topic_primary: open-ran
 topics_secondary: [cellular-security, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.06261v2/agents_zero_shot_v6.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

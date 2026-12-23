@@ -12,6 +12,8 @@ topics: [jamming-detection, O-RAN, E2-interface, xApp, rApp, Near-RT-RIC, Non-RT
 topic_primary: cellular-security
 topics_secondary: [open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.20816v1/heatmap_single.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

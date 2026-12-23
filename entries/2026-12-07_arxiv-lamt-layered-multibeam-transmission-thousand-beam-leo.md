@@ -12,6 +12,8 @@ topics: [LEO, multibeam, precoding, zero-forcing, DFT codebook, statistical CSI,
 topic_primary: leo-constellations
 topics_secondary: [ntn]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.04805v1/lamt_system_overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [MEC, edge-AI, LLM-inference, speculative-decoding, resource-allocation]
 topic_primary: mec
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.05926v2/comparision.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

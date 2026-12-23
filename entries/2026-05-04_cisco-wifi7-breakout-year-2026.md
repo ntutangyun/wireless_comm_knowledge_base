@@ -11,6 +11,8 @@ topics: [802.11be, MLO, OFDMA, products]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 3
+cover: "https://rcrwireless.com/wp-content/uploads/2026/01/181197265_m.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

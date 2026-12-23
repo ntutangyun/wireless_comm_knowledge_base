@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, NearLink-audio, earbuds, Edifier, L2HC, Bluetooth,
 topic_primary: nearlink-sle
 topics_secondary: [nearlink-slb]
 novelty_score: 2
+cover: "https://n.sinaimg.cn/default/feedbackpics/transform/116/w550h366/20180418/fw0w-fzihnep5208648.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

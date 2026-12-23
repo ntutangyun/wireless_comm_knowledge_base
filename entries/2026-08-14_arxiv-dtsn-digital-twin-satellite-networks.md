@@ -12,6 +12,8 @@ topics: [digital-twin, LEO, constellation-operations, ISAC, SDN, O-RAN, resilien
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.12865v1/DTSN_Arch.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

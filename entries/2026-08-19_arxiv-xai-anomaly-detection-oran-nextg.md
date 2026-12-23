@@ -12,6 +12,8 @@ topics: [O-RAN, anomaly-detection, explainable-AI, SHAP, LIME, KPM, xApp, FlexRI
 topic_primary: cellular-security
 topics_secondary: [open-ran, cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.14826v1/Figures/SysMod_AnomalyDetect.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [BLE, Channel-Sounding, ranging, IMU, machine-learning, orientation-erro
 topic_primary: bt-channel-sounding
 topics_secondary: [bt-le]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.00650v1/pipeline.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

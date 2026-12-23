@@ -12,6 +12,8 @@ topics: [Bluetooth stack, BlueSDK, OpenSynergy, PerfektBlue, automotive infotain
 topic_primary: bt-security
 topics_secondary: []
 novelty_score: 2
+cover: "https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/0/4/6/1/0/hp_ausschnitt-d48def5cc56a6778.jpg?func=bound&height=1200&org_if_sml=1&q=85&width=1200"
+cover_kind: share
 ---
 
 ## Summary (EN)

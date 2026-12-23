@@ -12,6 +12,8 @@ topics: [802.11w, PMF, deauthentication, WPA3, security, MAC-layer]
 topic_primary: security-privacy
 topics_secondary: []
 novelty_score: 1
+cover: "https://arxiv.org/html/2602.23513v1/images/network-topology.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -11,6 +11,8 @@ topics: [Wi-Fi 7, chipset, Apple, products]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 1
+cover: "https://cdn.wifinowglobal.com/uploads/2025/09/Screenshot-2025-09-10-at-18.24.42.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

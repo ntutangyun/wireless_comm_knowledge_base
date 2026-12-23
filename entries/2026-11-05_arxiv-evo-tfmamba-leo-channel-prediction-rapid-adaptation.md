@@ -12,6 +12,8 @@ topics: [LEO, channel-prediction, CSI, Mamba, meta-learning, channel-aging, TR-3
 topic_primary: leo-constellations
 topics_secondary: [sat-ai, ntn]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.04224v1/scenario0424.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [O-RAN, Near-RT-RIC, xApp, network-slicing, reinforcement-learning, beha
 topic_primary: open-ran
 topics_secondary: [cellular-ai, network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.22269v1/Dig.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

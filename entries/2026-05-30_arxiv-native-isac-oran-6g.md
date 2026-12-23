@@ -12,6 +12,8 @@ topic_primary: open-ran
 topics_secondary: [6g-vision]
 technology: cellular
 novelty_score: 4
+cover: "https://arxiv.org/html/2603.03607v1/fig_fd_beam_coordination.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

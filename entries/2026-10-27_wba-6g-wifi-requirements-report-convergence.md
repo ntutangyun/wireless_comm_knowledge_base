@@ -12,6 +12,8 @@ topics: [6G, Wi-Fi 6G convergence, WBA, IMT-2030, network selection, traffic ste
 topic_primary: roaming-mobility
 topics_secondary: [ai-for-wifi, spectrum-policy]
 novelty_score: 3
+cover: "https://wballiance.com/wp-content/uploads/2022/09/WBA_Yoast-Social-Cards_1200x630px_WBA.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

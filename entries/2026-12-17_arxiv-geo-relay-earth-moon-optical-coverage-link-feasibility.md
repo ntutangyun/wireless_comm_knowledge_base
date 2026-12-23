@@ -12,6 +12,8 @@ topics: [GEO relay, free-space optical, Earth-Moon link, link budget, atmospheri
 topic_primary: ntn
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.23336v1/ImgPaper/SchemaSat.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

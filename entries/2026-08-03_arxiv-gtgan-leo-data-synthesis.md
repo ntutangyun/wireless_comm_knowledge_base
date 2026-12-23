@@ -12,6 +12,8 @@ topics: [LEO, GAN, dataset, measurement, generative-AI]
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.24790v1/image/GT-GAN_images/gtgan_regular_5.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

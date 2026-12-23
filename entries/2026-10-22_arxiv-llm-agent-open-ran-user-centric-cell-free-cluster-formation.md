@@ -12,6 +12,8 @@ topics: [Open-RAN, rApp, Non-RT-RIC, O1, user-centric, cell-free, massive-MIMO, 
 topic_primary: open-ran
 topics_secondary: [cellular-massive-mimo, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.28860v1/Creep2026.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

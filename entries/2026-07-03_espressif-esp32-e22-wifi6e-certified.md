@@ -12,6 +12,8 @@ topics: [Wi-Fi-6E, 6GHz, IoT, products, Linux]
 topic_primary: wifi7-deployment
 topics_secondary: [spectrum-policy]
 novelty_score: 2
+cover: "https://www.espressif.com/sites/default/files/share.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

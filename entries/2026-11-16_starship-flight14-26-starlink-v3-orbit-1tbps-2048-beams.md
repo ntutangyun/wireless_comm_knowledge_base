@@ -12,6 +12,8 @@ topics: [Starlink, Starship, V3, LEO, constellation-deployment, beamforming]
 topic_primary: starlink
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://assets.telecomtv.com/assets/telecomtv/spacex-starship-launch-23219.jpg?w=1200"
+cover_kind: share
 ---
 
 ## Summary (EN)

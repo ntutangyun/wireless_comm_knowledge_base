@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, 星闪, OpenHarmony, open-source, SLE, SLB, iSLA]
 topic_primary: nearlink-slb
 topics_secondary: [nearlink-sle, nearlink-automotive]
 novelty_score: 3
+cover: "https://pbxscience.com/wp-content/uploads/2023/09/z230906nearlink11.webp"
+cover_kind: share
 ---
 
 ## Summary (EN)

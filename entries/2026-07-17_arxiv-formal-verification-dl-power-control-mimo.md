@@ -11,6 +11,8 @@ topics: [massive-MIMO, deep-learning, formal-verification, power-control]
 topic_primary: cellular-massive-mimo
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2607.14500v1/line1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

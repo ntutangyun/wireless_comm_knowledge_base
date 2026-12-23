@@ -12,6 +12,8 @@ topics: [O-RAN, network-slicing, advanced-sleep-mode, energy-efficiency, DRL, PP
 topic_primary: network-slicing
 topics_secondary: [open-ran, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.14800v2/System_figure.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

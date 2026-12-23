@@ -12,6 +12,8 @@ topics: [CDR, signaling-overload, diffusion-model, threshold-calibration, operat
 topic_primary: cellular-ai
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.04526v1/Fig_Cell_Heatmaps.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

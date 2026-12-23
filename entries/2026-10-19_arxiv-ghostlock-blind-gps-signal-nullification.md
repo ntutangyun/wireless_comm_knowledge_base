@@ -12,6 +12,8 @@ topics: [GPS, GNSS-security, signal-nullification, blind-adaptive-filter, CNN, S
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.20831v1/Images/Intro1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [over-the-air-computation, integrated-communication-and-computing, IQ-mu
 topic_primary: over-the-air-computation
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.13453v2/fig_1a.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

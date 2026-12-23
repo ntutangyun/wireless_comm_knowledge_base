@@ -12,6 +12,8 @@ topics: [multi-orbit, LEO-MEO-GEO, handover-management, power-allocation, MARL, 
 topic_primary: sat-ai
 topics_secondary: [leo-constellations, sat-direct-device]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.14335v1/figures/system.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [intent-communication, device-network-agents, 3GPP-SA2, structured-inten
 topic_primary: edge-ai-networking
 topics_secondary: [edge-orchestration]
 novelty_score: 2
+cover: "https://www.oppo.com/content/dam/oppo_com/cn/mkt/newsroom/press/2026/11/550/header-v2.webp"
+cover_kind: share
 ---
 
 ## Summary (EN)

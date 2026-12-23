@@ -12,6 +12,8 @@ topics: [ath10k, Linux mac80211, firmware restart, MAC sequence number, QCA6174,
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 1
+cover: "https://opengraph.githubassets.com/8e6dce9acf507840965765a2a77f776fa1e60f2937cca3b04d7c5ffa864a38aa/torvalds/linux/commit/13781efe819fdb9a5f5b786f7711214566dde6f0"
+cover_kind: share
 ---
 
 ## Summary (EN)

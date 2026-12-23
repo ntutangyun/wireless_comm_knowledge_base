@@ -12,6 +12,8 @@ topics: [RAN-energy-saving, cell-on-off, LSTM, QoS, OPEX, green-networks]
 topic_primary: cellular-ai
 topics_secondary: [open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.05019v1/figures/lstm_scheme.jpeg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [RFFI, RF fingerprinting, 802.11a/g, null subcarriers, optimal transport
 topic_primary: security-privacy
 topics_secondary: [ai-for-wifi]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.22812v1/fig_track_p_8hosts.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

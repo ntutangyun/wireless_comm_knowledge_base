@@ -12,6 +12,8 @@ topics: [O-RAN, F1-interface, midhaul-security, rogue-O-DU, SCTP, F1AP, NEA0, sr
 topic_primary: cellular-security
 topics_secondary: [open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.33526v1/uml_ARPBlackholingSCTPAbortAttack.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

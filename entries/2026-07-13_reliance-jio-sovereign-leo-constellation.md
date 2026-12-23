@@ -12,6 +12,8 @@ topics: [LEO, direct-to-device, broadband, India, IN-SPACe]
 topic_primary: leo-constellations
 topics_secondary: [sat-direct-device, ngso-regulation]
 novelty_score: 2
+cover: "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202606/6a338fbe9af17-reliance-jio-is-aiming-for-the-stars-with-its-new-leo-network-182704982-16x9.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

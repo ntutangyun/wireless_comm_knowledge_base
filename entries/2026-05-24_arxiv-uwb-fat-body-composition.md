@@ -12,6 +12,8 @@ topics: [UWB-radar, vital-sign, healthcare, dielectric-spectroscopy]
 topic_primary: uwb-radar
 topics_secondary: [uwb-ranging]
 novelty_score: 4
+cover: "https://arxiv.org/html/2605.08403v1/preliminary.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

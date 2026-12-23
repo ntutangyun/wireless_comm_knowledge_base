@@ -12,6 +12,8 @@ topics: [ISAC, security, ambient-IoT, beamforming, 6G]
 topic_primary: cellular-security
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.11799v1/ISACPLS.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

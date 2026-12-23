@@ -12,6 +12,8 @@ topics: [C-V2X, PC5, cooperative perception, sidelink, scheduling, Cohda MK6, co
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.20277v1/Fig_intro.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

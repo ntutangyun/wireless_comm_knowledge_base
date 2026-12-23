@@ -12,6 +12,8 @@ topics: [LLM, protocol-specification, 3GPP, O-RAN, F1AP, E1AP, NGAP, E2AP, diffe
 topic_primary: cellular-ai
 topics_secondary: [open-ran, cellular-security]
 novelty_score: 4
+cover: "https://arxiv.org/html/2609.38752v1/figs/syntax_example.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

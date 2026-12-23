@@ -12,6 +12,8 @@ topics: [Starlink, Internet-measurement, Censys, exposed-hosts, CVE, FortiOS, TL
 topic_primary: starlink
 topics_secondary: [leo-constellations, ngso-regulation]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.16839v1/figures/os-distribution.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

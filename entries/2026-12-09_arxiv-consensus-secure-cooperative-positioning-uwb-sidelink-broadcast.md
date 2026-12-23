@@ -12,6 +12,8 @@ topics: [UWB, secure-ranging, secure-positioning, two-way-ranging, 802.15.4z, Qo
 topic_primary: uwb-security
 topics_secondary: [uwb-ranging]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.09281v1/CON-main.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [LEO, SAGIN, V2X, FR3, multipath, MARL, age-of-information, UAV-relay]
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.27659v1/Fig1-v6.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

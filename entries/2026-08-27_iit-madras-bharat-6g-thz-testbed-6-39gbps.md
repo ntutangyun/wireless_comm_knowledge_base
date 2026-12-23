@@ -12,6 +12,8 @@ topics: [6G, terahertz, THz, testbed, India, Bharat 6G, spectrum, national-progr
 topic_primary: 6g-vision
 topics_secondary: [cellular-spectrum]
 novelty_score: 2
+cover: "https://www.electronicsforu.com/wp-contents/uploads/2026/08/6giitm.jpeg"
+cover_kind: share
 ---
 
 ## Summary (EN)

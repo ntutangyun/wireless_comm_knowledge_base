@@ -12,6 +12,8 @@ topics: [Starlink, cellular, edge-services, scheduling, LLM-agent, policy-librar
 topic_primary: sat-ai
 topics_secondary: [starlink, leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.29588v1/Fig/1_intro.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

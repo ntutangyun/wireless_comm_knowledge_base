@@ -12,6 +12,8 @@ topics: [UWB, IR-UWB, ISCC, spiking-neural-network, split-inference, waveform-de
 topic_primary: uwb-radar
 topics_secondary: [uwb-ranging]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.03346v1/figures/system_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

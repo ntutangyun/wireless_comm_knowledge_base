@@ -11,6 +11,8 @@ topics: [802.11bf, WiFi-sensing, PHY-layer]
 topic_primary: sensing-csi
 topics_secondary: [ai-for-wifi]
 novelty_score: 4
+cover: "https://arxiv.org/html/2602.06983v1/Schematic2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

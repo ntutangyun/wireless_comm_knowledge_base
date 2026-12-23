@@ -11,6 +11,8 @@ topics: [802.11be, MLO, products, scheduling]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 3
+cover: "https://wballiance.com/wp-content/uploads/2024/12/WBA-New-Logo-Social.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

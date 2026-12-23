@@ -12,6 +12,8 @@ topics: [BLE, HDT, Core-7.0, market-forecast, LE-Audio, lossless-audio, smart-gl
 topic_primary: bt-le
 topics_secondary: [bt-le-audio]
 novelty_score: 2
+cover: "https://www.bluetooth.com/wp-content/uploads/2026/12/HDT_MRN_SocialCards_1200x628.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

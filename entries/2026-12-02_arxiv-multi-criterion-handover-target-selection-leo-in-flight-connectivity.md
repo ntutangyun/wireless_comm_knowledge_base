@@ -12,6 +12,8 @@ topics: [handover, in-flight connectivity, LEO, NTN, target selection, hysteresi
 topic_primary: leo-constellations
 topics_secondary: [sat-direct-device]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.40155v1/Figures/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

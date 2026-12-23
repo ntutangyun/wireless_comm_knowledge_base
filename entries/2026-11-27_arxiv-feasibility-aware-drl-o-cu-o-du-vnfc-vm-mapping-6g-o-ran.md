@@ -12,6 +12,8 @@ topics: [O-RAN, O-CU, O-DU, VNF-placement, DQN, Double-DQN, O-Cloud, MILP, 6G]
 topic_primary: open-ran
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.34516v1/asif.JPG"
+cover_kind: figure
 ---
 
 ## Summary (EN)

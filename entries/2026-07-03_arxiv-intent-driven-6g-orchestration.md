@@ -12,6 +12,8 @@ topics: [6G, intent-based-networking, LLM, TMF, orchestration]
 topic_primary: cellular-ai
 topics_secondary: [network-slicing]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.28348v1/fig_adversarial_per_prompt.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

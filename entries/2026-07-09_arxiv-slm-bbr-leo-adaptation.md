@@ -12,6 +12,8 @@ topics: [LEO, Starlink, BBR, congestion-control, SLM, LoRA, AI]
 topic_primary: sat-ai
 topics_secondary: [starlink]
 novelty_score: 3
+cover: "https://arxiv.org/html/2607.07142v1/figures/newplot.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

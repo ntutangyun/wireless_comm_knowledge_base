@@ -12,6 +12,8 @@ technology: cellular
 topic_primary: cellular-ai
 topics_secondary: [6g-vision, open-ran]
 novelty_score: 4
+cover: "https://arxiv.org/html/2605.11516v1/position_F1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

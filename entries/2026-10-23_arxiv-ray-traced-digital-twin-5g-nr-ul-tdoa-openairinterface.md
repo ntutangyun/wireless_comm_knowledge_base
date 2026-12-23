@@ -12,6 +12,8 @@ topics: [5G-NR-positioning, UL-TDoA, digital-twin, Sionna-RT, OpenAirInterface, 
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.13138v1/figures/eurecom_map.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

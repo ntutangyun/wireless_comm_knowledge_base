@@ -12,6 +12,8 @@ topics: [Wi-Fi sensing, CSI, near-field absorption, water quality, TDS, smartpho
 topic_primary: sensing-csi
 topics_secondary: []
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.06978v1/nearfield.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [LEO handover, non-terrestrial networks, value-at-risk, Hungarian algori
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.21027v1/System_Model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

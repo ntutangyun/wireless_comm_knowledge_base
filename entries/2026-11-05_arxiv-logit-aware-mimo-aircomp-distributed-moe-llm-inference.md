@@ -12,6 +12,8 @@ topics: [AirComp, MIMO, mixture-of-experts, LLM-inference, base-station-cluster,
 topic_primary: over-the-air-computation
 topics_secondary: [compute-offloading, edge-ai-networking]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.03741v1/system.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

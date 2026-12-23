@@ -12,6 +12,8 @@ topics: [LEO, beam pointing, digital twin, angle of departure, Kalman filter, Ka
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.01643v1/Figures/Scenario.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

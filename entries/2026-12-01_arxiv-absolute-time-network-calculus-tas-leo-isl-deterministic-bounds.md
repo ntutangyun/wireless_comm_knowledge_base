@@ -12,6 +12,8 @@ topics: [LEO, inter-satellite link, time-sensitive networking, time-aware shapin
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.36953v1/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [covert-communication, probabilistic-shaping, symbol-level-precoding, LE
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.24800v1/sys_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

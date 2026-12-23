@@ -12,6 +12,8 @@ topics: [Starlink, Starship, V3, LEO, constellation]
 topic_primary: starlink
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://spacenews.com/wp-content/uploads/2026/07/starship-flt13-liftoff.jpeg"
+cover_kind: share
 ---
 
 ## Summary (EN)

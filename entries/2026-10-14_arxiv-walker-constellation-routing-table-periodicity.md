@@ -12,6 +12,8 @@ topics: [Walker-constellation, routing-table, torus-flow, ergodicity, periodicit
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 4
+cover: "https://arxiv.org/html/2609.36566v1/fig_route.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

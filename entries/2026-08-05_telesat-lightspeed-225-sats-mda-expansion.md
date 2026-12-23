@@ -12,6 +12,8 @@ topics: [Telesat, Lightspeed, MDA-AURORA, Ka-band, military-satcom, Arctic, LEO]
 topic_primary: leo-constellations
 topics_secondary: [ngso-regulation]
 novelty_score: 2
+cover: "https://mmx.prnewswire.com/media/MS1549657/MDA-Space-MDA-SPACE-AWARDED-474-MILLION-TO-EXPAND-THE-TELESAT-L.jpg?id=OA2823145&p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

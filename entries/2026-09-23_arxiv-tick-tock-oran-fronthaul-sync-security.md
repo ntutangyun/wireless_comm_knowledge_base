@@ -12,6 +12,8 @@ topics: [O-RAN, open-fronthaul, PTP, IEEE-1588, TESLA, ASCON, DU-RU, timing-secu
 topic_primary: cellular-security
 topics_secondary: [open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.22525v1/oran_arch.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

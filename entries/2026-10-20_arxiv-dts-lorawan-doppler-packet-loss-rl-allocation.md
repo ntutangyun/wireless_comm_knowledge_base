@@ -12,6 +12,8 @@ topics: [LoRaWAN, direct-to-satellite, IoT, Doppler, packet-loss-ratio, DQN, PPO
 topic_primary: sat-iot
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.23682v1/DtS_Net.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

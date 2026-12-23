@@ -11,6 +11,8 @@ topics: [802.11be, 802.11bn, MAC-layer, PHY-layer, generative-AI]
 topic_primary: ai-for-wifi
 topics_secondary: [mapc-cosr, wifi8-uhr]
 novelty_score: 4
+cover: "https://arxiv.org/html/2503.00412v1/leg_mthd.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

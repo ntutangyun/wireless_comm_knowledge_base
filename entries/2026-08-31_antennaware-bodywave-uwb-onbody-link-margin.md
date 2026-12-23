@@ -12,6 +12,8 @@ topics: [UWB, RTLS, antenna design, body blockage, NLOS, omlox, wearable tags, l
 topic_primary: uwb-ranging
 topics_secondary: [uwb-fi-ra]
 novelty_score: 2
+cover: "https://antennaware.com/assets/general/_1200x630_crop_center-center_82_none/AntennaWare-SynchronicIT-Partnership.png?mtime=1771938115"
+cover_kind: share
 ---
 
 ## Summary (EN)

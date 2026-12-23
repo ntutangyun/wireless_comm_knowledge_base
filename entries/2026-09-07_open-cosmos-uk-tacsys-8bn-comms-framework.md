@@ -12,6 +12,8 @@ topics: [Open-Cosmos, ConnectedCosmos, TacSys, UK-MoD, optical-inter-satellite-l
 topic_primary: leo-constellations
 topics_secondary: [sat-iot]
 novelty_score: 2
+cover: "https://cdn.prod.website-files.com/6464fc1ad490ebad0c2210d9/6a97dee6c4ffebac2152187e_IMG_8750%20(2).JPG"
+cover_kind: share
 ---
 
 ## Summary (EN)

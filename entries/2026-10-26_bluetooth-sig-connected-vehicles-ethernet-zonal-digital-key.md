@@ -12,6 +12,8 @@ topics: [automotive, digital-key, zonal-architecture, Ethernet, software-defined
 topic_primary: bt-le
 topics_secondary: [bt-security]
 novelty_score: 2
+cover: "https://www.bluetooth.com/wp-content/uploads/2025/03/1200x628%20-%20Bluetooth%20-%20CS%20-%20AdobeStock_545347239.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

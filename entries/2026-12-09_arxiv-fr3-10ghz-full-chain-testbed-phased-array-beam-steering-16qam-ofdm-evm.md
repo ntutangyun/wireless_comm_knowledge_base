@@ -12,6 +12,8 @@ topics: [FR3, upper mid-band, 6G testbed, phased array, microstrip patch, beam s
 topic_primary: 6g-vision
 topics_secondary: [cellular-spectrum]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.10792v1/PhasedArrayAntennaFarbicated.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

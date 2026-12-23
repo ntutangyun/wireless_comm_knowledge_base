@@ -12,6 +12,8 @@ topics: [5G, NR-V2X, sidelink, GNN, learning-to-optimize]
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.20554v1/system_overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

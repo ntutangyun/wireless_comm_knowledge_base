@@ -12,6 +12,8 @@ topics: [GNSS, LEO-PNT, reference-networks, precise-orbit-determination, decentr
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.18636v1/image/overall.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

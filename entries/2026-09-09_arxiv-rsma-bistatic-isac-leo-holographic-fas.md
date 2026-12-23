@@ -12,6 +12,8 @@ topics: [ISAC, rate-splitting-multiple-access, reconfigurable-holographic-surfac
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.08006v1/fig1_sysmo1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

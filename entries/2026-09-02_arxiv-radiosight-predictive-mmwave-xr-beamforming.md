@@ -12,6 +12,8 @@ topics: [mmWave, 28GHz, XR, neural-radio-fields, beam-management, MU-MIMO, edge-
 topic_primary: 5g-nr
 topics_secondary: [cellular-massive-mimo]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.29504v1/teaser_v1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

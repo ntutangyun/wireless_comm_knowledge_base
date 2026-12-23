@@ -12,6 +12,8 @@ topics: [Rassvet, Bureau 1440, LEO, orbit raising, Russia]
 topic_primary: leo-constellations
 topics_secondary: [starlink]
 novelty_score: 3
+cover: "https://cdn.mos.cms.futurecdn.net/9Km7ky9AU7NcrTGcdP5ZTe-1920-80.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

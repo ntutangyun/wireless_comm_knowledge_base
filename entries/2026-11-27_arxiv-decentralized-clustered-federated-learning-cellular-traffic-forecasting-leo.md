@@ -12,6 +12,8 @@ topics: [federated-learning, decentralized-learning, inter-satellite-gossip, tra
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.34049v1/figures/scenario.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

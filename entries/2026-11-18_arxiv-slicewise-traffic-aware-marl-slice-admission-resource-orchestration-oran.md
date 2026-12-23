@@ -12,6 +12,8 @@ topics: [O-RAN, network-slicing, URLLC, eMBB, MARL, LSTM, D3QN, admission-contro
 topic_primary: network-slicing
 topics_secondary: [open-ran, cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2611.19357v1/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

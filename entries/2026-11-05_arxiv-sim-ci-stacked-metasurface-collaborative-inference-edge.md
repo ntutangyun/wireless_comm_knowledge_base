@@ -12,6 +12,8 @@ topics: [collaborative-inference, over-the-air-computation, stacked-intelligent-
 topic_primary: over-the-air-computation
 topics_secondary: [compute-offloading, task-oriented-communication]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.13364v1/System.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

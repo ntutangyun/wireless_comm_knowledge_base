@@ -11,6 +11,8 @@ topics: [security, IoT]
 topic_primary: security-privacy
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2604.02774v1/figures/piso2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

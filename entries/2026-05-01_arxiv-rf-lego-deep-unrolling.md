@@ -11,6 +11,8 @@ topics: [WiFi-sensing, PHY-layer, generative-AI]
 topic_primary: sensing-csi
 topics_secondary: [ai-for-wifi]
 novelty_score: 4
+cover: "https://arxiv.org/html/2604.10183v1/rflego_core.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

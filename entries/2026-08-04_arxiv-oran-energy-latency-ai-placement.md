@@ -12,6 +12,8 @@ topics: [O-RAN, functional-split, energy-efficiency, AI-inference]
 topic_primary: open-ran
 topics_secondary: [cellular-ai, mec]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.02082v1/Figures/system_diagram.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [open-source, satellite-software, ground-segment, software-engineering, 
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.26211v1/popularity1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

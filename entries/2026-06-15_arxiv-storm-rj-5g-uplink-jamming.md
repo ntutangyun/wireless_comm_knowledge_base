@@ -12,6 +12,8 @@ topics: [5G-NR, security, jamming, PUSCH, HARQ, SDR, DCI]
 topic_primary: cellular-security
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.14465v1/RA_4.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

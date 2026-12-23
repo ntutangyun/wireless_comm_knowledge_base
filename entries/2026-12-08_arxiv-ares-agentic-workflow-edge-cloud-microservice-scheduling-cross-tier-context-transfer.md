@@ -12,6 +12,8 @@ topics: [agentic-AI, edge-cloud, workflow-scheduling, MILP, context-transfer, re
 topic_primary: edge-ai-networking
 topics_secondary: [edge-orchestration, compute-offloading]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.05769v1/revised_figures/edge-cloud-scene.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

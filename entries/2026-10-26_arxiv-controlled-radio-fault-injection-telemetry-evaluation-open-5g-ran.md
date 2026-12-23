@@ -12,6 +12,8 @@ topics: [Open-RAN, AI-RAN, OCUDU, ZeroMQ, I/Q-samples, fault-injection, telemetr
 topic_primary: open-ran
 topics_secondary: [cellular-ai, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.31598v1/new_block_incident.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

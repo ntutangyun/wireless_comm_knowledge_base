@@ -12,6 +12,8 @@ topics: [Wi-Fi HaLow, 802.11ah, retail, electronic-shelf-label, ecosystem, inter
 topic_primary: amp-iot
 topics_secondary: []
 novelty_score: 2
+cover: "https://static.tradingview.com/static/images/logo-preview.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

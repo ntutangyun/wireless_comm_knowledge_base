@@ -12,6 +12,8 @@ topics: [5G-Advanced, L4S, NEF, PCF, NWDAF, low-latency, AQM, ECN]
 topic_primary: 5g-nr
 topics_secondary: [network-slicing, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.20579v1/Closed-L4S_QoS_CallFlow_Rev7.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

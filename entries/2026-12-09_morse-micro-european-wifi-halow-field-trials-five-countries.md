@@ -12,6 +12,8 @@ topics: [Wi-Fi HaLow, 802.11ah, sub-GHz, field-trial, Europe, range, penetration
 topic_primary: amp-iot
 topics_secondary: [spectrum-policy]
 novelty_score: 3
+cover: "https://cdn.prod.website-files.com/6a4debf08214a73d7d061248/6ac81e2a5741eef34374672f_Open-Graph-Image_04.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

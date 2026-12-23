@@ -11,6 +11,8 @@ topics: [Starlink, UAV, LEO, measurement, cellular-comparison]
 topic_primary: starlink
 topics_secondary: [sat-direct-device]
 novelty_score: 2
+cover: "https://arxiv.org/html/2605.27755v2/figures/Airscope_new_v3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

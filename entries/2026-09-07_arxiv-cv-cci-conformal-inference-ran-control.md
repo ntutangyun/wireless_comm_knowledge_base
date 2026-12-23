@@ -12,6 +12,8 @@ topics: [conformal-prediction, counterfactual-inference, hidden-confounding, RAN
 topic_primary: cellular-ai
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.05073v1/motivating_example_bis.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, SLB, SLE, power-grid, substation, industrial-contr
 topic_primary: nearlink-slb
 topics_secondary: [nearlink-sle]
 novelty_score: 1
+cover: "https://n.sinaimg.cn/spider20260108/319/w640h479/20260108/cc67-62ab17d3c3640f1d064818567370a293.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

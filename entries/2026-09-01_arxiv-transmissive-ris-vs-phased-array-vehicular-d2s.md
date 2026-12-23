@@ -12,6 +12,8 @@ topics: [reconfigurable-intelligent-surface, transmissive-RIS, phased-array, veh
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.29424v1/SM3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

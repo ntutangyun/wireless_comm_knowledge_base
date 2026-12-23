@@ -12,6 +12,8 @@ topics: [O-RAN, xApp, near-RT-RIC, intent-based-networking, LLM, TC-RAN, OpenAir
 topic_primary: open-ran
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.25736v1/scheme.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

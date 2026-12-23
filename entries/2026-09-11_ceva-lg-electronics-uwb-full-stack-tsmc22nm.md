@@ -12,6 +12,8 @@ topics: [UWB, 802.15.4ab, IP-core, Ceva-Waves, LG-Electronics, TSMC-22nm, RF-fro
 topic_primary: uwb-ranging
 topics_secondary: [uwb-radar, uwb-fi-ra]
 novelty_score: 2
+cover: "https://mmx.prnewswire.com/media/MS1983838/Ceva-and-LG-Electronics-collaborate.jpg?id=OA2936223&p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

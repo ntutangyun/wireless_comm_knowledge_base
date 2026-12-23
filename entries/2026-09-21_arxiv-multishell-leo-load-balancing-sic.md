@@ -11,6 +11,8 @@ source_quality: full
 topics: [multi-shell-LEO, stochastic-geometry, load-balancing, SIC, full-frequency-reuse]
 topic_primary: leo-constellations
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.11033v1/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [network-slicing, session-migration, NAS-context, SMF, UPF, Redis, OpenA
 topic_primary: network-slicing
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.20893v1/cdf_state_migration_preview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [Starlink, direct-to-cell, Mexico, CRT, PCS 1.9 GHz, experimental author
 topic_primary: sat-direct-device
 topics_secondary: [ngso-regulation, starlink]
 novelty_score: 3
+cover: "https://mobiletime.la/wp-content/uploads/2026/01/pilot-sat2RDZ.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [Wi-Fi 8, 802.11bn, UHR, MAPC, SMD, ELR, DRU, NPCA, certification, enter
 topic_primary: wifi8-uhr
 topics_secondary: [mapc-cosr, roaming-mobility, agentic-wifi]
 novelty_score: 3
+cover: "https://cdn.wifinowglobal.com/uploads/2026/11/Screenshot-2026-11-08-at-11.07.42-1.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

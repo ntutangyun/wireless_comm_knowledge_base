@@ -12,6 +12,8 @@ topics: [LEO, UAV, RIS, FR3, post-disaster, deferred acceptance, matching, NTN]
 topic_primary: ntn
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://arxiv.org/html/2612.06062v1/model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

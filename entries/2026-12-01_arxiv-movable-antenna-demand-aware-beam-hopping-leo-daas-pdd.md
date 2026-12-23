@@ -12,6 +12,8 @@ topics: [beam hopping, movable antenna, LEO downlink, beamforming, inter-cell in
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.36420v1/fig1_system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

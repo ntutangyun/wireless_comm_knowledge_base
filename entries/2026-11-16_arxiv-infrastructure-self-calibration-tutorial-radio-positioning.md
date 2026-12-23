@@ -12,6 +12,8 @@ topics: [UWB, anchor self-calibration, factor graph, two-way ranging, robust los
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.15503v1/fig_range_model_c_gaussian.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

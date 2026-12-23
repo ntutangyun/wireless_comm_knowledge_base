@@ -12,6 +12,8 @@ topics: [antenna-control, Bayesian-optimization, capacity-fairness]
 topic_primary: ai-for-wifi
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2609.16877v1/images/web_ui.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

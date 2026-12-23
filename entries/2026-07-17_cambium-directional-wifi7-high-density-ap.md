@@ -11,6 +11,8 @@ topics: [Wi-Fi 7, directional-antenna, high-density, products]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 1
+cover: "https://cdn.wifinowglobal.com/uploads/2026/07/SquareFinal-e1784191964396.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -11,6 +11,8 @@ topics: [802.11, CSMA/CA, edge-computing, DAG-scheduling, simulation, interferen
 topic_primary: wifi-for-ai
 topics_secondary: [ai-for-wifi]
 novelty_score: 2
+cover: "https://arxiv.org/html/2605.01094v2/figures/architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

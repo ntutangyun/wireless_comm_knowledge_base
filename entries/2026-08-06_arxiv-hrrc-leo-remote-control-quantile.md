@@ -12,6 +12,8 @@ topics: [LEO, NTN, remote-control, latency, Agriculture-4.0, OneWeb]
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations, sat-iot]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.04326v2/network-overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

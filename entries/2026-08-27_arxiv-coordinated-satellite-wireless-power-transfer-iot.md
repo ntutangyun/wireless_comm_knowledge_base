@@ -12,6 +12,8 @@ topics: [wireless-power-transfer, satellite-WPT, energy-harvesting, IoT, coheren
 topic_primary: sat-iot
 topics_secondary: [leo-constellations, sat-direct-device]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.25589v1/visionFigure.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

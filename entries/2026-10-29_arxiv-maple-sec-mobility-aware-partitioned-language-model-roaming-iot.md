@@ -12,6 +12,8 @@ topics: [split-inference, early-exit, activation-compression, handover, mobile-e
 topic_primary: compute-offloading
 topics_secondary: [edge-ai-networking]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.37147v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

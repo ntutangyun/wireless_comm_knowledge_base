@@ -11,6 +11,8 @@ technology: uwb
 topics: [UWB, RTLS, indoor-positioning, industrial-IoT]
 topic_primary: uwb-ranging
 novelty_score: 1
+cover: "https://d.jp.ibtimes.com/en/full/1004019/murata-launches-uwb-factory-tracking-system-sub-1-meter-accuracy.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

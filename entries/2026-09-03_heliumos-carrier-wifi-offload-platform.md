@@ -12,6 +12,8 @@ topics: [Wi-Fi-offload, carrier-Wi-Fi, session-steering, MVNO]
 topic_primary: roaming-mobility
 topics_secondary: [wifi7-deployment]
 novelty_score: 1
+cover: "https://cdn.wifinowglobal.com/uploads/2026/09/HeliumSquareFour-e1788337601506.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

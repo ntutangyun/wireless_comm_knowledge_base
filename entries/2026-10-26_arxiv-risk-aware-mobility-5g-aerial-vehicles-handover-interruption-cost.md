@@ -12,6 +12,8 @@ topics: [5G-mobility, handover, A3-event, UAV, aerial-UE, low-altitude-aviation,
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.17380v1/fig_risk_components.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

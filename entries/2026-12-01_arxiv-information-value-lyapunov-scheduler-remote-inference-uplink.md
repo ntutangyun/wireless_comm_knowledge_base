@@ -12,6 +12,8 @@ topics: [task-oriented-communication, information-value, Shapley-value, remote-i
 topic_primary: task-oriented-communication
 topics_secondary: [compute-offloading]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.36456v1/new_sys_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

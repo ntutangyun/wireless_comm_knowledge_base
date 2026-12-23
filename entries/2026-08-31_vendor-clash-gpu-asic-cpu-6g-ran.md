@@ -12,6 +12,8 @@ topics: [AI-RAN, 6G, GPU, ASIC, vRAN, TTI, spectral-efficiency, Nvidia, CUDA, ne
 topic_primary: cellular-ai
 topics_secondary: [6g-vision, open-ran]
 novelty_score: 3
+cover: "https://eu-images.contentstack.com/v3/assets/blt23eb5bbc4124baa6/blt70ce866c1766c6bf/680f8bc7e23e8656913d55a8/Nokia_booth_at_MWC_Barcelonad_2025.jpg?disable=upscale&width=1200&height=630&fit=crop"
+cover_kind: share
 ---
 
 ## Summary (EN)

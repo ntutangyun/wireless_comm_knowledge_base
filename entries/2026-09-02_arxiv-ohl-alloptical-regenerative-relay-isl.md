@@ -12,6 +12,8 @@ topics: [inter-satellite-link, free-space-optical, optical-hard-limiter, M-PAM, 
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.28864v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

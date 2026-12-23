@@ -12,6 +12,8 @@ topics: [5G-NR, gNB, misconfiguration, LLM, fine-tuning, RAG, OpenAirInterface]
 topic_primary: cellular-ai
 topics_secondary: [5g-nr, open-ran]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.20574v1/figure/training_loss_sft.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

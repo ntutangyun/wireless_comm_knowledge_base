@@ -12,6 +12,8 @@ topics: [UWB, DW3000, DW3210, nRF52840, Bluetooth 5.0, ranging, indoor positioni
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 1
+cover: "https://linuxgizmos.com/files/nRF52840-UWB-DW3000.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

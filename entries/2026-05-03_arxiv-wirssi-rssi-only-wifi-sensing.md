@@ -11,6 +11,8 @@ topics: [802.11bf, WiFi-sensing]
 topic_primary: sensing-csi
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2602.14004v2/coordinate_system.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

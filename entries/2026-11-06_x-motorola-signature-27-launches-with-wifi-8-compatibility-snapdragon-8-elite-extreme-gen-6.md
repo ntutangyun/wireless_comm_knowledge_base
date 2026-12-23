@@ -12,6 +12,8 @@ topics: [Wi-Fi 8, UHR, smartphone Wi-Fi client, Qualcomm FastConnect, 6-antenna 
 topic_primary: wifi8-uhr
 topics_secondary: []
 novelty_score: 2
+cover: "https://mmx.prnewswire.com/media/MS2027314/Zeus-PRN.jpg?id=OA3058073&p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

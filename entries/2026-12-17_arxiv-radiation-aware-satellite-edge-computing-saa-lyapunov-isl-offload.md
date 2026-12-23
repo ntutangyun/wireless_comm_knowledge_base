@@ -12,6 +12,8 @@ topics: [satellite edge computing, South Atlantic Anomaly, single-event upset, D
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.21017v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [peak-age-of-information, PAoI, stochastic-geometry, meta-distribution, 
 topic_primary: sat-iot
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.23597v2/System_Model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

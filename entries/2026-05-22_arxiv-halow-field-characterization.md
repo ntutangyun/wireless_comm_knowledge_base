@@ -11,6 +11,8 @@ topics: [802.11ah, HaLow, IoT, long-range]
 topic_primary: amp-iot
 topics_secondary: [energy-power-save]
 novelty_score: 2
+cover: "https://arxiv.org/html/2605.17349v1/v1fig3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

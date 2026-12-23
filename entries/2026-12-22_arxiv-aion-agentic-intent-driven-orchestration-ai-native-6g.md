@@ -12,6 +12,8 @@ topics: [agentic AI, intent-based networking, zero-touch management, MANO, 3GPP 
 topic_primary: cellular-ai
 topics_secondary: [6g-vision, network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.30927v1/figures/1_overall_accuracy.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

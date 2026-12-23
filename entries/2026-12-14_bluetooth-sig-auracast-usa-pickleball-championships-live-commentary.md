@@ -12,6 +12,8 @@ topics: [Auracast, broadcast-audio, LE-Audio, hearing-aids, live-events, venue-d
 topic_primary: bt-le-audio
 topics_secondary: [bt-le]
 novelty_score: 2
+cover: "https://www.bluetooth.com/wp-content/uploads/2026/12/cropped-Inside-broadcast-booth-transmitter-upper-left-scaled-1.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

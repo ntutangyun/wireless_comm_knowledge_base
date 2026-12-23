@@ -12,6 +12,8 @@ topics: [OneWeb, Eutelsat, Warrior Plans, CSCO, PLEO, alternative PNT, Iridium S
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 2
+cover: "https://d.techtimes.com/en/full/478587/space-force-oneweb.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

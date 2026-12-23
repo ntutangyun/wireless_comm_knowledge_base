@@ -12,6 +12,8 @@ topics: [5G-NR, PDSCH, energy-efficiency, EESM, MCS, BLER, link-abstraction, wat
 topic_primary: 5g-nr
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.05390v1/fig2_eesm_calib_icc.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

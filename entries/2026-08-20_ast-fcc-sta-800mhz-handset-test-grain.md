@@ -12,6 +12,8 @@ topics: [AST-SpaceMobile, direct-to-device, SCS, FCC, special-temporary-authorit
 topic_primary: sat-direct-device
 topics_secondary: [ngso-regulation]
 novelty_score: 2
+cover: "https://storage.ghost.io/c/29/97/29976d9d-89ea-4c77-8c0b-0e8a0eafed35/content/images/2026/08/ast-spacemobile.jpeg.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

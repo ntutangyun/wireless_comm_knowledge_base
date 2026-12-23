@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, SLE, SLB, T_XS, working-group, post-quantum-crypto
 topic_primary: nearlink-slb
 topics_secondary: [nearlink-sle]
 novelty_score: 2
+cover: "https://www.comentropy.org/wp-content/uploads/2026/06/20-300x128-1.webp"
+cover_kind: share
 ---
 
 ## Summary (EN)

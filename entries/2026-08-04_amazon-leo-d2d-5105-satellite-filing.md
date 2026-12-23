@@ -12,6 +12,8 @@ topics: [direct-to-device, D2D, FCC, Amazon-Leo, Globalstar]
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations, ngso-regulation]
 novelty_score: 2
+cover: "https://www.androidauthority.com/wp-content/uploads/2026/07/amazon-leo-hero-image.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

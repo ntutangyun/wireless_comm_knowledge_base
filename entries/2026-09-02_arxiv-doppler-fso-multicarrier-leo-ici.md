@@ -12,6 +12,8 @@ topics: [free-space-optical, Doppler, DCO-OFDM, inter-carrier-interference, comm
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.30794v1/tx_chain_single.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

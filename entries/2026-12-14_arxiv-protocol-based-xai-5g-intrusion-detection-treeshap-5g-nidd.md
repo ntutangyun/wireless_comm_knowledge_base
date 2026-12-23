@@ -12,6 +12,8 @@ topics: [XAI, TreeSHAP, intrusion-detection, 5G-NIDD, DoS, port-scan, random-for
 topic_primary: cellular-security
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.15844v1/fig3_beeswarm.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

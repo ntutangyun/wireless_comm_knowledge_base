@@ -12,6 +12,8 @@ technology: uwb
 topic_primary: uwb-ranging
 topics_secondary: [uwb-radar, uwb-fi-ra]
 novelty_score: 2
+cover: "https://mma.prnewswire.com/media/2929282/Ceva_Waves_UWB.jpg?p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

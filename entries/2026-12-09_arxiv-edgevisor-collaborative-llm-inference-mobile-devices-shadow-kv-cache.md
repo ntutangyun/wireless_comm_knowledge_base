@@ -12,6 +12,8 @@ topics: [collaborative-inference, LLM, KV-cache, distributed-inference, Wi-Fi-6,
 topic_primary: compute-offloading
 topics_secondary: [edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.08632v1/Workflow.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

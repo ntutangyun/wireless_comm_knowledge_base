@@ -12,6 +12,8 @@ topics: [BLE, pairing, NFC, OOB, post-quantum, Kyber, SABER, implantable-medical
 topic_primary: bt-security
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.07870v1/figures/approach-overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

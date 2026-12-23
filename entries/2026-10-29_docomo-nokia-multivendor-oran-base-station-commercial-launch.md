@@ -12,6 +12,8 @@ topics: [O-RAN, multi-vendor, open-fronthaul, Nokia, NTT-DOCOMO, AirScale, comme
 topic_primary: open-ran
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://www.docomo.ne.jp/english/images/common/nttdocomo.gif"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [split-inference, CAMARA, 5G-UPF, GTP-U, FABRIC, ResNet18, network-API]
 topic_primary: edge-ai-networking
 topics_secondary: [compute-offloading, edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.15062v1/method-problem-.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

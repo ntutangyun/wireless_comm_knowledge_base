@@ -12,6 +12,8 @@ topics: [Wi-Fi 7, 802.11bt, post-quantum cryptography, CNSA 2.0, MACsec, enterpr
 topic_primary: security-privacy
 topics_secondary: [wifi7-deployment]
 novelty_score: 3
+cover: "https://blogs.cisco.com/gcs/ciscoblogs/1/2026/10/Picture4.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

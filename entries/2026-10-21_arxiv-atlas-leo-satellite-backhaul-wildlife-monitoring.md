@@ -12,6 +12,8 @@ topics: [LEO-backhaul, off-grid, edge-to-cloud, constrained-reinforcement-learni
 topic_primary: sat-iot
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.24910v1/site-pictures-transport.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

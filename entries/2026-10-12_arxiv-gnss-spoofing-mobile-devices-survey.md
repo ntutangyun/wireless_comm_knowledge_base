@@ -12,6 +12,8 @@ topics: [GNSS, spoofing, smartphone, countermeasures, survey]
 topic_primary: sat-ai
 topics_secondary: [ngso-regulation]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.01294v1/Figure1_overview_v2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

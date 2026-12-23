@@ -12,6 +12,8 @@ topics: [NAS security, replay protection, NAS COUNT, srsRAN, srsUE, EPS, TS 24.3
 topic_primary: cellular-security
 topics_secondary: [4g-lte]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.05449v1/normal_attach_sequence.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

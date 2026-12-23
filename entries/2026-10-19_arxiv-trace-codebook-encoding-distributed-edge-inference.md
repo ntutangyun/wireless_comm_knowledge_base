@@ -12,6 +12,8 @@ topics: [distributed-inference, vector-quantization, sequence-parallel, ViT, com
 topic_primary: task-oriented-communication
 topics_secondary: [compute-offloading, edge-ai-networking]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.22435v1/trace_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

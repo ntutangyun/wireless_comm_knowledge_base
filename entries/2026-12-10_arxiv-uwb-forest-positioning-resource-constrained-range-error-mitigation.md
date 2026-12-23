@@ -12,6 +12,8 @@ topics: [UWB, ranging, NLoS-detection, range-error-mitigation, channel-impulse-r
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.13919v2/rss-bias-testsite.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

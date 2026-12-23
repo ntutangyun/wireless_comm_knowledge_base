@@ -12,6 +12,8 @@ topics: [multi-satellite-MIMO, cooperative-precoding, knowledge-distillation, de
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.29620v1/figs/scenario.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

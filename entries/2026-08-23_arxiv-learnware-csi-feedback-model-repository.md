@@ -12,6 +12,8 @@ topics: [CSI-feedback, learnware, model-repository, AI-ML-lifecycle, 3GPP-Rel-18
 topic_primary: cellular-massive-mimo
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.17760v1/test_layout_old.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

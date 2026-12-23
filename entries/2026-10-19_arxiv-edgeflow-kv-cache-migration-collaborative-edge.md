@@ -12,6 +12,8 @@ topics: [KV-cache, collaborative-edge-computing, distributed-LLM-inference, migr
 topic_primary: edge-orchestration
 topics_secondary: [compute-offloading, on-device-inference]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.22172v1/Decentralized_LLM_Inference_v2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

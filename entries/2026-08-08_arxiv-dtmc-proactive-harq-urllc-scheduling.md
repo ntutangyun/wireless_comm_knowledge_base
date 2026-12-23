@@ -12,6 +12,8 @@ topics: [5G-NR, URLLC, HARQ, scheduling, schedulability]
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.05639v1/HARQ.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

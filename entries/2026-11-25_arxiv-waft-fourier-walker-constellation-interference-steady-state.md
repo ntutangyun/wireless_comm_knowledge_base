@@ -12,6 +12,8 @@ topics: [Walker-constellation, aggregate-interference, EPFD, Fourier-analysis, s
 topic_primary: ngso-regulation
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.29296v1/fig1_1_b.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

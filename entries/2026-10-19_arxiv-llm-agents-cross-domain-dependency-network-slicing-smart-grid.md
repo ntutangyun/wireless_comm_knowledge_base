@@ -12,6 +12,8 @@ topics: [LLM-agents, intent-based-networking, network-slicing, smart-grid, AI-na
 topic_primary: network-slicing
 topics_secondary: [cellular-ai, 6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.17118v1/case.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

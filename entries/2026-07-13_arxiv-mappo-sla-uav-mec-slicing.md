@@ -12,6 +12,8 @@ topics: [network-slicing, MEC, UAV, MARL, SLA]
 topic_primary: network-slicing
 topics_secondary: [mec, cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.09295v2/Figures/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

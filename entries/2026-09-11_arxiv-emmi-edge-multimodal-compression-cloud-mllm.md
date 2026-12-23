@@ -12,6 +12,8 @@ topics: [edge-cloud-split, multimodal-LLM, learned-compression, computation-offl
 topic_primary: task-oriented-communication
 topics_secondary: [compute-offloading, on-device-inference, edge-ai-networking]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.11058v1/Figure/SEC_workshop.drawio_1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [O-RAN, rApp, xApp, Non-RT-RIC, Near-RT-RIC, SMO, intent-based-networkin
 topic_primary: open-ran
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.24688v1/system.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

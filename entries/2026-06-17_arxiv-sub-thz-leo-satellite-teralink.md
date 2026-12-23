@@ -12,6 +12,8 @@ topics: [LEO, sub-THz, terahertz, inter-satellite-link, backhaul, mmWave, optica
 topic_primary: leo-constellations
 topics_secondary: [sat-direct-device]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.15410v2/ChannelCapacity.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

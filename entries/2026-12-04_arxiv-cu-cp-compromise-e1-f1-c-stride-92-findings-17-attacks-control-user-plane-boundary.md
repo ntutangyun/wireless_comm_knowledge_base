@@ -12,6 +12,8 @@ topics: [NG-RAN, CU-CP, E1, F1-C, STRIDE, user plane, RAN disaggregation, OCUDU,
 topic_primary: cellular-security
 topics_secondary: [open-ran]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.00321v1/ran-threat-overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

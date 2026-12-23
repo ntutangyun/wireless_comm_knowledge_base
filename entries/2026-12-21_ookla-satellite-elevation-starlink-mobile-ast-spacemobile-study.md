@@ -12,6 +12,8 @@ topics: [Starlink Mobile, direct-to-device, AST SpaceMobile, satellite elevation
 topic_primary: sat-direct-device
 topics_secondary: [starlink]
 novelty_score: 4
+cover: "https://www.ookla.com/s/media/2026/12/hero_final2_nologo_bright_3840-1200x675.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

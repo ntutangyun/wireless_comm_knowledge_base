@@ -12,6 +12,8 @@ topics: [vehicle-to-everything, task-oriented-feature-transmission, large-multim
 topic_primary: task-oriented-communication
 topics_secondary: [compute-offloading]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.13712v1/fig/QF_V2XLMM_acrh.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

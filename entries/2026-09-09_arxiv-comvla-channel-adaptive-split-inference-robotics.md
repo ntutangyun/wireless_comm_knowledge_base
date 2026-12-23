@@ -12,6 +12,8 @@ topics: [split-inference, vision-language-action, robotics, channel-adaptive-tok
 topic_primary: compute-offloading
 topics_secondary: [edge-ai-networking]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.07838v2/figures/motivation_v1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

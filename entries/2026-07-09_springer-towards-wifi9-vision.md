@@ -11,6 +11,8 @@ topics: [Wi-Fi 9, 802.11bn, WNG-SC, determinism, MAPC, AI]
 topic_primary: wifi8-uhr
 topics_secondary: [wifi-for-ai, ai-for-wifi, rtwt-latency, mapc-cosr]
 novelty_score: 3
+cover: "https://media.springernature.com/m685/springer-static/image/art%3A10.1134%2FS0032946025040040/MediaObjects/11122_2026_5131_Fig1_HTML.gif"
+cover_kind: share
 ---
 
 ## Summary (EN)

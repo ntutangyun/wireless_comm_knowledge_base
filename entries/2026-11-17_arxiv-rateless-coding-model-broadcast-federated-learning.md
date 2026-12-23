@@ -11,6 +11,8 @@ source_quality: full
 topics: [federated learning, model broadcast, rateless coding, Raptor codes, joint source-channel coding, downlink]
 topic_primary: edge-federated-learning
 novelty_score: 2
+cover: "https://arxiv.org/html/2611.15499v1/scheme.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

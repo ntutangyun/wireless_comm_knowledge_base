@@ -12,6 +12,8 @@ topics: [Wi-Fi, side channel, VR, privacy, traffic analysis, MetaSpy]
 topic_primary: security-privacy
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.15865v1/motivating_example_v8.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

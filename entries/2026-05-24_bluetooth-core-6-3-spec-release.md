@@ -12,6 +12,8 @@ topics: [BT-LE, BT-Classic, Channel-Sounding, HCI, BT-6.3]
 topic_primary: bt-channel-sounding
 topics_secondary: [bt-le, bt-le-audio]
 novelty_score: 3
+cover: "https://cdn.xingosoftware.com/audioxpress/images/fetch/dpr_1/https%3A%2F%2Faudioxpress.com%2Fassets%2Fupload%2Fimages%2F1%2F20260506181345_Bluetooth-logo-2026-Motif-Generic-TWeb.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

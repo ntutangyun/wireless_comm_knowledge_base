@@ -12,6 +12,8 @@ topics: [ISAC, multistatic-sensing, Cramer-Rao-lower-bound, stochastic-geometry,
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.09784v1/sm1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

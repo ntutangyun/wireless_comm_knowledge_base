@@ -12,6 +12,8 @@ topics: [Starlink, residential pricing, dynamic pricing, affordability, BEAD, me
 topic_primary: starlink
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.34050v2/map_simple_column.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [Starlink, queuing, AQM, drop-front, bufferbloat, congestion-control, on
 topic_primary: starlink
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.27717v1/PacketLoss__burst_loss_frac_perc__mean__heatmap__1500.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

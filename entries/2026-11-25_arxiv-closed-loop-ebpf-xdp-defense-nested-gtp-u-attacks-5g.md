@@ -12,6 +12,8 @@ topics: [GTP-U, nested-GTP, eBPF, XDP, UPF, network-slicing, Free5GC, UERANSIM, 
 topic_primary: cellular-security
 topics_secondary: [network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.29756v1/Fig2_ControlLoop_Latency_Broken.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [task-oriented-communication, remote-inference, vision-language-model, r
 topic_primary: task-oriented-communication
 topics_secondary: [compute-offloading]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.13238v1/Figures/scene_clean_state.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

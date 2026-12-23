@@ -12,6 +12,8 @@ topics: [pre-6G, multi-vendor interoperability, 6G device prototype, 400 MHz cha
 topic_primary: 6g-vision
 topics_secondary: [cellular-spectrum]
 novelty_score: 2
+cover: "https://www.mediatek.com/hubfs/MediaTek%20Assets/Images/Static%20Images/Ghosted%20M%201200X%20630.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

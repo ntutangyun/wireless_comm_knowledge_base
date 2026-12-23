@@ -12,6 +12,8 @@ topics: [6G, self-supervised-learning, JEPA, foundation-model, beam-management]
 topic_primary: cellular-ai
 topics_secondary: [6g-vision, open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2607.09798v1/main-overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

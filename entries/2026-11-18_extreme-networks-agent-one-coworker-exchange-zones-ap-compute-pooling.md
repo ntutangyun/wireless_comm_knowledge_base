@@ -12,6 +12,8 @@ topics: [agentic AI, AIOps, Extreme Platform ONE, Agent ONE, edge AI, access poi
 topic_primary: agentic-wifi
 topics_secondary: [wifi-for-ai]
 novelty_score: 3
+cover: "https://cdn.wifinowglobal.com/uploads/2026/11/Screenshot-2026-11-11-at-17.53.38.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

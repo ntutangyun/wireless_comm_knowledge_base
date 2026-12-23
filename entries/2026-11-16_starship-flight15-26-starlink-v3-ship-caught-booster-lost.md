@@ -12,6 +12,8 @@ topics: [Starlink, Starship, V3, LEO, constellation-deployment, reusability]
 topic_primary: starlink
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://newspaceeconomy.ca/wp-content/uploads/2026/11/9d7df982-1ac2-424d-8256-a3ac05d022c2.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [Wi-Fi-7, onboard-Wi-Fi, rail, 5G]
 topic_primary: wifi7-deployment
 topics_secondary: [roaming-mobility]
 novelty_score: 2
+cover: "https://www.icomera.com/wp-content/uploads/2023/10/Icomera-A2-i-and-A2-e-Features-1024x512.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

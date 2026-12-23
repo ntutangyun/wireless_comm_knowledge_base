@@ -12,6 +12,8 @@ topics: [satellite-edge-computing, orbital-computing, AI-infrastructure, onboard
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.21034v1/SateLight.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

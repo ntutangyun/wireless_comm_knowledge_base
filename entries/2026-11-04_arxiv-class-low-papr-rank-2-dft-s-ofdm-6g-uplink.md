@@ -12,6 +12,8 @@ topics: [DFT-s-OFDM, PAPR, rank-2, 6G-uplink, SLM, PTS, layer-assignment, TR-38.
 topic_primary: 6g-vision
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.00862v1/fig3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

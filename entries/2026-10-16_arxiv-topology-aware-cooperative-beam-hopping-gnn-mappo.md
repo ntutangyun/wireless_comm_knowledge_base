@@ -12,6 +12,8 @@ topics: [LEO, beam-hopping, GNN, MAPPO, multi-agent-RL, power-control]
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.11103v1/multi_satellite_sce.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

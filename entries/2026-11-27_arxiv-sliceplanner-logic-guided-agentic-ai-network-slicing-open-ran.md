@@ -12,6 +12,8 @@ topics: [network-slicing, Open-RAN, near-RT-RIC, FlexRIC, OpenAirInterface, SLA,
 topic_primary: network-slicing
 topics_secondary: [open-ran, cellular-ai]
 novelty_score: 4
+cover: "https://arxiv.org/html/2611.33664v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

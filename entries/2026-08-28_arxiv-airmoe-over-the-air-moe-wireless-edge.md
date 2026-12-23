@@ -12,6 +12,8 @@ topics: [MoE, over-the-air-computation, AirComp, distributed-inference, expert-p
 topic_primary: over-the-air-computation
 topics_secondary: [edge-ai-networking, compute-offloading, on-device-inference]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.22932v2/airmoe_inference_protocol2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

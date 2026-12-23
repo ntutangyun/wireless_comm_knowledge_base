@@ -12,6 +12,8 @@ topics: [O-RAN, network-slicing, MAPPO, QoS-forecasting, PCMCI+, action-arbitrat
 topic_primary: network-slicing
 topics_secondary: [open-ran]
 novelty_score: 2
+cover: "https://arxiv.org/html/2611.12638v1/Figures/fig3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

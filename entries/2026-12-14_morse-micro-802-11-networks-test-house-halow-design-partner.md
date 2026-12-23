@@ -12,6 +12,8 @@ topics: [Wi-Fi HaLow, 802.11ah, interoperability-testing, OpenWrt, OpenWiFi]
 topic_primary: amp-iot
 topics_secondary: []
 novelty_score: 2
+cover: "https://wballiance.com/wp-content/uploads/2022/09/WBA_Yoast-Social-Cards_1200x630px_WBA.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [WPA2, KRACK, CVE-2017-13077, 4-way handshake, RSNIE, operating channel 
 topic_primary: security-privacy
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.05034v1/figs/formal_krack_attack.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

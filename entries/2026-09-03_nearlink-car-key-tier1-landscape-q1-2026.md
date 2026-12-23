@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, digital-car-key, automotive, Tier-1, UWB, Bluetoot
 topic_primary: nearlink-automotive
 topics_secondary: []
 novelty_score: 2
+cover: "https://inews.gtimg.com/om_ls/O-xPp_pYvUpVl8M_7LVSnmilpWFMvdAN42W_S-NVZQvzEAA_330330/0"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [802.11bn, agentic-AI, products, edge-AI]
 topic_primary: ai-for-wifi
 topics_secondary: [wifi8-uhr]
 novelty_score: 2
+cover: "https://ik.imagekit.io/tp/20230801-amd-gaming-home.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

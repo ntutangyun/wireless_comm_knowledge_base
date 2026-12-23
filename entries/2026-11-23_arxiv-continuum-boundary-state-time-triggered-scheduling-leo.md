@@ -12,6 +12,8 @@ topics: [LEO, time-triggered, deterministic-networking, scheduling, rolling-hori
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.24021v1/continuity.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

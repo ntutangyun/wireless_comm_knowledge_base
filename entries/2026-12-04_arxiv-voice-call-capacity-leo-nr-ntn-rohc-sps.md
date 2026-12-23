@@ -12,6 +12,8 @@ topics: [NR-NTN, voice, RoHC, SPS, semi-persistent scheduling, PDCCH, ns-3, 5QI 
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.00312v1/fig_scenario.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [radio-planning, gNB-placement, indoor-5G, private-network, RSRP, LightG
 topic_primary: 5g-nr
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.01510v1/Figs/Setup2.jpeg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

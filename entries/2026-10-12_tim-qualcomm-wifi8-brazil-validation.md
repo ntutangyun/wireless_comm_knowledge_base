@@ -12,6 +12,8 @@ topics: [802.11bn, Wi-Fi 8, operator validation, Dragonwing, XGS-PON]
 topic_primary: wifi8-uhr
 topics_secondary: [wifi7-deployment]
 novelty_score: 3
+cover: "https://teletime.com.br/wp-content/uploads/2026/03/wi-fi-banda-larga-conectividade-internet-conexao-freepik.webp"
+cover_kind: share
 ---
 
 ## Summary (EN)

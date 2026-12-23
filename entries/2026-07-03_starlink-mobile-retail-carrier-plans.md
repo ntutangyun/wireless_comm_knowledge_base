@@ -12,6 +12,8 @@ topics: [Starlink, direct-to-cell, spectrum, D2D, 5G]
 topic_primary: sat-direct-device
 topics_secondary: [starlink, ngso-regulation]
 novelty_score: 3
+cover: "https://d.techtimes.com/en/full/467554/spacex-founder-elon-musk-t-mobile-ceo-mike.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

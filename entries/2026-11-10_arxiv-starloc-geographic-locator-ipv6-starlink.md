@@ -12,6 +12,8 @@ topics: [Starlink, IPv6, GeoFeed, IP-geolocation, locator-identifier-separation,
 topic_primary: starlink
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.08772v1/fig3_hilbert.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

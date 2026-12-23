@@ -12,6 +12,8 @@ topics: [formation-of-arrays, Fraunhofer-distance, near-field, precoding, direct
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.10876v1/conformal.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

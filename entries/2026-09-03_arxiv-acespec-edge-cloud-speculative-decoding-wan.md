@@ -12,6 +12,8 @@ topics: [speculative-decoding, edge-cloud-collaboration, WAN-bandwidth, probabil
 topic_primary: compute-offloading
 topics_secondary: [edge-ai-networking]
 novelty_score: 4
+cover: "https://arxiv.org/html/2609.02514v1/overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

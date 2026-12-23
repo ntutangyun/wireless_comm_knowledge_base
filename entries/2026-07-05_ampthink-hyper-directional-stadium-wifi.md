@@ -11,6 +11,8 @@ topics: [high-density-WiFi, stadium-WiFi, directional-antennas, deployment]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 1
+cover: "https://cdn.wifinowglobal.com/uploads/2026/07/Screenshot-2026-07-04-at-09.29.29.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

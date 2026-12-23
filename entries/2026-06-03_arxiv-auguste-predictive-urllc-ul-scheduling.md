@@ -12,6 +12,8 @@ topics: [URLLC, 5G-NR, uplink-scheduling, online-learning, O-RAN, dApp]
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai, open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.03664v1/map_milcom.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

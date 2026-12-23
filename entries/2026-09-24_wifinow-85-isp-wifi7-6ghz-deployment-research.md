@@ -12,6 +12,8 @@ topics: [802.11be, Wi-Fi-7-deployment, 6-GHz]
 topic_primary: wifi7-deployment
 topics_secondary: [spectrum-policy]
 novelty_score: 2
+cover: "https://cdn.wifinowglobal.com/uploads/2026/09/Square-e1789502495761.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

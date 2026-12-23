@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, digital-car-key, BMW, STMicroelectronics, NXP, Blu
 topic_primary: nearlink-automotive
 topics_secondary: [nearlink-slb, nearlink-sle]
 novelty_score: 3
+cover: "https://n.sinaimg.cn/spider20261028/1/w1920h1281/20261028/82f5-a3659931c2b3bfd245d7f8faf7c53df9.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

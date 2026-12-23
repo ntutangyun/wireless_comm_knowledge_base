@@ -12,6 +12,8 @@ topics: [space-ground computing, capacity region, queue stability, Max-Weight sc
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.15992v1/system.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

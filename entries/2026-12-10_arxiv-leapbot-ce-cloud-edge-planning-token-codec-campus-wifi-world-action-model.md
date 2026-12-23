@@ -12,6 +12,8 @@ topics: [cloud-edge-split, world-action-model, robot, planning-token-codec, stal
 topic_primary: compute-offloading
 topics_secondary: [edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.13438v2/fig1_main_system.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

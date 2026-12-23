@@ -11,6 +11,8 @@ topics: [802.11be, products]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 3
+cover: "https://www.networkworld.com/wp-content/uploads/2026/05/4166854-0-50613700-1777947620-shutterstock_2166900137.jpg?quality=50&strip=all&w=1024"
+cover_kind: share
 ---
 
 ## Summary (EN)

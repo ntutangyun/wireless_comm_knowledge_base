@@ -11,6 +11,8 @@ topics: [802.11be, R-TWT, scheduling, XR]
 topic_primary: rtwt-latency
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2402.15900v1/pics/system-model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

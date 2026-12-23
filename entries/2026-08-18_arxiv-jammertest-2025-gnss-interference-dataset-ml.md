@@ -12,6 +12,8 @@ topics: [GNSS, jamming, spoofing, meaconing, interference-classification, Jammer
 topic_primary: sat-ai
 topics_secondary: [sat-iot]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.15819v2/images/multi_intf/image_frame_138769289703249260_bw_125E+6_yolo.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

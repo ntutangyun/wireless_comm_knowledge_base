@@ -12,6 +12,8 @@ topics: [RRM, AI-RRM, Catalyst-Center, Wi-Fi-7, 6GHz, AI-for-Wi-Fi]
 topic_primary: ai-for-wifi
 topics_secondary: []
 novelty_score: 2
+cover: "https://blogs.cisco.com/gcs/ciscoblogs/1/2026/11/Screenshot-2026-11-10-at-1.32.38-PM-scaled.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

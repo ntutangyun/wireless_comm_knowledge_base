@@ -11,6 +11,8 @@ topics: [802.11az, FTM]
 topic_primary: ftm-ranging
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2604.25541v1/paper_fig5_gnss_vis.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [decentralized-federated-learning, low-power-wireless-mesh, BLE, nRF5284
 topic_primary: edge-federated-learning
 topics_secondary: [on-device-inference]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.10705v1/Reflact.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -11,6 +11,8 @@ topics: [802.11bn, MAPC, MAC-layer, scheduling]
 topic_primary: mapc-cosr
 topics_secondary: [ai-for-wifi]
 novelty_score: 4
+cover: "https://arxiv.org/html/2505.07278v3/Photos/Wojciech_Ciezobka.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

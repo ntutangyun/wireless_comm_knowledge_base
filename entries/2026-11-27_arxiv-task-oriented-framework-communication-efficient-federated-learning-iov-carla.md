@@ -12,6 +12,8 @@ topics: [federated-learning, client-scheduling, quantization, bandwidth-allocati
 topic_primary: edge-federated-learning
 topics_secondary: [task-oriented-communication, over-the-air-computation]
 novelty_score: 2
+cover: "https://arxiv.org/html/2609.04945v2/section2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

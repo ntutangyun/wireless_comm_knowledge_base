@@ -11,6 +11,8 @@ topics: [802.11ax, MAC-layer, scheduling, XR]
 topic_primary: rtwt-latency
 topics_secondary: [ai-for-wifi]
 novelty_score: 4
+cover: "https://www.usenix.org/sites/default/files/usenix_2025_og_1200x630.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

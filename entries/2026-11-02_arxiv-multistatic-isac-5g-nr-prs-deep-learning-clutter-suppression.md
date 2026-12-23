@@ -12,6 +12,8 @@ topics: [ISAC, multistatic-sensing, 5G-NR-PRS, clutter-suppression, deep-learnin
 topic_primary: 6g-vision
 topics_secondary: [5g-nr, cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.40586v1/A_range_doppler_mapsnew3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

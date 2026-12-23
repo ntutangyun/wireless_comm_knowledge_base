@@ -12,6 +12,8 @@ topics: [MCPTT, MCX, mission-critical-communications, QoS, network-slicing, POLQ
 topic_primary: network-slicing
 topics_secondary: [4g-lte]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.19554v1/Picture1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

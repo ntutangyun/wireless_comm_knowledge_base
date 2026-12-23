@@ -12,6 +12,8 @@ topics: [split-computing, federated-learning, knowledge-distillation, head-netwo
 topic_primary: edge-federated-learning
 topics_secondary: [compute-offloading]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.27952v1/teacher_student_model7.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

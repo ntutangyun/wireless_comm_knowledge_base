@@ -12,6 +12,8 @@ topics: [CBRS, spectrum access system, database-driven cognitive radio, post-qua
 topic_primary: cellular-spectrum
 topics_secondary: [cellular-security]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.05999v1/SPARQ-System-Architecture-v2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

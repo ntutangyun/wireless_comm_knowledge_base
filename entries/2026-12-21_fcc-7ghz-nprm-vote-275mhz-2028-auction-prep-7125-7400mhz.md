@@ -12,6 +12,8 @@ topics: [7 GHz, 7125-7400 MHz, FCC, spectrum-auction, mid-band, IMT, WRC-27, 6 G
 topic_primary: cellular-spectrum
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://storage.ghost.io/c/29/97/29976d9d-89ea-4c77-8c0b-0e8a0eafed35/content/images/2026/12/screen_shot_2026-12-17_at_14.35.43@2x-1.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

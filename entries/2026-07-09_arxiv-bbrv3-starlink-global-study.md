@@ -12,6 +12,8 @@ topics: [Starlink, LEO, TCP, BBR, congestion-control, measurement]
 topic_primary: starlink
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2607.07133v1/Images/testbed_TCM.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

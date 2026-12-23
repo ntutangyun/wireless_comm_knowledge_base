@@ -12,6 +12,8 @@ topics: [Starlink, WebRTC, real-time-communication, service-point-selection, PoP
 topic_primary: starlink
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.35874v1/x1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

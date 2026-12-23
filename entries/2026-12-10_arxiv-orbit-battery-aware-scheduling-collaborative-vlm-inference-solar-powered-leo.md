@@ -12,6 +12,8 @@ topics: [LEO, vision-language model, split inference, Lyapunov scheduling, eclip
 topic_primary: sat-ai
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.13674v1/3_challenge.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

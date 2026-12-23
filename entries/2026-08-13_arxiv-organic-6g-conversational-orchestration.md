@@ -12,6 +12,8 @@ topics: [6G, LLM-agents, orchestration, A2A, network-automation]
 topic_primary: cellular-ai
 topics_secondary: [6g-vision]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.10714v1/fig1_v1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

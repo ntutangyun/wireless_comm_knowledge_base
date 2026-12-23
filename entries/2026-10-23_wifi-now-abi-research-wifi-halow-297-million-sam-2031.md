@@ -12,6 +12,8 @@ topics: [Wi-Fi HaLow, 802.11ah, S1G, market forecast, smart home, smart metering
 topic_primary: amp-iot
 topics_secondary: [wifi7-deployment]
 novelty_score: 2
+cover: "https://cdn.wifinowglobal.com/uploads/2026/10/HaLowABiReport.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

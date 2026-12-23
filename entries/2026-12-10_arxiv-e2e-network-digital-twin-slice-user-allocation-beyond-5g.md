@@ -12,6 +12,8 @@ topics: [network-digital-twin, network-slicing, eMBB, URLLC, mMTC, GNN, RouteNet
 topic_primary: network-slicing
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.09883v1/fig_1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

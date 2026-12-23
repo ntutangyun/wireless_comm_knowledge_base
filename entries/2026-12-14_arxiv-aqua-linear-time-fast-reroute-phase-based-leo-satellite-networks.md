@@ -12,6 +12,8 @@ topics: [fast reroute, inter-satellite link failure, Walker-Delta constellation,
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.16756v1/figures/topo.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

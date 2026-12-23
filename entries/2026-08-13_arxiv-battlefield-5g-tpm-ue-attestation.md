@@ -12,6 +12,8 @@ topics: [5G-SA, security, TPM, PKI, attestation, MILCOM]
 topic_primary: cellular-security
 topics_secondary: [5g-nr]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.11293v1/tactical.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

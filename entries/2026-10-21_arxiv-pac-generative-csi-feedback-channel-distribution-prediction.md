@@ -12,6 +12,8 @@ topics: [massive-MIMO, CSI-feedback, FDD, entropy-coding, Transformer, DeepMIMO,
 topic_primary: cellular-massive-mimo
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.16796v1/single_frame_example.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

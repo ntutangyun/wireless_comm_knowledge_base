@@ -12,6 +12,8 @@ topics: [ISAC, network-slicing, SaaS, CaaS, SAC, CAS, bistatic-sensing, SLA-sati
 topic_primary: network-slicing
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.03879v1/0_scenario.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [satellite-security, COTS, COM-subsystem, firmware]
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 4
+cover: "https://arxiv.org/html/2610.06258v1/spectrum_compare2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [RF front end, digital predistortion, EVM, Wi-Fi 8, 802.11bn, power ampl
 topic_primary: wifi8-uhr
 topics_secondary: [energy-power-save]
 novelty_score: 3
+cover: "https://cdn.wifinowglobal.com/uploads/2026/10/thumb_quantalrf_dr_ali_fard_600.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

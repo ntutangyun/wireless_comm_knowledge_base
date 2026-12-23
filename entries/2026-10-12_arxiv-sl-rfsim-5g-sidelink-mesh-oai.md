@@ -12,6 +12,8 @@ topics: [5G-NR-Sidelink, D2D, multi-hop-relay, mesh-networking, BATMAN-adv, Open
 topic_primary: 5g-nr
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.01632v1/images/OAI_Mesh.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

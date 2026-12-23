@@ -12,6 +12,8 @@ topics: [decision-transformer, prompt-learning, RRM, CoMP, multi-cell-selection,
 topic_primary: cellular-ai
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.04328v1/New_Figures/main_figure.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

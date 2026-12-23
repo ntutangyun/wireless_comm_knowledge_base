@@ -12,6 +12,8 @@ topics: [6G, handover, RAN, machine-learning, Xn-interface]
 topic_primary: 6g-vision
 topics_secondary: [cellular-ai, 5g-nr]
 novelty_score: 4
+cover: "https://arxiv.org/html/2605.00593v2/images/postho_accuracy_vienna.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

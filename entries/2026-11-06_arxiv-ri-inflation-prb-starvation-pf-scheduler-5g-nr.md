@@ -12,6 +12,8 @@ topics: [proportional-fair-scheduling, rank-indicator, PRB-starvation, denial-of
 topic_primary: cellular-security
 topics_secondary: [5g-nr, open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.07225v1/rank_inflation_injector.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

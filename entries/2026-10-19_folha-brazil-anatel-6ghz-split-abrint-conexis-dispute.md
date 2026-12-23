@@ -12,6 +12,8 @@ topics: [6 GHz, spectrum, AFC, Anatel, Brazil, Wi-Fi 7, Wi-Fi 8]
 topic_primary: spectrum-policy
 topics_secondary: [wifi7-deployment]
 novelty_score: 3
+cover: "https://f.i.uol.com.br/fotografia/2026/10/12/17918546766acd885486260_1791854676_3x2_rt.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

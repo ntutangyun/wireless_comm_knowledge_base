@@ -12,6 +12,8 @@ topics: [network digital twin, SUMO, Amarisoft, UE emulation, handover, 5G SA te
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.03714v1/photograph.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

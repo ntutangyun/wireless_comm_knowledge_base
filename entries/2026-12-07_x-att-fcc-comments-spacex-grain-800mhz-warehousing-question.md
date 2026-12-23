@@ -12,6 +12,8 @@ topics: [SpaceX, Grain-Management, AT&T, 800-MHz, FCC, direct-to-cell, spectrum 
 topic_primary: sat-direct-device
 topics_secondary: []
 novelty_score: 2
+cover: "https://eu-images.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf09bca876804f230/68069de33356155de40c3453/FCC_Meeting_Room_Dais-CMR.jpg?disable=upscale&width=1200&height=630&fit=crop"
+cover_kind: share
 ---
 
 ## Summary (EN)

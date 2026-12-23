@@ -11,6 +11,8 @@ topics: [802.11az, PHY-layer]
 topic_primary: ftm-ranging
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2511.17935v1/Figures/FTM_Working_Diagram.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

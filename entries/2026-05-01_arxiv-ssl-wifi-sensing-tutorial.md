@@ -11,6 +11,8 @@ topics: [WiFi-sensing, generative-AI]
 topic_primary: sensing-csi
 topics_secondary: [ai-for-wifi]
 novelty_score: 3
+cover: "https://arxiv.org/html/2506.12052v1/CSI_Flowchart.drawio.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [FCC, NGSO, licensing, Part-100, C-band, spectrum-auction, SSA]
 topic_primary: ngso-regulation
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://spacenews.com/wp-content/uploads/2025/10/FCC-chairman-scaled.jpeg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [Starlink, RTT-prediction, LSTM, serving-satellite-identification, hando
 topic_primary: starlink
 topics_secondary: [leo-constellations, sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.32540v1/lee1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

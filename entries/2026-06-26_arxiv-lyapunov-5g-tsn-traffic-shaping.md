@@ -12,6 +12,8 @@ topics: [5G-TSN, deterministic-latency, traffic-shaping, private-5G, industrial-
 topic_primary: 5g-nr
 topics_secondary: [network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.25823v1/Figures/SystemOverview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

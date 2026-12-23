@@ -12,6 +12,8 @@ topics: [BLE, channel-sounding, tone-selection, Wi-Fi-coexistence, phase-based-r
 topic_primary: bt-channel-sounding
 topics_secondary: [bt-location]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.23471v1/fig_detector.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

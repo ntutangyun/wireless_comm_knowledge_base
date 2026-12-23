@@ -12,6 +12,8 @@ topics: [vehicular-edge-computing, task-offloading, O-RAN, robust-optimization, 
 topic_primary: compute-offloading
 topics_secondary: [edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.34953v1/x1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

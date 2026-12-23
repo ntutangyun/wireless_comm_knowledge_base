@@ -12,6 +12,8 @@ topics: [BLE, HDT, LE-Audio, channel-sounding, test-equipment]
 topic_primary: bt-le
 topics_secondary: [bt-le-audio, bt-channel-sounding]
 novelty_score: 2
+cover: "https://cdn.rohde-schwarz.com/pws/_tech/images/img_static/Rohde_Schwarz_SocialShare.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

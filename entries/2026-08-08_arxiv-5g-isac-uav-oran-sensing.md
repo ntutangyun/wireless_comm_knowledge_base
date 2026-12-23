@@ -12,6 +12,8 @@ topics: [5G-NR, O-RAN, ISAC, sensing, xApp, UAV]
 topic_primary: 5g-nr
 topics_secondary: [open-ran, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.05826v1/rdmap_preeca.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

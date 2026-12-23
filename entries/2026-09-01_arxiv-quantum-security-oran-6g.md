@@ -12,6 +12,8 @@ topics: [O-RAN, quantum-security, post-quantum-cryptography, quantum-authenticat
 topic_primary: cellular-security
 topics_secondary: [open-ran]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.28480v1/Figures/Auth_xApp_v2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

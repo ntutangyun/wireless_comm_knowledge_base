@@ -12,6 +12,8 @@ topics: [WiFi-sensing, CSI, Intel AX210, FeitCSI, Raspberry Pi, open-source tool
 topic_primary: sensing-csi
 topics_secondary: [wifi-for-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.22581v1/vespercsi_dataflow.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

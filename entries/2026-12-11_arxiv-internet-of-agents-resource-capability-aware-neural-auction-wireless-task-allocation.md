@@ -12,6 +12,8 @@ topics: [internet-of-agents, task-allocation, neural-auction, wireless-uplink-do
 topic_primary: edge-orchestration
 topics_secondary: [edge-ai-networking]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.14229v1/A2A_system_model_draft4.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

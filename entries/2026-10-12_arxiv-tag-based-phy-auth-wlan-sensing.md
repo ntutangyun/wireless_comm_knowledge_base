@@ -12,6 +12,8 @@ topics: [802.11bf, WLAN sensing, spoofing, physical-layer authentication, NDP]
 topic_primary: security-privacy
 topics_secondary: [sensing-csi]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.33539v1/zerrari_WCL2026-0555_fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

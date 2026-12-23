@@ -12,6 +12,8 @@ topics: [7GHz, 6G, Verizon, indoor-coverage, NTIA, spectrum, 400MHz-channel, ISA
 topic_primary: cellular-spectrum
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://eu-images.contentstack.com/v3/assets/blt23eb5bbc4124baa6/blt8a4eef8686ebb885/68d29fa042ae2225eb9e98f1/Yago_Tenorio_Verizon_CTO.png?disable=upscale&width=1200&height=630&fit=crop"
+cover_kind: share
 ---
 
 ## Summary (EN)

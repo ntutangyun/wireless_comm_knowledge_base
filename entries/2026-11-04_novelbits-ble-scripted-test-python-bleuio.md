@@ -12,6 +12,8 @@ topics: [BLE, testing, automation, AT-commands, BleuIO, GATT, CCCD, notification
 topic_primary: bt-le
 topics_secondary: []
 novelty_score: 1
+cover: "https://storage.ghost.io/c/86/70/8670d5a8-12b7-448c-b3db-a85bc1fcdea7/content/images/size/w1200/2026/11/featured-image.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

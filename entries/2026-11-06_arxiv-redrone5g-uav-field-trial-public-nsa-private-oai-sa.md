@@ -12,6 +12,8 @@ topics: [UAV, drone-media, field-trial, 5G-NSA, 5G-SA, OpenAirInterface, uplink-
 topic_primary: 5g-nr
 topics_secondary: [open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.07068v1/Resources/figures/redrone_system_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

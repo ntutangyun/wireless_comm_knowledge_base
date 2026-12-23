@@ -12,6 +12,8 @@ topics: [LEO, coexistence, spectrum sharing, FCC, satellite selection, Ka-band, 
 topic_primary: ngso-regulation
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.10462v1/leo_ground_grid.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

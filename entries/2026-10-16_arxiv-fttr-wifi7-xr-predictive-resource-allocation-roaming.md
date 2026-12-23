@@ -12,6 +12,8 @@ topics: [FTTR, Wi-Fi 7, MLO, OFDMA, XR, traffic forecasting, roaming, TCN-BiLSTM
 topic_primary: roaming-mobility
 topics_secondary: [mlo, rtwt-latency, ai-for-wifi]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.15581v1/xr_collaboration.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [6G, ISAC, security, beamforming, game-theory, reinforcement-learning, m
 topic_primary: cellular-security
 topics_secondary: [cellular-ai, 6g-vision]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.06115v1/Figure1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

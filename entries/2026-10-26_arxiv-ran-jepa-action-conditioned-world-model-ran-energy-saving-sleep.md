@@ -12,6 +12,8 @@ topics: [RAN-energy-saving, world-model, JEPA, cell-sleep, action-conditioned-le
 topic_primary: cellular-ai
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.17584v3/testbed.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

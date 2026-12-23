@@ -12,6 +12,8 @@ topics: [network-slicing, non-3GPP-access, TNGF, Wi-Fi, multi-RAT, free5GC, airt
 topic_primary: network-slicing
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.02625v1/figuras/multi-RAT-Arch-High-View-v1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

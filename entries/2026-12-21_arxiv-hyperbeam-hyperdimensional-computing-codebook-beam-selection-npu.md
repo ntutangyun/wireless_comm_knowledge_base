@@ -12,6 +12,8 @@ topics: [beam-management, codebook-beamforming, hyperdimensional-computing, edge
 topic_primary: cellular-ai
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.29033v1/figures/hyperbeam.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

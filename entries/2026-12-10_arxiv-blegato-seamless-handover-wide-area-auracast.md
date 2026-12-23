@@ -12,6 +12,8 @@ topics: [Auracast, LE-Audio, broadcast-audio, handover, periodic-advertising, BI
 topic_primary: bt-le-audio
 topics_secondary: [bt-le]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.13668v1/Figures/floorplan_iiot_clean.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [cell-free massive MIMO, hybrid beamforming, mmWave, physical layer secu
 topic_primary: cellular-massive-mimo
 topics_secondary: [cellular-security]
 novelty_score: 2
+cover: "https://arxiv.org/html/2612.21619v1/sm.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

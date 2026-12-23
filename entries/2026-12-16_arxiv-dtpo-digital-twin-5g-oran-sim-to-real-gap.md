@@ -12,6 +12,8 @@ topics: [digital twin, AI-RAN, O-RAN, sim-to-real gap, ray tracing, Bayesian opt
 topic_primary: cellular-ai
 topics_secondary: [open-ran, 5g-nr]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.22701v1/digital_twin.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

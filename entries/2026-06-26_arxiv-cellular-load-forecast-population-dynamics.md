@@ -12,6 +12,8 @@ topics: [cellular-load-forecasting, mobility, population-dynamics, traffic-predi
 topic_primary: cellular-ai
 topics_secondary: [5g-nr]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.25709v1/overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

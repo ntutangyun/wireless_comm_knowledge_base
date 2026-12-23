@@ -12,6 +12,8 @@ topics: [PHY-security, adversarial-ML, autoencoder, AI-native-air-interface, jam
 topic_primary: cellular-security
 topics_secondary: [cellular-ai, 6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2607.19448v1/system_attack_model33.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

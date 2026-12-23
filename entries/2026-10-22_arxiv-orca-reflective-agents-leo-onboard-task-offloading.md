@@ -12,6 +12,8 @@ topics: [task-offloading, inter-satellite-links, onboard-LLM, multi-agent, Walke
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.28404v1/conference_framework.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

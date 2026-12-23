@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, SLE, E2.0, smartphone, NearLink-audio, precise fin
 topic_primary: nearlink-sle
 topics_secondary: []
 novelty_score: 1
+cover: "https://x0.ifengimg.com/res/2026/32B1D315171A854CBF2120BC892B0B66523FEE4E_size6_w720_h380.webp"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -11,6 +11,8 @@ topics: [802.11be, agentic-AI, scheduling]
 topic_primary: spectrum-policy
 topics_secondary: [agentic-wifi, ai-for-wifi]
 novelty_score: 4
+cover: "https://arxiv.org/html/2510.17814v1/40MB-throughput_all.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

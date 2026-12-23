@@ -12,6 +12,8 @@ topics: [ViT, model-partitioning, token-compression, LEO-constellation, hierarch
 topic_primary: compute-offloading
 topics_secondary: [edge-orchestration]
 novelty_score: 4
+cover: "https://arxiv.org/html/2609.03318v1/motivation_content_sensitivity_heatmap.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

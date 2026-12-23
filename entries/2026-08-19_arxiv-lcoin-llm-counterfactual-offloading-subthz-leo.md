@@ -12,6 +12,8 @@ topics: [LEO-edge-computing, computation-offloading, sub-THz, 220-GHz, potential
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.16174v1/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

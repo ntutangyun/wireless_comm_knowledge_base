@@ -12,6 +12,8 @@ topics: [uwb-ranging, 802.15.4ab, narrowband-assist, multi-millisecond-ranging, 
 topic_primary: uwb-ranging
 topics_secondary: [uwb-radar, uwb-fi-ra]
 novelty_score: 3
+cover: "https://blog.st.com/wp-content/uploads/2026/05/ST64UWB-hero.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

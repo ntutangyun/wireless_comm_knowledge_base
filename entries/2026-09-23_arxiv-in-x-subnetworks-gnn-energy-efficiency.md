@@ -12,6 +12,8 @@ topics: [6G, in-X-subnetworks, GNN, power-control, energy-efficiency, 3GPP-chann
 topic_primary: 6g-vision
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.24263v1/figure/AvNetEEBar.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

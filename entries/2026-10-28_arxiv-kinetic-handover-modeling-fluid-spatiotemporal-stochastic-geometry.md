@@ -12,6 +12,8 @@ topics: [handover, mobility-management, stochastic-geometry, Poisson-Voronoi, no
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.34211v1/images/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

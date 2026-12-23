@@ -12,6 +12,8 @@ topics: [5G-NR, AI-RAN, link-adaptation, MCS, reinforcement-learning, OLLA, dApp
 topic_primary: cellular-ai
 topics_secondary: [5g-nr, open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.23110v1/fig2_method_comparison.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

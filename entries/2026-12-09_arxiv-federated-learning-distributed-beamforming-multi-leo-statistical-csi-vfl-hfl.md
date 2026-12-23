@@ -12,6 +12,8 @@ topics: [LEO, hybrid beamforming, statistical CSI, federated learning, VFL, HFL,
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.11023v1/SYSTEM_MODEL_FIGURE.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

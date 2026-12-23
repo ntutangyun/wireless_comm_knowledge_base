@@ -12,6 +12,8 @@ topics: [AST-SpaceMobile, AT&T, handoff, direct-to-device, Ericsson, Nokia, mobi
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://www.satellitetoday.com/wp-content/uploads/2026/11/Screenshot-2026-11-03-at-4.20.45-PM.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

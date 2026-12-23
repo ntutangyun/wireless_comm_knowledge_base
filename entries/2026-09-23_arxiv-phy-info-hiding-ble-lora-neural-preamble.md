@@ -12,6 +12,8 @@ topics: [bt-security, covert-channel, steganography, physical-layer, neural-netw
 topic_primary: bt-security
 topics_secondary: [security-privacy]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.23319v1/experiment_pic.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

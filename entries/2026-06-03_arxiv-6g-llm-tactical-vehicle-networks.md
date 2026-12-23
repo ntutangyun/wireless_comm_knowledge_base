@@ -12,6 +12,8 @@ topics: [6G, LLM, semantic-communication, V2X, edge-cloud, autonomous-vehicles]
 topic_primary: 6g-vision
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.01312v1/intro.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

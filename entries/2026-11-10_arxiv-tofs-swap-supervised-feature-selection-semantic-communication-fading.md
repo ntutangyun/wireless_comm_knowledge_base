@@ -12,6 +12,8 @@ topics: [semantic-communication, task-oriented-communication, feature-selection,
 topic_primary: task-oriented-communication
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.09173v1/workflow.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

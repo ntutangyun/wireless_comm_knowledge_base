@@ -12,6 +12,8 @@ topics: [NearLink, certification, conformance-testing, iSLA, market-access]
 topic_primary: nearlink-sle
 topics_secondary: [nearlink-slb, nearlink-automotive]
 novelty_score: 2
+cover: "https://www.comentropy.org/wp-content/uploads/2026/07/1-6-iSLA-300x128-1.webp"
+cover_kind: share
 ---
 
 ## Summary (EN)

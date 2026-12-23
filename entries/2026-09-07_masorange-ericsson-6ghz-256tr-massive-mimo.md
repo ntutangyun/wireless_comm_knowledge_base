@@ -12,6 +12,8 @@ topics: [6G, massive-MIMO, 256TR, MasOrange, Ericsson, beamforming, 6GHz, Spain]
 topic_primary: cellular-massive-mimo
 topics_secondary: [6g-vision]
 novelty_score: 2
+cover: "https://assets.telecomtv.com/assets/telecomtv/masorange-prepares-for-6g-23090.jpg?w=1200"
+cover_kind: share
 ---
 
 ## Summary (EN)

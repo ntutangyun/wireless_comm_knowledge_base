@@ -11,6 +11,8 @@ topics: [802.11az, security, PHY-layer]
 topic_primary: ftm-ranging
 topics_secondary: [security-privacy]
 novelty_score: 3
+cover: "https://arxiv.org/html/2509.03901v1/x1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

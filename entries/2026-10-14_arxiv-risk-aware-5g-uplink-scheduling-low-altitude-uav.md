@@ -12,6 +12,8 @@ topics: [UAV, uplink-scheduling, operational-risk, Max-Weight, Age-of-Informatio
 topic_primary: 5g-nr
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.07101v1/fig_mx2_video_oai.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

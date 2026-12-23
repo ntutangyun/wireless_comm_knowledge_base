@@ -12,6 +12,8 @@ topics: [over-the-air-computation, federated-learning, beamforming, device-group
 topic_primary: over-the-air-computation
 topics_secondary: [edge-federated-learning]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.08783v1/Fig1_MixDatasets_testAcc_N8K20_ModelA.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

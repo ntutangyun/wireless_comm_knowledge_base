@@ -12,6 +12,8 @@ topic_primary: open-ran
 topics_secondary: [5g-nr, cellular-ai]
 technology: cellular
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.01112v1/images/gNBLayoutFixed.PNG"
+cover_kind: figure
 ---
 
 ## Summary (EN)

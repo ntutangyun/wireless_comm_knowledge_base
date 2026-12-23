@@ -12,6 +12,8 @@ topics: [Wi-Fi 7, 802.11be, public Wi-Fi, bus Wi-Fi, LG Uplus, Korea]
 topic_primary: wifi7-deployment
 topics_secondary: [roaming-mobility]
 novelty_score: 3
+cover: "https://wimg.sedaily.com/news/cms/2026/11/26/rcv.NEWSIS.NEWSIS.20261126.NISI20261126_0021546274_P1.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

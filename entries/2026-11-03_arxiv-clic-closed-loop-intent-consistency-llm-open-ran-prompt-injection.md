@@ -12,6 +12,8 @@ topics: [O-RAN, RIC, xApp, rApp, prompt-injection, virtual-prompt-injection, LLM
 topic_primary: cellular-security
 topics_secondary: [open-ran, network-slicing, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.40744v1/Picture1.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [WiFi-sensing, CSI, adversarial-attack, privacy, GAIL, LTF, MIMO]
 topic_primary: security-privacy
 topics_secondary: [sensing-csi]
 novelty_score: 4
+cover: "https://arxiv.org/html/2609.24173v2/sysModel.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

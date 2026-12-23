@@ -12,6 +12,8 @@ topics: [GNSS-inter-satellite-links, onboard-routing, contact-graph-routing, top
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.07056v2/System_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

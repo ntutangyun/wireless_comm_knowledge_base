@@ -12,6 +12,8 @@ topics: [Auracast, LE Audio, voice broadcast, Android, Pixel, assistive listenin
 topic_primary: bt-le-audio
 topics_secondary: []
 novelty_score: 2
+cover: "https://www.androidauthority.com/wp-content/uploads/2026/08/android-17-qpr2-beta-3-hands-on-quick-settings-1-scaled.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [task-oriented-semantic-communication, DeepJSCC, LLM-code-evolution, AWG
 topic_primary: task-oriented-communication
 topics_secondary: [compute-offloading]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.29641v2/fig2_comrsi_framework.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

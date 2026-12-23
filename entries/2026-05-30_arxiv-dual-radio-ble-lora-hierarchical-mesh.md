@@ -12,6 +12,8 @@ topic_primary: bt-mesh
 topics_secondary: [bt-le]
 technology: bluetooth
 novelty_score: 3
+cover: "https://arxiv.org/html/2604.15532v1/author-photo.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

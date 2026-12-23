@@ -12,6 +12,8 @@ topics: [UWB, 802.15.4ab, omlox, FiRa, indoor-navigation, enterprise-AP, UWB-rad
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 3
+cover: "https://cdn.wifinowglobal.com/uploads/2026/11/UWB-in-action-2026-thumb.gif"
+cover_kind: share
 ---
 
 ## Summary (EN)

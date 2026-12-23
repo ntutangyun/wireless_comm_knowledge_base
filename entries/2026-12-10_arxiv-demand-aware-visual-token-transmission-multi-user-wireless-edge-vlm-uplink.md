@@ -12,6 +12,8 @@ topics: [wireless-edge-inference, vision-language-model, visual-token-selection,
 topic_primary: compute-offloading
 topics_secondary: [task-oriented-communication]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.12334v1/systemmodel-cropped-0929-01.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [network-slicing, O-RAN, OpenAirInterface, OCUDU, MAC-scheduler, intra-U
 topic_primary: network-slicing
 topics_secondary: [open-ran, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.21937v1/testbed.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

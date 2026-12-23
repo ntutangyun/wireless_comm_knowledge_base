@@ -12,6 +12,8 @@ topics: [cell-free-massive-MIMO, FDD, angle-reciprocity, SLNR-precoding, semidef
 topic_primary: cellular-massive-mimo
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.25968v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

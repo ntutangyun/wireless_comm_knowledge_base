@@ -12,6 +12,8 @@ topics: [Huawei, Router X2, Router X2 Pro, Wi-Fi 7+, Lingxiao 760, NearLink gate
 topic_primary: wifi7-deployment
 topics_secondary: [nearlink-slb, roaming-mobility]
 novelty_score: 2
+cover: "https://x0.ifengimg.com/res/2026/7269245EF57369759CEB190E0EBB8A8C4D40B613_size8_w720_h380.webp"
+cover_kind: share
 ---
 
 ## Summary (EN)

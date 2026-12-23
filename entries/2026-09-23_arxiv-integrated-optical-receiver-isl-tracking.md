@@ -11,6 +11,8 @@ source_quality: full
 topics: [inter-satellite-link, optical-receiver, fine-tracking, Fresnel-optics, angle-of-arrival]
 topic_primary: leo-constellations
 novelty_score: 2
+cover: "https://arxiv.org/html/2609.25971v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

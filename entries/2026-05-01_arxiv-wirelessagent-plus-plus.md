@@ -11,6 +11,8 @@ topics: [agentic-AI, generative-AI]
 topic_primary: agentic-wifi
 topics_secondary: []
 novelty_score: 4
+cover: "https://arxiv.org/html/2603.00501v1/Figs/system_overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

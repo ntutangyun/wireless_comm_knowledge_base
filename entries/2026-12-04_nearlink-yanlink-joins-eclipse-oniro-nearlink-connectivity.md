@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, Oniro, Eclipse Foundation, YanLink, OpenHarmony, i
 topic_primary: nearlink-sle
 topics_secondary: [nearlink-slb]
 novelty_score: 2
+cover: "https://www.eclipse.org/eclipse.org-common/themes/solstice/public/images/logo/eclipse-foundation-400x400.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

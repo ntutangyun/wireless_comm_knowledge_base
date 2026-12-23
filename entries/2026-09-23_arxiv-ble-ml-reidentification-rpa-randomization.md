@@ -12,6 +12,8 @@ topics: [bt-security, MAC-randomization, RPA, privacy, machine-learning]
 topic_primary: bt-security
 topics_secondary: [security-privacy]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.26079v2/target_ads_and_rotations_per_trace.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

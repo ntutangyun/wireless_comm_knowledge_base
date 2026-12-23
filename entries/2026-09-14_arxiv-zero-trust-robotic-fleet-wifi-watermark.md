@@ -12,6 +12,8 @@ topics: [security-privacy, deauthentication, rogue-AP, TPM, SIEM]
 topic_primary: security-privacy
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.05741v1/Figures/Attack_overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

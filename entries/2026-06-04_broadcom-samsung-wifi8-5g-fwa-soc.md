@@ -12,6 +12,8 @@ topics: [802.11bn, Wi-Fi-8, products, FWA, Broadcom, Samsung]
 topic_primary: wifi8-uhr
 topics_secondary: []
 novelty_score: 2
+cover: "https://www.networkworld.com/wp-content/uploads/2026/06/4179519-0-71537400-1780339271-shutterstock_1481505440.jpg?quality=50&strip=all&w=1024"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [satellite-IoT, Walker-Star, coverage-gaps, revisit-time, retransmission
 topic_primary: sat-iot
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.41440v1/heatmap_safe.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

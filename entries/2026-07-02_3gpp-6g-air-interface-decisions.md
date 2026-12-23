@@ -12,6 +12,8 @@ topics: [6G, 3GPP, Release-21, OFDM, LDPC, waveform]
 topic_primary: 6g-vision
 topics_secondary: [cellular-spectrum, open-ran]
 novelty_score: 3
+cover: "https://rcrwireless.com/wp-content/uploads/2026/07/Qualcomm-6G.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [LLM-inference, speculative-decoding, satellite-computing, space-air-gro
 topic_primary: compute-offloading
 topics_secondary: [edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.02465v1/figure1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

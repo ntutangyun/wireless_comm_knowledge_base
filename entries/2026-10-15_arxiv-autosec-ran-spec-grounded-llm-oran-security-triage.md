@@ -12,6 +12,8 @@ topics: [O-RAN, security, LLM, LoRA, RAG, eCPRI, fronthaul, DDoS, TS-33.501, WG1
 topic_primary: cellular-security
 topics_secondary: [open-ran, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.15995v1/6-2-2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

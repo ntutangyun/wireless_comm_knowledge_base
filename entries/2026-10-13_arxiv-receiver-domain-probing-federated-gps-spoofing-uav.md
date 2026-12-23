@@ -12,6 +12,8 @@ topics: [GNSS, GPS-spoofing, federated-learning, UAV, backdoor]
 topic_primary: sat-ai
 topics_secondary: [ngso-regulation]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.10360v2/figures/Figure1_Capstone.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

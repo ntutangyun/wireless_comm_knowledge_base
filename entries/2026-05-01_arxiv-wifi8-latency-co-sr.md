@@ -11,6 +11,8 @@ topics: [802.11bn, MAPC, MAC-layer, scheduling, XR]
 topic_primary: mapc-cosr
 topics_secondary: [rtwt-latency]
 novelty_score: 4
+cover: "https://arxiv.org/html/2507.18480v1/allRandomDeployments.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

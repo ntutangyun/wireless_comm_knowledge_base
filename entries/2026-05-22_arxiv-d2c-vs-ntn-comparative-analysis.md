@@ -12,6 +12,8 @@ technology: cellular
 topic_primary: ntn
 topics_secondary: [6g-vision, 5g-nr]
 novelty_score: 4
+cover: "https://arxiv.org/html/2605.05843v1/dtc_vs_ntn.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

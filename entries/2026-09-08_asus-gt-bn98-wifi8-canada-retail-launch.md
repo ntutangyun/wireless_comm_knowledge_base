@@ -12,6 +12,8 @@ topics: [Wi-Fi 8, 802.11bn, ASUS, ROG Rapture, GT-BN98 Pro, retail launch, Canad
 topic_primary: wifi8-uhr
 topics_secondary: [wifi7-deployment]
 novelty_score: 1
+cover: "https://press.asus.com/assets/w_1200,h_630/0793d05f-f789-419a-b52d-76630a414853/ROG%20Rapture%20GT-BN98%20Series.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

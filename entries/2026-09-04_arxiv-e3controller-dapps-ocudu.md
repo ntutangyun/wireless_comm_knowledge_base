@@ -12,6 +12,8 @@ topics: [O-RAN, dApps, E3-interface, OCUDU, real-time-RIC, jbpf, sidecar, spectr
 topic_primary: open-ran
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.03162v1/e3_arch_v3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

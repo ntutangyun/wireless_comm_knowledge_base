@@ -12,6 +12,8 @@ topics: [802.11bx, WIN, Wi-Fi 9, AI, AC_AI, TGbu, standards-survey]
 topic_primary: wifi8-uhr
 topics_secondary: [agentic-wifi, ai-for-wifi]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.07900v1/drivers.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [UWB, channel-charting, passive-UWB, indoor-localization, label-free, CS
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.25199v1/ChronoChart.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [QKD, quantum-optical-link, atmospheric-channel, Micius, Hispasat, Starl
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.27856v1/Figures/temperature_pressure_atmosphere.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

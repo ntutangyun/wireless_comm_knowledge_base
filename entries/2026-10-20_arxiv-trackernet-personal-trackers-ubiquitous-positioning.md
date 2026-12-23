@@ -12,6 +12,8 @@ topics: [UWB, personal-trackers, indoor-positioning, mobile-anchors, TrackerNet,
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.24249v1/Vision_paper_cover.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

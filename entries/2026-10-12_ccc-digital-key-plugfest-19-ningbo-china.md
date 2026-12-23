@@ -12,6 +12,8 @@ topics: [UWB, CCC, Digital-Key, BLE, NFC, interoperability, certification, autom
 topic_primary: uwb-fi-ra
 topics_secondary: [uwb-ranging]
 novelty_score: 2
+cover: "https://carconnectivity.org/wp-content/uploads/2026/02/20.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

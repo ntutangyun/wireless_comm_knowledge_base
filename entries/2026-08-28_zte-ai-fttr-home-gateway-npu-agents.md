@@ -12,6 +12,8 @@ topics: [FTTR, home-gateway, NPU, on-device-agent, NAS, TCN, home-network-securi
 topic_primary: home-edge-ai
 topics_secondary: []
 novelty_score: 2
+cover: "https://image.theregister.com/5263597.jpg?imageId=5263597&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683"
+cover_kind: share
 ---
 
 ## Summary (EN)

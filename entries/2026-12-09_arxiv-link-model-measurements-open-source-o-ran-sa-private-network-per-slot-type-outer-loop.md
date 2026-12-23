@@ -12,6 +12,8 @@ topics: [O-RAN, OpenAirInterface, private network, 5G SA, TDD, link adaptation, 
 topic_primary: 5g-nr
 topics_secondary: [open-ran]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.09094v1/fig_bench_photo.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [LEO, link-forecasting, Starlink, physics-informed-ML, foundation-model,
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 4
+cover: "https://arxiv.org/html/2609.26696v1/figures/teaser_figure.drawio.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

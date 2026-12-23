@@ -12,6 +12,8 @@ topics: [BLE, HDT, LE-Audio, SoC]
 topic_primary: bt-le-audio
 topics_secondary: [bt-le]
 novelty_score: 2
+cover: "https://cdn.xingosoftware.com/audioxpress/images/fetch/dpr_1/https%3A%2F%2Faudioxpress.com%2Fassets%2Fupload%2Fimages%2F1%2F20260804131946_Ceva-PR-WiFi-Bluetooth-Actions-260727-TWeb.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

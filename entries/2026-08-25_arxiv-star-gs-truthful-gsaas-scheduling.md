@@ -12,6 +12,8 @@ topics: [ground-station-as-a-service, GSaaS, downlink-scheduling, visibility-win
 topic_primary: leo-constellations
 topics_secondary: [sat-iot]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.22222v1/pic/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

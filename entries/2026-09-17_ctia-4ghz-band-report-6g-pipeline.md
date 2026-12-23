@@ -12,6 +12,8 @@ topics: [4GHz, 4.4GHz, spectrum, CTIA, NTIA, FCC, n79, WRC-27, spectrum-pipeline
 topic_primary: cellular-spectrum
 topics_secondary: [6g-vision]
 novelty_score: 2
+cover: "https://www.ctia.org/share.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [mobile-latency, MNO, exit-points, PLMN, traceroute, backhaul, hot-potat
 topic_primary: 5g-nr
 topics_secondary: [mec]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.19156v1/interconnection.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

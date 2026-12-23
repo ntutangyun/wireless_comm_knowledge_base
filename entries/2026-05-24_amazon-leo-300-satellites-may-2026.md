@@ -12,6 +12,8 @@ topics: [Amazon, Kuiper, LEO, broadband, FCC, constellation]
 topic_primary: leo-constellations
 topics_secondary: [ngso-regulation]
 novelty_score: 3
+cover: "https://assets.aboutamazon.com/dims4/default/5c01947/2147483647/strip/true/crop/2000x1000+0+0/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F15%2F36%2Fca7703f04309b586770fa8e57f80%2Fmission-update-hero-image.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

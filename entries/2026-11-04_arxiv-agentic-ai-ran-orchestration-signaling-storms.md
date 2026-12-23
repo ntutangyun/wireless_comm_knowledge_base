@@ -12,6 +12,8 @@ topics: [AI-RAN, Open-RAN, signaling-storm, agentic-AI, LLM, SMO, Near-RT-RIC, O
 topic_primary: open-ran
 topics_secondary: [cellular-ai, cellular-security]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.03406v1/Framework_Architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

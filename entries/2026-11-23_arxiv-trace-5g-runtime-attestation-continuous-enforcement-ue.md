@@ -12,6 +12,8 @@ topics: [5G-security, remote-attestation, TPM, IMA, Keylime, zero-trust, srsRAN,
 topic_primary: cellular-security
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.25272v1/architecture_fixed.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

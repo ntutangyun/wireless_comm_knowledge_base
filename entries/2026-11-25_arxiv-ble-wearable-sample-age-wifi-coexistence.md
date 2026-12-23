@@ -12,6 +12,8 @@ topics: [BLE, Wi-Fi-coexistence, adaptive-frequency-hopping, sample-age, wearabl
 topic_primary: bt-le
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.30774v1/figures/perez3.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

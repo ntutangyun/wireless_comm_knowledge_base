@@ -12,6 +12,8 @@ topics: [3GPP, Release-20, Release-21, IMT-2030, TR-22.870, TR-38.914, TR-23.801
 topic_primary: 6g-vision
 topics_secondary: [ntn, cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.05694v1/Figure_2_Defining_6G_across_SA_groups.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

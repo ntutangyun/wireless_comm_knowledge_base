@@ -11,6 +11,8 @@ topics: [802.11bf, WiFi-sensing, MAC-layer]
 topic_primary: sensing-csi
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2604.16572v2/paper-system-diagram.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

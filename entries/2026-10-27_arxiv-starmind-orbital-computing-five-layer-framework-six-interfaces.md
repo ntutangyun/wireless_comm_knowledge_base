@@ -12,6 +12,8 @@ topics: [orbital-computing, optical-ISL, reference-architecture, task-placement,
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.26916v1/Fig41v2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

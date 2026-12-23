@@ -12,6 +12,8 @@ topics: [network-slicing, URLLC, eMBB, martingale, Doob-inequality, effective-ca
 topic_primary: network-slicing
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.36602v2/scenario.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

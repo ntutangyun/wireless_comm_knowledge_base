@@ -12,6 +12,8 @@ topics: [O-RAN, xApp, rApp, Near-RT-RIC, LLM-agent, conflict-mitigation, E2-inte
 topic_primary: open-ran
 topics_secondary: [cellular-ai, cellular-security]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.28532v2/Fig_1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

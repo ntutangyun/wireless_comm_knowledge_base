@@ -11,6 +11,8 @@ topics: [6GHz, spectrum, AFC, regulation]
 topic_primary: spectrum-policy
 topics_secondary: []
 novelty_score: 1
+cover: "https://cdn.wifinowglobal.com/uploads/2026/07/SquareDirectoDevice-1-e1784545147123.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [5G, HARQ, URLLC, delay-analysis, queueing-theory, ns-3]
 topic_primary: 5g-nr
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.06169v1/model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

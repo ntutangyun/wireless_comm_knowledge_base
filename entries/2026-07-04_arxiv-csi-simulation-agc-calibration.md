@@ -11,6 +11,8 @@ topics: [WiFi-sensing, CSI, machine-learning, jamming]
 topic_primary: sensing-csi
 topics_secondary: [ai-for-wifi, security-privacy]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.01882v2/fig_mqtc_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

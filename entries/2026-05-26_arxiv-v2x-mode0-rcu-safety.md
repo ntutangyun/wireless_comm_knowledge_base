@@ -12,6 +12,8 @@ technology: cellular
 topic_primary: 5g-nr
 topics_secondary: [mec, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.25431v6/fig1_scenario.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

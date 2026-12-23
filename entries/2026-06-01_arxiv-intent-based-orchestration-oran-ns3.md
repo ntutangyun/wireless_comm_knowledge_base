@@ -11,6 +11,8 @@ topics: [O-RAN, intent-based-networking, RIC, ns-3, orchestration]
 topic_primary: open-ran
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2605.30079v1/graphs/oRanArch.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

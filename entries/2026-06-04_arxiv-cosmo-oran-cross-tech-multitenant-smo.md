@@ -12,6 +12,8 @@ topics: [O-RAN, SMO, Non-RT-RIC, rApp, multi-tenancy, SLA, network-slicing]
 topic_primary: open-ran
 topics_secondary: [network-slicing, cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.05012v1/smo-model-tenants.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

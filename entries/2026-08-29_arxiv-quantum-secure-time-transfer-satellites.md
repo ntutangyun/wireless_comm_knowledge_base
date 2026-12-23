@@ -12,6 +12,8 @@ topics: [QKD, quantum-secure-time-transfer, entanglement, PNT, time-synchronizat
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.24092v1/images/FlowchartQSTT6.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

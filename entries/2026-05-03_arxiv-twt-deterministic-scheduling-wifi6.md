@@ -11,6 +11,8 @@ topics: [802.11ax, scheduling, R-TWT, XR]
 topic_primary: rtwt-latency
 topics_secondary: [energy-power-save]
 novelty_score: 2
+cover: "https://arxiv.org/html/2505.00447v2/TWT_wireshark.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [6G, NTN, RIS, Open-RAN, MARL, UAV, HAPS, energy-efficiency]
 topic_primary: ntn
 topics_secondary: [open-ran, cellular-ai, 6g-vision]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.28339v1/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

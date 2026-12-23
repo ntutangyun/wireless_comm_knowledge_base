@@ -12,6 +12,8 @@ topics: [NTN, PRACH, random-access, preamble, high-Doppler, HFM, Zadoff-Chu, LFM
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.14168v1/SM_HFM.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

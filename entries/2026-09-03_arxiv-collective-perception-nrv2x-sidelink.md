@@ -12,6 +12,8 @@ topics: [NR-V2X, sidelink, collective-perception, ETSI-CPS, VoI, road-safety, V2
 topic_primary: 5g-nr
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2609.01478v1/figure1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

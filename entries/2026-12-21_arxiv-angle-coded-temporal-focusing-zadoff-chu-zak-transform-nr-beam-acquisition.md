@@ -12,6 +12,8 @@ topics: [beam-management, SSB-sweep, Zadoff-Chu, Zak-transform, digital-array, b
 topic_primary: 5g-nr
 topics_secondary: [cellular-massive-mimo, 6g-vision]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.26454v1/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

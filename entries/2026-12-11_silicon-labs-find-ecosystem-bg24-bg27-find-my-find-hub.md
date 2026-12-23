@@ -12,6 +12,8 @@ topics: [BLE, Find-My, Find-Hub, DULT, location-tracking, BG24, BG27, SoC]
 topic_primary: bt-location
 topics_secondary: [bt-security, bt-le]
 novelty_score: 2
+cover: "https://mmx.prnewswire.com/media/MS2049107/Silicon-Labs-Photo.jpg?id=OA3118434&p=facebook"
+cover_kind: share
 ---
 
 ## Summary (EN)

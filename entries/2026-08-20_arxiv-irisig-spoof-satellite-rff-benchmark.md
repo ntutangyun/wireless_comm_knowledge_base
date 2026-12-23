@@ -12,6 +12,8 @@ topics: [Iridium, RF-fingerprinting, spoofing-detection, physical-layer-security
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.18642v1/Acquisition_System.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

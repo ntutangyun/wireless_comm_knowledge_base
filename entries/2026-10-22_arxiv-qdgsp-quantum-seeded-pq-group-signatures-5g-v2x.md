@@ -12,6 +12,8 @@ topics: [V2X, 5G, post-quantum, group-signature, SPHINCS+, WOTS+, ML-DSA, QKD, E
 topic_primary: cellular-security
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.27316v1/fig_arch.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [network-slicing, SLA-assurance, XAI, admission-control, RAN-TN-5GC, fre
 topic_primary: network-slicing
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.01293v1/figures/authors/abel_lisboa.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

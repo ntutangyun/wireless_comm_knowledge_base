@@ -12,6 +12,8 @@ topics: [UAV-UE, aerial-coverage, uptilted-antenna, downtilt, ground-reflection,
 topic_primary: 5g-nr
 topics_secondary: [4g-lte]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.28887v1/sys_model_rev_2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [5G-core, UPF, network-slicing, eBPF, TC-BPF, latency, open5GS]
 topic_primary: network-slicing
 topics_secondary: [mec, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.28185v1/platform.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [ISAC, PRS, positioning reference signal, ambiguity function, Pareto fro
 topic_primary: 6g-vision
 topics_secondary: [5g-nr]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.19792v1/fig_1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

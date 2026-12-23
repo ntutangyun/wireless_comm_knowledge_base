@@ -12,6 +12,8 @@ topics: [uplink, cooperative-jamming, TDOA, physical-layer-security, satellite-t
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.27258v1/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

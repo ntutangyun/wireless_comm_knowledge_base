@@ -12,6 +12,8 @@ topics: [NB-IoT-NTN, GEO-satellite-IoT, end-to-end-delay-measurement, power-savi
 topic_primary: sat-iot
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.06280v1/hardware.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

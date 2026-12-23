@@ -12,6 +12,8 @@ topics: [beam-management, beam-alignment, radio-map, DoD, DoA, analog-beamformin
 topic_primary: cellular-massive-mimo
 topics_secondary: [cellular-ai, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.14270v1/fig_01_motivation.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

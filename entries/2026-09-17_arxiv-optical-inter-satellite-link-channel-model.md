@@ -12,6 +12,8 @@ topics: [optical-ISL, pointing-jitter, free-space-optics, outage-probability]
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.17431v1/FFIP_Exact_vs_approximation_Zoomed.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

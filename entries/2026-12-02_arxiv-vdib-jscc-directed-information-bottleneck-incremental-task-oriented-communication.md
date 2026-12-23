@@ -12,6 +12,8 @@ topics: [task-oriented-communication, joint-source-channel-coding, information-b
 topic_primary: task-oriented-communication
 topics_secondary: [compute-offloading]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.16328v1/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

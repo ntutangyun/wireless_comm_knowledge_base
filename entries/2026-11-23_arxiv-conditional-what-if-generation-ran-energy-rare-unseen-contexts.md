@@ -12,6 +12,8 @@ topics: [RAN-energy, power-consumption, what-if-analysis, conditional-generation
 topic_primary: cellular-ai
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.24208v1/group_prb_coverage.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

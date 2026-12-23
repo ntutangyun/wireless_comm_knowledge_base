@@ -12,6 +12,8 @@ topics: [beam-hopping, traffic-forecasting, self-similar-traffic, FARIMA, transf
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.04662v1/imgs/syEx.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

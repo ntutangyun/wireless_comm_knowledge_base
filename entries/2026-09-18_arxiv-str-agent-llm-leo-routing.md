@@ -12,6 +12,8 @@ topics: [LEO-routing, LLM-agent, QoS, Walker-Delta-constellation, fine-tuning]
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.20347v1/teaser_figure.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

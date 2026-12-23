@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, chip supply, shipments, digital-car-key, AI glasse
 topic_primary: nearlink-slb
 topics_secondary: [nearlink-sle, nearlink-automotive]
 novelty_score: 2
+cover: "https://n.sinaimg.cn/front20261029ac/298/w700h398/20261029/6d9c-d101c15467b94defc7c9bbd57f18539b.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

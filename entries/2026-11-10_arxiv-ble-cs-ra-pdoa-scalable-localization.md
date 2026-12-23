@@ -12,6 +12,8 @@ topics: [BLE, channel-sounding, PDoA, localization, multipath, super-resolution,
 topic_primary: bt-channel-sounding
 topics_secondary: [bt-location]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.09451v1/figures/s11_multipath_cdf.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

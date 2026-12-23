@@ -12,6 +12,8 @@ topics: [UWB, GNSS-fusion, anchor-self-localization, single-sided-two-way-rangin
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2612.13721v1/Figures/setup_image.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [Iridium-NTN-Direct, NB-IoT, 3GPP-Release-19, D2D, automotive-IoT, voice
 topic_primary: sat-iot
 topics_secondary: [sat-direct-device]
 novelty_score: 3
+cover: "https://i.ytimg.com/vi/0yNytw0bi6s/hqdefault.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

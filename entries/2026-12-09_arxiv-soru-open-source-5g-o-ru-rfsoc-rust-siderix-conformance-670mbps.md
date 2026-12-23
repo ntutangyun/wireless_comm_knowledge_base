@@ -12,6 +12,8 @@ topics: [O-RAN, O-RU, split 7.2x, RFSoC, FPGA, open fronthaul, conformance testi
 topic_primary: open-ran
 topics_secondary: [5g-nr]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.09502v1/fig/sub6_rfe_pcb.jpeg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

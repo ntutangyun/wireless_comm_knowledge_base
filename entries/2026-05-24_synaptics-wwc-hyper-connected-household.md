@@ -11,6 +11,8 @@ topics: [Wi-Fi 7, IoT, WPA3, security, Matter, WiFi-sensing]
 topic_primary: amp-iot
 topics_secondary: [security-privacy, sensing-csi, wifi-for-ai]
 novelty_score: 3
+cover: "https://cdn.wifinowglobal.com/uploads/2026/05/Screenshot-2026-05-02-at-14.21.32.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

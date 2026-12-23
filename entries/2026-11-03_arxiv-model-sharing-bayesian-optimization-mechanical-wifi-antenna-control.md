@@ -12,6 +12,8 @@ topics: [antenna orientation, Bayesian optimization, Gaussian process, proportio
 topic_primary: ai-for-wifi
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.41469v1/images/device/top.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

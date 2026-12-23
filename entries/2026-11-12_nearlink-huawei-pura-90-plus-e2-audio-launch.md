@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, SLE, NearLink-audio, E2.0, smartphone, lossless-au
 topic_primary: nearlink-sle
 topics_secondary: [nearlink-slb]
 novelty_score: 2
+cover: "https://x0.ifengimg.com/ucms/2026_44/EFCDA5CEBF16C805DD88A05D961EDFFF1C8BED35_size12_w460_h258.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [LEO, NTN, AoI, energy-harvesting, sat-IoT, stochastic-geometry]
 topic_primary: sat-iot
 topics_secondary: [leo-constellations, sat-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.02485v1/SystemModelv2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

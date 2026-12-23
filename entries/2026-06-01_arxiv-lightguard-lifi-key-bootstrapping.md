@@ -11,6 +11,8 @@ topics: [security, key-establishment, LiFi, physical-layer]
 topic_primary: security-privacy
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2604.01092v1/figure/systerm_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

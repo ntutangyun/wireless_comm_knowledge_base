@@ -12,6 +12,8 @@ topics: [Wi-Fi 8, 802.11bn, UHR, mesh, UEQM, NPCA, Multi-AP Coordination, consum
 topic_primary: wifi8-uhr
 topics_secondary: [mapc-cosr, wifi7-deployment]
 novelty_score: 2
+cover: "https://press.asus.com/assets/w_1200,h_630/cb44fa5f-a106-4b0f-9646-35408801dd99/1%20-%20ASUS%20ZenWiFi%20BN12%20-%202%20Pack%20Hero%20Shot.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

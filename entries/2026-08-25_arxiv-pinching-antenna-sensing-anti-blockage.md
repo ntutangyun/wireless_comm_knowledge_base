@@ -12,6 +12,8 @@ topics: [pinching-antenna, PASS, mmWave, blockage, FMCW-radar, ISAC, indoor-XR, 
 topic_primary: 6g-vision
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.21859v1/System1_alin_new.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [NTN-TN-coexistence, digital-twin, O-RAN, 28-GHz, aggregate-interference
 topic_primary: leo-constellations
 topics_secondary: [ntn, ngso-regulation]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.32827v1/Figures/opened_final-3.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

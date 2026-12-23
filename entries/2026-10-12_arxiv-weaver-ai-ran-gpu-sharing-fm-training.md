@@ -12,6 +12,8 @@ topics: [AI-RAN, GPU-sharing, foundation-model-training, GreenContexts, O-RAN, M
 topic_primary: cellular-ai
 topics_secondary: [mec, open-ran]
 novelty_score: 4
+cover: "https://arxiv.org/html/2609.35276v1/sm_latency_heatmap_wo_snr.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

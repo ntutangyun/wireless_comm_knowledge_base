@@ -12,6 +12,8 @@ topics: [onboard-AI, discriminative-model, decision-scoring, satellite-operation
 topic_primary: sat-ai
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.38697v1/satops-communication-scene-70c23735a01a.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

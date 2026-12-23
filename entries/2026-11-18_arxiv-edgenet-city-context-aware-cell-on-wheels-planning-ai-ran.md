@@ -12,6 +12,8 @@ topics: [Cell-on-Wheels, COW, network-planning, path-gain-dataset, H3, LLM, ray-
 topic_primary: cellular-ai
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.19231v2/fig_context_to_cow_diagram.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

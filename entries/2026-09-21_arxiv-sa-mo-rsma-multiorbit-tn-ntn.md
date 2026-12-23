@@ -11,6 +11,8 @@ source_quality: full
 topics: [RSMA, TN-NTN, multi-orbit, GEO, MEO, LEO, orchestration]
 topic_primary: leo-constellations
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.14629v1/System_NTN.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

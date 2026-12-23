@@ -12,6 +12,8 @@ topics: [BT-LE, Channel-Sounding, PAwR, ranging, BT-6.0]
 topic_primary: bt-channel-sounding
 topics_secondary: [bt-le, bt-location]
 novelty_score: 4
+cover: "https://arxiv.org/html/2605.17094v3/schex1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

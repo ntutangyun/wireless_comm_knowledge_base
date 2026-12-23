@@ -12,6 +12,8 @@ topics: [in-orbit-computing, split-inference, semantic-communication, satellite-
 topic_primary: compute-offloading
 topics_secondary: [task-oriented-communication]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.30693v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

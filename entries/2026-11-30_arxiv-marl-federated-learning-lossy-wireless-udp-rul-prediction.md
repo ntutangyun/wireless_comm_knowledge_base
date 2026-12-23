@@ -12,6 +12,8 @@ topics: [federated-learning, MARL, QMIX, lossy-wireless, UDP, packet-loss, retra
 topic_primary: edge-federated-learning
 topics_secondary: [edge-ai-networking]
 novelty_score: 2
+cover: "https://arxiv.org/html/2611.31880v1/Fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

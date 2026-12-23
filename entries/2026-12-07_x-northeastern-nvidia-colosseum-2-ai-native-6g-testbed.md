@@ -12,6 +12,8 @@ topics: [Colosseum, Northeastern University, NVIDIA, 6G testbed, AI-native, Sion
 topic_primary: 6g-vision
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://news.northeastern.edu/wp-content/uploads/2023/07/NGN-Opengraph.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

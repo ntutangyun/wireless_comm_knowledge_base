@@ -12,6 +12,8 @@ topics: [ISCC, UAV, LEO-offloading, satellite-edge-computing, trajectory-optimiz
 topic_primary: compute-offloading
 topics_secondary: [edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.03053v1/System_Model_SAG_ISCC.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

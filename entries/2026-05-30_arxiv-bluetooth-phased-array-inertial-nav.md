@@ -12,6 +12,8 @@ topic_primary: bt-location
 topics_secondary: [bt-le]
 technology: bluetooth
 novelty_score: 3
+cover: "https://arxiv.org/html/2602.17407v3/drone_base_station_cropped_alt_2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [channel-knowledge-map, LEO-assisted-edge, computation-offloading, user-
 topic_primary: edge-orchestration
 topics_secondary: [compute-offloading]
 novelty_score: 2
+cover: "https://arxiv.org/html/2611.37525v1/sim_scene.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

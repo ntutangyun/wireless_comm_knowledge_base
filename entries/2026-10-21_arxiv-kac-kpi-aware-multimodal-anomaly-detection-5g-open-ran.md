@@ -12,6 +12,8 @@ topics: [anomaly-detection, KPI, telemetry, Open-RAN, observability, time-series
 topic_primary: cellular-ai
 topics_secondary: [open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.25510v1/fig2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [segment-routing, traffic-engineering, MEO-controller, field-of-view, vi
 topic_primary: leo-constellations
 topics_secondary: [starlink]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.32852v1/SRH.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

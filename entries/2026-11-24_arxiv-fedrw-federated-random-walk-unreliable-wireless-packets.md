@@ -12,6 +12,8 @@ topics: [federated-learning, random-walk, packet-retransmission, non-IID, wirele
 topic_primary: edge-federated-learning
 topics_secondary: [edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.14246v1/fig0.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

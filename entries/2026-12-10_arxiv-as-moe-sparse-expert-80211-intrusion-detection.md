@@ -12,6 +12,8 @@ topics: [802.11, WIDS, mixture-of-experts, intrusion-detection, AWID3]
 topic_primary: security-privacy
 topics_secondary: [ai-for-wifi]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.07101v1/figs/proposed_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

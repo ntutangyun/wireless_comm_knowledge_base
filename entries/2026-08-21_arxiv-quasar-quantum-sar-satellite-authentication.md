@@ -12,6 +12,8 @@ topics: [SAR-satellite, physical-layer-authentication, RF-fingerprinting, quantu
 topic_primary: sat-ai
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.20240v1/quasar_threat_model.drawio.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

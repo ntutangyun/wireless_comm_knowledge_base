@@ -12,6 +12,8 @@ topics: [optical-burst-switching, all-optical, inter-satellite-link, WDM, LEO, f
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.27050v1/Figures/Results/Burst_Loss_Curves.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

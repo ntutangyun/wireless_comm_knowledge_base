@@ -12,6 +12,8 @@ topics: [BLE, channel-sounding, Thread, Zigbee, Matter, IoT, products]
 topic_primary: bt-channel-sounding
 topics_secondary: [bt-le, bt-location]
 novelty_score: 1
+cover: "https://international.electronica-azi.ro/Data/sites/2/2026/09/NORD070-nRF54LC10A-H.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

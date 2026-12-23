@@ -11,6 +11,8 @@ topics: [802.11ax, MAC-layer, scheduling]
 topic_primary: mapc-cosr
 topics_secondary: [ai-for-wifi]
 novelty_score: 3
+cover: "https://arxiv.org/html/2510.15452v1/images/fig_room.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

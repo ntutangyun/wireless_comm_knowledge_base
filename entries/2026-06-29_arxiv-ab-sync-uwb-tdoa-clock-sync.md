@@ -12,6 +12,8 @@ topics: [UWB, TDOA, localization, clock-synchronization, TDMA]
 topic_primary: uwb-ranging
 topics_secondary: [uwb-radar]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.28087v1/Opening.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

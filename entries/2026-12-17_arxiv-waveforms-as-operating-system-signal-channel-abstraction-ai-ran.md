@@ -12,6 +12,8 @@ topics: [AI-RAN, AI-native air interface, waveform design, DeepJSCC, CSI feedbac
 topic_primary: cellular-ai
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.23545v1/figures/testbed.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

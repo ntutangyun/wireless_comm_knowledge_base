@@ -12,6 +12,8 @@ topics: [AI-RAN, link-adaptation, MCS, reinforcement-learning, digital-twin, Sio
 topic_primary: cellular-ai
 topics_secondary: [open-ran, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.29772v2/pipeline_logo2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

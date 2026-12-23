@@ -12,6 +12,8 @@ topics: [ISAC, uplink-sensing, SRS, UAV-detection, multistatic, distributed-ISAC
 topic_primary: 6g-vision
 topics_secondary: [cellular-ai, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.13886v1/x1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

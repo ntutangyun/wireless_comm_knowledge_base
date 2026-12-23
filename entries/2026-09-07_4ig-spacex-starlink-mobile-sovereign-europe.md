@@ -12,6 +12,8 @@ topics: [4iG, Starlink-Mobile, Starlink-Mobile-V2, Sovereign-Solutions, direct-t
 topic_primary: starlink
 topics_secondary: [sat-direct-device]
 novelty_score: 2
+cover: "https://www.4ig.hu/static/assets/img/4iG-digital-innovation.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

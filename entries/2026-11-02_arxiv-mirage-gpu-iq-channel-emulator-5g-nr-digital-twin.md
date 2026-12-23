@@ -12,6 +12,8 @@ topics: [digital-twin, channel-emulation, GPU, OpenAirInterface, OCUDU, O-RAN, x
 topic_primary: open-ran
 topics_secondary: [5g-nr, network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.38918v1/figs/source/exp_level6_plan.jpeg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

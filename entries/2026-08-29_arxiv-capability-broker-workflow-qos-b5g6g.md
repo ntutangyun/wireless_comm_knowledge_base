@@ -12,6 +12,8 @@ topics: [QoS, NEF, NWDAF, PCF, CAMARA, Quality-on-Demand, idempotency, lifecycle
 topic_primary: network-slicing
 topics_secondary: [5g-nr, mec]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.24496v1/framework.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

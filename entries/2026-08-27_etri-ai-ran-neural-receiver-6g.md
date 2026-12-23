@@ -12,6 +12,8 @@ topics: [AI-RAN, neural-receiver, AI-native, 6G, ETRI, Korea, MSIT, 3GPP, AI-ML-
 topic_primary: cellular-ai
 topics_secondary: [6g-vision, 5g-nr]
 novelty_score: 2
+cover: "https://mediasvc.eurekalert.org/Api/v1/Multimedia/36bdc4f5-2cb9-4a27-a31e-fbafdb8ec6d3/Rendition/thumbnail/Content/Public"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -11,6 +11,8 @@ source_quality: full
 topics: [inter-satellite-link, SWIPT, polarization, photovoltaic-harvesting, FSO]
 topic_primary: leo-constellations
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.25986v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

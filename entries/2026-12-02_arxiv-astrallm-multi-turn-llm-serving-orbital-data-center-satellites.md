@@ -12,6 +12,8 @@ topics: [orbital data center, LLM serving, KV cache, inter-satellite links, Star
 topic_primary: sat-ai
 topics_secondary: [leo-constellations, starlink]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.40049v1/fig_overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

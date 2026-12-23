@@ -12,6 +12,8 @@ topics: [NOMA, power-domain, CSI, channel-state-information, SIC, RIS, pilot-spo
 topic_primary: cellular-security
 topics_secondary: [6g-vision]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.28351v1/attacker_icon.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

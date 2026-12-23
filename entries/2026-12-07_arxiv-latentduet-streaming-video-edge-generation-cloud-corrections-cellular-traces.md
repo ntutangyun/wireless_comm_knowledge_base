@@ -12,6 +12,8 @@ topics: [video-diffusion, edge-cloud-collaborative-inference, residual-coding, a
 topic_primary: compute-offloading
 topics_secondary: [edge-ai-networking, edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.02544v1/outage_0372_rec_out6_rf.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

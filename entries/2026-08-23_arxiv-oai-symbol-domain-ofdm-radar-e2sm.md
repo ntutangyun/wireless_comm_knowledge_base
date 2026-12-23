@@ -12,6 +12,8 @@ topics: [ISAC, OFDM-radar, OpenAirInterface, O-RAN, E2-service-model, xApp, USRP
 topic_primary: 5g-nr
 topics_secondary: [open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.16705v2/lab_setup.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

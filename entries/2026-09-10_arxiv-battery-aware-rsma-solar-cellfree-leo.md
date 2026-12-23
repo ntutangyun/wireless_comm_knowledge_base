@@ -12,6 +12,8 @@ topics: [rate-splitting-multiple-access, cell-free-satellite, energy-harvesting,
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.09445v2/SM1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

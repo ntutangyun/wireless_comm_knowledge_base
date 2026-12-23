@@ -12,6 +12,8 @@ topics: [NTN, LEO, channel-estimation, deep-learning, Doppler, 5G-NR, edge-infer
 topic_primary: ntn
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.14735v2/helena_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [NTN, channel-estimation, semi-blind, random-matrix-theory, spiked-covar
 topic_primary: sat-direct-device
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.25694v1/fig_MP_law.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [QoE, CPE, hardware acceleration, OFDMA, MU-MIMO, MLO, Wi-Fi QoS, conges
 topic_primary: wifi7-deployment
 topics_secondary: [rtwt-latency, ai-for-wifi]
 novelty_score: 3
+cover: "https://cdn.wifinowglobal.com/uploads/2026/10/NetDumaSquare-e1791543394833.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

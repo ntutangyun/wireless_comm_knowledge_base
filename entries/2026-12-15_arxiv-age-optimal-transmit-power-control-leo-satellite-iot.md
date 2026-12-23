@@ -12,6 +12,8 @@ topics: [LEO, satellite IoT, Age of Information, power control, constrained MDP,
 topic_primary: sat-iot
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.18139v1/Figures/System_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

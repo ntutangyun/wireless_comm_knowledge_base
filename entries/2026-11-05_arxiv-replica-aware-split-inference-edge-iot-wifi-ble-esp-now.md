@@ -12,6 +12,8 @@ topics: [split-inference, TinyML, IoT, replica-placement, fault-tolerance, MILP,
 topic_primary: compute-offloading
 topics_secondary: [on-device-inference, edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.04779v1/Replica_Aware_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [NTN, ISAC, GNU-Radio, LEO, Doppler, testbed]
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.11307v1/geometry.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

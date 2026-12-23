@@ -12,6 +12,8 @@ topics: [RRC-signaling-storm, RACH, half-open-connections, OpenAirInterface, gNB
 topic_primary: cellular-security
 topics_secondary: [5g-nr, open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.16441v2/rach-procedure.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

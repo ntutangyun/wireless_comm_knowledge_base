@@ -12,6 +12,8 @@ topics: [LEO, scalable routing, logical topology, inter-satellite links, Starlin
 topic_primary: leo-constellations
 topics_secondary: [starlink]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.18034v1/regional_traffic_distribution.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

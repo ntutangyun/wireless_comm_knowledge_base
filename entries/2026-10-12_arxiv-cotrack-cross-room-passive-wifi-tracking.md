@@ -12,6 +12,8 @@ topics: [WiFi sensing, CSI, NLOS, bistatic sensing, passive tracking, 802.11bf]
 topic_primary: sensing-csi
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.34797v1/system_setup_fig_cropped.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

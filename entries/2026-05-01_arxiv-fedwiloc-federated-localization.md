@@ -11,6 +11,8 @@ topics: [WiFi-sensing, security, agentic-AI]
 topic_primary: sensing-csi
 topics_secondary: [security-privacy, ai-for-wifi]
 novelty_score: 3
+cover: "https://arxiv.org/html/2512.18207v1/figures/intro_idea_crop.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

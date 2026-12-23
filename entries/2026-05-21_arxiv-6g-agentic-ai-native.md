@@ -12,6 +12,8 @@ topic_primary: 6g-vision
 topics_secondary: [cellular-ai]
 technology: cellular
 novelty_score: 4
+cover: "https://arxiv.org/html/2605.01546v1/fig1Agent.drawio.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

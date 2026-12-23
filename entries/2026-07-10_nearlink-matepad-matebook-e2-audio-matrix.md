@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, E1.0, E2.0, NearLink-audio, HarmonyOS]
 topic_primary: nearlink-sle
 topics_secondary: [nearlink-slb]
 novelty_score: 1
+cover: "https://n.sinaimg.cn/spider20260705/520/w660h660/20260705/bee0-5feb79a1aaaae6b209f6eab0eb9d6b65.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

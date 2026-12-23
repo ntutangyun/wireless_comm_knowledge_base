@@ -12,6 +12,8 @@ topics: [Starlink, LEO, latency, RTT, measurement, geolocation]
 topic_primary: starlink
 topics_secondary: [leo-constellations, sat-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.29324v1/image/map.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

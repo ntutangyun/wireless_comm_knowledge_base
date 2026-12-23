@@ -12,6 +12,8 @@ topics: [communication-intelligence-integration, ai-ran, ran-for-ai, base-statio
 topic_primary: edge-orchestration
 topics_secondary: [edge-ai-networking, compute-offloading]
 novelty_score: 3
+cover: "https://image.c114.com.cn/cover/a1320961.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [agentic AI, ISP operations, Plume, Network X, home Wi-Fi management]
 topic_primary: agentic-wifi
 topics_secondary: [wifi7-deployment]
 novelty_score: 3
+cover: "https://cdn.wifinowglobal.com/uploads/2026/10/PlumeTop-e1791910798442.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

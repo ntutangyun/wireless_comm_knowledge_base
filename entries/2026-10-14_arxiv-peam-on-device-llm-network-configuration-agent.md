@@ -12,6 +12,8 @@ topics: [on-device-LLM, mobile-agent, network-configuration, rule-distillation, 
 topic_primary: edge-ai-networking
 topics_secondary: [on-device-inference]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.14855v1/fig_intro.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

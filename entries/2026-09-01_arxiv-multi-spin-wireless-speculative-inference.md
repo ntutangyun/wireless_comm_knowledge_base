@@ -12,6 +12,8 @@ topics: [speculative-decoding, multi-device-edge-inference, uplink-downlink-mode
 topic_primary: compute-offloading
 topics_secondary: [edge-ai-networking, on-device-inference]
 novelty_score: 4
+cover: "https://arxiv.org/html/2608.29618v1/spin_mechanism_0619_new.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

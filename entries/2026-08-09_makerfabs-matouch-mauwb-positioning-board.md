@@ -12,6 +12,8 @@ topics: [UWB, indoor-positioning, ranging, DW3000, ESP32, dev-kit]
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 1
+cover: "https://www.cnx-software.com/wp-content/uploads/2026/08/Makerfabs-MaTouch-ESP32-S3-3.95-inch-UWB-Display.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -11,6 +11,8 @@ topics: [WiFi-diagnosis, AI-for-WiFi, agentic-AI]
 topic_primary: ai-for-wifi
 topics_secondary: [agentic-wifi]
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.22008v2/img/platform.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

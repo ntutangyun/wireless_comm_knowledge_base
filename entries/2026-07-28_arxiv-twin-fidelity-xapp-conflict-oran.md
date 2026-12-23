@@ -12,6 +12,8 @@ topics: [O-RAN, xApp, digital-twin, RIC, conflict-resolution]
 topic_primary: open-ran
 topics_secondary: [cellular-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2607.22857v1/figures/fig1.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

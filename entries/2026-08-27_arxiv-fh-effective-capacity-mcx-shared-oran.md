@@ -12,6 +12,8 @@ topics: [O-RAN, E2, near-RT-RIC, effective-capacity, MCX, mission-critical, publ
 topic_primary: open-ran
 topics_secondary: [network-slicing, 5g-nr]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.25442v1/x1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

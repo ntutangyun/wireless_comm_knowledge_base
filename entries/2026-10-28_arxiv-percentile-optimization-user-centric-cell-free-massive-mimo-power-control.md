@@ -12,6 +12,8 @@ topics: [cell-free-massive-MIMO, percentile-optimization, power-control, max-min
 topic_primary: cellular-massive-mimo
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.33982v1/percentile_qnty_2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

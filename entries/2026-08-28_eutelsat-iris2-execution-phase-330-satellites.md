@@ -12,6 +12,8 @@ topics: [IRIS2, Eutelsat, OneWeb, SpaceRISE, 5G-NTN, optical-ISL, Mil-Ka, Ku-ban
 topic_primary: leo-constellations
 topics_secondary: [ngso-regulation]
 novelty_score: 3
+cover: "https://www.eutelsat.com/sites/default/files/Image-Press-Space-RISE-07082026.webp.webp"
+cover_kind: share
 ---
 
 ## Summary (EN)

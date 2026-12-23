@@ -12,6 +12,8 @@ topics: [federated-learning, over-the-air-computation, beam-hopping, LEO, satell
 topic_primary: sat-iot
 topics_secondary: [sat-ai, leo-constellations]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.13885v2/model3-mag.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

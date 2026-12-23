@@ -12,6 +12,8 @@ topics: [Wi-Fi-offload, Wi-Fi-7, carrier-Wi-Fi, AMP-IoT, ambient-power, resident
 topic_primary: wifi7-deployment
 topics_secondary: [amp-iot, wifi-for-ai]
 novelty_score: 2
+cover: "https://cdn.wifinowglobal.com/uploads/2026/06/RedondoBeach-e1782464212566.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

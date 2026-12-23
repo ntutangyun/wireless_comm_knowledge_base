@@ -12,6 +12,8 @@ topics: [5G-NR, ISAC, PRS, 3GPP-InF, TR-38.901, robotic-arm, monostatic-sensing,
 topic_primary: 5g-nr
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.28053v1/figures/roboticArmFigure.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

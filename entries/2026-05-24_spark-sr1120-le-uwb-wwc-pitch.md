@@ -12,6 +12,8 @@ topics: [UWB, LE-UWB, low-power, products, CES, deterministic-latency]
 topic_primary: uwb-ranging
 topics_secondary: [uwb-radar]
 novelty_score: 3
+cover: "https://cdn.wifinowglobal.com/uploads/2026/05/Screenshot-2026-05-18-at-10.10.11.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

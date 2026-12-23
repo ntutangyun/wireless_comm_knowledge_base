@@ -12,6 +12,8 @@ topics: [6G, NPN, handover, spectrum-management, NNPN]
 topic_primary: 6g-vision
 topics_secondary: [cellular-spectrum, network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.19058v1/UseCase.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

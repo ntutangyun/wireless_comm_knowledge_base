@@ -12,6 +12,8 @@ topics: [PD-NOMA, in-line-events, Starlink, OneWeb, power-control, SIC, Ku-band]
 topic_primary: leo-constellations
 topics_secondary: [ngso-regulation]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.15594v1/interference-case1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

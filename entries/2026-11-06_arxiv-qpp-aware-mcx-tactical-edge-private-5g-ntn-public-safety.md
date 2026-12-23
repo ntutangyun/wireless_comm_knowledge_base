@@ -12,6 +12,8 @@ topics: [MCX, MCPTT, MCVideo, MCData, QPP, ARP, Open5GS, PCF, tactical-edge, Sta
 topic_primary: 5g-nr
 topics_secondary: [ntn, network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.05165v1/MCX_Use_Case.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

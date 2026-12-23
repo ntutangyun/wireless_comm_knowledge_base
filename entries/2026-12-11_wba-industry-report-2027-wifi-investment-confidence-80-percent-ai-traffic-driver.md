@@ -12,6 +12,8 @@ topics: [WBA, industry-survey, OpenRoaming, 6-GHz, Wi-Fi-7, AI]
 topic_primary: wifi7-deployment
 topics_secondary: [spectrum-policy, roaming-mobility, wifi-for-ai]
 novelty_score: 3
+cover: "https://wballiance.com/wp-content/uploads/2022/09/WBA_Yoast-Social-Cards_1200x630px_WBA.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

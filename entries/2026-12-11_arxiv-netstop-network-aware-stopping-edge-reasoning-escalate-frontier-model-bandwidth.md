@@ -12,6 +12,8 @@ topics: [edge-cloud-collaboration, small-reasoning-models, optimal-stopping, var
 topic_primary: compute-offloading
 topics_secondary: [edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.14117v1/fig_arch.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

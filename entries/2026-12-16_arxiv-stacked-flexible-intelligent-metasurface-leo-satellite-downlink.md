@@ -12,6 +12,8 @@ topics: [stacked flexible intelligent metasurface, SFIM, LEO downlink, Ka-band, 
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.20625v1/convergence.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

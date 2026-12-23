@@ -11,6 +11,8 @@ source_quality: full
 topics: [quantum-networking, entanglement-distribution, Pareto-routing, optical-ground-stations, Starlink-TLE]
 topic_primary: leo-constellations
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.19561v1/terres_figx.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

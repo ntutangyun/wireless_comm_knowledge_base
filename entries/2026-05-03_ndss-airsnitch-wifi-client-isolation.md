@@ -11,6 +11,8 @@ topics: [security, 802.11]
 topic_primary: security-privacy
 topics_secondary: []
 novelty_score: 3
+cover: "https://news.ucr.edu/sites/default/files/2026-02/900-gettyimages-1033525840.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

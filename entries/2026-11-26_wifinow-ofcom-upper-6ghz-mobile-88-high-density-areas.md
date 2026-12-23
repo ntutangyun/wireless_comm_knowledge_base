@@ -12,6 +12,8 @@ topics: [6 GHz, upper 6 GHz, Ofcom, UK, spectrum sharing, mobile priority, fixed
 topic_primary: spectrum-policy
 topics_secondary: [wifi7-deployment]
 novelty_score: 2
+cover: "https://cdn.wifinowglobal.com/uploads/2026/10/SquareRoundup-1-e1791140048598.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

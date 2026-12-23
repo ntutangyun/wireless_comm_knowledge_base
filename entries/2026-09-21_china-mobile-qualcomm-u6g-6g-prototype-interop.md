@@ -12,6 +12,8 @@ topics: [6G, U6G, 3GPP, massive-MIMO, prototype, China Mobile, Qualcomm, sub-7GH
 topic_primary: 6g-vision
 topics_secondary: [cellular-massive-mimo, cellular-spectrum]
 novelty_score: 2
+cover: "https://n.sinaimg.cn/spider20260920/642/w1440h802/20260920/0928-b0551385c3696225adbb15b6cf89387f.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

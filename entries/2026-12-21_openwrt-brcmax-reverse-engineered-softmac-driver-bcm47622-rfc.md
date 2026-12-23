@@ -12,6 +12,8 @@ topics: [802.11ax, Linux, mac80211, SoftMAC, OpenWrt, Broadcom, BCM47622, open-s
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 3
+cover: "https://fosswire.org/og/brcmax-reverse-engineered-softmac-driver-targets-broadcom-bc.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

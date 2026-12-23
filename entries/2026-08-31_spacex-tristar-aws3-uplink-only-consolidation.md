@@ -12,6 +12,8 @@ topics: [AWS-3, supplemental-uplink, 1695-1710-MHz, FCC, spectrum, direct-to-dev
 topic_primary: ngso-regulation
 topics_secondary: [sat-direct-device, starlink]
 novelty_score: 2
+cover: "https://eu-images.contentstack.com/v3/assets/blt23eb5bbc4124baa6/blt1eb21f7f23ca2820/67163f5570b2317986cc7f0d/spacex_rocket_falcon_9_16x9_source_Blueee-Alamy_Stock_Photo.jpg?disable=upscale&width=1200&height=630&fit=crop"
+cover_kind: share
 ---
 
 ## Summary (EN)

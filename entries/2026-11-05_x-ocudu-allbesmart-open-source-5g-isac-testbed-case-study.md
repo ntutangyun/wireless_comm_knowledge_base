@@ -12,6 +12,8 @@ topics: [OCUDU, ISAC, 5G NR sensing, open-source testbed, OpenAirInterface, GPU 
 topic_primary: 6g-vision
 topics_secondary: [open-ran, cellular-ai]
 novelty_score: 2
+cover: "https://ocudu.org/wp-content/uploads/sites/32/2026/11/Blog-5.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

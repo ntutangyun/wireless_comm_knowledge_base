@@ -12,6 +12,8 @@ topics: [NTN, channel-model, ray-tracing, Sionna-RT, TR-38.811, OpenNTN, spatial
 topic_primary: leo-constellations
 topics_secondary: [sat-direct-device]
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.37536v1/figures/software_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

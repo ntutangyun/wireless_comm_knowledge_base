@@ -12,6 +12,8 @@ topics: [Bluetooth-Classic, BLE-pairing, KNOB, formal-verification, Tamarin, key
 topic_primary: bt-security
 topics_secondary: []
 novelty_score: 4
+cover: "https://arxiv.org/html/2611.33595v1/tool.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

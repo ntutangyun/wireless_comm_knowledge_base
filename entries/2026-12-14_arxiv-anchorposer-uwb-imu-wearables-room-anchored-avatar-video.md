@@ -12,6 +12,8 @@ topics: [UWB, UWB-ranging, UWB-IMU-fusion, wearable-sensing, human-pose-estimati
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.15958v1/method_overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

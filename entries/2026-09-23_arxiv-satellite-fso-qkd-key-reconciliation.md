@@ -11,6 +11,8 @@ source_quality: full
 topics: [QKD, FSO, key-reconciliation, RC-LDPC, Starlink, secret-key-throughput]
 topic_primary: leo-constellations
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.25646v1/Fig1_system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

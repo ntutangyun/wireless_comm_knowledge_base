@@ -12,6 +12,8 @@ topics: [Starlink, direct-to-cell, beam reconfiguration, LTE handover, radio lin
 topic_primary: starlink
 topics_secondary: [sat-direct-device, leo-constellations]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.00709v1/ue-inter-satellite-beam-switch-no-time-legend.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

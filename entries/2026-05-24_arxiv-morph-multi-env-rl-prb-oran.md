@@ -12,6 +12,8 @@ topics: [O-RAN, 5G-NR, reinforcement-learning, PRB-allocation, network-slicing]
 topic_primary: open-ran
 topics_secondary: [cellular-ai, network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.01128v1/RAN_new.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

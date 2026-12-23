@@ -12,6 +12,8 @@ topics: [TP-Link, Arqorem, FCC, router market access, Wi-Fi 8, rebrand]
 topic_primary: spectrum-policy
 topics_secondary: [wifi8-uhr]
 novelty_score: 2
+cover: "https://cdn.mos.cms.futurecdn.net/59uzVpcgqvxbCjeAm2ami4-1920-80.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [offloading, goodput, SLO, TTFT, TPOT, maskable-PPO, bandwidth-allocatio
 topic_primary: compute-offloading
 topics_secondary: [edge-ai-networking, edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.25543v1/Fig1_llm_revise.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

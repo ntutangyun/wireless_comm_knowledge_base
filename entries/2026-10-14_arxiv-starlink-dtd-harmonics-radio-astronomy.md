@@ -12,6 +12,8 @@ topics: [Starlink, direct-to-device, harmonics, intermodulation, radio-astronomy
 topic_primary: ngso-regulation
 topics_secondary: [sat-direct-device, starlink]
 novelty_score: 4
+cover: "https://arxiv.org/html/2610.14336v2/figures/bands_zones.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

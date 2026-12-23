@@ -11,6 +11,8 @@ topics: [802.11az, security, PHY-layer, MAC-layer]
 topic_primary: ftm-ranging
 topics_secondary: [security-privacy]
 novelty_score: 4
+cover: "https://arxiv.org/html/2603.18687v1/OFDM_estimation_samples102_horizontal.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

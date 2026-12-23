@@ -12,6 +12,8 @@ topics: [GNSS, BeiDou, link-scheduling, phased-array, telemetry-telecommand, int
 topic_primary: leo-constellations
 topics_secondary: [ngso-regulation]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.30695v1/GNSSCenterService.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

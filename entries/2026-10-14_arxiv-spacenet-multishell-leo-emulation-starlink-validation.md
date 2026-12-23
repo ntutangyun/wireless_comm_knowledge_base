@@ -12,6 +12,8 @@ topics: [SpaceNet, Mininet, multi-shell, congestion-routing, Starlink, emulation
 topic_primary: leo-constellations
 topics_secondary: [starlink]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.03623v1/figures/total_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

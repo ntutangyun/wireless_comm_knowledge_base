@@ -12,6 +12,8 @@ topics: [BLE, IPv6, 6LoWPAN, IP-Link, IoT]
 topic_primary: bt-le
 topics_secondary: []
 novelty_score: 2
+cover: "https://www.bluetooth.com/wp-content/uploads/2025/05/cropped-GettyImages-864549362-1000.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

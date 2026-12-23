@@ -12,6 +12,8 @@ topics: [3GPP, SA6, NEF, PCF, NWDAF, CAPIF, VASEAL, federated-learning, sparsifi
 topic_primary: cellular-ai
 topics_secondary: [5g-nr, mec]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.13282v1/architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

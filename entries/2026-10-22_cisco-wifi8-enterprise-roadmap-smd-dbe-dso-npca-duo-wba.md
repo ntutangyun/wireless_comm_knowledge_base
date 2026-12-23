@@ -12,6 +12,8 @@ topics: [802.11bn, Wi-Fi 8, SMD, DBE, MAPC, DSO, NPCA, DUO, enterprise Wi-Fi]
 topic_primary: wifi8-uhr
 topics_secondary: [roaming-mobility, mapc-cosr]
 novelty_score: 2
+cover: "https://blogs.cisco.com/gcs/ciscoblogs/1/2026/10/5generations.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

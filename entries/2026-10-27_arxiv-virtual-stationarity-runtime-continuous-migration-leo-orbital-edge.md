@@ -12,6 +12,8 @@ topics: [orbital-edge-computing, live-migration, virtual-stationarity, handover,
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.32720v1/methodology/figures/virtual_stationarity_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

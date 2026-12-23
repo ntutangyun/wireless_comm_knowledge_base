@@ -12,6 +12,8 @@ topics: [vision-language-action, split-inference, latent-token-compression, comm
 topic_primary: compute-offloading
 topics_secondary: [task-oriented-communication]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.00984v1/crc_overview_1col.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

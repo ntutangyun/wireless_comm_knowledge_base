@@ -12,6 +12,8 @@ topics: [explainable-AI, deep-reinforcement-learning, symbolic-AI, first-order-l
 topic_primary: cellular-ai
 topics_secondary: [open-ran, network-slicing]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.27424v1/combined_heatmaps.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [5G-SA, 5G-NSA, rogue-base-station, SUCI, GUTI, cell-reselection, RAT-do
 topic_primary: cellular-security
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.24656v1/sa_network_attack_architecture.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -11,6 +11,8 @@ topics: [802.11bn, MAPC, Co-SR, machine-learning]
 topic_primary: mapc-cosr
 topics_secondary: [ai-for-wifi, wifi8-uhr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2608.04050v1/pipeline.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

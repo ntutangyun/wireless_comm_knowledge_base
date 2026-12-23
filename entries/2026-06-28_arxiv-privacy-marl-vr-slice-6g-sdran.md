@@ -12,6 +12,8 @@ topics: [6G, network-slicing, MARL, SD-RAN, privacy, XR]
 topic_primary: network-slicing
 topics_secondary: [cellular-ai, 6g-vision]
 novelty_score: 2
+cover: "https://arxiv.org/html/2606.26123v1/sys_frame.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

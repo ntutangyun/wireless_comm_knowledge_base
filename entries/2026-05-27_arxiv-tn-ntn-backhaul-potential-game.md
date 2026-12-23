@@ -12,6 +12,8 @@ topics: [NTN, satellite-backhaul, network-slicing, game-theory, SLA, traffic-ste
 topic_primary: ntn
 topics_secondary: [network-slicing, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2605.26673v1/heatmap.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

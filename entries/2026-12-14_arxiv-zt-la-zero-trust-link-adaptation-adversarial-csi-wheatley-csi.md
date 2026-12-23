@@ -12,6 +12,8 @@ topics: [zero-trust, link-adaptation, CSI, HARQ, CQI, OLLA, SALAD, gNB, URLLC, S
 topic_primary: cellular-security
 topics_secondary: [5g-nr, cellular-ai]
 novelty_score: 4
+cover: "https://arxiv.org/html/2612.17018v1/fig_1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

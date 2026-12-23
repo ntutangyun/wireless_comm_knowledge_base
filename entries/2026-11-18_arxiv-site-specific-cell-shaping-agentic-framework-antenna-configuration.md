@@ -12,6 +12,8 @@ topics: [cell-shaping, antenna-downtilt, HPBW, ray-tracing, Sionna-RT, DeepMIMO,
 topic_primary: cellular-ai
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.19212v1/System-Model-2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [NGSO, GSO, interference-detection, semi-supervised, masked-autoencoder,
 topic_primary: sat-ai
 topics_secondary: [ngso-regulation, leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2606.14147v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

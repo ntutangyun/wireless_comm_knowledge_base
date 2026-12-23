@@ -12,6 +12,8 @@ topics: [6G, channel-estimation, foundation-model, pretraining, ISAC, massive-MI
 topic_primary: cellular-ai
 topics_secondary: [6g-vision, cellular-massive-mimo]
 novelty_score: 4
+cover: "https://arxiv.org/html/2608.14591v1/fig_ai_paradigms.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

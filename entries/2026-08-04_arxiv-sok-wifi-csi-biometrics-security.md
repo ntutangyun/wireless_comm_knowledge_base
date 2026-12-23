@@ -11,6 +11,8 @@ topics: [WiFi-sensing, CSI, biometrics, security, 802.11bf]
 topic_primary: sensing-csi
 topics_secondary: [security-privacy]
 novelty_score: 2
+cover: "https://arxiv.org/html/2511.11381v2/figs/taxonomy.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [6G, CoMP, RRM, Decision-Transformer, Mixture-of-Experts, offline-RL, mu
 topic_primary: cellular-ai
 topics_secondary: [6g-vision]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.00284v1/Figures/WiSDoM.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

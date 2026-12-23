@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, digital-car-key, automotive, HarmonyOS, ICCE]
 topic_primary: nearlink-automotive
 topics_secondary: [nearlink-slb]
 novelty_score: 4
+cover: "https://inews.gtimg.com/om_ls/OgQ_6rd4AjytP1lrRwQz2CsigQNXGOXuRdLWIdzYQh_eEAA_330330/0"
+cover_kind: share
 ---
 
 ## Summary (EN)

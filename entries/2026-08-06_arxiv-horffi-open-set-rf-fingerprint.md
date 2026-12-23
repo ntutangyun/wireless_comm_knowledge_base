@@ -11,6 +11,8 @@ topics: [RF-fingerprint, device-authentication, machine-learning, security, 802.
 topic_primary: security-privacy
 topics_secondary: [ai-for-wifi]
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.04881v1/1HORFFIoverview_20260731.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

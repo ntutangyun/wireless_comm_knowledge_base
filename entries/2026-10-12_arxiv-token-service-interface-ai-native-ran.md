@@ -12,6 +12,8 @@ topics: [AI-native-RAN, token-communication, embodied-AI, decoupled-access, PDU-
 topic_primary: cellular-ai
 topics_secondary: [open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.02618v1/fig1-09.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [federated-learning, LoRA, multimodal-LLM, client-selection, bandwidth-c
 topic_primary: edge-federated-learning
 topics_secondary: [edge-orchestration]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.06169v1/fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

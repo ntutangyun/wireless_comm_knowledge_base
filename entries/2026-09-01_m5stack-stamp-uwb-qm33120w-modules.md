@@ -12,6 +12,8 @@ topics: [UWB, M5Stack, QM33120W, 802.15.4z, ranging, maker]
 topic_primary: uwb-ranging
 topics_secondary: []
 novelty_score: 2
+cover: "https://shop.m5stack.com/cdn/shop/files/S017_M5Stamp_UWB_Module_QM33120W_1_1200x1200.webp?v=1786617113"
+cover_kind: share
 ---
 
 ## Summary (EN)

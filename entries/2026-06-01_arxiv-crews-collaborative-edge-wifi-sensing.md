@@ -11,6 +11,8 @@ topics: [WiFi-sensing, CSI, edge-AI, distributed-learning]
 topic_primary: sensing-csi
 topics_secondary: [ai-for-wifi]
 novelty_score: 2
+cover: "https://arxiv.org/html/2605.30356v1/intro.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

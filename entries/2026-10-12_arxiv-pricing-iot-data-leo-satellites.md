@@ -12,6 +12,8 @@ topics: [satellite-IoT, pricing, store-and-forward, LEO, Kineis]
 topic_primary: sat-iot
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.37995v1/figures/fig1_contact_windows.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

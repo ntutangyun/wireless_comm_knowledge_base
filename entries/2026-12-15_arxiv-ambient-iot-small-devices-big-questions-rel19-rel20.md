@@ -12,6 +12,8 @@ topics: [Ambient IoT, A-IoT, energy harvesting, backscatter, 3GPP Rel-19, 3GPP R
 topic_primary: redcap-iot
 topics_secondary: [6g-vision, 5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.10159v1/topologies.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

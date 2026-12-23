@@ -12,6 +12,8 @@ topics: [ISAC, bistatic-sensing, uplink-CSI, DMRS, SRS, UE-positioning, NVIDIA-A
 topic_primary: 6g-vision
 topics_secondary: [5g-nr, open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.20923v3/rng_aoa_bistatic_wo_los_suppress.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

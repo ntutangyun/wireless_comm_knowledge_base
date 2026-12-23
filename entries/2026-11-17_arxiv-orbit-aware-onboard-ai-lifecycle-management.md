@@ -12,6 +12,8 @@ topics: [onboard AI, model drift, lifecycle management, Earth observation, downl
 topic_primary: sat-ai
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.17689v1/Fig1-1110.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

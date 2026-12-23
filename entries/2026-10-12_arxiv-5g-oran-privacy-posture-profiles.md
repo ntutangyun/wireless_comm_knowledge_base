@@ -12,6 +12,8 @@ topics: [privacy, anonymisation, k-anonymity, l-diversity, t-closeness, O-RAN, G
 topic_primary: cellular-security
 topics_secondary: [open-ran]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.07976v1/figs/penm_controls.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

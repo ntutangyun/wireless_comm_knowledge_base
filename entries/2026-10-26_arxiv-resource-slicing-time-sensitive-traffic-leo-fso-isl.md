@@ -12,6 +12,8 @@ topics: [resource-slicing, FSO, inter-satellite-link, multi-hop, tail-latency, t
 topic_primary: leo-constellations
 topics_secondary: [ntn]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.31802v1/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

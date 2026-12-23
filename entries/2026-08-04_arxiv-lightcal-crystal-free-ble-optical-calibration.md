@@ -12,6 +12,8 @@ topics: [BLE, crystal-free, SCuM, calibration, IoT]
 topic_primary: bt-le
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2608.00141v1/overview.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [LEO, handover, PPO, reinforcement learning, feeder link, core network, 
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.16878v1/sys_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [UPF anchoring, URLLC, Open RAN, MILP, genetic algorithm, handover, RU-D
 topic_primary: open-ran
 topics_secondary: [5g-nr, mec]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.22506v1/figures/system_model.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

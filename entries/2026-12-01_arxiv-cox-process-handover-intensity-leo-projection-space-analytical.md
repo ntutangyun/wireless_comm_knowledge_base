@@ -12,6 +12,8 @@ topics: [LEO, handover, stochastic geometry, Cox process, Palm distribution, con
 topic_primary: leo-constellations
 topics_secondary: []
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.35355v1/satplane.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

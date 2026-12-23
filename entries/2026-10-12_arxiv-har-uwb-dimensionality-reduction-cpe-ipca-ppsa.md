@@ -12,6 +12,8 @@ topics: [UWB, radar-sensing, human-activity-recognition, dimensionality-reductio
 topic_primary: uwb-radar
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2609.32008v1/picture2.PNG"
+cover_kind: figure
 ---
 
 ## Summary (EN)

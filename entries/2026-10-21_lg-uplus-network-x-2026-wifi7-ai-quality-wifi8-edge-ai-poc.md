@@ -12,6 +12,8 @@ topics: [LG Uplus, Network X 2026, Wi-Fi 7, Wi-Fi 8, edge AI, NPU, AP analytics,
 topic_primary: ai-for-wifi
 topics_secondary: [wifi8-uhr, wifi7-deployment, wifi-for-ai]
 novelty_score: 3
+cover: "https://wballiance.com/wp-content/uploads/2026/10/14668_14939_3658.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [THz, 6G, near-field, Bessel-beam, beamforming, positioning-uncertainty]
 topic_primary: 6g-vision
 topics_secondary: [cellular-massive-mimo]
 novelty_score: 3
+cover: "https://arxiv.org/html/2607.07069v2/Comms-setup.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

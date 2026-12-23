@@ -11,6 +11,8 @@ topics: [802.11bn, UHR, WiFi-8, WiFi-9, standards-process]
 topic_primary: wifi8-uhr
 topics_secondary: [wifi-for-ai]
 novelty_score: 2
+cover: "https://cdn.wifinowglobal.com/uploads/2026/07/SquareDirectoDevice-1-e1784545147123.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

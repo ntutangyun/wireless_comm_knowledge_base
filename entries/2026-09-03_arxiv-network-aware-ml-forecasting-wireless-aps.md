@@ -12,6 +12,8 @@ topics: [access-point-compute, resource-contention, forecasting-foundation-model
 topic_primary: home-edge-ai
 topics_secondary: [edge-ai-networking, compute-offloading]
 novelty_score: 4
+cover: "https://arxiv.org/html/2609.01957v1/figures/MLsys.jpg"
+cover_kind: figure
 ---
 
 ## Summary (EN)

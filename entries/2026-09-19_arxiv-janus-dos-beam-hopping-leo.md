@@ -12,6 +12,8 @@ topics: [beam-hopping, LEO, DoS, scheduler-security]
 topic_primary: sat-ai
 topics_secondary: [leo-constellations]
 novelty_score: 3
+cover: "https://arxiv.org/html/2609.19977v1/BHfig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

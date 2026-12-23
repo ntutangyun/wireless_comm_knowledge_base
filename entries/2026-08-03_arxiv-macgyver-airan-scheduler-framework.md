@@ -12,6 +12,8 @@ topics: [AI-RAN, MAC-scheduler, OpenAirInterface, 6G, open-source]
 topic_primary: open-ran
 topics_secondary: [cellular-ai]
 novelty_score: 2
+cover: "https://arxiv.org/html/2607.26012v3/proactive_testbed.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

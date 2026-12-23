@@ -12,6 +12,8 @@ topics: [UWB, UWB-radar, soil-compaction, bulk-density, volumetric-water-content
 topic_primary: uwb-radar
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2612.06608v1/figures/field-test.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [SpaceX, Grain-Management, 800-MHz, FCC, direct-to-cell, license-transfe
 topic_primary: sat-direct-device
 topics_secondary: [starlink, ngso-regulation]
 novelty_score: 2
+cover: "https://totaltele.com/wp-content/uploads/2026/04/p-kcm6xb9i.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

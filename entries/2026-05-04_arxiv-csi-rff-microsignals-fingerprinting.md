@@ -11,6 +11,8 @@ topics: [security, WiFi-sensing, PHY-layer]
 topic_primary: security-privacy
 topics_secondary: [sensing-csi]
 novelty_score: 4
+cover: "https://arxiv.org/html/2602.22738v1/time_virations.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

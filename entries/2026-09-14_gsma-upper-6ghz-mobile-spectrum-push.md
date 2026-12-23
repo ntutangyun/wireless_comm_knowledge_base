@@ -12,6 +12,8 @@ topics: [6GHz, spectrum-policy, GSMA, WRC-23, cellular-spectrum, 6G]
 topic_primary: cellular-spectrum
 topics_secondary: [6g-vision]
 novelty_score: 2
+cover: "https://www.gsma.com/newsroom/wp-content/uploads//GSMA-logo-1.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

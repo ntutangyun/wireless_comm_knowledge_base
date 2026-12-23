@@ -12,6 +12,8 @@ topics: [LEO, beam hopping, grant-free access, admission control, scheduling, re
 topic_primary: leo-constellations
 topics_secondary: [sat-iot]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.07592v1/Fig1.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

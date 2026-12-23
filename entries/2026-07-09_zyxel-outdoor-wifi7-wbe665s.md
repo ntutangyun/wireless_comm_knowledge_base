@@ -11,6 +11,8 @@ topics: [Wi-Fi 7, 802.11be, outdoor-AP, products]
 topic_primary: wifi7-deployment
 topics_secondary: []
 novelty_score: 1
+cover: "https://cdn.wifinowglobal.com/uploads/2026/07/zyxelSquare.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

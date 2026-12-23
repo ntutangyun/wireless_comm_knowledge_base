@@ -12,6 +12,8 @@ topics: [space-data-center, multicast, BIER, inter-satellite-link, LEO]
 topic_primary: leo-constellations
 topics_secondary: [sat-ai]
 novelty_score: 3
+cover: "https://arxiv.org/html/2610.19462v1/img/named_h3_cells_oneweb_snp_starlink_gateways.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

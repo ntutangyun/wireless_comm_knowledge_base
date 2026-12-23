@@ -12,6 +12,8 @@ topics: [6G, beamforming, phased-array, mmWave, PHY, control-plane]
 topic_primary: 6g-vision
 topics_secondary: [cellular-massive-mimo]
 novelty_score: 4
+cover: "https://arxiv.org/html/2606.01454v1/intro_v2.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

@@ -12,6 +12,8 @@ topics: [BLE, HDT, Core-7.0, throughput, PHY, packet-format, LE-2M]
 topic_primary: bt-le
 topics_secondary: []
 novelty_score: 2
+cover: "https://storage.ghost.io/c/86/70/8670d5a8-12b7-448c-b3db-a85bc1fcdea7/content/images/size/w1200/2026/11/featured-image-2.png"
+cover_kind: share
 ---
 
 ## Summary (EN)

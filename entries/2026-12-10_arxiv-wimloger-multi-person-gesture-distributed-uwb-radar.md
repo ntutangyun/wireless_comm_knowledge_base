@@ -12,6 +12,8 @@ topics: [UWB, UWB-radar, gesture-recognition, distributed-radar, channel-impulse
 topic_primary: uwb-radar
 topics_secondary: [uwb-ranging]
 novelty_score: 3
+cover: "https://arxiv.org/html/2612.14047v1/overviewFig_v2_niru.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

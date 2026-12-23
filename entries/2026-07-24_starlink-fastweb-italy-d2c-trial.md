@@ -12,6 +12,8 @@ topics: [direct-to-cell, Starlink, LEO, D2D]
 topic_primary: sat-direct-device
 topics_secondary: [starlink]
 novelty_score: 1
+cover: "https://www.telecomrevieweurope.com/wp-content/uploads/2026/07/Fastweb-and-Starlink-Launch-Italys-First-Direct-to-Cell-Pilot-to-Boost-Rural-Mobile-Covera.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)

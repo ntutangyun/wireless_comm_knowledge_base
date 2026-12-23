@@ -12,6 +12,8 @@ topics: [traffic classification, flow features, XGBoost, ns-3, 802.11be, transfe
 topic_primary: ai-for-wifi
 topics_secondary: []
 novelty_score: 2
+cover: "https://arxiv.org/html/2610.37007v1/transfer_screen.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

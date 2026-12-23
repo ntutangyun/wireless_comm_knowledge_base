@@ -12,6 +12,8 @@ technology: bluetooth
 topic_primary: bt-channel-sounding
 topics_secondary: [bt-security]
 novelty_score: 4
+cover: "https://arxiv.org/html/2605.10632v1/nb_wb_comparison_4.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

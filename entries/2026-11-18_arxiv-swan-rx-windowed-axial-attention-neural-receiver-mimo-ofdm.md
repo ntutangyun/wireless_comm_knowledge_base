@@ -12,6 +12,8 @@ topics: [neural-receiver, MIMO-OFDM, axial-attention, bandwidth-extrapolation, 5
 topic_primary: cellular-ai
 topics_secondary: [5g-nr]
 novelty_score: 3
+cover: "https://arxiv.org/html/2611.20058v1/method_architecture_legacy.png"
+cover_kind: figure
 ---
 
 ## Summary (EN)

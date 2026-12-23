@@ -12,6 +12,8 @@ topics: [NearLink, SparkLink, OpenHarmony, open-source, SLB, SLE]
 topic_primary: nearlink-slb
 topics_secondary: [nearlink-sle]
 novelty_score: 2
+cover: "https://article-fd.zol-img.com.cn/t_s120x75/g8/M00/03/09/ChMkLWpgrHOIWzWfAABSibqNI9wAAJNxgBqaksAAFKh199.jpg"
+cover_kind: share
 ---
 
 ## Summary (EN)
