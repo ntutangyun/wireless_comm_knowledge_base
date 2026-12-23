@@ -23,7 +23,7 @@ window.SOURCES_DATA = {
         "ai-for-wifi",
         "security-privacy"
       ],
-      "notes": "Added 2026-09-23 (user-approved 11a). Catches Wi-Fi papers filed outside cs.NI (eess.SP, cs.CR, cs.LG) that the cs.NI listing never shows — e.g. WiNeRF (2609.22132, eess.SP) on 2026-09-23; the scout had been running this query ad hoc for many runs. Keep a high-water-mark arxiv id in state.json and judge only ids above it; dedupe against the cs.NI listing by arxiv id. Listing order is by announcement, so an id above the mark can still carry an older 'Submitted on' date — read it and apply the freshness/backfill guard. Fallback: export.arxiv.org/api/query?search_query=all:%22Wi-Fi%22&sortBy=submittedDate&sortOrder=descending via curl -L.",
+      "notes": "Added 2026-09-23 (user-approved 11a). Catches Wi-Fi papers filed outside cs.NI (eess.SP, cs.CR, cs.LG) that the cs.NI listing never shows — e.g. WiNeRF (2609.22132, eess.SP) on 2026-09-23; the scout had been running this query ad hoc for many runs. Judge every id on the listing that was announced in the last 7 days and has not been judged yet, whether it sits above or below the high-water mark: keep in state.json the ids judged in the last 7 days (written, dropped or overflow) next to the mark, and skip only those and ids already in dedup_index. The mark alone is not a floor (changed 2026-12-23, user-approved: 2612.29951 sat below the previous day's mark and had never been judged). Dedupe against the cs.NI listing by arxiv id. Listing order is by announcement, so an id above the mark can still carry an older 'Submitted on' date — read it and apply the freshness/backfill guard. Fallback: export.arxiv.org/api/query?search_query=all:%22Wi-Fi%22&sortBy=submittedDate&sortOrder=descending via curl -L.",
       "technology": "wifi"
     },
     {
@@ -343,7 +343,7 @@ window.SOURCES_DATA = {
         "products",
         "802.11bn"
       ],
-      "notes": "Added 2026-12-17 (user-approved 11a). Origin: the Compex Wi-Fi 8 module and AP-board release (2026-12-09) reached the KB only through a generic Wi-Fi 8 web search; TechPowerUp republishes OEM/ODM wireless press releases that no named source carries. The site returns 403 to WebFetch; curl with a Chrome User-Agent returns the feed and the article pages. Read the feed, keep only Wi-Fi / WLAN / router / module items (most items are PC hardware), and use each item's pubDate for the freshness guard. 2026-12-21: two dry runs only since it was added; kept unchanged, re-assess after 5 runs.",
+      "notes": "Added 2026-12-17 (user-approved 11a). Origin: the Compex Wi-Fi 8 module and AP-board release (2026-12-09) reached the KB only through a generic Wi-Fi 8 web search; TechPowerUp republishes OEM/ODM wireless press releases that no named source carries. The site returns 403 to WebFetch; curl with a Chrome User-Agent returns the feed and the article pages. Read the feed, keep only Wi-Fi / WLAN / router / module items (most items are PC hardware), and use each item's pubDate for the freshness guard. 2026-12-21: two dry runs only since it was added; kept unchanged, re-assess after 5 runs. 2026-12-23 (user-approved): moved to weekly after three more dry runs; the feed keeps about two weeks of items, so a weekly read loses nothing.",
       "technology": "wifi"
     },
     {
@@ -597,12 +597,14 @@ window.SOURCES_DATA = {
     {
       "id": "3gpp-news",
       "name": "3GPP News & Releases",
-      "kind": "web-search",
+      "url": "https://www.3gpp.org/news-events/3gpp-news",
+      "kind": "html",
       "category": "standards",
       "topics_hint": [
         "5g-nr",
         "4g-lte"
       ],
+      "notes": "\"2026-12-23 (user-approved): read the news page directly each run (curl with a browser User-Agent returns it; article pages too) and keep the web search only as a fallback. Web search did not surface the 21 Dec RAN",
       "technology": "cellular"
     },
     {
@@ -676,12 +678,14 @@ window.SOURCES_DATA = {
     {
       "id": "gsma-news",
       "name": "GSMA News",
-      "kind": "web-search",
+      "url": "https://www.gsma.com/newsroom/wp-json/wp/v2/posts?per_page=20",
+      "kind": "html",
       "category": "industry",
       "topics_hint": [
         "5g-nr",
         "cellular-spectrum"
       ],
+      "notes": "2026-12-23 (user-approved): fetch the newsroom's WordPress JSON directly with curl (fields: date, link, title.rendered, excerpt.rendered) and use each post's date for the freshness guard; web search is the fallback. The source had reached 3 consecutive failures on search alone while this feed was returning dated posts, so the counter was reset the same day.",
       "technology": "cellular"
     },
     {
@@ -1213,28 +1217,6 @@ window.SOURCES_DATA = {
       "technology": "uwb"
     },
     {
-      "id": "qorvo-uwb",
-      "name": "Qorvo UWB",
-      "kind": "web-search",
-      "category": "industry",
-      "topics_hint": [
-        "uwb-ranging",
-        "uwb-fi-ra"
-      ],
-      "technology": "uwb"
-    },
-    {
-      "id": "nxp-uwb",
-      "name": "NXP UWB",
-      "kind": "web-search",
-      "category": "industry",
-      "topics_hint": [
-        "uwb-ranging",
-        "uwb-fi-ra"
-      ],
-      "technology": "uwb"
-    },
-    {
       "id": "stmicro-uwb",
       "name": "STMicroelectronics UWB",
       "url": "https://newsroom.st.com/all-news",
@@ -1249,39 +1231,6 @@ window.SOURCES_DATA = {
       "technology": "uwb"
     },
     {
-      "id": "ee-news-europe-uwb",
-      "name": "EE News Europe UWB",
-      "kind": "web-search",
-      "category": "industry",
-      "topics_hint": [
-        "uwb-ranging",
-        "uwb-security",
-        "uwb-fi-ra"
-      ],
-      "notes": "Added 2026-06-27 after yielding the Infineon AIROC TSL100 automotive-safety UWB chip entry. Watch for European semiconductor/product coverage around ASIL-rated UWB, wireless battery management, secure ranging, and automotive digital-key design wins.",
-      "technology": "uwb"
-    },
-    {
-      "id": "apple-uwb",
-      "name": "Apple UWB",
-      "kind": "web-search",
-      "category": "industry",
-      "topics_hint": [
-        "uwb-ranging"
-      ],
-      "technology": "uwb"
-    },
-    {
-      "id": "arxiv-uwb-radar",
-      "name": "arxiv — UWB Radar",
-      "kind": "web-search",
-      "category": "academia",
-      "topics_hint": [
-        "uwb-radar"
-      ],
-      "technology": "uwb"
-    },
-    {
       "id": "samsung-uwb",
       "name": "Samsung UWB",
       "kind": "web-search",
@@ -1290,6 +1239,45 @@ window.SOURCES_DATA = {
         "uwb-ranging"
       ],
       "notes": "2026-09-23 (user-approved 11b): workhorse exemption revoked after 2 hits in 17 exempted runs (09-04 to 09-23). Now follows the standard cf>=3 auto-skip with the weekly re-probe gate, like qorvo-uwb / nxp-uwb. Re-grant only if Samsung UWB news picks up (e.g. a new digital-key OEM wave).",
+      "technology": "uwb"
+    },
+    {
+      "id": "uwb-vendor-weekly",
+      "name": "UWB chipset and device vendors (one combined weekly query)",
+      "kind": "web-search",
+      "category": "industry",
+      "topics_hint": [
+        "uwb-ranging",
+        "uwb-security",
+        "uwb-fi-ra"
+      ],
+      "notes": "Replaces the separate qorvo-uwb, nxp-uwb, apple-uwb and ee-news-europe-uwb queries, each dry for 8 to 14 runs. One or two searches a week; keep only items with their own dated vendor or trade-press page. If a vendor starts producing again, split its query back out.",
+      "technology": "uwb"
+    },
+    {
+      "id": "carconnectivity-org-press",
+      "name": "Car Connectivity Consortium press releases",
+      "url": "https://carconnectivity.org/press-releases/",
+      "kind": "html",
+      "category": "industry",
+      "topics_hint": [
+        "uwb-ranging",
+        "uwb-security"
+      ],
+      "notes": "The scout has read this page since autumn 2026 and kept a state record for it, but it was missing from this file. Digital Key releases, plugfests and certification news; most items are not UWB, so keep only those that are. curl with a browser User-Agent returns the listing.",
+      "technology": "uwb"
+    },
+    {
+      "id": "wifi-now-spark",
+      "name": "Wi-Fi NOW news blog (UWB items)",
+      "url": "https://wifinowglobal.com/news-blog/",
+      "kind": "html",
+      "category": "industry",
+      "topics_hint": [
+        "uwb-ranging",
+        "uwb-fi-ra"
+      ],
+      "notes": "Read by the scout since 2026-09 (it produced the 2026-09-16 UWB deployment-economics entry) with a state record but no entry in this file. The WiFi scout reads the same listing for Wi-Fi items; here keep only UWB items, and skip roundups whose UWB news is already in the KB. curl with a browser User-Agent returns the listing; WebFetch gets 403.",
       "technology": "uwb"
     },
     {
