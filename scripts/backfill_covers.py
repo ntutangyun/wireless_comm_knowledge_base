@@ -79,6 +79,7 @@ class _Page(html.parser.HTMLParser):
         super().__init__()
         self.meta = {}  # type: Dict[str, str]
         self.figures = []  # type: List[str]
+        self.base = ""
         self._in_figure = 0
 
     def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
@@ -87,9 +88,11 @@ class _Page(html.parser.HTMLParser):
             key = (a.get("property") or a.get("name") or "").lower()
             if key in ("og:image", "og:image:secure_url", "twitter:image", "twitter:image:src") and a.get("content"):
                 self.meta.setdefault(key, a["content"].strip())
+        elif tag == "base" and a.get("href") and not self.base:
+            self.base = a["href"].strip()
         elif tag == "figure":
             self._in_figure += 1
-        elif tag == "img" and self._in_figure and a.get("src"):
+        elif tag == "img" and self._in_figure and a.get("src") and not a["src"].lstrip().lower().startswith("data:"):
             self.figures.append(a["src"].strip())
 
     def handle_endtag(self, tag: str) -> None:
@@ -117,13 +120,17 @@ def find_cover(asker: Asker, url: str) -> Optional[Tuple[str, str]]:
     """(picture url, kind) for an entry's page by steps 1 and 2, else None."""
     m = _ARXIV.search(url)
     if m:
-        page_url = "https://arxiv.org/html/%s/" % m.group(1)
+        # No trailing slash: the page writes its figures as "<id>v<n>/<file>", relative to /html/.
+        page_url = "https://arxiv.org/html/%s" % m.group(1)
         status, kind, page = asker.get(page_url, MAX_PAGE)
         if status == 200 and kind == "text/html":
-            for src in parse(page).figures[:3]:
-                pic = urllib.parse.urljoin(page_url, src)
+            parsed = parse(page)
+            base = urllib.parse.urljoin(page_url, parsed.base) if parsed.base else page_url
+            for src in parsed.figures[:3]:
+                pic = urllib.parse.urljoin(base, src)
                 if picture_ok(asker, pic):
                     return pic, "figure"
+        return None  # arXiv's share picture is its own logo, the same on every paper: no cover beats that one
     status, kind, page = asker.get(url, MAX_PAGE)
     if status != 200 or kind not in ("text/html", "application/xhtml+xml") or len(page) > MAX_PAGE:
         return None
