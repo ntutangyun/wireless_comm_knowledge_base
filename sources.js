@@ -156,7 +156,7 @@ window.SOURCES_DATA = {
       "topics_hint": [
         "security-privacy"
       ],
-      "notes": "Added 2026-12-15 (user-approved 11a). Origin: the SAEnguine mt_wifi report (subjective.work, 2026-12-12) reached the KB only via a low-engagement HN thread; no named source covers researcher blogs or vendor driver advisories. Scope per Step 4a: vendor driver / firmware security reports are in scope. Summarise at claim level, attribute every claim to its author, state verification status, and never reproduce exploit steps or PoC detail. Cross-check against vendor PSIRT pages where possible. 2026-12-21 (user-approved 11b): query widened to CVE / advisory wording and hostapd / wpa_supplicant; the old wording returned only the already-covered mt_wifi report twice. Re-assess after 5 runs. 2026-12-22 (user-approved): vendor PSIRT / security-advisory pages (e.g. vigi.com / TP-Link advisories, which surfaced CVE-2026-79062 via web search) count as primary sources for this bin; when a search hit lands on one, read the advisory itself (affected models, fixed firmware versions, CVE id) and cross-check the CVE record. Promote to a named source if a second PSIRT hit arrives within 30 days.",
+      "notes": "Added 2026-12-15 (user-approved 11a). Origin: the SAEnguine mt_wifi report (subjective.work, 2026-12-12) reached the KB only via a low-engagement HN thread; no named source covers researcher blogs or vendor driver advisories. Scope per Step 4a: vendor driver / firmware security reports are in scope. Summarise at claim level, attribute every claim to its author, state verification status, and never reproduce exploit steps or PoC detail. Cross-check against vendor PSIRT pages where possible. 2026-12-21 (user-approved 11b): query widened to CVE / advisory wording and hostapd / wpa_supplicant; the old wording returned only the already-covered mt_wifi report twice. Re-assess after 5 runs. 2026-12-22 (user-approved): vendor PSIRT / security-advisory pages (e.g. vigi.com / TP-Link advisories, which surfaced CVE-2026-79062 via web search) count as primary sources for this bin; when a search hit lands on one, read the advisory itself (affected models, fixed firmware versions, CVE id) and cross-check the CVE record. Promote to a named source if a second PSIRT hit arrives within 30 days. 2026-12-24 (user-approved): also query the NVD keyword API each time this source is due: GET https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=<term>&pubStartDate=<ISO>&pubEndDate=<ISO> for the terms hostapd and wpa_supplicant, window = the days since last_checked (NVD caps a window at 120 days), ~6 s between calls without an API key. Group records published on the same dates by the same assigner into one entry, and read each record (and the assigner advisory it links) before writing. Also read the oss-security list for the same window (https://www.openwall.com/lists/oss-security/YYYY/MM/DD/, one page per day) for Wi-Fi driver / hostapd / wpa_supplicant threads. Origin: web search did not surface the eight hostapd CVE records of 14 and 21 December as a batch; NVD did, and the mt_wifi re-test details were only on oss-security.",
       "technology": "wifi"
     },
     {
@@ -610,12 +610,14 @@ window.SOURCES_DATA = {
     {
       "id": "ericsson-blog",
       "name": "Ericsson Blog — 5G/6G",
+      "url": "https://www.ericsson.com/en/newsroom/latest-news",
       "kind": "web-search",
       "category": "industry",
       "topics_hint": [
         "5g-nr",
         "6g-vision"
       ],
+      "notes": "2026-12-24 (user-approved): read the newsroom listing in url first, with WebFetch (ericsson.com returns 403 to curl and to r.jina.ai; Playwright can meet a Cloudflare check), then open each new release; the web-search query stays as the fallback. Origin: web search surfaced neither of the two 21 December releases (quantum-safe roaming, AIR 3267).",
       "technology": "cellular"
     },
     {
@@ -737,14 +739,14 @@ window.SOURCES_DATA = {
     {
       "id": "ntia-spectrum",
       "name": "NTIA — spectrum pipeline / 6G bands (press releases)",
-      "url": "https://www.ntia.gov/press-releases",
-      "kind": "html",
+      "url": "",
+      "kind": "web-search",
       "category": "industry",
       "topics_hint": [
         "cellular-spectrum",
         "6g-vision"
       ],
-      "notes": "Added 2026-08-15 (Step 11, user-approved): US federal-band pipeline items (1.6 / 2.7 / 4.4 / 7 GHz studies, 6G Call to Action) were landing under fcc-cellular with no key of their own. ntia.gov 403s WebFetch directly - use r.jina.ai.",
+      "notes": "Added 2026-08-15 (Step 11, user-approved): US federal-band pipeline items (1.6 / 2.7 / 4.4 / 7 GHz studies, 6G Call to Action) were landing under fcc-cellular with no key of their own. ntia.gov 403s WebFetch directly - use r.jina.ai. 2026-12-24 (user-approved): https://www.ntia.gov/press-releases returns 404, and /newsroom returns 403 to curl and shows no headlines through r.jina.ai, so the source runs on web search until a working listing page is found; open each hit on ntia.gov itself and check its own date. Put a working listing URL back in url when one is found.",
       "technology": "cellular"
     },
     {
@@ -1290,7 +1292,7 @@ window.SOURCES_DATA = {
         "nearlink-slb",
         "nearlink-sle"
       ],
-      "notes": "Official SparkLink Alliance site via its JSON API (user-approved 2026-09-01 after 8 runs of proposing; the API produced 5 of the bin's last 10 entries). Fetch navId=33 (dynamics/news) AND navId=34 with a plain GET — no browser needed. Old browser-tier landing page: https://www.sparklink.org.cn/. 2026-12-17 (user-approved 11a): the list endpoints lag the detail endpoint, so also probe https://admin.sparklink.org.cn/api/new/dynamics/detail?id=<n> for every id from (highest id in the KB or state, plus 1) up to that id plus 25, with ~2 s spacing; keep the highest id that returned an item as `max_detail_id` in state.json. An empty or error body for an id is normal (unpublished or deleted). 2026-12-21 (user-approved 11a): watch nav_id 45 (Testing and Certification Group) and nav_id 67 (Security Group) items found by the detail probe; their meeting notices never reach the navId=33 list. Also fetch the navId=67 and navId=45 lists each run. Meeting bodies are often one base64 PNG: decode and read it.",
+      "notes": "Official SparkLink Alliance site via its JSON API (user-approved 2026-09-01 after 8 runs of proposing; the API produced 5 of the bin's last 10 entries). Fetch navId=33 (dynamics/news) AND navId=34 with a plain GET — no browser needed. Old browser-tier landing page: https://www.sparklink.org.cn/. 2026-12-17 (user-approved 11a): the list endpoints lag the detail endpoint, so also probe https://admin.sparklink.org.cn/api/new/dynamics/detail?id=<n> for every id from (highest id in the KB or state, plus 1) up to that id plus 25, with ~2 s spacing; keep the highest id that returned an item as `max_detail_id` in state.json. An empty or error body for an id is normal (unpublished or deleted). 2026-12-21 (user-approved 11a): watch nav_id 45 (Testing and Certification Group) and nav_id 67 (Security Group) items found by the detail probe; their meeting notices never reach the navId=33 list. Also fetch the navId=67 and navId=45 lists each run. Meeting bodies are often one base64 PNG: decode and read it. 2026-12-24 (user-approved): also watch nav_id 44 (Requirements and Standards Group) in the detail probe and fetch the navId=44 list each run; that group's meeting agendas appear there (the 16 December agenda, id 1038, was found only by the detail probe).",
       "technology": "nearlink"
     },
     {
