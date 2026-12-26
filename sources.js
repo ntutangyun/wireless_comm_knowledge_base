@@ -1257,6 +1257,18 @@ window.SOURCES_DATA = {
       "technology": "uwb"
     },
     {
+      "id": "uwb-digital-home-key-weekly",
+      "name": "Digital home keys: phone wallets and Aliro locks (weekly query)",
+      "kind": "web-search",
+      "category": "industry",
+      "topics_hint": [
+        "uwb-ranging",
+        "uwb-security"
+      ],
+      "notes": "Added 2026-12-25 (user-approved). Origin: Google Wallet home keys launched 2026-11-11 and reached the KB six weeks later. One or two searches a week for wallet, phone and lock launches. Keep only items that name UWB (hands-free unlock); NFC-only locks are out of scope.",
+      "technology": "uwb"
+    },
+    {
       "id": "carconnectivity-org-press",
       "name": "Car Connectivity Consortium press releases",
       "url": "https://carconnectivity.org/press-releases/",
@@ -1569,6 +1581,20 @@ window.SOURCES_DATA = {
         "task-oriented-communication"
       ],
       "notes": "Added 2026-12-08 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Read by title (about 180 papers a week). AirComp, ISAC-assisted federated learning and task-oriented transmission. Pure PHY papers with no computation target route to the cellular scout. SKIP-EXEMPT: never auto-skip on cf>=3.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-eess-sy-recent",
+      "name": "arxiv eess.SY /recent — systems & control",
+      "url": "https://arxiv.org/list/eess.SY/recent?skip=0&show=2000",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "compute-offloading",
+        "task-oriented-communication",
+        "edge-orchestration"
+      ],
+      "notes": "Added 2026-12-25 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Read by title (196 papers in the 21-25 December listing). Origin: WiFetch (2612.40395) is listed here and reached this scout only through the WiFi scout. Most of the listing is power systems and pure control theory: take only papers that compute over a wireless link. SKIP-EXEMPT: never auto-skip on cf>=3.",
       "technology": "edge-ai"
     },
     {
