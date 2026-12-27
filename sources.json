@@ -160,6 +160,18 @@
       "technology": "wifi"
     },
     {
+      "id": "openwrt-releases",
+      "name": "OpenWrt releases (GitHub feed)",
+      "url": "https://github.com/openwrt/openwrt/releases.atom",
+      "kind": "rss",
+      "category": "industry",
+      "topics_hint": [
+        "security-privacy"
+      ],
+      "notes": "Added 2026-12-27 (user-approved). Origin: OpenWrt 25.12.7 (2026-12-21, a PMF bypass with no CVE number) was found five days late, through a general search. Read the atom feed every run with curl; it holds the last 10 releases with their dates. Keep a release only when its notes carry Wi-Fi security fixes (hostapd, wpa_supplicant, iwinfo, mac80211, drivers) or notable Wi-Fi feature or hardware support; drop routine package bumps. Open the linked advisories before writing, and never reproduce exploit steps. Releases come weeks apart: a feed that was read and held nothing new is a quiet run, and only a fetch error increments consecutive_failures. SKIP-EXEMPT: never auto-skip on cf>=3.",
+      "technology": "wifi"
+    },
+    {
       "id": "intel-newsroom",
       "name": "Intel newsroom — Wi-Fi & connectivity",
       "url": "https://www.intel.com/content/www/us/en/newsroom/news-by-topic.html",
@@ -595,6 +607,19 @@
       "technology": "cellular"
     },
     {
+      "id": "lightreading-wireless",
+      "name": "Light Reading: 5G, Open RAN and 6G sections",
+      "url": "https://www.lightreading.com/wireless/5g",
+      "kind": "html",
+      "category": "industry",
+      "topics_hint": [
+        "5g-nr",
+        "6g-vision"
+      ],
+      "notes": "Added 2026-12-27 (user-approved). Origin: three of the five cellular entries of 2026-12-26 came from Light Reading, found by general search, two of them more than 14 days late. Each run read three section pages with curl and a browser User-Agent: /wireless/5g, /wireless/open-ran and /wireless/6g (the short paths /5g, /open-ran and /6g return 404). The first links on every page are the same site-wide headlines, so read past them to the section list; stories repeat across the three pages, so dedupe by URL. https://www.lightreading.com/rss.xml (all sections, about 50 items, 12 days) gives titles with dates as a cross-check. Keep radio-network technology, spectrum and deployment stories that carry technical detail; drop finance, layoffs, cable and broadband. Use the article's own date. Attribute vendor and operator claims, and say when a story is a plan rather than a measured result. Wi-Fi and satellite stories route to those scouts.",
+      "technology": "cellular"
+    },
+    {
       "id": "3gpp-news",
       "name": "3GPP News & Releases",
       "url": "https://www.3gpp.org/news-events/3gpp-news",
@@ -888,7 +913,7 @@
       "topics_hint": [
         "ngso-regulation"
       ],
-      "notes": "2026-12-21 (user-approved): docs.fcc.gov attachment PDFs (DA-*, FCC-*) return 200 to curl with a browser User-Agent. Read them with pdftotext -layout -enc UTF-8 when pdfplumber is unavailable under python -I. Search by docket or DA number to find Space Bureau orders.",
+      "notes": "2026-12-21 (user-approved): docs.fcc.gov attachment PDFs (DA-*, FCC-*) return 200 to curl with a browser User-Agent. Read them with pdftotext -layout -enc UTF-8 when pdfplumber is unavailable under python -I. Search by docket or DA number to find Space Bureau orders. 2026-12-27 (user-approved): after each monthly FCC open meeting, also check the adopted items directly instead of waiting for search. Adopted texts are published as https://docs.fcc.gov/public/attachments/FCC-YY-NNA1.pdf with consecutive numbers: from the highest number already read (keep it in state.json as fcc_doc_high_water), probe upwards until two numbers in a row are missing (a missing number returns HTTP 200 with a small text/html not-found page, so check for content type application/pdf, not the status code), read page 1 of each new document, and keep satellite, NTN and shared-spectrum items. A missing number can also mean not yet released, so do not move the mark past a gap. fcc.gov event pages return 403 to curl; take the meeting date from web search. Route terrestrial items to the cellular, Wi-Fi or UWB scout. Origin: FCC 26-89 and 26-90 (2026-12-18) were found eight days late.",
       "technology": "satellite"
     },
     {
