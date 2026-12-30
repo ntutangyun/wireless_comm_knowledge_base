@@ -2,6 +2,7 @@
 id: 2026-06-01_arxiv-intent-based-orchestration-oran-ns3
 date_published: 2026-05-28
 date_found: 2026-06-01
+technology: cellular
 type: academic-paper
 title_en: "Intent-Based Orchestration in Open RAN: An ns-3 Simulation Framework"
 title_zh: "开放 RAN 中的意图驱动编排：一个 ns-3 仿真框架"

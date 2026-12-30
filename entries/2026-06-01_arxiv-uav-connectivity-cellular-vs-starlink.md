@@ -2,6 +2,7 @@
 id: 2026-06-01_arxiv-uav-connectivity-cellular-vs-starlink
 date_published: 2026-05-26
 date_found: 2026-06-01
+technology: satellite
 type: academic-paper
 title_en: "A Vertical Look at UAV Connectivity in the Wild: Cellular vs. Starlink, 3D Characterization, and Performance Prediction"
 title_zh: "野外环境下无人机连接的垂直视角：蜂窝 vs. Starlink、三维刻画与性能预测"

@@ -2,6 +2,7 @@
 id: 2026-06-01_arxiv-temporal-double-dqn-prb-oran-industrial
 date_published: 2026-05-28
 date_found: 2026-06-01
+technology: cellular
 type: academic-paper
 title_en: "Temporally Encoded Double DQN for Proactive PRB Allocation in O-RAN Enabled Industrial Networks"
 title_zh: "面向 O-RAN 工业网络主动 PRB 分配的时序编码 Double DQN"

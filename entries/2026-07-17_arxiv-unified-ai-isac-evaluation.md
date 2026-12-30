@@ -2,6 +2,7 @@
 id: 2026-07-17_arxiv-unified-ai-isac-evaluation
 date_published: 2026-07-16
 date_found: 2026-07-17
+technology: cellular
 type: academic-paper
 title_en: "Unified Evaluation Methodology for AI-Native Integrated Sensing and Communication"
 title_zh: "AI 原生通感一体化（ISAC）的统一评估方法论"

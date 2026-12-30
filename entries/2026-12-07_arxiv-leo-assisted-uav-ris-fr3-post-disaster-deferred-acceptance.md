@@ -9,7 +9,7 @@ title_zh: "面向灾后韧性 FR3 通信的低轨辅助无人机-RIS 网络"
 url: "https://arxiv.org/abs/2612.06062"
 source_quality: full
 topics: [LEO, UAV, RIS, FR3, post-disaster, deferred acceptance, matching, NTN]
-topic_primary: ntn
+topic_primary: leo-constellations
 topics_secondary: [leo-constellations]
 novelty_score: 2
 cover: "https://arxiv.org/html/2612.06062v1/model.png"

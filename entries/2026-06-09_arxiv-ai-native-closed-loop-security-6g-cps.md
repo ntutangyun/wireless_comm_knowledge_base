@@ -9,7 +9,7 @@ url: "https://arxiv.org/abs/2606.08173"
 source_quality: abstract_only
 technology: cellular
 topics: [6G, security, O-RAN, URLLC, federated-learning, digital-twin]
-topic_primary: security-privacy
+topic_primary: cellular-security
 topics_secondary: [6g-vision, open-ran]
 novelty_score: 2
 cover: "https://arxiv.org/html/2606.08173v1/Fig1.png"

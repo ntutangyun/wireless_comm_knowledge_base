@@ -2,6 +2,7 @@
 id: 2026-07-17_arxiv-formal-verification-dl-power-control-mimo
 date_published: 2026-07-16
 date_found: 2026-07-17
+technology: cellular
 type: academic-paper
 title_en: "Formal Verification for Deep Learning-based Power Control in Massive MIMO"
 title_zh: "面向大规模 MIMO 深度学习功率控制的形式化验证"

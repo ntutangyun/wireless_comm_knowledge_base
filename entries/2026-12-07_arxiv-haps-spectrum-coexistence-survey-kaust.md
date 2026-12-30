@@ -9,7 +9,7 @@ title_zh: "基于高空平台（HAPS）网络的频谱共存"
 url: "https://arxiv.org/abs/2612.02750"
 source_quality: partial
 topics: [HAPS, spectrum coexistence, survey, NTN, epfd, feeder link, HIBS, ITU-R]
-topic_primary: ntn
+topic_primary: leo-constellations
 topics_secondary: [ngso-regulation]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.02750v1/figL_sepdist.png"

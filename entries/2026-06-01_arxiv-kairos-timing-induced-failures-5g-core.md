@@ -2,6 +2,7 @@
 id: 2026-06-01_arxiv-kairos-timing-induced-failures-5g-core
 date_published: 2026-05-29
 date_found: 2026-06-01
+technology: cellular
 type: academic-paper
 title_en: "Kairos: Lightweight Testing Framework for Timing-Induced Interaction Failures in LTE and 5G Core Networks"
 title_zh: "Kairos：面向 LTE 与 5G 核心网时序诱发交互故障的轻量测试框架"

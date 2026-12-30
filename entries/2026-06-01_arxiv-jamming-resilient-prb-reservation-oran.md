@@ -2,6 +2,7 @@
 id: 2026-06-01_arxiv-jamming-resilient-prb-reservation-oran
 date_published: 2026-05-28
 date_found: 2026-06-01
+technology: cellular
 type: academic-paper
 title_en: "Jamming-Resilient PRB Reservation for Latency-Critical O-RAN Network Slicing"
 title_zh: "面向时延敏感 O-RAN 网络切片的抗干扰 PRB 预留"
