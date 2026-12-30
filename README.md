@@ -151,6 +151,8 @@ The rebuilder normalises topic spellings (e.g. `wifi 7` → `802.11be`, `multi-l
 python scripts/write_feed.py . --out feed --zip kb-feed.zip
 ```
 
+The rebuild also writes `feed/sota/index.json`, the list of the state-of-the-art pages (`sota/<topic-id>.json`, served as they are): `{"format": "kb-sota-index/1", "generated", "topics": [{"id", "last_reviewed", "threads", "records", "moves", "sha256", "path"}]}`, `path` relative to the site root and `sha256` of the page file's bytes with LF line ends. The WorkBench reads it after the feed's index and fetches the pages it does not hold. A thread's `moves` (the results that moved the frontier as the page records it: what moved, what was there before, what is there now, in both languages) are checked by the rebuild like the rest of a page; the rebuild's warnings must be empty before a push. The feed's own index, day and month files are not changed by any of this.
+
 ## Viewing locally
 
 Just double-click `index.html`. The viewer prefers `kb.js` (works under `file://`) and falls back to `kb.json` over fetch (works under `http(s)://`).

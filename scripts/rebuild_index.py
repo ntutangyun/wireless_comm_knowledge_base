@@ -10,6 +10,10 @@ The entry frontmatter is the single source of truth. This script never
 touches the entry .md files themselves — it only reads them and writes the
 three derived files at the repo root atomically (write-temp-then-rename).
 
+It also writes feed/ (scripts/write_feed.py) and feed/sota/index.json, the
+list of the state-of-the-art pages (sota/<id>.json) with each page's sha256,
+for the Short-Range Wireless WorkBench's Insights (build_sota_index below).
+
 Usage
 -----
 
@@ -454,7 +458,128 @@ def load_topic_sota(data_root: Path, topic_id: str, entry_ids: set,
                 x["entry"] = None
             if not str(x.get("url", "")).startswith("http"):
                 warnings.append(f"sota/{topic_id}.json [{th.get('id')}]: an item has no url")
+        _check_sota_moves(th, f"sota/{topic_id}.json [{th.get('id')}]", entry_ids, warnings)
     return doc
+
+
+SOTA_MOVE_TEXTS = ("what_en", "what_zh", "previous_en", "previous_zh", "now_en", "now_zh")
+_SOTA_DAY_RE = re.compile(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})\Z")
+
+
+def _is_day(value: Any) -> bool:
+    m = _SOTA_DAY_RE.match(value) if isinstance(value, str) else None
+    if m is None:
+        return False
+    try:
+        dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return False
+    return True
+
+
+def _check_sota_moves(th: dict, where: str, entry_ids: set, warnings: list) -> None:
+    """A thread's `moves`: the results that moved the frontier as the page records it, kept by the scouts' merge
+    (one per entry: {entry, date, what_en, what_zh, previous_en, previous_zh, now_en, now_zh, added}). The
+    WorkBench's Insights shows them as "frontier moves", so each must name an entry there is, say what moved,
+    what was there before and what is there now in both languages, and carry the day (YYYY-MM-DD)."""
+    moves = th.get("moves")
+    if moves is None:
+        return
+    if not isinstance(moves, list):
+        warnings.append(f"{where}: moves is not a list")
+        return
+    seen = set()
+    for mv in moves:
+        if not isinstance(mv, dict):
+            warnings.append(f"{where}: a move is not an object")
+            continue
+        entry = mv.get("entry")
+        if not isinstance(entry, str) or entry not in entry_ids:
+            warnings.append(f"{where}: move entry '{entry}' does not exist")
+        elif entry in seen:
+            warnings.append(f"{where}: two moves name entry '{entry}'")
+        seen.add(entry)
+        lacking = [k for k in SOTA_MOVE_TEXTS if not (isinstance(mv.get(k), str) and mv[k].strip())]
+        if lacking:
+            warnings.append(f"{where}: move of '{entry}' lacks {', '.join(lacking)} (both languages are needed)")
+        if not _is_day(mv.get("date")):
+            warnings.append(f"{where}: move of '{entry}': date is not a day (YYYY-MM-DD)")
+        if mv.get("added") is not None and not _is_day(mv.get("added")):
+            warnings.append(f"{where}: move of '{entry}': added is not a day (YYYY-MM-DD)")
+
+
+SOTA_INDEX_FORMAT = "kb-sota-index/1"
+_SOTA_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}\Z")  # what the WorkBench takes as a topic's id
+
+
+def build_sota_index(data_root: Path, topic_ids: Any = None, generated: str = "") -> tuple[dict, list]:
+    """(feed/sota/index.json's content, what was left out and why).
+
+    The index lists every state-of-the-art page for the Short-Range Wireless WorkBench's Insights, which reads it
+    after the feed's own index and then fetches the pages whose sha256 it does not hold:
+
+        {"format": "kb-sota-index/1", "generated": "<UTC time>", "topics": [
+            {"id", "last_reviewed", "threads": n, "records": n, "moves": n, "sha256", "path": "sota/<id>.json"}]}
+
+    `path` is relative to the site root (the folder that holds feed/ and sota/). `sha256` is of the page file's
+    bytes as the site serves them: with LF line ends, which is how the pages are written and how git keeps them
+    (a checkout that turned them into CRLF, as git does on Windows with core.autocrlf, gives the same number).
+    A file that is not a page of its own name, or whose topic topics.json does not list (topic_ids given), is
+    left out and named."""
+    topics, problems = [], []
+    folder = data_root / "sota"
+    for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+        name = f"sota/{path.name}"
+        raw = path.read_bytes()
+        try:
+            doc = json.loads(raw.decode("utf-8"))
+        except Exception:  # noqa: BLE001
+            problems.append(f"{name}: does not parse")
+            continue
+        if (not isinstance(doc, dict) or doc.get("topic") != path.stem
+                or not isinstance(doc.get("threads"), list) or _SOTA_ID_RE.match(path.stem) is None):
+            problems.append(f"{name}: is not the page of topic '{path.stem}'")
+            continue
+        if topic_ids is not None and path.stem not in topic_ids:
+            problems.append(f"{name}: topics.json has no topic '{path.stem}'")
+            continue
+        threads = [t for t in doc["threads"] if isinstance(t, dict)]
+
+        def count(key: str) -> int:
+            return sum(len(t[key]) for t in threads if isinstance(t.get(key), list))
+
+        topics.append({"id": path.stem, "last_reviewed": str(doc.get("last_reviewed") or "")[:10],
+                       "threads": len(threads), "records": count("records"), "moves": count("moves"),
+                       "sha256": hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(),
+                       "path": f"sota/{path.stem}.json"})
+    now = generated or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"format": SOTA_INDEX_FORMAT, "generated": now, "topics": topics}, problems
+
+
+def write_sota_index(data_root: Path, topic_ids: Any = None) -> tuple[int, bool, list]:
+    """Write feed/sota/index.json: -> (pages listed, whether the file changed, what was left out and why). The
+    same pages give the same bytes: `generated` moves only when a page did, so the WorkBench's "anything new?"
+    request is answered "no" until then."""
+    path = data_root / "feed" / "sota" / "index.json"
+    index, problems = build_sota_index(data_root, topic_ids)
+    try:
+        held = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(held, dict) and held.get("format") == SOTA_INDEX_FORMAT \
+                and held.get("topics") == index["topics"] and isinstance(held.get("generated"), str):
+            index["generated"] = held["generated"]
+    except (OSError, ValueError):
+        pass
+    data = (json.dumps(index, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+    try:
+        if path.read_bytes() == data:
+            return len(index["topics"]), False, problems
+    except OSError:
+        pass
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(data)
+    os.replace(str(tmp), str(path))
+    return len(index["topics"]), True, problems
 
 
 
@@ -1229,6 +1354,18 @@ def main(argv: list[str]) -> int:
             print("  Feed: write_feed.py reported a problem (see above); feed/ may be stale")
     except Exception as e:  # noqa: BLE001 - the site's own files are already written
         print(f"  Feed: not written ({type(e).__name__}: {e})")
+    # ---------- feed/sota/index.json: the state-of-the-art pages, for the same reader ----------
+    # The pages themselves (sota/<id>.json) are served as they are; the index names each with its sha256. The
+    # feed's own index, day and month files are not touched by this (servers already released check them strictly).
+    try:
+        known = set(vocab["by_id"]) if vocab.get("by_id") else None
+        n_pages, changed, left_out = write_sota_index(data_root, known)
+        print(f"  Feed: {n_pages} state-of-the-art pages in feed/sota/index.json"
+              f" ({'written' if changed else 'unchanged'})")
+        for w in left_out:
+            print(f"    - left out {w}")
+    except Exception as e:  # noqa: BLE001
+        print(f"  Feed: feed/sota/index.json not written ({type(e).__name__}: {e})")
     return 1 if any("missing fields" in w for w in warnings) else 0
 
 
