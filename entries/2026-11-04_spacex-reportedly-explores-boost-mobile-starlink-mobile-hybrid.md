@@ -9,7 +9,7 @@ title_zh: "SatNews：据报道 SpaceX 探索收购 Boost Mobile 以构建地面-
 url: "https://satnews.com/2026/11/03/spacex-explores-boost-mobile-acquisition-in-push-to-build-hybrid-terrestrial-satellite-network/"
 source_quality: abstract_only
 topics: [SpaceX, Starlink-Mobile, Boost-Mobile, EchoStar, AWS-4, H-block, direct-to-cell, MVNO, hybrid-network]
-topic_primary: starlink
+topic_primary: sat-direct-device
 topics_secondary: [sat-direct-device, ngso-regulation]
 novelty_score: 2
 ---

@@ -9,7 +9,7 @@ title_zh: "《智家统一互联标准》（OneConnect）：中国跨品牌智�
 url: "https://www.ithome.com/0/928/800.htm"
 source_quality: full
 topics: [NearLink, SLE, SLE-Mesh, smart-home, OpenHarmony, interoperability, Matter, soft-bus, WS63E]
-topic_primary: nearlink-sle
+topic_primary: nearlink-coexistence
 topics_secondary: [nearlink-coexistence]
 novelty_score: 3
 ---

@@ -9,7 +9,7 @@ title_zh: "Cloudflare Radar 2026 年度回顾：Starlink 在 114 个国家和地
 url: "https://news.ycombinator.com/item?id=50925864"
 source_quality: full
 topics: [Starlink, Cloudflare Radar, satellite broadband, Internet traffic share, Speed Test, Internet Quality Index, LEO]
-topic_primary: leo-constellations
+topic_primary: starlink
 topics_secondary: []
 novelty_score: 2
 ---

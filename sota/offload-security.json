@@ -1,0 +1,1271 @@
+{
+  "schema_version": 1,
+  "topic": "offload-security",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Built mainly from a seed survey, because the topic has only 2 primary knowledge-base entries. Read: those 2 entries, 2 related entries filed under other topics, and about 30 outside papers, vendor pages and project documents found by web search (prompt inversion, enclaves, secure computation, verifiable inference, traffic side channels); some papers were read only as abstracts or in the passages that carry the figures. Blind spots: only one source measures over Wi-Fi; most work concerns cloud or data-centre providers; pairing, authorisation and unauthenticated local model servers have no thread of their own; Chinese-language sources and paywalled papers were not searched; none of the figures has been independently confirmed.",
+  "coverage_zh": "本主题只有 2 篇主条目，因此本页主要依据初始调研撰写。已读：这 2 篇条目、归在其他主题下的 2 篇相关条目，以及经网络搜索找到的约 30 篇外部论文、厂商页面和项目文档（提示词反演、可信执行环境、安全计算、可验证推理、流量侧信道）；部分论文只读了摘要或载有数据的段落。已知盲区：只有一个来源在 Wi-Fi 上实测；多数工作针对云端或数据中心提供方；设备配对、授权以及未设认证的本地模型服务没有单独成题；未检索中文来源和付费论文；所有数据均未经独立验证。",
+  "threads": [
+    {
+      "id": "split-activation-leakage",
+      "question_en": "When a model is split across devices, how much of the prompt can another device recover from the intermediate activations it receives?",
+      "question_zh": "模型切分到多台设备时，另一台设备能从收到的中间激活值中恢复多少提示词？",
+      "summary_en": "Sending activations instead of text does not by itself hide the prompt. Prompt inversion studies on real open-weight models report 81% to 92% token recovery on Llama-3.2 depending on the layer, and 88.4% on Llama-65B. Coarser quantisation, added perturbation and trained adapters lower recovery, but at a cost in answer quality or latency. All of these attacks ran on activations in the authors' own set-ups; none was carried out between devices on a home network.",
+      "summary_zh": "只发送激活值而不发送文本，本身并不能隐藏提示词。针对真实开源权重模型的提示词反演研究报告：Llama-3.2 上视层位置可恢复 81% 至 92% 的 token，Llama-65B 上为 88.4%。更粗的量化、加入扰动和训练得到的适配器能降低恢复率，但要付出回答质量或时延的代价。这些攻击都在作者自己的实验环境中进行，没有一项在家庭网络的设备之间实施。",
+      "metrics": [
+        {
+          "id": "token_recovery_pct",
+          "label_en": "Prompt tokens recovered by the attack",
+          "label_zh": "攻击恢复的提示词 token 比例",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "defence_latency_pct",
+          "label_en": "Extra end-to-end latency of the defence",
+          "label_zh": "防御带来的端到端时延增加",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "token_recovery_pct",
+          "value": 88.4,
+          "value_text": "88.4% token accuracy",
+          "conditions_en": "Prompt inversion attack (PIA); Llama-65B, Skytrax reviews, attacker inverts the maximum number of layers tested; simulated by the authors, no real platform attacked",
+          "conditions_zh": "提示词反演攻击（PIA）；Llama-65B，Skytrax 评论数据集，攻击者反演所测的最多层数；由作者模拟，未攻击真实平台",
+          "evidence": "emulated",
+          "who": "PIA (Qu et al.)",
+          "date": "2025-03-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2503.09022"
+        },
+        {
+          "metric": "token_recovery_pct",
+          "value": 22.8,
+          "value_text": "22.8% token accuracy",
+          "conditions_en": "The most accurate baseline in the authors' own comparison, adapted from earlier work; same PIA test (Llama-65B, Skytrax)",
+          "conditions_zh": "作者对比中准确率排在前面的基线方法（由既有工作改编）；同一 PIA 测试（Llama-65B，Skytrax）",
+          "evidence": "emulated",
+          "who": "Earlier baseline, measured by the PIA authors",
+          "date": "2025-03-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2503.09022",
+          "baseline": true
+        },
+        {
+          "metric": "token_recovery_pct",
+          "value": 28.89,
+          "value_text": "0.2889 token accuracy; text perplexity worsens from 4.8 to 28.3",
+          "conditions_en": "PIA against activations quantised to 4 bits before sending; Skytrax. At 8 bits recovery is 78.91% with perplexity 10.2",
+          "conditions_zh": "PIA 攻击发送前量化到 4 比特的激活值；Skytrax。8 比特时恢复率为 78.91%，困惑度 10.2；4 比特时困惑度由 4.8 恶化到 28.3",
+          "evidence": "emulated",
+          "who": "PIA (Qu et al.)",
+          "date": "2025-03-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2503.09022"
+        },
+        {
+          "metric": "token_recovery_pct",
+          "value": 92.12,
+          "value_text": "0.9212 reconstruction accuracy at layer 2",
+          "conditions_en": "Second attack of Luo et al. (unlimited queries, auxiliary data from another distribution); Llama-3.2 1.24B, PrivatePrompts; distributed framework set up locally following Petals",
+          "conditions_zh": "Luo 等人的第二种攻击（查询不限次，辅助数据来自不同分布）；Llama-3.2 1.24B，PrivatePrompts；按 Petals 的设置在本地搭建分布式框架",
+          "evidence": "emulated",
+          "who": "Luo, Yu, Xiao",
+          "date": "2025-05-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2503.09291v2"
+        },
+        {
+          "metric": "token_recovery_pct",
+          "value": 81.12,
+          "value_text": "0.8112 reconstruction accuracy at layer 17 (last)",
+          "conditions_en": "Same attack, model and data, activations taken at the last layer",
+          "conditions_zh": "同一攻击、模型和数据，激活值取自最后一层",
+          "evidence": "emulated",
+          "who": "Luo, Yu, Xiao",
+          "date": "2025-05-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2503.09291v2"
+        },
+        {
+          "metric": "token_recovery_pct",
+          "value": 46.11,
+          "value_text": "46.11% mean of token precision and recall, against 95.57% under plain sparsification",
+          "conditions_en": "PIA attack re-run against the PriPert defence; Qwen3-8B, AlpacaEval",
+          "conditions_zh": "针对 PriPert 防御重新运行 PIA 攻击；Qwen3-8B，AlpacaEval；普通稀疏化防御下为 95.57%",
+          "evidence": "emulated",
+          "who": "PriPert (Fan et al.)",
+          "date": "2026-05-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2605.23158"
+        },
+        {
+          "metric": "defence_latency_pct",
+          "value": 8.4,
+          "value_text": "5.6-8.4% (upper end listed)",
+          "conditions_en": "Privacy adapters on the client, model split at layer 4, 64-token input; Jetson Orin Nano client with an RTX 4090 server; link not stated in the passages read",
+          "conditions_zh": "客户端加隐私适配器，在第 4 层切分，64 token 输入；Jetson Orin Nano 客户端配 RTX 4090 服务器；所读段落未说明链路",
+          "evidence": "testbed",
+          "who": "Noorbakhsh, Khalili, Sehatbakhsh",
+          "date": "2026-06-10",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.11592"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Share only with trusted peers",
+          "name_zh": "只与可信设备协作",
+          "idea_en": "Run the split model on devices of one owner or a closed group.",
+          "idea_zh": "只在同一拥有者或封闭群组的设备上运行切分模型。",
+          "strength_en": "No loss of speed or quality; this is what the Petals project advises for sensitive data.",
+          "strength_zh": "不损失速度和质量；Petals 项目对敏感数据正是如此建议。",
+          "limit_en": "Does not help once one of the trusted devices is compromised.",
+          "limit_zh": "一旦某台可信设备被攻陷就不起作用。",
+          "refs": [
+            {
+              "label": "Petals security notes",
+              "entry": null,
+              "url": "https://github.com/bigscience-workshop/petals/wiki/Security,-privacy,-and-AI-safety"
+            }
+          ]
+        },
+        {
+          "name_en": "Perturb or sparsify the activations",
+          "name_zh": "扰动或稀疏化激活值",
+          "idea_en": "Add noise, drop values, or optimise the perturbation so that inversion error grows while the output changes little.",
+          "idea_zh": "加噪、丢弃部分数值，或优化扰动方向，使反演误差增大而输出变化较小。",
+          "strength_en": "No change to the server; PriPert halves PIA recovery relative to plain sparsification in its authors' test.",
+          "strength_zh": "无需改动服务器；在作者测试中，PriPert 使 PIA 恢复率约为普通稀疏化时的一半。",
+          "limit_en": "Plain noise and sparsification were overcome by ActInv, and strong perturbation hurts answers.",
+          "limit_zh": "普通加噪和稀疏化被 ActInv 攻破，强扰动又会损害回答。",
+          "refs": [
+            {
+              "label": "ActInv and PriPert, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2605.23158"
+            }
+          ]
+        },
+        {
+          "name_en": "Train a privacy adapter",
+          "name_zh": "训练隐私适配器",
+          "idea_en": "Insert small trained layers on the client that remove prompt information before the split point.",
+          "idea_zh": "在客户端切分点之前插入小型可训练层，去除提示词信息。",
+          "strength_en": "The authors report 15-35% less recovery of sensitive tokens for under 9% extra latency.",
+          "strength_zh": "作者报告敏感 token 恢复率降低 15-35%，时延增加不到 9%。",
+          "limit_en": "Lowers leakage but does not remove it, and must be trained per model and split point.",
+          "limit_zh": "只能降低而不能消除泄露，且需按模型和切分点训练。",
+          "refs": [
+            {
+              "label": "Privacy adapters, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2606.11592"
+            }
+          ]
+        },
+        {
+          "name_en": "Send a compact protected representation",
+          "name_zh": "发送紧凑的受保护表示",
+          "idea_en": "Keep the raw input and unprotected tokens on the wearable and send small protected packets to the phone.",
+          "idea_zh": "原始输入和未受保护的 token 留在可穿戴设备上，只向手机发送小型受保护数据包。",
+          "strength_en": "SAGE measured it on real glasses: the median packet-plus-acknowledgement time to the phone fell from 71.3 to 10.0 ms.",
+          "strength_zh": "SAGE 在真实眼镜上实测：到手机的数据包加确认时间中位数由 71.3 ms 降至 10.0 ms。",
+          "limit_en": "Keeps 85.62% of the protected reference's relaxed utility; the abstract gives no token-recovery figure.",
+          "limit_zh": "保留受保护参考方案宽松效用的 85.62%；摘要未给出 token 恢复率。",
+          "refs": [
+            {
+              "label": "SAGE, 2026",
+              "entry": "2026-10-19_arxiv-sage-protected-vlm-inference-smart-glasses",
+              "url": "https://arxiv.org/abs/2610.14089"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-03",
+          "event_en": "Two studies (PIA and Luo et al.) recover most of a prompt from activations exchanged in collaborative inference.",
+          "event_zh": "两项研究（PIA 与 Luo 等人）从协作推理交换的激活值中恢复出大部分提示词。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2503.09022"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "The ActInv study shows that leakage differs by layer and proposes a calibrated perturbation, PriPert.",
+          "event_zh": "ActInv 研究表明各层泄露程度不同，并提出经校准的扰动方法 PriPert。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2605.23158"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "Privacy adapters are measured for latency on a Jetson client.",
+          "event_zh": "隐私适配器在 Jetson 客户端上测得时延开销。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.11592"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "SAGE measures protected split inference on smart glasses sending to a phone.",
+          "event_zh": "SAGE 在智能眼镜向手机发送的场景下实测受保护的切分推理。",
+          "entry": "2026-10-19_arxiv-sage-protected-vlm-inference-smart-glasses",
+          "url": "https://arxiv.org/abs/2610.14089"
+        }
+      ],
+      "shipping_en": "Petals, an open-source system for splitting a model across volunteers, states that peers can technically recover inputs and outputs, and tells users to run a private swarm for sensitive data. No released multi-device inference product with a built-in defence against prompt inversion was found.",
+      "shipping_zh": "开源的 Petals 系统把模型切分到志愿设备上，其文档说明其他节点在技术上可以恢复输入和输出，并要求处理敏感数据时搭建私有集群。未找到内置提示词反演防御的多设备推理产品。",
+      "shipping_refs": [
+        {
+          "label": "Petals: security, privacy and AI safety",
+          "entry": null,
+          "url": "https://github.com/bigscience-workshop/petals/wiki/Security,-privacy,-and-AI-safety"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No test of prompt recovery between phones, laptops or access points in one home running a sharded model.",
+          "zh": "没有在同一家庭内运行切分模型的手机、笔记本或 AP 之间做提示词恢复测试。"
+        },
+        {
+          "en": "In the sources read, defences are reported as lower recovery rates, not as a bound that holds against stronger future attacks in practice.",
+          "zh": "所读来源中的防御多以恢复率下降来表述，尚未在实践中证明能抵御更强的后续攻击。"
+        },
+        {
+          "en": "Leakage from a transferred KV cache, as opposed to activations at a split point, was not covered by the sources read.",
+          "zh": "所读来源没有涉及传输 KV cache（而非切分点激活值）造成的泄露。"
+        }
+      ]
+    },
+    {
+      "id": "protected-inference-cost",
+      "question_en": "What does it cost to keep the prompt hidden from the device that runs the model?",
+      "question_zh": "让运行模型的设备看不到提示词，需要付出多大代价？",
+      "summary_en": "Two routes exist, and their costs differ in kind. Hardware enclaves (trusted execution environments, TEEs) add percentages: the studies here report 4-8% lower throughput on H100 GPUs and 5.2-28.3% longer time to first token on an Arm board. Cryptographic protocols need no trusted hardware but take seconds to minutes per token and, in some designs, gigabytes of traffic. No source read here measured either route over a real Wi-Fi link.",
+      "summary_zh": "现有两条路线，代价性质不同。硬件可信执行环境（TEE）的开销以百分比计：本页所列研究报告 H100 GPU 吞吐下降 4-8%，Arm 开发板首 token 时延增加 5.2-28.3%。密码学协议不需要可信硬件，但每个 token 需要数秒到数分钟，部分方案还需传输 GB 级数据。所读来源都没有在真实 Wi-Fi 链路上测量这两条路线。",
+      "metrics": [
+        {
+          "id": "throughput_loss_pct",
+          "label_en": "Throughput lost to the enclave",
+          "label_zh": "可信执行环境造成的吞吐损失",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "latency_overhead_pct",
+          "label_en": "Extra latency from the enclave",
+          "label_zh": "可信执行环境造成的时延增加",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "private_token_s",
+          "label_en": "Time per token under cryptographic protection",
+          "label_zh": "密码学保护下每 token 用时",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "key_transfer_s",
+          "label_en": "Key-material transfer time per request",
+          "label_zh": "每个请求的密钥材料传输时间",
+          "unit": "s",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "throughput_loss_pct",
+          "value": 8,
+          "value_text": "4-8% (upper end listed)",
+          "conditions_en": "NVIDIA H100 in confidential-computing mode; loss shrinks as batch and input grow; model for the GPU runs not given in the abstract",
+          "conditions_zh": "NVIDIA H100 机密计算模式；批量和输入越大损失越小；摘要未给出 GPU 测试所用模型",
+          "evidence": "testbed",
+          "who": "Chrapek et al.",
+          "date": "2025-09-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.18886"
+        },
+        {
+          "metric": "throughput_loss_pct",
+          "value": 10,
+          "value_text": "under 10% throughput (and under 20% latency)",
+          "conditions_en": "Llama2 7B, 13B and 70B entirely on the CPU inside Intel TDX or SGX, with AMX acceleration",
+          "conditions_zh": "Llama2 7B、13B、70B 完全在 CPU 上运行，置于 Intel TDX 或 SGX 内，使用 AMX 加速；时延开销低于 20%",
+          "evidence": "testbed",
+          "who": "Chrapek et al.",
+          "date": "2025-09-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.18886"
+        },
+        {
+          "metric": "throughput_loss_pct",
+          "value": 22,
+          "value_text": "22% queries-per-second overhead for 3B models; 0.3% for 32B",
+          "conditions_en": "Client talking to an attested H100 with AMD SEV-SNP on an Azure confidential-computing instance; 256-token prefill, 48-token output, averaged over batch sizes; attestation adds a fixed 2-6 s at the start of a chat",
+          "conditions_zh": "客户端连接经证明的 H100 与 AMD SEV-SNP 主机（Azure 机密计算实例）；256 token 预填充，48 token 输出，按批量取平均；32B 模型为 0.3%；远程证明在会话开始时固定增加 2-6 秒",
+          "evidence": "testbed",
+          "who": "Minions Secure (Stanford Hazy Research)",
+          "date": "2025-05-12",
+          "entry": null,
+          "url": "https://hazyresearch.stanford.edu/blog/2025-05-12-security"
+        },
+        {
+          "metric": "latency_overhead_pct",
+          "value": 28.3,
+          "value_text": "5.2-28.3% longer time to first token (upper end listed); decoding 1.3-4.9% slower",
+          "conditions_en": "TZ-LLM in Arm TrustZone with a shared NPU; Orange Pi 5 Plus (RK3588); compared with an unprotected runtime that also loads from flash",
+          "conditions_zh": "TZ-LLM，运行于 Arm TrustZone 并共享 NPU；Orange Pi 5 Plus（RK3588）；与同样从闪存加载的无保护运行时相比，解码慢 1.3-4.9%",
+          "evidence": "testbed",
+          "who": "TZ-LLM (Wang et al.)",
+          "date": "2025-11-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.13717"
+        },
+        {
+          "metric": "latency_overhead_pct",
+          "value": 5.15,
+          "value_text": "less than 5.15% runtime overhead against an ordinary multi-process deployment",
+          "conditions_en": "AgenTEE: agent runtime, inference engine and apps in separate confidential virtual machines; OpenCCA prototype of Arm CCA on a Radxa Rock 5B, because no commercial CCA hardware was available; runtime overhead against an ordinary multi-process deployment",
+          "conditions_zh": "AgenTEE：智能体运行时、推理引擎和应用分处不同机密虚拟机；因尚无商用 Arm CCA 硬件，使用 Radxa Rock 5B 上的 OpenCCA 原型；与普通操作系统多进程部署相比的运行时开销",
+          "evidence": "emulated",
+          "who": "AgenTEE (Abdollahi et al.)",
+          "date": "2026-04-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.18231"
+        },
+        {
+          "metric": "private_token_s",
+          "value": 200.473,
+          "value_text": "200.473 s for one token from an 8-token input, 1.794 GB exchanged",
+          "conditions_en": "PUMA, three-party computation; LLaMA-7B; three 128-thread cloud servers, 0.1 ms round trip, data-centre network",
+          "conditions_zh": "PUMA，三方安全计算；LLaMA-7B；三台 128 线程云服务器，往返时延 0.1 ms，数据中心网络；交换 1.794 GB 数据",
+          "evidence": "testbed",
+          "who": "PUMA (Dong et al.)",
+          "date": "2023-09-26",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2307.12533v3"
+        },
+        {
+          "metric": "private_token_s",
+          "value": 3,
+          "value_text": "around 3 s per token",
+          "conditions_en": "PermLLM, two parties; ChatGLM-6B; simulated wide-area link of 1 Gbps with 10 ms round trip; hides data by random permutation, which the authors say is not information-theoretically secure",
+          "conditions_zh": "PermLLM，两方；ChatGLM-6B；模拟广域链路 1 Gbps、往返 10 ms；靠随机置换隐藏数据，作者说明其不具备信息论安全性",
+          "evidence": "emulated",
+          "who": "PermLLM (Zheng et al.)",
+          "date": "2024-05-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.18744"
+        },
+        {
+          "metric": "private_token_s",
+          "value": 18,
+          "value_text": "18 s per generated token, after 20 s for the prompt",
+          "conditions_en": "Fully homomorphic encryption; Llama-3-8B, 128 encrypted input tokens, eight RTX PRO 6000 GPUs",
+          "conditions_zh": "全同态加密；Llama-3-8B，128 个加密输入 token，八块 RTX PRO 6000 GPU；提示词处理另需 20 秒",
+          "evidence": "testbed",
+          "who": "Park et al.",
+          "date": "2026-06-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.18511v2"
+        },
+        {
+          "metric": "key_transfer_s",
+          "value": 60.8,
+          "value_text": "60.8 s at 100 Mbps; 2.1 s on the native 2.5-3.2 Gbit/s network",
+          "conditions_en": "ProSwiftSNNI, function secret sharing; light workload mix of neural networks, not LLMs; bandwidth caps on a wired supercomputer testbed",
+          "conditions_zh": "ProSwiftSNNI，函数秘密共享；轻载神经网络组合，不是 LLM；在有线超算平台上限制带宽；原生 2.5-3.2 Gbit/s 网络下为 2.1 秒",
+          "evidence": "emulated",
+          "who": "ProSwiftSNNI",
+          "date": "2026-12-13",
+          "entry": "2026-12-21_arxiv-proswiftsnni-distributed-secure-nn-inference-wifi-5g-wan-staging",
+          "url": "https://arxiv.org/abs/2612.20654"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Attested enclave on a server GPU",
+          "name_zh": "服务器 GPU 上经证明的可信环境",
+          "idea_en": "The client checks a signed report of the hardware and software, then encrypts the prompt to that machine only.",
+          "idea_zh": "客户端先核验硬件与软件的签名报告，再把提示词只加密给这台机器。",
+          "strength_en": "Runs ordinary models at close to normal speed, with less overhead for larger models.",
+          "strength_zh": "可按接近正常的速度运行普通模型，模型越大开销越小。",
+          "limit_en": "Needs server-class parts such as an H100 with a confidential-VM processor; the user must trust the chip vendor.",
+          "limit_zh": "需要 H100 加机密虚拟机处理器等服务器级部件；用户必须信任芯片厂商。",
+          "refs": [
+            {
+              "label": "Chrapek et al., 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2509.18886"
+            },
+            {
+              "label": "Zhu et al., 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2409.03992"
+            },
+            {
+              "label": "OpenPCC, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2606.11145"
+            }
+          ]
+        },
+        {
+          "name_en": "Enclave on a phone-class chip",
+          "name_zh": "手机级芯片上的可信环境",
+          "idea_en": "Run the model in Arm TrustZone or in confidential virtual machines, sharing the NPU with the normal system.",
+          "idea_zh": "在 Arm TrustZone 或机密虚拟机中运行模型，并与普通系统共享 NPU。",
+          "strength_en": "Fits the kind of device found at home; FlexServe reports 2.44 times faster first tokens than an optimised TrustZone design.",
+          "strength_zh": "适合家庭中常见的设备；FlexServe 报告首 token 比经优化的 TrustZone 方案快 2.44 倍。",
+          "limit_en": "Prototypes on development boards; TZ-LLM is built to protect the model from the user, not a guest's prompt from the owner.",
+          "limit_zh": "均为开发板原型；TZ-LLM 的目标是防止用户窃取模型，而不是防止设备拥有者看到访客的提示词。",
+          "refs": [
+            {
+              "label": "TZ-LLM, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.13717"
+            },
+            {
+              "label": "FlexServe, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2603.09046"
+            },
+            {
+              "label": "AgenTEE, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2604.18231"
+            }
+          ]
+        },
+        {
+          "name_en": "Secure computation among several parties",
+          "name_zh": "多方安全计算",
+          "idea_en": "Split data into shares so that no party sees the prompt, and exchange messages for each operation.",
+          "idea_zh": "把数据拆成份额，任何一方都看不到提示词，每步运算都要交换消息。",
+          "strength_en": "No trusted hardware.",
+          "strength_zh": "不需要可信硬件。",
+          "limit_en": "Traffic and round trips dominate: gigabytes for one token in PUMA, and about 14 minutes per token in BumbleBee.",
+          "limit_zh": "流量和往返次数是主要代价：PUMA 生成一个 token 需要 GB 级数据，BumbleBee 每个 token 约需 14 分钟。",
+          "refs": [
+            {
+              "label": "PUMA, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2307.12533"
+            },
+            {
+              "label": "BumbleBee, 2023 (NDSS 2025)",
+              "entry": null,
+              "url": "https://eprint.iacr.org/2023/1678"
+            },
+            {
+              "label": "PermLLM, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2405.18744"
+            }
+          ]
+        },
+        {
+          "name_en": "Compute on encrypted data",
+          "name_zh": "在密文上计算",
+          "idea_en": "The client sends encrypted tokens once; the server computes on them without decrypting.",
+          "idea_zh": "客户端一次性发送加密 token，服务器不解密直接计算。",
+          "strength_en": "Non-interactive, so round trips do not add up.",
+          "strength_zh": "无需交互，往返时延不会累积。",
+          "limit_en": "Needs eight workstation GPUs for about 18 s per token on an 8B model.",
+          "limit_zh": "8B 模型每个 token 仍需八块工作站 GPU 计算约 18 秒。",
+          "refs": [
+            {
+              "label": "Park et al., 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2601.18511"
+            }
+          ]
+        },
+        {
+          "name_en": "Prepare and deliver key material early",
+          "name_zh": "提前准备并送达密钥材料",
+          "idea_en": "Generate single-use keys in advance and schedule their delivery so that online requests do not wait.",
+          "idea_zh": "预先生成一次性密钥并安排传送，使在线请求无需等待。",
+          "strength_en": "ProSwiftSNNI reports up to 10.5 times shorter turnaround than its baseline without changing the protocol.",
+          "strength_zh": "ProSwiftSNNI 报告在不改协议的情况下，周转时间最多缩短到基线的 1/10.5。",
+          "limit_en": "Slow client links become the bottleneck: waiting reaches 76-82% of turnaround on the 250 and 100 Mbps tiers.",
+          "limit_zh": "客户端链路慢时成为瓶颈：在 250 与 100 Mbps 两档，等待占周转时间的 76-82%。",
+          "refs": [
+            {
+              "label": "ProSwiftSNNI, 2026",
+              "entry": "2026-12-21_arxiv-proswiftsnni-distributed-secure-nn-inference-wifi-5g-wan-staging",
+              "url": "https://arxiv.org/abs/2612.20654"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-07",
+          "event_en": "PUMA evaluates LLaMA-7B under secure multi-party computation in minutes per token.",
+          "event_zh": "PUMA 用安全多方计算运行 LLaMA-7B，每个 token 需数分钟。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2307.12533"
+        },
+        {
+          "date": "2024-05",
+          "event_en": "PermLLM reports about 3 s per token on a 6B model by replacing part of the cryptography with random permutation.",
+          "event_zh": "PermLLM 用随机置换替代部分密码运算，在 6B 模型上报告约 3 秒每 token。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.18744"
+        },
+        {
+          "date": "2024-09",
+          "event_en": "A benchmark puts the overhead of H100 confidential mode below 7% for most typical queries.",
+          "event_zh": "一项基准测试显示，多数典型请求下 H100 机密模式的开销低于 7%。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2409.03992"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "TZ-LLM shares an NPU between the normal and protected worlds of an Arm board.",
+          "event_zh": "TZ-LLM 在 Arm 开发板的普通环境与受保护环境之间共享 NPU。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.13717"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "A revised homomorphic-encryption paper reports 18 s per token for Llama-3-8B on eight GPUs.",
+          "event_zh": "一篇同态加密论文的修订版报告 Llama-3-8B 在八块 GPU 上每 token 18 秒。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.18511v2"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "ProSwiftSNNI measures how capped client bandwidth slows the delivery of secure-inference keys.",
+          "event_zh": "ProSwiftSNNI 测量客户端带宽受限如何拖慢安全推理密钥的传送。",
+          "entry": "2026-12-21_arxiv-proswiftsnni-distributed-secure-nn-inference-wifi-5g-wan-staging",
+          "url": "https://arxiv.org/abs/2612.20654"
+        }
+      ],
+      "shipping_en": "Apple Private Cloud Compute encrypts each request to servers whose software the device has verified; it runs on Apple's own servers, not on a user's machine. LM Link (LM Studio with Tailscale) encrypts traffic between a user's own devices, but its announcement does not claim to hide the prompt from the machine that runs the model. No home product that attests a personal computer or access point as an inference provider was found.",
+      "shipping_zh": "Apple Private Cloud Compute 把每个请求加密给设备已验证其软件的服务器；它运行在 Apple 自己的服务器上，而不是用户的机器上。LM Link（LM Studio 与 Tailscale）对用户自有设备之间的流量加密，但其发布文章没有声称能对运行模型的机器隐藏提示词。未找到能对个人电脑或 AP 作为推理提供方进行远程证明的家用产品。",
+      "shipping_refs": [
+        {
+          "label": "Apple Private Cloud Compute",
+          "entry": null,
+          "url": "https://security.apple.com/blog/private-cloud-compute/"
+        },
+        {
+          "label": "LM Link announcement, 2026",
+          "entry": null,
+          "url": "https://tailscale.com/blog/lm-link-remote-llm-access"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of attestation plus encrypted inference between a phone and a home provider over Wi-Fi.",
+          "zh": "没有在手机与家庭提供方之间经 Wi-Fi 进行远程证明加加密推理的实测。"
+        },
+        {
+          "en": "No consumer GPU or laptop NPU with an attested confidential mode appears in the sources read.",
+          "zh": "所读来源中没有出现具备可证明机密模式的消费级 GPU 或笔记本 NPU。"
+        },
+        {
+          "en": "Arm CCA results come from a prototype on a development board; no figure on commercial CCA hardware was found.",
+          "zh": "Arm CCA 的结果来自开发板上的原型，未找到商用 CCA 硬件上的数据。"
+        },
+        {
+          "en": "Cryptographic results are for a few tokens or fixed inputs; none shows a full chat session with a growing context.",
+          "zh": "密码学方案的结果只针对少量 token 或固定输入，没有展示上下文不断增长的完整对话。"
+        }
+      ]
+    },
+    {
+      "id": "proof-of-execution",
+      "question_en": "How can the requester check that a provider ran the stated model and did not alter the result?",
+      "question_zh": "请求方如何核实提供方确实运行了所声称的模型，且没有篡改结果？",
+      "summary_en": "Light checks compare fingerprints or tokens with a trusted re-run: TOPLOC stores 8 bytes per token, and Token-DiFR separates 4-bit from the stated precision within 300 tokens (area under the ROC curve, AUC, above 0.999). They need someone trusted who can run the same model. Zero-knowledge proofs remove that need, but the prover cost stays far above inference. For a model sharded across devices, a December 2026 simulation reports that one dishonest layer holder can keep its edits near the chance level of statistical monitors.",
+      "summary_zh": "轻量方法把指纹或 token 与可信重算结果比对：TOPLOC 每个 token 只存 8 字节；Token-DiFR 在 300 个 token 内即可区分 4 比特量化与所声称的精度（ROC 曲线下面积 AUC 大于 0.999）。这类方法需要有可信方能运行同一模型。零知识证明免去了这一要求，但证明方的开销仍远高于推理本身。对切分到多台设备的模型，2026 年 12 月的一项仿真报告：单个不诚实的层持有者可使其改动在统计监测下的检出率接近随机水平。",
+      "metrics": [
+        {
+          "id": "detection_auc",
+          "label_en": "Detection quality (AUC, 0.5 is guessing)",
+          "label_zh": "检测能力（AUC，0.5 相当于随机猜测）",
+          "unit": "AUC",
+          "better": "higher"
+        },
+        {
+          "id": "proof_bytes_per_token",
+          "label_en": "Fingerprint size per token",
+          "label_zh": "每 token 指纹大小",
+          "unit": "bytes",
+          "better": "lower"
+        },
+        {
+          "id": "verify_overhead_pct",
+          "label_en": "Verification cost relative to inference",
+          "label_zh": "验证开销占推理的比例",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "proving_tokens_s",
+          "label_en": "Zero-knowledge proving speed",
+          "label_zh": "零知识证明生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        {
+          "id": "proving_time_s",
+          "label_en": "Zero-knowledge proving time per run",
+          "label_zh": "单次推理的零知识证明时间",
+          "unit": "s",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "detection_auc",
+          "value": 0.999,
+          "value_text": "above 0.999 within 300 output tokens",
+          "conditions_en": "Token-DiFR detecting 4-bit quantisation; verifier re-runs the reference model with the same sampling seed; tested across A100 and H200 GPUs",
+          "conditions_zh": "Token-DiFR 检测 4 比特量化；验证方用相同采样种子重跑参考模型；在 A100 与 H200 GPU 上测试",
+          "evidence": "testbed",
+          "who": "DiFR (Karvonen et al.)",
+          "date": "2025-11-25",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.20621"
+        },
+        {
+          "metric": "detection_auc",
+          "value": 0.641,
+          "value_text": "0.474-0.641 per token across six settings (upper end listed); random faults score 1.000",
+          "conditions_en": "Four activation monitors combined, against one dishonest layer holder whose edits stay in the normal range; Ministral-3-8B 4-bit and Qwen3-4B 8-bit; single-process simulation",
+          "conditions_zh": "四种激活监测器组合，对抗一个把改动限制在正常范围内的不诚实层持有者；Ministral-3-8B 4 比特与 Qwen3-4B 8 比特；单进程仿真；随机故障为 1.000",
+          "evidence": "simulated",
+          "who": "Trojan-worker study (single author)",
+          "date": "2026-12-29",
+          "entry": "2026-12-30_arxiv-trojan-workers-layer-sharded-llm-inference",
+          "url": "https://arxiv.org/abs/2612.47153"
+        },
+        {
+          "metric": "detection_auc",
+          "value": 0.677,
+          "value_text": "0.600-0.677 per token (upper end listed)",
+          "conditions_en": "Overlap of the 128 largest activations, a diagnostic based on TOPLOC and not the full protocol; same simulated attack",
+          "conditions_zh": "128 个最大激活值的重合度，是基于 TOPLOC 的诊断指标，并非完整协议；同一仿真攻击",
+          "evidence": "simulated",
+          "who": "Trojan-worker study (single author)",
+          "date": "2026-12-29",
+          "entry": "2026-12-30_arxiv-trojan-workers-layer-sharded-llm-inference",
+          "url": "https://arxiv.org/abs/2612.47153"
+        },
+        {
+          "metric": "proof_bytes_per_token",
+          "value": 8,
+          "value_text": "8 B per token (258 bytes per 32 tokens)",
+          "conditions_en": "TOPLOC; Llama-2-13B; the authors report no false positives or negatives in their tests",
+          "conditions_zh": "TOPLOC；Llama-2-13B；作者报告其测试中没有误报或漏报",
+          "evidence": "testbed",
+          "who": "TOPLOC (Ong et al.)",
+          "date": "2025-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.16007v2"
+        },
+        {
+          "metric": "proof_bytes_per_token",
+          "value": 20000,
+          "value_text": "20 KB per token",
+          "conditions_en": "SVIP on Llama-2-13B, as listed by the TOPLOC authors",
+          "conditions_zh": "SVIP，Llama-2-13B，数据由 TOPLOC 作者列出",
+          "evidence": "testbed",
+          "who": "SVIP, listed by the TOPLOC authors",
+          "date": "2025-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.16007v2",
+          "baseline": true
+        },
+        {
+          "metric": "verify_overhead_pct",
+          "value": 0.78,
+          "value_text": "0.78% of total inference time on average",
+          "conditions_en": "VeriLLM; 7B model, 512-token prompt, 128-token output; other workers re-run part of the work and compare hidden states",
+          "conditions_zh": "VeriLLM；7B 模型，512 token 提示词，128 token 输出；由其他节点重算部分内容并比对隐藏状态",
+          "evidence": "testbed",
+          "who": "VeriLLM (Wang et al.)",
+          "date": "2025-10-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.24257v2"
+        },
+        {
+          "metric": "proving_tokens_s",
+          "value": 2.9,
+          "value_text": "about 174 tokens per minute (derived: 2.9 tokens/s); verification 1-3.7 s",
+          "conditions_en": "DeepProve; GPT-2; hardware not given in the abstract; authors' figure, evaluation method not described in the abstract",
+          "conditions_zh": "DeepProve；GPT-2；摘要未给出硬件；验证需 1-3.7 秒；作者给出的数据，摘要未说明评测方法",
+          "evidence": "vendor-claim",
+          "who": "DeepProve (Lagrange Labs et al.)",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://eprint.iacr.org/2026/1112"
+        },
+        {
+          "metric": "proving_tokens_s",
+          "value": 1.43,
+          "value_text": "about 86 tokens per minute (derived: 1.43 tokens/s)",
+          "conditions_en": "DeepProve; Gemma 3, size not given in the abstract; hardware not given in the abstract; authors' figure, evaluation method not described in the abstract",
+          "conditions_zh": "DeepProve；Gemma 3，摘要未给出规模和硬件；作者给出的数据，摘要未说明评测方法",
+          "evidence": "vendor-claim",
+          "who": "DeepProve (Lagrange Labs et al.)",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://eprint.iacr.org/2026/1112"
+        },
+        {
+          "metric": "proving_tokens_s",
+          "value": 110,
+          "value_text": "about 110 tokens/s; roughly 70-95 times the GPU time of inference",
+          "conditions_en": "FlashProve; Llama 4 Maverick (400B mixture of experts, 4-bit); one H100, batch of 24 requests proved after the fact; about 39 minutes of one-time preparation",
+          "conditions_zh": "FlashProve；Llama 4 Maverick（400B 混合专家，4 比特）；一块 H100，24 个请求成批事后证明，约为推理 GPU 时间的 70-95 倍；另需约 39 分钟一次性准备",
+          "evidence": "testbed",
+          "who": "FlashProve (Anthropic)",
+          "date": "2026-11-02",
+          "entry": null,
+          "url": "https://www.anthropic.com/research/provable-inference"
+        },
+        {
+          "metric": "proving_time_s",
+          "value": 803,
+          "value_text": "803 s, plus 986 s to commit to the model; proof 188 kB, verified in 3.95 s",
+          "conditions_en": "zkLLM; LLaMa-2-13B, 2,048-token sequence, one A100 40GB",
+          "conditions_zh": "zkLLM；LLaMa-2-13B，2,048 token 序列，一块 A100 40GB；另需 986 秒对模型做承诺；证明 188 kB，验证 3.95 秒",
+          "evidence": "testbed",
+          "who": "zkLLM (Sun et al.)",
+          "date": "2024-04-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.16109"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Fingerprint the activations",
+          "name_zh": "对激活值取指纹",
+          "idea_en": "The provider returns a small digest of internal activations, and a verifier recomputes and compares it.",
+          "idea_zh": "提供方返回内部激活值的小型摘要，由验证方重算并比对。",
+          "strength_en": "Very little traffic, and tolerant of differences between GPUs.",
+          "strength_zh": "流量极小，并能容忍不同 GPU 的差异。",
+          "limit_en": "The verifier must be able to run the model; a fingerprint does not check how tokens were sampled.",
+          "limit_zh": "验证方必须能运行该模型；指纹无法核验 token 的采样过程。",
+          "refs": [
+            {
+              "label": "TOPLOC, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2501.16007"
+            },
+            {
+              "label": "SVIP, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2410.22307"
+            }
+          ]
+        },
+        {
+          "name_en": "Compare tokens with a seeded reference",
+          "name_zh": "用同种子参考模型比对 token",
+          "idea_en": "Fix the sampling seed so that an honest provider has almost no freedom, then audit the output tokens.",
+          "idea_zh": "固定采样种子，使诚实提供方几乎没有自由度，再审计输出 token。",
+          "strength_en": "No extra work for the provider, and open-source code for vLLM.",
+          "strength_zh": "提供方无额外工作，并有面向 vLLM 的开源代码。",
+          "limit_en": "Needs a trusted reference run; for Qwen3-30B-A3B, differences between GPU types hide small deviations.",
+          "limit_zh": "需要可信的参考运行；对 Qwen3-30B-A3B，不同 GPU 之间的差异会掩盖小偏差。",
+          "refs": [
+            {
+              "label": "DiFR, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.20621"
+            }
+          ]
+        },
+        {
+          "name_en": "Let other peers re-check samples",
+          "name_zh": "由其他节点抽样复核",
+          "idea_en": "Selected workers re-run part of the job and vote.",
+          "idea_zh": "选出若干节点重算部分任务并投票。",
+          "strength_en": "Low cost, because checking a finished text runs in one parallel pass.",
+          "strength_zh": "开销低，因为核对已完成的文本只需一次并行计算。",
+          "limit_en": "Assumes enough honest peers holding the same model, which a home with one provider does not have.",
+          "limit_zh": "假定有足够多持有同一模型的诚实节点，而只有一台提供方的家庭不具备。",
+          "refs": [
+            {
+              "label": "VeriLLM, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2509.24257"
+            }
+          ]
+        },
+        {
+          "name_en": "Zero-knowledge proof",
+          "name_zh": "零知识证明",
+          "idea_en": "The provider proves mathematically that the committed model produced the output.",
+          "idea_zh": "提供方以数学方式证明输出由已承诺的模型产生。",
+          "strength_en": "The requester needs neither the weights nor a trusted third party, and checks in seconds.",
+          "strength_zh": "请求方既不需要权重也不需要可信第三方，几秒即可验证。",
+          "limit_en": "Proving costs many times the inference itself and is done after the answer.",
+          "limit_zh": "证明开销是推理本身的许多倍，且在回答之后进行。",
+          "refs": [
+            {
+              "label": "zkLLM, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2404.16109"
+            },
+            {
+              "label": "DeepProve, 2026",
+              "entry": null,
+              "url": "https://eprint.iacr.org/2026/1112"
+            },
+            {
+              "label": "FlashProve, 2026",
+              "entry": null,
+              "url": "https://www.anthropic.com/research/provable-inference"
+            }
+          ]
+        },
+        {
+          "name_en": "Statistical monitors in a sharded swarm",
+          "name_zh": "切分集群中的统计监测",
+          "idea_en": "The coordinator flags layer outputs that look abnormal and recomputes that step.",
+          "idea_zh": "协调方标记看似异常的层输出并重算该步。",
+          "strength_en": "Catches faults and crude tampering almost always in simulation.",
+          "strength_zh": "在仿真中几乎总能发现故障和粗糙的篡改。",
+          "limit_en": "Edits kept within the normal range pass: they changed 44.9-56.7% of affected programs.",
+          "limit_zh": "限制在正常范围内的改动可以通过：受影响的程序中有 44.9-56.7% 被改变。",
+          "refs": [
+            {
+              "label": "Trojan workers, 2026",
+              "entry": "2026-12-30_arxiv-trojan-workers-layer-sharded-llm-inference",
+              "url": "https://arxiv.org/abs/2612.47153"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-04",
+          "event_en": "zkLLM proves a 13B model's inference in under 15 minutes.",
+          "event_zh": "zkLLM 在 15 分钟内完成 13B 模型推理的证明。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.16109"
+        },
+        {
+          "date": "2024-10",
+          "event_en": "SVIP asks providers to return hidden representations that identify the model.",
+          "event_zh": "SVIP 要求提供方返回可识别模型的隐藏表示。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2410.22307"
+        },
+        {
+          "date": "2025-01",
+          "event_en": "TOPLOC reduces the fingerprint to 258 bytes per 32 tokens.",
+          "event_zh": "TOPLOC 把指纹压缩到每 32 个 token 258 字节。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.16007"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "DiFR audits output tokens directly by synchronising the sampling seed.",
+          "event_zh": "DiFR 通过同步采样种子直接审计输出 token。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.20621"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "DeepProve covers all generated tokens of a prompt for GPT-2 and Gemma 3.",
+          "event_zh": "DeepProve 对 GPT-2 和 Gemma 3 覆盖一次提示生成的全部 token。",
+          "entry": null,
+          "url": "https://eprint.iacr.org/2026/1112"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "FlashProve releases open-source proving for a 400B model on one H100.",
+          "event_zh": "FlashProve 开源发布，可在一块 H100 上为 400B 模型生成证明。",
+          "entry": null,
+          "url": "https://www.anthropic.com/research/provable-inference"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A simulation shows a single layer holder evading activation monitors in a sharded model.",
+          "event_zh": "一项仿真显示，切分模型中的单个层持有者可避开激活监测。",
+          "entry": "2026-12-30_arxiv-trojan-workers-layer-sharded-llm-inference",
+          "url": "https://arxiv.org/abs/2612.47153"
+        }
+      ],
+      "shipping_en": "Open-source code exists rather than consumer features: DiFR has a vLLM integration and FlashProve is released under Apache 2.0. Petals does not guarantee correct outputs by default and suggests sending the same tensors to two or more peers and comparing the answers.",
+      "shipping_zh": "目前有的是开源代码，而不是面向消费者的功能：DiFR 提供 vLLM 集成，FlashProve 以 Apache 2.0 许可发布。Petals 默认不保证输出正确，建议把同样的张量发给两个或更多节点并比较结果。",
+      "shipping_refs": [
+        {
+          "label": "DiFR, 2025",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.20621"
+        },
+        {
+          "label": "FlashProve, 2026",
+          "entry": null,
+          "url": "https://www.anthropic.com/research/provable-inference"
+        },
+        {
+          "label": "Petals: security, privacy and AI safety",
+          "entry": null,
+          "url": "https://github.com/bigscience-workshop/petals/wiki/Security,-privacy,-and-AI-safety"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No verification scheme was measured with a phone or glasses as the verifier.",
+          "zh": "没有以手机或眼镜作为验证方的实测。"
+        },
+        {
+          "en": "The full TOPLOC protocol was not tested against the in-range tampering described in the Trojan-worker simulation, only an index-overlap diagnostic.",
+          "zh": "木马节点仿真中的正常范围内篡改只针对索引重合诊断做了测试，未测试完整的 TOPLOC 协议。"
+        },
+        {
+          "en": "Attacks on sharded inference were simulated on 4B and 8B dense models with one dishonest worker; colluding workers and larger models were not tested.",
+          "zh": "对切分推理的攻击只在 4B 与 8B 稠密模型、单个不诚实节点上仿真；未测试合谋节点和更大的模型。"
+        },
+        {
+          "en": "Proof traffic is not weighed against a wireless link: FlashProve sends about 19 MB per 1,024-token request.",
+          "zh": "没有研究把证明流量放到无线链路上评估：FlashProve 每个 1,024 token 的请求约需传 19 MB。"
+        }
+      ]
+    },
+    {
+      "id": "token-stream-side-channel",
+      "question_en": "What can an observer learn from an encrypted token stream, and what does hiding it cost?",
+      "question_zh": "旁观者能从加密的 token 流中得知什么，隐藏这些信息要付出多大代价？",
+      "summary_en": "Encryption hides the text but not packet sizes and timing. TokenSniffer shows this from outside the Wi-Fi network: with 802.11 frame lengths and timing alone it reports a macro-F1 of 95.15% for detecting LLM use and 62.68% for the task type. Wired and cloud studies recover topics, prompts from a known set, or part of the text. Random padding lowers attack success only partly; fixed-size padding nearly removes the packet-size signal in one study, at 230 times the payload.",
+      "summary_zh": "加密能隐藏文本，但隐藏不了包长和时间。TokenSniffer 在 Wi-Fi 网络之外证明了这一点：仅凭 802.11 帧长与时间，报告检测 LLM 使用的 macro-F1 为 95.15%，识别任务类型为 62.68%。有线和云端研究可推断话题、识别已知集合中的提示词或恢复部分文本。随机填充只能部分降低攻击成功率；在一项研究中，固定长度填充几乎消除了包长信号，但负载增至 230 倍。",
+      "metrics": [
+        {
+          "id": "macro_f1_pct",
+          "label_en": "Classification score (macro-F1)",
+          "label_zh": "分类得分（macro-F1）",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "topic_auprc_pct",
+          "label_en": "Topic detection (area under precision-recall curve)",
+          "label_zh": "话题检测（精确率-召回率曲线下面积）",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "attack_accuracy_pct",
+          "label_en": "Attack accuracy",
+          "label_zh": "攻击准确率",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "text_recovered_pct",
+          "label_en": "Text or information recovered",
+          "label_zh": "恢复的文本或信息比例",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "padding_factor",
+          "label_en": "Payload growth from padding",
+          "label_zh": "填充造成的负载增长",
+          "unit": "x",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "macro_f1_pct",
+          "value": 95.15,
+          "value_text": "95.15% for detecting LLM traffic",
+          "conditions_en": "TokenSniffer, passive, no Wi-Fi password; nine deployments (model and provider) of cloud LLM services, one AP on one 2.4 GHz channel in one corridor; test set from another location and client adapter",
+          "conditions_zh": "TokenSniffer，被动监听，无需 Wi-Fi 密码；9 个云端 LLM 部署（模型加提供方），同一走廊内单个 AP 的一个 2.4 GHz 信道；测试集来自另一位置和另一款客户端网卡",
+          "evidence": "testbed",
+          "who": "TokenSniffer (Huang et al.)",
+          "date": "2026-12-19",
+          "entry": "2026-12-23_arxiv-tokensniffer-llm-activity-inference-encrypted-80211-frames",
+          "url": "https://arxiv.org/abs/2612.32380"
+        },
+        {
+          "metric": "macro_f1_pct",
+          "value": 62.68,
+          "value_text": "62.68% for eight task types (89.05% for naming the service)",
+          "conditions_en": "Same TokenSniffer test set; streamed output, thinking mode off",
+          "conditions_zh": "同一 TokenSniffer 测试集；流式输出，关闭思考模式；识别服务为 89.05%",
+          "evidence": "testbed",
+          "who": "TokenSniffer (Huang et al.)",
+          "date": "2026-12-19",
+          "entry": "2026-12-23_arxiv-tokensniffer-llm-activity-inference-encrypted-80211-frames",
+          "url": "https://arxiv.org/abs/2612.32380"
+        },
+        {
+          "metric": "topic_auprc_pct",
+          "value": 97.5,
+          "value_text": "97.5% median over 5 trials, no obfuscation",
+          "conditions_en": "Whisper Leak, encrypted traffic of a cloud service; GPT-4o-mini on Microsoft's service; packet size and timing, LightGBM classifier",
+          "conditions_zh": "Whisper Leak，云服务的加密流量；微软服务上的 GPT-4o-mini；使用包长与时间，LightGBM 分类器；无混淆，5 次试验中位数",
+          "evidence": "testbed",
+          "who": "Whisper Leak (McDonald, Bar Or)",
+          "date": "2025-11-05",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.03675"
+        },
+        {
+          "metric": "topic_auprc_pct",
+          "value": 92.9,
+          "value_text": "92.9% median over 5 trials, with random padding",
+          "conditions_en": "Same service and attack after the provider added random-length text to each response chunk",
+          "conditions_zh": "同一服务和攻击，提供方在每个响应块中加入随机长度文本之后",
+          "evidence": "testbed",
+          "who": "Whisper Leak (McDonald, Bar Or)",
+          "date": "2025-11-05",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.03675"
+        },
+        {
+          "metric": "attack_accuracy_pct",
+          "value": 77.6,
+          "value_text": "77.6% with EAGLE speculative decoding (REST 100%, LADE 91.6%, BiLD 95.2%); random guess 2%",
+          "conditions_en": "Identifying which of 50 known prompts was sent, from tokens per iteration or packet sizes; temperature 0.3; research prototypes and vLLM",
+          "conditions_zh": "根据每轮 token 数或包长判断发送的是 50 个已知提示词中的哪一个；EAGLE 投机解码，温度 0.3（REST 100%、LADE 91.6%、BiLD 95.2%，随机猜测 2%）；研究原型与 vLLM",
+          "evidence": "testbed",
+          "who": "Wei et al.",
+          "date": "2026-02-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2411.01076v4"
+        },
+        {
+          "metric": "attack_accuracy_pct",
+          "value": 90.7,
+          "value_text": "up to 90.7% for the task of a multi-agent run; 76.7% mean for prompt category",
+          "conditions_en": "2,838 multi-agent runs over 10 task types, with all agents on a locally hosted Llama 3.2 3B (Ollama) and packets captured on the proxy-facing loopback interface; 60,000 user requests over 10 models captured at the client-facing interface; packet metadata only",
+          "conditions_zh": "10 类任务的 2,838 次多智能体运行，所有智能体使用本地部署的 Llama 3.2 3B（Ollama），在面向代理的回环接口抓包；10 个模型的 60,000 次用户请求在面向客户端的接口抓包；仅用包元数据；提示词类别平均 76.7%",
+          "evidence": "emulated",
+          "who": "Pouryousef et al.",
+          "date": "2026-09-25",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.31877"
+        },
+        {
+          "metric": "text_recovered_pct",
+          "value": 29,
+          "value_text": "29% of responses reconstructed; topic inferred for 55%",
+          "conditions_en": "Token-length sequence from encrypted ChatGPT-4 and Copilot traffic, before vendors added padding",
+          "conditions_zh": "利用加密的 ChatGPT-4 与 Copilot 流量中的 token 长度序列，早于厂商加入填充；55% 的回答可推断话题",
+          "evidence": "testbed",
+          "who": "Weiss et al.",
+          "date": "2024-03-14",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.09751"
+        },
+        {
+          "metric": "text_recovered_pct",
+          "value": 70,
+          "value_text": "about 70% of the information in each conversation, on average",
+          "conditions_en": "NetEcho; medical and legal applications built on DeepSeek-v3 and GPT-4o, with the vendors' defences in place",
+          "conditions_zh": "NetEcho；基于 DeepSeek-v3 与 GPT-4o 的医疗和法律应用，已部署厂商防御",
+          "evidence": "testbed",
+          "who": "NetEcho (Zhang et al.)",
+          "date": "2025-10-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.25472"
+        },
+        {
+          "metric": "padding_factor",
+          "value": 230,
+          "value_text": "230 times the token bytes; attack accuracy falls to 2-4%",
+          "conditions_en": "Every packet padded to 1,024 bytes; the 50-prompt speculative-decoding attack",
+          "conditions_zh": "每个包填充到 1,024 字节；针对 50 个提示词的投机解码攻击，攻击准确率降至 2-4%",
+          "evidence": "testbed",
+          "who": "Wei et al.",
+          "date": "2026-02-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2411.01076v4"
+        },
+        {
+          "metric": "padding_factor",
+          "value": 8.7,
+          "value_text": "up to 8.7 times; attack accuracy reduced by 70% (authors' summary)",
+          "conditions_en": "Random padding against the same attack",
+          "conditions_zh": "针对同一攻击使用随机填充；攻击准确率降低 70%（作者概述）",
+          "evidence": "testbed",
+          "who": "Wei et al.",
+          "date": "2026-02-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2411.01076v4"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Random padding",
+          "name_zh": "随机填充",
+          "idea_en": "Add a random-length field to each streamed message.",
+          "idea_zh": "在每条流式消息中加入随机长度字段。",
+          "strength_en": "Easy to deploy at the provider; already used by several cloud services.",
+          "strength_zh": "提供方易于部署，多家云服务已采用。",
+          "limit_en": "Timing and cumulative size still leak: topic detection fell only from 97.5% to 92.9%.",
+          "limit_zh": "时间和累计长度仍会泄露：话题检测只从 97.5% 降到 92.9%。",
+          "refs": [
+            {
+              "label": "Whisper Leak, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.03675"
+            },
+            {
+              "label": "Cloudflare, 2024",
+              "entry": null,
+              "url": "https://blog.cloudflare.com/ai-side-channel-attack-mitigated/"
+            }
+          ]
+        },
+        {
+          "name_en": "Batch tokens before sending",
+          "name_zh": "攒批发送 token",
+          "idea_en": "Send several tokens per message.",
+          "idea_zh": "每条消息发送多个 token。",
+          "strength_en": "No extra payload; five or more tokens per batch removed most of the risk for most models in a simulated test.",
+          "strength_zh": "不增加负载；在模拟测试中，每批 5 个以上 token 对多数模型消除了大部分风险。",
+          "limit_en": "The answer appears in larger steps, and some services that already batch were still classified.",
+          "limit_zh": "回答显示的步长变大，而且部分已攒批的服务仍可被分类。",
+          "refs": [
+            {
+              "label": "Whisper Leak, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.03675"
+            },
+            {
+              "label": "Wei et al., 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2411.01076"
+            }
+          ]
+        },
+        {
+          "name_en": "Inject dummy packets",
+          "name_zh": "注入虚假数据包",
+          "idea_en": "Mix realistic fake packets into the stream.",
+          "idea_zh": "在流中混入逼真的假数据包。",
+          "strength_en": "Keeps token-by-token display without added delay.",
+          "strength_zh": "保持逐 token 显示且不增加时延。",
+          "limit_en": "Weak in the test read: for GPT-4o-mini, size-based detection fell from 98.2% to 93.8%.",
+          "limit_zh": "在所读测试中效果有限：GPT-4o-mini 基于包长的检测只从 98.2% 降到 93.8%。",
+          "refs": [
+            {
+              "label": "Whisper Leak, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.03675"
+            }
+          ]
+        },
+        {
+          "name_en": "Fixed size",
+          "name_zh": "固定长度",
+          "idea_en": "Make every packet the same length.",
+          "idea_zh": "使每个包长度相同。",
+          "strength_en": "Brings the speculative-decoding attack to within 2-4%, near random guessing.",
+          "strength_zh": "使投机解码攻击准确率降到 2-4%，接近随机猜测。",
+          "limit_en": "Very large payload growth, and size padding alone does not hide timing.",
+          "limit_zh": "负载大幅增长，且仅填充长度不能隐藏时间信息。",
+          "refs": [
+            {
+              "label": "Wei et al., 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2411.01076"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-03",
+          "event_en": "Weiss et al. reconstruct responses from token lengths; Cloudflare announces random padding for its AI products.",
+          "event_zh": "Weiss 等人利用 token 长度重建回答；Cloudflare 宣布在其 AI 产品中加入随机填充。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.09751"
+        },
+        {
+          "date": "2024-11",
+          "event_en": "Speculative decoding is shown to leak through the number of tokens per step.",
+          "event_zh": "研究表明投机解码会通过每步 token 数泄露信息。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2411.01076"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "NetEcho reports recovering conversations despite deployed defences.",
+          "event_zh": "NetEcho 报告在已部署防御的情况下仍能恢复对话内容。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.25472"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "Whisper Leak classifies topics across 28 models; several vendors add obfuscation.",
+          "event_zh": "Whisper Leak 在 28 个模型上识别话题，多家厂商加入混淆。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.03675"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A public benchmark extends the analysis to multi-agent traffic.",
+          "event_zh": "一个公开基准把分析扩展到多智能体流量。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.31877"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "TokenSniffer works from encrypted 802.11 frames, without joining the network.",
+          "event_zh": "TokenSniffer 仅凭加密的 802.11 帧工作，无需接入网络。",
+          "entry": "2026-12-23_arxiv-tokensniffer-llm-activity-inference-encrypted-80211-frames",
+          "url": "https://arxiv.org/abs/2612.32380"
+        }
+      ],
+      "shipping_en": "Cloudflare (Workers AI and AI Gateway) adds random padding to streamed messages. Microsoft reports that OpenAI, Mistral, Microsoft and xAI had deployed protections by November 2025. No equivalent setting was found in the documentation read for local or home inference software (Ollama FAQ, LM Link announcement).",
+      "shipping_zh": "Cloudflare（Workers AI 与 AI Gateway）对流式消息加入随机填充。微软称，截至 2025 年 11 月，OpenAI、Mistral、微软和 xAI 已部署防护。在所读的本地或家庭推理软件文档（Ollama FAQ、LM Link 发布文章）中，未找到类似设置。",
+      "shipping_refs": [
+        {
+          "label": "Cloudflare, 2024",
+          "entry": null,
+          "url": "https://blog.cloudflare.com/ai-side-channel-attack-mitigated/"
+        },
+        {
+          "label": "Microsoft on Whisper Leak, 2025",
+          "entry": null,
+          "url": "https://www.microsoft.com/en-us/security/blog/2025/11/07/whisper-leak-a-novel-side-channel-cyberattack-on-remote-language-models/"
+        },
+        {
+          "label": "Ollama FAQ",
+          "entry": null,
+          "url": "https://docs.ollama.com/faq"
+        },
+        {
+          "label": "LM Link announcement, 2026",
+          "entry": null,
+          "url": "https://tailscale.com/blog/lm-link-remote-llm-access"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No study of token streams between a phone and a provider inside the home; TokenSniffer observes cloud services through the AP.",
+          "zh": "没有研究手机与家庭内提供方之间的 token 流；TokenSniffer 观察的是经 AP 访问的云端服务。"
+        },
+        {
+          "en": "The airtime and battery cost of padding or dummy packets on Wi-Fi was not measured.",
+          "zh": "没有测量填充或虚假数据包在 Wi-Fi 上占用的空口时间和电量。"
+        },
+        {
+          "en": "TokenSniffer was collected on one AP and one 2.4 GHz channel; 5 and 6 GHz and multi-link operation were not reported.",
+          "zh": "TokenSniffer 的数据来自单个 AP 和一个 2.4 GHz 信道；未报告 5 GHz、6 GHz 和多链路操作的结果。"
+        },
+        {
+          "en": "Leakage from traffic between shards of a split model, where each token crosses several links, was not covered in the sources read.",
+          "zh": "所读来源没有涉及切分模型各分片之间流量的泄露，而那里每个 token 要经过多条链路。"
+        }
+      ]
+    }
+  ]
+}

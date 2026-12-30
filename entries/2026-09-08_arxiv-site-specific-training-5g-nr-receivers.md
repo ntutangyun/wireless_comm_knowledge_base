@@ -9,7 +9,7 @@ title_zh: "站点专属训练对真实世界 5G NR 系统性能影响的研究"
 url: "https://arxiv.org/abs/2609.04004"
 source_quality: full
 topics: [5G-NR, neural-receiver, NRX, DUIDD, site-specific-training, channel-estimation, uplink-MIMO, O-RU, NVIDIA-Aerial]
-topic_primary: 5g-nr
+topic_primary: cellular-ai
 topics_secondary: [cellular-ai]
 novelty_score: 3
 ---

@@ -9,7 +9,7 @@ url: "https://www.globenewswire.com/news-release/2026/08/04/3338049/0/en/nxp-tri
 source_quality: full
 technology: uwb
 topics: [UWB, digital-key, UWB-radar, automotive, CCC]
-topic_primary: uwb-ranging
+topic_primary: uwb-fi-ra
 topics_secondary: [uwb-radar, uwb-fi-ra]
 novelty_score: 2
 ---

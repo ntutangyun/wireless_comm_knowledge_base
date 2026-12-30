@@ -1,0 +1,1276 @@
+{
+  "schema_version": 1,
+  "topic": "uwb-fi-ra",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the topic's 18 primary knowledge-base entries and about 10 related UWB entries (chips, platform support, FCC filings), plus about 25 outside papers, reviews, certification lists, vendor pages and legal texts found by web search. Blind spots: the FiRa, CCC and Aliro specifications are not public in full and were not read; most deployment news gives no measurements; NewGate was read only as an abstract; the EU decision was read in its Spanish edition; Chinese, Korean and Japanese sources were not searched systematically. Attacks on UWB ranging are left to the secure-ranging topic.",
+  "coverage_zh": "已阅读：本主题 18 条主条目和约 10 条相关 UWB 条目（芯片、平台支持、FCC 意见书），以及通过网络检索找到的约 25 个外部来源（论文、评测、认证名单、厂商页面和法规文本）。盲区：FiRa、CCC 和 Aliro 规范未完整公开，未能阅读；多数部署新闻不含实测数据；NewGate 只读到摘要；欧盟决定读的是西班牙文版；未系统检索中、韩、日文来源。针对 UWB 测距的攻击归入安全测距主题。",
+  "threads": [
+    {
+      "id": "hands-free-access",
+      "question_en": "How accurately and reliably can a phone be located for hands-free car and door unlock?",
+      "question_zh": "免提开车门、开家门时，手机能被定位得多准、多可靠？",
+      "summary_en": "An independent 2023 test of phones from Apple, Google and Samsung found mean absolute ranging errors below 20 cm, but a Google Pixel failed to range at 37.8% of positions outdoors at 5 m, because the phone body blocks its own antenna. Around a prototype car with five anchors, a learned correction located a key fob (not a phone) with a 29 cm mean error. Two reviewers of an Aqara lock saw it open only when they were within a foot or two of the door. The product announcements read here for cars and locks give no ranging accuracy, unlock distance or failure rate.",
+      "summary_zh": "2023 年一项针对 Apple、Google、三星手机的独立测试显示，测距平均绝对误差低于 20 cm；但在室外 5 m 处，Google Pixel 在 37.8% 的位置上测距失败，原因是机身遮挡了自身天线。在装有五个锚点的原型车周围，用神经网络校正后，对遥控钥匙（非手机）的平均定位误差为 29 cm。两位评测者使用 Aqara 门锁时，走到离门约一两英尺内才会开锁。本页读到的车钥匙和门锁产品公告都没有给出测距精度、开锁距离或失败率。",
+      "metrics": [
+        {
+          "id": "range_error_cm",
+          "label_en": "Ranging or position error",
+          "label_zh": "测距或定位误差",
+          "unit": "cm",
+          "better": "lower"
+        },
+        {
+          "id": "failed_positions_pct",
+          "label_en": "Positions where ranging failed",
+          "label_zh": "测距失败的位置占比",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "seat_accuracy_pct",
+          "label_en": "Seat-level classification accuracy",
+          "label_zh": "座位级判别准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "unlock_distance_cm",
+          "label_en": "Distance at which the door unlocked",
+          "label_zh": "开锁时人与门的距离",
+          "unit": "cm",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "range_error_cm",
+          "value": 19.9,
+          "value_text": "MAE 19.9 cm (largest of the phones in the lab)",
+          "conditions_en": "iPhone 12 Pro ranging with an iPhone 12 mini; lab with strong multipath; phone rotated through many orientations on a gimbal; failed measurements excluded",
+          "conditions_zh": "iPhone 12 Pro 与 iPhone 12 mini 测距；多径较强的实验室；手机在云台上转过多种朝向；不计失败的测量",
+          "evidence": "testbed",
+          "who": "Heinrich et al., TU Darmstadt",
+          "date": "2023-03-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.11220"
+        },
+        {
+          "metric": "range_error_cm",
+          "value": 14,
+          "value_text": "less than 14 cm for all devices (upper bound listed)",
+          "conditions_en": "iPhone 12 Pro, Google Pixel 6 Pro, Samsung Galaxy S21 Ultra and Qorvo DWM3000EVB; public parking garage with over twenty cars; failed measurements excluded",
+          "conditions_zh": "iPhone 12 Pro、Google Pixel 6 Pro、三星 Galaxy S21 Ultra 与 Qorvo DWM3000EVB；停有二十多辆车的公共停车库；不计失败的测量",
+          "evidence": "testbed",
+          "who": "Heinrich et al., TU Darmstadt",
+          "date": "2023-03-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.11220"
+        },
+        {
+          "metric": "range_error_cm",
+          "value": 29,
+          "value_text": "mean localization error 0.29 m",
+          "conditions_en": "NN-LCS neural correction of distance and signal strength; key fob at 36 points, 2, 4 and 6 m from a prototype car with five anchors",
+          "conditions_zh": "NN-LCS 神经网络融合距离与信号强度做校正；钥匙位于距原型车 2、4、6 m 的 36 个点；车上五个锚点",
+          "evidence": "testbed",
+          "who": "NN-LCS authors (Sensors 2023)",
+          "date": "2023-03",
+          "entry": null,
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10007064/"
+        },
+        {
+          "metric": "failed_positions_pct",
+          "value": 37.8,
+          "value_text": "37.8% of all positions",
+          "conditions_en": "Google Pixel 6 Pro ranging with a Samsung Galaxy S21 Ultra; outdoors, 5 m; a position fails when fewer than 10 measurements arrive in 30 s",
+          "conditions_zh": "Google Pixel 6 Pro 与三星 Galaxy S21 Ultra 测距；室外，5 m；30 秒内不足 10 次测量即记为失败",
+          "evidence": "testbed",
+          "who": "Heinrich et al., TU Darmstadt",
+          "date": "2023-03-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.11220"
+        },
+        {
+          "metric": "failed_positions_pct",
+          "value": 10,
+          "value_text": "less than 10% on any device and distance (upper bound listed)",
+          "conditions_en": "Same phones and development board; public parking garage, where reflections help the signal get around the phone body",
+          "conditions_zh": "同一批手机和开发板；公共停车库，反射有助于信号绕过机身",
+          "evidence": "testbed",
+          "who": "Heinrich et al., TU Darmstadt",
+          "date": "2023-03-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.11220"
+        },
+        {
+          "metric": "seat_accuracy_pct",
+          "value": 96,
+          "value_text": "over 96% (abstract)",
+          "conditions_en": "UWB-PTrac Android app; driver seat or passenger seat; one in-cabin UWB anchor placed above the steering column",
+          "conditions_zh": "UWB-PTrac 安卓应用；判断手机在驾驶位还是乘客位；单个车内 UWB 锚点，装在转向柱上方",
+          "evidence": "testbed",
+          "who": "UWB-PTrac (Cui, Sun, Shin), University of Michigan",
+          "date": "2026-05",
+          "entry": null,
+          "url": "https://rtcl.eecs.umich.edu/rtclweb/assets/publications/2026/sensys26-cui.pdf"
+        },
+        {
+          "metric": "seat_accuracy_pct",
+          "value": 91,
+          "value_text": "91% real-time",
+          "conditions_en": "UWB-PTrac in end-to-end city driving; anchor with an added directional shield; two phones localized",
+          "conditions_zh": "UWB-PTrac，城市道路端到端实测；锚点加装定向屏蔽罩；同时定位两部手机",
+          "evidence": "testbed",
+          "who": "UWB-PTrac (Cui, Sun, Shin), University of Michigan",
+          "date": "2026-05",
+          "entry": null,
+          "url": "https://rtcl.eecs.umich.edu/rtclweb/assets/publications/2026/sensys26-cui.pdf"
+        },
+        {
+          "metric": "unlock_distance_cm",
+          "value": 61,
+          "value_text": "within a foot or two of the door (derived: about 30-61 cm, upper end listed)",
+          "conditions_en": "Aqara U400 lock, iPhone in a pocket; reviewer's impression from a test before the lock's launch at CES, not an instrumented measurement",
+          "conditions_zh": "Aqara U400 门锁，iPhone 放在口袋里；评测者在该锁于 CES 发布前试用时的观感，并非仪器测量",
+          "evidence": "testbed",
+          "who": "MacRumors hands-on",
+          "date": "2026-01-06",
+          "entry": null,
+          "url": "https://www.macrumors.com/2026/01/06/aqara-u400-smart-lock/"
+        },
+        {
+          "metric": "unlock_distance_cm",
+          "value": 30,
+          "value_text": "maybe a foot or less, most of the time (derived: about 30 cm)",
+          "conditions_en": "Aqara U400 lock at the reviewer's home, iPhone or Apple Watch; occasionally a wait of a second or two at the door; impression, not an instrumented measurement",
+          "conditions_zh": "评测者家中的 Aqara U400 门锁，iPhone 或 Apple Watch；偶尔要在门前等一两秒；为观感，并非仪器测量",
+          "evidence": "testbed",
+          "who": "Six Colors review",
+          "date": "2026-03-20",
+          "entry": null,
+          "url": "https://sixcolors.com/post/2026/03/aqara-uwb-smart-lock-u400-review-beam-me-up/"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Car key over CCC Digital Key",
+          "name_zh": "基于 CCC Digital Key 的车钥匙",
+          "idea_en": "The Car Connectivity Consortium (CCC) design uses Bluetooth LE to connect, UWB time-of-flight ranging to several car anchors for hands-free entry, and NFC tap as the fallback.",
+          "idea_zh": "车联网联盟（CCC）的方案用 Bluetooth LE 建立连接，用手机与多个车载锚点之间的 UWB 飞行时间测距实现免提进入，NFC 轻触作为后备。",
+          "strength_en": "One phone wallet covers many brands; keys can be shared and revoked remotely.",
+          "strength_zh": "同一个手机钱包可覆盖多个品牌；钥匙可远程分享和撤销。",
+          "limit_en": "The hardware must be fitted at the factory: Volkswagen requires a car built on or after 27 April 2026 with a specific option package.",
+          "limit_zh": "硬件须在出厂时装好：大众要求车辆在 2026 年 4 月 27 日或之后生产，并选装特定配置包。",
+          "refs": [
+            {
+              "label": "CCC Plugfest 18, 2026",
+              "entry": "2026-08-20_ccc-digital-key-v4-plugfest-18",
+              "url": "https://carconnectivity.org/car-connectivity-consortium-advances-digital-key-version-4-testing-at-plugfest-18/"
+            },
+            {
+              "label": "Samsung and Volkswagen, 2026",
+              "entry": "2026-08-31_samsung-vw-uwb-digital-key-europe",
+              "url": "https://www.samsungmobilepress.com/articles/samsung-wallet-partners-volkswagen-ev-digital-key-integration"
+            },
+            {
+              "label": "Samsung and GM, 2026",
+              "entry": "2026-10-13_samsung-wallet-digital-key-gm-cadillac-evs-uwb-ble",
+              "url": "https://samsungmobilepress.com/articles/samsung-wallet-digital-key-gm-models"
+            }
+          ]
+        },
+        {
+          "name_en": "Door lock over Aliro",
+          "name_zh": "基于 Aliro 的门锁",
+          "idea_en": "Aliro 1.0 from the Connectivity Standards Alliance defines NFC tap, Bluetooth LE, and Bluetooth LE plus UWB hands-free access with one credential.",
+          "idea_zh": "连接标准联盟（CSA）的 Aliro 1.0 用同一份凭证定义了 NFC 轻触、Bluetooth LE，以及 Bluetooth LE 加 UWB 免提三种方式。",
+          "strength_en": "Phone and lock talk directly, without a hub or cloud; Apple, Google and Samsung wallets are involved.",
+          "strength_zh": "手机与门锁直接通信，不需要网关或云端；Apple、Google、三星的钱包均参与。",
+          "limit_en": "A lock may implement only part of it: one of three launch locks in Google Wallet had UWB and NFC, the others NFC only at launch.",
+          "limit_zh": "门锁可以只实现一部分：Google Wallet 首批三款门锁中，一款支持 UWB 和 NFC，另两款发布时仅支持 NFC。",
+          "refs": [
+            {
+              "label": "Aliro 1.0, 2026",
+              "entry": "2026-08-18_csa-aliro-1-0-uwb-hands-free-smart-lock",
+              "url": "https://csa-iot.org/newsroom/introducing-aliro-1-0-a-unified-standard-to-transform-the-access-control-ecosystem/"
+            },
+            {
+              "label": "Google Wallet home keys, 2026",
+              "entry": "2026-12-25_google-wallet-aliro-home-keys-uwb-unlock-on-approach",
+              "url": "https://9to5google.com/2026/11/11/google-wallet-home-key/"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned correction for blocked paths",
+          "name_zh": "用学习方法校正遮挡误差",
+          "idea_en": "A small network corrects distances that the car body has distorted before solving the position.",
+          "idea_zh": "用小型网络先校正被车身扭曲的距离，再解算位置。",
+          "strength_en": "In the NN-LCS test the mean ranging error fell from 74 cm to 18 cm.",
+          "strength_zh": "NN-LCS 测试中，平均测距误差由 74 cm 降到 18 cm。",
+          "limit_en": "Trained and tested on one prototype car with 2,160 records; transfer to another car is not shown.",
+          "limit_zh": "仅在一辆原型车上用 2160 条记录训练和测试，未验证能否迁移到其他车型。",
+          "refs": [
+            {
+              "label": "NN-LCS, 2023",
+              "entry": null,
+              "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10007064/"
+            }
+          ]
+        },
+        {
+          "name_en": "Seat decision from one in-cabin anchor",
+          "name_zh": "用单个车内锚点判断座位",
+          "idea_en": "The phone classifies the multipath pattern of the existing in-car UWB anchor to tell the driver seat from the passenger seat.",
+          "idea_zh": "手机对车内现有 UWB 锚点的多径特征做分类，区分驾驶位与乘客位。",
+          "strength_en": "No change to the car electronics.",
+          "strength_zh": "无需改动车内电子设备。",
+          "limit_en": "Works from a moved anchor or an added shield, because a central anchor sees left and right seats almost alike.",
+          "limit_zh": "需要移动锚点位置或加装屏蔽罩，因为居中的锚点看左右座位几乎相同。",
+          "refs": [
+            {
+              "label": "UWB-PTrac, 2026",
+              "entry": null,
+              "url": "https://rtcl.eecs.umich.edu/rtclweb/assets/publications/2026/sensys26-cui.pdf"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-03",
+          "event_en": "An independent test of Apple, Google and Samsung phones reports errors below 20 cm but unreliable ranging in some orientations.",
+          "event_zh": "针对 Apple、Google、三星手机的独立测试报告误差低于 20 cm，但某些朝向下测距不可靠。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.11220"
+        },
+        {
+          "date": "2026-01-13",
+          "event_en": "Samsung Wallet's UWB car key reaches the 2026 Toyota RAV4.",
+          "event_zh": "三星钱包的 UWB 车钥匙支持 2026 款丰田 RAV4。",
+          "entry": "2026-08-28_samsung-wallet-uwb-digital-key-toyota-rav4",
+          "url": "https://www.samsungmobilepress.com/articles/samsung-wallet-digital-key-toyota-rav4-2026"
+        },
+        {
+          "date": "2026-02-26",
+          "event_en": "Aliro 1.0 is published, with a UWB hands-free mode for door locks.",
+          "event_zh": "Aliro 1.0 发布，包含面向门锁的 UWB 免提模式。",
+          "entry": "2026-08-18_csa-aliro-1-0-uwb-hands-free-smart-lock",
+          "url": "https://csa-iot.org/newsroom/introducing-aliro-1-0-a-unified-standard-to-transform-the-access-control-ecosystem/"
+        },
+        {
+          "date": "2026-08-18",
+          "event_en": "Samsung's car key covers Volkswagen ID. models in 37 European markets.",
+          "event_zh": "三星车钥匙支持大众 ID. 系列，覆盖 37 个欧洲市场。",
+          "entry": "2026-08-31_samsung-vw-uwb-digital-key-europe",
+          "url": "https://www.samsungmobilepress.com/articles/samsung-wallet-partners-volkswagen-ev-digital-key-integration"
+        },
+        {
+          "date": "2026-10-13",
+          "event_en": "Apple announces a home lineup with an LG deadbolt that unlocks by UWB.",
+          "event_zh": "Apple 发布家居产品系列，其中 LG 门锁通过 UWB 自动开锁。",
+          "entry": "2026-10-19_apple-home-collection-lg-deadbolt-uwb-hands-free-aliro",
+          "url": "https://www.apple.com/uk/newsroom/2026/10/introducing-apple-home-collection-a-new-lineup-of-smart-home-accessories/"
+        },
+        {
+          "date": "2026-11-11",
+          "event_en": "Google Wallet starts rolling out Aliro home keys with unlock on approach.",
+          "event_zh": "Google Wallet 开始推送 Aliro 家门钥匙，支持走近即开。",
+          "entry": "2026-12-25_google-wallet-aliro-home-keys-uwb-unlock-on-approach",
+          "url": "https://9to5google.com/2026/11/11/google-wallet-home-key/"
+        }
+      ],
+      "shipping_en": "Cars: Samsung Wallet keys for Toyota, Volkswagen ID., and Cadillac EV models; NXP says its NCJ29D6 chip goes into selected 2026 BMW Group programs. Homes: the Aqara U400 lock opens hands-free with iPhones, and Google Wallet lists it for UWB unlock on Pixel 10 Pro and some Galaxy phones. Apple announced the LG deadbolt for a collection available from December 2026, without saying whether the lock is in the first group.",
+      "shipping_zh": "汽车：三星钱包钥匙支持丰田、大众 ID. 和凯迪拉克电动车型；NXP 称其 NCJ29D6 芯片用于宝马集团部分 2026 年车型项目。家居：Aqara U400 门锁可配合 iPhone 免提开锁，Google Wallet 也将其列为支持 UWB 开锁的门锁，适用 Pixel 10 Pro 和部分 Galaxy 手机。Apple 发布的 LG 门锁属于 2026 年 12 月起上市的系列，但未说明该锁是否在首批之列。",
+      "shipping_refs": [
+        {
+          "label": "Samsung and GM, 2026",
+          "entry": "2026-10-13_samsung-wallet-digital-key-gm-cadillac-evs-uwb-ble",
+          "url": "https://samsungmobilepress.com/articles/samsung-wallet-digital-key-gm-models"
+        },
+        {
+          "label": "NXP and BMW, 2026",
+          "entry": "2026-08-05_nxp-trimension-ncj29d6-bmw-digital-key",
+          "url": "https://www.globenewswire.com/news-release/2026/08/04/3338049/0/en/nxp-trimension-ultra-wideband-powers-bmw-group-s-digital-key-plus-and-presence-detection.html"
+        },
+        {
+          "label": "Google Wallet home keys, 2026",
+          "entry": "2026-12-25_google-wallet-aliro-home-keys-uwb-unlock-on-approach",
+          "url": "https://9to5google.com/2026/11/11/google-wallet-home-key/"
+        },
+        {
+          "label": "Apple Home Collection, 2026",
+          "entry": "2026-10-19_apple-home-collection-lg-deadbolt-uwb-hands-free-aliro",
+          "url": "https://www.apple.com/uk/newsroom/2026/10/introducing-apple-home-collection-a-new-lineup-of-smart-home-accessories/"
+        },
+        {
+          "label": "Aqara U400 hands-on, 2026",
+          "entry": null,
+          "url": "https://www.macrumors.com/2026/01/06/aqara-u400-smart-lock/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source gives a measured rate of missed or false unlocks for a shipping car or lock.",
+          "zh": "没有来源给出在售车辆或门锁的漏开锁率、误开锁率实测值。"
+        },
+        {
+          "en": "The phone comparison used 2020-2021 phones; no equivalent test of current phones was found.",
+          "zh": "手机对比测试用的是 2020-2021 年的机型，未找到对现有机型的同类测试。"
+        },
+        {
+          "en": "No measured result with a phone in a bag or pocket across several car or lock brands.",
+          "zh": "没有手机放在包或口袋里、跨多个车或门锁品牌的实测结果。"
+        },
+        {
+          "en": "Phone-to-lock delay from approach to open door is described only in reviews, never timed.",
+          "zh": "从走近到开锁的时延只在评测中有描述，没有计时数据。"
+        }
+      ]
+    },
+    {
+      "id": "gates-and-payment",
+      "question_en": "Can UWB gates and payment terminals pass people without a tap at the speed busy stations need?",
+      "question_zh": "UWB 闸机和支付终端能否让人免刷通过，并达到繁忙车站所需的速度？",
+      "summary_en": "FiRa states the target as about one person per second per gate, including the gate's opening and closing. No source read reports a passenger rate measured on a UWB gate in service. NewGate reports 8.3 cm static and 15.1 cm moving accuracy and a 960 ms transaction, with its throughput gain coming from simulation. An Amsterdam trial was judged accurate enough by the operator, which has not set a rollout date, while a Shenzhen line went live in 2024 without published figures.",
+      "summary_zh": "FiRa 给出的目标是每个闸机每秒约通过一人，含闸门开合时间。本页读到的来源都没有给出在运营 UWB 闸机上实测的通过率。NewGate 报告静止 8.3 cm、移动 15.1 cm 的精度和 960 ms 的交易时延，其吞吐提升来自仿真。阿姆斯特丹的试验被运营方认为精度足够，但没有给出推广日期；深圳一条线路 2024 年已投入使用，但未公布数据。",
+      "metrics": [
+        {
+          "id": "gate_position_error_cm",
+          "label_en": "Position error at the gate",
+          "label_zh": "闸机处定位误差",
+          "unit": "cm",
+          "better": "lower"
+        },
+        {
+          "id": "transaction_ms",
+          "label_en": "Transaction time over UWB",
+          "label_zh": "UWB 交易时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "queue_time_saving_pct",
+          "label_en": "Reduction in time for a crowd to pass",
+          "label_zh": "人群通过总时间的缩短比例",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "gate_position_error_cm",
+          "value": 8.3,
+          "value_text": "8.3 cm, static",
+          "conditions_en": "NewGate; Samsung Galaxy S23+ and Ultra; person standing still; test site not given in the abstract",
+          "conditions_zh": "NewGate；三星 Galaxy S23+ 与 Ultra；人静止；摘要未说明测试场地",
+          "evidence": "testbed",
+          "who": "NewGate authors (IEEE Access)",
+          "date": "2024-12",
+          "entry": null,
+          "url": "https://doaj.org/article/4a650c7161dc400e8863074ec6cea1d6"
+        },
+        {
+          "metric": "gate_position_error_cm",
+          "value": 15.1,
+          "value_text": "15.1 cm, dynamic",
+          "conditions_en": "NewGate; Samsung Galaxy S23+ and Ultra; person moving; test site not given in the abstract",
+          "conditions_zh": "NewGate；三星 Galaxy S23+ 与 Ultra；人移动；摘要未说明测试场地",
+          "evidence": "testbed",
+          "who": "NewGate authors (IEEE Access)",
+          "date": "2024-12",
+          "entry": null,
+          "url": "https://doaj.org/article/4a650c7161dc400e8863074ec6cea1d6"
+        },
+        {
+          "metric": "gate_position_error_cm",
+          "value": 3.78,
+          "value_text": "3.78 cm mean error, standard deviation 1.87 cm",
+          "conditions_en": "DynaPose choosing among six anchors, downlink time difference of arrival; Samsung Galaxy Note20 Ultra with a Qorvo DWM1001 module attached; body-blocked path; one test point in a 9 x 9 m office test area with a 1 x 2 m gate access area",
+          "conditions_zh": "DynaPose 从六个锚点中选择，下行到达时间差定位；三星 Galaxy Note20 Ultra 外接 Qorvo DWM1001 模块；人体遮挡；9 x 9 m 办公楼测试区内的一个测试点，闸机通行区为 1 x 2 m",
+          "evidence": "testbed",
+          "who": "DynaPose (Choi, Bhattacharya, Lee)",
+          "date": "2024-02-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2402.17778"
+        },
+        {
+          "metric": "gate_position_error_cm",
+          "value": 10.01,
+          "value_text": "10.01 cm mean error, standard deviation 5.05 cm",
+          "conditions_en": "All six anchors used without selection; same setup, body-blocked path",
+          "conditions_zh": "不做选择、使用全部六个锚点；同一设置，人体遮挡",
+          "evidence": "testbed",
+          "who": "Legacy method, measured by the DynaPose authors",
+          "date": "2024-02-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2402.17778",
+          "baseline": true
+        },
+        {
+          "metric": "gate_position_error_cm",
+          "value": 10,
+          "value_text": "100 mm (another outlet reports 110 mm)",
+          "conditions_en": "Hitachi Rail gates at Amsterdam Centraal, phone or token; how it was measured is not described",
+          "conditions_zh": "阿姆斯特丹中央车站的 Hitachi Rail 闸机，手机或专用令牌；未说明测量方法",
+          "evidence": "vendor-claim",
+          "who": "Hitachi Rail, as reported by NH Nieuws",
+          "date": "2026-07-23",
+          "entry": null,
+          "url": "https://www.nhnieuws.nl/nieuws/361867/in-de-toekomst-door-ov-poortjes-zonder-iets-te-scannen-gvb-doet-veelbelovende-proef"
+        },
+        {
+          "metric": "transaction_ms",
+          "value": 959.6,
+          "value_text": "959.6 ms",
+          "conditions_en": "NewGate; Samsung Galaxy S23+ and Ultra; transaction carried over UWB; distance not given in the abstract",
+          "conditions_zh": "NewGate；三星 Galaxy S23+ 与 Ultra；交易经 UWB 传输；摘要未给出距离",
+          "evidence": "testbed",
+          "who": "NewGate authors (IEEE Access)",
+          "date": "2024-12",
+          "entry": null,
+          "url": "https://doaj.org/article/4a650c7161dc400e8863074ec6cea1d6"
+        },
+        {
+          "metric": "queue_time_saving_pct",
+          "value": 32,
+          "value_text": "32% improvement in time taken for 120 people to pass",
+          "conditions_en": "NewGate against tapping an NFC card; large-scale simulation",
+          "conditions_zh": "NewGate 与 NFC 刷卡相比；大规模仿真",
+          "evidence": "simulated",
+          "who": "NewGate authors (IEEE Access)",
+          "date": "2024-12",
+          "entry": null,
+          "url": "https://doaj.org/article/4a650c7161dc400e8863074ec6cea1d6"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Bluetooth wakes, UWB decides",
+          "name_zh": "Bluetooth 唤醒，UWB 判定",
+          "idea_en": "A Bluetooth beacon near the entrance wakes the phone's UWB radio, which then measures position and direction at the gate; JR East and Sony are exploring this for Suica.",
+          "idea_zh": "入口附近的 Bluetooth 信标唤醒手机 UWB，再由 UWB 在闸机处测量位置和方向；JR 东日本与索尼正为 Suica 探索此方案。",
+          "strength_en": "The UWB radio does not run all the time, which saves battery.",
+          "strength_zh": "UWB 不必常开，可以省电。",
+          "limit_en": "Field trials may start in 2027 at the earliest, with commercial use targeted for 2028.",
+          "limit_zh": "现场试验最早 2027 年开始，商用目标为 2028 年。",
+          "refs": [
+            {
+              "label": "Transit ticketing survey, 2026",
+              "entry": "2026-08-29_eetasia-hands-free-transit-uwb-ticketing",
+              "url": "https://www.eetasia.com/hands-free-transit-ticketing-the-emerging-role-of-wireless-technologies/"
+            }
+          ]
+        },
+        {
+          "name_en": "Position and pay over UWB",
+          "name_zh": "定位与支付都走 UWB",
+          "idea_en": "The gate's anchors locate the phone and the ticket exchange itself also runs over UWB.",
+          "idea_zh": "闸机锚点定位手机，票务交互也通过 UWB 完成。",
+          "strength_en": "One radio handles both steps; NewGate was tried at Oksu station in Seoul.",
+          "strength_zh": "两步用同一种无线；NewGate 曾在首尔玉水站试验。",
+          "limit_en": "The reported transaction takes nearly one second, about as long as FiRa's whole target of one second per person including the gate movement.",
+          "limit_zh": "报告的交易时延接近 1 秒，与 FiRa 提出的含闸门开合在内每人约 1 秒的目标大致相当。",
+          "refs": [
+            {
+              "label": "NewGate, 2024",
+              "entry": null,
+              "url": "https://doaj.org/article/4a650c7161dc400e8863074ec6cea1d6"
+            },
+            {
+              "label": "FiRa fare-collection paper, 2023",
+              "entry": null,
+              "url": "https://www.firaconsortium.org/sites/default/files/2023-07/the-ultra-wideband-revolution-for-transport-fare-collection-july-2023.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Phone positions itself from gate anchors",
+          "name_zh": "手机根据闸机锚点自行定位",
+          "idea_en": "The phone listens to the gate anchors and drops those blocked by the body.",
+          "idea_zh": "手机监听闸机锚点信号，并剔除被人体遮挡的锚点。",
+          "strength_en": "In the DynaPose test, mean error with a blocked path fell from 10.0 to 3.8 cm.",
+          "strength_zh": "DynaPose 测试中，遮挡情况下平均误差由 10.0 cm 降到 3.8 cm。",
+          "limit_en": "Tested with one user at a time and an attached module, not a phone's built-in UWB.",
+          "limit_zh": "测试为单个用户，且使用外接模块而非手机内置 UWB。",
+          "refs": [
+            {
+              "label": "DynaPose, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2402.17778"
+            }
+          ]
+        },
+        {
+          "name_en": "Bluetooth-only gates (contrast)",
+          "name_zh": "仅用 Bluetooth 的闸机（对照）",
+          "idea_en": "Phone sensors and Bluetooth LE detect the passage without UWB.",
+          "idea_zh": "仅靠手机传感器和 Bluetooth LE 识别通行，不用 UWB。",
+          "strength_en": "Works on phones without UWB; Tmoney launched it at 25 stations of Seoul Line 9.",
+          "strength_zh": "没有 UWB 的手机也能用；Tmoney 已在首尔 9 号线 25 个车站上线。",
+          "limit_en": "The Amsterdam operator said its earlier Bluetooth trials were not accurate enough.",
+          "limit_zh": "阿姆斯特丹运营方称其此前的 Bluetooth 试验精度不足。",
+          "refs": [
+            {
+              "label": "Tmoney Line 9, 2026",
+              "entry": null,
+              "url": "https://www.koreaherald.com/article/10841449"
+            },
+            {
+              "label": "GVB trial, 2026",
+              "entry": null,
+              "url": "https://www.iamexpat.nl/lifestyle/lifestyle-news/gvb-tests-new-technology-automatically-checks-dutch-travellers"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-07",
+          "event_en": "FiRa publishes a fare-collection paper with a target of 60 people per 60 seconds per gate.",
+          "event_zh": "FiRa 发布票务白皮书，提出每闸机 60 秒通过 60 人的目标。",
+          "entry": null,
+          "url": "https://www.firaconsortium.org/sites/default/files/2023-07/the-ultra-wideband-revolution-for-transport-fare-collection-july-2023.pdf"
+        },
+        {
+          "date": "2024-10",
+          "event_en": "Shenzhen Tong and NXP put UWB gates into use on Yunba Line 1, with all 11 stations planned by the end of the month.",
+          "event_zh": "深圳通与 NXP 在云巴 1 号线启用 UWB 闸机，计划当月底覆盖全部 11 站。",
+          "entry": null,
+          "url": "https://citiesofthefuture.eu/uwb-technology-streamlines-shenzhen-metro/"
+        },
+        {
+          "date": "2026-03-04",
+          "event_en": "JCB and Resona plan small-scale UWB payment by 2027 and full scale by 2028.",
+          "event_zh": "JCB 与 Resona 计划 2027 年小规模、2028 年全面商用 UWB 支付。",
+          "entry": "2026-05-21_jcb-uwb-payments-japan",
+          "url": "https://asianbankingandfinance.net/cards-payments/news/jcb-explore-commercialisation-uwb-payments"
+        },
+        {
+          "date": "2026-07-23",
+          "event_en": "Amsterdam's GVB calls the results of its UWB gate trial with Hitachi Rail promising.",
+          "event_zh": "阿姆斯特丹 GVB 称其与 Hitachi Rail 的 UWB 闸机试验结果令人期待。",
+          "entry": null,
+          "url": "https://www.nhnieuws.nl/nieuws/361867/in-de-toekomst-door-ov-poortjes-zonder-iets-te-scannen-gvb-doet-veelbelovende-proef"
+        },
+        {
+          "date": "2026-11-05",
+          "event_en": "FiRa sets up a Japan committee that will engage transit agencies and financial institutions.",
+          "event_zh": "FiRa 成立日本委员会，将与交通运营方和金融机构对接。",
+          "entry": "2026-11-10_fira-japan-committee-established",
+          "url": "https://www.firaconsortium.org/news/press-releases/2026/11/fira-consortium-establishes-japan-committee-to-advance-fira-technology"
+        }
+      ],
+      "shipping_en": "In service: UWB gates on Shenzhen's Yunba Line 1, using NXP chips and UWB phones. The others found are trials or plans: Amsterdam (trial finished), Milan (selected gates planned for autumn 2026, no launch report found) and JR East. No commercial UWB shop payment was found.",
+      "shipping_zh": "已投入使用：深圳云巴 1 号线的 UWB 闸机，采用 NXP 芯片，需支持 UWB 的手机。其余均为试验或计划：阿姆斯特丹（试验已结束）、米兰（计划 2026 年秋在部分闸机部署，未找到上线报道）和 JR 东日本。未找到已商用的 UWB 店内支付。",
+      "shipping_refs": [
+        {
+          "label": "Shenzhen Yunba, 2024",
+          "entry": null,
+          "url": "https://citiesofthefuture.eu/uwb-technology-streamlines-shenzhen-metro/"
+        },
+        {
+          "label": "GVB trial, 2026",
+          "entry": null,
+          "url": "https://www.iamexpat.nl/lifestyle/lifestyle-news/gvb-tests-new-technology-automatically-checks-dutch-travellers"
+        },
+        {
+          "label": "Transit ticketing survey, 2026",
+          "entry": "2026-08-29_eetasia-hands-free-transit-uwb-ticketing",
+          "url": "https://www.eetasia.com/hands-free-transit-ticketing-the-emerging-role-of-wireless-technologies/"
+        },
+        {
+          "label": "EMVCo on wireless in-store payments",
+          "entry": null,
+          "url": "https://www.emvco.com/knowledge-hub/how-wireless-technologies-can-transform-in-store-payments/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured passengers-per-minute figure from a UWB gate in public service.",
+          "zh": "没有公开运营的 UWB 闸机每分钟通过人数的实测值。"
+        },
+        {
+          "en": "No reported rate of charging the wrong passenger when several people crowd one gate.",
+          "zh": "没有多人拥在同一闸机时误扣他人票款的比率。"
+        },
+        {
+          "en": "No measured result for a mix of phone brands passing neighbouring gates at the same time.",
+          "zh": "没有多品牌手机同时通过相邻闸机的实测结果。"
+        },
+        {
+          "en": "EMVCo says it has signed a liaison agreement with FiRa on UWB and sees no immediate need for a specification dedicated to one wireless technology; no UWB payment specification was found.",
+          "zh": "EMVCo 表示已就 UWB 与 FiRa 签署联络协议，并称暂无必要为某一种无线技术单独制定规范；未找到 UWB 支付规范。"
+        }
+      ]
+    },
+    {
+      "id": "certification-interop",
+      "question_en": "How far does certification show that UWB products from different makers work together?",
+      "question_zh": "认证能在多大程度上说明不同厂商的 UWB 产品可以互通？",
+      "summary_en": "Certification is growing: CCC reports 115 products certified in 2025, and Pozyx, citing FiRa's 2025 annual report, says twice as many devices were FiRa-certified that year as the year before. FiRa's public list showed 50 devices on 30 December 2026, 7 of them for the Aliro UWB feature and 13 for downlink positioning. These are counts, not performance results; no plugfest read here published pass rates, and the CCC total covers NFC and Bluetooth modules as well as UWB.",
+      "summary_zh": "认证数量在增长：CCC 称 2025 年认证了 115 款产品，Pozyx 引用 FiRa 2025 年度报告称，当年通过 FiRa 认证的设备数是上一年的两倍。FiRa 公开名单在 2026 年 12 月 30 日显示 50 款设备，其中 7 款通过 Aliro UWB 特性认证，13 款通过下行定位认证。这些只是数量，不是性能结果；本页读到的互通测试活动都没有公布通过率，CCC 的总数也包含 NFC 和 Bluetooth 模块，不只是 UWB。",
+      "metrics": [
+        {
+          "id": "certified_products",
+          "label_en": "Certified products",
+          "label_zh": "已认证产品数",
+          "unit": "products",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "certified_products",
+          "value": 115,
+          "value_text": "115 products certified in 2025",
+          "conditions_en": "CCC Digital Key; vehicles and modules from 16 listed vehicle brands or suppliers and 4 module companies; UWB not counted separately",
+          "conditions_zh": "CCC Digital Key；整车与模块，来自名单中的 16 个整车品牌或供应商和 4 家模块公司；未单列 UWB",
+          "evidence": "vendor-claim",
+          "who": "Car Connectivity Consortium",
+          "date": "2026-01-06",
+          "entry": null,
+          "url": "https://www.cityam.com/?p=2389966"
+        },
+        {
+          "metric": "certified_products",
+          "value": 50,
+          "value_text": "50 results",
+          "conditions_en": "FiRa public device list, all releases, read on 30 December 2026; FiRa notes the list may be incomplete",
+          "conditions_zh": "FiRa 公开设备名单，含各版本，2026 年 12 月 30 日查阅；FiRa 注明名单可能不完整",
+          "evidence": "vendor-claim",
+          "who": "FiRa Consortium",
+          "date": "2026-12-30",
+          "entry": null,
+          "url": "https://www.firaconsortium.org/certifications/certified-devices"
+        },
+        {
+          "metric": "certified_products",
+          "value": 17,
+          "value_text": "17 listed for CCC Digital Key UWB",
+          "conditions_en": "Same FiRa list, filtered by feature",
+          "conditions_zh": "同一 FiRa 名单，按特性筛选",
+          "evidence": "vendor-claim",
+          "who": "FiRa Consortium",
+          "date": "2026-12-30",
+          "entry": null,
+          "url": "https://www.firaconsortium.org/certifications/certified-devices"
+        },
+        {
+          "metric": "certified_products",
+          "value": 13,
+          "value_text": "13 listed for one-way ranging, downlink time difference of arrival",
+          "conditions_en": "Same FiRa list, filtered by feature",
+          "conditions_zh": "同一 FiRa 名单，按特性筛选（单向测距下行到达时间差）",
+          "evidence": "vendor-claim",
+          "who": "FiRa Consortium",
+          "date": "2026-12-30",
+          "entry": null,
+          "url": "https://www.firaconsortium.org/certifications/certified-devices"
+        },
+        {
+          "metric": "certified_products",
+          "value": 7,
+          "value_text": "7 listed for Aliro UWB",
+          "conditions_en": "Same FiRa list, filtered by feature",
+          "conditions_zh": "同一 FiRa 名单，按特性筛选",
+          "evidence": "vendor-claim",
+          "who": "FiRa Consortium",
+          "date": "2026-12-30",
+          "entry": null,
+          "url": "https://www.firaconsortium.org/certifications/certified-devices"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "FiRa Core certification",
+          "name_zh": "FiRa Core 认证",
+          "idea_en": "Authorized labs test radio, protocol and selected features against a numbered FiRa release.",
+          "idea_zh": "授权实验室按某一版 FiRa 规范测试射频、协议和所选特性。",
+          "strength_en": "Other ecosystems reuse it: the Aliro UWB feature is certified through FiRa 4.0.",
+          "strength_zh": "其他生态可复用：Aliro 的 UWB 特性通过 FiRa 4.0 认证。",
+          "limit_en": "Features are optional, so two certified devices may not share one.",
+          "limit_zh": "特性可选，因此两台已认证设备未必支持同一特性。",
+          "refs": [
+            {
+              "label": "FiRa Core 4.1, 2026",
+              "entry": "2026-10-22_fira-core-4-1-specifications-certification-program",
+              "url": "https://www.financialcontent.com/article/bizwire-2026-10-20-fira-consortium-launches-core-41-specifications-and-enhanced-certification-program"
+            },
+            {
+              "label": "FiRa 4.0 overview, Samsung Research",
+              "entry": null,
+              "url": "https://research.samsung.com/blog/FiRa-4-0-Specification-Release-and-Certification-Program-launching"
+            },
+            {
+              "label": "Pozyx overview, 2026",
+              "entry": "2026-12-15_pozyx-state-of-uwb-going-into-2027-regulation-spectrum-certification",
+              "url": "https://www.pozyx.io/newsroom/the-state-of-uwb"
+            }
+          ]
+        },
+        {
+          "name_en": "CCC Digital Key certification",
+          "name_zh": "CCC Digital Key 认证",
+          "idea_en": "Cars and modules are certified for NFC, and since March 2025 also for Bluetooth LE and UWB.",
+          "idea_zh": "整车和模块按 NFC 认证，2025 年 3 月起增加 Bluetooth LE 和 UWB。",
+          "strength_en": "Covers the whole key, from the secure element to the radio.",
+          "strength_zh": "覆盖整套钥匙功能，从安全元件到无线部分。",
+          "limit_en": "Version 4 was still in interoperability testing in October 2026.",
+          "limit_zh": "第 4 版在 2026 年 10 月仍处于互通测试阶段。",
+          "refs": [
+            {
+              "label": "CCC 2025 certifications",
+              "entry": null,
+              "url": "https://www.cityam.com/?p=2389966"
+            },
+            {
+              "label": "CCC Plugfest 20, 2026",
+              "entry": "2026-10-13_ccc-digital-key-plugfest-20-google-v4-fleet",
+              "url": "https://carconnectivity.org/google-hosts-cccs-20th-plugfest/"
+            }
+          ]
+        },
+        {
+          "name_en": "Plugfests",
+          "name_zh": "互通测试活动",
+          "idea_en": "Members test their products against each other in person before certification or launch.",
+          "idea_zh": "会员在认证或上市前，现场将各自产品两两对测。",
+          "strength_en": "Finds problems between versions; CCC tests Version 4 against Version 3.",
+          "strength_zh": "可发现版本之间的问题；CCC 会将第 4 版与第 3 版对测。",
+          "limit_en": "The plugfest announcements read here give no results.",
+          "limit_zh": "本页读到的活动公告均未给出测试结果。",
+          "refs": [
+            {
+              "label": "FiRa Plugfests, 2026",
+              "entry": "2026-08-04_fira-plugfests-uwb-interop-program",
+              "url": "https://www.firaconsortium.org/news/press-releases/2026/02/fira-consortium-launches-ultrawideband-plugfests-to-advance-industry"
+            },
+            {
+              "label": "CCC Plugfest 18, 2026",
+              "entry": "2026-08-20_ccc-digital-key-v4-plugfest-18",
+              "url": "https://carconnectivity.org/car-connectivity-consortium-advances-digital-key-version-4-testing-at-plugfest-18/"
+            },
+            {
+              "label": "CCC Plugfest 19, 2026",
+              "entry": "2026-10-12_ccc-digital-key-plugfest-19-ningbo-china",
+              "url": "https://carconnectivity.org/press-releases/geely-holding-group-hosts-ccc-plugfest-19-as-asia-pacific-digital-key-ecosystem-expands/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-03",
+          "event_en": "CCC extends certification to Bluetooth LE and UWB.",
+          "event_zh": "CCC 将认证扩展到 Bluetooth LE 和 UWB。",
+          "entry": null,
+          "url": "https://www.cityam.com/?p=2389966"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "FiRa announces Core 4.0: uplink positioning, suspended ranging and Aliro UWB certification.",
+          "event_zh": "FiRa 宣布 Core 4.0：上行定位、暂停测距和 Aliro UWB 认证。",
+          "entry": null,
+          "url": "https://research.samsung.com/blog/FiRa-4-0-Specification-Release-and-Certification-Program-launching"
+        },
+        {
+          "date": "2026-02-17",
+          "event_en": "FiRa announces its own plugfests, hosted by Qualcomm in April and STMicroelectronics in September.",
+          "event_zh": "FiRa 宣布自办互通测试活动，4 月由 Qualcomm、9 月由 STMicroelectronics 承办。",
+          "entry": "2026-08-04_fira-plugfests-uwb-interop-program",
+          "url": "https://www.firaconsortium.org/news/press-releases/2026/02/fira-consortium-launches-ultrawideband-plugfests-to-advance-industry"
+        },
+        {
+          "date": "2026-06-08",
+          "event_en": "CCC tests Digital Key Version 4 against Version 3 at Plugfest 18.",
+          "event_zh": "CCC 在第 18 届互通测试活动中将 Digital Key 第 4 版与第 3 版对测。",
+          "entry": "2026-08-20_ccc-digital-key-v4-plugfest-18",
+          "url": "https://carconnectivity.org/car-connectivity-consortium-advances-digital-key-version-4-testing-at-plugfest-18/"
+        },
+        {
+          "date": "2026-10-12",
+          "event_en": "CCC tests fleet and server-based keys at Plugfest 20, hosted by Google.",
+          "event_zh": "CCC 在 Google 承办的第 20 届活动中测试车队和服务器端钥匙。",
+          "entry": "2026-10-13_ccc-digital-key-plugfest-20-google-v4-fleet",
+          "url": "https://carconnectivity.org/google-hosts-cccs-20th-plugfest/"
+        },
+        {
+          "date": "2026-10-20",
+          "event_en": "FiRa Core 4.1 adds floor identification and 256-bit key testing.",
+          "event_zh": "FiRa Core 4.1 增加楼层识别和 256 位密钥测试。",
+          "entry": "2026-10-22_fira-core-4-1-specifications-certification-program",
+          "url": "https://www.financialcontent.com/article/bizwire-2026-10-20-fira-consortium-launches-core-41-specifications-and-enhanced-certification-program"
+        }
+      ],
+      "shipping_en": "FiRa-listed devices certified to Release 4.0 include the LG Smart Deadbolt Lock, NXP Trimension SR150 and Qualcomm QCC6100. CCC lists the NXP NCJ29D6 for UWB compliance.",
+      "shipping_zh": "FiRa 名单中按 4.0 版认证的设备包括 LG Smart Deadbolt Lock、NXP Trimension SR150 和 Qualcomm QCC6100。CCC 名单中 NXP NCJ29D6 通过 UWB 合规认证。",
+      "shipping_refs": [
+        {
+          "label": "FiRa Certified devices",
+          "entry": null,
+          "url": "https://www.firaconsortium.org/certifications/certified-devices"
+        },
+        {
+          "label": "CCC certified products",
+          "entry": null,
+          "url": "https://carconnectivity.org/certified-products/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No published pass rate or list of failures from any FiRa or CCC plugfest.",
+          "zh": "FiRa 和 CCC 的互通测试活动均未公布通过率或失败项。"
+        },
+        {
+          "en": "No independent test of ranging between certified phones and locks of different brands.",
+          "zh": "没有对不同品牌已认证手机与门锁之间测距的独立测试。"
+        },
+        {
+          "en": "No date found for the start of CCC Digital Key Version 4 certification.",
+          "zh": "未找到 CCC Digital Key 第 4 版认证的启动日期。"
+        }
+      ]
+    },
+    {
+      "id": "untracked-navigation",
+      "question_en": "How well can a phone find its own position indoors by listening to UWB anchors?",
+      "question_zh": "手机只监听 UWB 锚点信号，室内自定位能有多准？",
+      "summary_en": "In downlink time difference of arrival (DL-TDoA), anchors transmit and the phone computes its own position, so the venue does not learn where it is and the number of users is not limited by ranging exchanges. Android 17 and iOS 27 now open this to apps. Anchor vendor Estimote states 20-30 cm for a typical deployment; Apple says only sub-metre. Research tags reached 9-13 cm in one 2D room test, but no independent accuracy test on a phone's built-in UWB was found.",
+      "summary_zh": "在下行到达时间差（DL-TDoA）方式中，锚点发射、手机自行计算位置，因此场馆不知道手机在哪，用户数也不受测距交互限制。Android 17 和 iOS 27 已向应用开放该能力。锚点厂商 Estimote 称典型部署精度为 20-30 cm；Apple 只说可达亚米级。研究用标签在一次室内二维测试中误差为 9-13 cm，但未找到针对手机内置 UWB 的独立精度测试。",
+      "metrics": [
+        {
+          "id": "position_error_cm",
+          "label_en": "Position error",
+          "label_zh": "定位误差",
+          "unit": "cm",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "position_error_cm",
+          "value": 30,
+          "value_text": "about 20-30 cm (upper end listed)",
+          "conditions_en": "Typical deployment of Estimote anchors with iPhones on iOS 27; method not described",
+          "conditions_zh": "Estimote 锚点配合 iOS 27 iPhone 的典型部署；未说明测试方法",
+          "evidence": "vendor-claim",
+          "who": "Estimote",
+          "date": "2026-12-30",
+          "entry": null,
+          "url": "https://estimote.com/dl-tdoa"
+        },
+        {
+          "metric": "position_error_cm",
+          "value": 100,
+          "value_text": "met a sub-1 m requirement (limit listed)",
+          "conditions_en": "Navigation proof of concept for blind and partially sighted travellers at a German station; positioning mode and test method not stated",
+          "conditions_zh": "德国某车站面向盲人和低视力旅客的导航概念验证；未说明定位方式和测试方法",
+          "evidence": "vendor-claim",
+          "who": "Deutsche Bahn, as reported by Wi-Fi NOW",
+          "date": "2026-11-11",
+          "entry": "2026-11-18_uwb-in-action-2026-chemnitz-expert-insights-session-figures",
+          "url": "https://wifinowglobal.com/resources/uwb-in-action-october-29-the-year-of-indoor-navigation-inside-europes-first-uwb-summit/"
+        },
+        {
+          "metric": "position_error_cm",
+          "value": 9.1,
+          "value_text": "9.1 cm average, 2D (82.6 cm in 3D)",
+          "conditions_en": "WakeLoc passive tag that only listens; four anchors in an 8.6 x 7.6 m room, 70 positions, camera ground truth; research tag, not a phone",
+          "conditions_zh": "WakeLoc 只监听的被动标签；8.6 x 7.6 m 房间，四个锚点，70 个位置，光学动捕作真值；研究用标签，非手机",
+          "evidence": "testbed",
+          "who": "WakeLoc (Cortesi, Vogt, Magno), ETH Zurich",
+          "date": "2025-04-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.20545"
+        },
+        {
+          "metric": "position_error_cm",
+          "value": 12.9,
+          "value_text": "12.9 cm average, 2D (43.8 cm in 3D)",
+          "conditions_en": "FlexTDOA downlink scheme as re-run in the same room and positions",
+          "conditions_zh": "FlexTDOA 下行方案，在同一房间和位置复测",
+          "evidence": "testbed",
+          "who": "FlexTDOA, measured by the WakeLoc authors",
+          "date": "2025-04-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.20545",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Downlink time difference of arrival",
+          "name_zh": "下行到达时间差（DL-TDoA）",
+          "idea_en": "Fixed anchors send timed messages carrying their coordinates; the phone solves its position from arrival-time differences.",
+          "idea_zh": "固定锚点发送带坐标的定时消息，手机由到达时间差解算位置。",
+          "strength_en": "The position stays on the phone, and any number of phones can listen.",
+          "strength_zh": "位置只留在手机上，可同时监听的手机数量不限。",
+          "limit_en": "Needs at least three anchors in view (Estimote recommends four or five), known anchor coordinates and anchors that stay synchronized.",
+          "limit_zh": "需要同时可见至少三个锚点（Estimote 建议四到五个）、已知锚点坐标，且锚点之间须保持同步。",
+          "refs": [
+            {
+              "label": "Apple DL-TDoA documentation",
+              "entry": null,
+              "url": "https://developer.apple.com/documentation/nearbyinteraction/dl-tdoa-ranging.md"
+            },
+            {
+              "label": "Android 17 features",
+              "entry": null,
+              "url": "https://developer.android.com/about/versions/17/features"
+            },
+            {
+              "label": "Apple and Google platform moves, 2026",
+              "entry": "2026-07-28_apple-google-uwb-indoor-gps-platform",
+              "url": "https://wifinowglobal.com/news-blog/ultra-wideband-apple-and-google-may-have-quietly-laid-the-foundation-for-a-universal-indoor-gps-platform/"
+            },
+            {
+              "label": "Estimote anchors",
+              "entry": null,
+              "url": "https://estimote.com/dl-tdoa"
+            }
+          ]
+        },
+        {
+          "name_en": "Uplink time difference of arrival",
+          "name_zh": "上行到达时间差（UL-TDoA）",
+          "idea_en": "The tag sends a short message and the anchors compute where it is; FiRa Core 4.0 added it.",
+          "idea_zh": "标签发一条短消息，由锚点计算其位置；FiRa Core 4.0 加入了该方式。",
+          "strength_en": "Tags stay simple and can run on a coin cell.",
+          "strength_zh": "标签简单，可用纽扣电池供电。",
+          "limit_en": "The infrastructure knows every position, so it suits assets more than visitors.",
+          "limit_zh": "基础设施掌握所有位置，更适合资产而非访客。",
+          "refs": [
+            {
+              "label": "FiRa 4.0 overview, Samsung Research",
+              "entry": null,
+              "url": "https://research.samsung.com/blog/FiRa-4-0-Specification-Release-and-Certification-Program-launching"
+            },
+            {
+              "label": "UWB in ACTION session figures, 2026",
+              "entry": "2026-11-18_uwb-in-action-2026-chemnitz-expert-insights-session-figures",
+              "url": "https://wifinowglobal.com/resources/uwb-in-action-october-29-the-year-of-indoor-navigation-inside-europes-first-uwb-summit/"
+            }
+          ]
+        },
+        {
+          "name_en": "Floor-aware anchor data",
+          "name_zh": "带楼层信息的锚点数据",
+          "idea_en": "FiRa Core 4.1 adds coordinate options and floor identification to downlink messages without making them longer.",
+          "idea_zh": "FiRa Core 4.1 在下行消息中加入坐标选项和楼层标识，且不增加消息长度。",
+          "strength_en": "Aimed at airports, malls and hospitals with several floors, with certification covering it.",
+          "strength_zh": "面向机场、商场、医院等多楼层场所，并纳入认证。",
+          "limit_en": "The announcement gives no accuracy or floor-error figure.",
+          "limit_zh": "公告未给出精度或楼层误判率。",
+          "refs": [
+            {
+              "label": "FiRa Core 4.1, 2026",
+              "entry": "2026-10-22_fira-core-4-1-specifications-certification-program",
+              "url": "https://www.financialcontent.com/article/bizwire-2026-10-20-fira-consortium-launches-core-41-specifications-and-enhanced-certification-program"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-04",
+          "event_en": "WakeLoc compares two listen-only schemes in one room: 9.1 and 12.9 cm average 2D error.",
+          "event_zh": "WakeLoc 在同一房间对比两种只监听方案：二维平均误差 9.1 cm 与 12.9 cm。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.20545"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "Apple publishes a UWB interoperability specification for iOS 27 and Google adds a DL-TDoA API to Android 17.",
+          "event_zh": "Apple 发布面向 iOS 27 的 UWB 互通规范，Google 在 Android 17 中加入 DL-TDoA API。",
+          "entry": "2026-07-28_apple-google-uwb-indoor-gps-platform",
+          "url": "https://wifinowglobal.com/news-blog/ultra-wideband-apple-and-google-may-have-quietly-laid-the-foundation-for-a-universal-indoor-gps-platform/"
+        },
+        {
+          "date": "2026-06-18",
+          "event_en": "Eforthink announces a phone navigation service for malls, airports and hospitals and claims centimetre-level accuracy.",
+          "event_zh": "Eforthink 发布面向商场、机场、医院的手机导航服务，声称精度达厘米级。",
+          "entry": null,
+          "url": "https://www.thailand-business-news.com/pr-news/eforthink-launches-indoor-navigation-and-spatial-services-for-uwb-enabled-smartphones"
+        },
+        {
+          "date": "2026-10-20",
+          "event_en": "FiRa Core 4.1 adds floor identification and certifies synchronization across anchor clusters.",
+          "event_zh": "FiRa Core 4.1 增加楼层识别，并认证跨锚点簇同步。",
+          "entry": "2026-10-22_fira-core-4-1-specifications-certification-program",
+          "url": "https://www.financialcontent.com/article/bizwire-2026-10-20-fira-consortium-launches-core-41-specifications-and-enhanced-certification-program"
+        },
+        {
+          "date": "2026-11-11",
+          "event_en": "Deutsche Bahn's station proof of concept is reported to meet its sub-1 m requirement.",
+          "event_zh": "据报道，德国铁路的车站概念验证达到其 1 m 以内的要求。",
+          "entry": "2026-11-18_uwb-in-action-2026-chemnitz-expert-insights-session-figures",
+          "url": "https://wifinowglobal.com/resources/uwb-in-action-october-29-the-year-of-indoor-navigation-inside-europes-first-uwb-summit/"
+        }
+      ],
+      "shipping_en": "Phone support: a DL-TDoA API in Android 17, and DL-TDoA in iOS 27 without a special entitlement, on capable devices. Anchors and services are sold by Estimote and announced by Eforthink. No venue with a public service and published accuracy was found.",
+      "shipping_zh": "手机支持：Android 17 提供 DL-TDoA API；iOS 27 支持 DL-TDoA 且不再需要特殊授权，均限具备能力的机型。锚点和服务方面，Estimote 在售，Eforthink 已发布。未找到既面向公众开放又公布精度的场馆。",
+      "shipping_refs": [
+        {
+          "label": "Android 17 features",
+          "entry": null,
+          "url": "https://developer.android.com/about/versions/17/features"
+        },
+        {
+          "label": "Apple DL-TDoA documentation",
+          "entry": null,
+          "url": "https://developer.apple.com/documentation/nearbyinteraction/dl-tdoa-ranging.md"
+        },
+        {
+          "label": "Estimote anchors",
+          "entry": null,
+          "url": "https://estimote.com/dl-tdoa"
+        },
+        {
+          "label": "Eforthink, 2026",
+          "entry": null,
+          "url": "https://www.thailand-business-news.com/pr-news/eforthink-launches-indoor-navigation-and-spatial-services-for-uwb-enabled-smartphones"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent accuracy measurement of DL-TDoA on an unmodified iPhone or Android phone.",
+          "zh": "没有在未改装的 iPhone 或 Android 手机上对 DL-TDoA 精度的独立测量。"
+        },
+        {
+          "en": "No measured result in a crowded multi-floor venue.",
+          "zh": "没有在人流密集的多楼层场馆中的实测结果。"
+        },
+        {
+          "en": "No test showing one anchor network serving both iPhone and Android phones.",
+          "zh": "没有同一套锚点网络同时服务 iPhone 和 Android 手机的测试。"
+        },
+        {
+          "en": "No figure for phone battery use during continuous DL-TDoA navigation.",
+          "zh": "没有持续 DL-TDoA 导航时手机耗电的数据。"
+        }
+      ]
+    },
+    {
+      "id": "spectrum-rules",
+      "question_en": "What power, duty cycle and channels may UWB locks, gates and anchors use in each region?",
+      "question_zh": "各地区允许 UWB 门锁、闸机和锚点使用多大功率、占空比和哪些信道？",
+      "summary_en": "The EU has allowed indoor location devices at 6-8.5 GHz up to -31.3 dBm/MHz and fixed outdoor devices at -41.3 dBm/MHz since 2024, both with a 5% per second duty-cycle limit. The US has proposed a new device category but has not adopted final rules, and commenters disagree on power and duty cycle. China's rules, in force since August 2025, define UWB equipment within 7163-8812 MHz. The limits are rules rather than measurements, so they are listed under approaches; the records hold only Qualcomm's simulated interference results.",
+      "summary_zh": "欧盟自 2024 年起允许 6-8.5 GHz 室内定位设备用到 -31.3 dBm/MHz，固定室外设备为 -41.3 dBm/MHz，两者占空比均不超过每秒 5%。美国提出了新的设备类别，但尚未通过最终规则，各方对功率和占空比意见不一。中国的规定自 2025 年 8 月起施行，将 UWB 设备限定在 7163-8812 MHz 内。这些限值是规则而非测量结果，因此列在“方法”部分；数据记录只收录 Qualcomm 的干扰仿真结果。",
+      "metrics": [
+        {
+          "id": "imt_devices_impacted_pct",
+          "label_en": "Mobile devices affected by nearby UWB",
+          "label_zh": "受附近 UWB 影响的移动终端占比",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "imt_devices_impacted_pct",
+          "value": 8,
+          "value_text": "approximately 3-8% (upper end listed)",
+          "conditions_en": "One UWB device at -41.3 dBm/MHz, 5% duty cycle over 100 ms; same channel at 8 GHz, 3 m x 3 m indoor area",
+          "conditions_zh": "一台 UWB 设备，-41.3 dBm/MHz，100 ms 内占空比 5%；8 GHz 同信道，3 m x 3 m 室内区域",
+          "evidence": "simulated",
+          "who": "Qualcomm comments to the FCC",
+          "date": "2026-12-02",
+          "entry": "2026-12-18_fcc-uwb-nprm-qualcomm-comments-duty-cycle-limits-keep-toy-ban",
+          "url": "https://www.fcc.gov/ecfs/document/26110085806/1"
+        },
+        {
+          "metric": "imt_devices_impacted_pct",
+          "value": 22,
+          "value_text": "approximately 11-22% (upper end listed)",
+          "conditions_en": "One UWB device at -31.3 dBm/MHz; otherwise the same",
+          "conditions_zh": "一台 UWB 设备，-31.3 dBm/MHz；其余条件相同",
+          "evidence": "simulated",
+          "who": "Qualcomm comments to the FCC",
+          "date": "2026-12-02",
+          "entry": "2026-12-18_fcc-uwb-nprm-qualcomm-comments-duty-cycle-limits-keep-toy-ban",
+          "url": "https://www.fcc.gov/ecfs/document/26110085806/1"
+        },
+        {
+          "metric": "imt_devices_impacted_pct",
+          "value": 8,
+          "value_text": "4-8% (upper end listed)",
+          "conditions_en": "Two UWB devices at -41.3 dBm/MHz; otherwise the same",
+          "conditions_zh": "两台 UWB 设备，-41.3 dBm/MHz；其余条件相同",
+          "evidence": "simulated",
+          "who": "Qualcomm comments to the FCC",
+          "date": "2026-12-02",
+          "entry": "2026-12-18_fcc-uwb-nprm-qualcomm-comments-duty-cycle-limits-keep-toy-ban",
+          "url": "https://www.fcc.gov/ecfs/document/26110085806/1"
+        },
+        {
+          "metric": "imt_devices_impacted_pct",
+          "value": 22,
+          "value_text": "14-22% (upper end listed)",
+          "conditions_en": "Two UWB devices at -31.3 dBm/MHz; otherwise the same",
+          "conditions_zh": "两台 UWB 设备，-31.3 dBm/MHz；其余条件相同",
+          "evidence": "simulated",
+          "who": "Qualcomm comments to the FCC",
+          "date": "2026-12-02",
+          "entry": "2026-12-18_fcc-uwb-nprm-qualcomm-comments-duty-cycle-limits-keep-toy-ban",
+          "url": "https://www.fcc.gov/ecfs/document/26110085806/1"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "EU: named uses with their own limits",
+          "name_zh": "欧盟：按用途分别设限",
+          "idea_en": "Decision 2024/1467 sets limits per use. Car access that transmits only when triggered may use -41.3 dBm/MHz with a 0.5% duty cycle over an hour, or power control at 6-8.5 GHz.",
+          "idea_zh": "第 2024/1467 号决定按用途设限。仅在触发后才发射的车辆进入系统可用 -41.3 dBm/MHz，一小时内占空比不超过 0.5%，或在 6-8.5 GHz 采用功率控制。",
+          "strength_en": "Fixed outdoor readers and higher-power indoor anchors are allowed without case-by-case waivers.",
+          "strength_zh": "固定室外读卡器和较高功率的室内锚点无需逐案豁免。",
+          "limit_en": "Fixed outdoor antennas may be at most 10 m high; portable devices may exceed -41.3 dBm/MHz only under an indoor network's control.",
+          "limit_zh": "固定室外天线高度不得超过 10 m；便携设备只有在室内网络控制下才能超过 -41.3 dBm/MHz。",
+          "refs": [
+            {
+              "label": "Decision (EU) 2024/1467",
+              "entry": null,
+              "url": "https://www.boe.es/doue/2024/1467/L00001-00011.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "US: new category proposed",
+          "name_zh": "美国：拟设新类别",
+          "idea_en": "The FCC proposed a fixed-or-mobile category for indoor and outdoor use, with a duty cycle under 1% in any 24 hours.",
+          "idea_zh": "FCC 拟设室内外均可用的固定或移动设备类别，任意 24 小时内占空比低于 1%。",
+          "strength_en": "One filer supports it as a way to replace repeated waivers with general rules.",
+          "strength_zh": "一份意见书支持以通用规则取代反复申请的豁免。",
+          "limit_en": "No final rules; one filer says the printed text contains no provision creating the category.",
+          "limit_zh": "尚无最终规则；一份意见书称印发文本中没有设立该类别的条文。",
+          "refs": [
+            {
+              "label": "FCC proposal adopted, 2026",
+              "entry": null,
+              "url": "https://www.firaconsortium.org/news/press-releases/2026/09/fira-consortium-welcomes-fcc-vote-to-modernize-uwb-rules"
+            },
+            {
+              "label": "Native Claim Firm reply, 2026",
+              "entry": "2026-12-29_fcc-uwb-nprm-nativeclaim-reply-rule-text",
+              "url": "https://www.fcc.gov/ecfs/document/26110087567/1"
+            }
+          ]
+        },
+        {
+          "name_en": "Industry request: more power, no duty cycle",
+          "name_zh": "产业诉求：提高功率、不设占空比",
+          "idea_en": "FiRa, CCC and three other groups ask for a fixed outdoor category without a duty-cycle limit and -31.3 dBm/MHz indoors.",
+          "idea_zh": "FiRa、CCC 等五家组织要求设立不限占空比的固定室外类别，室内放宽到 -31.3 dBm/MHz。",
+          "strength_en": "They say 10 dB more would roughly double each anchor's range.",
+          "strength_zh": "他们称增加 10 dB 可使每个锚点的覆盖距离约增一倍。",
+          "limit_en": "Qualcomm opposes any power increase; Apple asks the FCC to explore it for indoor Channel 9.",
+          "limit_zh": "Qualcomm 反对提高功率；Apple 请 FCC 研究在室内 9 信道放宽。",
+          "refs": [
+            {
+              "label": "Joint petitioners, 2026",
+              "entry": "2026-12-18_fcc-uwb-nprm-joint-petitioners-comments-fixed-outdoor-indoor-power-ten-second-rule",
+              "url": "https://www.fcc.gov/ecfs/document/26110085809/1"
+            },
+            {
+              "label": "Apple comments, 2026",
+              "entry": "2026-12-17_fcc-uwb-nprm-apple-comments-short-range-category-indoor-limit-waveforms",
+              "url": "https://www.fcc.gov/ecfs/document/26110085807/1"
+            }
+          ]
+        },
+        {
+          "name_en": "Short-window duty cycle",
+          "name_zh": "短时间窗占空比",
+          "idea_en": "Qualcomm and CTIA ask for limits of 5% over 100 ms and 1% over 1 s.",
+          "idea_zh": "Qualcomm 和 CTIA 要求 100 ms 内不超过 5%、1 s 内不超过 1%。",
+          "strength_en": "Prevents the 14.4 minutes of continuous transmission that a 24-hour average would allow.",
+          "strength_zh": "可避免 24 小时平均值所允许的连续 14.4 分钟发射。",
+          "limit_en": "Pozyx warns that restrictions in the proposed category could affect tracking systems that transmit continuously.",
+          "limit_zh": "Pozyx 提醒，拟设类别中的限制可能影响持续发射的定位系统。",
+          "refs": [
+            {
+              "label": "Qualcomm comments, 2026",
+              "entry": "2026-12-18_fcc-uwb-nprm-qualcomm-comments-duty-cycle-limits-keep-toy-ban",
+              "url": "https://www.fcc.gov/ecfs/document/26110085806/1"
+            },
+            {
+              "label": "CTIA comments, 2026",
+              "entry": "2026-12-21_fcc-uwb-nprm-ctia-comments-7-ghz-mobile-layered-duty-cycle-limits",
+              "url": "https://www.fcc.gov/ecfs/document/26110085847/1"
+            },
+            {
+              "label": "Pozyx overview, 2026",
+              "entry": "2026-12-15_pozyx-state-of-uwb-going-into-2027-regulation-spectrum-certification",
+              "url": "https://www.pozyx.io/newsroom/the-state-of-uwb"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-05-27",
+          "event_en": "The EU adopts Decision 2024/1467, covering higher-power indoor, fixed outdoor and triggered car access uses.",
+          "event_zh": "欧盟通过第 2024/1467 号决定，涵盖较高功率室内、固定室外和触发式车辆进入用途。",
+          "entry": null,
+          "url": "https://www.boe.es/doue/2024/1467/L00001-00011.pdf"
+        },
+        {
+          "date": "2025-08-01",
+          "event_en": "China's interim UWB rules take effect, with equipment defined within 7163-8812 MHz.",
+          "event_zh": "中国 UWB 设备无线电管理暂行规定施行，设备限定在 7163-8812 MHz 内。",
+          "entry": "2026-12-15_pozyx-state-of-uwb-going-into-2027-regulation-spectrum-certification",
+          "url": "https://www.pozyx.io/newsroom/the-state-of-uwb"
+        },
+        {
+          "date": "2026-09-30",
+          "event_en": "The FCC adopts its proposal to rewrite the US UWB rules.",
+          "event_zh": "FCC 通过修订美国 UWB 规则的提案。",
+          "entry": null,
+          "url": "https://www.firaconsortium.org/news/press-releases/2026/09/fira-consortium-welcomes-fcc-vote-to-modernize-uwb-rules"
+        },
+        {
+          "date": "2026-12-02",
+          "event_en": "First comments split: five industry groups ask for more indoor power, Qualcomm and CTIA for tighter duty cycles.",
+          "event_zh": "首轮意见出现分歧：五家产业组织要求提高室内功率，Qualcomm 和 CTIA 要求收紧占空比。",
+          "entry": "2026-12-18_fcc-uwb-nprm-joint-petitioners-comments-fixed-outdoor-indoor-power-ten-second-rule",
+          "url": "https://www.fcc.gov/ecfs/document/26110085809/1"
+        },
+        {
+          "date": "2026-12-28",
+          "event_en": "A reply filing says four of seven rule changes do not match the FCC's explanation.",
+          "event_zh": "一份答复意见称七项规则改动中有四项与 FCC 的说明不符。",
+          "entry": "2026-12-29_fcc-uwb-nprm-nativeclaim-reply-rule-text",
+          "url": "https://www.fcc.gov/ecfs/document/26110087567/1"
+        }
+      ],
+      "shipping_en": "Products ship under the existing rules. Channel 9 (7.7-8.3 GHz) is the channel that Pozyx, citing FiRa, describes as available worldwide, and the joint petitioners say it is mandatory in the FiRa, CCC and omlox specifications.",
+      "shipping_zh": "产品按现行规则上市。Pozyx 引用 FiRa 的说法，称 9 信道（7.7-8.3 GHz）是全球可用的信道；联合请愿方称该信道在 FiRa、CCC 和 omlox 规范中为必选。",
+      "shipping_refs": [
+        {
+          "label": "Pozyx overview, 2026",
+          "entry": "2026-12-15_pozyx-state-of-uwb-going-into-2027-regulation-spectrum-certification",
+          "url": "https://www.pozyx.io/newsroom/the-state-of-uwb"
+        },
+        {
+          "label": "Joint petitioners, 2026",
+          "entry": "2026-12-18_fcc-uwb-nprm-joint-petitioners-comments-fixed-outdoor-indoor-power-ten-second-rule",
+          "url": "https://www.fcc.gov/ecfs/document/26110085809/1"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured interference between UWB gates or locks and mobile networks near 7-8 GHz; the filings read use simulation or calculation.",
+          "zh": "没有 UWB 闸机或门锁与 7-8 GHz 附近移动网络之间干扰的实测；读到的意见书依据仿真或计算。"
+        },
+        {
+          "en": "No source shows how much duty cycle a busy station gate actually uses.",
+          "zh": "没有来源给出繁忙车站闸机实际占用的占空比。"
+        },
+        {
+          "en": "It is not settled whether Channel 9 stays free of mobile networks: the 2027 World Radiocommunication Conference will consider 7.75-8.4 GHz.",
+          "zh": "9 信道今后是否会被移动网络占用尚无定论：2027 年世界无线电通信大会将审议 7.75-8.4 GHz。"
+        }
+      ]
+    }
+  ]
+}

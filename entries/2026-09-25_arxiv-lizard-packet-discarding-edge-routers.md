@@ -9,7 +9,7 @@ title_zh: "Lizard：通过末端边缘路由器上的内容感知丢包实现带
 url: "https://arxiv.org/abs/2609.25817"
 source_quality: full
 topics: [video-analytics, edge-router, eBPF, bandwidth-adaptation, OpenWRT, packet-scheduling]
-topic_primary: home-edge-ai
+topic_primary: edge-ai-networking
 novelty_score: 3
 ---
 

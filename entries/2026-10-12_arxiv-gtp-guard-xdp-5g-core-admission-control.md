@@ -9,7 +9,7 @@ title_zh: "云原生 5G 核心网边缘的线速 GTP-U 接纳控制：面向 Kub
 url: "https://arxiv.org/abs/2610.02296"
 source_quality: full
 topics: [UPF, GTP-U, XDP, eBPF, Kubernetes, PFCP, N3-interface, DDoS-mitigation, 5G-core]
-topic_primary: mec
+topic_primary: cellular-security
 topics_secondary: [cellular-security, 5g-nr]
 novelty_score: 2
 ---

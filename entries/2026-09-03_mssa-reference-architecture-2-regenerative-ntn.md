@@ -9,7 +9,7 @@ title_zh: "移动卫星服务协会（MSSA）发布 2.0 版参考架构，面向
 url: "https://satnews.com/2026/09/02/mobile-satellite-services-association-releases-reference-architecture-2-0-for-regenerative-ntn-payloads/"
 source_quality: partial
 topics: [regenerative-payload, NTN, 3GPP-Release-17, 3GPP-Release-18, NB-IoT, 5G-NR, radio-unit-sharing, reference-architecture, MSSA, standards]
-topic_primary: leo-constellations
+topic_primary: sat-direct-device
 topics_secondary: [sat-iot, sat-direct-device]
 novelty_score: 2
 ---

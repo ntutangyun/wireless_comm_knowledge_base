@@ -9,7 +9,7 @@ title_zh: "LUMEN：多低轨卫星大规模 MIMO 网络中带不确定度估计�
 url: "https://arxiv.org/abs/2612.33994"
 source_quality: full
 topics: [LEO, positioning, massive-MIMO, AOD, deep-learning, NTN]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "assets/2026-12-25_arxiv-lumen-aod-positioning-multi-leo/cover.png"

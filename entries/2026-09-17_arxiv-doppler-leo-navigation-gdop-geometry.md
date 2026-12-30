@@ -9,7 +9,7 @@ title_zh: "基于低地球轨道卫星多普勒导航的几何分析"
 url: "https://arxiv.org/abs/2609.11296"
 source_quality: full
 topics: [Doppler-positioning, GDOP, LEO-navigation, GNSS-alternative]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: [ngso-regulation]
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.11296v1/figures/varalt_cz_scatter.png"

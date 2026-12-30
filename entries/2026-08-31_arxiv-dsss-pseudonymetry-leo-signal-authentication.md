@@ -9,7 +9,7 @@ url: "https://arxiv.org/abs/2608.27693"
 technology: satellite
 source_quality: full
 topics: [LEO-PNT, signals-of-opportunity, DSSS, watermarking, HMAC-SHA256, spoofing, authentication, Starlink, Sionna, MILCOM-2026]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: [sat-direct-device, starlink]
 novelty_score: 3
 ---

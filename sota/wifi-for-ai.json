@@ -1,0 +1,1557 @@
+{
+  "schema_version": 1,
+  "topic": "wifi-for-ai",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the 7 primary knowledge-base entries of this topic, summaries of its 20 secondary entries, 5 related entries filed under other topics, and about 15 outside sources (arXiv papers, project pages, vendor articles and trade press). Blind spots: several papers are by one university group (virtual reality) or are single-lab preprints; Wi-Fi 7 evidence for these workloads is mostly simulated; home traffic figures are vendor statements, and the OpenVault report was read only through press coverage. The Nokia traffic report page and the Meta Air Link help page could not be read. Splitting large models across devices, glasses, gateway compute and per-session traffic shape have their own pages in the edge AI domain and are only touched on here.",
+  "coverage_zh": "已读：本主题 7 条主要知识库条目、20 条次要条目的摘要、5 条归入其他主题的相关条目，以及约 15 个外部来源（arXiv 论文、项目页面、厂商文章与行业媒体）。盲区：多篇论文出自同一大学团队（虚拟现实方向）或为单一实验室的预印本；这些负载的 Wi-Fi 7 证据多为仿真；家庭流量数字均为厂商说法，OpenVault 报告仅经媒体报道读取。Nokia 流量报告页面与 Meta Air Link 帮助页面未能读取。多设备拆分大模型、眼镜、网关算力与单会话流量形态在边缘 AI 领域另有专页，此处仅略作涉及。",
+  "threads": [
+    {
+      "id": "gpu-one-wifi-hop-away",
+      "question_en": "If the GPU sits one Wi-Fi hop away and the program still runs on the client, how much of its local speed is left?",
+      "question_zh": "如果 GPU 在一跳 Wi-Fi 之外、程序仍在客户端运行，还能保留多少本地 GPU 速度？",
+      "summary_en": "In this design (GPU remoting), every graphics call crosses the link, so the round-trip count matters more than the data rate. WiCi reports about 33-36% of native token rate for Qwen-8B and 66-72% for Falcon-40B from a Raspberry Pi over Wi-Fi 6; Gleam reports about 53% added time for one image-generation task over Wi-Fi 6 against 19% over Ethernet. Both are author measurements on their own testbeds and were not found repeated by others. Sending a whole request to a remote server needs far fewer round trips and is covered under the compute-offloading topic of the edge AI domain.",
+      "summary_zh": "这种方式（GPU 远程调用）让每次图形处理器调用都要经过链路，因此往返次数比数据速率更关键。WiCi 报告：Raspberry Pi 经 Wi-Fi 6 运行 Qwen-8B 时约为本地 GPU token 速率的 33% 至 36%，Falcon-40B 为 66% 至 72%；Gleam 报告：一项图像生成任务经 Wi-Fi 6 增加约 53% 的时间，经以太网增加 19%。两者均为作者在自有测试床上的测量，未找到他人的复现。把整个请求发给远端服务器所需往返少得多，见边缘 AI 领域的计算卸载主题。",
+      "metrics": [
+        {
+          "id": "native_share_pct",
+          "label_en": "Speed as a share of the same GPU used locally",
+          "label_zh": "相对本地使用同一 GPU 的速度占比",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "added_time_pct",
+          "label_en": "Time added compared with local execution",
+          "label_zh": "相对本地执行增加的时间",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "latency_ratio",
+          "label_en": "Latency of on-robot inference divided by latency of edge-server inference including the Wi-Fi delay",
+          "label_zh": "机器人本机推理时延与边缘服务器推理时延（含 Wi-Fi 时延）之比",
+          "unit": "x",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "native_share_pct",
+          "value": 35.5,
+          "value_text": "0.326 to 0.355 of the server GPU token rate, over three datasets (upper end listed)",
+          "conditions_en": "Qwen-8B; Raspberry Pi 5 client on Wi-Fi 6 (Intel AX200), RTX 4090D server wired to the router, llama.cpp; tensors cached on the server",
+          "conditions_zh": "Qwen-8B；Raspberry Pi 5 客户端走 Wi-Fi 6（Intel AX200），RTX 4090D 服务器有线接入路由器，llama.cpp；张量缓存在服务器端",
+          "evidence": "testbed",
+          "who": "WiCi (Shen et al.)",
+          "date": "2026-08-25",
+          "entry": "2026-08-27_arxiv-wici-wireless-gpu-offload-llm",
+          "url": "https://arxiv.org/abs/2608.24204"
+        },
+        {
+          "metric": "native_share_pct",
+          "value": 71.6,
+          "value_text": "0.660 to 0.716 of the server GPU token rate, over three datasets (upper end listed)",
+          "conditions_en": "Falcon-40B, too large for the client alone; Raspberry Pi 5 client on Wi-Fi 6 (Intel AX200), RTX 4090D server wired to the router, llama.cpp; tensors cached on the server",
+          "conditions_zh": "Falcon-40B，客户端单独无法运行；Raspberry Pi 5 客户端走 Wi-Fi 6（Intel AX200），RTX 4090D 服务器有线接入路由器，llama.cpp；张量缓存在服务器端",
+          "evidence": "testbed",
+          "who": "WiCi (Shen et al.)",
+          "date": "2026-08-25",
+          "entry": "2026-08-27_arxiv-wici-wireless-gpu-offload-llm",
+          "url": "https://arxiv.org/abs/2608.24204"
+        },
+        {
+          "metric": "native_share_pct",
+          "value": 0.89,
+          "value_text": "0.0088 to 0.0089 of the server GPU token rate (upper end listed)",
+          "conditions_en": "Qwen-8B run on the Raspberry Pi 5 itself, no offload",
+          "conditions_zh": "Qwen-8B 在 Raspberry Pi 5 本机运行，不卸载",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Local reference, measured by the WiCi authors",
+          "date": "2026-08-25",
+          "entry": "2026-08-27_arxiv-wici-wireless-gpu-offload-llm",
+          "url": "https://arxiv.org/abs/2608.24204"
+        },
+        {
+          "metric": "native_share_pct",
+          "value": 28.5,
+          "value_text": "28.5% of native performance",
+          "conditions_en": "Image understanding with Qwen3-VL-8B; Raspberry Pi 5 client on Wi-Fi 6 (Intel AX200), RTX 4090D server wired to the router, llama.cpp; tensors cached on the server",
+          "conditions_zh": "Qwen3-VL-8B 图像理解；Raspberry Pi 5 客户端走 Wi-Fi 6（Intel AX200），RTX 4090D 服务器有线接入路由器，llama.cpp；张量缓存在服务器端",
+          "evidence": "testbed",
+          "who": "WiCi (Shen et al.)",
+          "date": "2026-08-25",
+          "entry": "2026-08-27_arxiv-wici-wireless-gpu-offload-llm",
+          "url": "https://arxiv.org/abs/2608.24204"
+        },
+        {
+          "metric": "native_share_pct",
+          "value": 79.6,
+          "value_text": "79.6% of native performance",
+          "conditions_en": "NVIDIA sample for training a convolutional network, large input layer; same WiCi testbed",
+          "conditions_zh": "NVIDIA 卷积网络训练示例，输入层较大；同一 WiCi 测试床",
+          "evidence": "testbed",
+          "who": "WiCi (Shen et al.)",
+          "date": "2026-08-25",
+          "entry": "2026-08-27_arxiv-wici-wireless-gpu-offload-llm",
+          "url": "https://arxiv.org/abs/2608.24204"
+        },
+        {
+          "metric": "added_time_pct",
+          "value": 53,
+          "value_text": "about 53% additional overhead, all optimisations on",
+          "conditions_en": "Stable Diffusion 3 task; desktop-class client (Intel i7-14700) on a Wi-Fi 6 router with upload up to 1,000 Mbps; server with one NVIDIA GPU",
+          "conditions_zh": "Stable Diffusion 3 任务；台式机级客户端（Intel i7-14700）接 Wi-Fi 6 路由器，上传最高 1,000 Mbps；服务器带一块 NVIDIA GPU",
+          "evidence": "testbed",
+          "who": "Gleam (Xu et al.)",
+          "date": "2026-07-25",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.23115"
+        },
+        {
+          "metric": "added_time_pct",
+          "value": 19,
+          "value_text": "about 19% additional overhead, all optimisations on",
+          "conditions_en": "Same Gleam task over Ethernet",
+          "conditions_zh": "同一 Gleam 任务，走以太网",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Ethernet reference, measured by the Gleam authors",
+          "date": "2026-07-25",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.23115"
+        },
+        {
+          "metric": "latency_ratio",
+          "value": 3,
+          "value_text": "up to about 3x lower latency than on-robot inference",
+          "conditions_en": "Four robot vision-language-action models; inference time measured on an RTX 6000 Pro or H100 edge server, with a Wi-Fi 7 network latency taken from an earlier paper's configuration added (no radio testbed is described), against a 70 W Jetson AGX Thor on the robot; whole request sent, not GPU remoting",
+          "conditions_zh": "四个机器人视觉-语言-动作模型；在 RTX 6000 Pro 或 H100 边缘服务器上实测推理时间，再加上取自早先论文配置的 Wi-Fi 7 网络时延（文中未描述射频测试床），对比机器人上 70 W 的 Jetson AGX Thor；发送整个请求，而非 GPU 远程调用",
+          "evidence": "simulated",
+          "who": "Robion (Adamopoulos et al.)",
+          "date": "2026-09-10",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.12075"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Forward GPU calls, then cut round trips",
+          "name_zh": "转发 GPU 调用并减少往返",
+          "idea_en": "The client library intercepts CUDA driver calls and sends them to the GPU host. Calls are batched, repeated call sequences are replayed from a stored trace, and model weights are cached on the host.",
+          "idea_zh": "客户端库截获 CUDA 驱动调用并发给 GPU 主机；调用成批发送，重复的调用序列按已存轨迹重放，模型权重缓存在主机上。",
+          "strength_en": "Applications run unchanged, and models too large for the client become usable.",
+          "strength_zh": "应用无需修改，客户端装不下的模型也能使用。",
+          "limit_en": "A run without optimisation makes roughly 20,000 calls, each costing at least one round trip; trace replay gave most of the gain in the WiCi ablation, batching alone under 1%.",
+          "limit_zh": "不做优化时一次运行约有 20,000 次调用，每次至少一个往返；WiCi 消融实验中轨迹重放贡献了大部分收益，单独批处理不足 1%。",
+          "refs": [
+            {
+              "label": "WiCi, 2026",
+              "entry": "2026-08-27_arxiv-wici-wireless-gpu-offload-llm",
+              "url": "https://arxiv.org/abs/2608.24204"
+            },
+            {
+              "label": "Gleam, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.23115"
+            }
+          ]
+        },
+        {
+          "name_en": "Asynchronous calls with a LAN-wide task scheduler",
+          "name_zh": "异步调用加局域网任务调度",
+          "idea_en": "Calls that need no answer are sent without waiting, and a scheduler pairs clients with GPU hosts by link state and GPU load.",
+          "idea_zh": "不需要返回值的调用无需等待即发出；调度器按链路状态和 GPU 负载为客户端匹配 GPU 主机。",
+          "strength_en": "The authors report up to 1.79 times higher system throughput with several clients and hosts.",
+          "strength_zh": "作者报告多客户端、多主机时系统吞吐最高提升到 1.79 倍。",
+          "limit_en": "Clients were emulated on one machine, so contention between separate Wi-Fi stations was not exercised.",
+          "limit_zh": "客户端由一台机器模拟，没有考察多个独立 Wi-Fi 站点之间的竞争。",
+          "refs": [
+            {
+              "label": "Gleam, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.23115"
+            }
+          ]
+        },
+        {
+          "name_en": "Send the whole request",
+          "name_zh": "发送整个请求",
+          "idea_en": "The model runs entirely on the server; only the input and the answer cross the Wi-Fi link.",
+          "idea_zh": "模型完全在服务器上运行，只有输入和结果经过 Wi-Fi。",
+          "strength_en": "One round trip per request; in the Robion comparison, which adds an assumed Wi-Fi 7 delay to measured server time, robot models finished sooner than on an embedded GPU.",
+          "strength_zh": "每个请求只需一次往返；Robion 的对比在实测服务器时间上加了假定的 Wi-Fi 7 时延，其中机器人模型完成得比嵌入式 GPU 更快。",
+          "limit_en": "The application must be split into client and server, and the server sees the input.",
+          "limit_zh": "应用须拆成客户端和服务器端，且服务器可见输入内容。",
+          "refs": [
+            {
+              "label": "Robion, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2609.12075"
+            },
+            {
+              "label": "LeRobot remote inference",
+              "entry": null,
+              "url": "https://huggingface.co/docs/lerobot/main/en/remote_inference"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-01",
+          "event_en": "A model of GPU remoting derives that 5-20 microseconds of network latency keeps overhead under 5% for most inference applications tested, far below a Wi-Fi round trip.",
+          "event_zh": "一项 GPU 远程调用建模得出：网络时延在 5 至 20 微秒时，多数被测推理应用的开销低于 5%；这远小于 Wi-Fi 往返时延。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.13354"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "Gleam measures CUDA call forwarding over both Wi-Fi 6 and Ethernet with weight caching and asynchronous calls.",
+          "event_zh": "Gleam 采用权重缓存与异步调用，在 Wi-Fi 6 和以太网上测量 CUDA 调用转发。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.23115"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "WiCi reports LLM inference from a Raspberry Pi on a GPU beside the router, using trace replay to hide round trips.",
+          "event_zh": "WiCi 报告 Raspberry Pi 使用路由器旁的 GPU 做 LLM 推理，并以轨迹重放掩盖往返时延。",
+          "entry": "2026-08-27_arxiv-wici-wireless-gpu-offload-llm",
+          "url": "https://arxiv.org/abs/2608.24204"
+        }
+      ],
+      "shipping_en": "Open-source GPU-over-network bridges exist: SCUDA, whose page now carries the name Lupine, forwards CUDA driver calls over TCP, but gives no latency figures and does not mention Wi-Fi results. Hugging Face LeRobot ships whole-request remote inference for robots on a trusted LAN. No router sold with a GPU for this purpose was found.",
+      "shipping_zh": "已有开源的网络 GPU 桥接工具：SCUDA（其页面现名 Lupine）经 TCP 转发 CUDA 驱动调用，但未给出时延数字，也未提及 Wi-Fi 结果。Hugging Face LeRobot 提供面向可信局域网、发送整个请求的机器人远程推理。未找到为此用途内置 GPU 的在售路由器。",
+      "shipping_refs": [
+        {
+          "label": "SCUDA / Lupine",
+          "entry": null,
+          "url": "https://github.com/kevmo314/scuda"
+        },
+        {
+          "label": "LeRobot remote inference",
+          "entry": null,
+          "url": "https://huggingface.co/docs/lerobot/main/en/remote_inference"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Both remoting papers run on Wi-Fi 6 and describe no use of 802.11 low-latency mechanisms; no result for call-heavy traffic over Wi-Fi 7 multi-link operation was found.",
+          "zh": "两篇远程调用论文都在 Wi-Fi 6 上运行，且未提及使用任何 802.11 低时延机制；未找到高频调用流量在 Wi-Fi 7 多链路操作上的结果。"
+        },
+        {
+          "en": "No result was found with a neighbouring busy network on the same channel; WiCi varies signal strength only (-47 and -58 dBm).",
+          "zh": "未找到同信道有繁忙邻居网络时的结果；WiCi 只改变了信号强度（-47 与 -58 dBm）。"
+        },
+        {
+          "en": "Client battery energy of GPU remoting over Wi-Fi is not reported in either paper.",
+          "zh": "两篇论文均未报告经 Wi-Fi 远程调用 GPU 时客户端的电池能耗。"
+        }
+      ]
+    },
+    {
+      "id": "shared-ap-contention",
+      "question_en": "What happens to AI traffic when several devices, or one bulk upload, share the same access point?",
+      "question_zh": "多台设备或一个大流量上传共用同一个 AP 时，AI 流量会怎样？",
+      "summary_en": "On a measured campus Wi-Fi link, one competing bulk upload raised the median round trip from 7 ms to 386 ms. On a controlled Wi-Fi 6 access point (AP) with centralised scheduling, clients sending 50 Mbps each raised an idle client's mean ping to about 25 ms. Schedulers at the AP that serve interaction first or pace uploads cut the tail sharply in the one testbed comparison found (360 ms to 32-40 ms at the 95th percentile), and simulations show that upload timing and task placement need to account for contention.",
+      "summary_zh": "在一条实测的校园 Wi-Fi 链路上，一个竞争的大流量上传使往返时延中位数从 7 ms 升至 386 ms。在采用集中调度的受控 Wi-Fi 6 AP 上，各客户端以 50 Mbps 发送时，空闲客户端的平均 ping 时延升至约 25 ms。在找到的唯一一项测试床对比中，AP 侧优先服务交互流量或控制上传节奏的调度器使第 95 百分位时延从 360 ms 降至 32 至 40 ms；仿真则表明，上传时机和任务放置都需要考虑信道竞争。",
+      "metrics": [
+        {
+          "id": "rtt_ms",
+          "label_en": "Round-trip time seen by a light flow",
+          "label_zh": "轻载流的往返时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "interaction_p95_ms",
+          "label_en": "95th-percentile latency of agent interaction traffic",
+          "label_zh": "智能体交互流量的第 95 百分位时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "upload_p99_ms",
+          "label_en": "99th-percentile upload delay",
+          "label_zh": "第 99 百分位上传时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "rate_kept_pct",
+          "label_en": "Token rate kept when a second client joins",
+          "label_zh": "第二个客户端加入后保留的 token 速率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "regret_pct",
+          "label_en": "Extra completion time from choosing a scheduler without modelling contention",
+          "label_zh": "不考虑竞争而选择调度器所增加的完成时间",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "rtt_ms",
+          "value": 386.05,
+          "value_text": "median 386.05 ms (99th percentile 503.53 ms)",
+          "conditions_en": "Laptop on a production campus Wi-Fi network, small UDP probes, with a competing bulk upload",
+          "conditions_zh": "笔记本接入在用的校园 Wi-Fi，小包 UDP 探测，同时有竞争的大流量上传",
+          "evidence": "testbed",
+          "who": "BabelFish (Li Chen)",
+          "date": "2026-12-18",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 7.05,
+          "value_text": "median 7.05 ms (99th percentile 20.61 ms)",
+          "conditions_en": "Same laptop and network without added load",
+          "conditions_zh": "同一笔记本与网络，无附加负载",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Unloaded reference, measured by the BabelFish author",
+          "date": "2026-12-18",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 25,
+          "value_text": "\"close to 25 ms\" mean, up to 50 ms standard deviation",
+          "conditions_en": "Ping of an idle client; Wi-Fi 6 AP (Netgear WAX602) with OFDMA and centralised scheduling, no neighbouring interference; other clients each replay 50 Mbps of robot uplink traffic; highest load tested",
+          "conditions_zh": "空闲客户端的 ping；Wi-Fi 6 AP（Netgear WAX602），启用 OFDMA 与集中调度，无邻近干扰；其他客户端各回放 50 Mbps 机器人上行流量；为所测最高负载",
+          "evidence": "testbed",
+          "who": "Pohland et al. (UC Berkeley, Microsoft)",
+          "date": "2026-03-18",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.18284"
+        },
+        {
+          "metric": "interaction_p95_ms",
+          "value": 32,
+          "value_text": "32 ms at the 95th percentile",
+          "conditions_en": "Demurrage scheduler; ten mixed agents on one 802.11ac AP, 40 MHz, office-hours interference, cloud learner",
+          "conditions_zh": "Demurrage 调度器；一个 802.11ac AP 下十个混合智能体，40 MHz，办公时段干扰，学习器在云端",
+          "evidence": "testbed",
+          "who": "Demurrage (Wu, Ding, Huang)",
+          "date": "2026-11-30",
+          "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+          "url": "https://arxiv.org/abs/2612.00500"
+        },
+        {
+          "metric": "interaction_p95_ms",
+          "value": 360,
+          "value_text": "360 ms at the 95th percentile",
+          "conditions_en": "Same testbed with default first-in first-out queues and standard channel access",
+          "conditions_zh": "同一测试床，默认先进先出队列与标准信道接入",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Wi-Fi default, measured by the Demurrage authors",
+          "date": "2026-11-30",
+          "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+          "url": "https://arxiv.org/abs/2612.00500"
+        },
+        {
+          "metric": "interaction_p95_ms",
+          "value": 40,
+          "value_text": "40 ms at the 95th percentile",
+          "conditions_en": "Same testbed, strict priority for interaction traffic",
+          "conditions_zh": "同一测试床，交互流量严格优先",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Interaction-first rule, measured by the Demurrage authors",
+          "date": "2026-11-30",
+          "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+          "url": "https://arxiv.org/abs/2612.00500"
+        },
+        {
+          "metric": "upload_p99_ms",
+          "value": 57,
+          "value_text": "about 57 ms",
+          "conditions_en": "Eight robots with 300 KB camera uploads to one edge GPU; one 802.11ax AP, 80 MHz; scheduler assumes a fixed network delay",
+          "conditions_zh": "八个机器人向一块边缘 GPU 上传 300 KB 图像；一个 802.11ax AP，80 MHz；调度器假定网络时延固定",
+          "evidence": "simulated",
+          "who": "Aun et al.",
+          "date": "2026-12-02",
+          "entry": "2026-12-04_arxiv-channel-aware-upload-scheduling-robot-fleets-shared-wifi-edge-gpu",
+          "url": "https://arxiv.org/abs/2612.03963"
+        },
+        {
+          "metric": "upload_p99_ms",
+          "value": 7.6,
+          "value_text": "7.6 ms",
+          "conditions_en": "One isolated upload in the same simulation",
+          "conditions_zh": "同一仿真中的单独一次上传",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Isolated-upload reference by the same authors",
+          "date": "2026-12-02",
+          "entry": "2026-12-04_arxiv-channel-aware-upload-scheduling-robot-fleets-shared-wifi-edge-gpu",
+          "url": "https://arxiv.org/abs/2612.03963"
+        },
+        {
+          "metric": "rate_kept_pct",
+          "value": 54,
+          "value_text": "about 65 to about 35 tokens/s (54% kept, derived)",
+          "conditions_en": "WiCi GPU remoting over Wi-Fi 6: a 0.6B model client when a second client starts a 40B model on the same link and GPU",
+          "conditions_zh": "WiCi 经 Wi-Fi 6 远程调用 GPU：运行 0.6B 模型的客户端，在第二个客户端于同一链路和 GPU 上启动 40B 模型之后",
+          "evidence": "testbed",
+          "who": "WiCi (Shen et al.)",
+          "date": "2026-08-25",
+          "entry": "2026-08-27_arxiv-wici-wireless-gpu-offload-llm",
+          "url": "https://arxiv.org/abs/2608.24204"
+        },
+        {
+          "metric": "regret_pct",
+          "value": 52.3,
+          "value_text": "52.3% at most; mean 5.6%; scheduler choice changed in 6 of 18 scenarios",
+          "conditions_en": "Task graphs of 5 to 20 tasks with 10 MB transfers on small 802.11ax grids; scheduler picked while ignoring concurrent traffic, then run with it. Version 2 of the paper; version 1 gave 27.8% of scenarios",
+          "conditions_zh": "5 至 20 个任务的任务图，每条边传 10 MB，小型 802.11ax 网格；忽略并发流量选出调度器，再在有并发流量时运行。数字取自论文第 2 版；第 1 版为 27.8% 的场景",
+          "evidence": "simulated",
+          "who": "ncsim (Krishnamachari et al.)",
+          "date": "2026-09-06",
+          "entry": "2026-05-12_arxiv-ncsim-edge-wifi-interference",
+          "url": "https://arxiv.org/abs/2605.01094"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Serve interaction first and cut bulk data into chunks",
+          "name_zh": "交互优先，大块数据切分",
+          "idea_en": "The AP host sends short interactive items ahead of model updates and logs, which move in bounded pieces.",
+          "idea_zh": "AP 主机先发送短小的交互数据，模型更新和日志则切成有限大小的块传输。",
+          "strength_en": "Simple; reached 38-40 ms at the 95th percentile in the ten-agent testbed.",
+          "strength_zh": "简单；在十智能体测试床上第 95 百分位为 38 至 40 ms。",
+          "limit_en": "Strict priority alone delayed policy blocks: on-board robot agents learned more slowly than with default queues.",
+          "limit_zh": "仅用严格优先会拖延策略数据块：板载机器人智能体的学习比默认队列还慢。",
+          "refs": [
+            {
+              "label": "Demurrage comparison, 2026",
+              "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+              "url": "https://arxiv.org/abs/2612.00500"
+            }
+          ]
+        },
+        {
+          "name_en": "Stagger uploads and choose the batch size per model",
+          "name_zh": "错开上传并按模型选择批大小",
+          "idea_en": "Robots capture and upload in separate time slots, and the GPU batch size is chosen per model to maximise executable actions per GPU second.",
+          "idea_zh": "各机器人在不同时隙采集并上传，GPU 批大小按模型选择，使每 GPU 秒可执行的动作数最大。",
+          "strength_en": "In simulation, no action starvation for eight robots.",
+          "strength_zh": "仿真中八个机器人未出现动作饥饿。",
+          "limit_en": "No over-the-air test; fixed positions and good links; other schedulers did better in some settings.",
+          "limit_zh": "没有空口测试；位置固定、链路良好；部分设置下其他调度器更好。",
+          "refs": [
+            {
+              "label": "Aun et al., 2026",
+              "entry": "2026-12-04_arxiv-channel-aware-upload-scheduling-robot-fleets-shared-wifi-edge-gpu",
+              "url": "https://arxiv.org/abs/2612.03963"
+            }
+          ]
+        },
+        {
+          "name_en": "Model contention when placing tasks",
+          "name_zh": "放置任务时纳入竞争模型",
+          "idea_en": "A light simulator adds 802.11 channel sharing and hidden interference to task-graph scheduling studies.",
+          "idea_zh": "轻量仿真器在任务图调度研究中加入 802.11 信道共享与隐藏干扰。",
+          "strength_en": "Shows when a schedule chosen on an ideal network is the wrong choice.",
+          "strength_zh": "可看出在理想网络上选出的调度何时是错误选择。",
+          "limit_en": "Analytical model checked against ns-3, not against hardware; median regret was zero.",
+          "limit_zh": "解析模型只与 ns-3 对照，未与硬件对照；遗憾值中位数为零。",
+          "refs": [
+            {
+              "label": "ncsim, 2026",
+              "entry": "2026-05-12_arxiv-ncsim-edge-wifi-interference",
+              "url": "https://arxiv.org/abs/2605.01094"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-03",
+          "event_en": "A measurement study by UC Berkeley and Microsoft authors shows ping growth on a Wi-Fi 6 AP as robot traffic is added, and a drop in task accuracy with added latency.",
+          "event_zh": "UC Berkeley 与微软作者的一项测量研究显示，加入机器人流量后 Wi-Fi 6 AP 上的 ping 时延上升，且附加时延会降低任务准确率。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.18284"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "ncsim adds an 802.11 contention model to task-graph scheduling; its September revision updates the headline numbers.",
+          "event_zh": "ncsim 把 802.11 竞争模型加入任务图调度；9 月的修订版更新了主要数字。",
+          "entry": "2026-05-12_arxiv-ncsim-edge-wifi-interference",
+          "url": "https://arxiv.org/abs/2605.01094"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Demurrage compares 12 schedulers with its own on a ten-agent 802.11ac testbed.",
+          "event_zh": "Demurrage 在十智能体 802.11ac 测试床上与 12 种调度方法对比。",
+          "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+          "url": "https://arxiv.org/abs/2612.00500"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A simulation ties GPU batching to colliding uploads on Wi-Fi.",
+          "event_zh": "一项仿真指出 GPU 批处理会导致 Wi-Fi 上传相互碰撞。",
+          "entry": "2026-12-04_arxiv-channel-aware-upload-scheduling-robot-fleets-shared-wifi-edge-gpu",
+          "url": "https://arxiv.org/abs/2612.03963"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A campus Wi-Fi trace quantifies the delay a bulk upload adds to a light flow.",
+          "event_zh": "一组校园 Wi-Fi 轨迹量化了大流量上传给轻载流增加的时延。",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        }
+      ],
+      "shipping_en": "No shipping AP feature that recognises AI sessions and publishes a measured latency result was found. Qualcomm presents uplink gains and steadier latency as the Wi-Fi 8 benefit for AI services, without measurements. The schedulers listed here are research code; Demurrage works above 802.11ac with an agent on every client.",
+      "shipping_zh": "未找到能识别 AI 会话并公布实测时延的 AP 商用功能。Qualcomm 把上行改进和更稳定的时延作为 Wi-Fi 8 对 AI 服务的价值，但没有给出测量。这里所列调度器均为研究代码；Demurrage 在 802.11ac 之上实现，每个客户端都要运行代理程序。",
+      "shipping_refs": [
+        {
+          "label": "Qualcomm at Wi-Fi World Congress, 2026",
+          "entry": "2026-05-24_qualcomm-wwc-ai-traffic-architecture-rethink",
+          "url": "https://wifinowglobal.com/news-blog/qualcomm-wwc-surge-in-ai-traffic-services-drives-need-for-a-connectivity-architecture-rethink-says-ganesh-swaminathan/"
+        },
+        {
+          "label": "Demurrage, 2026",
+          "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+          "url": "https://arxiv.org/abs/2612.00500"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of LLM, agent or robot-offload traffic with more than one AP on overlapping channels was found; the only neighbouring-AP test on this page is for XR streaming.",
+          "zh": "未找到多个 AP 信道重叠时 LLM、智能体或机器人卸载流量的测量；本页唯一的邻居 AP 测试针对的是 XR 串流。"
+        },
+        {
+          "en": "Demurrage is not implemented with trigger-based uplink (802.11ax) or restricted target wake time (802.11be); its authors describe both only as possible.",
+          "zh": "Demurrage 未结合 802.11ax 触发式上行或 802.11be 受限目标唤醒时间实现；作者仅称其可行。"
+        },
+        {
+          "en": "The staggered-upload result has no test with moving robots, fading or real radios.",
+          "zh": "错峰上传的结果没有在移动机器人、衰落信道或真实射频上测试。"
+        },
+        {
+          "en": "No test was found that mixes LLM sessions with ordinary home traffic such as video streaming and reports both sides.",
+          "zh": "未找到把 LLM 会话与视频等普通家庭流量混跑并同时报告两方结果的测试。"
+        }
+      ]
+    },
+    {
+      "id": "one-to-many-delivery",
+      "question_en": "When one device must send the same data to several helpers over Wi-Fi, is broadcast fast enough for AI workloads?",
+      "question_zh": "一台设备要经 Wi-Fi 把同样的数据发给多台协作设备时，广播对 AI 负载够快吗？",
+      "summary_en": "Not on the hardware tested. Splitting a mixture-of-experts (MoE) model sends each embedding to several workers, which suits broadcast, but a Chinese University of Hong Kong team measured a 12.5-fold penalty against wired on a Wi-Fi 7 router because broadcast frames went out at a basic rate of 54 Mbps or less. Their simulation puts the most efficient broadcast rate at 1.7 to 3.5 Gbps within 5 m. An older 802.11a testbed shows that adapting the multicast rate to receiver feedback works for video with more than 150 receivers; no such test for AI traffic was found.",
+      "summary_zh": "就所测硬件而言不够。拆分混合专家（MoE）模型时，每个嵌入向量要发给多个工作节点，本适合广播；但香港中文大学团队在 Wi-Fi 7 路由器上测得比有线慢 12.5 倍，因为广播帧以 54 Mbps 或更低的基础速率发送。其仿真显示，5 m 以内效率最高的广播速率为 1.7 至 3.5 Gbps。较早的 802.11a 测试床表明，按接收端反馈调整组播速率可支持 150 多个接收端的视频；未找到针对 AI 流量的同类测试。",
+      "metrics": [
+        {
+          "id": "slowdown_x",
+          "label_en": "Expert-layer time relative to the same method on a wired network",
+          "label_zh": "专家层耗时相对同一方法在有线网络上的倍数",
+          "unit": "x",
+          "better": "lower"
+        },
+        {
+          "id": "best_rate_mbps",
+          "label_en": "Broadcast rate with the shortest expert-layer time",
+          "label_zh": "专家层耗时最短时的广播速率",
+          "unit": "Mbps",
+          "better": "neutral"
+        },
+        {
+          "id": "group_tput_mbps",
+          "label_en": "Multicast throughput to the group",
+          "label_zh": "对整组的组播吞吐",
+          "unit": "Mbps",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "slowdown_x",
+          "value": 12.5,
+          "value_text": "12.5x penalty compared with wired",
+          "conditions_en": "UDP broadcast with retransmission; split MoE model, workers about 1 m from an ASUS RT-BE96U Wi-Fi 7 router, 6 GHz, 320 MHz, two-stream clients",
+          "conditions_zh": "带重传的 UDP 广播；拆分 MoE 模型，工作节点距 ASUS RT-BE96U Wi-Fi 7 路由器约 1 m，6 GHz，320 MHz，客户端双空间流",
+          "evidence": "testbed",
+          "who": "Wang et al. (CUHK)",
+          "date": "2026-08-03",
+          "entry": "2026-08-04_arxiv-wifi-broadcast-rate-edge-llm",
+          "url": "https://arxiv.org/abs/2608.02341"
+        },
+        {
+          "metric": "slowdown_x",
+          "value": 100,
+          "value_text": "expert-layer time rises to 100x the wired setup",
+          "conditions_en": "NCCL, the usual GPU cluster library, on the same Wi-Fi 7 setup",
+          "conditions_zh": "常用 GPU 集群通信库 NCCL，同一 Wi-Fi 7 环境",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "NCCL baseline, measured by the same authors",
+          "date": "2026-08-03",
+          "entry": "2026-08-04_arxiv-wifi-broadcast-rate-edge-llm",
+          "url": "https://arxiv.org/abs/2608.02341"
+        },
+        {
+          "metric": "best_rate_mbps",
+          "value": 3459,
+          "value_text": "MCS 8, 3,459 Mbps (64 times 54 Mbps)",
+          "conditions_en": "ns-3 simulation, 1 m",
+          "conditions_zh": "ns-3 仿真，1 m",
+          "evidence": "simulated",
+          "who": "Wang et al. (CUHK)",
+          "date": "2026-08-03",
+          "entry": "2026-08-04_arxiv-wifi-broadcast-rate-edge-llm",
+          "url": "https://arxiv.org/abs/2608.02341"
+        },
+        {
+          "metric": "best_rate_mbps",
+          "value": 2306,
+          "value_text": "MCS 5, 2,306 Mbps (43 times 54 Mbps)",
+          "conditions_en": "ns-3 simulation, 2 m",
+          "conditions_zh": "ns-3 仿真，2 m",
+          "evidence": "simulated",
+          "who": "Wang et al. (CUHK)",
+          "date": "2026-08-03",
+          "entry": "2026-08-04_arxiv-wifi-broadcast-rate-edge-llm",
+          "url": "https://arxiv.org/abs/2608.02341"
+        },
+        {
+          "metric": "best_rate_mbps",
+          "value": 1729,
+          "value_text": "MCS 4, 1,729 Mbps (32 times 54 Mbps)",
+          "conditions_en": "ns-3 simulation, 5 m",
+          "conditions_zh": "ns-3 仿真，5 m",
+          "evidence": "simulated",
+          "who": "Wang et al. (CUHK)",
+          "date": "2026-08-03",
+          "entry": "2026-08-04_arxiv-wifi-broadcast-rate-edge-llm",
+          "url": "https://arxiv.org/abs/2608.02341"
+        },
+        {
+          "metric": "group_tput_mbps",
+          "value": 20,
+          "value_text": "around 20 Mbps, goodput 17 Mbps after 15% error-correction overhead",
+          "conditions_en": "MuDRA rate adaptation; more than 150 receivers on the ORBIT testbed, AP sending with 802.11a; video, not AI traffic",
+          "conditions_zh": "MuDRA 速率自适应；ORBIT 测试床上 150 多个接收端，AP 以 802.11a 发送；视频而非 AI 流量",
+          "evidence": "testbed",
+          "who": "MuDRA (Gupta et al.)",
+          "date": "2016-01-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1601.06425"
+        },
+        {
+          "metric": "group_tput_mbps",
+          "value": 9,
+          "value_text": "close to 9 Mbps",
+          "conditions_en": "Pseudo-multicast on the same ORBIT testbed",
+          "conditions_zh": "同一 ORBIT 测试床上的伪组播",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Pseudo-multicast baseline, measured by the MuDRA authors",
+          "date": "2016-01-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1601.06425"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Repeated unicast",
+          "name_zh": "逐个单播",
+          "idea_en": "The sender transmits the same data once per receiver, at each receiver's own rate, as TCP and NCCL do.",
+          "idea_zh": "发送端按各接收端自身速率逐个发送相同数据，TCP 与 NCCL 即如此。",
+          "strength_en": "Uses full Wi-Fi data rates and acknowledgements; works on any device.",
+          "strength_zh": "可用满 Wi-Fi 数据速率并有确认；任何设备都支持。",
+          "limit_en": "Airtime grows with the number of receivers.",
+          "limit_zh": "占用的空口时间随接收端数量增长。",
+          "refs": [
+            {
+              "label": "Wang et al., 2026",
+              "entry": "2026-08-04_arxiv-wifi-broadcast-rate-edge-llm",
+              "url": "https://arxiv.org/abs/2608.02341"
+            }
+          ]
+        },
+        {
+          "name_en": "UDP broadcast with timeout-based repair",
+          "name_zh": "UDP 广播加超时修复",
+          "idea_en": "One transmission reaches all workers; a missing reply within the expected compute time triggers a resend.",
+          "idea_zh": "一次发送到达所有工作节点；若在预期计算时间内未收到回复则重发。",
+          "strength_en": "A 1.4x speedup over NCCL and TCP on the authors' wired eight-node cluster.",
+          "strength_zh": "在作者的有线八节点集群上，相对 NCCL 和 TCP 的加速比为 1.4 倍。",
+          "limit_en": "On Wi-Fi the low basic rate removes the gain.",
+          "limit_zh": "在 Wi-Fi 上，低基础速率使收益消失。",
+          "refs": [
+            {
+              "label": "Wang et al., 2026",
+              "entry": "2026-08-04_arxiv-wifi-broadcast-rate-edge-llm",
+              "url": "https://arxiv.org/abs/2608.02341"
+            }
+          ]
+        },
+        {
+          "name_en": "Broadcast at a data rate chosen for the group",
+          "name_zh": "按组选择广播数据速率",
+          "idea_en": "Keep slow broadcast for control frames and add a fast mode whose rate follows the group's channel state or feedback.",
+          "idea_zh": "控制帧仍用低速广播，另设快速模式，速率随组内信道状态或反馈调整。",
+          "strength_en": "Simulated optimum is 32 to 64 times the 54 Mbps limit; feedback-based control has run on a large testbed for video.",
+          "strength_zh": "仿真最优速率为 54 Mbps 限值的 32 至 64 倍；基于反馈的控制已在大型测试床上用于视频。",
+          "limit_en": "The fast mode for AI is a proposal; the paper describes the limit as enforced in firmware.",
+          "limit_zh": "面向 AI 的快速模式仅为提议；论文称该限制由固件强制执行。",
+          "refs": [
+            {
+              "label": "Wang et al., 2026",
+              "entry": "2026-08-04_arxiv-wifi-broadcast-rate-edge-llm",
+              "url": "https://arxiv.org/abs/2608.02341"
+            },
+            {
+              "label": "MuDRA, 2016",
+              "entry": null,
+              "url": "https://arxiv.org/abs/1601.06425"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2016-01",
+          "event_en": "MuDRA adapts the Wi-Fi multicast rate for more than 150 receivers from the feedback of a few.",
+          "event_zh": "MuDRA 依据少数节点的反馈，为 150 多个接收端调整 Wi-Fi 组播速率。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1601.06425"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "The low broadcast rate is measured as a bottleneck for a split MoE model on a Wi-Fi 7 router.",
+          "event_zh": "在 Wi-Fi 7 路由器上测得低广播速率是拆分 MoE 模型的瓶颈。",
+          "entry": "2026-08-04_arxiv-wifi-broadcast-rate-edge-llm",
+          "url": "https://arxiv.org/abs/2608.02341"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Demurrage lists policy pushes to agents as a separate traffic class on a shared AP and delays them until worth their airtime.",
+          "event_zh": "Demurrage 把向智能体下发策略作为共享 AP 上的独立流量类别，并推迟到值得占用空口时间时再发。",
+          "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+          "url": "https://arxiv.org/abs/2612.00500"
+        }
+      ],
+      "shipping_en": "No product or open-source release was found that offers high-rate Wi-Fi broadcast for AI traffic. Home clusters described under the distributed-inference topic use ordinary one-to-one connections.",
+      "shipping_zh": "未找到为 AI 流量提供高速 Wi-Fi 广播的产品或开源版本。分布式推理主题中的家庭集群使用普通的一对一连接。",
+      "shipping_refs": [
+        {
+          "label": "Wang et al., 2026",
+          "entry": "2026-08-04_arxiv-wifi-broadcast-rate-edge-llm",
+          "url": "https://arxiv.org/abs/2608.02341"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No over-the-air measurement of a split model with broadcast at a raised rate; the 1.7 to 3.5 Gbps figures are simulated.",
+          "zh": "没有在提高广播速率后对拆分模型的空口测量；1.7 至 3.5 Gbps 均为仿真值。"
+        },
+        {
+          "en": "Workers were about 1 m from the router; no result at room or house distance on real hardware.",
+          "zh": "工作节点距路由器约 1 m；没有真实硬件在房间或整屋距离上的结果。"
+        },
+        {
+          "en": "Only one router and one client card were tested, so it is not known how other chipsets set the broadcast rate.",
+          "zh": "只测试了一款路由器和一款网卡，其他芯片如何设置广播速率尚不清楚。"
+        }
+      ]
+    },
+    {
+      "id": "xr-streaming",
+      "question_en": "How many remotely rendered virtual-reality headsets can one Wi-Fi network carry, and what keeps the delay down?",
+      "question_zh": "一个 Wi-Fi 网络能承载多少台远程渲染的 VR 头显，靠什么压低时延？",
+      "summary_en": "The largest real-headset test found has three headsets at up to 100 Mbps each on Wi-Fi 6. Simulations give two to four such users on one 80 MHz link and six to nine with two links under Wi-Fi 7 multi-link operation (MLO), depending on the delay and loss limits each paper sets. In two-headset testbeds, a fixed bitrate near capacity or from a weak position pushed the frame round trip to 50-97 ms, while controllers that adapt the bitrate stayed at about 11-17 ms.",
+      "summary_zh": "找到的最大规模真实头显测试为 Wi-Fi 6 上三台头显、每台最高 100 Mbps。仿真结果为：一条 80 MHz 链路可支持两至四个此类用户，采用 Wi-Fi 7 多链路操作（MLO）的两条链路可支持六至九个，具体取决于各论文设定的时延与丢失限值。在双头显测试床上，接近容量或位于弱信号处的固定码率使视频帧往返时延升至 50 至 97 ms，而自适应码率控制器保持在约 11 至 17 ms。",
+      "metrics": [
+        {
+          "id": "headsets",
+          "label_en": "Headsets served within the source's own limits",
+          "label_zh": "在来源自定限值内支持的头显数",
+          "unit": "headsets",
+          "better": "higher"
+        },
+        {
+          "id": "frame_rtt_ms",
+          "label_en": "Mean video-frame round-trip time",
+          "label_zh": "视频帧平均往返时延",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "headsets",
+          "value": 3,
+          "value_text": "three headsets at up to 100 Mbps each",
+          "conditions_en": "ALVR streaming over Wi-Fi 6, with uplink OFDMA off; with it on, tracking data arrived late",
+          "conditions_zh": "ALVR 经 Wi-Fi 6 串流，关闭上行 OFDMA；开启时跟踪数据不能及时到达",
+          "evidence": "testbed",
+          "who": "Earlier UPF study, as summarised in Casasnovas et al.",
+          "date": "2024-02-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2402.00540"
+        },
+        {
+          "metric": "headsets",
+          "value": 3,
+          "value_text": "frame loss stays below 1% up to 3 users; the authors put the limit for marginal quality at 4 users, where frame loss passes 1% and the channel saturates",
+          "conditions_en": "100 Mbps constant bitrate each, 60 or 90 frames/s, one AP, 5 GHz, 80 MHz, 1.5 m; real video fed into a Wi-Fi simulator",
+          "conditions_zh": "每用户 100 Mbps 固定码率，60 或 90 帧/秒，单 AP，5 GHz，80 MHz，1.5 m；真实视频输入 Wi-Fi 仿真器",
+          "evidence": "simulated",
+          "who": "Maura, Wilhelmi, Bellalta",
+          "date": "2026-01-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.16950"
+        },
+        {
+          "metric": "headsets",
+          "value": 6,
+          "value_text": "six users",
+          "conditions_en": "Wi-Fi 7 MLO with two 80 MHz links, 100 Mbps and 90 frames/s each, all at 1024-QAM 5/6; Wi-Fi Alliance delay limits",
+          "conditions_zh": "Wi-Fi 7 MLO，两条 80 MHz 链路，每用户 100 Mbps、90 帧/秒，均为 1024-QAM 5/6；采用 Wi-Fi Alliance 时延限值",
+          "evidence": "simulated",
+          "who": "Carrascosa-Zamacois et al.",
+          "date": "2024-07-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.05802"
+        },
+        {
+          "metric": "headsets",
+          "value": 2,
+          "value_text": "two users, limited by the uplink",
+          "conditions_en": "Single 80 MHz link in the same simulation and limits",
+          "conditions_zh": "同一仿真与限值下的单条 80 MHz 链路",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Single-link reference by the same authors",
+          "date": "2024-07-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.05802"
+        },
+        {
+          "metric": "headsets",
+          "value": 9,
+          "value_text": "9 users (7 with MLO alone, 4 on a single link)",
+          "conditions_en": "Wi-Fi 7 MLO, 5 and 6 GHz at 80 MHz each, plus one shared transmit opportunity for video and tracking; 100 Mbps, 90 frames/s, 10 x 10 m room; about 33 ms round trip and 1% loss limits",
+          "conditions_zh": "Wi-Fi 7 MLO，5 GHz 与 6 GHz 各 80 MHz，并在一次共享发送机会内传视频与跟踪数据；100 Mbps，90 帧/秒，10 x 10 m 房间；限值约为往返 33 ms、丢失 1%",
+          "evidence": "simulated",
+          "who": "NeXus-VR (Sanz, Wilhelmi, Bellalta)",
+          "date": "2026-11-09",
+          "entry": "2026-11-11_arxiv-cloud-vr-wifi7-mlo-txop-sharing-nexus-vr",
+          "url": "https://arxiv.org/abs/2611.12231"
+        },
+        {
+          "metric": "frame_rtt_ms",
+          "value": 17.2,
+          "value_text": "13.1 ms and 17.2 ms for the two users (higher one listed), bitrate cut to 81.1 and 42.3 Mbps",
+          "conditions_en": "NeSt-VR adaptive bitrate; two headsets on one Wi-Fi 6 AP, 80 MHz, one at about -78 dBm",
+          "conditions_zh": "NeSt-VR 自适应码率；一个 Wi-Fi 6 AP、80 MHz 上两台头显，其中一台约 -78 dBm",
+          "evidence": "testbed",
+          "who": "NeSt-VR (Casasnovas et al.)",
+          "date": "2025-02-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.14947"
+        },
+        {
+          "metric": "frame_rtt_ms",
+          "value": 83.7,
+          "value_text": "83.7 ms and 76.0 ms for the two users (higher one listed)",
+          "conditions_en": "Fixed 100 Mbps per headset, same weak-signal test",
+          "conditions_zh": "每台头显固定 100 Mbps，同一弱信号测试",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Fixed-bitrate baseline, measured by the NeSt-VR authors",
+          "date": "2025-02-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.14947"
+        },
+        {
+          "metric": "frame_rtt_ms",
+          "value": 18.7,
+          "value_text": "18.7 ms, bitrate cut to 55.0 Mbps",
+          "conditions_en": "NeSt-VR; one headset, 40 MHz, neighbouring AP sending 300 Mbps on the same channel",
+          "conditions_zh": "NeSt-VR；一台头显，40 MHz，同信道邻居 AP 发送 300 Mbps",
+          "evidence": "testbed",
+          "who": "NeSt-VR (Casasnovas et al.)",
+          "date": "2026-08-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.14947"
+        },
+        {
+          "metric": "frame_rtt_ms",
+          "value": 54.6,
+          "value_text": "54.6 ms with 0.28% packet loss",
+          "conditions_en": "Fixed 100 Mbps, same neighbour load",
+          "conditions_zh": "固定 100 Mbps，同样的邻居负载",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Fixed-bitrate baseline, measured by the NeSt-VR authors",
+          "date": "2026-08-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.14947"
+        },
+        {
+          "metric": "frame_rtt_ms",
+          "value": 11.3,
+          "value_text": "11.2 and 11.3 ms for the two users (higher one listed)",
+          "conditions_en": "BRAVR with airtime data from the AP; two Quest 2 headsets near a Wi-Fi 5 AP, 40 MHz, about 62-67 Mbps each",
+          "conditions_zh": "BRAVR，使用 AP 提供的空口时间数据；两台 Quest 2 靠近 Wi-Fi 5 AP，40 MHz，每台约 62 至 67 Mbps",
+          "evidence": "testbed",
+          "who": "BRAVR (Casasnovas, Wilhelmi, Bellalta)",
+          "date": "2026-06-23",
+          "entry": "2026-06-25_arxiv-bravr-ap-assisted-vr-bitrate-wifi",
+          "url": "https://arxiv.org/abs/2606.24389"
+        },
+        {
+          "metric": "frame_rtt_ms",
+          "value": 97.1,
+          "value_text": "51.0 and 97.1 ms for the two users (higher one listed)",
+          "conditions_en": "Fixed 80 Mbps per headset, same BRAVR testbed",
+          "conditions_zh": "每台头显固定 80 Mbps，同一 BRAVR 测试床",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Fixed-bitrate baseline, measured by the BRAVR authors",
+          "date": "2026-06-23",
+          "entry": "2026-06-25_arxiv-bravr-ap-assisted-vr-bitrate-wifi",
+          "url": "https://arxiv.org/abs/2606.24389"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Adapt the video bitrate at the server",
+          "name_zh": "在服务器端调整视频码率",
+          "idea_en": "The streaming program watches frame delivery and delay and steps the encoder rate up or down.",
+          "idea_zh": "串流程序监测帧送达与时延，逐级升降编码码率。",
+          "strength_en": "Works with existing APs and headsets; kept delay low in mobility and neighbour-interference tests.",
+          "strength_zh": "可用于现有 AP 和头显；在移动和邻居干扰测试中保持低时延。",
+          "limit_en": "Picture quality drops, and the headset cannot see why the channel is busy.",
+          "limit_zh": "画质下降，且头显端无从得知信道繁忙的原因。",
+          "refs": [
+            {
+              "label": "NeSt-VR, 2026 revision",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2502.14947"
+            }
+          ]
+        },
+        {
+          "name_en": "Let the AP report airtime use",
+          "name_zh": "由 AP 报告空口时间占用",
+          "idea_en": "The AP sends light channel statistics to a learning controller for each stream.",
+          "idea_zh": "AP 把轻量信道统计发给每路串流的学习型控制器。",
+          "strength_en": "In the two-headset test, more than 90% of samples met both quality targets, a relative gain of 13.2% over NeSt-VR.",
+          "strength_zh": "在双头显测试中，同时满足两项质量目标的样本占比高于 90%，相对 NeSt-VR 提高 13.2%。",
+          "limit_en": "Needs software on the AP, and the bitrate changes about 60 times a minute.",
+          "limit_zh": "需要在 AP 上运行软件，且码率每分钟变化约 60 次。",
+          "refs": [
+            {
+              "label": "BRAVR, 2026",
+              "entry": "2026-06-25_arxiv-bravr-ap-assisted-vr-bitrate-wifi",
+              "url": "https://arxiv.org/abs/2606.24389"
+            }
+          ]
+        },
+        {
+          "name_en": "Use several links or share one transmit turn",
+          "name_zh": "使用多链路或共享一次发送机会",
+          "idea_en": "MLO spreads frames over links; sharing a transmit opportunity lets tracking data return in the same turn as video.",
+          "idea_zh": "MLO 把帧分散到多条链路；共享发送机会使跟踪数据与视频在同一轮内往返。",
+          "strength_en": "More users in every simulation read, mainly because the uplink waits less.",
+          "strength_zh": "在所读的各项仿真中均支持更多用户，主要因为上行等待更短。",
+          "limit_en": "Simulation only; an earlier real test found that scheduled uplink OFDMA delayed tracking data.",
+          "limit_zh": "仅有仿真；早先的真实测试发现调度式上行 OFDMA 会延误跟踪数据。",
+          "refs": [
+            {
+              "label": "NeXus-VR, 2026",
+              "entry": "2026-11-11_arxiv-cloud-vr-wifi7-mlo-txop-sharing-nexus-vr",
+              "url": "https://arxiv.org/abs/2611.12231"
+            },
+            {
+              "label": "MLO for XR, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2407.05802"
+            },
+            {
+              "label": "Unity streaming study, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2402.00540"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-02",
+          "event_en": "A Wi-Fi 6 test with Unity Render Streaming reports round trips consistently below 5 ms for one user at 60 and 90 frames/s.",
+          "event_zh": "一项使用 Unity Render Streaming 的 Wi-Fi 6 测试报告：单用户 60 与 90 帧/秒时往返时延始终低于 5 ms。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2402.00540"
+        },
+        {
+          "date": "2024-07",
+          "event_en": "A simulation driven by real VR traces finds six users with two-link MLO against two on one link.",
+          "event_zh": "基于真实 VR 轨迹的仿真得出：双链路 MLO 支持六个用户，单链路为两个。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.05802"
+        },
+        {
+          "date": "2025-02",
+          "event_en": "NeSt-VR is released for ALVR streaming; the August 2026 revision compares it with several other bitrate controllers.",
+          "event_zh": "面向 ALVR 串流的 NeSt-VR 公布；2026 年 8 月修订版将其与另外几种码率控制器对比。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.14947"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "A study with real encoded video places saturation at four 100 Mbps users on 80 MHz.",
+          "event_zh": "一项采用真实编码视频的研究得出：80 MHz 上四个 100 Mbps 用户即达饱和。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.16950"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "BRAVR adds airtime data from the AP to the bitrate decision and tests it with two headsets.",
+          "event_zh": "BRAVR 在码率决策中加入 AP 提供的空口时间数据，并用两台头显测试。",
+          "entry": "2026-06-25_arxiv-bravr-ap-assisted-vr-bitrate-wifi",
+          "url": "https://arxiv.org/abs/2606.24389"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "NeXus-VR simulates video and tracking in one shared transmit opportunity on Wi-Fi 7.",
+          "event_zh": "NeXus-VR 仿真在 Wi-Fi 7 的一次共享发送机会内同时传输视频与跟踪数据。",
+          "entry": "2026-11-11_arxiv-cloud-vr-wifi7-mlo-txop-sharing-nexus-vr",
+          "url": "https://arxiv.org/abs/2611.12231"
+        }
+      ],
+      "shipping_en": "Wireless PC streaming to headsets is in daily use. The open-source ALVR supports Quest, Pico, Vive and Apple Vision Pro headsets and recommends 5 GHz 802.11ac for the headset with Ethernet to the PC. A 2022 guide says Meta recommends the same band with an 802.11ac or 802.11ax router for Air Link. No published test of a headset using Wi-Fi 7 MLO was found.",
+      "shipping_zh": "从 PC 到头显的无线串流已日常使用。开源的 ALVR 支持 Quest、Pico、Vive 和 Apple Vision Pro 等头显，建议头显使用 5 GHz 802.11ac，PC 用以太网。2022 年的一篇指南称，Meta 对 Air Link 也建议 5 GHz 并搭配 802.11ac 或 802.11ax 路由器。未找到头显使用 Wi-Fi 7 MLO 的公开测试。",
+      "shipping_refs": [
+        {
+          "label": "ALVR README",
+          "entry": null,
+          "url": "https://github.com/alvr-org/ALVR"
+        },
+        {
+          "label": "UploadVR Air Link guide, 2022",
+          "entry": null,
+          "url": "https://uploadvr.com/how-to-air-link-pc-vr-quest-2/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement with more than three real headsets on one AP was found.",
+          "zh": "未找到一个 AP 上超过三台真实头显的测量。"
+        },
+        {
+          "en": "The MLO user counts come only from simulators with fixed modulation or fixed packet error rate.",
+          "zh": "MLO 的用户数仅来自采用固定调制或固定误包率的仿真器。"
+        },
+        {
+          "en": "No test was found that runs XR streaming together with LLM or camera-upload traffic on the same AP.",
+          "zh": "未找到在同一 AP 上同时运行 XR 串流与 LLM 或摄像头上传流量的测试。"
+        }
+      ]
+    },
+    {
+      "id": "learning-over-wifi",
+      "question_en": "How much does a shared Wi-Fi link slow devices that keep training or updating a model?",
+      "question_zh": "共用 Wi-Fi 链路会让持续训练或更新模型的设备慢多少？",
+      "summary_en": "It depends on model size and on how many devices share the channel. In a six-node Raspberry Pi test, communication took 9.0% of each federated learning (FL) round over Wi-Fi against 2.9% over Ethernet. On one 802.11ac AP, ten agents that learn through a cloud trainer progressed only as fast as 6.9 separate ones with default queues, and as 9.4 with an AP scheduler built for the purpose. A simulation puts communication time to a target accuracy at about 6 s for 10 stations and 640 s for 100 on a saturated channel.",
+      "summary_zh": "取决于模型大小和共用信道的设备数。在六节点 Raspberry Pi 测试中，通信占联邦学习（FL）每轮时间的比例，Wi-Fi 为 9.0%，以太网为 2.9%。在一个 802.11ac AP 上，十个经云端训练器学习的智能体，默认队列下的学习进度只相当于 6.9 个单独运行的智能体，采用专门设计的 AP 调度器后为 9.4 个。一项仿真显示，在饱和信道上达到目标精度所需通信时间，10 个站点约 6 s，100 个站点约 640 s。",
+      "metrics": [
+        {
+          "id": "group_speedup",
+          "label_en": "Learning speed of ten agents, in units of one agent alone",
+          "label_zh": "十个智能体的学习速度（以单个智能体单独运行为 1）",
+          "unit": "agents",
+          "better": "higher"
+        },
+        {
+          "id": "uplink_time_s",
+          "label_en": "Mean time to upload one model update",
+          "label_zh": "上传一次模型更新的平均时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "comm_share_pct",
+          "label_en": "Communication share of a training round",
+          "label_zh": "通信占每轮训练时间的比例",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "comm_time_s",
+          "label_en": "Communication time to reach the target accuracy",
+          "label_zh": "达到目标精度的通信时间",
+          "unit": "s",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "group_speedup",
+          "value": 9.37,
+          "value_text": "9.37; the authors count this as 80% of the lost learning recovered",
+          "conditions_en": "Demurrage scheduler; ten agents (screen control, robot, voice) on one 802.11ac AP, 40 MHz, office-hours interference, three seeds",
+          "conditions_zh": "Demurrage 调度器；一个 802.11ac AP 下十个智能体（界面操作、机器人、语音），40 MHz，办公时段干扰，三个随机种子",
+          "evidence": "testbed",
+          "who": "Demurrage (Wu, Ding, Huang)",
+          "date": "2026-11-30",
+          "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+          "url": "https://arxiv.org/abs/2612.00500"
+        },
+        {
+          "metric": "group_speedup",
+          "value": 6.92,
+          "value_text": "6.92",
+          "conditions_en": "Same ten agents, default first-in first-out queues",
+          "conditions_zh": "同样十个智能体，默认先进先出队列",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Wi-Fi default, measured by the Demurrage authors",
+          "date": "2026-11-30",
+          "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+          "url": "https://arxiv.org/abs/2612.00500"
+        },
+        {
+          "metric": "group_speedup",
+          "value": 8.82,
+          "value_text": "8.82; 62% of the lost learning recovered",
+          "conditions_en": "Same ten agents, rules that serve interaction first and move bulk data in chunks",
+          "conditions_zh": "同样十个智能体，交互优先、大块数据分块传输的规则",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "CEL rules, measured by the Demurrage authors",
+          "date": "2026-11-30",
+          "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+          "url": "https://arxiv.org/abs/2612.00500"
+        },
+        {
+          "metric": "uplink_time_s",
+          "value": 0.63,
+          "value_text": "0.63 s (downlink 0.89 s)",
+          "conditions_en": "Federated averaging with Flower; six Raspberry Pi nodes on one Wi-Fi AP, 95 Mbps uplink measured",
+          "conditions_zh": "使用 Flower 的联邦平均；六个 Raspberry Pi 节点接同一 Wi-Fi AP，实测上行 95 Mbps",
+          "evidence": "testbed",
+          "who": "Hayek et al.",
+          "date": "2026-04-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.04678"
+        },
+        {
+          "metric": "uplink_time_s",
+          "value": 0.23,
+          "value_text": "0.23 s (downlink 0.22 s)",
+          "conditions_en": "Same nodes and task over Ethernet",
+          "conditions_zh": "同样节点与任务，走以太网",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Ethernet reference by the same authors",
+          "date": "2026-04-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.04678"
+        },
+        {
+          "metric": "uplink_time_s",
+          "value": 4.4,
+          "value_text": "4.40 s (downlink 1.19 s)",
+          "conditions_en": "Same nodes and task over a private 5G cell, 40 MHz, 7:2 downlink to uplink",
+          "conditions_zh": "同样节点与任务，走 5G 专网小区，40 MHz，下行与上行时隙比 7:2",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "5G reference by the same authors",
+          "date": "2026-04-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.04678"
+        },
+        {
+          "metric": "comm_share_pct",
+          "value": 9.0,
+          "value_text": "9.0% of round time (2.9% Ethernet, 26.8% 5G)",
+          "conditions_en": "Same six-node Wi-Fi test",
+          "conditions_zh": "同一六节点 Wi-Fi 测试",
+          "evidence": "testbed",
+          "who": "Hayek et al.",
+          "date": "2026-04-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.04678"
+        },
+        {
+          "metric": "comm_time_s",
+          "value": 640,
+          "value_text": "about 640 s; 16.6 rounds",
+          "conditions_en": "100 stations, saturated 802.11g channel at a fixed 24 Mbps, 178 KB updates, Fashion-MNIST",
+          "conditions_zh": "100 个站点，饱和的 802.11g 信道，固定 24 Mbps，每次更新 178 KB，Fashion-MNIST",
+          "evidence": "simulated",
+          "who": "Bashir and Dagiuklas",
+          "date": "2026-09-11",
+          "entry": "2026-09-15_arxiv-802-11-contention-federated-learning-timecost",
+          "url": "https://arxiv.org/abs/2609.12903"
+        },
+        {
+          "metric": "comm_time_s",
+          "value": 6,
+          "value_text": "about 6 s; 2.6 rounds",
+          "conditions_en": "10 stations, same simulation",
+          "conditions_zh": "10 个站点，同一仿真",
+          "evidence": "simulated",
+          "who": "Bashir and Dagiuklas",
+          "date": "2026-09-11",
+          "entry": "2026-09-15_arxiv-802-11-contention-federated-learning-timecost",
+          "url": "https://arxiv.org/abs/2609.12903"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Price each item by what a late arrival costs the learner",
+          "name_zh": "按迟到对学习的代价给数据定价",
+          "idea_en": "The AP learns how fast samples lose value and serves queued data by price per unit of airtime.",
+          "idea_zh": "AP 学习样本贬值的速度，并按单位空口时间的价格安排排队数据。",
+          "strength_en": "Raised learning speed and kept interaction at 32 ms (95th percentile) in the authors' testbed.",
+          "strength_zh": "在作者测试床上提高了学习速度，并使交互时延第 95 百分位保持在 32 ms。",
+          "limit_en": "Needs an agent on each client and reports from the learner; one AP and one device mix tested.",
+          "limit_zh": "需要每个客户端运行代理并由学习器上报；只测了一个 AP 和一种设备组合。",
+          "refs": [
+            {
+              "label": "Demurrage, 2026",
+              "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+              "url": "https://arxiv.org/abs/2612.00500"
+            }
+          ]
+        },
+        {
+          "name_en": "Predict time, not rounds",
+          "name_zh": "预测时间而非轮数",
+          "idea_en": "A channel-contention model turns the number of stations and the delivery ratio into communication time.",
+          "idea_zh": "用信道竞争模型把站点数和交付率换算为通信时间。",
+          "strength_en": "Mean error of 2.3-10.2% on cases held out from fitting.",
+          "strength_zh": "在未参与拟合的情形上平均误差为 2.3% 至 10.2%。",
+          "limit_en": "Checked against time built from the same formula, not against a measured completion time.",
+          "limit_zh": "对照的是由同一公式构造的时间，而非实测完成时间。",
+          "refs": [
+            {
+              "label": "Bashir and Dagiuklas, 2026",
+              "entry": "2026-09-15_arxiv-802-11-contention-federated-learning-timecost",
+              "url": "https://arxiv.org/abs/2609.12903"
+            }
+          ]
+        },
+        {
+          "name_en": "Federated averaging over ordinary Wi-Fi",
+          "name_zh": "普通 Wi-Fi 上的联邦平均",
+          "idea_en": "Devices train locally and send only model updates to a server each round.",
+          "idea_zh": "设备在本地训练，每轮只向服务器发送模型更新。",
+          "strength_en": "Runs on Raspberry Pi boards with open-source software.",
+          "strength_zh": "用开源软件即可在 Raspberry Pi 上运行。",
+          "limit_en": "Real Wi-Fi downlink took four times longer than the single-node throughput predicts.",
+          "limit_zh": "真实 Wi-Fi 下行耗时是按单节点吞吐推算值的四倍。",
+          "refs": [
+            {
+              "label": "Hayek et al., 2026 revision",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2504.04678"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-04",
+          "event_en": "A testbed runs the same federated learning job over Wi-Fi, Ethernet and 5G; its April 2026 revision holds the figures used here.",
+          "event_zh": "一个测试床在 Wi-Fi、以太网和 5G 上运行同一联邦学习任务；此处数字取自 2026 年 4 月修订版。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.04678"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A simulation separates training rounds from 802.11 contention time: heavier load changes the time far more than the rounds.",
+          "event_zh": "一项仿真把训练轮数与 802.11 竞争时间分开：负载加重对时间的影响远大于对轮数的影响。",
+          "entry": "2026-09-15_arxiv-802-11-contention-federated-learning-timecost",
+          "url": "https://arxiv.org/abs/2609.12903"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Demurrage measures that learning slows from the seventh agent on, while interaction deadlines are still met at ten.",
+          "event_zh": "Demurrage 测得：从第七个智能体起学习收益明显下降，而十个智能体时交互截止时间仍能满足。",
+          "entry": "2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents",
+          "url": "https://arxiv.org/abs/2612.00500"
+        }
+      ],
+      "shipping_en": "Flower, the open-source federated learning framework used in the Raspberry Pi test, ran there over Ethernet, Wi-Fi and 5G. No access point or router feature aimed at training traffic was found.",
+      "shipping_zh": "Raspberry Pi 测试所用的开源联邦学习框架 Flower 在该测试中运行于以太网、Wi-Fi 和 5G。未找到针对训练流量的 AP 或路由器功能。",
+      "shipping_refs": [
+        {
+          "label": "Hayek et al. (uses Flower)",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.04678"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The 100-station result has no hardware counterpart, and the simulated channel is 802.11g without rate adaptation.",
+          "zh": "100 个站点的结果没有硬件对应测试，且仿真信道为不带速率自适应的 802.11g。"
+        },
+        {
+          "en": "No federated or continual learning measurement over Wi-Fi 6 or Wi-Fi 7 scheduled uplink was found.",
+          "zh": "未找到在 Wi-Fi 6 或 Wi-Fi 7 调度式上行上进行联邦学习或持续学习的测量。"
+        },
+        {
+          "en": "The Demurrage gain has not been shown with other traffic mixes, several APs, or by an independent group.",
+          "zh": "Demurrage 的收益尚未在其他流量组合、多个 AP 或独立团队的测试中得到验证。"
+        }
+      ]
+    },
+    {
+      "id": "home-ai-demand",
+      "question_en": "How much AI traffic do homes already produce, and does it lean toward upload?",
+      "question_zh": "家庭目前产生多少 AI 流量，是否偏向上传？",
+      "summary_en": "The available figures come from vendors with access to home networks; they are counted per home or per subscriber, not on the Wi-Fi link. Plume says 86% of its US homes use an LLM at least once a quarter, and in an earlier article that about 22% of active locations show regular AI app traffic; the two use different definitions. It puts conversational AI at about one byte up per byte down and some agent traffic at 25 to 1, while calling the total still small. Traffic shape per session is covered in the AI traffic and networking topic of the edge AI domain.",
+      "summary_zh": "现有数字来自能接触家庭网络的厂商，按家庭或用户统计，而不是在 Wi-Fi 链路上统计。Plume 称其美国家庭中 86% 每季度至少使用一次 LLM；更早的一篇文章则称约 22% 的活跃站点有经常性的 AI 应用流量，两者定义不同。Plume 称对话式 AI 的上下行字节约为 1:1，部分智能体流量达 25:1，但总量仍小。单个会话的流量形态见边缘 AI 领域的 AI 流量与网络主题。",
+      "metrics": [
+        {
+          "id": "homes_pct",
+          "label_en": "Share of homes with AI use",
+          "label_zh": "有 AI 使用的家庭占比",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "up_per_down",
+          "label_en": "Bytes uploaded per byte downloaded",
+          "label_zh": "每下载 1 字节对应的上传字节数",
+          "unit": "bytes",
+          "better": "neutral"
+        },
+        {
+          "id": "upload_share_pct",
+          "label_en": "Share of classified upload volume",
+          "label_zh": "占已分类上传流量的比例",
+          "unit": "%",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "homes_pct",
+          "value": 86,
+          "value_text": "86% touch an LLM at least once a quarter; two-thirds use one regularly",
+          "conditions_en": "US homes with Plume software; seven named AI services; full method not given",
+          "conditions_zh": "使用 Plume 软件的美国家庭；七种指定 AI 服务；未给出完整方法",
+          "evidence": "vendor-claim",
+          "who": "Plume, The Upload Era",
+          "date": "2026-10-23",
+          "entry": "2026-12-27_plume-upload-era-agentic-ai-home-traffic",
+          "url": "https://www.plume.ai/newsroom/the-upload-era"
+        },
+        {
+          "metric": "homes_pct",
+          "value": 22,
+          "value_text": "approximately 22% show regular AI app traffic, up from 19% a year earlier",
+          "conditions_en": "Active Plume locations, April 2026; \"regular\" not defined on the page read",
+          "conditions_zh": "Plume 活跃站点，2026 年 4 月；所读页面未定义“经常性”",
+          "evidence": "vendor-claim",
+          "who": "Plume, The Next Netflix Moment",
+          "date": "2026-05-12",
+          "entry": null,
+          "url": "https://www.plume.ai/newsroom/the-next-netflix-moment"
+        },
+        {
+          "metric": "up_per_down",
+          "value": 25,
+          "value_text": "25 bytes up per byte down",
+          "conditions_en": "\"Some\" agent traffic in Plume homes, an upper case and not an average; identification method not given",
+          "conditions_zh": "Plume 家庭中的“部分”智能体流量，为高值而非平均值；未说明识别方法",
+          "evidence": "vendor-claim",
+          "who": "Plume, The Upload Era",
+          "date": "2026-10-23",
+          "entry": "2026-12-27_plume-upload-era-agentic-ai-home-traffic",
+          "url": "https://www.plume.ai/newsroom/the-upload-era"
+        },
+        {
+          "metric": "up_per_down",
+          "value": 1,
+          "value_text": "about one to one",
+          "conditions_en": "Conversational AI in the same Plume data",
+          "conditions_zh": "同一 Plume 数据中的对话式 AI",
+          "evidence": "vendor-claim",
+          "who": "Plume, The Upload Era",
+          "date": "2026-10-23",
+          "entry": "2026-12-27_plume-upload-era-agentic-ai-home-traffic",
+          "url": "https://www.plume.ai/newsroom/the-upload-era"
+        },
+        {
+          "metric": "up_per_down",
+          "value": 0.0625,
+          "value_text": "roughly 16 bytes down per byte up (0.0625, derived)",
+          "conditions_en": "Video streaming services in the same article",
+          "conditions_zh": "同一文章中的视频流媒体服务",
+          "evidence": "vendor-claim",
+          "baseline": true,
+          "who": "Streaming reference by Plume",
+          "date": "2026-10-23",
+          "entry": "2026-12-27_plume-upload-era-agentic-ai-home-traffic",
+          "url": "https://www.plume.ai/newsroom/the-upload-era"
+        },
+        {
+          "metric": "up_per_down",
+          "value": 0.043,
+          "value_text": "23:1 download to upload (0.043, derived)",
+          "conditions_en": "All residential traffic, first quarter of 2026; OpenVault report read through press coverage",
+          "conditions_zh": "全部住宅流量，2026 年第一季度；经媒体报道读取 OpenVault 报告",
+          "evidence": "vendor-claim",
+          "baseline": true,
+          "who": "OpenVault, as reported by CSI Magazine",
+          "date": "2026-05-15",
+          "entry": null,
+          "url": "https://csimagazine.com/csi/OVBI-q126-report-fibre-and-AI-traffic.php"
+        },
+        {
+          "metric": "upload_share_pct",
+          "value": 16,
+          "value_text": "15% to 16% of classified upload volume (upper end listed)",
+          "conditions_en": "Cloud sync applications, a category the article says includes ChatGPT reasoning models, Microsoft 365 Copilot, Apple Intelligence and agentic AI workflows, so it is not AI alone; first quarter of 2026",
+          "conditions_zh": "云同步类应用，文章称该类别包括 ChatGPT 推理模型、Microsoft 365 Copilot、Apple Intelligence 与智能体 AI 工作流，因此并非仅 AI；2026 年第一季度",
+          "evidence": "vendor-claim",
+          "who": "OpenVault, as reported by CSI Magazine",
+          "date": "2026-05-15",
+          "entry": null,
+          "url": "https://csimagazine.com/csi/OVBI-q126-report-fibre-and-AI-traffic.php"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Telemetry from home gateways",
+          "name_zh": "家庭网关遥测",
+          "idea_en": "The home network software counts use of named AI services per home and per device, in minutes and in bytes up and down.",
+          "idea_zh": "家庭网络软件按家庭和设备统计指定 AI 服务的使用，包括分钟数与上下行字节数。",
+          "strength_en": "Covers real homes and shows which devices are used.",
+          "strength_zh": "覆盖真实家庭，并可看出使用的是哪些设备。",
+          "limit_en": "Per-device minutes cover app usage only, so the vendor says real use is higher; it does not say how agent traffic is identified.",
+          "limit_zh": "按设备统计的分钟数只计应用内使用，厂商称实际使用更多；厂商未说明如何识别智能体流量。",
+          "refs": [
+            {
+              "label": "Plume, October 2026",
+              "entry": "2026-12-27_plume-upload-era-agentic-ai-home-traffic",
+              "url": "https://www.plume.ai/newsroom/the-upload-era"
+            },
+            {
+              "label": "Plume, May 2026",
+              "entry": null,
+              "url": "https://www.plume.ai/newsroom/the-next-netflix-moment"
+            }
+          ]
+        },
+        {
+          "name_en": "Operator-side traffic classification",
+          "name_zh": "运营商侧流量分类",
+          "idea_en": "A broadband analytics platform used by operators classifies upstream and downstream volume by application category.",
+          "idea_zh": "运营商使用的宽带分析平台按应用类别统计上下行流量。",
+          "strength_en": "Shows AI-related upload in proportion to everything else.",
+          "strength_zh": "可看出 AI 相关上传在全部流量中的比例。",
+          "limit_en": "AI is grouped with cloud synchronisation, and the home Wi-Fi link is not visible.",
+          "limit_zh": "AI 与云同步归为一类，且看不到家庭 Wi-Fi 链路。",
+          "refs": [
+            {
+              "label": "OpenVault Q1 2026, via CSI Magazine",
+              "entry": null,
+              "url": "https://csimagazine.com/csi/OVBI-q126-report-fibre-and-AI-traffic.php"
+            }
+          ]
+        },
+        {
+          "name_en": "Industry surveys and forecasts",
+          "name_zh": "行业调查与预测",
+          "idea_en": "Members or analysts are asked what will drive traffic.",
+          "idea_zh": "询问会员或分析师什么会推动流量增长。",
+          "strength_en": "Shows where operators expect growth: 54% of respondents in the Wireless Broadband Alliance survey named AI, up from 33%.",
+          "strength_zh": "反映运营商的增长预期：Wireless Broadband Alliance 调查中 54% 的受访者选择 AI，上年为 33%。",
+          "limit_en": "Opinions, not traffic measurements.",
+          "limit_zh": "属于看法，而非流量测量。",
+          "refs": [
+            {
+              "label": "WBA Industry Report 2027",
+              "entry": "2026-12-11_wba-industry-report-2027-wifi-investment-confidence-80-percent-ai-traffic-driver",
+              "url": "https://wballiance.com/wi-fi-investment-confidence-surges-by-almost-a-third-to-80-as-industry-looks-to-2027/"
+            },
+            {
+              "label": "Qualcomm citing Nokia, 2026",
+              "entry": "2026-05-24_qualcomm-wwc-ai-traffic-architecture-rethink",
+              "url": "https://wifinowglobal.com/news-blog/qualcomm-wwc-surge-in-ai-traffic-services-drives-need-for-a-connectivity-architecture-rethink-says-ganesh-swaminathan/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-05",
+          "event_en": "Qualcomm argues at Wi-Fi World Congress that uplink matters most for AI services, citing a Nokia forecast of AI at 33% of global traffic.",
+          "event_zh": "Qualcomm 在 Wi-Fi World Congress 上称上行对 AI 服务最重要，并引用 Nokia 关于 AI 占全球流量 33% 的预测。",
+          "entry": "2026-05-24_qualcomm-wwc-ai-traffic-architecture-rethink",
+          "url": "https://wifinowglobal.com/news-blog/qualcomm-wwc-surge-in-ai-traffic-services-drives-need-for-a-connectivity-architecture-rethink-says-ganesh-swaminathan/"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "Plume reports regular AI app traffic in about 22% of its active locations.",
+          "event_zh": "Plume 报告约 22% 的活跃站点有经常性 AI 应用流量。",
+          "entry": null,
+          "url": "https://www.plume.ai/newsroom/the-next-netflix-moment"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Plume publishes upload-to-download ratios for streaming, conversational AI and agent traffic.",
+          "event_zh": "Plume 公布流媒体、对话式 AI 与智能体流量的上下行比例。",
+          "entry": "2026-12-27_plume-upload-era-agentic-ai-home-traffic",
+          "url": "https://www.plume.ai/newsroom/the-upload-era"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "The Wireless Broadband Alliance survey has AI overtaking the smart home as the expected driver of traffic growth.",
+          "event_zh": "Wireless Broadband Alliance 的调查显示，AI 超过智能家居成为预期的首要流量增长因素。",
+          "entry": "2026-12-11_wba-industry-report-2027-wifi-investment-confidence-80-percent-ai-traffic-driver",
+          "url": "https://wballiance.com/wi-fi-investment-confidence-surges-by-almost-a-third-to-80-as-industry-looks-to-2027/"
+        }
+      ],
+      "shipping_en": "The figures come from Plume's home-network software and from OpenVault's broadband platform. The services Plume counts are ordinary products: ChatGPT, Gemini, Copilot, Claude, Meta AI, Grok and Perplexity.",
+      "shipping_zh": "这些数字来自 Plume 的家庭网络软件和 OpenVault 的宽带平台。Plume 统计的是普通商用服务：ChatGPT、Gemini、Copilot、Claude、Meta AI、Grok 和 Perplexity。",
+      "shipping_refs": [
+        {
+          "label": "Plume, The Upload Era",
+          "entry": "2026-12-27_plume-upload-era-agentic-ai-home-traffic",
+          "url": "https://www.plume.ai/newsroom/the-upload-era"
+        },
+        {
+          "label": "Light Reading on the Plume study",
+          "entry": null,
+          "url": "https://www.lightreading.com/ai-machine-learning/agentic-ai-is-starting-to-throw-broadband-traffic-into-reverse"
+        },
+        {
+          "label": "CSI Magazine on OpenVault",
+          "entry": null,
+          "url": "https://csimagazine.com/csi/OVBI-q126-report-fibre-and-AI-traffic.php"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source read reports the airtime that AI traffic uses on home Wi-Fi.",
+          "zh": "所读来源均未报告 AI 流量在家庭 Wi-Fi 上占用的空口时间。"
+        },
+        {
+          "en": "AI traffic that stays inside the home, for example from a phone to a home AI machine, does not appear in any of these figures.",
+          "zh": "留在家庭内部的 AI 流量（例如手机到家中 AI 主机）未出现在任何一组数字中。"
+        },
+        {
+          "en": "No independent check of the Plume 25:1 figure, or an average over all agent traffic, was found.",
+          "zh": "未找到对 Plume 25:1 数字的独立验证，也没有全部智能体流量的平均值。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1427 @@
+{
+  "schema_version": 1,
+  "topic": "rtwt-latency",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: all 10 primary knowledge-base entries, 7 of the 13 secondary entries (the other 6 in summary only), and about 14 outside papers, patch threads and web pages found by web search. Coordination between several APs (Co-TDMA, Co-SR) and multi-link latency are covered mainly under their own topics. Blind spots: several figures come from abstracts or from another paper's summary (Concord, the R-TWT hardware test by Haxhibeqiri et al.); one ETFA 2025 R-TWT evaluation and a Nokia post on L4S over Wi-Fi could not be opened; Chinese-language sources and vendor release notes were not searched systematically; most hardware results use one AP.",
+  "coverage_zh": "已读：全部 10 篇主条目、13 篇次要条目中的 7 篇（其余 6 篇只读摘要），以及经网络搜索找到的约 14 篇外部论文、补丁讨论和网页。多 AP 协调（Co-TDMA、Co-SR）和多链路时延主要在各自主题下介绍。已知盲区：部分数据来自摘要或他人论文的转述（Concord、Haxhibeqiri 等人的 R-TWT 硬件测试）；一篇 ETFA 2025 的 R-TWT 评估和诺基亚关于 Wi-Fi 上 L4S 的文章未能打开；未系统检索中文来源和厂商发布说明；多数硬件结果只用一个 AP。",
+  "threads": [
+    {
+      "id": "contention-tail-latency",
+      "question_en": "How far can tail latency on a contended Wi-Fi channel be cut without reserving airtime?",
+      "question_zh": "在不预留空口时间的前提下，竞争信道上的 Wi-Fi 尾时延能降到多少？",
+      "summary_en": "Measurements on a commercial cloud-gaming service trace most long stalls to intervals in which the access point (AP) delivered no packet at all, so recent work changes how transmitters contend. BLADE adapts the contention window and reports 99th-percentile frame delay below 100 ms on four commercial AP-station pairs; Concord penalises long bursts and reports 42 ms at the 99.9th percentile for tiny packets with four saturated contenders. A separate simulation study finds that removing collisions through deterministic backoff changes little once traffic is not saturated. The figures use different percentiles and latency definitions, and none has been independently confirmed.",
+      "summary_zh": "对商用云游戏服务的测量表明，多数长卡顿对应 AP 在一段时间内一个包都没有发成功，因此近期工作转而修改发送方的竞争方式。BLADE 自适应调整竞争窗口，在四对商用 AP-STA 上报告第 99 百分位帧时延低于 100 ms；Concord 惩罚长时间突发，在四个饱和竞争者下报告小包第 99.9 百分位时延为 42 ms。另一项仿真研究发现，在非饱和流量下，用确定性退避消除碰撞带来的变化很小。各数据的百分位和时延定义不同，且均未经独立验证。",
+      "metrics": [
+        {
+          "id": "tail_latency_ms",
+          "label_en": "Tail latency (percentile stated per row)",
+          "label_zh": "尾时延（百分位见各行）",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "drought_share_pct",
+          "label_en": "Stalled frames with a 200 ms delivery gap",
+          "label_zh": "伴随 200 ms 投递中断的卡顿帧占比",
+          "unit": "%",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "drought_share_pct",
+          "value": 86.19,
+          "value_text": "86.19% of stalled frames had at least one 200 ms interval with no packet delivered",
+          "conditions_en": "Tencent START cloud gaming over commercial Wi-Fi APs; frames above 200 ms with server-to-router round trip below 50 ms; data gathered over one year, 336 million frames",
+          "conditions_zh": "腾讯 START 云游戏，商用 Wi-Fi AP；取时延超过 200 ms 且服务器到路由器往返低于 50 ms 的帧；一年内采集，共 3.36 亿帧",
+          "evidence": "field",
+          "who": "BLADE measurement study (Guo et al.)",
+          "date": "2026-03-17",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119"
+        },
+        {
+          "metric": "tail_latency_ms",
+          "value": 100,
+          "value_text": "below 100 ms (upper bound listed)",
+          "conditions_en": "BLADE on Tenda AX12 Pro APs; four AP-station pairs on one 5 GHz 40 MHz channel, Wi-Fi 6; replayed cloud-gaming session with up to three competing iperf flows; 99th-percentile end-to-end frame delay",
+          "conditions_zh": "BLADE 运行于 Tenda AX12 Pro AP；四对 AP-STA 共用一个 5 GHz 40 MHz 信道，Wi-Fi 6；回放云游戏会话，最多三条 iperf 竞争流；第 99 百分位端到端帧时延",
+          "evidence": "testbed",
+          "who": "BLADE (Guo et al.)",
+          "date": "2026-03-17",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119"
+        },
+        {
+          "metric": "tail_latency_ms",
+          "value": 200,
+          "value_text": "above 200 ms (lower bound listed)",
+          "conditions_en": "Standard contention control in the same four-pair test; 99th-percentile end-to-end frame delay",
+          "conditions_zh": "同一四对设备测试中的标准竞争控制；第 99 百分位端到端帧时延",
+          "evidence": "testbed",
+          "who": "IEEE 802.11 default, measured by the BLADE authors",
+          "date": "2026-03-17",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119",
+          "baseline": true
+        },
+        {
+          "metric": "tail_latency_ms",
+          "value": 42,
+          "value_text": "42 ms",
+          "conditions_en": "Four saturated downlink contenders; 100-byte microflow, enqueue-to-ACK latency at the 99.9th percentile; test platform not given in the abstract",
+          "conditions_zh": "四个饱和下行竞争者；100 字节微流，第 99.9 百分位的入队到 ACK 时延；摘要未给出测试平台",
+          "evidence": "vendor-claim",
+          "who": "Concord (Guo et al.), abstract",
+          "date": "2026-08-17",
+          "entry": "2026-07-08_sigcomm26-concord-airtime-contention",
+          "url": "https://conferences.sigcomm.org/sigcomm/2026/program/papers/"
+        },
+        {
+          "metric": "tail_latency_ms",
+          "value": 298,
+          "value_text": "298 ms (IEEE default); 461 ms with vendor bursting",
+          "conditions_en": "Four saturated downlink contenders; 100-byte microflow, enqueue-to-ACK latency at the 99.9th percentile; test platform not given in the abstract",
+          "conditions_zh": "四个饱和下行竞争者；100 字节微流，第 99.9 百分位的入队到 ACK 时延；摘要未给出测试平台",
+          "evidence": "vendor-claim",
+          "who": "IEEE default, reported by the Concord authors",
+          "date": "2026-08-17",
+          "entry": "2026-07-08_sigcomm26-concord-airtime-contention",
+          "url": "https://conferences.sigcomm.org/sigcomm/2026/program/papers/",
+          "baseline": true
+        },
+        {
+          "metric": "tail_latency_ms",
+          "value": 92,
+          "value_text": "92 ms",
+          "conditions_en": "Cloud-gaming workload, 99.9th-percentile latency; contention level and test platform not given in the abstract",
+          "conditions_zh": "云游戏负载，第 99.9 百分位时延；摘要未给出竞争程度和测试平台",
+          "evidence": "vendor-claim",
+          "who": "Concord (Guo et al.), abstract",
+          "date": "2026-08-17",
+          "entry": "2026-07-08_sigcomm26-concord-airtime-contention",
+          "url": "https://conferences.sigcomm.org/sigcomm/2026/program/papers/"
+        },
+        {
+          "metric": "tail_latency_ms",
+          "value": 231,
+          "value_text": "231 ms (IEEE default); 441 ms with vendor bursting",
+          "conditions_en": "Cloud-gaming workload, 99.9th-percentile latency; contention level and test platform not given in the abstract",
+          "conditions_zh": "云游戏负载，第 99.9 百分位时延；摘要未给出竞争程度和测试平台",
+          "evidence": "vendor-claim",
+          "who": "IEEE default, reported by the Concord authors",
+          "date": "2026-08-17",
+          "entry": "2026-07-08_sigcomm26-concord-airtime-contention",
+          "url": "https://conferences.sigcomm.org/sigcomm/2026/program/papers/",
+          "baseline": true
+        },
+        {
+          "metric": "tail_latency_ms",
+          "value": 120,
+          "value_text": "120 ms at the 99.99th percentile (75 ms at the 99.9th)",
+          "conditions_en": "ns-3, three-floor apartment, 24 APs with 10 stations each, 80 MHz channels in 5 GHz, trace-driven background traffic; frame-exchange (PPDU) latency of cloud-gaming flows, 99.99th percentile",
+          "conditions_zh": "ns-3，三层公寓，24 个 AP、各带 10 个 STA，5 GHz 频段 80 MHz 信道，背景流量由实测轨迹驱动；云游戏流的帧交换（PPDU）时延，第 99.99 百分位",
+          "evidence": "simulated",
+          "who": "BLADE (Guo et al.)",
+          "date": "2026-03-17",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119"
+        },
+        {
+          "metric": "tail_latency_ms",
+          "value": 500,
+          "value_text": "above 500 ms at the 99.99th percentile (lower bound listed)",
+          "conditions_en": "ns-3, three-floor apartment, 24 APs with 10 stations each, 80 MHz channels in 5 GHz, trace-driven background traffic; frame-exchange (PPDU) latency of cloud-gaming flows, 99.99th percentile",
+          "conditions_zh": "ns-3，三层公寓，24 个 AP、各带 10 个 STA，5 GHz 频段 80 MHz 信道，背景流量由实测轨迹驱动；云游戏流的帧交换（PPDU）时延，第 99.99 百分位",
+          "evidence": "simulated",
+          "who": "IEEE 802.11 default, simulated by the BLADE authors",
+          "date": "2026-03-17",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119",
+          "baseline": true
+        },
+        {
+          "metric": "tail_latency_ms",
+          "value": 101,
+          "value_text": "about 101-106 ms for the E2CA and DetBO schemes (lower end listed)",
+          "conditions_en": "Deterministic backoff (E2CA, DetBO); ON/OFF traffic, 100% uplink, high load; one AP, 80 MHz, two spatial streams, RTS/CTS and aggregation on; 99th-percentile delay in a custom simulator",
+          "conditions_zh": "确定性退避（E2CA、DetBO）；ON/OFF 流量，100% 上行，高负载；单 AP，80 MHz，双空间流，启用 RTS/CTS 与聚合；自研仿真器中的第 99 百分位时延",
+          "evidence": "simulated",
+          "who": "Yousefi, Wilhelmi, Bellalta",
+          "date": "2026-09-03",
+          "entry": "2026-09-04_arxiv-collision-free-backoff-wifi",
+          "url": "https://arxiv.org/abs/2609.03817"
+        },
+        {
+          "metric": "tail_latency_ms",
+          "value": 129,
+          "value_text": "about 129 ms",
+          "conditions_en": "Standard binary exponential backoff; ON/OFF traffic, 100% uplink, high load; one AP, 80 MHz, two spatial streams, RTS/CTS and aggregation on; 99th-percentile delay in a custom simulator",
+          "conditions_zh": "标准二进制指数退避；ON/OFF 流量，100% 上行，高负载；单 AP，80 MHz，双空间流，启用 RTS/CTS 与聚合；自研仿真器中的第 99 百分位时延",
+          "evidence": "simulated",
+          "who": "Standard backoff, simulated by Yousefi et al.",
+          "date": "2026-09-03",
+          "entry": "2026-09-04_arxiv-collision-free-backoff-wifi",
+          "url": "https://arxiv.org/abs/2609.03817",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Adapt the contention window to channel load",
+          "name_zh": "按信道负载自适应调整竞争窗口",
+          "idea_en": "Each transmitter estimates how busy the channel is and moves its contention window toward a common target, instead of reacting to its own collisions.",
+          "idea_zh": "每个发送方估计信道繁忙程度，把竞争窗口调向共同目标，而不是只对自己的碰撞作出反应。",
+          "strength_en": "Works in the AP driver with no frame-format change; BLADE reports over 90% fewer cloud-gaming stalls in its four-pair test.",
+          "strength_zh": "在 AP 驱动中即可实现，不改帧格式；BLADE 在四对设备测试中报告云游戏卡顿减少 90% 以上。",
+          "limit_en": "The hardware tests let all transmitters run the same algorithm on one channel.",
+          "limit_zh": "硬件测试中，同一信道上的所有发送方都运行同一算法。",
+          "refs": [
+            {
+              "label": "BLADE, 2026",
+              "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+              "url": "https://arxiv.org/abs/2603.16119"
+            },
+            {
+              "label": "V2I contention-window study, 2026",
+              "entry": "2026-08-04_arxiv-v2i-dcf-sensitivity-cw-control",
+              "url": "https://arxiv.org/abs/2608.01555"
+            }
+          ]
+        },
+        {
+          "name_en": "Charge for airtime held in bursts",
+          "name_zh": "对突发占用的空口时间计费",
+          "idea_en": "Treat the airtime of each burst as a control signal and penalise a transmitter that holds the medium too long.",
+          "idea_zh": "把每次突发占用的空口时间作为控制信号，惩罚长时间占用信道的发送方。",
+          "strength_en": "Driver-only, no flow classification and no client change, per the Concord abstract.",
+          "strength_zh": "据 Concord 摘要，只改驱动，无需流分类，也无需修改终端。",
+          "limit_en": "Only the abstract could be read, so topology and penalty function are unknown here.",
+          "limit_zh": "只读到摘要，拓扑和惩罚函数未知。",
+          "refs": [
+            {
+              "label": "Concord, 2026",
+              "entry": "2026-07-08_sigcomm26-concord-airtime-contention",
+              "url": "https://conferences.sigcomm.org/sigcomm/2026/program/papers/"
+            }
+          ]
+        },
+        {
+          "name_en": "Deterministic, collision-free backoff",
+          "name_zh": "确定性无碰撞退避",
+          "idea_en": "After a success, reuse a fixed backoff value so stations settle into a repeating order.",
+          "idea_zh": "发送成功后使用固定退避值，使各 STA 形成重复的先后次序。",
+          "strength_en": "Up to 6.3% more throughput with 30 saturated stations; lower uplink tail at high load in simulation.",
+          "strength_zh": "仿真中 30 个饱和 STA 时吞吐最多提高 6.3%；高负载下上行尾时延较低。",
+          "limit_en": "With bursty traffic stations fall back to random backoff 93-100% of the time, and DetBO had the longest downlink tail at 50/50 traffic.",
+          "limit_zh": "突发流量下，STA 有 93-100% 的时间退回随机退避；上下行各半时，DetBO 的下行尾时延最长。",
+          "refs": [
+            {
+              "label": "Collision-free backoff study, 2026",
+              "entry": "2026-09-04_arxiv-collision-free-backoff-wifi",
+              "url": "https://arxiv.org/abs/2609.03817"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-03",
+          "event_en": "BLADE reports that delivery gaps, not slow transmission, sit behind most long Wi-Fi stalls in a cloud-gaming service, and tests a contention-window fix on commercial APs.",
+          "event_zh": "BLADE 报告云游戏服务中多数 Wi-Fi 长卡顿源于投递中断而非传输慢，并在商用 AP 上测试了竞争窗口方案。",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Concord moves the control variable from the contention window to burst airtime.",
+          "event_zh": "Concord 把控制变量从竞争窗口改为突发占用的空口时间。",
+          "entry": "2026-07-08_sigcomm26-concord-airtime-contention",
+          "url": "https://conferences.sigcomm.org/sigcomm/2026/program/papers/"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A simulation study reports only modest gains from collision-free backoff under non-saturated traffic.",
+          "event_zh": "一项仿真研究报告，在非饱和流量下无碰撞退避的收益有限。",
+          "entry": "2026-09-04_arxiv-collision-free-backoff-wifi",
+          "url": "https://arxiv.org/abs/2609.03817"
+        }
+      ],
+      "shipping_en": "No product or public driver release containing BLADE or Concord was found. BLADE was implemented by its authors on a commercial AP model (Tenda AX12 Pro) for the experiments.",
+      "shipping_zh": "未发现包含 BLADE 或 Concord 的产品或公开驱动版本。BLADE 由作者在商用 AP（Tenda AX12 Pro）上实现，仅用于实验。",
+      "shipping_refs": [
+        {
+          "label": "BLADE, 2026",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No hardware measurement was found in which only some of the APs on a channel run an adaptive scheme and the rest are unmodified neighbours.",
+          "zh": "未见硬件测量涵盖同一信道上只有部分 AP 采用自适应方案、其余为未修改邻居的情形。"
+        },
+        {
+          "en": "BLADE and Concord have not been compared in one test, although they adjust different variables.",
+          "zh": "BLADE 与 Concord 调整的变量不同，但尚无同一测试中的比较。"
+        },
+        {
+          "en": "The hardware results are downlink; no measured uplink tail latency from phones or headsets was found.",
+          "zh": "硬件结果均为下行；未见手机或头显上行尾时延的实测。"
+        }
+      ]
+    },
+    {
+      "id": "ap-queue-delay",
+      "question_en": "How much queueing delay can the AP itself remove through its queues, rate control and retries?",
+      "question_zh": "AP 自身通过队列、速率控制和重传能消除多少排队时延？",
+      "summary_en": "Fair queueing with active queue management entered the mainline Linux Wi-Fi stack across kernel releases 4.8 to 4.11 (described in a 2017 paper), but it helps only where the driver keeps the hardware queue short. A September 2026 patch series for Qualcomm Wi-Fi 6 chips reports loaded round-trip time falling from 207-239 ms to 26-27 ms at the same 101 Mbit/s once an airtime limit is enforced. Law, built on a software-defined radio, takes another route: it bounds total time in the link layer and drops late packets, and reports 75.3-83.2% lower 99.9th-percentile packet latency for a loss rate slightly under 1%.",
+      "summary_zh": "带主动队列管理的公平排队在 4.8 至 4.11 内核版本中陆续进入 Linux 主线 Wi-Fi 协议栈（见 2017 年的论文），但只有驱动把硬件队列控制得足够短时才有效。2026 年 9 月针对高通 Wi-Fi 6 芯片的补丁系列报告，加上空口时间上限后，在同样 101 Mbit/s 下负载往返时延从 207-239 ms 降到 26-27 ms。Law 基于软件无线电，采用另一条路线：限定包在链路层的总停留时间并丢弃过期包，报告第 99.9 百分位包时延降低 75.3-83.2%，丢包率略低于 1%。",
+      "metrics": [
+        {
+          "id": "loaded_latency_ms",
+          "label_en": "Latency under load",
+          "label_zh": "负载下时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "tail_reduction_pct",
+          "label_en": "Tail-latency reduction against the stated baseline",
+          "label_zh": "相对所述基线的尾时延降幅",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "loaded_latency_ms",
+          "value": 26,
+          "value_text": "26-27 ms (lower end listed); maximum 31-32 ms; 101 Mbit/s",
+          "conditions_en": "IPQ8074 (ath11k) AP, TCP download from a wired host to one 1x1 80 MHz Wi-Fi 5 station; mean round trip seen by the sender, three 20 s runs; airtime limit tightened to 500/1000 us",
+          "conditions_zh": "IPQ8074（ath11k）AP，有线主机向一个 1x1 80 MHz Wi-Fi 5 STA 做 TCP 下载；发送端看到的平均往返时延，三次 20 秒运行；空口时间上限收紧为 500/1000 us",
+          "evidence": "testbed",
+          "who": "ath11k patch series v4 (Bairaktaris)",
+          "date": "2026-09-08",
+          "entry": null,
+          "url": "https://lwn.net/Articles/1093204/"
+        },
+        {
+          "metric": "loaded_latency_ms",
+          "value": 48,
+          "value_text": "48-55 ms (lower end listed); maximum 62-64 ms; 101 Mbit/s",
+          "conditions_en": "IPQ8074 (ath11k) AP, TCP download from a wired host to one 1x1 80 MHz Wi-Fi 5 station; mean round trip seen by the sender, three 20 s runs; default airtime limit",
+          "conditions_zh": "IPQ8074（ath11k）AP，有线主机向一个 1x1 80 MHz Wi-Fi 5 STA 做 TCP 下载；发送端看到的平均往返时延，三次 20 秒运行；默认空口时间上限",
+          "evidence": "testbed",
+          "who": "ath11k patch series v4 (Bairaktaris)",
+          "date": "2026-09-08",
+          "entry": null,
+          "url": "https://lwn.net/Articles/1093204/"
+        },
+        {
+          "metric": "loaded_latency_ms",
+          "value": 207,
+          "value_text": "207-239 ms (lower end listed); maximum 313-322 ms; 101 Mbit/s",
+          "conditions_en": "IPQ8074 (ath11k) AP, TCP download from a wired host to one 1x1 80 MHz Wi-Fi 5 station; mean round trip seen by the sender, three 20 s runs; stock driver",
+          "conditions_zh": "IPQ8074（ath11k）AP，有线主机向一个 1x1 80 MHz Wi-Fi 5 STA 做 TCP 下载；发送端看到的平均往返时延，三次 20 秒运行；原始驱动",
+          "evidence": "testbed",
+          "who": "Stock ath11k, measured by the patch author",
+          "date": "2026-09-08",
+          "entry": null,
+          "url": "https://lwn.net/Articles/1093204/",
+          "baseline": true
+        },
+        {
+          "metric": "loaded_latency_ms",
+          "value": 35,
+          "value_text": "same median as the fast stations under FQ-CoDel, about 35 ms",
+          "conditions_en": "802.11n testbed, ath9k AP with two fast stations and one slow station, simultaneous TCP downloads; median ping latency, slow station, queueing moved into the Wi-Fi stack (FQ-MAC)",
+          "conditions_zh": "802.11n 测试床，ath9k AP，两个快速 STA 加一个慢速 STA，同时 TCP 下载；ping 时延中位数，慢速 STA，排队移入 Wi-Fi 协议栈（FQ-MAC）",
+          "evidence": "testbed",
+          "who": "Ending the Anomaly (Høiland-Jørgensen et al.)",
+          "date": "2017-02-28",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1703.00064"
+        },
+        {
+          "metric": "loaded_latency_ms",
+          "value": 200,
+          "value_text": "more than 200 ms (lower bound listed)",
+          "conditions_en": "802.11n testbed, ath9k AP with two fast stations and one slow station, simultaneous TCP downloads; median ping latency, slow station, FQ-CoDel above the driver",
+          "conditions_zh": "802.11n 测试床，ath9k AP，两个快速 STA 加一个慢速 STA，同时 TCP 下载；ping 时延中位数，慢速 STA，FQ-CoDel 位于驱动之上",
+          "evidence": "testbed",
+          "who": "FQ-CoDel, measured by Høiland-Jørgensen et al.",
+          "date": "2017-02-28",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1703.00064",
+          "baseline": true
+        },
+        {
+          "metric": "loaded_latency_ms",
+          "value": 170,
+          "value_text": "P99 170 ms",
+          "conditions_en": "NS-3 driven by a throughput trace from a crowded restaurant's 2.4 GHz AP; real-time video over RTP; 99th-percentile network round-trip time; Zhuge at the AP",
+          "conditions_zh": "NS-3 仿真，由拥挤餐厅 2.4 GHz AP 的吞吐轨迹驱动；基于 RTP 的实时视频；第 99 百分位网络往返时延；AP 上运行 Zhuge",
+          "evidence": "simulated",
+          "who": "Zhuge (Meng et al.)",
+          "date": "2022-08",
+          "entry": null,
+          "url": "https://chensun-me.github.io/papers/zhuge-sigcomm22.pdf"
+        },
+        {
+          "metric": "loaded_latency_ms",
+          "value": 400,
+          "value_text": "P99 400 ms",
+          "conditions_en": "NS-3 driven by a throughput trace from a crowded restaurant's 2.4 GHz AP; real-time video over RTP; 99th-percentile network round-trip time; without Zhuge",
+          "conditions_zh": "NS-3 仿真，由拥挤餐厅 2.4 GHz AP 的吞吐轨迹驱动；基于 RTP 的实时视频；第 99 百分位网络往返时延；不使用 Zhuge",
+          "evidence": "simulated",
+          "who": "Baseline, simulated by the Zhuge authors",
+          "date": "2022-08",
+          "entry": null,
+          "url": "https://chensun-me.github.io/papers/zhuge-sigcomm22.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "tail_reduction_pct",
+          "value": 75.3,
+          "value_text": "75.3% to 83.2% lower 99.9th-percentile per-packet latency (lower end listed)",
+          "conditions_en": "Law on an OpenWiFi software-defined radio AP; 20 MHz 802.11n, one antenna, 5 GHz, laboratory during office hours; 10 Mbps UDP; against the Minstrel, LLRA and TS rate-control baselines on the same radio",
+          "conditions_zh": "Law 运行于 OpenWiFi 软件无线电 AP；20 MHz 802.11n，单天线，5 GHz，办公时段的实验室；10 Mbps UDP；对比同一平台上的 Minstrel、LLRA 和 TS 速率控制基线",
+          "evidence": "testbed",
+          "who": "Law (Shen, Meng)",
+          "date": "2026-05-04",
+          "entry": "2026-05-03_nsdi-law-802-11-low-latency-link-layer",
+          "url": "https://www.usenix.org/conference/nsdi26/presentation/shen-yibin"
+        },
+        {
+          "metric": "tail_reduction_pct",
+          "value": 18.6,
+          "value_text": "18.6%, 22.9% and 46.0% lower 99.9th-percentile frame latency against three router set-ups (lowest listed)",
+          "conditions_en": "Law on the same radio; WebRTC video at 10 Mbps and 30 frames/s; against a TP-Link WDR4310 with OpenWrt and an Edimax BR6208 matched on signal strength or throughput",
+          "conditions_zh": "同一平台上的 Law；10 Mbps、30 帧/秒的 WebRTC 视频；对比按信号强度或吞吐对齐的 TP-Link WDR4310（OpenWrt）和 Edimax BR6208",
+          "evidence": "testbed",
+          "who": "Law (Shen, Meng)",
+          "date": "2026-05-04",
+          "entry": "2026-05-03_nsdi-law-802-11-low-latency-link-layer",
+          "url": "https://www.usenix.org/conference/nsdi26/presentation/shen-yibin"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Fair queueing plus an airtime limit in the Wi-Fi stack",
+          "name_zh": "Wi-Fi 协议栈内公平排队加空口时间上限",
+          "idea_en": "Keep the backlog in per-flow software queues and allow only a small amount of airtime in the hardware queue.",
+          "idea_zh": "把积压留在按流划分的软件队列中，只允许少量空口时间的数据进入硬件队列。",
+          "strength_en": "No client change; part of mainline Linux.",
+          "strength_zh": "无需修改终端；已在 Linux 主线中。",
+          "limit_en": "Depends on driver support, and a tight limit costs throughput for slow stations: at the lowest rate the ath11k test fell from about 23 to 9.3-11.8 Mbit/s.",
+          "limit_zh": "依赖驱动支持；上限过紧会损失慢速 STA 的吞吐：ath11k 测试在最低速率下从约 23 Mbit/s 降至 9.3-11.8 Mbit/s。",
+          "refs": [
+            {
+              "label": "Ending the Anomaly, 2017",
+              "entry": null,
+              "url": "https://arxiv.org/abs/1703.00064"
+            },
+            {
+              "label": "ath11k series, 2026",
+              "entry": null,
+              "url": "https://lwn.net/Articles/1093204/"
+            }
+          ]
+        },
+        {
+          "name_en": "Latency-bounded link layer",
+          "name_zh": "有时延上限的链路层",
+          "idea_en": "Replace stacked queues with one, make rate choice depend on queueing delay, and stop retrying packets that are too old.",
+          "idea_zh": "用单一队列取代多层队列，速率选择考虑排队时延，并停止重传过期包。",
+          "strength_en": "Bounds link-layer delay directly; video error correction absorbs the small loss.",
+          "strength_zh": "直接限定链路层时延；少量丢包由视频纠错吸收。",
+          "limit_en": "Needs control of hardware retries; shown on a 20 MHz single-antenna software radio.",
+          "limit_zh": "需要控制硬件重传；仅在 20 MHz 单天线软件无线电上验证。",
+          "refs": [
+            {
+              "label": "Law, 2026",
+              "entry": "2026-05-03_nsdi-law-802-11-low-latency-link-layer",
+              "url": "https://www.usenix.org/conference/nsdi26/presentation/shen-yibin"
+            }
+          ]
+        },
+        {
+          "name_en": "Early congestion feedback from the AP",
+          "name_zh": "AP 提前反馈拥塞",
+          "idea_en": "The AP predicts each packet's wireless delay on arrival and passes that signal to the sender without waiting for the queue to drain.",
+          "idea_zh": "包到达时 AP 即预测其无线时延，并把信号传给发送端，无需等待队列排空。",
+          "strength_en": "AP-only change that works with existing congestion control.",
+          "strength_zh": "只改 AP，可配合现有拥塞控制。",
+          "limit_en": "Shortens the sender's reaction but does not shorten channel access.",
+          "limit_zh": "缩短发送端反应时间，但不缩短信道接入时间。",
+          "refs": [
+            {
+              "label": "Zhuge, 2022",
+              "entry": null,
+              "url": "https://chensun-me.github.io/papers/zhuge-sigcomm22.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Application-aware queue management on the gateway",
+          "name_zh": "网关上的应用感知队列管理",
+          "idea_en": "Recognise latency-sensitive flows and adjust queueing and scheduling for them.",
+          "idea_zh": "识别时延敏感流，并为其调整排队与调度。",
+          "strength_en": "Ships as gateway firmware with no application change.",
+          "strength_zh": "以网关固件形式交付，应用无需修改。",
+          "limit_en": "Published figures are vendor statements without a test method.",
+          "limit_zh": "公开数据为厂商说法，未给出测试方法。",
+          "refs": [
+            {
+              "label": "MediaTek AI AQM, 2026",
+              "entry": "2026-07-11_mediatek-ai-aqm-cpe-latency",
+              "url": "https://www.mediatek.com/press-room/mediatek-ai-powered-aqm-unveiled-for-cpe-boosting-cloud-gaming-experiences-to-improve-network-latency-for-nvidia-geforce-now"
+            },
+            {
+              "label": "Netduma, 2026",
+              "entry": "2026-10-27_netduma-cpe-realtime-qoe-hardware-fast-path-wifi-scheduling",
+              "url": "https://wifinowglobal.com/news-blog/netduma-real-time-home-broadband-and-wi-fi-experience-optimisation-belongs-on-the-cpe-not-in-the-cloud/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2017-02",
+          "event_en": "Fair queueing and airtime fairness are integrated into the Linux Wi-Fi stack; the authors report about ten times lower latency under load.",
+          "event_zh": "公平排队与空口公平性并入 Linux Wi-Fi 协议栈；作者报告负载时延降低约一个数量级。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1703.00064"
+        },
+        {
+          "date": "2022-08",
+          "event_en": "Zhuge shortens the congestion-control loop by predicting packet delay at the AP.",
+          "event_zh": "Zhuge 在 AP 处预测包时延，缩短拥塞控制环路。",
+          "entry": null,
+          "url": "https://chensun-me.github.io/papers/zhuge-sigcomm22.pdf"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "Law puts a bound on total link-layer delay and shows it on a software-defined radio.",
+          "event_zh": "Law 为链路层总时延设上限，并在软件无线电上验证。",
+          "entry": "2026-05-03_nsdi-law-802-11-low-latency-link-layer",
+          "url": "https://www.usenix.org/conference/nsdi26/presentation/shen-yibin"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "MediaTek announces AI-based queue management for its T930 gateway platform.",
+          "event_zh": "联发科发布面向 T930 网关平台的 AI 队列管理。",
+          "entry": "2026-07-11_mediatek-ai-aqm-cpe-latency",
+          "url": "https://www.mediatek.com/press-room/mediatek-ai-powered-aqm-unveiled-for-cpe-boosting-cloud-gaming-experiences-to-improve-network-latency-for-nvidia-geforce-now"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "Version 4 of a posted patch series proposes enabling airtime limits in the ath11k driver, where they had been inactive.",
+          "event_zh": "已提交的 ath11k 补丁系列第 4 版提议启用此前在该驱动中不起作用的空口时间上限。",
+          "entry": null,
+          "url": "https://lwn.net/Articles/1093204/"
+        }
+      ],
+      "shipping_en": "Fair queueing for Wi-Fi is in mainline Linux (added across releases 4.8 to 4.11). MediaTek offers an AI-driven queue manager as firmware for T930 gateways and claims up to 10x lower latency for GeForce NOW, a figure not tied to the Wi-Fi hop; Netduma says its gateway software runs in over 10 million homes. The ath11k series was a posted patch set when read, with no merge confirmed.",
+      "shipping_zh": "Wi-Fi 公平排队已在 Linux 主线（4.8 至 4.11 版本陆续加入）。联发科以固件形式为 T930 网关提供 AI 队列管理，宣称 GeForce NOW 时延最多降低 10 倍（并非专指 Wi-Fi 一跳）；Netduma 称其网关软件已用于超过 1000 万户家庭。ath11k 系列在查阅时仍是已提交的补丁，未确认合入。",
+      "shipping_refs": [
+        {
+          "label": "Ending the Anomaly, 2017",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1703.00064"
+        },
+        {
+          "label": "MediaTek AI AQM, 2026",
+          "entry": "2026-07-11_mediatek-ai-aqm-cpe-latency",
+          "url": "https://www.mediatek.com/press-room/mediatek-ai-powered-aqm-unveiled-for-cpe-boosting-cloud-gaming-experiences-to-improve-network-latency-for-nvidia-geforce-now"
+        },
+        {
+          "label": "Netduma, 2026",
+          "entry": "2026-10-27_netduma-cpe-realtime-qoe-hardware-fast-path-wifi-scheduling",
+          "url": "https://wifinowglobal.com/news-blog/netduma-real-time-home-broadband-and-wi-fi-experience-optimisation-belongs-on-the-cpe-not-in-the-cloud/"
+        },
+        {
+          "label": "ath11k series, 2026",
+          "entry": null,
+          "url": "https://lwn.net/Articles/1093204/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Law has not been shown on commercial silicon, wider channels or multiple antennas.",
+          "zh": "Law 尚未在商用芯片、更宽信道或多天线条件下验证。"
+        },
+        {
+          "en": "No independent measurement of the MediaTek or Netduma latency claims was found.",
+          "zh": "未见对联发科或 Netduma 时延说法的独立测量。"
+        },
+        {
+          "en": "The ath11k test used one downloading station; the author reports that airtime weights do not change the split between two stations without a further kernel change.",
+          "zh": "ath11k 时延测试只有一个下载 STA；作者称若无另外的内核改动，空口权重不改变两个 STA 间的分配。"
+        }
+      ]
+    },
+    {
+      "id": "reserved-service-periods",
+      "question_en": "What latency do reserved service periods (TWT and R-TWT) deliver, and do they hold with real devices?",
+      "question_zh": "预留服务期（TWT 与 R-TWT）能带来怎样的时延，在真实设备上是否成立？",
+      "summary_en": "Target Wake Time (TWT) and its restricted form (R-TWT) set aside service periods for chosen stations. Simulated R-TWT keeps 99th-percentile latency at about the length of the schedule cycle, for example 14-17 ms with a 16.4 ms cycle. On commercial Wi-Fi 6 devices the outcome depends on the schedule: in one testbed, infrequent wake-ups made ping latency worse than plain contention, and more frequent ones made it better. The only hardware R-TWT latency found is a figure relayed by another paper (below 10 ms at the 99th percentile, test conditions not given there), and a device study found that older stations do not reliably stay silent during protected periods.",
+      "summary_zh": "目标唤醒时间（TWT）及其受限形式（R-TWT）为指定 STA 预留服务期。仿真中，R-TWT 把第 99 百分位时延控制在约一个调度周期，例如 16.4 ms 周期下为 14-17 ms。在商用 Wi-Fi 6 设备上，结果取决于调度参数：某测试床中，唤醒不频繁时 ping 时延比普通竞争更差，唤醒更频繁时则更好。找到的唯一 R-TWT 硬件时延数据是他人论文转引的数字（第 99 百分位低于 10 ms，转引处未给出测试条件）；另有设备研究发现，旧 STA 在受保护时段内并不能可靠地保持静默。",
+      "metrics": [
+        {
+          "id": "latency_ms",
+          "label_en": "Latency (statistic stated per row)",
+          "label_zh": "时延（统计量见各行）",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "aoi_ms",
+          "label_en": "Median Age of Information",
+          "label_zh": "信息年龄中位数",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "aoi_reduction_pct",
+          "label_en": "Reduction in average Age of Information",
+          "label_zh": "平均信息年龄降幅",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "latency_ms",
+          "value": 10,
+          "value_text": "below 10 ms at the 99th percentile (upper bound listed)",
+          "conditions_en": "R-TWT, priority traffic, \"tests conducted on physical hardware\" (a software-defined radio platform according to a second paper that cites the work); the original paper was not read and the relaying paper gives no other conditions",
+          "conditions_zh": "R-TWT，优先业务，“在实体硬件上测试”（另一篇引用该工作的论文称其平台为软件无线电）；未读到原论文，转引该数据的论文未给出其他条件",
+          "evidence": "vendor-claim",
+          "who": "Haxhibeqiri et al. (2024), as relayed by Szczech and Szott (IFIP Networking 2026)",
+          "date": "2026-05",
+          "entry": null,
+          "url": "https://dl.ifip.org/db/conf/networking/networking2026/1571279029.pdf"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 63.4,
+          "value_text": "49-80 ms average over five runs; mean 63.4 ms (derived)",
+          "conditions_en": "Wi-Fi 6 testbed of commercial devices, 20 MHz channel, six clients of which four support TWT; bursty downlink traffic to three clients; ping latency of another TWT client; 25% airtime each, wake-ups at multiplication factor 10",
+          "conditions_zh": "商用设备组成的 Wi-Fi 6 测试床，20 MHz 信道，六个终端中四个支持 TWT；向三个终端发送突发下行流量；测另一 TWT 终端的 ping 时延；每终端 25% 空口时间，唤醒倍数 10",
+          "evidence": "testbed",
+          "who": "Rajendran, Agnihotri",
+          "date": "2025-05-01",
+          "entry": "2026-05-03_arxiv-twt-deterministic-scheduling-wifi6",
+          "url": "https://arxiv.org/abs/2505.00447"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 491.3,
+          "value_text": "463-517 ms average over five runs; mean 491.3 ms (derived)",
+          "conditions_en": "Wi-Fi 6 testbed of commercial devices, 20 MHz channel, six clients of which four support TWT; bursty downlink traffic to three clients; ping latency of another TWT client; 25% airtime each, wake-ups at multiplication factor 1",
+          "conditions_zh": "商用设备组成的 Wi-Fi 6 测试床，20 MHz 信道，六个终端中四个支持 TWT；向三个终端发送突发下行流量；测另一 TWT 终端的 ping 时延；每终端 25% 空口时间，唤醒倍数 1",
+          "evidence": "testbed",
+          "who": "Rajendran, Agnihotri",
+          "date": "2025-05-01",
+          "entry": "2026-05-03_arxiv-twt-deterministic-scheduling-wifi6",
+          "url": "https://arxiv.org/abs/2505.00447"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 370.2,
+          "value_text": "360-389 ms average over five runs; mean 370.2 ms (derived)",
+          "conditions_en": "Wi-Fi 6 testbed of commercial devices, 20 MHz channel, six clients of which four support TWT; bursty downlink traffic to three clients; ping latency of another TWT client; no TWT",
+          "conditions_zh": "商用设备组成的 Wi-Fi 6 测试床，20 MHz 信道，六个终端中四个支持 TWT；向三个终端发送突发下行流量；测另一 TWT 终端的 ping 时延；不使用 TWT",
+          "evidence": "testbed",
+          "who": "Contention baseline, measured by Rajendran and Agnihotri",
+          "date": "2025-05-01",
+          "entry": "2026-05-03_arxiv-twt-deterministic-scheduling-wifi6",
+          "url": "https://arxiv.org/abs/2505.00447",
+          "baseline": true
+        },
+        {
+          "metric": "latency_ms",
+          "value": 14.16,
+          "value_text": "14.16 ms (cross-symmetrical); 15.23 and 16.98 ms for the two other heuristics",
+          "conditions_en": "OMNeT++, eight two-link stations (2.4 and 5 GHz), non-uniform traffic with one heavy flow; 99th-percentile latency; R-TWT across both links, 16.384 ms cycle",
+          "conditions_zh": "OMNeT++，八个双链路 STA（2.4 与 5 GHz），非均匀流量，含一条大流；第 99 百分位时延；跨两条链路的 R-TWT，周期 16.384 ms",
+          "evidence": "simulated",
+          "who": "Ergenc, Zakrzewski, Dressler",
+          "date": "2026-03",
+          "entry": null,
+          "url": "https://www.tkn.tu-berlin.de/bib/ergenc2026multi-link/ergenc2026multi-link.pdf"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 56.76,
+          "value_text": "56.76 ms (cross-symmetrical); up to 65.67 ms",
+          "conditions_en": "OMNeT++, eight two-link stations (2.4 and 5 GHz), non-uniform traffic with one heavy flow; 99th-percentile latency; same scheduler, 65.536 ms cycle",
+          "conditions_zh": "OMNeT++，八个双链路 STA（2.4 与 5 GHz），非均匀流量，含一条大流；第 99 百分位时延；同一调度器，周期 65.536 ms",
+          "evidence": "simulated",
+          "who": "Ergenc, Zakrzewski, Dressler",
+          "date": "2026-03",
+          "entry": null,
+          "url": "https://www.tkn.tu-berlin.de/bib/ergenc2026multi-link/ergenc2026multi-link.pdf"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 2110,
+          "value_text": "2110 ± 470.4 ms",
+          "conditions_en": "OMNeT++, eight two-link stations (2.4 and 5 GHz), non-uniform traffic with one heavy flow; 99th-percentile latency; no schedule",
+          "conditions_zh": "OMNeT++，八个双链路 STA（2.4 与 5 GHz），非均匀流量，含一条大流；第 99 百分位时延；无调度",
+          "evidence": "simulated",
+          "who": "Unscheduled access, simulated by Ergenc et al.",
+          "date": "2026-03",
+          "entry": null,
+          "url": "https://www.tkn.tu-berlin.de/bib/ergenc2026multi-link/ergenc2026multi-link.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "aoi_ms",
+          "value": 49.1,
+          "value_text": "49.1 ms, standard deviation 2.5 ms",
+          "conditions_en": "Ten ESP32-C6 stations and one commercial Synology AP, 2.4 GHz 20 MHz; Age of Information (time from data generation to reception), mean of station medians; TWT service periods",
+          "conditions_zh": "十个 ESP32-C6 STA 加一台商用 Synology AP，2.4 GHz 20 MHz；信息年龄（数据产生到接收的时间），各 STA 中位数的平均；使用 TWT 服务期",
+          "evidence": "testbed",
+          "who": "TASPER authors (Busacca et al.)",
+          "date": "2025-09-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        },
+        {
+          "metric": "aoi_ms",
+          "value": 58.2,
+          "value_text": "58.2 ms, standard deviation 12.6 ms",
+          "conditions_en": "Ten ESP32-C6 stations and one commercial Synology AP, 2.4 GHz 20 MHz; Age of Information (time from data generation to reception), mean of station medians; no TWT",
+          "conditions_zh": "十个 ESP32-C6 STA 加一台商用 Synology AP，2.4 GHz 20 MHz；信息年龄（数据产生到接收的时间），各 STA 中位数的平均；不使用 TWT",
+          "evidence": "testbed",
+          "who": "Contention baseline, measured by Busacca et al.",
+          "date": "2025-09-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245",
+          "baseline": true
+        },
+        {
+          "metric": "aoi_reduction_pct",
+          "value": 36,
+          "value_text": "36% at 50 stations with mixed rates; 4-36% across the study",
+          "conditions_en": "ns-3, Wi-Fi 6 TWT with per-station energy budgets, weighted average Age of Information, 10-50 stations; against equal-interval and energy-greedy schedules",
+          "conditions_zh": "ns-3，带每 STA 能量预算的 Wi-Fi 6 TWT，加权平均信息年龄，10-50 个 STA；对比等间隔与能量贪心调度",
+          "evidence": "simulated",
+          "who": "Wang, Sheng, Zhang",
+          "date": "2026-08-21",
+          "entry": "2026-08-26_arxiv-age-optimal-twt-wifi-status-updating",
+          "url": "https://arxiv.org/abs/2608.21596"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Dedicated service periods per real-time flow",
+          "name_zh": "每条实时流专用服务期",
+          "idea_en": "Give each flow its own periods and choose their length and spacing from a delay model.",
+          "idea_zh": "为每条流分配专用时段，并用时延模型选择时长和间隔。",
+          "strength_en": "The model's 99.9th-percentile delay error stayed within 1.5 ms when the period was varied, and 3 ms in a second experiment, against simulation.",
+          "strength_zh": "与仿真相比，改变周期时模型的第 99.9 百分位时延误差不超过 1.5 ms，另一实验中不超过 3 ms。",
+          "limit_en": "Assumes the periods are free of other traffic.",
+          "limit_zh": "假设时段内没有其他业务。",
+          "refs": [
+            {
+              "label": "Belogaev et al., 2024",
+              "entry": "2026-05-03_arxiv-rtwt-rta-delay-model",
+              "url": "https://arxiv.org/abs/2402.15900"
+            }
+          ]
+        },
+        {
+          "name_en": "R-TWT over several links",
+          "name_zh": "跨多链路的 R-TWT",
+          "idea_en": "Place sender and receiver periods on two links in parallel so the AP can relay frames sooner.",
+          "idea_zh": "把发送和接收时段并行安排在两条链路上，使 AP 更快转发。",
+          "strength_en": "Latency stays at about the cycle length even with a heavy competing flow.",
+          "strength_zh": "即使有大流竞争，时延仍约为一个周期长度。",
+          "limit_en": "When the network is not congested, waiting for a period gave higher tail latency than contention.",
+          "limit_zh": "网络不拥塞时，等待服务期的尾时延高于直接竞争。",
+          "refs": [
+            {
+              "label": "Ergenc et al., 2026",
+              "entry": null,
+              "url": "https://www.tkn.tu-berlin.de/bib/ergenc2026multi-link/ergenc2026multi-link.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "TWT schedules on existing Wi-Fi 6 devices",
+          "name_zh": "在现有 Wi-Fi 6 设备上做 TWT 调度",
+          "idea_en": "Use ordinary TWT agreements as time slots, chosen by an optimiser.",
+          "idea_zh": "把普通 TWT 协议当作时隙，由优化算法选择参数。",
+          "strength_en": "Runs on devices sold today; one testbed also measured 49% lower station power.",
+          "strength_zh": "可在在售设备上运行；某测试床还测得 STA 功耗降低 49%。",
+          "limit_en": "Firmware behaviour varies by vendor, including unexpected teardown of schedules.",
+          "limit_zh": "各厂商固件行为不一，包括意外拆除调度。",
+          "refs": [
+            {
+              "label": "Rajendran and Agnihotri, 2025",
+              "entry": "2026-05-03_arxiv-twt-deterministic-scheduling-wifi6",
+              "url": "https://arxiv.org/abs/2505.00447"
+            },
+            {
+              "label": "TASPER, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2509.26245"
+            },
+            {
+              "label": "Age-optimal TWT, 2026",
+              "entry": "2026-08-26_arxiv-age-optimal-twt-wifi-status-updating",
+              "url": "https://arxiv.org/abs/2608.21596"
+            }
+          ]
+        },
+        {
+          "name_en": "Quiet intervals to silence older stations",
+          "name_zh": "用静默间隔让旧 STA 停发",
+          "idea_en": "The AP announces quiet intervals so that stations without R-TWT do not transmit at the start of a reserved period.",
+          "idea_zh": "AP 通告静默间隔，使不支持 R-TWT 的 STA 不在预留时段开始时发送。",
+          "strength_en": "Uses a mechanism that predates R-TWT, so it needs no new client feature.",
+          "strength_zh": "沿用早于 R-TWT 的机制，不需要终端新增功能。",
+          "limit_en": "In the device tests most stations ignored it, and none handled more than two intervals per beacon.",
+          "limit_zh": "设备测试中多数 STA 不遵守，且没有设备能在每个信标周期处理两个以上的间隔。",
+          "refs": [
+            {
+              "label": "Quieting study, 2023",
+              "entry": null,
+              "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10650443/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-11",
+          "event_en": "Tests with mass-market phones and laptops find that quiet intervals do not reliably protect R-TWT periods.",
+          "event_zh": "对大众市场手机和笔记本的测试发现，静默间隔不能可靠保护 R-TWT 时段。",
+          "entry": null,
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10650443/"
+        },
+        {
+          "date": "2024-02",
+          "event_en": "An analytical model links R-TWT period length and spacing to the delay distribution.",
+          "event_zh": "一个分析模型把 R-TWT 时段长度和间隔与时延分布联系起来。",
+          "entry": "2026-05-03_arxiv-rtwt-rta-delay-model",
+          "url": "https://arxiv.org/abs/2402.15900"
+        },
+        {
+          "date": "2025-05",
+          "event_en": "A commercial Wi-Fi 6 testbed shows TWT can worsen or improve ping latency depending on wake-up frequency.",
+          "event_zh": "商用 Wi-Fi 6 测试床表明，TWT 可能恶化也可能改善 ping 时延，取决于唤醒频率。",
+          "entry": "2026-05-03_arxiv-twt-deterministic-scheduling-wifi6",
+          "url": "https://arxiv.org/abs/2505.00447"
+        },
+        {
+          "date": "2025-09",
+          "event_en": "TASPER is validated with ten low-cost TWT stations.",
+          "event_zh": "TASPER 用十个低成本 TWT STA 完成验证。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "An open-source simulator combines R-TWT with multi-link operation.",
+          "event_zh": "开源仿真器把 R-TWT 与多链路操作结合。",
+          "entry": null,
+          "url": "https://www.tkn.tu-berlin.de/bib/ergenc2026multi-link/ergenc2026multi-link.pdf"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "A Linux patch proposes advertising R-TWT for a Realtek Wi-Fi 7 chip; the author later drops it, unable to verify what the firmware needs.",
+          "event_zh": "有 Linux 补丁提议为 Realtek Wi-Fi 7 芯片通告 R-TWT 能力；作者因无法确认固件需求，后来撤下该部分。",
+          "entry": null,
+          "url": "https://patchew.org/linux/cover.1777832019.git.loukot@gmail.com/"
+        }
+      ],
+      "shipping_en": "Ordinary TWT works on products on sale: the testbeds used ESP32-C6 boards, a Synology AP and other off-the-shelf Wi-Fi 6 devices. For R-TWT, no product with a published latency result was found, and in a mid-2026 Linux mailing-list reply a patch author states that no in-tree driver advertises R-TWT for a station.",
+      "shipping_zh": "普通 TWT 可在在售产品上使用：测试床采用了 ESP32-C6 开发板、Synology AP 及其他现成 Wi-Fi 6 设备。R-TWT 方面，未发现公布时延结果的产品；一位补丁作者在 2026 年年中的 Linux 邮件列表回复中称，内核树内没有驱动为 STA 通告 R-TWT。",
+      "shipping_refs": [
+        {
+          "label": "TASPER testbed, 2025",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        },
+        {
+          "label": "rtw89 patch thread, 2026",
+          "entry": null,
+          "url": "https://patchew.org/linux/cover.1777832019.git.loukot@gmail.com/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No R-TWT latency measurement on commercial Wi-Fi 7 chips was found.",
+          "zh": "未见商用 Wi-Fi 7 芯片上的 R-TWT 时延实测。"
+        },
+        {
+          "en": "No hardware test shows how much latency is lost when older stations transmit into a reserved period.",
+          "zh": "没有硬件测试给出旧 STA 在预留时段内发送会造成多少时延损失。"
+        },
+        {
+          "en": "Coordinated R-TWT across several APs has not been shown on hardware in the sources read.",
+          "zh": "所读来源中，多 AP 协调的 R-TWT 尚无硬件验证。"
+        },
+        {
+          "en": "The testbeds use one AP and at most ten stations.",
+          "zh": "测试床均为单 AP，STA 不超过十个。"
+        }
+      ]
+    },
+    {
+      "id": "triggered-uplink-scheduling",
+      "question_en": "How should an AP schedule uplink and interactive traffic so that deadlines are met as stations are added?",
+      "question_zh": "随着 STA 增多，AP 应如何调度上行与交互业务才能满足截止期？",
+      "summary_en": "The results found here are simulations. A same-conditions comparison of six access schemes finds that the ranking changes with traffic: scheduled or random-access OFDMA (orthogonal frequency-division multiple access) keeps misses below 0.1% in a dense industrial case, activity-based polling suits conferencing, and plain contention is competitive only at light load. For cloud VR, letting tracking data share the AP's transmission opportunity raises simulated capacity from seven to nine users on two links.",
+      "summary_zh": "这里找到的结果均为仿真。一项同条件对比六种接入方案的研究发现，优劣随业务变化：密集工业场景中，调度式或随机接入 OFDMA（正交频分多址）的错过率低于 0.1%；基于活跃度的轮询适合会议业务；普通竞争只在轻载时有竞争力。对云 VR，让跟踪数据共享 AP 的发送机会，可把双链路下的仿真容量从七个用户提高到九个。",
+      "metrics": [
+        {
+          "id": "deadline_miss_pct",
+          "label_en": "Deadline-miss ratio",
+          "label_zh": "截止期错过率",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "wakeup_delay_ms",
+          "label_en": "Wake-up delay of a newly active station",
+          "label_zh": "STA 转为活跃时的唤醒时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "vr_users",
+          "label_en": "Cloud-VR users supported",
+          "label_zh": "可支持的云 VR 用户数",
+          "unit": "users",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "deadline_miss_pct",
+          "value": 0.1,
+          "value_text": "ratio below 0.001 (upper bound listed, as a percentage)",
+          "conditions_en": "ns-3, industrial scenario: 90 stations, 25 ms mean inter-arrival, 20 ms deadline, 40 MHz in 5 GHz; share of sporadic packets that miss the deadline; scheduled polling, and random access with one resource unit",
+          "conditions_zh": "ns-3，工业场景：90 个 STA，平均到达间隔 25 ms，截止期 20 ms，5 GHz 40 MHz；偶发包错过截止期的比例；调度轮询，以及使用一个资源单元的随机接入",
+          "evidence": "simulated",
+          "who": "SA-OFDMA and UORA, simulated by Agbeve et al.",
+          "date": "2026-11-13",
+          "entry": "2026-11-17_arxiv-polling-schemes-ofdma-uplink-time-sensitive-wifi",
+          "url": "https://arxiv.org/abs/2611.17898"
+        },
+        {
+          "metric": "deadline_miss_pct",
+          "value": 1.4,
+          "value_text": "ratio 0.014 (bandit polling); 0.016 for announce-to-poll",
+          "conditions_en": "ns-3, industrial scenario: 90 stations, 25 ms mean inter-arrival, 20 ms deadline, 40 MHz in 5 GHz; share of sporadic packets that miss the deadline; learning-based and activity-based polling",
+          "conditions_zh": "ns-3，工业场景：90 个 STA，平均到达间隔 25 ms，截止期 20 ms，5 GHz 40 MHz；偶发包错过截止期的比例；基于学习与基于活跃度的轮询",
+          "evidence": "simulated",
+          "who": "Agbeve et al.",
+          "date": "2026-11-13",
+          "entry": "2026-11-17_arxiv-polling-schemes-ofdma-uplink-time-sensitive-wifi",
+          "url": "https://arxiv.org/abs/2611.17898"
+        },
+        {
+          "metric": "deadline_miss_pct",
+          "value": 81,
+          "value_text": "ratio 0.81",
+          "conditions_en": "ns-3, industrial scenario: 90 stations, 25 ms mean inter-arrival, 20 ms deadline, 40 MHz in 5 GHz; share of sporadic packets that miss the deadline; plain contention (EDCA)",
+          "conditions_zh": "ns-3，工业场景：90 个 STA，平均到达间隔 25 ms，截止期 20 ms，5 GHz 40 MHz；偶发包错过截止期的比例；普通竞争（EDCA）",
+          "evidence": "simulated",
+          "who": "EDCA, simulated by Agbeve et al.",
+          "date": "2026-11-13",
+          "entry": "2026-11-17_arxiv-polling-schemes-ofdma-uplink-time-sensitive-wifi",
+          "url": "https://arxiv.org/abs/2611.17898",
+          "baseline": true
+        },
+        {
+          "metric": "deadline_miss_pct",
+          "value": 2.6,
+          "value_text": "ratio at or below 0.026 (upper bound listed)",
+          "conditions_en": "ns-3, six headsets, 160 MHz, about 100 Mbps downlink video each; share of video packets that miss the deadline; OFDMA schemes",
+          "conditions_zh": "ns-3，六个头显，160 MHz，每个约 100 Mbps 下行视频；错过截止期的视频包比例；各 OFDMA 方案",
+          "evidence": "simulated",
+          "who": "Agbeve et al.",
+          "date": "2026-11-13",
+          "entry": "2026-11-17_arxiv-polling-schemes-ofdma-uplink-time-sensitive-wifi",
+          "url": "https://arxiv.org/abs/2611.17898"
+        },
+        {
+          "metric": "deadline_miss_pct",
+          "value": 97.4,
+          "value_text": "97.4%",
+          "conditions_en": "ns-3, six headsets, 160 MHz, about 100 Mbps downlink video each; share of video packets that miss the deadline; plain contention (EDCA)",
+          "conditions_zh": "ns-3，六个头显，160 MHz，每个约 100 Mbps 下行视频；错过截止期的视频包比例；普通竞争（EDCA）",
+          "evidence": "simulated",
+          "who": "EDCA, simulated by Agbeve et al.",
+          "date": "2026-11-13",
+          "entry": "2026-11-17_arxiv-polling-schemes-ofdma-uplink-time-sensitive-wifi",
+          "url": "https://arxiv.org/abs/2611.17898",
+          "baseline": true
+        },
+        {
+          "metric": "wakeup_delay_ms",
+          "value": 2.5,
+          "value_text": "below 2.5 ms (upper bound listed); 3.45 ms for bandit polling",
+          "conditions_en": "ns-3, conferencing with 30 active stations out of 100, 40 MHz; activity-based schemes",
+          "conditions_zh": "ns-3，会议场景，100 个 STA 中 30 个活跃，40 MHz；基于活跃度的方案",
+          "evidence": "simulated",
+          "who": "Agbeve et al.",
+          "date": "2026-11-13",
+          "entry": "2026-11-17_arxiv-polling-schemes-ofdma-uplink-time-sensitive-wifi",
+          "url": "https://arxiv.org/abs/2611.17898"
+        },
+        {
+          "metric": "wakeup_delay_ms",
+          "value": 10.66,
+          "value_text": "10.66 ms",
+          "conditions_en": "Same conferencing scenario; plain contention (EDCA)",
+          "conditions_zh": "同一会议场景；普通竞争（EDCA）",
+          "evidence": "simulated",
+          "who": "EDCA, simulated by Agbeve et al.",
+          "date": "2026-11-13",
+          "entry": "2026-11-17_arxiv-polling-schemes-ofdma-uplink-time-sensitive-wifi",
+          "url": "https://arxiv.org/abs/2611.17898",
+          "baseline": true
+        },
+        {
+          "metric": "vr_users",
+          "value": 9,
+          "value_text": "9 users",
+          "conditions_en": "OMNeT++-based NeXus-VR, one AP, 100 Mbps video at 90 frames/s per user, 80 MHz links; users served with under 1% frame loss; two links (5 and 6 GHz) with transmission-opportunity sharing",
+          "conditions_zh": "基于 OMNeT++ 的 NeXus-VR，单 AP，每用户 100 Mbps、90 帧/秒视频，80 MHz 链路；帧丢失低于 1% 时可服务的用户数；双链路（5 与 6 GHz）并共享发送机会",
+          "evidence": "simulated",
+          "who": "NeXus-VR (Sanz, Wilhelmi, Bellalta)",
+          "date": "2026-11-09",
+          "entry": "2026-11-11_arxiv-cloud-vr-wifi7-mlo-txop-sharing-nexus-vr",
+          "url": "https://arxiv.org/abs/2611.12231"
+        },
+        {
+          "metric": "vr_users",
+          "value": 7,
+          "value_text": "7 users",
+          "conditions_en": "OMNeT++-based NeXus-VR, one AP, 100 Mbps video at 90 frames/s per user, 80 MHz links; users served with under 1% frame loss; two links without sharing",
+          "conditions_zh": "基于 OMNeT++ 的 NeXus-VR，单 AP，每用户 100 Mbps、90 帧/秒视频，80 MHz 链路；帧丢失低于 1% 时可服务的用户数；双链路，不共享",
+          "evidence": "simulated",
+          "who": "Conventional multi-link, simulated by Sanz et al.",
+          "date": "2026-11-09",
+          "entry": "2026-11-11_arxiv-cloud-vr-wifi7-mlo-txop-sharing-nexus-vr",
+          "url": "https://arxiv.org/abs/2611.12231",
+          "baseline": true
+        },
+        {
+          "metric": "vr_users",
+          "value": 4,
+          "value_text": "4 users, with or without sharing",
+          "conditions_en": "OMNeT++-based NeXus-VR, one AP, 100 Mbps video at 90 frames/s per user, 80 MHz links; users served with under 1% frame loss; single 5 GHz link",
+          "conditions_zh": "基于 OMNeT++ 的 NeXus-VR，单 AP，每用户 100 Mbps、90 帧/秒视频，80 MHz 链路；帧丢失低于 1% 时可服务的用户数；单条 5 GHz 链路",
+          "evidence": "simulated",
+          "who": "Single-link operation, simulated by Sanz et al.",
+          "date": "2026-11-09",
+          "entry": "2026-11-11_arxiv-cloud-vr-wifi7-mlo-txop-sharing-nexus-vr",
+          "url": "https://arxiv.org/abs/2611.12231",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Poll every station for its buffer, then schedule",
+          "name_zh": "先轮询各 STA 缓存再调度",
+          "idea_en": "The AP asks stations what they have queued and assigns resource units.",
+          "idea_zh": "AP 询问各 STA 的排队量，再分配资源单元。",
+          "strength_en": "Meets deadlines under persistent load.",
+          "strength_zh": "持续负载下能满足截止期。",
+          "limit_en": "Polling idle stations delays finding the busy ones.",
+          "limit_zh": "轮询空闲 STA 会推迟发现忙碌的 STA。",
+          "refs": [
+            {
+              "label": "Polling comparison, 2026",
+              "entry": "2026-11-17_arxiv-polling-schemes-ofdma-uplink-time-sensitive-wifi",
+              "url": "https://arxiv.org/abs/2611.17898"
+            }
+          ]
+        },
+        {
+          "name_en": "Poll only recently active or predicted stations",
+          "name_zh": "只轮询近期活跃或预测活跃的 STA",
+          "idea_en": "Keep an activity list, or learn with a multi-armed bandit which stations to poll.",
+          "idea_zh": "维护活跃列表，或用多臂老虎机学习应轮询哪些 STA。",
+          "strength_en": "Short wake-up delay for sporadic traffic.",
+          "strength_zh": "偶发业务的唤醒时延短。",
+          "limit_en": "Bandit results depend on the reward: one setting lost about 97% of the sporadic industrial traffic.",
+          "limit_zh": "老虎机方案依赖奖励设计：某一设置丢失了约 97% 的工业偶发业务。",
+          "refs": [
+            {
+              "label": "Polling comparison, 2026",
+              "entry": "2026-11-17_arxiv-polling-schemes-ofdma-uplink-time-sensitive-wifi",
+              "url": "https://arxiv.org/abs/2611.17898"
+            }
+          ]
+        },
+        {
+          "name_en": "Random access on reserved resource units",
+          "name_zh": "在预留资源单元上随机接入",
+          "idea_en": "Stations pick a random-access unit after a trigger; varying transmit power lets the AP decode the stronger of two colliding stations.",
+          "idea_zh": "STA 在触发后随机选择资源单元；发射功率不同时，AP 可解出碰撞中较强的一方。",
+          "strength_en": "No need to know who has data.",
+          "strength_zh": "无需预知谁有数据。",
+          "limit_en": "Power variation favours stations near the AP.",
+          "limit_zh": "功率差异有利于靠近 AP 的 STA。",
+          "refs": [
+            {
+              "label": "Power control for random access, 2026",
+              "entry": "2026-07-24_arxiv-uora-power-control-capture-fairness",
+              "url": "https://arxiv.org/abs/2607.18543"
+            },
+            {
+              "label": "Polling comparison, 2026",
+              "entry": "2026-11-17_arxiv-polling-schemes-ofdma-uplink-time-sensitive-wifi",
+              "url": "https://arxiv.org/abs/2611.17898"
+            }
+          ]
+        },
+        {
+          "name_en": "Share one transmission opportunity both ways",
+          "name_zh": "上下行共享一次发送机会",
+          "idea_en": "The AP sends video, then triggers tracking uplink inside the same transmission opportunity.",
+          "idea_zh": "AP 先发视频，再在同一发送机会内触发跟踪数据上行。",
+          "strength_en": "Frames without fresh tracking fell from 43.09% to 0.54% at four users on one link in simulation.",
+          "strength_zh": "仿真中，单链路四用户时缺少最新跟踪数据的帧从 43.09% 降到 0.54%。",
+          "limit_en": "On a single link it did not raise the number of users.",
+          "limit_zh": "单链路下未提高用户数。",
+          "refs": [
+            {
+              "label": "NeXus-VR, 2026",
+              "entry": "2026-11-11_arxiv-cloud-vr-wifi7-mlo-txop-sharing-nexus-vr",
+              "url": "https://arxiv.org/abs/2611.12231"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-07",
+          "event_en": "A simulation study quantifies the fairness cost of using transmit power to resolve random-access collisions.",
+          "event_zh": "一项仿真研究量化了用发射功率解决随机接入碰撞的公平性代价。",
+          "entry": "2026-07-24_arxiv-uora-power-control-capture-fairness",
+          "url": "https://arxiv.org/abs/2607.18543"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "NeXus-VR models the whole cloud-VR loop and adds uplink tracking to the AP's transmission opportunity.",
+          "event_zh": "NeXus-VR 对完整云 VR 闭环建模，并把上行跟踪纳入 AP 的发送机会。",
+          "entry": "2026-11-11_arxiv-cloud-vr-wifi7-mlo-txop-sharing-nexus-vr",
+          "url": "https://arxiv.org/abs/2611.12231"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Six buffer-status and access schemes are compared under the same conditions, with released code.",
+          "event_zh": "六种缓存状态获取与接入方案在同一条件下对比，并公开代码。",
+          "entry": "2026-11-17_arxiv-polling-schemes-ofdma-uplink-time-sensitive-wifi",
+          "url": "https://arxiv.org/abs/2611.17898"
+        }
+      ],
+      "shipping_en": "No product was found that documents which uplink polling scheme it uses. Netduma says its gateway software steers OFDMA and multi-link scheduling through Broadcom and Qualcomm driver interfaces, without publishing measurements.",
+      "shipping_zh": "未发现说明自身采用何种上行轮询方案的产品。Netduma 称其网关软件通过 Broadcom 和 Qualcomm 驱动接口控制 OFDMA 与多链路调度，但未公布测量数据。",
+      "shipping_refs": [
+        {
+          "label": "Netduma, 2026",
+          "entry": "2026-10-27_netduma-cpe-realtime-qoe-hardware-fast-path-wifi-scheduling",
+          "url": "https://wifinowglobal.com/news-blog/netduma-real-time-home-broadband-and-wi-fi-experience-optimisation-belongs-on-the-cpe-not-in-the-cloud/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "None of these schedulers has been measured on real APs in the sources read.",
+          "zh": "所读来源中，这些调度器均未在真实 AP 上测量。"
+        },
+        {
+          "en": "The polling comparison covers a single network with negligible channel errors; neighbouring networks are not included.",
+          "zh": "轮询对比只含单个网络且信道错误可忽略，未包含相邻网络。"
+        },
+        {
+          "en": "The most suitable scheme changes with traffic, and no tested method switches between schemes at run time.",
+          "zh": "适合的方案随业务变化，但尚无经测试的方法能在运行时切换方案。"
+        }
+      ]
+    },
+    {
+      "id": "tsn-over-wifi",
+      "question_en": "How closely can a wired time-sensitive schedule be kept across a Wi-Fi hop?",
+      "question_zh": "有线时间敏感调度经过一跳 Wi-Fi 后能保持到什么程度？",
+      "summary_en": "Time-sensitive networking (TSN) opens transmission gates at set times. On commercial Wi-Fi 6 boards a software scheduler kept about 99% of packets in 2.5 ms slots, but more than half missed 0.5 ms slots under saturation. Tests with a modified driver also show that a schedule alone does not guarantee delivery when the channel is congested. NIST and Intel have run a two-robot lift over scheduled Wi-Fi; its public summary gives an application need of 8 ms or less, not a measured latency.",
+      "summary_zh": "时间敏感网络（TSN）在设定时刻打开发送门控。在商用 Wi-Fi 6 网卡上，软件调度器在 2.5 ms 时隙下能让约 99% 的包落在所属时隙，但在饱和流量、0.5 ms 时隙下超过一半的包错过时隙。使用修改驱动的测试也表明，信道拥塞时仅靠调度不能保证送达。NIST 与 Intel 在带调度的 Wi-Fi 上完成了双机器人协同抬举；其公开摘要给出的是应用需求（8 ms 或更低），而非实测时延。",
+      "metrics": [
+        {
+          "id": "slot_miss_pct",
+          "label_en": "Packets outside their time slot",
+          "label_zh": "落在时隙之外的包",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "delivery_pct",
+          "label_en": "Packets delivered",
+          "label_zh": "包送达率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "latency_ms",
+          "label_en": "Latency",
+          "label_zh": "时延",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "slot_miss_pct",
+          "value": 1.11,
+          "value_text": "1.11%",
+          "conditions_en": "Wi-Fi 6 boards on Intel NUCs, AP in Wi-Fi 6 (802.11ax) mode, software time-aware scheduler in the AP, eight saturated UDP flows with 36-byte payloads; packets arriving outside their slot; 2.5 ms slots",
+          "conditions_zh": "Intel NUC 加 Wi-Fi 6 网卡，AP 工作在 Wi-Fi 6（802.11ax）模式，AP 内软件时间感知调度，八条饱和 UDP 流，36 字节载荷；落在所属时隙之外的包比例；2.5 ms 时隙",
+          "evidence": "testbed",
+          "who": "Soft-W-TSN (Miranda et al.)",
+          "date": "2023-11",
+          "entry": null,
+          "url": "https://repository.uantwerpen.be/docstore/d:irua:21715"
+        },
+        {
+          "metric": "slot_miss_pct",
+          "value": 3.78,
+          "value_text": "3.78%",
+          "conditions_en": "Wi-Fi 6 boards on Intel NUCs, AP in Wi-Fi 6 (802.11ax) mode, software time-aware scheduler in the AP, eight saturated UDP flows with 36-byte payloads; packets arriving outside their slot; 1 ms slots",
+          "conditions_zh": "Intel NUC 加 Wi-Fi 6 网卡，AP 工作在 Wi-Fi 6（802.11ax）模式，AP 内软件时间感知调度，八条饱和 UDP 流，36 字节载荷；落在所属时隙之外的包比例；1 ms 时隙",
+          "evidence": "testbed",
+          "who": "Soft-W-TSN (Miranda et al.)",
+          "date": "2023-11",
+          "entry": null,
+          "url": "https://repository.uantwerpen.be/docstore/d:irua:21715"
+        },
+        {
+          "metric": "slot_miss_pct",
+          "value": 54.81,
+          "value_text": "54.81%",
+          "conditions_en": "Wi-Fi 6 boards on Intel NUCs, AP in Wi-Fi 6 (802.11ax) mode, software time-aware scheduler in the AP, eight saturated UDP flows with 36-byte payloads; packets arriving outside their slot; 0.5 ms slots",
+          "conditions_zh": "Intel NUC 加 Wi-Fi 6 网卡，AP 工作在 Wi-Fi 6（802.11ax）模式，AP 内软件时间感知调度，八条饱和 UDP 流，36 字节载荷；落在所属时隙之外的包比例；0.5 ms 时隙",
+          "evidence": "testbed",
+          "who": "Soft-W-TSN (Miranda et al.)",
+          "date": "2023-11",
+          "entry": null,
+          "url": "https://repository.uantwerpen.be/docstore/d:irua:21715"
+        },
+        {
+          "metric": "delivery_pct",
+          "value": 95.82,
+          "value_text": "0.9582 of packets",
+          "conditions_en": "Modified Linux driver on commercial 802.11g-rate hardware, average over all tested traffic and interference scenarios; scheduled traffic, 10 ms cycle",
+          "conditions_zh": "商用硬件（802.11g 速率）加修改的 Linux 驱动，对全部流量与干扰场景取平均；调度业务，10 ms 周期",
+          "evidence": "testbed",
+          "who": "Gutiérrez Peón et al.",
+          "date": "2023-09",
+          "entry": null,
+          "url": "https://www.es.mdu.se/pdf_publications/7013.pdf"
+        },
+        {
+          "metric": "delivery_pct",
+          "value": 78.68,
+          "value_text": "0.7868 of packets over all scenarios; 0.9763 over the authors' best-case scenarios",
+          "conditions_en": "Modified Linux driver on commercial 802.11g-rate hardware, average over all tested traffic and interference scenarios; ordinary contention",
+          "conditions_zh": "商用硬件（802.11g 速率）加修改的 Linux 驱动，对全部流量与干扰场景取平均；普通竞争",
+          "evidence": "testbed",
+          "who": "Contention baseline, measured by Gutiérrez Peón et al.",
+          "date": "2023-09",
+          "entry": null,
+          "url": "https://www.es.mdu.se/pdf_publications/7013.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "latency_ms",
+          "value": 10,
+          "value_text": "all transmissions under 10 ms (upper bound listed)",
+          "conditions_en": "Linux time-aware shaper extended to Wi-Fi; Mininet-WiFi emulation without channel contention, 54 Mbit/s, two streams of 2 and 5 Mbit/s, 10 ms cycle; senders also scheduled",
+          "conditions_zh": "扩展到 Wi-Fi 的 Linux 时间感知整形器；Mininet-WiFi 网络模拟器（emulation，非纯仿真），无信道竞争，54 Mbit/s，两条 2 与 5 Mbit/s 的流，10 ms 周期；发送端同样受调度",
+          "evidence": "emulated",
+          "who": "Ergenc et al. (poster)",
+          "date": "2025-11",
+          "entry": null,
+          "url": "https://www.tkn.tu-berlin.de/bib/ergenc2025towards/ergenc2025towards.pdf"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 1.9,
+          "value_text": "about 1.9 ms; jitter about 0.9 ms",
+          "conditions_en": "ns-3 DetNetWiFi, Wi-Fi 6, two stations plus one or two Ethernet devices, five traffic classes, high load; aligned with the wired schedule",
+          "conditions_zh": "ns-3 DetNetWiFi，Wi-Fi 6，两个 STA 加一至两个以太网设备，五类业务，高负载；与有线调度对齐",
+          "evidence": "simulated",
+          "who": "Mada, Baron, Martino, Sofia",
+          "date": "2026-06-10",
+          "entry": "2026-06-11_arxiv-wifi6-dynamic-ru-tsn",
+          "url": "https://arxiv.org/abs/2606.11934"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 2.3,
+          "value_text": "about 2.3 ms; jitter about 1.4 ms",
+          "conditions_en": "ns-3 DetNetWiFi, Wi-Fi 6, two stations plus one or two Ethernet devices, five traffic classes, high load; ordinary priority contention (EDCA)",
+          "conditions_zh": "ns-3 DetNetWiFi，Wi-Fi 6，两个 STA 加一至两个以太网设备，五类业务，高负载；普通优先级竞争（EDCA）",
+          "evidence": "simulated",
+          "who": "EDCA, simulated by Mada et al.",
+          "date": "2026-06-10",
+          "entry": "2026-06-11_arxiv-wifi6-dynamic-ru-tsn",
+          "url": "https://arxiv.org/abs/2606.11934",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Time-aware gates in software above the driver",
+          "name_zh": "在驱动之上用软件实现时间门控",
+          "idea_en": "Run the gate schedule in the host and hand packets to an ordinary Wi-Fi card at the right moment.",
+          "idea_zh": "在主机上运行门控调度，在合适时刻把包交给普通 Wi-Fi 网卡。",
+          "strength_en": "Works with commercial cards and standard Linux tools.",
+          "strength_zh": "可用商用网卡和标准 Linux 工具。",
+          "limit_en": "The card still queues and contends, so short slots are missed.",
+          "limit_zh": "网卡仍会排队和竞争，短时隙会错过。",
+          "refs": [
+            {
+              "label": "Soft-W-TSN, 2023",
+              "entry": null,
+              "url": "https://repository.uantwerpen.be/docstore/d:irua:21715"
+            },
+            {
+              "label": "Linux time-aware shaper on Wi-Fi, 2025",
+              "entry": null,
+              "url": "https://www.tkn.tu-berlin.de/bib/ergenc2025towards/ergenc2025towards.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Hardware-timed release in a modified driver",
+          "name_zh": "修改驱动，由硬件定时发送",
+          "idea_en": "Use a timing feature already in commercial chips to release each queue on schedule.",
+          "idea_zh": "利用商用芯片已有的定时功能，按计划放行各队列。",
+          "strength_en": "Delivered more packets than contention when averaged over all scenarios.",
+          "strength_zh": "对所有场景取平均时，送达率高于普通竞争。",
+          "limit_en": "Clock synchronisation was software-only: even the least congested settings were out of sync at least 10% of the time.",
+          "limit_zh": "时钟同步仅靠软件：即使在拥塞最轻的配置下，也有至少 10% 的时间失步。",
+          "refs": [
+            {
+              "label": "Scheduled traffic on commercial devices, 2023",
+              "entry": null,
+              "url": "https://www.es.mdu.se/pdf_publications/7013.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Map wired classes to Wi-Fi priorities and resource units",
+          "name_zh": "把有线业务类别映射到 Wi-Fi 优先级和资源单元",
+          "idea_en": "Carry the Ethernet priority into the Wi-Fi access category and share resource units among active flows.",
+          "idea_zh": "把以太网优先级带入 Wi-Fi 接入类别，并在活跃流之间共享资源单元。",
+          "strength_en": "Sixteen flows over eight shared units were all served in simulation, at up to 4.16 ms.",
+          "strength_zh": "仿真中 16 条流共享 8 个资源单元均得到服务，时延最高 4.16 ms。",
+          "limit_en": "Shown with two stations in a simulator only.",
+          "limit_zh": "仅在含两个 STA 的仿真中展示。",
+          "refs": [
+            {
+              "label": "Dynamic resource units, 2026",
+              "entry": "2026-06-11_arxiv-wifi6-dynamic-ru-tsn",
+              "url": "https://arxiv.org/abs/2606.11934"
+            }
+          ]
+        },
+        {
+          "name_en": "Align R-TWT periods with the wired schedule",
+          "name_zh": "让 R-TWT 时段与有线调度对齐",
+          "idea_en": "Compute latency bounds for the combined schedule with network calculus.",
+          "idea_zh": "用网络演算计算组合调度的时延上界。",
+          "strength_en": "Gives a closed-form bound.",
+          "strength_zh": "给出闭式上界。",
+          "limit_en": "Only the abstract was read; it describes an analysis and reports no measurement.",
+          "limit_zh": "只读到摘要；摘要描述的是分析，未报告测量。",
+          "refs": [
+            {
+              "label": "Network-calculus study, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2307.14980"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-10",
+          "event_en": "NIST and Intel present a two-robot lifting task over Wi-Fi with a time-aware schedule.",
+          "event_zh": "NIST 与 Intel 展示在带时间感知调度的 Wi-Fi 上完成的双机器人抬举任务。",
+          "entry": null,
+          "url": "https://www.nist.gov/node/1736666"
+        },
+        {
+          "date": "2023-07",
+          "event_en": "A network-calculus analysis derives latency bounds for restricted TWT combined with a wired time-aware schedule.",
+          "event_zh": "一项网络演算分析推导出受限 TWT 与有线时间感知调度结合时的时延上界。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2307.14980"
+        },
+        {
+          "date": "2023-09",
+          "event_en": "Scheduled traffic is tested on commercial Wi-Fi hardware with a modified driver.",
+          "event_zh": "使用修改驱动，在商用 Wi-Fi 硬件上测试调度业务。",
+          "entry": null,
+          "url": "https://www.es.mdu.se/pdf_publications/7013.pdf"
+        },
+        {
+          "date": "2023-11",
+          "event_en": "Soft-W-TSN measures how often packets miss their slot on Wi-Fi 4, 5 and 6 modes.",
+          "event_zh": "Soft-W-TSN 测量在 Wi-Fi 4、5、6 模式下包错过时隙的比例。",
+          "entry": null,
+          "url": "https://repository.uantwerpen.be/docstore/d:irua:21715"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "An open-source kernel change lets the Linux time-aware shaper drive a Wi-Fi interface.",
+          "event_zh": "一项开源内核改动使 Linux 时间感知整形器可用于 Wi-Fi 接口。",
+          "entry": null,
+          "url": "https://www.tkn.tu-berlin.de/bib/ergenc2025towards/ergenc2025towards.pdf"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "A simulation links wired traffic classes to dynamic Wi-Fi 6 resource units.",
+          "event_zh": "一项仿真把有线业务类别与动态 Wi-Fi 6 资源单元联系起来。",
+          "entry": "2026-06-11_arxiv-wifi6-dynamic-ru-tsn",
+          "url": "https://arxiv.org/abs/2606.11934"
+        }
+      ],
+      "shipping_en": "No shipping Wi-Fi product with a documented time-sensitive schedule was found in this survey. The Linux shaper extension is described by its authors as open source and was evaluated in emulation.",
+      "shipping_zh": "本次调研未发现有文档说明支持时间敏感调度的在售 Wi-Fi 产品。Linux 整形器扩展据作者称为开源，仅在网络模拟器（emulation）中评估。",
+      "shipping_refs": [
+        {
+          "label": "Linux time-aware shaper on Wi-Fi, 2025",
+          "entry": null,
+          "url": "https://www.tkn.tu-berlin.de/bib/ergenc2025towards/ergenc2025towards.pdf"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No hardware result was found that combines a wired time-aware schedule with R-TWT protection.",
+          "zh": "未见把有线时间感知调度与 R-TWT 保护结合的硬件结果。"
+        },
+        {
+          "en": "Sub-millisecond slots on commercial cards under load remain unshown in the sources read.",
+          "zh": "所读来源中，商用网卡在负载下实现亚毫秒时隙尚无验证。"
+        },
+        {
+          "en": "No test covers a station moving between APs while a schedule is active.",
+          "zh": "没有测试覆盖调度生效期间 STA 在 AP 之间移动的情形。"
+        }
+      ]
+    }
+  ]
+}

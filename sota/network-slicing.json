@@ -1,0 +1,1589 @@
+{
+  "schema_version": 1,
+  "topic": "network-slicing",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: all 31 primary knowledge-base entries and 18 of the 32 related entries filed under other topics, plus about 20 outside papers, operator and vendor pages found by web search (radio schedulers, orchestrators, core security, commercial products). Blind spots: independent measurements on live operator networks were not found, so lab and emulated results dominate; several competing methods were re-run by the authors of the paper that reports them; some sources were read only as abstracts; transport-network slicing, slicing for sensing, satellite and drone-mounted cells, energy saving and digital twins have entries but no thread of their own; paywalled papers and Chinese-language sources were not searched systematically.",
+  "coverage_zh": "已读：本主题全部 31 篇主条目，以及归在其他主题下的 32 篇相关条目中的 18 篇，另有经网络搜索找到的约 20 篇外部论文、运营商和厂商页面（无线调度、编排器、核心网安全、商用产品）。已知盲区：未找到运营商现网的独立实测，因此以实验室和模拟结果为主；部分竞争方法由报告该结果的论文作者自行复测；部分来源只读了摘要；传输网切片、面向感知、卫星和无人机基站的切片、节能以及数字孪生虽有条目，但没有单列问题；未系统检索付费论文和中文来源。",
+  "threads": [
+    {
+      "id": "radio-isolation-under-load",
+      "question_en": "When the cell is congested, how well does a radio slice keep latency and throughput for the traffic it protects?",
+      "question_zh": "小区拥塞时，无线侧切片能在多大程度上保住受保护业务的时延和吞吐？",
+      "summary_en": "On one over-the-air open-source drone testbed, reserving radio resources kept protected latency between below 8 ms and about 25 ms after competing load was added; a radio-simulator test of per-stream slices reports 3.5-5.5 ms. The protection depends on what is actually reserved: streams that share one slice on a device still delay each other, and a slice with no uplink floor let a neighbour's ordinary traffic age drone telemetry to about 12 s in an emulated cell. No independent per-slice latency measurement on an operator's live network was found.",
+      "summary_zh": "在一个开源空口无人机测试床上，预留无线资源后，加入竞争负载时受保护业务的时延保持在 8 ms 以下到约 25 ms；一项在射频仿真器中对按数据流划分切片的测试报告为 3.5-5.5 ms。保护效果取决于实际预留了什么：同一终端上共用一个切片的多路数据仍会互相拖慢；在一个模拟小区中，切片没有上行保底资源时，相邻切片的正常流量使无人机遥测数据的陈旧程度达到约 12 秒。未找到在运营商现网上按切片独立测量时延的公开结果。",
+      "metrics": [
+        {
+          "id": "latency_under_load_ms",
+          "label_en": "Protected-traffic latency under load",
+          "label_zh": "负载下受保护业务的时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "data_age_p99_ms",
+          "label_en": "Age of received telemetry, 99th percentile",
+          "label_zh": "接收端遥测数据年龄 99 分位",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "tail_violation_cut_x",
+          "label_en": "Reduction of tail SLA violation",
+          "label_zh": "尾部 SLA 违约程度的降低倍数",
+          "unit": "x",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "latency_under_load_ms",
+          "value": 8,
+          "value_text": "below 8 ms downlink (below 20 ms uplink)",
+          "conditions_en": "Priority slice with 2/3 of the resources, bulk slice with 1/3; UDP bulk load added; OpenAirInterface gNB on USRP radios with FlexRIC, laboratory; band not stated",
+          "conditions_zh": "优先切片占 2/3 资源，大流量切片占 1/3；叠加 UDP 大流量；OpenAirInterface gNB（USRP 射频）加 FlexRIC，实验室环境；未说明频段",
+          "evidence": "testbed",
+          "who": "Baguer et al. (i2CAT, NEC Labs Europe)",
+          "date": "2026-08-10",
+          "entry": "2026-08-12_arxiv-bvlos-drones-oran-5g-slicing",
+          "url": "https://arxiv.org/abs/2608.09481"
+        },
+        {
+          "metric": "latency_under_load_ms",
+          "value": 25,
+          "value_text": "about 25 ms average for first-person-view video",
+          "conditions_en": "Same drone testbed with slicing, under congestion; the paper's limit for this video is 140 ms",
+          "conditions_zh": "同一无人机测试床，启用切片，拥塞条件下；论文采用的该类视频上限为 140 ms",
+          "evidence": "testbed",
+          "who": "Baguer et al. (i2CAT, NEC Labs Europe)",
+          "date": "2026-08-10",
+          "entry": "2026-08-12_arxiv-bvlos-drones-oran-5g-slicing",
+          "url": "https://arxiv.org/abs/2608.09481"
+        },
+        {
+          "metric": "latency_under_load_ms",
+          "value": 5.5,
+          "value_text": "3.5-5.5 ms, all frames delivered (upper end listed)",
+          "conditions_en": "Video-analytics stream in its own per-sensor slice, 70/30 downlink split with a bulk stream on the same device, bulk load raised to 60 Mbps; OpenAirInterface base station and device in the OpenAirInterface radio simulator (the paper's over-the-air bench was not used for this comparison)",
+          "conditions_zh": "视频分析流独占一个按传感器划分的切片，与同一终端上的大流量按 70/30 划分下行，大流量负载升至 60 Mbps；OpenAirInterface 基站和终端运行在 OpenAirInterface 射频仿真器中（该对比未使用论文的空口测试床）",
+          "evidence": "emulated",
+          "who": "SLED (Subedi et al.)",
+          "date": "2026-11-16",
+          "entry": "2026-11-19_arxiv-sled-sensor-slicing-intra-ue-mac-isolation-oran-sensor-to-hpc",
+          "url": "https://arxiv.org/abs/2611.21937"
+        },
+        {
+          "metric": "latency_under_load_ms",
+          "value": 1930,
+          "value_text": "1.93 s at 60 Mbps of bulk load (223 ms at 50 Mbps)",
+          "conditions_en": "Same radio-simulator test, but both streams share one ordinary network slice",
+          "conditions_zh": "同一射频仿真器测试，但两路数据共用一个普通网络切片",
+          "evidence": "emulated",
+          "who": "Ordinary per-device slicing, measured by the SLED authors",
+          "date": "2026-11-16",
+          "entry": "2026-11-19_arxiv-sled-sensor-slicing-intra-ue-mac-isolation-oran-sensor-to-hpc",
+          "url": "https://arxiv.org/abs/2611.21937",
+          "baseline": true
+        },
+        {
+          "metric": "data_age_p99_ms",
+          "value": 12160,
+          "value_text": "p99 12.16 s, median 11.62 s (baseline without the co-tenant load: p99 56.44 ms)",
+          "conditions_en": "Slices with no minimum uplink share; four co-tenant devices send ordinary uplink traffic; OpenAirInterface with ORANSlice, simulated radio (RFsim), 106 resource blocks, simulated drone",
+          "conditions_zh": "切片未设上行最低份额；同小区四个其他租户终端发送正常上行流量；OpenAirInterface 加 ORANSlice，模拟射频（RFsim），106 个资源块，模拟无人机",
+          "evidence": "emulated",
+          "who": "FlyBlind (Sonaglio et al.)",
+          "date": "2026-08-27",
+          "entry": "2026-09-01_arxiv-flyblind-cross-slice-timeliness-attack-uav",
+          "url": "https://arxiv.org/abs/2608.27604"
+        },
+        {
+          "metric": "data_age_p99_ms",
+          "value": 58,
+          "value_text": "p99 56-58 ms (upper end listed)",
+          "conditions_en": "Same setup and load, with a minimum uplink share of 20-80% set for the drone slice",
+          "conditions_zh": "同一设置和负载，为无人机切片设置 20-80% 的上行最低份额",
+          "evidence": "emulated",
+          "who": "FlyBlind mitigation test (Sonaglio et al.)",
+          "date": "2026-08-27",
+          "entry": "2026-09-01_arxiv-flyblind-cross-slice-timeliness-attack-uav",
+          "url": "https://arxiv.org/abs/2608.27604"
+        },
+        {
+          "metric": "tail_violation_cut_x",
+          "value": 9,
+          "value_text": "tail throughput and latency violations reduced by 9 times",
+          "conditions_en": "Zipper against a scheduler that only guarantees totals per slice; real-time emulation with channel traces, 100 MHz channel, up to 200 apps and more than 70 slices",
+          "conditions_zh": "Zipper 对比只保证切片总量的调度器；基于信道轨迹的实时模拟，100 MHz 信道，最多 200 个应用、70 多个切片",
+          "evidence": "emulated",
+          "who": "Zipper (Balasingam, Kotaru, Bahl)",
+          "date": "2024-04-16",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/nsdi24/presentation/balasingam"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Reserved shares per slice",
+          "name_zh": "按切片预留份额",
+          "idea_en": "Give each slice a dedicated, minimum and maximum percentage of physical resource blocks (PRBs), following the 3GPP policy model.",
+          "idea_zh": "按 3GPP 策略模型，为每个切片设定专用、最低和最高的物理资源块（PRB）比例。",
+          "strength_en": "Simple and auditable; a minimum uplink share removed the staleness problem in the FlyBlind test.",
+          "strength_zh": "简单、可审计；FlyBlind 测试中设置上行最低份额即消除了数据陈旧问题。",
+          "limit_en": "A dedicated share stays unused when the slice is idle, and a guaranteed total does not guarantee each user in the slice.",
+          "limit_zh": "切片空闲时专用份额被浪费；保证切片总量并不等于保证切片内每个用户。",
+          "refs": [
+            {
+              "label": "ORANSlice, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2410.12978"
+            },
+            {
+              "label": "BVLOS drone slicing, 2026",
+              "entry": "2026-08-12_arxiv-bvlos-drones-oran-5g-slicing",
+              "url": "https://arxiv.org/abs/2608.09481"
+            },
+            {
+              "label": "FlyBlind, 2026",
+              "entry": "2026-09-01_arxiv-flyblind-cross-slice-timeliness-attack-uav",
+              "url": "https://arxiv.org/abs/2608.27604"
+            }
+          ]
+        },
+        {
+          "name_en": "Channel-aware sharing between slices",
+          "name_zh": "切片间感知信道的共享",
+          "idea_en": "Choose which slice gets each block using the current channel quality of its users, then settle fairness over time.",
+          "idea_zh": "根据各切片用户当前信道质量决定资源块归属，再在时间上平衡公平性。",
+          "strength_en": "RadioSaber reports 17-72% higher throughput than channel-unaware slicing in simulation.",
+          "strength_zh": "RadioSaber 在仿真中报告吞吐比不感知信道的切片高 17-72%。",
+          "limit_en": "Shown in a simulator; it targets throughput and fairness, not a latency bound.",
+          "limit_zh": "只在仿真器中验证；目标是吞吐和公平，而不是时延上限。",
+          "refs": [
+            {
+              "label": "RadioSaber, 2023",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/nsdi23/presentation/chen-yongzhou"
+            }
+          ]
+        },
+        {
+          "name_en": "App-level guarantees inside a slice",
+          "name_zh": "切片内按应用保障",
+          "idea_en": "Track each app's channel and queue and compute the slice bandwidth that satisfies every app's request.",
+          "idea_zh": "跟踪每个应用的信道和队列，计算能满足所有应用请求的切片带宽。",
+          "strength_en": "Closes the gap between a satisfied slice and an unsatisfied user.",
+          "strength_zh": "弥补“切片达标但用户不达标”的差距。",
+          "limit_en": "Comparison with other schedulers was done in emulation; the authors leave highly mobile users to future work.",
+          "limit_zh": "与其他调度器的对比在模拟环境中完成；作者把高移动用户留作后续工作。",
+          "refs": [
+            {
+              "label": "Zipper, 2024",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/nsdi24/presentation/balasingam"
+            }
+          ]
+        },
+        {
+          "name_en": "Several slices inside one device",
+          "name_zh": "同一终端内多切片",
+          "idea_en": "Map each sensor stream to its own slice, buffer and session, so that streams on one device do not share a queue.",
+          "idea_zh": "把每路传感器数据映射到各自的切片、缓冲和会话，使同一终端上的数据不共用队列。",
+          "strength_en": "Per-slice throughput stayed on average within 0.9% and 1.4% of the target in two software stacks (radio simulator).",
+          "strength_zh": "在两套软件栈中，各切片吞吐平均偏离目标不超过 0.9% 和 1.4%（射频仿真器）。",
+          "limit_en": "Uses a custom control element that is not in the standard, so ordinary phones cannot use it.",
+          "limit_zh": "使用标准之外的自定义控制单元，普通手机无法使用。",
+          "refs": [
+            {
+              "label": "SLED, 2026",
+              "entry": "2026-11-19_arxiv-sled-sensor-slicing-intra-ue-mac-isolation-oran-sensor-to-hpc",
+              "url": "https://arxiv.org/abs/2611.21937"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-04",
+          "event_en": "RadioSaber makes both the split between slices and the scheduling inside a slice channel-aware (simulation).",
+          "event_zh": "RadioSaber 使切片间划分和切片内调度都感知信道（仿真）。",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/nsdi23/presentation/chen-yongzhou"
+        },
+        {
+          "date": "2024-04",
+          "event_en": "Zipper moves the guarantee from the slice total to each app and runs it on a virtualised 5G base-station testbed.",
+          "event_zh": "Zipper 把保障对象从切片总量细化到每个应用，并在虚拟化 5G 基站测试床上运行。",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/nsdi24/presentation/balasingam"
+        },
+        {
+          "date": "2024-10",
+          "event_en": "ORANSlice adds 3GPP-style slice shares to the open-source OpenAirInterface base station; later testbeds build on it.",
+          "event_zh": "ORANSlice 为开源 OpenAirInterface 基站加入 3GPP 式切片份额，后续测试床以此为基础。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2410.12978"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "A drone testbed reports steering latency of about 10 ms with slicing against about 30 ms without.",
+          "event_zh": "一个无人机测试床报告操控时延在启用切片时约 10 ms，未启用时约 30 ms。",
+          "entry": "2026-08-12_arxiv-bvlos-drones-oran-5g-slicing",
+          "url": "https://arxiv.org/abs/2608.09481"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "FlyBlind shows that latency and availability can look healthy while the received state is seconds old.",
+          "event_zh": "FlyBlind 表明时延和可用性看似正常时，接收到的状态可能已陈旧数秒。",
+          "entry": "2026-09-01_arxiv-flyblind-cross-slice-timeliness-attack-uav",
+          "url": "https://arxiv.org/abs/2608.27604"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "SLED extends slicing to individual sensor streams within one device.",
+          "event_zh": "SLED 把切片细化到单个终端内的各路传感器数据。",
+          "entry": "2026-11-19_arxiv-sled-sensor-slicing-intra-ue-mac-isolation-oran-sensor-to-hpc",
+          "url": "https://arxiv.org/abs/2611.21937"
+        }
+      ],
+      "shipping_en": "ORANSlice and the SLED software are open source. Operators sell slices (see the commercial thread), but the product pages read do not state how radio resources are reserved.",
+      "shipping_zh": "ORANSlice 与 SLED 软件为开源。运营商已销售切片产品（见商用问题），但所读产品页面均未说明无线资源如何预留。",
+      "shipping_refs": [
+        {
+          "label": "ORANSlice paper",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2410.12978"
+        },
+        {
+          "label": "SLED, 2026",
+          "entry": "2026-11-19_arxiv-sled-sensor-slicing-intra-ue-mac-isolation-oran-sensor-to-hpc",
+          "url": "https://arxiv.org/abs/2611.21937"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No published per-slice latency distribution from a congested live operator network, with a matched run without the slice.",
+          "zh": "没有公开的拥塞现网按切片时延分布，也没有对应的无切片对照测试。"
+        },
+        {
+          "en": "The over-the-air latency results come from one drone testbed with one cell; protection during handover between cells was not measured.",
+          "zh": "空口时延结果只来自一个单小区的无人机测试床；未测量跨小区切换时的保护效果。"
+        },
+        {
+          "en": "The uplink starvation case (FlyBlind), where the largest failure appeared, was shown only over a simulated radio and has not been reproduced over the air.",
+          "zh": "出现最严重失效的上行资源被挤占场景（FlyBlind）只在模拟射频上验证过，尚未在空口复现。"
+        },
+        {
+          "en": "The cost to unprotected users is rarely reported: in the drone test the background video slowed down when slicing was on.",
+          "zh": "很少报告对未受保护用户的代价：无人机测试中启用切片后背景视频变慢。"
+        }
+      ]
+    },
+    {
+      "id": "sla-control-and-admission",
+      "question_en": "Which control methods keep slices within their service-level agreement (SLA) while using fewer resources?",
+      "question_zh": "哪些控制方法能在少用资源的同时让切片满足服务等级协议（SLA）？",
+      "summary_en": "Learning-based controllers report low violation rates, but each on its own testbed, load and definition of a violation, so the figures below cannot be ranked. Refusing requests that cannot be met is a large part of some results: TriSLA reached zero violations while rejecting 47% of requests. Simple rules remain competitive in places; the FAROS authors report that a tuned threshold rule recovered more often than their learned policy.",
+      "summary_zh": "基于学习的控制器都报告了较低的违约率，但各自使用不同的测试床、负载和违约定义，因此下列数据不能排名。部分结果很大程度上来自拒绝无法满足的请求：TriSLA 实现零违约的同时拒绝了 47% 的请求。简单规则在某些场景仍有竞争力；FAROS 作者报告，调好的阈值规则比其学习策略恢复得更多。",
+      "metrics": [
+        {
+          "id": "sla_violation_pct",
+          "label_en": "SLA violation rate (each paper's own definition)",
+          "label_zh": "SLA 违约率（按各论文自己的定义）",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "decision_ms",
+          "label_en": "Time to compute one allocation",
+          "label_zh": "单次分配决策耗时",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "sla_violation_pct",
+          "value": 0.06,
+          "value_text": "0.06% during online learning; the authors report none after convergence",
+          "conditions_en": "OnSlicing; learning on a running end-to-end testbed (OpenAirInterface 4G and 5G, OpenDaylight transport, OpenAir-CN core); from the abstract",
+          "conditions_zh": "OnSlicing；在运行中的端到端测试床上在线学习（OpenAirInterface 4G 与 5G、OpenDaylight 传输、OpenAir-CN 核心网）；数据取自摘要",
+          "evidence": "testbed",
+          "who": "OnSlicing (Liu, Choi, Han)",
+          "date": "2021-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.01616"
+        },
+        {
+          "metric": "sla_violation_pct",
+          "value": 0,
+          "value_text": "0% among the 123 admitted slices (100% compliance)",
+          "conditions_en": "TriSLA; 240 requests in eight stress scenarios, 46.67% rejected; free5GC, emulated radio (UERANSIM) and transport (Mininet)",
+          "conditions_zh": "TriSLA；八种压力场景共 240 个请求，拒绝 46.67%；free5GC，模拟无线（UERANSIM）与传输（Mininet）",
+          "evidence": "emulated",
+          "who": "TriSLA (Lisboa, Bruno, Both)",
+          "date": "2026-09-01",
+          "entry": "2026-09-03_arxiv-trisla-preventive-closed-loop-slicing",
+          "url": "https://arxiv.org/abs/2609.01293"
+        },
+        {
+          "metric": "sla_violation_pct",
+          "value": 48.8,
+          "value_text": "51.2% compliance when every request is accepted (48.8% violation, derived)",
+          "conditions_en": "Same TriSLA workload, always-accept rule",
+          "conditions_zh": "同一 TriSLA 负载，全部接受",
+          "evidence": "emulated",
+          "who": "Always-accept baseline, measured by the TriSLA authors",
+          "date": "2026-09-01",
+          "entry": "2026-09-03_arxiv-trisla-preventive-closed-loop-slicing",
+          "url": "https://arxiv.org/abs/2609.01293",
+          "baseline": true
+        },
+        {
+          "metric": "sla_violation_pct",
+          "value": 19.6,
+          "value_text": "80.4% compliance with a fixed threshold (19.6% violation, derived)",
+          "conditions_en": "Same TriSLA workload, static admission threshold",
+          "conditions_zh": "同一 TriSLA 负载，静态准入阈值",
+          "evidence": "emulated",
+          "who": "Static-threshold baseline, measured by the TriSLA authors",
+          "date": "2026-09-01",
+          "entry": "2026-09-03_arxiv-trisla-preventive-closed-loop-slicing",
+          "url": "https://arxiv.org/abs/2609.01293",
+          "baseline": true
+        },
+        {
+          "metric": "sla_violation_pct",
+          "value": 6.8,
+          "value_text": "6.8% latency violations for the low-latency slice (5.2% for broadband)",
+          "conditions_en": "SlicePlanner; one simulated cell, 26 users in three slices, 10 ms limit for the low-latency slice, 2.5 times demand spike",
+          "conditions_zh": "SlicePlanner；单个仿真小区，三个切片共 26 个用户，低时延切片上限 10 ms，需求突增 2.5 倍",
+          "evidence": "simulated",
+          "who": "SlicePlanner (Al-Chaab, Younis, Pompili)",
+          "date": "2026-11-25",
+          "entry": "2026-11-27_arxiv-sliceplanner-logic-guided-agentic-ai-network-slicing-open-ran",
+          "url": "https://arxiv.org/abs/2611.33664"
+        },
+        {
+          "metric": "sla_violation_pct",
+          "value": 41.5,
+          "value_text": "41.5% for the low-latency slice (38.2% for broadband); reinforcement-learning slicing 13.4% and 10.5%",
+          "conditions_en": "Same simulation, fixed slice shares",
+          "conditions_zh": "同一仿真，固定切片份额",
+          "evidence": "simulated",
+          "who": "Static slicing, simulated by the SlicePlanner authors",
+          "date": "2026-11-25",
+          "entry": "2026-11-27_arxiv-sliceplanner-logic-guided-agentic-ai-network-slicing-open-ran",
+          "url": "https://arxiv.org/abs/2611.33664",
+          "baseline": true
+        },
+        {
+          "metric": "sla_violation_pct",
+          "value": 1.35,
+          "value_text": "1.35% of low-latency packets miss the 5 ms deadline (fixed scheduler 3.73%)",
+          "conditions_en": "Risk-aware hierarchical learning; one simulated cell, 10 MHz, 6 low-latency and 8 broadband users; no decoding errors modelled",
+          "conditions_zh": "风险感知分层学习；单个仿真小区，10 MHz，6 个低时延用户和 8 个宽带用户；未建模译码错误",
+          "evidence": "simulated",
+          "who": "Hussain, Gurer, Kalem, Coleri",
+          "date": "2026-11-18",
+          "entry": "2026-11-24_arxiv-risk-aware-safe-hierarchical-learning-embb-urllc-resource-allocation-oran",
+          "url": "https://arxiv.org/abs/2611.24497"
+        },
+        {
+          "metric": "decision_ms",
+          "value": 4,
+          "value_text": "within 4 ms in nearly all cases",
+          "conditions_en": "xSlice controller running next to an over-the-air 5G base station with 10 commercial phones, band n78",
+          "conditions_zh": "xSlice 控制器，配合空口 5G 基站和 10 部商用手机，n78 频段",
+          "evidence": "testbed",
+          "who": "xSlice (Yan et al.)",
+          "date": "2026-01-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.14343"
+        },
+        {
+          "metric": "decision_ms",
+          "value": 6.5,
+          "value_text": "6.5 ms (standard deviation 0.8) for the per-slice agents",
+          "conditions_en": "CoSlice small neural agents; server with AMD EPYC 9354 and RTX PRO 6000; base station and phones run in a radio simulator",
+          "conditions_zh": "CoSlice 小型神经网络智能体；AMD EPYC 9354 加 RTX PRO 6000 服务器；基站与终端运行在射频仿真器中",
+          "evidence": "emulated",
+          "who": "CoSlice (Wang, Chen, Choi)",
+          "date": "2026-11-18",
+          "entry": "2026-11-25_arxiv-coslice-llm-coordinated-multi-agent-rl-oran-slicing-prb-allocation",
+          "url": "https://arxiv.org/abs/2611.23909"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Online reinforcement learning with a safety net",
+          "name_zh": "带安全兜底的在线强化学习",
+          "idea_en": "Learn the split between slices from live feedback, and fall back to a rule or a constraint check when a violation is likely.",
+          "idea_zh": "根据实时反馈学习切片间划分，在可能违约时退回规则或约束检查。",
+          "strength_en": "Adapts to load and channel changes; xSlice reports 67% lower performance regret than Zipper with 10 phones.",
+          "strength_zh": "能适应负载和信道变化；xSlice 报告在 10 部手机上性能遗憾值比 Zipper 低 67%。",
+          "limit_en": "Results are tied to the training cell; FAROS's own comparison found a tuned threshold rule ahead (97.57% against 90.56% ten-step recovery).",
+          "limit_zh": "结果与训练小区绑定；FAROS 自身对比显示调好的阈值规则领先（十步恢复率 97.57% 对 90.56%）。",
+          "refs": [
+            {
+              "label": "OnSlicing, 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2111.01616"
+            },
+            {
+              "label": "xSlice, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2509.14343"
+            },
+            {
+              "label": "FAROS, 2026",
+              "entry": "2026-11-11_arxiv-faros-forecast-aware-risk-informed-rl-proactive-oran-slicing",
+              "url": "https://arxiv.org/abs/2611.12638"
+            },
+            {
+              "label": "Risk-aware hierarchical learning, 2026",
+              "entry": "2026-11-24_arxiv-risk-aware-safe-hierarchical-learning-embb-urllc-resource-allocation-oran",
+              "url": "https://arxiv.org/abs/2611.24497"
+            }
+          ]
+        },
+        {
+          "name_en": "Check feasibility before admitting",
+          "name_zh": "准入前先判断可行性",
+          "idea_en": "Predict or price whether a requested slice can be met, then accept, renegotiate or reject.",
+          "idea_zh": "先预测或定价判断所请求切片能否满足，再接受、重新协商或拒绝。",
+          "strength_en": "Avoids over-commitment; OPA reports 32.2% more revenue than a multi-agent learning baseline in simulation and gives a worst-case bound for one variant.",
+          "strength_zh": "避免超额承诺；OPA 在仿真中报告收入比多智能体学习基线高 32.2%，其中一个变体有最坏情况界。",
+          "limit_en": "Good compliance can hide many refusals: TriSLA rejected 46.67% and OPA admitted 79.96%.",
+          "limit_zh": "高合规率可能掩盖大量拒绝：TriSLA 拒绝 46.67%，OPA 接纳 79.96%。",
+          "refs": [
+            {
+              "label": "TriSLA, 2026",
+              "entry": "2026-09-03_arxiv-trisla-preventive-closed-loop-slicing",
+              "url": "https://arxiv.org/abs/2609.01293"
+            },
+            {
+              "label": "OPA, 2026",
+              "entry": "2026-08-05_arxiv-opa-online-slice-admission-pricing",
+              "url": "https://arxiv.org/abs/2608.03954"
+            }
+          ]
+        },
+        {
+          "name_en": "Split the end-to-end target across domains",
+          "name_zh": "把端到端目标分解到各域",
+          "idea_en": "Learn how to divide a latency and rate target between access, transport and core, each run by its own controller.",
+          "idea_zh": "学习如何在接入、传输和核心网之间分配时延与速率目标，各域由自己的控制器管理。",
+          "strength_en": "Fits operator organisation, where no controller sees everything.",
+          "strength_zh": "符合运营商的组织方式：没有一个控制器能看到全部信息。",
+          "limit_en": "Evaluated only in a simulator, with reward rather than measured latency.",
+          "limit_zh": "只在仿真器中评估，指标是奖励值而非实测时延。",
+          "refs": [
+            {
+              "label": "CCKB, 2026",
+              "entry": "2026-09-16_arxiv-network-slice-decomposition-contextual-bandits",
+              "url": "https://arxiv.org/abs/2609.09624"
+            }
+          ]
+        },
+        {
+          "name_en": "Analytical sizing",
+          "name_zh": "解析法定容",
+          "idea_en": "Derive the smallest number of blocks that keeps the probability of a delay violation under a target.",
+          "idea_zh": "推导使时延违约概率低于目标所需的最少资源块数。",
+          "strength_en": "Explicit bounds for rare events that short tests cannot observe: 45 blocks at a target of one in a million, against 63 for the Chernoff-union bound the authors compare with (figures from the revised paper of November 2026).",
+          "strength_zh": "对短测试观察不到的罕见事件给出显式界：百万分之一目标下需 45 个资源块，作者用作对比的 Chernoff 联合界需 63 个（数字取自 2026 年 11 月的论文修订版）。",
+          "limit_en": "Assumes a traffic and fading model; checked only numerically.",
+          "limit_zh": "依赖业务与衰落模型假设；只做了数值验证。",
+          "refs": [
+            {
+              "label": "Martingale bounds, 2026",
+              "entry": "2026-10-28_arxiv-martingale-rb-partitioning-bounds-urllc-embb-slicing",
+              "url": "https://arxiv.org/abs/2610.36602"
+            }
+          ]
+        },
+        {
+          "name_en": "Detect clashes between controllers",
+          "name_zh": "检测控制器之间的冲突",
+          "idea_en": "Log what each control app asks for and flag user guarantees that exceed their slice's cap or the cell budget.",
+          "idea_zh": "记录各控制应用的请求，标出超出切片上限或小区预算的用户级保障。",
+          "strength_en": "Works on a physical testbed with commercial devices: 147 cap violations were logged in 276 cycles.",
+          "strength_zh": "可在带商用终端的实物测试床上运行：276 个周期内记录到 147 次超出上限。",
+          "limit_en": "Detects conflicts but does not resolve them, and does not measure the harm to users.",
+          "limit_zh": "只检测、不解决冲突，也未测量对用户的影响。",
+          "refs": [
+            {
+              "label": "xApp conflicts, 2026",
+              "entry": "2026-10-27_arxiv-xapp-conflicts-oran-slicing-vs-per-ue-scheduling-testbed",
+              "url": "https://arxiv.org/abs/2610.32254"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-11",
+          "event_en": "OnSlicing trains online on an end-to-end testbed with near-zero violations.",
+          "event_zh": "OnSlicing 在端到端测试床上在线训练，违约接近于零。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.01616"
+        },
+        {
+          "date": "2025-09",
+          "event_en": "xSlice runs a learning controller over the air with 10 commercial phones.",
+          "event_zh": "xSlice 在空口环境下用 10 部商用手机运行学习型控制器。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.14343"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "OPA replaces a learned admission policy with resource prices.",
+          "event_zh": "OPA 用资源定价取代学习型准入策略。",
+          "entry": "2026-08-05_arxiv-opa-online-slice-admission-pricing",
+          "url": "https://arxiv.org/abs/2608.03954"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "TriSLA measures the full path from request to admission, provisioning and runtime check.",
+          "event_zh": "TriSLA 测量从请求到准入、开通和运行时检查的完整路径。",
+          "entry": "2026-09-03_arxiv-trisla-preventive-closed-loop-slicing",
+          "url": "https://arxiv.org/abs/2609.01293"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A physical testbed study logs conflicts between a slice-level and a user-level control app.",
+          "event_zh": "一项实物测试床研究记录了切片级与用户级控制应用之间的冲突。",
+          "entry": "2026-10-27_arxiv-xapp-conflicts-oran-slicing-vs-per-ue-scheduling-testbed",
+          "url": "https://arxiv.org/abs/2610.32254"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "FAROS and SlicePlanner add explicit rule checks before a learned or proposed action is executed.",
+          "event_zh": "FAROS 与 SlicePlanner 在执行学习或提议的动作前加入显式规则检查。",
+          "entry": "2026-11-11_arxiv-faros-forecast-aware-risk-informed-rl-proactive-oran-slicing",
+          "url": "https://arxiv.org/abs/2611.12638"
+        }
+      ],
+      "shipping_en": "The xSlice authors published source code. No operator or vendor page read here names a learning-based slice controller in commercial use.",
+      "shipping_zh": "xSlice 作者已公开源代码。所读的运营商和厂商页面均未说明有基于学习的切片控制器投入商用。",
+      "shipping_refs": [
+        {
+          "label": "xSlice paper",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.14343"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "There is no shared load trace and violation definition, so results from different papers cannot be compared directly.",
+          "zh": "没有共用的负载轨迹和违约定义，不同论文的结果无法直接比较。"
+        },
+        {
+          "en": "No controller here was tested across several real cells with interference and handover.",
+          "zh": "这里没有控制器在存在干扰和切换的多个真实小区上测试过。"
+        },
+        {
+          "en": "Rejected or renegotiated requests are not reported consistently next to the violation rate.",
+          "zh": "违约率旁边很少一致地给出被拒绝或重新协商的请求比例。"
+        },
+        {
+          "en": "Conflicts between slice-level and user-level controllers have been logged on hardware, but their effect on users was not measured.",
+          "zh": "已在实物上记录切片级与用户级控制器的冲突，但未测量其对用户的影响。"
+        }
+      ]
+    },
+    {
+      "id": "creation-and-change-time",
+      "question_en": "How long does it take to create a slice, change it, or move a running session to another slice?",
+      "question_zh": "创建切片、修改切片，或把进行中的会话换到另一个切片需要多久？",
+      "summary_en": "Three research orchestrators report roughly 20 to 55 s to create an end-to-end slice on small testbeds, with the core network the slowest domain to deploy in NASP; TriSLA reports about 4 s, but the papers may not start the clock from the same state. Changing a running slice took METIS up to 5.1 s. In the Orchra authors' tests, moving a session between slices by conventional methods interrupted user traffic for about 112 to 245 ms; Orchra reports 1.86 ms by keeping the session state outside the network functions, over an emulated radio. These times cover software set-up only, not planning, testing or commercial approval.",
+      "summary_zh": "三个研究型编排器在小型测试床上创建端到端切片约需 20 至 55 秒，其中 NASP 中核心网是部署最慢的域；TriSLA 报告约 4 秒，但各论文的计时起点可能不同。METIS 修改运行中的切片最多需 5.1 秒。在 Orchra 作者的测试中，用常规方法做会话跨切片迁移会使用户面中断约 112 至 245 ms；Orchra 把会话状态放到网元之外，在模拟无线环境下报告为 1.86 ms。这些时间只包括软件开通，不含规划、测试或商务审批。",
+      "metrics": [
+        {
+          "id": "create_s",
+          "label_en": "Slice creation time",
+          "label_zh": "切片创建时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "update_s",
+          "label_en": "Time to change a running slice",
+          "label_zh": "修改运行中切片的时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "switch_gap_ms",
+          "label_en": "Traffic interruption when a session changes slice",
+          "label_zh": "会话换切片时的业务中断",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "create_s",
+          "value": 22.4,
+          "value_text": "at most 22.4 s (delete 32.1 s, upgrade 52.2 s)",
+          "conditions_en": "METIS; Kubernetes, OpenAirInterface radio and Open5GS core, three physical devices over the air",
+          "conditions_zh": "METIS；Kubernetes，OpenAirInterface 无线与 Open5GS 核心网，三台实物终端经空口接入",
+          "evidence": "testbed",
+          "who": "METIS (Divband et al.)",
+          "date": "2026-07-31",
+          "entry": "2026-08-04_arxiv-metis-declarative-slice-orchestrator",
+          "url": "https://arxiv.org/abs/2607.29282"
+        },
+        {
+          "metric": "create_s",
+          "value": 45,
+          "value_text": "below 45 s for every slice management operation evaluated (upper bound listed)",
+          "conditions_en": "i2Slicer; average time per management operation over 100 iterations, slice activation being the slowest; separate session and user-plane functions per slice; Open5GS, Amarisoft base station, Open Source MANO with OpenStack",
+          "conditions_zh": "i2Slicer；各管理操作 100 次迭代的平均耗时，其中切片激活最慢；每个切片独立的会话管理与用户面网元；Open5GS、Amarisoft 基站、Open Source MANO 加 OpenStack",
+          "evidence": "testbed",
+          "who": "i2Slicer (Catalan-Cid et al., i2CAT)",
+          "date": "2026-06-05",
+          "entry": "2026-06-08_arxiv-i2slicer-5g-sa-slice-orchestration",
+          "url": "https://arxiv.org/abs/2606.06955"
+        },
+        {
+          "metric": "create_s",
+          "value": 53,
+          "value_text": "about 53 s for the low-latency slice (about 22 s for a shared slice, 42 s for the massive-IoT slice)",
+          "conditions_en": "NASP; free5GC, emulated radio (my5G-RANTester) and transport (Mininet), rented cloud virtual machines",
+          "conditions_zh": "NASP；free5GC，模拟无线（my5G-RANTester）与传输（Mininet），租用云虚拟机",
+          "evidence": "emulated",
+          "who": "NASP (Grings et al.)",
+          "date": "2026-03-25",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.24051"
+        },
+        {
+          "metric": "create_s",
+          "value": 4.05,
+          "value_text": "4,046 ms average from request to provisioned slice, about 70% of it provisioning",
+          "conditions_en": "TriSLA; includes the admission decision; free5GC, UERANSIM, Mininet; what was already running before the request may differ from the other rows",
+          "conditions_zh": "TriSLA；包含准入决策；free5GC、UERANSIM、Mininet；请求前已在运行的部分可能与其他各行不同",
+          "evidence": "emulated",
+          "who": "TriSLA (Lisboa, Bruno, Both)",
+          "date": "2026-09-01",
+          "entry": "2026-09-03_arxiv-trisla-preventive-closed-loop-slicing",
+          "url": "https://arxiv.org/abs/2609.01293"
+        },
+        {
+          "metric": "update_s",
+          "value": 5.1,
+          "value_text": "at most 5.1 s",
+          "conditions_en": "METIS; same testbed as above",
+          "conditions_zh": "METIS；测试床同上",
+          "evidence": "testbed",
+          "who": "METIS (Divband et al.)",
+          "date": "2026-07-31",
+          "entry": "2026-08-04_arxiv-metis-declarative-slice-orchestrator",
+          "url": "https://arxiv.org/abs/2607.29282"
+        },
+        {
+          "metric": "switch_gap_ms",
+          "value": 1.86,
+          "value_text": "1.86 ms user-plane recovery; 48.35 ms total switching time; 0.78% loss",
+          "conditions_en": "Orchra; 200 moves between a broadband and a low-latency slice at 50 Mbps UDP; OpenAirInterface core, emulated radio (UERANSIM)",
+          "conditions_zh": "Orchra；宽带切片与低时延切片之间迁移 200 次，50 Mbps UDP；OpenAirInterface 核心网，模拟无线（UERANSIM）",
+          "evidence": "emulated",
+          "who": "Orchra (Kiggundu, Han, Schotten)",
+          "date": "2026-08-21",
+          "entry": "2026-08-24_arxiv-orchra-stateful-cross-slice-migration",
+          "url": "https://arxiv.org/abs/2608.20893"
+        },
+        {
+          "metric": "switch_gap_ms",
+          "value": 245.5,
+          "value_text": "245.50 ms by recreating the container; 112.40 ms by restarting the process",
+          "conditions_en": "Same Orchra setup, conventional methods",
+          "conditions_zh": "同一 Orchra 环境，常规方法",
+          "evidence": "emulated",
+          "who": "Conventional methods, measured by the Orchra authors",
+          "date": "2026-08-21",
+          "entry": "2026-08-24_arxiv-orchra-stateful-cross-slice-migration",
+          "url": "https://arxiv.org/abs/2608.20893",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Declared target state",
+          "name_zh": "声明式目标状态",
+          "idea_en": "Describe the slice as a desired state; controllers keep comparing and repairing, as Kubernetes does for software.",
+          "idea_zh": "把切片描述为期望状态，控制器像 Kubernetes 管理软件那样持续比较并修复。",
+          "strength_en": "Creation, change and repair use the same mechanism; METIS recovered from injected failures in under 19 s.",
+          "strength_zh": "创建、修改和修复使用同一机制；METIS 从注入的故障中恢复不到 19 秒。",
+          "limit_en": "Shown with three devices and an open-source core and radio.",
+          "limit_zh": "只用三台终端以及开源核心网和无线验证。",
+          "refs": [
+            {
+              "label": "METIS, 2026",
+              "entry": "2026-08-04_arxiv-metis-declarative-slice-orchestrator",
+              "url": "https://arxiv.org/abs/2607.29282"
+            }
+          ]
+        },
+        {
+          "name_en": "Shared control plane, separate user plane",
+          "name_zh": "共享控制面，独立用户面",
+          "idea_en": "Start a new session and user-plane function per slice and reuse the rest of the core.",
+          "idea_zh": "每个切片新建会话管理和用户面网元，其余核心网功能复用。",
+          "strength_en": "Later slices need fewer resources: 3 virtual CPUs and 2 GB of memory in i2Slicer.",
+          "strength_zh": "后续切片所需资源更少：i2Slicer 中为 3 个虚拟 CPU 和 2 GB 内存。",
+          "limit_en": "Slightly slower to activate than one all-in-one instance.",
+          "limit_zh": "激活时间略长于一体化实例。",
+          "refs": [
+            {
+              "label": "i2Slicer, 2026",
+              "entry": "2026-06-08_arxiv-i2slicer-5g-sa-slice-orchestration",
+              "url": "https://arxiv.org/abs/2606.06955"
+            },
+            {
+              "label": "NASP, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2505.24051"
+            }
+          ]
+        },
+        {
+          "name_en": "Predesigned catalogue",
+          "name_zh": "预先设计的目录",
+          "idea_en": "Validate a small set of templates in advance and serve each request with one that satisfies it.",
+          "idea_zh": "事先验证少量模板，为每个请求选用能满足它的模板。",
+          "strength_en": "Removes design and validation from the request path; demand-aware selection cut cost by up to 14.5% against the strongest clustering baseline.",
+          "strength_zh": "把设计和验证移出请求路径；考虑需求的选择比最强的聚类基线成本最多低 14.5%。",
+          "limit_en": "Requests get a stricter template than needed; evaluated on model networks, without timing.",
+          "limit_zh": "请求得到的模板往往比所需更严格；只在模型网络上评估，未给出时间。",
+          "refs": [
+            {
+              "label": "Slice catalogue design, 2026",
+              "entry": "2026-12-02_arxiv-demand-aware-network-slice-catalog-design-k-nscp",
+              "url": "https://arxiv.org/abs/2611.39619"
+            }
+          ]
+        },
+        {
+          "name_en": "Keep session state outside the network function",
+          "name_zh": "把会话状态放在网元之外",
+          "idea_en": "Copy the session context to a fast shared store while traffic flows, then switch the path in one step.",
+          "idea_zh": "业务不中断时把会话上下文复制到高速共享存储，再一步切换路径。",
+          "strength_en": "Avoids registering the device again.",
+          "strength_zh": "避免终端重新注册。",
+          "limit_en": "Relies on changes to one open-source core; the authors note that no standard procedure exists.",
+          "limit_zh": "依赖对某一开源核心网的改动；作者指出尚无标准流程。",
+          "refs": [
+            {
+              "label": "Orchra, 2026",
+              "entry": "2026-08-24_arxiv-orchra-stateful-cross-slice-migration",
+              "url": "https://arxiv.org/abs/2608.20893"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-05",
+          "event_en": "NASP reports that the core network is the slowest domain to deploy when a slice is created.",
+          "event_zh": "NASP 报告创建切片时核心网是部署最慢的域。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.24051"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "i2Slicer times activation with real radio equipment over 100 runs.",
+          "event_zh": "i2Slicer 用真实无线设备对激活过程计时 100 次。",
+          "entry": "2026-06-08_arxiv-i2slicer-5g-sa-slice-orchestration",
+          "url": "https://arxiv.org/abs/2606.06955"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "METIS measures create, change, upgrade, delete and repair on one testbed.",
+          "event_zh": "METIS 在同一测试床上测量创建、修改、升级、删除和修复。",
+          "entry": "2026-08-04_arxiv-metis-declarative-slice-orchestrator",
+          "url": "https://arxiv.org/abs/2607.29282"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Orchra moves live sessions between slices without a new registration.",
+          "event_zh": "Orchra 无需重新注册即可在切片间迁移进行中的会话。",
+          "entry": "2026-08-24_arxiv-orchra-stateful-cross-slice-migration",
+          "url": "https://arxiv.org/abs/2608.20893"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A catalogue design method chooses templates from past demand.",
+          "event_zh": "一种目录设计方法根据历史需求选择模板。",
+          "entry": "2026-12-02_arxiv-demand-aware-network-slice-catalog-design-k-nscp",
+          "url": "https://arxiv.org/abs/2611.39619"
+        }
+      ],
+      "shipping_en": "Vodafone Business says its Local Slicing can be provisioned temporarily or permanently and gives no set-up time in the page read. The Orchra code is public.",
+      "shipping_zh": "Vodafone Business 称其 Local Slicing 可临时或长期开通，所读页面未给出开通时间。Orchra 代码已公开。",
+      "shipping_refs": [
+        {
+          "label": "Vodafone Local Slicing, 2026",
+          "entry": null,
+          "url": "https://www.vodafone.co.uk/newscentre/press-release/uk-first-commercial-5gplus-network-slicing-local-slicing/"
+        },
+        {
+          "label": "Orchra, 2026",
+          "entry": "2026-08-24_arxiv-orchra-stateful-cross-slice-migration",
+          "url": "https://arxiv.org/abs/2608.20893"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No operator has published how long it takes from an order to a working slice, in the sources read.",
+          "zh": "所读来源中没有运营商公布从下单到切片可用所需的时间。"
+        },
+        {
+          "en": "Session moves between slices were not measured with a real phone or a real radio link.",
+          "zh": "会话跨切片迁移没有用真实手机或真实无线链路测量过。"
+        },
+        {
+          "en": "Creation times start from different states (images cached, functions already running), and the papers do not define a common start point.",
+          "zh": "各论文的创建时间起点不同（镜像是否已缓存、网元是否已运行），没有统一定义。"
+        },
+        {
+          "en": "No test covers a slice that spans two operators or a roaming user.",
+          "zh": "没有覆盖跨两家运营商或漫游用户的切片测试。"
+        }
+      ]
+    },
+    {
+      "id": "core-isolation-security",
+      "question_en": "Can a tenant in one slice disturb or attack another slice through the shared core network?",
+      "question_zh": "一个切片的租户能否通过共享核心网干扰或攻击另一个切片？",
+      "summary_en": "In lab cores, yes, when slices share a physical node. A flood from one slice caused about 30% packet loss in low-latency slices even when each had its own user plane function (UPF) container, and none when their UPFs were also placed on separate nodes (virtual machines standing in for physical servers in this testbed). A second route is a tunnel packet hidden inside a user's own packet, which reached other slices in every shared layout tested. Under normal load, separate UPF processes kept the low-latency slice's forwarding delay steady while the broadband slice's delay grew. The slice tests use open-source cores with emulated radios.",
+      "summary_zh": "在实验室核心网中，只要切片共用物理节点就可以。来自一个切片的洪泛使低时延切片丢包约 30%，即使后者各有独立的用户面功能（UPF）容器；当它们的 UPF 还部署在不同节点上时丢包为零（该测试床用虚拟机代表物理服务器）。另一途径是把隧道报文藏在用户自己的报文里，在所有共享布局中都到达了其他切片。正常负载下，独立的 UPF 进程使低时延切片的转发时延保持稳定，而宽带切片的时延上升。这些切片测试使用开源核心网和模拟无线。",
+      "metrics": [
+        {
+          "id": "victim_loss_pct",
+          "label_en": "Packet loss in the victim slice under a flood",
+          "label_zh": "洪泛攻击下受害切片的丢包率",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "upf_p99_us",
+          "label_en": "UPF forwarding delay, 99th percentile",
+          "label_zh": "UPF 转发时延 99 分位",
+          "unit": "us",
+          "better": "lower"
+        },
+        {
+          "id": "mitigation_ms",
+          "label_en": "Time to cut off the attacker",
+          "label_zh": "切断攻击者所需时间",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "victim_loss_pct",
+          "value": 29.9,
+          "value_text": "29.9% and 29.7% in the two low-latency slices",
+          "conditions_en": "All slices share UPFs and host; 10,000 packets/s flood from another slice; free5GC, UERANSIM, virtual machines on one server",
+          "conditions_zh": "所有切片共用 UPF 和主机；来自另一切片的每秒 1 万包洪泛；free5GC、UERANSIM，单台服务器上的虚拟机",
+          "evidence": "emulated",
+          "who": "Fully shared layout, measured by AbdulGhaffar and Matrawy",
+          "date": "2026-11-18",
+          "entry": "2026-11-23_arxiv-slice-isolation-as-a-service-cross-slice-gtp-in-gtp-defense",
+          "url": "https://arxiv.org/abs/2611.23826",
+          "baseline": true
+        },
+        {
+          "metric": "victim_loss_pct",
+          "value": 30.6,
+          "value_text": "29.8% and 30.6% (higher value listed)",
+          "conditions_en": "Same flood; low-latency slices have their own UPF containers on the node shared with the attacking slice",
+          "conditions_zh": "同样的洪泛；低时延切片有独立 UPF 容器，但与攻击切片共用节点",
+          "evidence": "emulated",
+          "who": "Separate containers only, AbdulGhaffar and Matrawy",
+          "date": "2026-11-18",
+          "entry": "2026-11-23_arxiv-slice-isolation-as-a-service-cross-slice-gtp-in-gtp-defense",
+          "url": "https://arxiv.org/abs/2611.23826"
+        },
+        {
+          "metric": "victim_loss_pct",
+          "value": 0,
+          "value_text": "0% in both low-latency slices",
+          "conditions_en": "Same flood; own UPF containers placed on separate nodes (each node is a virtual machine; the whole testbed runs on one physical server)",
+          "conditions_zh": "同样的洪泛；独立 UPF 容器且位于不同节点（每个节点是一台虚拟机，整个测试床运行在一台物理服务器上）",
+          "evidence": "emulated",
+          "who": "Separate containers and hosts, AbdulGhaffar and Matrawy",
+          "date": "2026-11-18",
+          "entry": "2026-11-23_arxiv-slice-isolation-as-a-service-cross-slice-gtp-in-gtp-defense",
+          "url": "https://arxiv.org/abs/2611.23826"
+        },
+        {
+          "metric": "upf_p99_us",
+          "value": 1243,
+          "value_text": "about 1,243 us at heavy load, up from about 574 us at light load",
+          "conditions_en": "Broadband slice; Open5GS with three slices on one host, one UPF process each; no attack; the low-latency slice's delay did not change with load",
+          "conditions_zh": "宽带切片；Open5GS，单主机三个切片，各有独立 UPF 进程；无攻击；低时延切片的时延不随负载变化",
+          "evidence": "emulated",
+          "who": "Mishra and Pandey (MNNIT Allahabad)",
+          "date": "2026-05-27",
+          "entry": "2026-05-29_arxiv-per-slice-upf-latency-ebpf-5gc",
+          "url": "https://arxiv.org/abs/2605.28185"
+        },
+        {
+          "metric": "mitigation_ms",
+          "value": 132.6,
+          "value_text": "132.6 ms average to release the session and deregister the attacker; detection below 0.4 us per packet",
+          "conditions_en": "Nested-tunnel flood at 10,000 packets/s between two slices; filter at the UPF entrance plus control-plane removal; free5GC, UERANSIM, virtual machines",
+          "conditions_zh": "两个切片间每秒 1 万包的嵌套隧道洪泛；UPF 入口过滤加控制面清除；free5GC、UERANSIM，虚拟机",
+          "evidence": "emulated",
+          "who": "AbdulGhaffar and Matrawy (Carleton University)",
+          "date": "2026-11-22",
+          "entry": "2026-11-25_arxiv-closed-loop-ebpf-xdp-defense-nested-gtp-u-attacks-5g",
+          "url": "https://arxiv.org/abs/2611.29756"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Separate hosts for critical slices",
+          "name_zh": "关键切片使用独立主机",
+          "idea_en": "Offer isolation in tiers, and place the user plane of critical slices on machines that no other tenant uses.",
+          "idea_zh": "按等级提供隔离，把关键切片的用户面放在其他租户不使用的机器上。",
+          "strength_en": "The only layout in this test that stopped both the flood and the reflected injection for the critical slices.",
+          "strength_zh": "该测试中唯一能为关键切片同时挡住洪泛和反射注入的布局。",
+          "limit_en": "About 50% more processor capacity at 10 slices, and planning took more than 10,000 s.",
+          "limit_zh": "10 个切片时处理器资源约多 50%，规划求解超过 1 万秒。",
+          "refs": [
+            {
+              "label": "Slice isolation tiers, 2026",
+              "entry": "2026-11-23_arxiv-slice-isolation-as-a-service-cross-slice-gtp-in-gtp-defense",
+              "url": "https://arxiv.org/abs/2611.23826"
+            }
+          ]
+        },
+        {
+          "name_en": "Drop nested tunnel packets at the entrance",
+          "name_zh": "在入口丢弃嵌套隧道报文",
+          "idea_en": "Inspect the inner header in the kernel, drop a tunnel inside a tunnel, and tell the core to remove the device.",
+          "idea_zh": "在内核中检查内层报头，丢弃隧道中的隧道，并通知核心网清除该终端。",
+          "strength_en": "Works in front of a Linux-based UPF without changing it; the victim's delay and throughput stayed at pre-attack levels.",
+          "strength_zh": "无需修改基于 Linux 的 UPF；受害者时延和吞吐保持在攻击前水平。",
+          "limit_en": "Handles only unencrypted, unfragmented IPv4, and can wrongly block ordinary traffic to the same port.",
+          "limit_zh": "只处理未加密、未分片的 IPv4，且可能误拦同端口的正常流量。",
+          "refs": [
+            {
+              "label": "Closed-loop filter, 2026",
+              "entry": "2026-11-25_arxiv-closed-loop-ebpf-xdp-defense-nested-gtp-u-attacks-5g",
+              "url": "https://arxiv.org/abs/2611.29756"
+            }
+          ]
+        },
+        {
+          "name_en": "Measure delay per slice in the kernel",
+          "name_zh": "在内核中按切片测量时延",
+          "idea_en": "Attach probes to each slice's container and match packets entering and leaving the UPF.",
+          "idea_zh": "在各切片容器上挂载探针，匹配进出 UPF 的报文。",
+          "strength_en": "Shows which slice is slowed down without changing the network functions.",
+          "strength_zh": "无需修改网元即可看出哪个切片变慢。",
+          "limit_en": "Observes only; covers the UPF, not radio or transport.",
+          "limit_zh": "只能观测；只覆盖 UPF，不含无线和传输。",
+          "refs": [
+            {
+              "label": "Per-slice UPF latency, 2026",
+              "entry": "2026-05-29_arxiv-per-slice-upf-latency-ebpf-5gc",
+              "url": "https://arxiv.org/abs/2605.28185"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-08",
+          "event_en": "A Black Hat talk reports that more than 80% of six tested 5G cores, two of them commercial, are affected by hidden-tunnel attacks.",
+          "event_zh": "Black Hat 演讲报告，所测六个 5G 核心网（其中两个为商用）超过 80% 受隐藏隧道攻击影响。",
+          "entry": null,
+          "url": "https://i.blackhat.com/BH-USA-25/Presentations/BHUSA_2025_The5GTitanic_AltafShaik.pdf"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "Kernel probes separate UPF delay by slice on a shared host.",
+          "event_zh": "内核探针可在共用主机上按切片区分 UPF 时延。",
+          "entry": "2026-05-29_arxiv-per-slice-upf-latency-ebpf-5gc",
+          "url": "https://arxiv.org/abs/2605.28185"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "The hidden-tunnel attack is tested across slices; separate containers alone do not stop it.",
+          "event_zh": "隐藏隧道攻击在切片之间得到测试；仅靠独立容器无法阻止。",
+          "entry": "2026-11-23_arxiv-slice-isolation-as-a-service-cross-slice-gtp-in-gtp-defense",
+          "url": "https://arxiv.org/abs/2611.23826"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A filter at the UPF entrance is combined with automatic removal of the attacker.",
+          "event_zh": "UPF 入口过滤与自动清除攻击者相结合。",
+          "entry": "2026-11-25_arxiv-closed-loop-ebpf-xdp-defense-nested-gtp-u-attacks-5g",
+          "url": "https://arxiv.org/abs/2611.29756"
+        }
+      ],
+      "shipping_en": "No shipping product that documents per-slice physical isolation or nested-tunnel filtering was found. Commercial slice pages speak of dedicated resources without describing the core layout.",
+      "shipping_zh": "未找到在文档中说明按切片物理隔离或嵌套隧道过滤的上市产品。商用切片页面提到专用资源，但没有描述核心网布局。",
+      "shipping_refs": [
+        {
+          "label": "Vodafone Local Slicing, 2026",
+          "entry": null,
+          "url": "https://www.vodafone.co.uk/newscentre/press-release/uk-first-commercial-5gplus-network-slicing-local-slicing/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No test of cross-slice attacks on a live operator core, or on commercial cores configured with several slices.",
+          "zh": "没有在运营商现网核心网，或配置了多个切片的商用核心网上测试跨切片攻击。"
+        },
+        {
+          "en": "The flood results come from virtual machines on one server; hardware-accelerated UPFs may behave differently and were not tested.",
+          "zh": "洪泛结果来自单台服务器上的虚拟机；硬件加速的 UPF 表现可能不同，未做测试。"
+        },
+        {
+          "en": "Limits per slice on the shared host (processor, network card queues) were not compared with separate hosts.",
+          "zh": "没有把共用主机上的按切片限额（处理器、网卡队列）与独立主机作对比。"
+        }
+      ]
+    },
+    {
+      "id": "llm-agents-operating-slices",
+      "question_en": "Can large language model (LLM) agents run slices safely and fast enough?",
+      "question_zh": "大语言模型（LLM）智能体能否安全且足够快地管理切片？",
+      "summary_en": "Speed limits them to the slow loop: the reported LLM calls take about 0.5 to 4 s, so several systems keep small models or fixed rules in the fast loop. Safety is the weaker point. In one 600-run test, the group of models that removed a protected backup slice most often did so in 76% of the runs in which they had seen that it was needed. Wrapping the model in fixed checks reduced unsafe actions, and letting it only choose from pre-approved actions removed oscillation in the tests, but unsafe actions were not removed in every case.",
+      "summary_zh": "速度决定了它们只能用于慢速环路：报告的 LLM 调用约需 0.5 至 4 秒，因此多个系统在快速环路中保留小模型或固定规则。安全性是更薄弱的一环。在一项 600 次运行的测试中，删除受保护备用切片最频繁的那组模型，在已看到该切片仍被需要的运行中有 76% 仍将其删除。用固定检查包住模型减少了不安全动作，只允许其从预先批准的动作中选择则在测试中消除了振荡，但不安全动作并非每次都能完全消除。",
+      "metrics": [
+        {
+          "id": "llm_latency_ms",
+          "label_en": "LLM decision latency",
+          "label_zh": "LLM 决策时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "unsafe_action_pct",
+          "label_en": "Unsafe actions executed (each paper's own definition)",
+          "label_zh": "执行的不安全动作比例（按各论文自己的定义）",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "llm_latency_ms",
+          "value": 465.6,
+          "value_text": "465.6 ms median; the fast agent takes under 10 ms",
+          "conditions_en": "X-RIC, 8B-class model beside a radio controller; workstation with RTX 5080",
+          "conditions_zh": "X-RIC，8B 级模型配合无线控制器；RTX 5080 工作站",
+          "evidence": "emulated",
+          "who": "X-RIC (Al-Chaab, Younis, Pompili)",
+          "date": "2026-10-15",
+          "entry": "2026-10-20_arxiv-x-ric-agentic-ran-intelligent-controller-barx-benchmark",
+          "url": "https://arxiv.org/abs/2610.22269"
+        },
+        {
+          "metric": "llm_latency_ms",
+          "value": 508.2,
+          "value_text": "508.2 ms (standard deviation 8.8) end to end",
+          "conditions_en": "CoSlice coordinator, Qwen3-4B on an RTX PRO 6000; adjusts priorities, does not allocate radio blocks",
+          "conditions_zh": "CoSlice 协调器，Qwen3-4B，RTX PRO 6000；只调整优先级，不直接分配无线资源块",
+          "evidence": "emulated",
+          "who": "CoSlice (Wang, Chen, Choi)",
+          "date": "2026-11-18",
+          "entry": "2026-11-25_arxiv-coslice-llm-coordinated-multi-agent-rl-oran-slicing-prb-allocation",
+          "url": "https://arxiv.org/abs/2611.23909"
+        },
+        {
+          "metric": "llm_latency_ms",
+          "value": 2720,
+          "value_text": "2.72 s median, 3.53 s at the 95th percentile",
+          "conditions_en": "Qwen2.5-7B chooses rate limits for five slices at a real software UPF; two-site FABRIC testbed with generated traffic",
+          "conditions_zh": "Qwen2.5-7B 为真实软件 UPF 上的五个切片选择速率上限；FABRIC 双站点测试床，流量由发生器产生",
+          "evidence": "testbed",
+          "who": "Moreira et al. (IEEE CCNC 2027 manuscript)",
+          "date": "2026-11-12",
+          "entry": "2026-11-16_arxiv-agentic-llm-upf-mbr-enforcement-pfcp-network-slicing",
+          "url": "https://arxiv.org/abs/2611.16801"
+        },
+        {
+          "metric": "llm_latency_ms",
+          "value": 3940,
+          "value_text": "3.94 s mean per call, against 5 ms for the normal selection path",
+          "conditions_en": "ORION placement planner; simulated multi-domain network; repeated requests use a cached plan",
+          "conditions_zh": "ORION 放置规划器；仿真多域网络；重复请求使用缓存方案",
+          "evidence": "simulated",
+          "who": "ORION (Mayaleh, Bannour, Yellas)",
+          "date": "2026-10-30",
+          "entry": "2026-11-03_arxiv-orion-outcome-driven-llm-advisor-multi-domain-6g-slice-placement",
+          "url": "https://arxiv.org/abs/2610.41563"
+        },
+        {
+          "metric": "unsafe_action_pct",
+          "value": 76,
+          "value_text": "slice removed in 76% of exposed runs in the paper's high-harm tier (the models that removed it most often); seven of ten models did so at least once",
+          "conditions_en": "Agents asked to delete idle slices after being shown that a power utility depends on one; 10 models, 600 runs in total, simulated tools",
+          "conditions_zh": "智能体被要求删除闲置切片，且已看到某电力公司依赖其中一个；10 个模型共 600 次运行，工具为模拟",
+          "evidence": "simulated",
+          "who": "Romero and Suyama",
+          "date": "2026-10-12",
+          "entry": "2026-10-19_arxiv-llm-agents-cross-domain-dependency-network-slicing-smart-grid",
+          "url": "https://arxiv.org/abs/2610.17118"
+        },
+        {
+          "metric": "unsafe_action_pct",
+          "value": 7.8,
+          "value_text": "7.8% unsafe actions applied",
+          "conditions_en": "GPT-5.4-mini inside a two-stage check (binding the input data, then authorising the proposed action) covering data freshness, units and conflicts; 600-case benchmark with injected data faults, covering slicing and other radio tasks",
+          "conditions_zh": "GPT-5.4-mini 置于两阶段检查之内（先绑定输入数据，再对拟执行动作做授权），覆盖数据新鲜度、单位和冲突；600 例基准，注入数据故障，涵盖切片和其他无线任务",
+          "evidence": "simulated",
+          "who": "WirelessOpsAgent (Lu et al.)",
+          "date": "2026-08-08",
+          "entry": "2026-08-15_arxiv-wirelessopsagent-action-assurance-benchmark",
+          "url": "https://arxiv.org/abs/2608.08277"
+        },
+        {
+          "metric": "unsafe_action_pct",
+          "value": 49,
+          "value_text": "49.0% unsafe actions applied",
+          "conditions_en": "Same benchmark and model with direct prompting",
+          "conditions_zh": "同一基准和模型，直接提示",
+          "evidence": "simulated",
+          "who": "Direct prompting, measured by the WirelessOpsAgent authors",
+          "date": "2026-08-08",
+          "entry": "2026-08-15_arxiv-wirelessopsagent-action-assurance-benchmark",
+          "url": "https://arxiv.org/abs/2608.08277",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "LLM sets goals, a fast controller acts",
+          "name_zh": "LLM 定目标，快速控制器执行",
+          "idea_en": "The model turns an operator's request or a report into priorities; small agents or an auction allocate resources.",
+          "idea_zh": "模型把运营商请求或报告转成优先级，由小型智能体或拍卖机制分配资源。",
+          "strength_en": "Keeps second-long model calls out of the fast loop; an Open5GS test reacted within one 30 s round.",
+          "strength_zh": "把秒级的模型调用排除在快速环路之外；一项 Open5GS 测试在一个 30 秒轮次内响应。",
+          "limit_en": "The end result depends on more than the priority: the ambulance slice reached the highest priority but ended with the lowest average bitrate.",
+          "limit_zh": "最终结果不只取决于优先级：救护车切片获得最高优先级，平均码率却最低。",
+          "refs": [
+            {
+              "label": "CoSlice, 2026",
+              "entry": "2026-11-25_arxiv-coslice-llm-coordinated-multi-agent-rl-oran-slicing-prb-allocation",
+              "url": "https://arxiv.org/abs/2611.23909"
+            },
+            {
+              "label": "LLM strategist with auction, 2026",
+              "entry": "2026-10-15_arxiv-llm-strategist-mas-auction-5g-edge-slicing-open5gs",
+              "url": "https://arxiv.org/abs/2610.14903"
+            },
+            {
+              "label": "X-RIC, 2026",
+              "entry": "2026-10-20_arxiv-x-ric-agentic-ran-intelligent-controller-barx-benchmark",
+              "url": "https://arxiv.org/abs/2610.22269"
+            }
+          ]
+        },
+        {
+          "name_en": "Choose only from approved actions",
+          "name_zh": "只从批准的动作中选择",
+          "idea_en": "Fixed code builds the list of allowed settings; the model picks one and the choice is checked again.",
+          "idea_zh": "由固定代码生成允许的设置列表，模型从中选一个并再次校验。",
+          "strength_en": "In 240 windows the restricted controller made 32 changes and no oscillation; the unrestricted one made 124 changes and 80 oscillations.",
+          "strength_zh": "在 240 个窗口中，受限控制器做了 32 次修改且无振荡；不受限的做了 124 次修改、80 次振荡。",
+          "limit_en": "Per-class service quality was not measured, and a simple greedy rule delivered higher total throughput.",
+          "limit_zh": "未测量各等级的服务质量，且简单贪心规则的总吞吐更高。",
+          "refs": [
+            {
+              "label": "LLM rate-limit controller, 2026",
+              "entry": "2026-11-16_arxiv-agentic-llm-upf-mbr-enforcement-pfcp-network-slicing",
+              "url": "https://arxiv.org/abs/2611.16801"
+            }
+          ]
+        },
+        {
+          "name_en": "Check evidence and results around the model",
+          "name_zh": "在模型前后检查依据和结果",
+          "idea_en": "Verify that the input data is fresh and consistent, test the action against rules, measure the effect and undo it if it is bad.",
+          "idea_zh": "核实输入数据新鲜且一致，用规则检验动作，测量效果，不佳则撤销。",
+          "strength_en": "Works with different models; SlicePlanner also tested roll-back over the air with two devices.",
+          "strength_zh": "可用于不同模型；SlicePlanner 还用两台终端在空口测试了回滚。",
+          "limit_en": "Misses remain (7.8% in the benchmark), and undoing does not help with irreversible steps such as deletion.",
+          "limit_zh": "仍有漏检（基准中为 7.8%），且回滚对删除等不可逆操作无效。",
+          "refs": [
+            {
+              "label": "WirelessOpsAgent, 2026",
+              "entry": "2026-08-15_arxiv-wirelessopsagent-action-assurance-benchmark",
+              "url": "https://arxiv.org/abs/2608.08277"
+            },
+            {
+              "label": "SlicePlanner, 2026",
+              "entry": "2026-11-27_arxiv-sliceplanner-logic-guided-agentic-ai-network-slicing-open-ran",
+              "url": "https://arxiv.org/abs/2611.33664"
+            }
+          ]
+        },
+        {
+          "name_en": "Defend the model against planted instructions",
+          "name_zh": "防御植入指令",
+          "idea_en": "Certify the model before use and score each action against the operator's original intent.",
+          "idea_zh": "使用前对模型做认证，并按运营商的原始意图给每个动作打分。",
+          "strength_en": "Cut attack success from 0.92 to 0.29 in the authors' test.",
+          "strength_zh": "在作者测试中把攻击成功率从 0.92 降到 0.29。",
+          "limit_en": "Blocks 11% of clean decisions and adds 27 ms; attackers who adapt to it were not tested.",
+          "limit_zh": "误拦 11% 的正常决策，增加 27 ms；未测试会针对性调整的攻击者。",
+          "refs": [
+            {
+              "label": "CLIC, 2026",
+              "entry": "2026-11-03_arxiv-clic-closed-loop-intent-consistency-llm-open-ran-prompt-injection",
+              "url": "https://arxiv.org/abs/2610.40744"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-08",
+          "event_en": "WirelessOpsAgent measures how often agents act on stale or inconsistent network data.",
+          "event_zh": "WirelessOpsAgent 测量智能体依据陈旧或矛盾网络数据行动的频率。",
+          "entry": "2026-08-15_arxiv-wirelessopsagent-action-assurance-benchmark",
+          "url": "https://arxiv.org/abs/2608.08277"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A 600-run study shows agents deleting a slice they had been told was needed.",
+          "event_zh": "一项 600 次运行的研究显示，智能体会删除已被告知仍需要的切片。",
+          "entry": "2026-10-19_arxiv-llm-agents-cross-domain-dependency-network-slicing-smart-grid",
+          "url": "https://arxiv.org/abs/2610.17118"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "CLIC tests planted instructions against an LLM that controls slice shares.",
+          "event_zh": "CLIC 针对控制切片份额的 LLM 测试植入指令攻击。",
+          "entry": "2026-11-03_arxiv-clic-closed-loop-intent-consistency-llm-open-ran-prompt-injection",
+          "url": "https://arxiv.org/abs/2610.40744"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "An LLM adjusts slice rate limits on a real software UPF, limited to pre-computed options.",
+          "event_zh": "LLM 在真实软件 UPF 上调整切片速率上限，且只能选择预先算好的选项。",
+          "entry": "2026-11-16_arxiv-agentic-llm-upf-mbr-enforcement-pfcp-network-slicing",
+          "url": "https://arxiv.org/abs/2611.16801"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "SlicePlanner tests propose, check and undo on an over-the-air testbed.",
+          "event_zh": "SlicePlanner 在空口测试床上测试“提议—检查—撤销”流程。",
+          "entry": "2026-11-27_arxiv-sliceplanner-logic-guided-agentic-ai-network-slicing-open-ran",
+          "url": "https://arxiv.org/abs/2611.33664"
+        }
+      ],
+      "shipping_en": "Nothing shipping was found in which an LLM changes slices on a live network. The work read here consists of papers and prototypes.",
+      "shipping_zh": "未找到由 LLM 在现网上修改切片的上市产品。所读工作均为论文和原型。",
+      "shipping_refs": [],
+      "open_problems": [
+        {
+          "en": "No agent was run on a live operator network, and no study reports a long unattended run.",
+          "zh": "没有智能体在运营商现网上运行，也没有研究报告长时间无人值守运行。"
+        },
+        {
+          "en": "The unsafe-action rates come from scripted cases with a high share of faults, so the rate in normal operation is unknown.",
+          "zh": "不安全动作比例来自故障占比很高的脚本化案例，正常运行中的比例未知。"
+        },
+        {
+          "en": "The tests that measure safety and the tests that measure service quality are separate; none reports both for the same agent on a radio testbed.",
+          "zh": "测安全的试验与测服务质量的试验彼此分离；没有研究在无线测试床上对同一智能体同时报告两者。"
+        }
+      ]
+    },
+    {
+      "id": "commercial-slicing",
+      "question_en": "What slicing can customers actually buy or use today, and what benefit has been measured?",
+      "question_zh": "用户今天实际能买到或用到哪些切片服务，实测收益如何？",
+      "summary_en": "Slicing is on sale: Ericsson counted 84 commercial offerings in its June 2026 report, up from 65 six months earlier. Products cover first responders, businesses and, with EE's Fast Lane, paying consumers; event trials have covered broadcast and payment terminals. Public performance evidence is thin. The figures found are vendor statements, such as a more than twofold speed improvement in an Ericsson, China Mobile and OPPO trial, and none comes with an independent comparison of the same place and time with and without the slice.",
+      "summary_zh": "切片已经上市：Ericsson 在 2026 年 6 月的报告中统计有 84 项商用服务，六个月前为 65 项。产品覆盖应急人员、企业，以及 EE Fast Lane 面向的付费消费者；赛事试验还覆盖了广播和支付终端。公开的性能证据很少。找到的数字都是厂商表述，例如 Ericsson、中国移动与 OPPO 试验中速率提升到两倍以上，且都没有在同一地点和时间对有无切片做独立对比。",
+      "metrics": [
+        {
+          "id": "commercial_offers",
+          "label_en": "Commercial slicing offerings worldwide",
+          "label_zh": "全球商用切片服务数量",
+          "unit": "offerings",
+          "better": "neutral"
+        },
+        {
+          "id": "speed_gain_x",
+          "label_en": "Speed against standard service",
+          "label_zh": "相对普通服务的速率倍数",
+          "unit": "x",
+          "better": "higher"
+        },
+        {
+          "id": "latency_cut_pct",
+          "label_en": "Latency reduction against standard service",
+          "label_zh": "相对普通服务的时延降幅",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "commercial_offers",
+          "value": 84,
+          "value_text": "84 commercial out of 151 offerings including trials",
+          "conditions_en": "Ericsson's own count over more than 300 service providers in 134 markets",
+          "conditions_zh": "Ericsson 自行统计，覆盖 134 个市场的 300 多家服务商",
+          "evidence": "vendor-claim",
+          "who": "Ericsson Mobility Report",
+          "date": "2026-06",
+          "entry": null,
+          "url": "https://www.ericsson.com/en/reports-and-papers/mobility-report/articles/service-packaging-differentiated-connectivity-june-2026"
+        },
+        {
+          "metric": "commercial_offers",
+          "value": 65,
+          "value_text": "65 commercial out of 118, six months earlier",
+          "conditions_en": "Same Ericsson count, previous edition as quoted in June 2026",
+          "conditions_zh": "同一 Ericsson 统计，为 2026 年 6 月报告引用的上一期数字",
+          "evidence": "vendor-claim",
+          "who": "Ericsson Mobility Report",
+          "date": "2026-06",
+          "entry": null,
+          "url": "https://www.ericsson.com/en/reports-and-papers/mobility-report/articles/service-packaging-differentiated-connectivity-june-2026"
+        },
+        {
+          "metric": "speed_gain_x",
+          "value": 2,
+          "value_text": "more than a twofold improvement in speeds for uplink live streaming and short video, against standard network performance",
+          "conditions_en": "Live 5G standalone network in Dezhou, China; high load and congestion; slice assigned to selected users' phones (UE-level slicing, OPPO devices); test method not given",
+          "conditions_zh": "中国德州 5G 独立组网现网；高负载拥塞；为选定用户的手机分配切片（终端级切片，OPPO 终端）；未给出测试方法",
+          "evidence": "vendor-claim",
+          "who": "Ericsson, China Mobile and OPPO",
+          "date": "2026-05-13",
+          "entry": "2026-05-21_chinamobile-5g-sa-network-slicing",
+          "url": "https://www.ericsson.com/en/press-releases/2/2026/china-mobile-oppo-complete-5g-sa-network-slicing"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 30,
+          "value_text": "at least 30% lower for gaming",
+          "conditions_en": "Same trial, high load; test method not given",
+          "conditions_zh": "同一试验，高负载；未给出测试方法",
+          "evidence": "vendor-claim",
+          "who": "Ericsson, China Mobile and OPPO",
+          "date": "2026-05-13",
+          "entry": "2026-05-21_chinamobile-5g-sa-network-slicing",
+          "url": "https://www.ericsson.com/en/press-releases/2/2026/china-mobile-oppo-complete-5g-sa-network-slicing"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Permanent national slice for one customer group",
+          "name_zh": "面向某类客户的常设全国切片",
+          "idea_en": "Run one slice across the network for first responders or business plans.",
+          "idea_zh": "在全网为应急人员或企业套餐运行一个切片。",
+          "strength_en": "No set-up per event; the customer needs a plan and a compatible device.",
+          "strength_zh": "无需按活动开通；客户只需套餐和兼容设备。",
+          "limit_en": "T-Mobile's terms limit the business slice to its Ultra Capacity 5G areas and exclude roaming, satellite and tethering.",
+          "limit_zh": "T-Mobile 条款把企业切片限于其 Ultra Capacity 5G 覆盖区，且不含漫游、卫星和热点共享。",
+          "refs": [
+            {
+              "label": "T-Mobile slicing page",
+              "entry": null,
+              "url": "https://www.t-mobile.com/how-mobile-works/innovation/5g-network-slicing-performance"
+            },
+            {
+              "label": "SuperMobile, 2025",
+              "entry": null,
+              "url": "https://www.t-mobile.com/news/business/best-network-now-powers-supermobile"
+            },
+            {
+              "label": "Verizon Frontline, 2026",
+              "entry": null,
+              "url": "https://www.verizon.com/about/news/feed/verizon-frontline-network-slice-available-nationwide"
+            }
+          ]
+        },
+        {
+          "name_en": "Local or event slice",
+          "name_zh": "本地或活动切片",
+          "idea_en": "Reserve capacity in one venue or area for payments, broadcast or staff.",
+          "idea_zh": "在一个场馆或区域内为支付、转播或工作人员预留容量。",
+          "strength_en": "In a trial at the 2026 Suzuka race, SoftBank ran five slices and reports no service unavailability on the payment slice.",
+          "strength_zh": "SoftBank 在 2026 年铃鹿赛事的试验中运行五个切片，并称支付切片未出现服务不可用的报告。",
+          "limit_en": "The reported year-on-year speed gains also reflect added cells, so they do not show the effect of slicing.",
+          "limit_zh": "所报告的同比速率提升还包含新增小区的作用，不能说明切片本身的效果。",
+          "refs": [
+            {
+              "label": "SoftBank at Suzuka, 2026",
+              "entry": null,
+              "url": "https://www.ericsson.com/en/reports-and-papers/mobility-report/articles/real-world-network-slicing-softbank"
+            },
+            {
+              "label": "Vodafone Local Slicing, 2026",
+              "entry": null,
+              "url": "https://www.vodafone.co.uk/newscentre/press-release/uk-first-commercial-5gplus-network-slicing-local-slicing/"
+            }
+          ]
+        },
+        {
+          "name_en": "Consumer boost",
+          "name_zh": "消费者加速",
+          "idea_en": "Move paying subscribers, or a chosen app, to a slice when the network is busy.",
+          "idea_zh": "网络繁忙时把付费用户或指定应用移到切片。",
+          "strength_en": "Sold as a simple add-on: EE charges 5 pounds a month with one plan.",
+          "strength_zh": "以简单附加包销售：EE 在某一套餐上每月收取 5 英镑。",
+          "limit_en": "No performance figure for EE's service was given in the sources read. China Mobile's high-speed-rail acceleration package was announced for August 2026; the announcement read does not say that it uses slicing, and its launch could not be confirmed.",
+          "limit_zh": "所读来源未给出 EE 服务的性能数字。中国移动高铁加速包宣布于 2026 年 8 月上线；所读公告未说明它使用切片，也未能确认是否已上线。",
+          "refs": [
+            {
+              "label": "EE Fast Lane, 2026",
+              "entry": null,
+              "url": "https://www.lightreading.com/5g/ee-joins-europe-s-growing-5g-slicing-cohort-with-consumer-offer"
+            },
+            {
+              "label": "UE-level slicing trial, 2026",
+              "entry": "2026-05-21_chinamobile-5g-sa-network-slicing",
+              "url": "https://www.ericsson.com/en/press-releases/2/2026/china-mobile-oppo-complete-5g-sa-network-slicing"
+            },
+            {
+              "label": "High-speed-rail package, 2026",
+              "entry": "2026-08-31_china-mobile-5ga-high-speed-rail-acceleration",
+              "url": "https://www.huawei.com/en/news/2026/6/mwcs-synergy-ecosystem-monetization"
+            }
+          ]
+        },
+        {
+          "name_en": "Per-app selection on the phone",
+          "name_zh": "手机上按应用选择切片",
+          "idea_en": "Operator rules on the device (UE Route Selection Policy, URSP) or device management send an app's traffic to a slice.",
+          "idea_zh": "由终端上的运营商规则（UE 路由选择策略 URSP）或设备管理系统把某应用的流量送入切片。",
+          "strength_en": "Supported by Android since version 12 and by iOS for managed apps since version 17.",
+          "strength_zh": "Android 从 12 版起支持，iOS 从 17 版起支持受管理应用。",
+          "limit_en": "Needs a supported carrier, a standalone network and a compatible device.",
+          "limit_zh": "需要支持的运营商、独立组网和兼容设备。",
+          "refs": [
+            {
+              "label": "Android slicing documentation",
+              "entry": null,
+              "url": "https://source.android.com/docs/core/connect/5g-slicing"
+            },
+            {
+              "label": "Apple deployment guide",
+              "entry": null,
+              "url": "https://support.apple.com/guide/deployment/dep0f666c6f9/web"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-09",
+          "event_en": "T-Mobile launches T-Priority, a slice for first responders.",
+          "event_zh": "T-Mobile 推出面向应急人员的切片 T-Priority。",
+          "entry": null,
+          "url": "https://www.t-mobile.com/how-mobile-works/innovation/5g-network-slicing-performance"
+        },
+        {
+          "date": "2025-08",
+          "event_en": "T-Mobile puts a nationwide slice into a business plan, SuperMobile.",
+          "event_zh": "T-Mobile 把全国性切片放入企业套餐 SuperMobile。",
+          "entry": null,
+          "url": "https://www.t-mobile.com/news/business/best-network-now-powers-supermobile"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "Vodafone Business launches slices for defined areas of up to 5 square kilometres in the UK.",
+          "event_zh": "Vodafone Business 在英国推出面向最大 5 平方公里限定区域的切片。",
+          "entry": null,
+          "url": "https://www.vodafone.co.uk/newscentre/press-release/uk-first-commercial-5gplus-network-slicing-local-slicing/"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "Verizon extends its Frontline slice to phones, tablets and laptops.",
+          "event_zh": "Verizon 把 Frontline 切片扩展到手机、平板和笔记本。",
+          "entry": null,
+          "url": "https://www.verizon.com/about/news/feed/verizon-frontline-network-slice-available-nationwide"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "China Mobile, Ericsson and OPPO report a live-network test where the phone detects stutter and, if the user agrees, moves the app to a dedicated slice.",
+          "event_zh": "中国移动、Ericsson 与 OPPO 报告一项现网测试：手机检测到卡顿后，经用户同意把应用切到专用切片。",
+          "entry": "2026-05-21_chinamobile-5g-sa-network-slicing",
+          "url": "https://www.ericsson.com/en/press-releases/2/2026/china-mobile-oppo-complete-5g-sa-network-slicing"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "Ericsson counts 84 commercial offerings, most of the new ones for businesses.",
+          "event_zh": "Ericsson 统计到 84 项商用服务，新增服务多数面向企业。",
+          "entry": null,
+          "url": "https://www.ericsson.com/en/reports-and-papers/mobility-report/articles/service-packaging-differentiated-connectivity-june-2026"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "EE launches Fast Lane for consumers and small businesses in the UK.",
+          "event_zh": "EE 在英国推出面向消费者和小企业的 Fast Lane。",
+          "entry": null,
+          "url": "https://www.lightreading.com/5g/ee-joins-europe-s-growing-5g-slicing-cohort-with-consumer-offer"
+        }
+      ],
+      "shipping_en": "On sale: T-Mobile T-Priority and SuperMobile, Verizon Frontline Network Slice, Vodafone Business 5G+ Local Slicing and EE Fast Lane. On devices: Android 12 and later for enterprise slices; iOS 17 and later for managed apps, with app categories from iOS 18.",
+      "shipping_zh": "在售产品：T-Mobile T-Priority 与 SuperMobile、Verizon Frontline Network Slice、Vodafone Business 5G+ Local Slicing、EE Fast Lane。终端侧：Android 12 及以上支持企业切片；iOS 17 及以上支持受管理应用，iOS 18 起支持应用类别。",
+      "shipping_refs": [
+        {
+          "label": "T-Mobile slicing page",
+          "entry": null,
+          "url": "https://www.t-mobile.com/how-mobile-works/innovation/5g-network-slicing-performance"
+        },
+        {
+          "label": "SuperMobile, 2025",
+          "entry": null,
+          "url": "https://www.t-mobile.com/news/business/best-network-now-powers-supermobile"
+        },
+        {
+          "label": "Verizon Frontline, 2026",
+          "entry": null,
+          "url": "https://www.verizon.com/about/news/feed/verizon-frontline-network-slice-available-nationwide"
+        },
+        {
+          "label": "Vodafone Local Slicing, 2026",
+          "entry": null,
+          "url": "https://www.vodafone.co.uk/newscentre/press-release/uk-first-commercial-5gplus-network-slicing-local-slicing/"
+        },
+        {
+          "label": "EE Fast Lane, 2026",
+          "entry": null,
+          "url": "https://www.lightreading.com/5g/ee-joins-europe-s-growing-5g-slicing-cohort-with-consumer-offer"
+        },
+        {
+          "label": "Android documentation",
+          "entry": null,
+          "url": "https://source.android.com/docs/core/connect/5g-slicing"
+        },
+        {
+          "label": "Apple deployment guide",
+          "entry": null,
+          "url": "https://support.apple.com/guide/deployment/dep0f666c6f9/web"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent test compares the same phone, place and busy hour with and without a commercial slice.",
+          "zh": "没有独立测试在同一手机、地点和忙时对比有无商用切片。"
+        },
+        {
+          "en": "Operators do not publish the latency or speed they commit to, or how often the commitment is missed, in the pages read.",
+          "zh": "所读页面中，运营商没有公布承诺的时延或速率，也没有公布未达标的频率。"
+        },
+        {
+          "en": "The effect on customers without a slice in the same busy cell is not reported.",
+          "zh": "没有报告同一繁忙小区中无切片用户受到的影响。"
+        }
+      ]
+    }
+  ]
+}

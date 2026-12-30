@@ -1,0 +1,1498 @@
+{
+  "schema_version": 1,
+  "topic": "sat-iot",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the 19 knowledge-base entries filed under this topic, three related entries filed elsewhere, and about 20 outside sources (measurement papers, simulation studies, module energy tests, operator announcements and trade press) found by web search. Several papers were read as abstracts only. Blind spots: the operators' own technical documents, Chinese-language sources on Tianqi and Tiantong, older proprietary services such as Argos, ORBCOMM and Iridium short-burst data, and a SIGCOMM 2026 paper on LEO IoT whose text could not be found. Recovery of cloud functions, federated learning over satellites and ship-tracking receivers appear in this topic's entries but are not covered as threads. Phone-type links over 3GPP satellite networks are on the NTN page.",
+  "coverage_zh": "已读：本主题下的 19 篇知识库条目、归在其他主题的 3 篇相关条目，以及约 20 个外部来源（测量论文、仿真研究、模组能耗测试、运营商公告与行业媒体），通过网页搜索查得。部分论文只读到摘要。盲区：运营商自身的技术文档，关于天启与天通的中文资料，Argos、ORBCOMM、Iridium 短突发数据等较早的专有服务，以及一篇未能找到正文的 SIGCOMM 2026 低轨物联网论文。云功能恢复、星上联邦学习和船舶识别接收机在本主题条目中出现，但未单列问题。基于 3GPP 卫星网络的手机类链路见 NTN 页面。",
+  "threads": [
+    {
+      "id": "delivery-delay-and-availability",
+      "question_en": "How long does a message take to arrive over a satellite IoT service, and how much of the day is the link usable?",
+      "question_zh": "通过卫星物联网服务发送一条消息要多久才能送达？一天中链路真正可用的时间有多少？",
+      "summary_en": "The two measured cases sit in different regimes. On the LEO store-and-forward network Tianqi, messages took 135.2 minutes on average, and the usable contact time was 1.8 hours a day where orbit calculations gave 18.5. On narrowband IoT (NB-IoT) over geostationary (GEO) satellites, a single terminal saw about 8 to 9 seconds. On Tianqi most of the wait is outside the radio link: waiting for a pass took 55.2 minutes and delivery through the ground station 56.9 minutes of the average.",
+      "summary_zh": "两组实测处在不同量级。低轨存储转发网络天启的消息平均需 135.2 分钟送达，每天可用接触时间为 1.8 小时，而按轨道计算应为 18.5 小时。在地球静止轨道（GEO）卫星的窄带物联网（NB-IoT）上，单终端时延约 8–9 秒。天启的等待大多不在无线链路上：平均时延中，等卫星过境占 55.2 分钟，经地面站回传送达占 56.9 分钟。",
+      "metrics": [
+        {
+          "id": "delivery_delay",
+          "label_en": "End-to-end message delay",
+          "label_zh": "端到端消息时延",
+          "unit": "min",
+          "better": "lower"
+        },
+        {
+          "id": "daily_contact",
+          "label_en": "Usable contact time per day",
+          "label_zh": "每天可用接触时间",
+          "unit": "h",
+          "better": "higher"
+        },
+        {
+          "id": "pass_usable",
+          "label_en": "Share of a satellite pass with a working link",
+          "label_zh": "单次过境中链路可用的时间占比",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "reliability",
+          "label_en": "Messages delivered end to end",
+          "label_zh": "端到端送达率",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "delivery_delay",
+          "value": 135.2,
+          "value_text": "135.2 minutes on average: 55.2 waiting for a pass, 10.4 for the uplink and its retransmissions, 56.9 for delivery through the ground station (the three parts as printed do not add up to the total)",
+          "conditions_en": "Tianqi LoRa service in the 400 MHz band, 22 LEO satellites, 12 ground stations in China; three nodes on a coffee plantation in Yunnan, 20 bytes every 30 minutes",
+          "conditions_zh": "天启 LoRa 服务，400 MHz 频段，22 颗低轨卫星，12 个地面站均在中国；云南咖啡园内三个节点，每 30 分钟发送 20 字节",
+          "evidence": "field",
+          "who": "Satellite IoT in Practice (IMC 2025)",
+          "date": "2025-10-28",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "metric": "delivery_delay",
+          "value": 0.2,
+          "value_text": "0.2 minutes on average",
+          "conditions_en": "Terrestrial LoRaWAN with three gateways and LTE backhaul at the same plantation",
+          "conditions_zh": "同一咖啡园内的地面 LoRaWAN，三个网关，LTE 回传",
+          "evidence": "field",
+          "baseline": true,
+          "who": "Terrestrial reference, measured by the IMC 2025 authors",
+          "date": "2025-10-28",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "metric": "delivery_delay",
+          "value": 0.15,
+          "value_text": "About 8 to 9 seconds (9 s = 0.15 min, converted here)",
+          "conditions_en": "Commercial NB-IoT over GEO (Skylo), JMD47 terminals outdoors on a campus, 1 to 2 terminals sending at once",
+          "conditions_zh": "商用 GEO NB-IoT（Skylo），JMD47 终端置于校园室外，1–2 个终端同时发送",
+          "evidence": "testbed",
+          "who": "Wang et al. (USTC and others)",
+          "date": "2026-09-05",
+          "entry": "2026-09-09_arxiv-nbiot-ntn-geo-measurement",
+          "url": "https://arxiv.org/abs/2609.06280"
+        },
+        {
+          "metric": "delivery_delay",
+          "value": 360,
+          "value_text": "Up to 6 hours from the pass to the data being available, as stated in the article",
+          "conditions_en": "Hubble Network satellite path, CC2755P10 device, North America; sponsored tutorial, no delay statistics given",
+          "conditions_zh": "Hubble Network 卫星通道，CC2755P10 设备，北美；赞助教程，未给出时延统计",
+          "evidence": "vendor-claim",
+          "who": "Novel Bits, sponsored by Texas Instruments and Hubble",
+          "date": "2026-09-16",
+          "entry": "2026-09-17_novelbits-hubble-satellite-cc2755p10-dual-stack-ble",
+          "url": "https://novelbits.io/hubble-satellite-cc2755p10-tutorial/"
+        },
+        {
+          "metric": "daily_contact",
+          "value": 1.8,
+          "value_text": "1.8 hours a day; each contact 3.8 minutes, 15.6 minutes between contacts",
+          "conditions_en": "Tianqi beacons received by low-cost LoRa ground stations; time from the first to the last beacon of each pass; September 2024 to March 2025",
+          "conditions_zh": "低成本 LoRa 地面站接收天启信标；按每次过境首个到末个信标的时间跨度统计；2024 年 9 月至 2025 年 3 月",
+          "evidence": "field",
+          "who": "Satellite IoT in Practice (IMC 2025)",
+          "date": "2025-10-28",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "metric": "daily_contact",
+          "value": 18.5,
+          "value_text": "18.5 hours a day in theory",
+          "conditions_en": "Same constellation, computed from orbit data with no radio loss",
+          "conditions_zh": "同一星座，仅按轨道数据计算，不计无线损耗",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Orbit calculation by the IMC 2025 authors",
+          "date": "2025-10-28",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "metric": "pass_usable",
+          "value": 14.1,
+          "value_text": "14.1% on average, 11.9% median, never above 40%",
+          "conditions_en": "Swarm VHF service (since closed), four M138 modems on a farm, 12 locations within 9 square kilometres, 120 hours",
+          "conditions_zh": "Swarm 服务（现已关闭），农场内四台 M138 调制解调器，9 平方公里内 12 个位置，120 小时",
+          "evidence": "field",
+          "who": "SateRIoT (Ren et al., Michigan State University and others)",
+          "date": "2024-09-30",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10578570"
+        },
+        {
+          "metric": "reliability",
+          "value": 91,
+          "value_text": "91% without retransmission",
+          "conditions_en": "Same Tianqi plantation deployment, retransmission off",
+          "conditions_zh": "同一天启咖啡园部署，关闭重传",
+          "evidence": "field",
+          "who": "Satellite IoT in Practice (IMC 2025)",
+          "date": "2025-10-28",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "metric": "reliability",
+          "value": 96,
+          "value_text": "Up to 96%",
+          "conditions_en": "Same Tianqi plantation deployment, up to five retransmissions on the satellite uplink",
+          "conditions_zh": "同一天启咖啡园部署，卫星上行最多重传五次",
+          "evidence": "field",
+          "who": "Satellite IoT in Practice (IMC 2025)",
+          "date": "2025-10-28",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "LEO store-and-forward",
+          "name_zh": "低轨存储转发",
+          "idea_en": "The satellite keeps the message on board and downloads it when it next passes a ground station.",
+          "idea_zh": "卫星先把消息存在星上，飞到下一个地面站上空时再下传。",
+          "strength_en": "Works with few satellites and few ground stations.",
+          "strength_zh": "卫星和地面站数量少也能工作。",
+          "limit_en": "Delay is counted in hours on Tianqi; a pricing study modelled on the Kinéis constellation finds that polar and equatorial terminals face different delay problems that call for different infrastructure.",
+          "limit_zh": "天启的时延以小时计；一项以 Kinéis 星座建模的定价研究指出，极地与赤道终端面临的时延问题不同，需要不同的基础设施对策。",
+          "refs": [
+            {
+              "label": "IMC 2025 measurement",
+              "entry": null,
+              "url": "https://doi.org/10.1145/3730567.3764496"
+            },
+            {
+              "label": "Store-and-forward pricing on Kinéis, 2026",
+              "entry": "2026-10-12_arxiv-pricing-iot-data-leo-satellites",
+              "url": "https://arxiv.org/abs/2609.37995"
+            }
+          ]
+        },
+        {
+          "name_en": "GEO satellite with continuous coverage",
+          "name_zh": "GEO 卫星连续覆盖",
+          "idea_en": "The satellite is always in view, so the terminal connects when it has data, using standard NB-IoT.",
+          "idea_zh": "卫星始终可见，终端有数据即可用标准 NB-IoT 接入。",
+          "strength_en": "Seconds instead of hours; the terminal does not wait for a pass.",
+          "strength_zh": "时延为秒级而非小时级，终端不用等待过境。",
+          "limit_en": "Each handshake costs about 500 ms of round trip, and tail delay passed 35 seconds with many terminals sending at once.",
+          "limit_zh": "每次握手往返约 500 毫秒；多终端同时发送时，尾部时延超过 35 秒。",
+          "refs": [
+            {
+              "label": "NB-IoT over GEO, 2026",
+              "entry": "2026-09-09_arxiv-nbiot-ntn-geo-measurement",
+              "url": "https://arxiv.org/abs/2609.06280"
+            }
+          ]
+        },
+        {
+          "name_en": "Planning with coverage gaps, not average coverage",
+          "name_zh": "按覆盖空档而非平均覆盖率规划",
+          "idea_en": "Models give the length and rate of gaps and the chance that a retransmission succeeds after a failure.",
+          "idea_zh": "用模型给出空档的长度与出现频率，以及失败后重传成功的概率。",
+          "strength_en": "Checked against a seven-day orbit simulation of Iridium NEXT; shows that constellations with similar satellite counts can deliver very differently.",
+          "strength_zh": "已与 Iridium NEXT 七天轨道仿真对照；结果表明卫星数相近的星座，送达率可能相差很大。",
+          "limit_en": "Orbit geometry and models only; the measured gap between theory and practice above is not part of it.",
+          "limit_zh": "只含轨道几何与模型，未包含上文所述理论与实测之间的差距。",
+          "refs": [
+            {
+              "label": "Coverage gaps, 2026",
+              "entry": "2026-11-03_arxiv-leo-constellation-satellite-iot-coverage-gaps-retransmissions",
+              "url": "https://arxiv.org/abs/2610.41440"
+            },
+            {
+              "label": "Spatial distribution of peak age, 2026",
+              "entry": "2026-10-20_arxiv-leosat-iot-mean-paoi-meta-distribution",
+              "url": "https://arxiv.org/abs/2610.23597"
+            }
+          ]
+        },
+        {
+          "name_en": "Timing and preparing for the pass",
+          "name_zh": "按过境时机发送与提前准备",
+          "idea_en": "The terminal chooses when in the pass to spend power, or a surfacing vehicle gets ready before the satellite appears.",
+          "idea_zh": "终端选择在过境的哪一段投入功率，或由上浮航行器在卫星出现前完成准备。",
+          "strength_en": "One study shows that maximising throughput can be a poor way to keep data fresh; another raises the modelled sustainable rate from 6.100 to 12.531 kbit/s with a suitable lead time.",
+          "strength_zh": "一项研究表明，吞吐最大化未必能保持数据新鲜；另一项在模型中通过合适的提前量把可持续速率从 6.100 提高到 12.531 kbit/s。",
+          "limit_en": "Numerical results with synthetic parameters; no satellite link was used.",
+          "limit_zh": "均为合成参数下的数值结果，未使用真实卫星链路。",
+          "refs": [
+            {
+              "label": "Age-optimal power control, 2026",
+              "entry": "2026-12-15_arxiv-age-optimal-transmit-power-control-leo-satellite-iot",
+              "url": "https://arxiv.org/abs/2612.18139"
+            },
+            {
+              "label": "Acoustic-to-LEO gateway, 2026",
+              "entry": "2026-09-17_arxiv-acoustic-leo-gateway-contact-throughput",
+              "url": "https://arxiv.org/abs/2609.15508"
+            }
+          ]
+        },
+        {
+          "name_en": "Sharing the pass among ground gateways",
+          "name_zh": "地面网关共享过境机会",
+          "idea_en": "Gateways predict their own short usable windows and pass packets to a neighbour that has a link.",
+          "idea_zh": "各网关预测自身短暂的可用窗口，并把数据包转给有链路的邻居。",
+          "strength_en": "In a trace-driven test with 12 gateways, all packets reached the satellite within 357 s, against up to 1147 s for the commercial protocol.",
+          "strength_zh": "在 12 个网关的轨迹驱动测试中，全部数据包在 357 秒内送达卫星，商用协议最长为 1147 秒。",
+          "limit_en": "Shortens the uplink part only, and was built on Swarm, which has closed.",
+          "limit_zh": "只缩短上行部分；且基于已关闭的 Swarm。",
+          "refs": [
+            {
+              "label": "SateRIoT, 2024",
+              "entry": null,
+              "url": "https://par.nsf.gov/servlets/purl/10578570"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-09",
+          "event_en": "SateRIoT reports from a farm that a Swarm link worked for 14.1% of a pass on average.",
+          "event_zh": "SateRIoT 在农场实测：Swarm 链路平均仅在过境时间的 14.1% 内可用。",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10578570"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "A measurement study with 27 ground stations finds usable contact time 85.7% to 92.2% shorter than orbit calculations, and 135.2 minutes average delay on Tianqi.",
+          "event_zh": "一项使用 27 个地面站的测量发现，可用接触时间比轨道计算值短 85.7%–92.2%，天启平均时延为 135.2 分钟。",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "Over six months of measurements on Skylo and Tiantong put NB-IoT over GEO at seconds, rising to tens of seconds under load.",
+          "event_zh": "对 Skylo 与天通超过六个月的测量显示，GEO NB-IoT 时延为秒级，负载升高时达数十秒。",
+          "entry": "2026-09-09_arxiv-nbiot-ntn-geo-measurement",
+          "url": "https://arxiv.org/abs/2609.06280"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "An analytical model of coverage gaps and retransmission success is checked against an Iridium NEXT orbit simulation.",
+          "event_zh": "覆盖空档与重传成功率的解析模型发表，并与 Iridium NEXT 轨道仿真对照。",
+          "entry": "2026-11-03_arxiv-leo-constellation-satellite-iot-coverage-gaps-retransmissions",
+          "url": "https://arxiv.org/abs/2610.41440"
+        }
+      ],
+      "shipping_en": "Both regimes are on sale: LEO store-and-forward (Tianqi, Kinéis) and NB-IoT over GEO (Skylo). Myriota HyperPulse, a 3GPP NTN service on L-band capacity leased from Viasat, is also on sale; its announcement gives no delay figure. Sateliot says the five satellites launched in October 2026 will cut its revisit time by half; it gives no figure in hours.",
+      "shipping_zh": "两类服务均已商用：低轨存储转发（天启、Kinéis），以及 GEO 上的 NB-IoT（Skylo）。Myriota HyperPulse（在租用的 Viasat L 频段容量上提供的 3GPP NTN 服务）也已商用，其公告未给出时延数字。Sateliot 称 2026 年 10 月发射的五颗卫星将使其重访时间减半，但未给出小时数。",
+      "shipping_refs": [
+        {
+          "label": "Kinéis service launch, June 2025",
+          "entry": null,
+          "url": "https://iotbusinessnews.com/?p=43768"
+        },
+        {
+          "label": "Myriota HyperPulse availability, December 2025",
+          "entry": null,
+          "url": "https://iotbusinessnews.com/?p=44755"
+        },
+        {
+          "label": "Sateliot Draconis mission, 2026",
+          "entry": null,
+          "url": "https://www.gsma.com/get-involved/gsma-membership/gsma_resources/sateliot-launches-five-satellites-5g-ntn-iot/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent delay measurement was found for Kinéis, Geespace, Sateliot or Iridium NTN Direct.",
+          "zh": "未找到对 Kinéis、时空道宇（Geespace）、Sateliot 或 Iridium NTN Direct 时延的独立测量。"
+        },
+        {
+          "en": "The Tianqi delay comes from three nodes at one site in China, where all the operator's ground stations are; no result was found from another country.",
+          "zh": "天启的时延数据来自中国境内一个地点的三个节点，而该运营商的地面站也都在中国；未找到其他国家的结果。"
+        },
+        {
+          "en": "No measured downlink delay (a command sent to a sleeping device over LEO) was found.",
+          "zh": "未找到低轨下行时延（向休眠设备下发指令）的实测。"
+        }
+      ]
+    },
+    {
+      "id": "energy-per-message",
+      "question_en": "How much battery energy does one satellite message cost, and where does it go?",
+      "question_zh": "发送一条卫星消息要消耗多少电池能量？能量花在哪里？",
+      "summary_en": "Published measurements run from about 1 joule for a short narrowband transmission with repeats to about 100 joules for a 465-byte NB-IoT message over GEO with a poorly matched antenna. Payload, repeats and what is counted differ, so the rows are not a ranking. Several sources agree that the payload itself is a small part: connection set-up dominates on NB-IoT over GEO, and listening for a satellite drains the battery on LEO LoRa. One field study estimates 48 days of battery life for a Tianqi node, against 718 days for a terrestrial LoRa node.",
+      "summary_zh": "已发表的实测从约 1 焦（短窄带发射含重复）到约 100 焦（GEO NB-IoT 发送 465 字节、天线匹配不佳）。各行的载荷、重复次数和统计口径不同，不能直接排序。多个来源一致表明载荷本身只占小部分：GEO NB-IoT 的能量主要花在建立连接上，低轨 LoRa 则主要花在监听等待卫星上。一项外场研究估算天启节点电池可用 48 天，地面 LoRa 节点为 718 天。",
+      "metrics": [
+        {
+          "id": "energy_message",
+          "label_en": "Energy per message",
+          "label_zh": "每条消息能耗",
+          "unit": "J",
+          "better": "lower"
+        },
+        {
+          "id": "battery_life",
+          "label_en": "Estimated battery life",
+          "label_zh": "估算电池寿命",
+          "unit": "days",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "energy_message",
+          "value": 1.07,
+          "value_text": "About 134 mJ per burst; 8 bursts in the default mode give about 1.07 J (sum derived here)",
+          "conditions_en": "Hubble Network narrowband waveform near 2482 MHz, TI CC2755P10 board at +20 dBm, 3.3 V rail; 4-byte payload in the example application (13 bytes is the largest allowed); transmit bursts only",
+          "conditions_zh": "Hubble Network 窄带波形，约 2482 MHz，TI CC2755P10 开发板，+20 dBm，3.3 V 电源轨；示例应用载荷 4 字节（上限为 13 字节）；仅计发射突发",
+          "evidence": "testbed",
+          "who": "Novel Bits, sponsored by Texas Instruments and Hubble",
+          "date": "2026-09-16",
+          "entry": "2026-09-17_novelbits-hubble-satellite-cc2755p10-dual-stack-ble",
+          "url": "https://novelbits.io/hubble-satellite-cc2755p10-tutorial/"
+        },
+        {
+          "metric": "energy_message",
+          "value": 8.46,
+          "value_text": "2.35 mWh (8.46 J, converted here), after subtracting the serial-port current",
+          "conditions_en": "28-byte UDP message on a registered nRF9151, Skylo GEO, S-band 256, outdoors in Lund, Sweden, satellite about 30 degrees above the horizon; satellite registration (2.85 mWh) and position fix (about 1.40 mWh) not included",
+          "conditions_zh": "已注册的 nRF9151 发送 28 字节 UDP，Skylo GEO，S 频段 Band 256，瑞典隆德室外，卫星仰角约 30 度；不含卫星注册（2.85 mWh）和定位（约 1.40 mWh）",
+          "evidence": "testbed",
+          "who": "Qoitech",
+          "date": "2026-06-01",
+          "entry": null,
+          "url": "https://www.qoitech.com/?p=19510"
+        },
+        {
+          "metric": "energy_message",
+          "value": 0.587,
+          "value_text": "163 µWh (0.587 J, converted here)",
+          "conditions_en": "Same board and message length over terrestrial NB-IoT",
+          "conditions_zh": "同款开发板、同样长度的消息，走地面 NB-IoT",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Terrestrial reference, measured by Qoitech",
+          "date": "2026-06-01",
+          "entry": null,
+          "url": "https://www.qoitech.com/?p=19510"
+        },
+        {
+          "metric": "energy_message",
+          "value": 8.5,
+          "value_text": "2.36 mWh (8.50 J, converted here)",
+          "conditions_en": "465-byte payload, nRF9151 on Skylo GEO, circularly polarised antenna (KYOCERA AVX 9002418L0-L16L); transmission only",
+          "conditions_zh": "465 字节载荷，nRF9151 接 Skylo GEO，圆极化天线（KYOCERA AVX 9002418L0-L16L）；仅计发送",
+          "evidence": "testbed",
+          "who": "Qoitech",
+          "date": "2026-09-15",
+          "entry": null,
+          "url": "https://forum.digikey.com/t/measured-ntn-antenna-choice-reduces-energy-per-transmission-by-12x-on-the-nrf9151/71987"
+        },
+        {
+          "metric": "energy_message",
+          "value": 100.1,
+          "value_text": "27.8 mWh (100.1 J, converted here)",
+          "conditions_en": "Same payload and link with the antenna supplied in the development kit",
+          "conditions_zh": "相同载荷与链路，使用开发套件自带天线",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Reference antenna, measured by Qoitech",
+          "date": "2026-09-15",
+          "entry": null,
+          "url": "https://forum.digikey.com/t/measured-ntn-antenna-choice-reduces-energy-per-transmission-by-12x-on-the-nrf9151/71987"
+        },
+        {
+          "metric": "energy_message",
+          "value": 9.4,
+          "value_text": "0.0262 Wh for ten packets sent 10 s apart, about 9.4 J each (derived here); 0.0101 Wh when sent 2 s apart, about 3.6 J each",
+          "conditions_en": "NB-IoT over GEO, JMD47 terminal, USB power meter; the 2 s case keeps the connection open, the 10 s case sets it up again each time",
+          "conditions_zh": "GEO NB-IoT，JMD47 终端，USB 功率计；间隔 2 秒时连接保持，间隔 10 秒时每次重新接入",
+          "evidence": "testbed",
+          "who": "Wang et al. (USTC and others)",
+          "date": "2026-09-05",
+          "entry": "2026-09-09_arxiv-nbiot-ntn-geo-measurement",
+          "url": "https://arxiv.org/abs/2609.06280"
+        },
+        {
+          "metric": "energy_message",
+          "value": 12.24,
+          "value_text": "12.24 J for one 192-byte packet, computed by the authors at 7.97 mJ per bit",
+          "conditions_en": "Swarm M138 modem transmitting at 1 kbps; one attempt, no retransmission",
+          "conditions_zh": "Swarm M138 调制解调器以 1 kbps 发射；单次尝试，不含重传",
+          "evidence": "simulated",
+          "who": "SateRIoT (Ren et al.)",
+          "date": "2024-09-30",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10578570"
+        },
+        {
+          "metric": "battery_life",
+          "value": 48,
+          "value_text": "48 days, estimated from measured power (the paper prints the battery as 5,000 ampere-hours)",
+          "conditions_en": "Tianqi LoRa service in the 400 MHz band, 22 LEO satellites, 12 ground stations in China; three nodes on a coffee plantation in Yunnan, 20 bytes every 30 minutes",
+          "conditions_zh": "天启 LoRa 服务，400 MHz 频段，22 颗低轨卫星，12 个地面站均在中国；云南咖啡园内三个节点，每 30 分钟发送 20 字节",
+          "evidence": "field",
+          "who": "Satellite IoT in Practice (IMC 2025)",
+          "date": "2025-10-28",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "metric": "battery_life",
+          "value": 718,
+          "value_text": "718 days, estimated the same way",
+          "conditions_en": "Terrestrial LoRa node at the same plantation",
+          "conditions_zh": "同一咖啡园的地面 LoRa 节点",
+          "evidence": "field",
+          "baseline": true,
+          "who": "Terrestrial reference, measured by the IMC 2025 authors",
+          "date": "2025-10-28",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Shorter access: early data and kept connections",
+          "name_zh": "缩短接入：早期数据与保持连接",
+          "idea_en": "Send the payload inside the access message, or resume a stored connection instead of setting it up again. 3GPP Release 19 adds contention-based early data transmission.",
+          "idea_zh": "把载荷放进接入消息，或恢复已保存的连接而不重新建立。3GPP Release 19 增加了基于竞争的早期数据传输。",
+          "strength_en": "Targets the largest item: on GEO, access retransmission took 56% and network signalling 28% of connection energy, against 5% for data.",
+          "strength_zh": "针对最大的能耗项：在 GEO 上，接入重传占连接能耗 56%，网络信令占 28%，数据仅占 5%。",
+          "limit_en": "The Release 19 gains come from analysis that leaves out receive energy; below about 80 arrivals per second the older early-data scheme used less energy in that study.",
+          "limit_zh": "Release 19 的增益来自未计接收能耗的分析；该研究中，每秒到达少于约 80 个终端时，原有早期数据方案更省电。",
+          "refs": [
+            {
+              "label": "NB-IoT over GEO, 2026",
+              "entry": "2026-09-09_arxiv-nbiot-ntn-geo-measurement",
+              "url": "https://arxiv.org/abs/2609.06280"
+            },
+            {
+              "label": "Release 19 early data, 2026",
+              "entry": null,
+              "url": "https://elib.dlr.de/224780/"
+            }
+          ]
+        },
+        {
+          "name_en": "Adaptive repeats and sleep timers",
+          "name_zh": "自适应重复次数与休眠定时器",
+          "idea_en": "Choose the repeat count from the received signal level, and lengthen or shorten the listening timer with traffic.",
+          "idea_zh": "按接收电平选择重复次数，并随业务量伸缩监听定时器。",
+          "strength_en": "In trace-driven simulation the timer control used 43.8% less energy than a fixed 120 s timer.",
+          "strength_zh": "轨迹驱动仿真中，定时器控制比固定 120 秒定时器节能 43.8%。",
+          "limit_en": "It delivered 85.2% of downlink messages, against 99.3% for the fixed timer.",
+          "limit_zh": "其下行送达率为 85.2%，固定定时器为 99.3%。",
+          "refs": [
+            {
+              "label": "NB-IoT over GEO, 2026",
+              "entry": "2026-09-09_arxiv-nbiot-ntn-geo-measurement",
+              "url": "https://arxiv.org/abs/2609.06280"
+            }
+          ]
+        },
+        {
+          "name_en": "Choosing the pass",
+          "name_zh": "选择过境时机",
+          "idea_en": "A server or the terminal predicts strong passes and sleeps through weak ones; a probe can check that a satellite is there.",
+          "idea_zh": "由服务器或终端预测信号好的过境，跳过弱过境；也可先发探测确认卫星在场。",
+          "strength_en": "ATLAS reports 6–9% less energy per delivered message than the best rule tuned for each scenario, for sparse coverage with blockage or for high mobility.",
+          "strength_zh": "ATLAS 报告在稀疏覆盖加遮挡或高移动性场景下，每条送达消息的能耗比逐场景调优的最佳规则低 6–9%。",
+          "limit_en": "Simulation; no gain in dense constellations (within 0.7% of the best-tuned rule), and beyond about 150 messages an hour in the tested region collisions build a backlog that the model does not include.",
+          "limit_zh": "仿真结果；在稠密星座中没有收益（与调优后的最佳规则相差 0.7% 以内），测试区域内超过约每小时 150 条消息后，冲突造成的积压未包含在模型中。",
+          "refs": [
+            {
+              "label": "ATLAS, 2026",
+              "entry": "2026-12-30_arxiv-atlas-agentic-uplink-scheduling-leo-dts-iot",
+              "url": "https://arxiv.org/abs/2612.47128"
+            },
+            {
+              "label": "Probe before transmit, 2026",
+              "entry": "2026-08-08_arxiv-aoi-ntn-energy-harvesting-probe",
+              "url": "https://arxiv.org/abs/2608.02485"
+            }
+          ]
+        },
+        {
+          "name_en": "Better antenna and sending less",
+          "name_zh": "改进天线与减少发送量",
+          "idea_en": "Match the satellite's circular polarisation, or let the device decide which data are worth the uplink.",
+          "idea_zh": "匹配卫星的圆极化，或由设备判断哪些数据值得上传。",
+          "strength_en": "A change of antenna cut transmission energy from 27.8 to 2.36 mWh; a river-camera system ran for more than six months at 18 off-grid sites by choosing which clips to send.",
+          "strength_zh": "更换天线使发送能耗从 27.8 降到 2.36 mWh；一套河流摄像系统通过筛选上传片段，在 18 个离网站点运行超过六个月。",
+          "limit_en": "Two of the four antennas were on evaluation boards; the author warns that the ground plane and case will change the result.",
+          "limit_zh": "四款天线中有两款装在评估板上测试；作者提醒地平面和外壳会改变结果。",
+          "refs": [
+            {
+              "label": "Antenna comparison, 2026",
+              "entry": null,
+              "url": "https://forum.digikey.com/t/measured-ntn-antenna-choice-reduces-energy-per-transmission-by-12x-on-the-nrf9151/71987"
+            },
+            {
+              "label": "Wildlife cameras over LEO, 2026",
+              "entry": "2026-10-21_arxiv-atlas-leo-satellite-backhaul-wildlife-monitoring",
+              "url": "https://arxiv.org/abs/2610.24910"
+            }
+          ]
+        },
+        {
+          "name_en": "Power from the satellite",
+          "name_zh": "由卫星供能",
+          "idea_en": "Several satellites beam microwaves in phase so that the ground device harvests energy.",
+          "idea_zh": "多颗卫星同相发射微波，由地面设备收集能量。",
+          "strength_en": "Simulated coherent beams reach tens of milliwatts, above the 1.20 to 4.18 mW the authors list for their applications.",
+          "strength_zh": "仿真中相干波束可达数十毫瓦，高于作者所列应用需求 1.20–4.18 mW。",
+          "limit_en": "Needs sub-nanosecond timing between satellites at 12 GHz and 1,000 W per satellite; no hardware exists in the paper.",
+          "limit_zh": "需要卫星间在 12 GHz 上达到亚纳秒同步、每星 1,000 W 发射；论文中没有硬件。",
+          "refs": [
+            {
+              "label": "Power from Space, 2026",
+              "entry": "2026-08-27_arxiv-coordinated-satellite-wireless-power-transfer-iot",
+              "url": "https://arxiv.org/abs/2608.25589"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-09",
+          "event_en": "SateRIoT puts the Swarm modem at 7.97 mJ per bit, 408 times a terrestrial LoRa radio at a similar rate.",
+          "event_zh": "SateRIoT 给出 Swarm 调制解调器为每比特 7.97 mJ，是速率相近的地面 LoRa 的 408 倍。",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10578570"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "A field study estimates 48 days of battery life for a Tianqi node, with receive listening a large part.",
+          "event_zh": "一项外场研究估算天启节点电池寿命为 48 天，监听接收占较大部分。",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "Qoitech measures a satellite message at about 14 times the energy of a terrestrial one on the same module.",
+          "event_zh": "Qoitech 在同款模组上测得卫星消息能耗约为地面的 14 倍。",
+          "entry": null,
+          "url": "https://www.qoitech.com/?p=19510"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "The GEO measurement study splits connection energy: 56% access retransmission, 28% signalling, 5% data.",
+          "event_zh": "GEO 测量研究拆分连接能耗：接入重传 56%，信令 28%，数据 5%。",
+          "entry": "2026-09-09_arxiv-nbiot-ntn-geo-measurement",
+          "url": "https://arxiv.org/abs/2609.06280"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "ATLAS plans transmissions per terminal and per pass, in simulation.",
+          "event_zh": "ATLAS 在仿真中按终端、按过境规划发送。",
+          "entry": "2026-12-30_arxiv-atlas-agentic-uplink-scheduling-leo-dts-iot",
+          "url": "https://arxiv.org/abs/2612.47128"
+        }
+      ],
+      "shipping_en": "Nordic Semiconductor's nRF9151 module is used in the Qoitech measurements on Skylo above and is certified by Myriota and for Iridium NTN Direct. Qoitech ran it with power saving mode (PSM) configured on the satellite link. No product with pass-by-pass energy planning of the kind studied in ATLAS was found.",
+      "shipping_zh": "上述 Qoitech 在 Skylo 上的测量使用 Nordic Semiconductor 的 nRF9151 模组，该模组也已通过 Myriota 和 Iridium NTN Direct 认证；Qoitech 测量时在卫星链路上配置了省电模式（PSM）。未发现具备 ATLAS 所研究的逐过境能量规划的产品。",
+      "shipping_refs": [
+        {
+          "label": "Qoitech measurement, 2026",
+          "entry": null,
+          "url": "https://www.qoitech.com/?p=19510"
+        },
+        {
+          "label": "Myriota HyperPulse, 2025",
+          "entry": null,
+          "url": "https://iotbusinessnews.com/?p=44755"
+        },
+        {
+          "label": "Iridium NTN Direct, 2026",
+          "entry": "2026-11-19_iridium-ntn-direct-nb-iot-d2d-commercial-activation",
+          "url": "https://investor.iridium.com/2026-11-17-Iridium-Activates-Iridium-NTN-Direct-Worlds-First-Standards-based-NB-IoT-and-D2D-Service-with-Truly-Global-Coverage"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured energy per message for NB-IoT over LEO (Iridium NTN Direct, Sateliot, OQ Technology) was found.",
+          "zh": "未找到低轨 NB-IoT（Iridium NTN Direct、Sateliot、OQ Technology）每条消息能耗的实测。"
+        },
+        {
+          "en": "No source measures the full cycle — position fix, search, registration, message, sleep — over weeks on a satellite network.",
+          "zh": "没有来源在卫星网络上连续数周测量完整周期（定位、搜星、注册、发送、休眠）。"
+        },
+        {
+          "en": "The Release 19 early-data scheme has not been measured on a device in the sources read.",
+          "zh": "所读来源中没有在真实设备上测量 Release 19 早期数据方案。"
+        }
+      ]
+    },
+    {
+      "id": "weak-link-and-doppler",
+      "question_en": "How can a small IoT radio and a small LEO satellite hear each other despite weak signals, Doppler shift and jamming?",
+      "question_zh": "面对弱信号、多普勒频移和干扰，小型物联网终端与小型低轨卫星如何可靠互通？",
+      "summary_en": "Doppler alone does not rule out LoRa from LEO: flight tests found most settings unaffected, with trouble at the slowest and narrowest ones. Weak signal is the larger problem, with more than half of Tianqi beacons lost even on sunny days. Combining repeated packets or using the Doppler curve as a signature recovers part of this: the B2LoRa authors report 9 dB better detection than standard LoRa on recordings from their own satellite with noise added afterwards. For jamming, the usual signal-quality indicators miss much of it on Iridium.",
+      "summary_zh": "多普勒本身并不妨碍低轨 LoRa：在轨试验表明多数配置不受影响，问题出在速率最低、带宽最窄的配置上。更大的问题是信号弱，即使晴天天启信标也有一半以上丢失。合并重复数据包，或把多普勒曲线当作特征，可以弥补一部分：B2LoRa 作者报告，在自有卫星的录制信号上（事后叠加噪声），检测能力比标准 LoRa 高 9 dB。对于干扰，常用的信号质量指标在 Iridium 上会漏检很多情况。",
+      "metrics": [
+        {
+          "id": "detection_gain",
+          "label_en": "Packet detection gain over standard LoRa",
+          "label_zh": "相对标准 LoRa 的包检测增益",
+          "unit": "dB",
+          "better": "higher"
+        },
+        {
+          "id": "snr_threshold",
+          "label_en": "Lowest signal-to-noise ratio for 90% reception",
+          "label_zh": "接收率 90% 所需最低信噪比",
+          "unit": "dB",
+          "better": "lower"
+        },
+        {
+          "id": "jam_auc",
+          "label_en": "Jamming detection score (area under the ROC curve)",
+          "label_zh": "干扰检测得分（ROC 曲线下面积）",
+          "unit": "AUC",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "detection_gain",
+          "value": 9,
+          "value_text": "+9 dB at all five pass elevations (26.76 to 82.93 degrees)",
+          "conditions_en": "LoRa SF11, 125 kHz, 503 MHz, 5 W satellite at 530 km repeating a beacon every 30 s; 60 passes recorded with an X310 software radio, Gaussian noise added afterwards",
+          "conditions_zh": "LoRa SF11，125 kHz，503 MHz，530 公里卫星以 5 W 每 30 秒重复信标；用 X310 软件无线电录制 60 次过境，事后叠加高斯噪声",
+          "evidence": "emulated",
+          "who": "B2LoRa (Zhao et al.)",
+          "date": "2025-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.24140"
+        },
+        {
+          "metric": "detection_gain",
+          "value": 6,
+          "value_text": "+4 to +6 dB, rising with elevation",
+          "conditions_en": "Same recordings; the B2LoRa authors note that it assumes a constant interval between beacon arrivals",
+          "conditions_zh": "同一批录制信号；B2LoRa 作者指出该方法假定信标到达间隔恒定",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "Spectrumize, as run by the B2LoRa authors",
+          "date": "2025-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.24140"
+        },
+        {
+          "metric": "detection_gain",
+          "value": 4,
+          "value_text": "+3 to +4 dB",
+          "conditions_en": "Same recordings; packet combining designed for terrestrial LoRa",
+          "conditions_zh": "同一批录制信号；为地面 LoRa 设计的包合并方法",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "XCopy, as run by the B2LoRa authors",
+          "date": "2025-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.24140"
+        },
+        {
+          "metric": "snr_threshold",
+          "value": -21,
+          "value_text": "-21 dB (data rate DR8); -19 dB (DR9)",
+          "conditions_en": "LR-FHSS frequency-hopping mode, packets from a real device passed through a simulated 3GPP satellite channel (10 GHz carrier, strong line-of-sight profile), most Doppler removed beforehand; software receiver with two antennas",
+          "conditions_zh": "LR-FHSS 跳频模式，真实设备的数据包经仿真 3GPP 卫星信道（载频 10 GHz，强视距时延谱），并预先消除大部分多普勒；双天线软件接收机",
+          "evidence": "emulated",
+          "who": "LR-FHSS packet-trace study (2023)",
+          "date": "2023-12-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.13981"
+        },
+        {
+          "metric": "jam_auc",
+          "value": 0.84,
+          "value_text": "At least 0.84 once jamming raises the noise floor by 9 dB or more; at most 0.66 when the floor does not rise",
+          "conditions_en": "Live Iridium messages, 47 jamming conditions, jammer up to 180 cm away; autoencoders on 1000-sample chunks (about 40 ms)",
+          "conditions_zh": "真实 Iridium 消息，47 种干扰条件，干扰源距离最大 180 厘米；自编码器处理 1000 采样块（约 40 毫秒）",
+          "evidence": "testbed",
+          "who": "Cloudy Skies (Huso et al.)",
+          "date": "2026-11-05",
+          "entry": "2026-11-06_arxiv-cloudy-skies-jamming-detection-iridium-leo-iot",
+          "url": "https://arxiv.org/abs/2611.08118"
+        },
+        {
+          "metric": "jam_auc",
+          "value": 0.7,
+          "value_text": "Often below 0.7, and below chance at high jammer gain",
+          "conditions_en": "Same data; carrier-to-noise and signal-to-noise estimators as used for satellite navigation",
+          "conditions_zh": "同一数据；卫星导航常用的载噪比与信噪比估计",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Conventional indicators, measured by the Cloudy Skies authors",
+          "date": "2026-11-05",
+          "entry": "2026-11-06_arxiv-cloudy-skies-jamming-detection-iridium-leo-iot",
+          "url": "https://arxiv.org/abs/2611.08118"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Combining repeated packets",
+          "name_zh": "合并重复数据包",
+          "idea_en": "Satellites repeat their beacons; the receiver aligns the copies in time, frequency and phase and adds them.",
+          "idea_zh": "卫星会重复发送信标；接收端把多个副本在时间、频率和相位上对齐后相加。",
+          "strength_en": "No change to the satellite; needs neither channel nor orbit knowledge.",
+          "strength_zh": "无需改动卫星，也不需要信道或轨道信息。",
+          "limit_en": "Shown with a laboratory software radio, not a low-power chip, and only for identical repeated payloads.",
+          "limit_zh": "用实验室软件无线电演示，而非低功耗芯片；且仅适用于内容完全相同的重复包。",
+          "refs": [
+            {
+              "label": "B2LoRa, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2505.24140"
+            }
+          ]
+        },
+        {
+          "name_en": "Doppler as a signature",
+          "name_zh": "把多普勒当作特征",
+          "idea_en": "The known frequency curve of a pass is removed or matched, which also separates packets that collide.",
+          "idea_zh": "利用已知的过境频率曲线进行补偿或匹配，同时可分离冲突的数据包。",
+          "strength_en": "Its authors report three times better packet detection and over 80% average decoding accuracy.",
+          "strength_zh": "作者报告包检测能力提高到 3 倍，平均解码准确率超过 80%。",
+          "limit_en": "Relies on constant spacing between packets, a weakness pointed out by the B2LoRa authors.",
+          "limit_zh": "依赖数据包间隔恒定，B2LoRa 作者指出了这一弱点。",
+          "refs": [
+            {
+              "label": "Spectrumize, 2024",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/nsdi24/presentation/singh-vaibhav"
+            }
+          ]
+        },
+        {
+          "name_en": "Choosing settings that tolerate Doppler",
+          "name_zh": "选用耐多普勒的参数",
+          "idea_en": "Keep LoRa at spreading factor 11 or below and bandwidth above 31.25 kHz.",
+          "idea_zh": "LoRa 扩频因子不超过 11，带宽大于 31.25 kHz。",
+          "strength_en": "Flight tests at 560 km found no Doppler limit in these modes.",
+          "strength_zh": "560 公里高度在轨试验表明，这些模式不受多普勒限制。",
+          "limit_en": "Gives up the most sensitive settings; spreading factor 12 loses the area directly under the satellite.",
+          "limit_zh": "放弃了灵敏度最高的配置；扩频因子 12 会在卫星正下方出现覆盖空洞。",
+          "refs": [
+            {
+              "label": "NORBY flight test, 2022",
+              "entry": null,
+              "url": "https://doi.org/10.1109/ACCESS.2022.3207762"
+            }
+          ]
+        },
+        {
+          "name_en": "Frequency hopping (LR-FHSS)",
+          "name_zh": "跳频扩频（LR-FHSS）",
+          "idea_en": "The packet is cut into short fragments sent on many narrow channels, with repeated headers and strong coding.",
+          "idea_zh": "把数据包切成短片段，在许多窄信道上发送，并重复报头、采用强纠错编码。",
+          "strength_en": "Similar sensitivity to the slow LoRa modes, with far more room for simultaneous senders.",
+          "strength_zh": "灵敏度与低速 LoRa 模式相近，但能容纳多得多的同时发送者。",
+          "limit_en": "Used for the uplink only; the downlink still uses ordinary LoRa.",
+          "limit_zh": "仅用于上行；下行仍使用普通 LoRa。",
+          "refs": [
+            {
+              "label": "LR-FHSS overview, 2020",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2010.00491"
+            },
+            {
+              "label": "LR-FHSS packet traces, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2312.13981"
+            }
+          ]
+        },
+        {
+          "name_en": "Learning what a clean link looks like",
+          "name_zh": "学习正常链路的特征",
+          "idea_en": "A small neural network trained only on clean signals flags messages that decode but look unusual.",
+          "idea_zh": "仅用正常信号训练的小型神经网络，标记能解码但特征异常的消息。",
+          "strength_en": "The smallest model has 1,072 parameters, which the authors recommend for limited terminals.",
+          "strength_zh": "最小的模型只有 1,072 个参数，作者推荐用于资源受限的终端。",
+          "limit_en": "Thresholds do not carry over between places: false alarms rose from 0.04 to 0.38 in one move. Only a constant jammer was tested.",
+          "limit_zh": "门限在不同地点间不能通用：某次环境变化使虚警率从 0.04 升至 0.38；仅测试了恒定干扰源。",
+          "refs": [
+            {
+              "label": "Cloudy Skies, 2026",
+              "entry": "2026-11-06_arxiv-cloudy-skies-jamming-detection-iridium-leo-iot",
+              "url": "https://arxiv.org/abs/2611.08118"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-10",
+          "event_en": "An overview describes LR-FHSS, a frequency-hopping addition to LoRaWAN aimed at satellites and large networks.",
+          "event_zh": "综述介绍 LR-FHSS：LoRaWAN 面向卫星和大规模网络新增的跳频方式。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2010.00491"
+        },
+        {
+          "date": "2022-09",
+          "event_en": "Flight tests on the NORBY CubeSat map which LoRa settings survive Doppler from 560 km.",
+          "event_zh": "NORBY 立方星在轨试验给出 560 公里高度上哪些 LoRa 配置能承受多普勒。",
+          "entry": null,
+          "url": "https://doi.org/10.1109/ACCESS.2022.3207762"
+        },
+        {
+          "date": "2024-04",
+          "event_en": "Spectrumize uses the Doppler curve to find and decode weak packets from its authors' own satellite.",
+          "event_zh": "Spectrumize 利用多普勒曲线检测并解码作者自有卫星的弱信号包。",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/nsdi24/presentation/singh-vaibhav"
+        },
+        {
+          "date": "2025-05",
+          "event_en": "B2LoRa combines repeated beacons from a satellite at 530 km and reports a 9 dB detection gain.",
+          "event_zh": "B2LoRa 合并 530 公里卫星的重复信标，报告检测增益 9 dB。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.24140"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A public set of Iridium messages under 47 jamming conditions shows that common quality indicators miss jamming.",
+          "event_zh": "公开的 47 种干扰条件下 Iridium 消息数据集表明，常用质量指标会漏检干扰。",
+          "entry": "2026-11-06_arxiv-cloudy-skies-jamming-detection-iridium-leo-iot",
+          "url": "https://arxiv.org/abs/2611.08118"
+        }
+      ],
+      "shipping_en": "LoRa from LEO is in commercial use on Tianqi with standard LoRa radio chips. The receivers described here (B2LoRa, Spectrumize, the LR-FHSS software receiver) are research prototypes on software radios or in software; the LR-FHSS code and traces are public. No product with these methods was found.",
+      "shipping_zh": "天启已在低轨商用 LoRa，终端使用标准 LoRa 射频芯片。本页所列接收机（B2LoRa、Spectrumize、LR-FHSS 软件接收机）均为软件无线电或软件形式的研究样机，其中 LR-FHSS 的代码与数据已公开。未发现采用这些方法的产品。",
+      "shipping_refs": [
+        {
+          "label": "Tianqi node described in the IMC 2025 study",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "label": "LR-FHSS receiver and traces",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.13981"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No combining receiver has been shown on a low-power chip with its energy cost measured.",
+          "zh": "没有在低功耗芯片上实现合并接收并测量其能耗的结果。"
+        },
+        {
+          "en": "No in-orbit measurement of LR-FHSS reception was found; the results read use laboratory hardware, synthesised traces or simulation.",
+          "zh": "未找到 LR-FHSS 的在轨接收实测；所读结果来自实验室硬件、合成信号或仿真。"
+        },
+        {
+          "en": "Jamming tests stop at 180 cm and a constant jammer; reactive jamming and spoofing of satellite IoT links are not covered.",
+          "zh": "干扰试验距离最大 180 厘米，且为恒定干扰；未涉及对卫星物联网链路的反应式干扰和欺骗。"
+        }
+      ]
+    },
+    {
+      "id": "uplink-capacity-and-collisions",
+      "question_en": "How many devices can share one satellite beam before collisions ruin delivery?",
+      "question_zh": "一个卫星波束下能容纳多少设备，才不至于因冲突而无法送达？",
+      "summary_en": "Measurements on real networks cover only a handful of terminals: three on Tianqi and ten on NB-IoT over GEO. Everything about hundreds of devices comes from simulation or emulation. In those studies collisions, not link strength, set the limit: in one model learned resource allocation holds a 3% loss target for about 690 LoRaWAN devices where random choice manages 100, and a frequency-hopping software receiver carried about 3.5 kbit/s in an emulated satellite channel. The simulated setups differ in footprint, traffic and channel, so device counts are not comparable across rows.",
+      "summary_zh": "真实网络上的测量只涉及少量终端：天启三个，GEO NB-IoT 十个；数百台设备的结论都来自仿真或模拟。在这些研究中，限制来自冲突而非链路强度：在某一模型的 3% 丢包目标下，学习式资源分配可支持约 690 台 LoRaWAN 设备，随机选择只能支持 100 台；一种跳频软件接收机在模拟卫星信道中承载约 3.5 kbit/s。各仿真的覆盖范围、业务量和信道不同，设备数不能跨行比较。",
+      "metrics": [
+        {
+          "id": "devices_at_loss",
+          "label_en": "Devices supported at 3% packet loss",
+          "label_zh": "丢包率 3% 时支持的设备数",
+          "unit": "devices",
+          "better": "higher"
+        },
+        {
+          "id": "reception",
+          "label_en": "Packet reception under simultaneous traffic",
+          "label_zh": "并发业务下的包接收率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "receiver_capacity",
+          "label_en": "Total uplink throughput of one receiver",
+          "label_zh": "单接收机上行总吞吐",
+          "unit": "kbit/s",
+          "better": "higher"
+        },
+        {
+          "id": "collision_rate",
+          "label_en": "Random-access collision rate",
+          "label_zh": "随机接入冲突率",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "reception",
+          "value": 89,
+          "value_text": "89% with three nodes sending together, 92% with two, 94% with one",
+          "conditions_en": "Tianqi LoRa service, coffee plantation in Yunnan",
+          "conditions_zh": "天启 LoRa 服务，云南咖啡园",
+          "evidence": "field",
+          "who": "Satellite IoT in Practice (IMC 2025)",
+          "date": "2025-10-28",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "metric": "reception",
+          "value": 70,
+          "value_text": "About 0.7 with about 30 devices in the footprint; 0.97 with about 10 devices at 400 km",
+          "conditions_en": "LoRa gateway on one LEO satellite at 700 km, 5-degree beam, 32-byte packets every 60 s, 5 dBi total antenna gain; ns-3",
+          "conditions_zh": "单颗 700 公里低轨卫星搭载 LoRa 网关，5 度波束，每 60 秒 32 字节，天线总增益 5 dBi；ns-3",
+          "evidence": "simulated",
+          "who": "Traspadini, Zorzi and Giordani",
+          "date": "2025-09-02",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.02811"
+        },
+        {
+          "metric": "reception",
+          "value": 2,
+          "value_text": "About 0.02 with about 267 devices in the footprint",
+          "conditions_en": "Same simulation with a 15-degree beam",
+          "conditions_zh": "同一仿真，波束 15 度",
+          "evidence": "simulated",
+          "who": "Traspadini, Zorzi and Giordani",
+          "date": "2025-09-02",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.02811"
+        },
+        {
+          "metric": "devices_at_loss",
+          "value": 690,
+          "value_text": "About 690 (deep Q-network); about 650 (proximal policy optimisation)",
+          "conditions_en": "Direct-to-satellite LoRaWAN, analytical loss model with Doppler and collisions; constellation and channel settings not given in the abstract",
+          "conditions_zh": "直连卫星 LoRaWAN，含多普勒与冲突的解析丢包模型；摘要未给出星座与信道参数",
+          "evidence": "simulated",
+          "who": "Maleki, Bedeer and Barton",
+          "date": "2026-10-16",
+          "entry": "2026-10-20_arxiv-dts-lorawan-doppler-packet-loss-rl-allocation",
+          "url": "https://arxiv.org/abs/2610.23682"
+        },
+        {
+          "metric": "devices_at_loss",
+          "value": 100,
+          "value_text": "100",
+          "conditions_en": "Same model, resources chosen at random",
+          "conditions_zh": "同一模型，随机选择资源",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Random allocation, computed by Maleki, Bedeer and Barton",
+          "date": "2026-10-16",
+          "entry": "2026-10-20_arxiv-dts-lorawan-doppler-packet-loss-rl-allocation",
+          "url": "https://arxiv.org/abs/2610.23682"
+        },
+        {
+          "metric": "receiver_capacity",
+          "value": 3.51,
+          "value_text": "3.51 kbps (DR8) and 2.73 kbps (DR9) at 90% reception or better",
+          "conditions_en": "LR-FHSS, packets from a real device overlaid at random and passed through a simulated 3GPP satellite channel (10 GHz carrier); two-antenna software receiver with interference cancellation",
+          "conditions_zh": "LR-FHSS，真实设备数据包随机叠加并经仿真 3GPP 卫星信道（载频 10 GHz）；带干扰消除的双天线软件接收机",
+          "evidence": "emulated",
+          "who": "LR-FHSS packet-trace study (2023)",
+          "date": "2023-12-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.13981"
+        },
+        {
+          "metric": "receiver_capacity",
+          "value": 1.3,
+          "value_text": "700,000 packets a day, about 1.3 kbps if packets are 20 bytes (conversion by the study's authors)",
+          "conditions_en": "LR-FHSS figure published by Semtech; packet size assumed",
+          "conditions_zh": "Semtech 公布的 LR-FHSS 数据；包长为假设值",
+          "evidence": "vendor-claim",
+          "baseline": true,
+          "who": "Semtech, as cited by the 2023 packet-trace study",
+          "date": "2023-12-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.13981"
+        },
+        {
+          "metric": "collision_rate",
+          "value": 10,
+          "value_text": "About 10% with more than 100 terminals",
+          "conditions_en": "NB-IoT over GEO, access barring factor adjusted each second; trace-driven simulation",
+          "conditions_zh": "GEO NB-IoT，每秒调整接入限制因子；轨迹驱动仿真",
+          "evidence": "simulated",
+          "who": "Wang et al. (USTC and others)",
+          "date": "2026-09-05",
+          "entry": "2026-09-09_arxiv-nbiot-ntn-geo-measurement",
+          "url": "https://arxiv.org/abs/2609.06280"
+        },
+        {
+          "metric": "collision_rate",
+          "value": 23,
+          "value_text": "23% with a fixed barring factor; 34% with none",
+          "conditions_en": "Same simulation",
+          "conditions_zh": "同一仿真",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Fixed barring, computed by Wang et al.",
+          "date": "2026-09-05",
+          "entry": "2026-09-09_arxiv-nbiot-ntn-geo-measurement",
+          "url": "https://arxiv.org/abs/2609.06280"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Frequency hopping with interference cancellation",
+          "name_zh": "跳频加干扰消除",
+          "idea_en": "Short fragments on many channels collide only in part; decoded packets are subtracted to reveal others.",
+          "idea_zh": "短片段分布在许多信道上，只会部分冲突；解出的包被减去后可再解其他包。",
+          "strength_en": "No coordination needed; over 70% of slow-mode packets survived with 20% to 30% of symbols in collision.",
+          "strength_zh": "无需协调；在 20%–30% 符号冲突时，低速模式仍有 70% 以上的包可解。",
+          "limit_en": "Needs a heavy receiver on the satellite; the traces were synthesised on the ground.",
+          "limit_zh": "卫星上需要复杂的接收机；测试信号是在地面合成的。",
+          "refs": [
+            {
+              "label": "LR-FHSS packet traces, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2312.13981"
+            },
+            {
+              "label": "LR-FHSS overview, 2020",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2010.00491"
+            }
+          ]
+        },
+        {
+          "name_en": "Repeating messages without acknowledgment",
+          "name_zh": "无确认的消息重复",
+          "idea_en": "Each message is sent several times, as separate frames or as copies in one frame.",
+          "idea_zh": "每条消息发送多次，可作为独立帧，也可在一帧内放多个副本。",
+          "strength_en": "Avoids acknowledgments, whose loss caused needless retransmissions on Tianqi.",
+          "strength_zh": "避免依赖确认；天启上确认丢失会引发不必要的重传。",
+          "limit_en": "Adds load; which form works better depends on the traffic.",
+          "limit_zh": "增加负载；哪种形式更好取决于业务特征。",
+          "refs": [
+            {
+              "label": "Message replication, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2501.11984"
+            },
+            {
+              "label": "IMC 2025 measurement",
+              "entry": null,
+              "url": "https://doi.org/10.1145/3730567.3764496"
+            }
+          ]
+        },
+        {
+          "name_en": "Contention-based early data in 3GPP Release 19",
+          "name_zh": "3GPP Release 19 基于竞争的早期数据",
+          "idea_en": "Terminals send two or three copies of the data with no preamble; the satellite removes decoded copies.",
+          "idea_zh": "终端不发前导，直接发送两到三份数据；卫星消除已解出的副本。",
+          "strength_en": "Analysis by the German Aerospace Center and Sateliot gives nearly 4.5 times the spectral efficiency of the four-step procedure.",
+          "strength_zh": "德国航空航天中心与 Sateliot 的分析给出近 4.5 倍于四步接入的频谱效率。",
+          "limit_en": "Numerical, one satellite at 600 km; the full gain needs interference cancellation on board.",
+          "limit_zh": "数值结果，单颗 600 公里卫星；充分发挥增益需要星上干扰消除。",
+          "refs": [
+            {
+              "label": "Release 19 early data, 2026",
+              "entry": null,
+              "url": "https://elib.dlr.de/224780/"
+            }
+          ]
+        },
+        {
+          "name_en": "Assigning or barring access",
+          "name_zh": "资源分配与接入限制",
+          "idea_en": "The network hands out channels and rates, or limits who may try, from predicted loss or measured collisions.",
+          "idea_zh": "网络按预测丢包或实测冲突分配信道与速率，或限制可尝试接入的终端。",
+          "strength_en": "In simulation the authors report nearly seven times the devices at the same loss; adaptive barring held collisions near 10% against 23% for a fixed factor.",
+          "strength_zh": "仿真中，作者报告相同丢包率下设备数接近七倍；自适应接入限制把冲突率保持在约 10%，固定因子为 23%。",
+          "limit_en": "Both results are simulations; neither scheme was run over a satellite.",
+          "limit_zh": "两项结果均为仿真，均未在卫星上运行。",
+          "refs": [
+            {
+              "label": "Learning-based allocation, 2026",
+              "entry": "2026-10-20_arxiv-dts-lorawan-doppler-packet-loss-rl-allocation",
+              "url": "https://arxiv.org/abs/2610.23682"
+            },
+            {
+              "label": "Adaptive barring over GEO, 2026",
+              "entry": "2026-09-09_arxiv-nbiot-ntn-geo-measurement",
+              "url": "https://arxiv.org/abs/2609.06280"
+            }
+          ]
+        },
+        {
+          "name_en": "Moving beams with a fixed budget for changes",
+          "name_zh": "跳波束与有限的重排预算",
+          "idea_en": "A satellite visits beams in turn; analysis shows how far the order can change before delivery suffers.",
+          "idea_zh": "卫星轮流照射各波束；分析给出访问次序可调整多少而不影响送达。",
+          "strength_en": "With 40 beam groups, a 1% loss tolerance allows a shift of 24 positions.",
+          "strength_zh": "40 个波束组时，1% 的损失容限允许最多移动 24 个位置。",
+          "limit_en": "Averages over space; an unrestricted reorder can cost one beam 40.8%.",
+          "limit_zh": "保证为空间平均；不加限制的重排可使某一波束损失 40.8%。",
+          "refs": [
+            {
+              "label": "Beam-hopping budget, 2026",
+              "entry": "2026-11-12_arxiv-leo-beam-hopping-replanning-budget-grant-free",
+              "url": "https://arxiv.org/abs/2611.07592"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-10",
+          "event_en": "An overview analyses LR-FHSS in simulation as a way to let many more devices share one channel than LoRa.",
+          "event_zh": "一篇综述通过仿真分析 LR-FHSS：它能让远多于 LoRa 的设备共用一个信道。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2010.00491"
+        },
+        {
+          "date": "2023-12",
+          "event_en": "A software receiver tested with signals from a real LR-FHSS device reports about 3.5 kbps in a satellite channel model.",
+          "event_zh": "用真实 LR-FHSS 设备信号测试的软件接收机，在卫星信道模型下报告约 3.5 kbps。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.13981"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "Tianqi measurements show delivery falling from 94% to 89% as three nodes send together.",
+          "event_zh": "天启实测显示，三个节点同时发送时送达率从 94% 降至 89%。",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "Contention-based early data from 3GPP Release 19 is analysed for a LEO satellite at 600 km.",
+          "event_zh": "针对 600 公里低轨卫星分析了 3GPP Release 19 基于竞争的早期数据传输。",
+          "entry": null,
+          "url": "https://elib.dlr.de/224780/"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Learning-based allocation is reported to raise supported LoRaWAN devices from 100 to about 690 in simulation.",
+          "event_zh": "仿真中，学习式资源分配把可支持的 LoRaWAN 设备数从 100 提高到约 690。",
+          "entry": "2026-10-20_arxiv-dts-lorawan-doppler-packet-loss-rl-allocation",
+          "url": "https://arxiv.org/abs/2610.23682"
+        }
+      ],
+      "shipping_en": "Operators state capacity rather than measured delivery: Geespace claims 450 million communications a day for its 72 satellites, and Hubble expects each next-generation satellite to track more than 10 million devices. No commercial service was found that states use of Release 19 contention-based early data.",
+      "shipping_zh": "运营商公布的是容量而非实测送达率：时空道宇称其 72 颗卫星每天可处理 4.5 亿次通信；Hubble 预计每颗下一代卫星可跟踪 1000 万台以上设备。未发现声明采用 Release 19 基于竞争早期数据的商用服务。",
+      "shipping_refs": [
+        {
+          "label": "Geespace phase one, 2026",
+          "entry": "2026-12-28_geespace-72-satellite-first-phase-iot-constellation",
+          "url": "https://carnewschina.com/2026/12/27/geely-completes-72-satellite-first-phase-of-its-own-starlink-but-not-for-broadband-yet/"
+        },
+        {
+          "label": "Hubble funding and plan, 2026",
+          "entry": "2026-09-25_hubble-network-series-c-60-satellite-bluetooth-constellation",
+          "url": "https://satnews.com/2026/09/24/hubble-network-secures-200-million-series-c-round-at-1-6-billion-valuation-for-bluetooth-constellation/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement on a real network with more than ten satellite IoT terminals sending at once was found.",
+          "zh": "未找到超过十个卫星物联网终端同时发送的真实网络测量。"
+        },
+        {
+          "en": "No independent check of the operators' capacity figures was found.",
+          "zh": "未找到对运营商容量数字的独立验证。"
+        },
+        {
+          "en": "The device-count studies do not include interference from other systems in the same unlicensed bands.",
+          "zh": "有关设备数量的研究未包含同一免许可频段内其他系统的干扰。"
+        }
+      ]
+    },
+    {
+      "id": "networks-in-service",
+      "question_en": "Which satellite IoT networks are in service, on which air interface, and how large are they?",
+      "question_zh": "目前有哪些卫星物联网在运营？采用什么空口？规模多大？",
+      "summary_en": "Two families run side by side. Operators with their own LEO satellites include Tianqi (LoRa), Hubble (a proprietary narrowband waveform) and Kinéis, while standard NB-IoT now runs over GEO capacity (Skylo) and over LEO (Iridium NTN Direct, active since November 2026; Sateliot, still adding satellites). Myriota HyperPulse offers a 3GPP NTN service on L-band capacity leased from Viasat. Geespace completed a 72-satellite first phase in December 2026. Fleet sizes are operators' statements, and size does not show service quality.",
+      "summary_zh": "两类网络并存。自有低轨卫星的运营商包括天启（LoRa）、Hubble（专有窄带波形）和 Kinéis；标准 NB-IoT 则已运行在 GEO 容量上（Skylo）和低轨上（Iridium NTN Direct 于 2026 年 11 月启用；Sateliot 仍在增加卫星）。Myriota HyperPulse 在租用的 Viasat L 频段容量上提供 3GPP NTN 服务。时空道宇于 2026 年 12 月完成 72 颗卫星的一期部署。星座规模多为运营商自述，且规模不代表服务质量。",
+      "metrics": [
+        {
+          "id": "satellites",
+          "label_en": "Satellites in orbit",
+          "label_zh": "在轨卫星数",
+          "unit": "satellites",
+          "better": "neutral"
+        },
+        {
+          "id": "max_payload",
+          "label_en": "Largest single message",
+          "label_zh": "单条消息最大载荷",
+          "unit": "bytes",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "satellites",
+          "value": 72,
+          "value_text": "72 satellites, first phase complete after seven launches",
+          "conditions_en": "Geespace GeeSATCOM, LEO; coverage stated as global except the polar regions; two-year commercial trial approved in China in August 2026",
+          "conditions_zh": "时空道宇 GeeSATCOM，低轨；称覆盖除极区外的全球；2026 年 8 月在中国获批两年商用试验",
+          "evidence": "vendor-claim",
+          "who": "Geespace, reported by CarNewsChina",
+          "date": "2026-12-27",
+          "entry": "2026-12-28_geespace-72-satellite-first-phase-iot-constellation",
+          "url": "https://carnewschina.com/2026/12/27/geely-completes-72-satellite-first-phase-of-its-own-starlink-but-not-for-broadband-yet/"
+        },
+        {
+          "metric": "satellites",
+          "value": 25,
+          "value_text": "25 nanosatellites launched in under a year",
+          "conditions_en": "Kinéis, LEO; service opened June 2025",
+          "conditions_zh": "Kinéis，低轨；2025 年 6 月开放服务",
+          "evidence": "vendor-claim",
+          "who": "Kinéis",
+          "date": "2025-06-02",
+          "entry": null,
+          "url": "https://iotbusinessnews.com/?p=43768"
+        },
+        {
+          "metric": "satellites",
+          "value": 22,
+          "value_text": "22 satellites between 441.9 and 897.5 km",
+          "conditions_en": "Tianqi, LoRa in the 400 MHz band, as described in a 2025 measurement study",
+          "conditions_zh": "天启，400 MHz LoRa，据 2025 年测量研究描述",
+          "evidence": "vendor-claim",
+          "who": "Tianqi, as described in the IMC 2025 study",
+          "date": "2025-10-28",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "metric": "satellites",
+          "value": 11,
+          "value_text": "11 launched since the company was founded, including five in October 2026",
+          "conditions_en": "Sateliot, new satellites at 510 km, sold wholesale through mobile operators; 3GPP Release 17 NB-IoT with a store-and-forward payload, as reported by SatNews",
+          "conditions_zh": "Sateliot，新卫星高度 510 公里，通过移动运营商批发销售；据 SatNews 报道为 3GPP Release 17 NB-IoT，载荷支持存储转发",
+          "evidence": "vendor-claim",
+          "who": "Sateliot, on the GSMA site",
+          "date": "2026-11-13",
+          "entry": null,
+          "url": "https://www.gsma.com/get-involved/gsma-membership/gsma_resources/sateliot-launches-five-satellites-5g-ntn-iot/"
+        },
+        {
+          "metric": "satellites",
+          "value": 6,
+          "value_text": "Six demonstration CubeSats; up to 60 larger satellites planned by 2030",
+          "conditions_en": "Hubble Network, North America",
+          "conditions_zh": "Hubble Network，北美",
+          "evidence": "vendor-claim",
+          "who": "Hubble Network, reported by SatNews",
+          "date": "2026-09-24",
+          "entry": "2026-09-25_hubble-network-series-c-60-satellite-bluetooth-constellation",
+          "url": "https://satnews.com/2026/09/24/hubble-network-secures-200-million-series-c-round-at-1-6-billion-valuation-for-bluetooth-constellation/"
+        },
+        {
+          "metric": "max_payload",
+          "value": 120,
+          "value_text": "Up to 120 bytes per packet, at 16.5 US dollars per thousand packets",
+          "conditions_en": "Tianqi commercial plan bought for the 2025 study",
+          "conditions_zh": "2025 年研究所购买的天启商用套餐",
+          "evidence": "vendor-claim",
+          "who": "Satellite IoT in Practice (IMC 2025)",
+          "date": "2025-10-28",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3730567.3764496"
+        },
+        {
+          "metric": "max_payload",
+          "value": 13,
+          "value_text": "0, 4, 9 or 13 bytes",
+          "conditions_en": "Hubble Network satellite packet, proprietary narrowband waveform near 2482 MHz",
+          "conditions_zh": "Hubble Network 卫星数据包，约 2482 MHz 专有窄带波形",
+          "evidence": "vendor-claim",
+          "who": "Novel Bits, sponsored by Texas Instruments and Hubble",
+          "date": "2026-09-16",
+          "entry": "2026-09-17_novelbits-hubble-satellite-cc2755p10-dual-stack-ble",
+          "url": "https://novelbits.io/hubble-satellite-cc2755p10-tutorial/"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Own LEO satellites with LoRa or a proprietary waveform",
+          "name_zh": "自有低轨卫星，LoRa 或专有波形",
+          "idea_en": "Small satellites act as gateways for simple radios; data come down at the operator's ground stations.",
+          "idea_zh": "小卫星充当简单终端的网关，数据在运营商自己的地面站下传。",
+          "strength_en": "Small satellites and cheap radio chips; Hubble's path runs on a Bluetooth chip.",
+          "strength_zh": "卫星小、射频芯片便宜；Hubble 的卫星通道可在蓝牙芯片上运行。",
+          "limit_en": "Devices depend on one operator: Swarm's shutdown, set for March 2025, was announced as stopping all its devices from transmitting.",
+          "limit_zh": "设备绑定单一运营商：Swarm 定于 2025 年 3 月关闭，公告称届时其全部设备停止发射。",
+          "refs": [
+            {
+              "label": "IMC 2025 measurement",
+              "entry": null,
+              "url": "https://doi.org/10.1145/3730567.3764496"
+            },
+            {
+              "label": "Hubble dual-stack device, 2026",
+              "entry": "2026-09-17_novelbits-hubble-satellite-cc2755p10-dual-stack-ble",
+              "url": "https://novelbits.io/hubble-satellite-cc2755p10-tutorial/"
+            },
+            {
+              "label": "Swarm closure",
+              "entry": null,
+              "url": "https://blues.com/blog/navigating-the-post-swarm-era-simplify-satellite-iot-with-starnote/"
+            }
+          ]
+        },
+        {
+          "name_en": "NB-IoT over leased GEO capacity",
+          "name_zh": "租用 GEO 容量的 NB-IoT",
+          "idea_en": "A standard cellular IoT module connects through an existing GEO satellite and roams with a mobile operator's SIM.",
+          "idea_zh": "标准蜂窝物联网模组经现有 GEO 卫星接入，并用移动运营商 SIM 卡漫游。",
+          "strength_en": "No new satellites; one module serves ground and satellite.",
+          "strength_zh": "无需新卫星；同一模组兼顾地面与卫星。",
+          "limit_en": "Needs a clear view towards the equator; energy per message measured at about 14 times terrestrial.",
+          "limit_zh": "需要朝赤道方向无遮挡；实测每条消息能耗约为地面的 14 倍。",
+          "refs": [
+            {
+              "label": "Vodafone IoT and Skylo, 2026",
+              "entry": null,
+              "url": "https://itbrief.co.uk/story/vodafone-iot-skylo-launch-commercial-satellite-iot"
+            },
+            {
+              "label": "Myriota HyperPulse, 2025",
+              "entry": null,
+              "url": "https://iotbusinessnews.com/?p=44755"
+            },
+            {
+              "label": "Qoitech measurement, 2026",
+              "entry": null,
+              "url": "https://www.qoitech.com/?p=19510"
+            }
+          ]
+        },
+        {
+          "name_en": "NB-IoT over LEO",
+          "name_zh": "低轨 NB-IoT",
+          "idea_en": "The same standard runs on LEO satellites, either new small ones or an existing fleet.",
+          "idea_zh": "同一标准运行在低轨卫星上，可以是新建小卫星，也可以是现有星座。",
+          "strength_en": "Iridium offers it on satellites already in orbit, in L-band spectrum coordinated worldwide.",
+          "strength_zh": "Iridium 直接用在轨卫星提供服务，使用全球协调的 L 频段。",
+          "limit_en": "Iridium's release gives no data rate or price, and availability depends on local licences; small fleets must store and forward.",
+          "limit_zh": "Iridium 新闻稿未给出速率和价格，可用性取决于当地许可；小规模星座只能存储转发。",
+          "refs": [
+            {
+              "label": "Iridium NTN Direct, 2026",
+              "entry": "2026-11-19_iridium-ntn-direct-nb-iot-d2d-commercial-activation",
+              "url": "https://investor.iridium.com/2026-11-17-Iridium-Activates-Iridium-NTN-Direct-Worlds-First-Standards-based-NB-IoT-and-D2D-Service-with-Truly-Global-Coverage"
+            },
+            {
+              "label": "Sateliot launch, 2026",
+              "entry": null,
+              "url": "https://satnews.com/2026/10/03/sateliot-launches-five-alen-space-built-cubesats-for-draconis-5g-ntn-iot-mission/"
+            },
+            {
+              "label": "nRF9151 over OQ Technology, 2025",
+              "entry": null,
+              "url": "https://www.nordicsemi.com/Nordic-news/2025/12/Nordic-and-OQ-Technology-demonstrate-direct-NTN-LEO-satellite-connectivity"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-07",
+          "event_en": "SpaceX's Swarm stops selling new devices.",
+          "event_zh": "SpaceX 旗下 Swarm 停止销售新设备。",
+          "entry": null,
+          "url": "https://techcrunch.com/2023/07/20/spacexs-swarm-technologies-is-halting-new-device-sales"
+        },
+        {
+          "date": "2025-03",
+          "event_en": "The date set for Swarm's service to end and its devices to stop transmitting, according to a notice described by Blues.",
+          "event_zh": "据 Blues 转述的通知，这是 Swarm 服务终止、设备停止发射的预定时间。",
+          "entry": null,
+          "url": "https://blues.com/blog/navigating-the-post-swarm-era-simplify-satellite-iot-with-starnote/"
+        },
+        {
+          "date": "2025-06",
+          "event_en": "Kinéis opens service with 25 nanosatellites.",
+          "event_zh": "Kinéis 以 25 颗纳卫星开放服务。",
+          "entry": null,
+          "url": "https://iotbusinessnews.com/?p=43768"
+        },
+        {
+          "date": "2025-12",
+          "event_en": "Myriota makes HyperPulse, a 3GPP NTN service on L-band capacity leased from Viasat, generally available in five countries.",
+          "event_zh": "Myriota 在五个国家全面推出 HyperPulse：在租用的 Viasat L 频段容量上提供 3GPP NTN 服务。",
+          "entry": null,
+          "url": "https://iotbusinessnews.com/?p=44755"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A Toyota vehicle sends a voice message over Iridium NTN Direct using a codec at 1 kb/s or less.",
+          "event_zh": "丰田汽车经 Iridium NTN Direct 发送语音消息，编解码速率不超过 1 kb/s。",
+          "entry": "2026-09-11_iridium-dt-toyota-ntn-direct-voice-messaging",
+          "url": "https://www.prnewswire.com/news-releases/iridium-deutsche-telekom-iot-and-toyota-demonstrate-voice-messaging-over-satellite-via-iridium-ntn-direct-302874891.html"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Iridium activates NTN Direct on its LEO fleet; Vodafone IoT and Skylo launch a commercial service the same month.",
+          "event_zh": "Iridium 在其低轨星座上启用 NTN Direct；同月 Vodafone IoT 与 Skylo 推出商用服务。",
+          "entry": "2026-11-19_iridium-ntn-direct-nb-iot-d2d-commercial-activation",
+          "url": "https://investor.iridium.com/2026-11-17-Iridium-Activates-Iridium-NTN-Direct-Worlds-First-Standards-based-NB-IoT-and-D2D-Service-with-Truly-Global-Coverage"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Geespace completes the 72-satellite first phase of its constellation.",
+          "event_zh": "时空道宇完成 72 颗卫星的星座一期部署。",
+          "entry": "2026-12-28_geespace-72-satellite-first-phase-iot-constellation",
+          "url": "https://carnewschina.com/2026/12/27/geely-completes-72-satellite-first-phase-of-its-own-starlink-but-not-for-broadband-yet/"
+        }
+      ],
+      "shipping_en": "In commercial service: Skylo (which says it covers more than 41 countries and supports millions of devices, across consumer, enterprise and IoT uses), Myriota HyperPulse, Iridium NTN Direct, Kinéis and Tianqi. Geespace is in a licensed commercial trial, with its terminal fitted to a Geely car model. Sateliot sells wholesale to mobile operators. Existing nRF9151 modules are to gain Iridium support through a firmware update planned for January 2027.",
+      "shipping_zh": "已商用：Skylo（称覆盖 41 个以上国家，支持数百万台设备，涵盖消费、企业和物联网用途）、Myriota HyperPulse、Iridium NTN Direct、Kinéis 和天启。时空道宇处于获批的商用试验阶段，其终端已装配在一款吉利车型上。Sateliot 面向移动运营商批发销售。现有 nRF9151 模组计划于 2027 年 1 月通过固件升级支持 Iridium。",
+      "shipping_refs": [
+        {
+          "label": "Vodafone IoT and Skylo launch, 2026",
+          "entry": null,
+          "url": "https://itbrief.co.uk/story/vodafone-iot-skylo-launch-commercial-satellite-iot"
+        },
+        {
+          "label": "Iridium NTN Direct, 2026",
+          "entry": "2026-11-19_iridium-ntn-direct-nb-iot-d2d-commercial-activation",
+          "url": "https://investor.iridium.com/2026-11-17-Iridium-Activates-Iridium-NTN-Direct-Worlds-First-Standards-based-NB-IoT-and-D2D-Service-with-Truly-Global-Coverage"
+        },
+        {
+          "label": "Geespace, 2026",
+          "entry": "2026-12-28_geespace-72-satellite-first-phase-iot-constellation",
+          "url": "https://carnewschina.com/2026/12/27/geely-completes-72-satellite-first-phase-of-its-own-starlink-but-not-for-broadband-yet/"
+        },
+        {
+          "label": "Kinéis, 2025",
+          "entry": null,
+          "url": "https://iotbusinessnews.com/?p=43768"
+        },
+        {
+          "label": "Myriota, 2025",
+          "entry": null,
+          "url": "https://iotbusinessnews.com/?p=44755"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured comparison of a proprietary LEO service and standard NB-IoT at the same site was found.",
+          "zh": "未找到在同一地点对专有低轨服务与标准 NB-IoT 的实测对比。"
+        },
+        {
+          "en": "Iridium NTN Direct has no published data rate, message size or delay in the sources read.",
+          "zh": "所读来源中没有 Iridium NTN Direct 的速率、消息长度或时延数据。"
+        },
+        {
+          "en": "No source tests one device moving between two satellite operators' networks.",
+          "zh": "没有来源测试同一设备在两家卫星运营商网络之间切换。"
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ title_zh: "低轨卫星网络中的双层空中联邦学习——将模拟空中
 url: "https://arxiv.org/abs/2608.13885"
 source_quality: abstract_only
 topics: [federated-learning, over-the-air-computation, beam-hopping, LEO, satellite-IoT, edge-intelligence, analog-aggregation, resource-orchestration]
-topic_primary: sat-iot
+topic_primary: sat-ai
 topics_secondary: [sat-ai, leo-constellations]
 novelty_score: 2
 cover: "https://arxiv.org/html/2608.13885v2/model3-mag.png"

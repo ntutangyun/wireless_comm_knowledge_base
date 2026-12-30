@@ -8,7 +8,7 @@ title_zh: "6G 需要智能体：迈向自主智能的智能体 AI 原生网络"
 url: "https://arxiv.org/abs/2605.01546"
 source_quality: full
 topics: [6G, agentic-AI, LLM, semantic-control-plane]
-topic_primary: 6g-vision
+topic_primary: cellular-ai
 topics_secondary: [cellular-ai]
 technology: cellular
 novelty_score: 4

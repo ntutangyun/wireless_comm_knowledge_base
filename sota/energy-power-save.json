@@ -1,0 +1,1287 @@
+{
+  "schema_version": 1,
+  "topic": "energy-power-save",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the topic's 5 primary knowledge-base entries and 13 related entries, plus about 15 outside papers, data sheets, white papers and vendor pages found by web search. With few entries on the topic, much of the page rests on the outside survey. Blind spots: most standby and access-point figures are vendor statements; Nordic's nRF70 power pages, the Novus Labs test of the SiWx917, an IEEE Access paper on multi-link energy, a restricted-TWT study from Tübingen and the EU broadband code of conduct could not be read; Chinese-language and paywalled sources were not searched systematically. Battery-free and backscatter devices are only touched on here.",
+  "coverage_zh": "已读：本主题的 5 篇主条目和 13 篇相关条目，另有经网络搜索找到的约 15 篇外部论文、数据手册、白皮书和厂商页面。由于本主题条目较少，页面内容较多依据外部调研。已知盲区：待机和 AP 功耗数据大多是厂商说法；Nordic nRF70 功耗页面、Novus Labs 对 SiWx917 的测试、一篇关于多链路能耗的 IEEE Access 论文、图宾根大学的受限 TWT 研究以及欧盟宽带设备行为准则未能读取；未系统检索中文来源和付费论文。无电池和反向散射设备在此仅略有涉及。",
+  "threads": [
+    {
+      "id": "iot-connected-standby",
+      "question_en": "How little power does a battery-powered device need to stay connected to a Wi-Fi access point while idle?",
+      "question_zh": "电池供电设备在空闲时保持 Wi-Fi 连接，最低需要多少功耗？",
+      "summary_en": "Chip vendors now quote average connected-standby currents in the tens of microamps or below: Nordic lists 14 µA (2.4 GHz) and 8 µA (5 GHz) for the nRF7120, Silicon Labs 22 µA for the SiWx917 with a 60 s target wake time (TWT), and Morse Micro 29 to 176 µA for a Wi-Fi HaLow (802.11ah) module, depending on how often it wakes. The wake interval, beacon type and whether the host processor is counted all differ, so the figures cannot be ranked against each other. In the one independent bench measurement found, a HaLow module plus its microcontroller drew 3.37 mW in connected standby.",
+      "summary_zh": "芯片厂商给出的平均连接待机电流已降到几十微安或更低：Nordic 标称 nRF7120 在 2.4 GHz 为 14 µA、5 GHz 为 8 µA；Silicon Labs 标称 SiWx917 在目标唤醒时间（TWT）间隔 60 秒时为 22 µA；Morse Micro 标称一款 Wi-Fi HaLow（802.11ah）模组随唤醒频度不同为 29 至 176 µA。各家的唤醒间隔、信标类型以及是否计入主控处理器都不同，不能互相排名。在找到的唯一一项独立台架实测中，HaLow 模组加微控制器的连接待机功耗为 3.37 mW。",
+      "metrics": [
+        {
+          "id": "standby_current_ua",
+          "label_en": "Average current in connected standby",
+          "label_zh": "连接待机平均电流",
+          "unit": "µA",
+          "better": "lower"
+        },
+        {
+          "id": "standby_power_mw",
+          "label_en": "Measured standby power, module plus microcontroller",
+          "label_zh": "待机实测功耗（模组加微控制器）",
+          "unit": "mW",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "standby_current_ua",
+          "value": 8,
+          "value_text": "8 µA at 5 GHz",
+          "conditions_en": "Nordic nRF7120 (Wi-Fi 6 SoC), connected standby, waking at every tenth beacon (DTIM10), 5 GHz, 3.6 V; product page read 30 December 2026",
+          "conditions_zh": "Nordic nRF7120（Wi-Fi 6 SoC），连接待机，每 10 个信标唤醒一次（DTIM10），5 GHz，3.6 V；产品页读取于 2026 年 12 月 30 日",
+          "evidence": "vendor-claim",
+          "who": "Nordic Semiconductor product page",
+          "date": "2026-12",
+          "entry": null,
+          "url": "https://www.nordicsemi.com/Products/nRF7120"
+        },
+        {
+          "metric": "standby_current_ua",
+          "value": 14,
+          "value_text": "14 µA at 2.4 GHz",
+          "conditions_en": "Nordic nRF7120, connected standby at DTIM10, 2.4 GHz, 3.6 V; product page read 30 December 2026",
+          "conditions_zh": "Nordic nRF7120，DTIM10 连接待机，2.4 GHz，3.6 V；产品页读取于 2026 年 12 月 30 日",
+          "evidence": "vendor-claim",
+          "who": "Nordic Semiconductor product page",
+          "date": "2026-12",
+          "entry": null,
+          "url": "https://www.nordicsemi.com/Products/nRF7120"
+        },
+        {
+          "metric": "standby_current_ua",
+          "value": 22,
+          "value_text": "22 µA without the application processor",
+          "conditions_en": "Silicon Labs SiWx917, Wi-Fi 6 associated sleep with TWT (60 s receive latency, 8 ms awake), 60 s TCP keep-alive, 30 s WLAN keep-alive, 325 kB memory retained; vendor lab",
+          "conditions_zh": "Silicon Labs SiWx917，Wi-Fi 6 关联睡眠并启用 TWT（接收时延 60 秒，每次唤醒 8 ms），TCP 保活 60 秒，WLAN 保活 30 秒，保持 325 kB 内存；厂商实验室",
+          "evidence": "vendor-claim",
+          "who": "Silicon Labs white paper",
+          "date": "2026-01",
+          "entry": null,
+          "url": "https://pages.silabs.com/rs/634-SLU-379/images/GM-7421-Explaining-the-SiWx917-Low-Power-Wi-Fi-Features-for-IoT-Product-Developers-Whitepaper.pdf?version=0"
+        },
+        {
+          "metric": "standby_current_ua",
+          "value": 37,
+          "value_text": "37 µA at 3.3 V including the application processor",
+          "conditions_en": "Same SiWx917 settings, with the Cortex-M4 application processor asleep and 320 kB memory retained",
+          "conditions_zh": "SiWx917 同样设置，计入处于睡眠状态、保持 320 kB 内存的 Cortex-M4 应用处理器",
+          "evidence": "vendor-claim",
+          "who": "Silicon Labs white paper",
+          "date": "2026-01",
+          "entry": null,
+          "url": "https://pages.silabs.com/rs/634-SLU-379/images/GM-7421-Explaining-the-SiWx917-Low-Power-Wi-Fi-Features-for-IoT-Product-Developers-Whitepaper.pdf?version=0"
+        },
+        {
+          "metric": "standby_current_ua",
+          "value": 52,
+          "value_text": "52 µA (68 µA with long beacons)",
+          "conditions_en": "Morse Micro MM8108-MF15457 HaLow module, DTIM10, 2 MHz channel, short beacons, crystal real-time clock, 3.3 V, 25 °C, module only",
+          "conditions_zh": "Morse Micro MM8108-MF15457 HaLow 模组，DTIM10，2 MHz 信道，短信标，晶振实时时钟，3.3 V，25 °C，仅模组",
+          "evidence": "vendor-claim",
+          "who": "Morse Micro data sheet",
+          "date": "2026-08-10",
+          "entry": null,
+          "url": "https://docs.morsemicro.com/datasheets/mm8108-mf15457-data-sheet"
+        },
+        {
+          "metric": "standby_current_ua",
+          "value": 29,
+          "value_text": "29 µA (33 µA with long beacons)",
+          "conditions_en": "Same HaLow module, DTIM40, 2 MHz channel, short beacons",
+          "conditions_zh": "同一 HaLow 模组，DTIM40，2 MHz 信道，短信标",
+          "evidence": "vendor-claim",
+          "who": "Morse Micro data sheet",
+          "date": "2026-08-10",
+          "entry": null,
+          "url": "https://docs.morsemicro.com/datasheets/mm8108-mf15457-data-sheet"
+        },
+        {
+          "metric": "standby_current_ua",
+          "value": 126,
+          "value_text": "126 µA (176 µA with long beacons)",
+          "conditions_en": "Same HaLow module, DTIM3, 2 MHz channel, short beacons",
+          "conditions_zh": "同一 HaLow 模组，DTIM3，2 MHz 信道，短信标",
+          "evidence": "vendor-claim",
+          "who": "Morse Micro data sheet",
+          "date": "2026-08-10",
+          "entry": null,
+          "url": "https://docs.morsemicro.com/datasheets/mm8108-mf15457-data-sheet"
+        },
+        {
+          "metric": "standby_power_mw",
+          "value": 3.37,
+          "value_text": "3.37 mW; image sending resumes after 34.30 ms",
+          "conditions_en": "MM8108 HaLow evaluation kit plus STM32U585 microcontroller, 3.3 V; association and TCP connection kept, module dozes between DTIM beacons; RF-shielded box",
+          "conditions_zh": "MM8108 HaLow 评估套件加 STM32U585 微控制器，3.3 V；保持关联和 TCP 连接，模组在 DTIM 信标之间休眠；射频屏蔽箱",
+          "evidence": "testbed",
+          "who": "Zhou et al., Nanyang Technological University",
+          "date": "2026-10-25",
+          "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+          "url": "https://arxiv.org/abs/2610.34184"
+        },
+        {
+          "metric": "standby_power_mw",
+          "value": 1.02,
+          "value_text": "1.02 mW (the HaLow module itself 54.50 µW); resumes after 634.99 ms",
+          "conditions_en": "Same kit, disconnected but keeping keys and IP address",
+          "conditions_zh": "同一套件，已断开连接但保留密钥和 IP 地址",
+          "evidence": "testbed",
+          "who": "Zhou et al., Nanyang Technological University",
+          "date": "2026-10-25",
+          "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+          "url": "https://arxiv.org/abs/2610.34184"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Wake only for some beacons (DTIM or listen interval)",
+          "name_zh": "只在部分信标时刻唤醒（DTIM 或监听间隔）",
+          "idea_en": "The device sleeps and wakes for every third, tenth or fortieth beacon to ask whether data is waiting.",
+          "idea_zh": "设备休眠，每隔 3、10 或 40 个信标醒来一次，查询是否有数据等待接收。",
+          "strength_en": "Works with ordinary access points and needs no negotiation; on the MM8108 module, DTIM40 instead of DTIM3 cuts the listed current from 126 to 29 µA.",
+          "strength_zh": "适用于普通 AP，无需协商；MM8108 模组从 DTIM3 改为 DTIM40，标称电流由 126 µA 降到 29 µA。",
+          "limit_en": "Every skipped beacon adds delay to incoming data.",
+          "limit_zh": "每多跳过一个信标，下行数据的时延就增加一些。",
+          "refs": [
+            {
+              "label": "Morse Micro MM8108-MF15457 data sheet",
+              "entry": null,
+              "url": "https://docs.morsemicro.com/datasheets/mm8108-mf15457-data-sheet"
+            },
+            {
+              "label": "Silicon Labs white paper, 2026",
+              "entry": null,
+              "url": "https://pages.silabs.com/rs/634-SLU-379/images/GM-7421-Explaining-the-SiWx917-Low-Power-Wi-Fi-Features-for-IoT-Product-Developers-Whitepaper.pdf?version=0"
+            }
+          ]
+        },
+        {
+          "name_en": "Negotiated long sleep (TWT)",
+          "name_zh": "协商长时间休眠（TWT）",
+          "idea_en": "The device agrees a wake time with the access point and may skip beacons in between.",
+          "idea_zh": "设备与 AP 约定唤醒时刻，其间可不接收信标。",
+          "strength_en": "Sleep can last tens of seconds, as in the 60 s setting behind the 22 µA figure.",
+          "strength_zh": "休眠可长达数十秒，例如 22 µA 数据所用的 60 秒设置。",
+          "limit_en": "Silicon Labs itself notes that routers do not always support or enable TWT and that the negotiation is not worthwhile at very low traffic.",
+          "limit_zh": "Silicon Labs 自己指出，路由器并不总是支持或启用 TWT，流量很低时协商开销也不划算。",
+          "refs": [
+            {
+              "label": "Silicon Labs white paper, 2026",
+              "entry": null,
+              "url": "https://pages.silabs.com/rs/634-SLU-379/images/GM-7421-Explaining-the-SiWx917-Low-Power-Wi-Fi-Features-for-IoT-Product-Developers-Whitepaper.pdf?version=0"
+            }
+          ]
+        },
+        {
+          "name_en": "Disconnect and keep the keys",
+          "name_zh": "断开连接但保留密钥",
+          "idea_en": "The device leaves the network, stores its keys and address, and reconnects when it has something to send.",
+          "idea_zh": "设备离开网络，保存密钥和地址，有数据要发时再重连。",
+          "strength_en": "Radio power falls to the sleep floor: 54.50 µW for the HaLow module in the capsule study.",
+          "strength_zh": "射频功耗降到睡眠底线：胶囊内窥镜研究中 HaLow 模组为 54.50 µW。",
+          "limit_en": "The device cannot be reached while away, and resuming took 635 ms against 34 ms when connected.",
+          "limit_zh": "离线期间无法被访问，恢复需 635 ms，而保持连接时为 34 ms。",
+          "refs": [
+            {
+              "label": "Zhou et al., 2026",
+              "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+              "url": "https://arxiv.org/abs/2610.34184"
+            }
+          ]
+        },
+        {
+          "name_en": "Separate wake-up receiver",
+          "name_zh": "独立的唤醒接收机",
+          "idea_en": "A very simple receiver listens for a specially built Wi-Fi packet while the main radio is off.",
+          "idea_zh": "主射频关闭，由一个极简接收机侦听特制的 Wi-Fi 数据包。",
+          "strength_en": "A 2020 test chip drew 2.8 µW in wake-up mode and is woken by packets a commodity Wi-Fi radio can send.",
+          "strength_zh": "2020 年的一款测试芯片在唤醒侦听模式下只耗 2.8 µW，可由商用 Wi-Fi 射频发出的数据包唤醒。",
+          "limit_en": "Sensitivity was -42.5 dBm, which the authors relate to a wake-up range of more than 30 m; it was a research chip that replies by backscatter, not a full Wi-Fi client.",
+          "limit_zh": "灵敏度为 -42.5 dBm，作者据此估计唤醒距离超过 30 m；它是以反向散射应答的研究芯片，不是完整的 Wi-Fi 终端。",
+          "refs": [
+            {
+              "label": "Wang et al., ISSCC 2020",
+              "entry": null,
+              "url": "https://wcsng.ucsd.edu/files/ISSCC_paper.pdf"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-02",
+          "event_en": "A 65 nm test chip combines a 2.8 µW wake-up receiver with backscatter to commodity Wi-Fi radios.",
+          "event_zh": "一款 65 nm 测试芯片把 2.8 µW 唤醒接收机与面向商用 Wi-Fi 的反向散射结合。",
+          "entry": null,
+          "url": "https://wcsng.ucsd.edu/files/ISSCC_paper.pdf"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "Silicon Labs' white paper lists 22 µA for the SiWx917 with 60 s TWT, and 37 µA with the application processor.",
+          "event_zh": "Silicon Labs 白皮书标称 SiWx917 在 60 秒 TWT 下为 22 µA，计入应用处理器为 37 µA。",
+          "entry": null,
+          "url": "https://pages.silabs.com/rs/634-SLU-379/images/GM-7421-Explaining-the-SiWx917-Low-Power-Wi-Fi-Features-for-IoT-Product-Developers-Whitepaper.pdf?version=0"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A bench study measures HaLow standby with and without a live connection, including the time to resume.",
+          "event_zh": "一项台架研究实测 HaLow 在保持连接与断开连接两种待机下的功耗和恢复时间。",
+          "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+          "url": "https://arxiv.org/abs/2610.34184"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Nordic announces the nRF71 Series and claims up to 20 times lower standby power than its nRF70 Series.",
+          "event_zh": "Nordic 发布 nRF71 系列，称待机功耗最多比 nRF70 系列低 20 倍。",
+          "entry": "2026-11-04_nordic-nrf71-series-wifi6-ble-thread-edge-ai-npu-soc",
+          "url": "https://www.nordicsemi.com/Nordic-news/2026/11/Nordic-brings-edge-AI-to-battery-powered-WiFi-devices-20-times-lower-standby-power-with-nRF71-Series"
+        }
+      ],
+      "shipping_en": "The SiWx917 and Morse Micro MM8108 modules have public data sheets or white papers with standby figures. Nordic's nRF7120 was sampling to selected customers at its November 2026 announcement. All of these standby figures are the vendors' own.",
+      "shipping_zh": "SiWx917 和 Morse Micro MM8108 模组已有公开的数据手册或白皮书，并给出待机数据。Nordic nRF7120 在 2026 年 11 月发布时仅向部分客户提供样品。上述待机数据均为厂商自测。",
+      "shipping_refs": [
+        {
+          "label": "Silicon Labs SiWx917 white paper",
+          "entry": null,
+          "url": "https://pages.silabs.com/rs/634-SLU-379/images/GM-7421-Explaining-the-SiWx917-Low-Power-Wi-Fi-Features-for-IoT-Product-Developers-Whitepaper.pdf?version=0"
+        },
+        {
+          "label": "Morse Micro MM8108-MF15457 data sheet",
+          "entry": null,
+          "url": "https://docs.morsemicro.com/datasheets/mm8108-mf15457-data-sheet"
+        },
+        {
+          "label": "Nordic nRF71 announcement, 2026",
+          "entry": "2026-11-04_nordic-nrf71-series-wifi6-ble-thread-edge-ai-npu-soc",
+          "url": "https://www.nordicsemi.com/Nordic-news/2026/11/Nordic-brings-edge-AI-to-battery-powered-WiFi-devices-20-times-lower-standby-power-with-nRF71-Series"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent test with one access point and one keep-alive setting across chips from different vendors was found.",
+          "zh": "未找到在同一 AP、同一保活设置下对不同厂商芯片的独立对比测试。"
+        },
+        {
+          "en": "The vendor figures do not show how standby current grows with broadcast traffic or beacon loss in a busy home or office network.",
+          "zh": "厂商数据没有说明在繁忙的家庭或办公网络中，广播流量和信标丢失会使待机电流增加多少。"
+        },
+        {
+          "en": "The 14 and 8 µA figures for the nRF7120 have not been confirmed by an outside measurement in the sources read.",
+          "zh": "所读来源中没有对 nRF7120 的 14 µA 和 8 µA 做外部验证。"
+        }
+      ]
+    },
+    {
+      "id": "sleep-schedule-saving",
+      "question_en": "How much energy does a sleep schedule (power save or target wake time) save a station that has data to send?",
+      "question_zh": "对有数据要发的终端，休眠调度（省电模式或目标唤醒时间）能省多少能量？",
+      "summary_en": "On ten low-cost Wi-Fi 6 boards sending periodic data, giving each its own target wake time (TWT) slot cut power per board from about 0.47 to 0.24 W, 49% less, over runs of more than 12 hours. The authors' own model had predicted 66%; they attribute the gap to state changes and clock-related wake-ups that the model leaves out. In a separate HaLow image-sending test, ordinary power save with tuned settings lowered module-plus-controller power by 86% at one frame per second, and the saving vanished at 16 frames per second and above. Multi-link and restricted TWT results are still simulations.",
+      "summary_zh": "在 10 块低成本 Wi-Fi 6 开发板周期性发送数据的测试中，给每块板分配独立的目标唤醒时间（TWT）时段后，单板功耗由约 0.47 W 降到 0.24 W，减少 49%，每组测试超过 12 小时。作者自己的模型预测可省 66%，差距被归因于模型未计入的状态切换和与时钟相关的唤醒。在另一项 HaLow 图像发送测试中，普通省电模式经调参后在每秒 1 帧时把模组加控制器功耗降低 86%，到每秒 16 帧及以上时节省消失。多链路和受限 TWT 的结果目前仍是仿真。",
+      "metrics": [
+        {
+          "id": "saving_pct",
+          "label_en": "Power or energy saved against the reference",
+          "label_zh": "相对参照的功耗或能量节省",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "station_w",
+          "label_en": "Average power per station",
+          "label_zh": "单个终端平均功耗",
+          "unit": "W",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "saving_pct",
+          "value": 49,
+          "value_text": "49% less per station",
+          "conditions_en": "10 ESP32-C6 boards (Wi-Fi 6, 2.4 GHz, 20 MHz) and one Synology WRX560 router; non-overlapping TWT slots 9.42 ms apart, against sending as soon as data is ready; more than 12 h per setting; measured at the USB hub, hub losses subtracted",
+          "conditions_zh": "10 块 ESP32-C6 开发板（Wi-Fi 6，2.4 GHz，20 MHz）和一台 Synology WRX560 路由器；TWT 时段互不重叠、间隔 9.42 ms，对照为数据就绪即发；每种设置超过 12 小时；在 USB 集线器处测量并扣除集线器损耗",
+          "evidence": "testbed",
+          "who": "TASPER authors (arXiv 2509.26245)",
+          "date": "2025-09-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        },
+        {
+          "metric": "saving_pct",
+          "value": 86.23,
+          "value_text": "86.23% (101.70 to 14.00 mW)",
+          "conditions_en": "HaLow MM8108 kit plus microcontroller sending a 24 KB image once per second over TCP; power save on, TCP_NODELAY on, 20 ms idle timeout, against power save off; shielded box",
+          "conditions_zh": "HaLow MM8108 套件加微控制器，每秒经 TCP 发送一幅 24 KB 图像；开启省电、TCP_NODELAY 和 20 ms 空闲超时，对照为关闭省电；屏蔽箱",
+          "evidence": "testbed",
+          "who": "Zhou et al., Nanyang Technological University",
+          "date": "2026-10-25",
+          "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+          "url": "https://arxiv.org/abs/2610.34184"
+        },
+        {
+          "metric": "saving_pct",
+          "value": 70.6,
+          "value_text": "3.4 times less energy (about 70.6% less, derived)",
+          "conditions_en": "TWT against no TWT for one station of eight over a 32 ms example period; ns-3 based simulator",
+          "conditions_zh": "8 个终端中某一终端在 32 ms 示例周期内启用与不启用 TWT 的对比；基于 ns-3 的仿真器",
+          "evidence": "simulated",
+          "who": "TASPER authors (arXiv 2509.26245)",
+          "date": "2025-09-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        },
+        {
+          "metric": "saving_pct",
+          "value": 34,
+          "value_text": "up to 34% less energy than the HSA scheduler",
+          "conditions_en": "TASPER schedule against HSA, a scheduler originally made for WirelessHART; industrial sensor traffic, 64 stations over 100 beacon intervals, TASPER weighted towards energy; ns-3 based simulator; both schedules use sleep slots",
+          "conditions_zh": "TASPER 调度与 HSA（原为 WirelessHART 设计的调度器）对比；工业传感器业务，64 个终端、连续 100 个信标间隔，TASPER 权重偏向能耗；基于 ns-3 的仿真器；两种调度都使用休眠时段",
+          "evidence": "simulated",
+          "who": "TASPER authors (arXiv 2509.26245)",
+          "date": "2025-09-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        },
+        {
+          "metric": "station_w",
+          "value": 0.24,
+          "value_text": "about 0.24 W (3.454 W for the whole testbed)",
+          "conditions_en": "Same ESP32-C6 testbed, TWT on",
+          "conditions_zh": "同一 ESP32-C6 测试平台，启用 TWT",
+          "evidence": "testbed",
+          "who": "TASPER authors (arXiv 2509.26245)",
+          "date": "2025-09-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        },
+        {
+          "metric": "station_w",
+          "value": 0.47,
+          "value_text": "about 0.47 W (6.343 W for the whole testbed)",
+          "conditions_en": "Same ESP32-C6 testbed, no TWT",
+          "conditions_zh": "同一 ESP32-C6 测试平台，不启用 TWT",
+          "evidence": "testbed",
+          "who": "No-TWT reference, measured by the TASPER authors",
+          "date": "2025-09-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "One TWT slot per station",
+          "name_zh": "每个终端一个 TWT 时段",
+          "idea_en": "The access point spaces the wake times so that stations neither collide nor overhear each other.",
+          "idea_zh": "AP 错开各终端的唤醒时刻，使其既不碰撞也不监听彼此的传输。",
+          "strength_en": "Removes contention as well as idle listening; a Wi-Fi 6 measurement found energy per bit stayed stable as clients were added.",
+          "strength_zh": "既减少空闲监听又消除竞争；一项 Wi-Fi 6 实测发现增加终端数时每比特能耗保持稳定。",
+          "limit_en": "Gives no throughput gain, and clock drift makes stations miss their slot and stay awake longer.",
+          "limit_zh": "不带来吞吐增益；时钟漂移会使终端错过时段，延长唤醒时间。",
+          "refs": [
+            {
+              "label": "TASPER, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2509.26245"
+            },
+            {
+              "label": "Liu and Choi, 2023",
+              "entry": null,
+              "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+            },
+            {
+              "label": "Bankov et al. clock-drift study, 2020",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2008.02697"
+            }
+          ]
+        },
+        {
+          "name_en": "Schedule by deadline and energy together",
+          "name_zh": "同时按截止时间和能量调度",
+          "idea_en": "An optimiser chooses which transmissions get a slot, weighing rejected packets against energy.",
+          "idea_zh": "由优化器决定哪些传输获得时段，在丢弃数据与能耗之间权衡。",
+          "strength_en": "TASPER reports up to 14.86% more energy saved than its strongest baseline, a shortest-first rule, in simulation.",
+          "strength_zh": "TASPER 报告在仿真中比其最强对照（最短优先规则）最多多省 14.86% 能量。",
+          "limit_en": "Needs traffic that is announced in advance.",
+          "limit_zh": "要求业务事先可知。",
+          "refs": [
+            {
+              "label": "TASPER, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2509.26245"
+            }
+          ]
+        },
+        {
+          "name_en": "Freshest data within an energy budget",
+          "name_zh": "在能量预算内保持数据最新",
+          "idea_en": "Each station has a duty-cycle limit, and wake periods are chosen to minimise the age of its latest delivered reading.",
+          "idea_zh": "每个终端有占空比上限，选择唤醒周期使最近送达读数的信息年龄最小。",
+          "strength_en": "Reports 4 to 36% lower weighted age than equal-interval and energy-greedy schedules in ns-3 with 10 to 50 stations.",
+          "strength_zh": "在 10 至 50 个终端的 ns-3 仿真中，加权信息年龄比等间隔和能量贪心调度低 4% 至 36%。",
+          "limit_en": "Energy is a constraint, not a measured result, and the gain shrinks to 3 to 5% when energy limits already fix the wake periods.",
+          "limit_zh": "能量是约束条件而非实测结果；当能量限制已决定唤醒周期时，增益缩小到 3% 至 5%。",
+          "refs": [
+            {
+              "label": "Age-optimal TWT, 2026",
+              "entry": "2026-08-26_arxiv-age-optimal-twt-wifi-status-updating",
+              "url": "https://arxiv.org/abs/2608.21596"
+            }
+          ]
+        },
+        {
+          "name_en": "Tune ordinary power save to the application",
+          "name_zh": "按应用调整普通省电参数",
+          "idea_en": "Shorten the time the radio stays awake after sending, and stop the transport layer from holding back the last packet.",
+          "idea_zh": "缩短发送后射频保持唤醒的时间，并避免传输层扣留最后一个数据包。",
+          "strength_en": "Needs no support from the access point beyond standard power save: 42.60 mW fell to 14.00 mW at one frame per second.",
+          "strength_zh": "除标准省电外不需要 AP 额外支持：每秒 1 帧时由 42.60 mW 降到 14.00 mW。",
+          "limit_en": "Listening after sending still took 46.08% of the energy per frame, and nothing was saved at 16 frames per second or more.",
+          "limit_zh": "发送后的监听仍占每帧能量的 46.08%，每秒 16 帧及以上时没有节省。",
+          "refs": [
+            {
+              "label": "Zhou et al., 2026",
+              "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+              "url": "https://arxiv.org/abs/2610.34184"
+            }
+          ]
+        },
+        {
+          "name_en": "Schedules across several links",
+          "name_zh": "跨多条链路的休眠调度",
+          "idea_en": "Restricted TWT service periods are placed on two or three bands of a multi-link device so that each radio sleeps outside its slots.",
+          "idea_zh": "在多链路设备的两到三个频段上安排受限 TWT 服务时段，使各射频在时段外休眠。",
+          "strength_en": "The authors report lower energy per packet for senders and receivers than without a schedule.",
+          "strength_zh": "作者报告发送端和接收端的每包能耗都低于无调度的情况。",
+          "limit_en": "Simulated with an assumed 1 to 100 mW power model; the result appears only as a chart, without a stated percentage.",
+          "limit_zh": "仿真采用假定的 1 至 100 mW 功耗模型；结果只以图给出，未说明百分比。",
+          "refs": [
+            {
+              "label": "Ergenç et al., WONS 2026",
+              "entry": null,
+              "url": "https://www.tkn.tu-berlin.de/bib/ergenc2026multi-link/ergenc2026multi-link.pdf"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-08",
+          "event_en": "An analysis shows that clock drift makes TWT stations miss their slot, and compares random access with polling by the access point.",
+          "event_zh": "一项分析指出时钟漂移会使 TWT 终端错过时段，并比较随机接入与 AP 轮询两种方式。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2008.02697"
+        },
+        {
+          "date": "2023-03",
+          "event_en": "Liu and Choi publish measured power states of a phone and a PC card during TWT sessions.",
+          "event_zh": "Liu 与 Choi 公布手机和 PC 网卡在 TWT 会话中各状态的实测功耗。",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "date": "2025-09",
+          "event_en": "The TASPER paper reports a 49% measured saving on ten commercial Wi-Fi 6 boards.",
+          "event_zh": "TASPER 论文报告在 10 块商用 Wi-Fi 6 开发板上实测节省 49%。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "A multi-link restricted-TWT scheduler is published with an open-source simulator.",
+          "event_zh": "一种多链路受限 TWT 调度器连同开源仿真器发表。",
+          "entry": null,
+          "url": "https://www.tkn.tu-berlin.de/bib/ergenc2026multi-link/ergenc2026multi-link.pdf"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "A TWT scheduler with a proven bound treats data freshness as the goal and energy as the budget.",
+          "event_zh": "一种有可证明界的 TWT 调度器以数据新鲜度为目标、以能量为预算。",
+          "entry": "2026-08-26_arxiv-age-optimal-twt-wifi-status-updating",
+          "url": "https://arxiv.org/abs/2608.21596"
+        }
+      ],
+      "shipping_en": "TWT works on parts anyone can buy: the measured testbed used ESP32-C6 boards and a Synology WRX560 router, and the SiWx917 has an automatic TWT setting that falls back to beacon-based power save when TWT does not suit the traffic. How many home routers and phones have TWT switched on was not established.",
+      "shipping_zh": "TWT 在市售器件上可用：上述实测平台使用 ESP32-C6 开发板和 Synology WRX560 路由器；SiWx917 有自动 TWT 设置，当 TWT 不适合业务时退回基于信标的省电方式。家用路由器和手机中有多少开启了 TWT，本次未能查明。",
+      "shipping_refs": [
+        {
+          "label": "TASPER testbed, 2025",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        },
+        {
+          "label": "Silicon Labs SiWx917 white paper",
+          "entry": null,
+          "url": "https://pages.silabs.com/rs/634-SLU-379/images/GM-7421-Explaining-the-SiWx917-Low-Power-Wi-Fi-Features-for-IoT-Product-Developers-Whitepaper.pdf?version=0"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The measured TWT saving uses a reference in which stations never sleep; no measured comparison with well-tuned ordinary power save was found.",
+          "zh": "实测 TWT 节省的参照是终端从不休眠；未找到与调好参数的普通省电模式的实测对比。"
+        },
+        {
+          "en": "No energy measurement of restricted TWT or multi-link TWT on real devices was found.",
+          "zh": "未找到在真实设备上对受限 TWT 或多链路 TWT 的能耗实测。"
+        },
+        {
+          "en": "The testbed has one access point; the effect of neighbouring networks on missed slots and energy is not reported.",
+          "zh": "测试平台只有一个 AP；相邻网络对错过时段和能耗的影响没有报告。"
+        }
+      ]
+    },
+    {
+      "id": "camera-upload-energy",
+      "question_en": "What does it cost a small battery device to send images over sub-GHz Wi-Fi (HaLow)?",
+      "question_zh": "小型电池设备通过 1 GHz 以下的 Wi-Fi（HaLow）发送图像要消耗多少能量？",
+      "summary_en": "Two capsule-endoscope studies measured about 17 to 21 nJ per bit for the HaLow link at 12 to 16 Mbps, but they count different parts of the system. The rate matters more than the radio alone: the slowest setting of the same module cost 2,399 nJ per bit. At one small image per second, average power can be 14 mW; at 30 per second it was 174 mW. Both studies used bench or phantom set-ups for their power figures.",
+      "summary_zh": "两项胶囊内窥镜研究测得 HaLow 链路在 12 至 16 Mbps 下约为每比特 17 至 21 nJ，但两者计入的系统部分不同。速率的影响很大：同一模组在最慢设置下每比特耗能 2,399 nJ。每秒一幅小图像时平均功耗可为 14 mW，每秒 30 幅时为 174 mW。两项研究的功耗数据都来自台架或体模环境。",
+      "metrics": [
+        {
+          "id": "energy_per_bit_nj",
+          "label_en": "Energy per delivered bit",
+          "label_zh": "每比特能耗",
+          "unit": "nJ/bit",
+          "better": "lower"
+        },
+        {
+          "id": "sending_power_mw",
+          "label_en": "Average power while sending images",
+          "label_zh": "发送图像时的平均功耗",
+          "unit": "mW",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "energy_per_bit_nj",
+          "value": 17.38,
+          "value_text": "17.38 nJ/bit at 15.55 Mbps",
+          "conditions_en": "MM8108 HaLow module plus microcontroller, fastest setting (MCS 9, 8 MHz), TCP at full load, RF-shielded box",
+          "conditions_zh": "MM8108 HaLow 模组加微控制器，最快设置（MCS 9，8 MHz），TCP 满载，射频屏蔽箱",
+          "evidence": "testbed",
+          "who": "Zhou et al., Nanyang Technological University",
+          "date": "2026-10-25",
+          "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+          "url": "https://arxiv.org/abs/2610.34184"
+        },
+        {
+          "metric": "energy_per_bit_nj",
+          "value": 2399.3,
+          "value_text": "2,399.30 nJ/bit at 0.22 Mbps",
+          "conditions_en": "Same set-up, slowest setting (MCS 0, 1 MHz)",
+          "conditions_zh": "同一平台，最慢设置（MCS 0，1 MHz）",
+          "evidence": "testbed",
+          "who": "Slowest-rate reference, measured by Zhou et al.",
+          "date": "2026-10-25",
+          "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+          "url": "https://arxiv.org/abs/2610.34184",
+          "baseline": true
+        },
+        {
+          "metric": "energy_per_bit_nj",
+          "value": 20.7,
+          "value_text": "20.7 nJ/bit for radio transmission",
+          "conditions_en": "Silex SX-SDMAH module (Morse Micro MM6108) to a Raspberry Pi-based access point, 12-13 Mbps UDP",
+          "conditions_zh": "Silex SX-SDMAH 模组（Morse Micro MM6108）发往基于 Raspberry Pi 的 AP，UDP 12-13 Mbps",
+          "evidence": "testbed",
+          "who": "University of Pisa and University of Leeds authors",
+          "date": "2026-10-09",
+          "entry": "2026-10-13_arxiv-wifi-halow-capsule-endoscopy-imaging",
+          "url": "https://arxiv.org/abs/2610.13815"
+        },
+        {
+          "metric": "energy_per_bit_nj",
+          "value": 39.6,
+          "value_text": "about 39.6 nJ/bit for the whole active chain (about 477 mW)",
+          "conditions_en": "Same module with camera, processing, radio and lighting at 60% LED brightness; bench supply",
+          "conditions_zh": "同一模组，计入摄像头、处理、射频和 60% 亮度的 LED 照明；台式电源供电",
+          "evidence": "testbed",
+          "who": "University of Pisa and University of Leeds authors",
+          "date": "2026-10-09",
+          "entry": "2026-10-13_arxiv-wifi-halow-capsule-endoscopy-imaging",
+          "url": "https://arxiv.org/abs/2610.13815"
+        },
+        {
+          "metric": "sending_power_mw",
+          "value": 14.0,
+          "value_text": "14.00 mW at 1 frame per second",
+          "conditions_en": "24 KB images over TCP, MM8108 plus microcontroller, tuned power save, MCS 9 at 8 MHz, shielded box; camera not included",
+          "conditions_zh": "经 TCP 发送 24 KB 图像，MM8108 加微控制器，省电参数已调优，MCS 9、8 MHz，屏蔽箱；不含摄像头",
+          "evidence": "testbed",
+          "who": "Zhou et al., Nanyang Technological University",
+          "date": "2026-10-25",
+          "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+          "url": "https://arxiv.org/abs/2610.34184"
+        },
+        {
+          "metric": "sending_power_mw",
+          "value": 101.7,
+          "value_text": "101.70 mW at 1 frame per second",
+          "conditions_en": "Same test with power save off",
+          "conditions_zh": "同一测试，关闭省电",
+          "evidence": "testbed",
+          "who": "Power-save-off reference, measured by Zhou et al.",
+          "date": "2026-10-25",
+          "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+          "url": "https://arxiv.org/abs/2610.34184",
+          "baseline": true
+        },
+        {
+          "metric": "sending_power_mw",
+          "value": 174.21,
+          "value_text": "174.21 mW at 30 frames per second",
+          "conditions_en": "Same kit in a 40 x 30 x 25 cm water tank, access point 1 m away, MCS 9 at 8 MHz; camera not included",
+          "conditions_zh": "同一套件置于 40×30×25 cm 水箱中，AP 距离 1 m，MCS 9、8 MHz；不含摄像头",
+          "evidence": "testbed",
+          "who": "Zhou et al., Nanyang Technological University",
+          "date": "2026-10-25",
+          "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+          "url": "https://arxiv.org/abs/2610.34184"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Send fast, then sleep",
+          "name_zh": "快速发完即休眠",
+          "idea_en": "Use the highest rate the link supports so that the radio is on for the shortest time.",
+          "idea_zh": "使用链路支持的最高速率，使射频开启时间最短。",
+          "strength_en": "The fastest of 40 settings also had the lowest energy per bit, about 138 times below the slowest (derived).",
+          "strength_zh": "40 种设置中最快的一种每比特能耗也最低，约为最慢设置的 1/138（推算值）。",
+          "limit_en": "Needs a strong signal; current peaks reached 193 mA, which a small battery must supply.",
+          "limit_zh": "需要较强信号；电流峰值达 193 mA，小电池必须能够承受。",
+          "refs": [
+            {
+              "label": "Zhou et al., 2026",
+              "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+              "url": "https://arxiv.org/abs/2610.34184"
+            }
+          ]
+        },
+        {
+          "name_en": "Low rate for survey, high rate on demand",
+          "name_zh": "平时低帧率，需要时高帧率",
+          "idea_en": "Send one full view per second and switch to 30 frames per second of a region of interest when needed.",
+          "idea_zh": "平时每秒发送一幅全景，需要时切换到感兴趣区域的 30 帧每秒。",
+          "strength_en": "For an 8 h exam with 10% of the time in detail mode the authors calculate 237 mWh, against 1,394 mWh at constant 30 frames per second.",
+          "strength_zh": "对 8 小时检查、10% 时间为细节模式的情形，作者计算为 237 mWh，而全程 30 帧每秒为 1,394 mWh。",
+          "limit_en": "The exam total is a calculation from bench power, not a full-length run.",
+          "limit_zh": "检查总能耗由台架功耗计算得出，并非完整时长的实测。",
+          "refs": [
+            {
+              "label": "Zhou et al., 2026",
+              "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+              "url": "https://arxiv.org/abs/2610.34184"
+            }
+          ]
+        },
+        {
+          "name_en": "More efficient transmitter",
+          "name_zh": "提高发射机效率",
+          "idea_en": "Raise the share of battery power that leaves the antenna, and use sub-GHz propagation to lower the transmit power needed.",
+          "idea_zh": "提高电池能量转化为射频输出的比例，并利用 1 GHz 以下频段的传播特性降低所需发射功率。",
+          "strength_en": "Morse Micro claims about one sixteenth of the energy of conventional 2.4 GHz Wi-Fi for the same transmit throughput.",
+          "strength_zh": "Morse Micro 称在相同发送吞吐下能耗约为传统 2.4 GHz Wi-Fi 的十六分之一。",
+          "limit_en": "A vendor calculation (four times efficiency, four times link budget) against a typical chip; not independently confirmed.",
+          "limit_zh": "这是厂商相对典型芯片的计算（效率 4 倍、链路预算 4 倍），未经独立验证。",
+          "refs": [
+            {
+              "label": "Morse Micro transmitter white paper, 2025",
+              "entry": null,
+              "url": "https://wballiance.com/wp-content/uploads/2025/07/MM8108-Transmitter-Efficiency-Whitepaper.pdf"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-01",
+          "event_en": "Morse Micro's white paper sets out its transmitter-efficiency claim for the MM8108.",
+          "event_zh": "Morse Micro 发布白皮书，给出 MM8108 发射机效率的说法。",
+          "entry": null,
+          "url": "https://wballiance.com/wp-content/uploads/2025/07/MM8108-Transmitter-Efficiency-Whitepaper.pdf"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Amazon's Blink sells an extended-range camera system whose hub, per FCC test reports, is based on 802.11ah.",
+          "event_zh": "亚马逊 Blink 销售一套远距离摄像头系统，FCC 测试报告显示其中枢基于 802.11ah。",
+          "entry": "2026-08-23_blink-xr-halow-extended-range-cameras",
+          "url": "https://wifinowglobal.com/news/amazons-blink-quietly-validates-the-case-for-802-11ah-wi-fi-halow-with-new-extended-range-wireless-cameras/"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A miniature capsule imaging module reports power per subsystem over a HaLow link.",
+          "event_zh": "一款微型胶囊成像模组给出了 HaLow 链路下各子系统的功耗。",
+          "entry": "2026-10-13_arxiv-wifi-halow-capsule-endoscopy-imaging",
+          "url": "https://arxiv.org/abs/2610.13815"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A second group maps power and throughput over 40 HaLow settings and shows how much power-save tuning matters.",
+          "event_zh": "另一研究组测出 40 种 HaLow 设置下的功耗与吞吐，并给出省电调参的影响。",
+          "entry": "2026-11-06_arxiv-wifi-halow-capsule-endoscopy-evaluation-power-latency",
+          "url": "https://arxiv.org/abs/2610.34184"
+        }
+      ],
+      "shipping_en": "Blink's Outdoor 4 cameras with the Sync Module XR+ are sold with a stated battery life of up to two years; Wi-Fi NOW reports that the link is a proprietary design based on 802.11ah, and no power figures are given. The capsule systems are research prototypes.",
+      "shipping_zh": "Blink Outdoor 4 摄像头配合 Sync Module XR+ 已上市，标称电池寿命最长两年；Wi-Fi NOW 报道其链路为基于 802.11ah 的专有设计，未给出功耗数据。胶囊系统均为研究原型。",
+      "shipping_refs": [
+        {
+          "label": "Blink XR+ (Wi-Fi NOW), 2026",
+          "entry": "2026-08-23_blink-xr-halow-extended-range-cameras",
+          "url": "https://wifinowglobal.com/news/amazons-blink-quietly-validates-the-case-for-802-11ah-wi-fi-halow-with-new-extended-range-wireless-cameras/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of HaLow and 2.4 GHz Wi-Fi sending the same images from the same battery device was found.",
+          "zh": "未找到同一电池设备分别用 HaLow 和 2.4 GHz Wi-Fi 发送相同图像的能耗实测。"
+        },
+        {
+          "en": "Power was measured at 1 m or in a shielded box; energy per image near the edge of coverage, where the rate falls, is not reported.",
+          "zh": "功耗在 1 m 距离或屏蔽箱内测得；速率下降的覆盖边缘处每幅图像的能耗没有报告。"
+        },
+        {
+          "en": "Neither capsule study ran on its intended battery for a full examination.",
+          "zh": "两项胶囊研究都没有用目标电池跑完整个检查过程。"
+        }
+      ]
+    },
+    {
+      "id": "phone-laptop-radio-power",
+      "question_en": "How much power does the Wi-Fi radio in a phone or laptop draw, and what does multi-link operation add?",
+      "question_zh": "手机或笔记本的 Wi-Fi 射频功耗有多大，多链路操作会增加多少？",
+      "summary_en": "Published phone measurements cover Wi-Fi 5 and Wi-Fi 6 with 80 MHz channels. On a Galaxy S10, sending took about 1.5 W and merely listening 365 mW; an Intel AX210 card took 2.4 W and 818 mW. Uplink cost 5.1 nJ per bit for one user and 30 nJ per bit when eight users shared the channel by OFDMA, because transmit power did not fall with the narrower allocation. No published power measurement of Wi-Fi 7 multi-link operation (MLO) or 320 MHz channels on a phone or laptop was found.",
+      "summary_zh": "已发表的手机实测只覆盖 80 MHz 信道的 Wi-Fi 5 和 Wi-Fi 6。Galaxy S10 发送时约 1.5 W，仅监听时为 365 mW；Intel AX210 网卡分别为 2.4 W 和 818 mW。上行单用户每比特耗能 5.1 nJ，八个用户以 OFDMA 共享信道时为 30 nJ，原因是分得的带宽变窄后发射功耗并未下降。未找到手机或笔记本上 Wi-Fi 7 多链路操作（MLO）或 320 MHz 信道的功耗实测。",
+      "metrics": [
+        {
+          "id": "tx_mw",
+          "label_en": "Radio power while sending",
+          "label_zh": "发送时的射频功耗",
+          "unit": "mW",
+          "better": "lower"
+        },
+        {
+          "id": "listen_mw",
+          "label_en": "Radio power while awake but idle",
+          "label_zh": "唤醒但空闲时的射频功耗",
+          "unit": "mW",
+          "better": "lower"
+        },
+        {
+          "id": "client_nj_bit",
+          "label_en": "Energy per bit at the client",
+          "label_zh": "终端侧每比特能耗",
+          "unit": "nJ/bit",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "tx_mw",
+          "value": 1536,
+          "value_text": "1,536 mW",
+          "conditions_en": "Samsung Galaxy S10, Wi-Fi 6, full 80 MHz channel, MCS 9; base power of the phone subtracted",
+          "conditions_zh": "三星 Galaxy S10，Wi-Fi 6，整个 80 MHz 信道，MCS 9；已扣除手机基础功耗",
+          "evidence": "testbed",
+          "who": "Liu and Choi (SIGMETRICS 2023)",
+          "date": "2023-03",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "metric": "tx_mw",
+          "value": 2403,
+          "value_text": "2,403 mW",
+          "conditions_en": "Intel AX210 card in a Raspberry Pi, same Wi-Fi settings; base power subtracted",
+          "conditions_zh": "Raspberry Pi 上的 Intel AX210 网卡，Wi-Fi 设置相同；已扣除基础功耗",
+          "evidence": "testbed",
+          "who": "Liu and Choi (SIGMETRICS 2023)",
+          "date": "2023-03",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "metric": "listen_mw",
+          "value": 365,
+          "value_text": "365 mW",
+          "conditions_en": "Samsung Galaxy S10, awake and listening without traffic; base power subtracted",
+          "conditions_zh": "三星 Galaxy S10，唤醒监听但无业务；已扣除基础功耗",
+          "evidence": "testbed",
+          "who": "Liu and Choi (SIGMETRICS 2023)",
+          "date": "2023-03",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "metric": "listen_mw",
+          "value": 818,
+          "value_text": "818 mW (266 mW in light sleep)",
+          "conditions_en": "Intel AX210 card in a Raspberry Pi; the card moves from light to deep sleep after 51 ms",
+          "conditions_zh": "Raspberry Pi 上的 Intel AX210 网卡；51 ms 后由浅睡转入深睡",
+          "evidence": "testbed",
+          "who": "Liu and Choi (SIGMETRICS 2023)",
+          "date": "2023-03",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "metric": "listen_mw",
+          "value": 588,
+          "value_text": "588 mW, for 200 ms after the last packet; 108 mW once power save takes over",
+          "conditions_en": "ASUS ROG phone, 802.11ac at 5 GHz, Monsoon power meter",
+          "conditions_zh": "ASUS ROG 手机，5 GHz 802.11ac，Monsoon 功率计；最后一个数据包后持续 200 ms，进入省电后为 108 mW",
+          "evidence": "testbed",
+          "who": "Aggarwal et al. (INFOCOM 2021)",
+          "date": "2021-05",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10212393"
+        },
+        {
+          "metric": "client_nj_bit",
+          "value": 5.1,
+          "value_text": "5.1 nJ/bit",
+          "conditions_en": "Galaxy S10 uplink, saturated iperf3 traffic, one user on 80 MHz, MCS 9",
+          "conditions_zh": "Galaxy S10 上行，iperf3 满载，单用户占用 80 MHz，MCS 9",
+          "evidence": "testbed",
+          "who": "Liu and Choi (SIGMETRICS 2023)",
+          "date": "2023-03",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "metric": "client_nj_bit",
+          "value": 30,
+          "value_text": "30 nJ/bit",
+          "conditions_en": "Same phone and load, eight users sharing 80 MHz by OFDMA",
+          "conditions_zh": "同一手机与负载，八个用户以 OFDMA 共享 80 MHz",
+          "evidence": "testbed",
+          "who": "Liu and Choi (SIGMETRICS 2023)",
+          "date": "2023-03",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "metric": "client_nj_bit",
+          "value": 1.22,
+          "value_text": "1.22 to 1.98 nJ/bit (lower end listed)",
+          "conditions_en": "Several phones (Galaxy S10 excluded by the authors) receiving over 802.11ac or 802.11ax at 5 GHz, 80 MHz, two streams, backlogged traffic",
+          "conditions_zh": "多款手机（作者未计入 Galaxy S10）经 5 GHz 802.11ac 或 802.11ax 接收，80 MHz、两条空间流、持续满载",
+          "evidence": "testbed",
+          "who": "Aggarwal et al. (INFOCOM 2021)",
+          "date": "2021-05",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10212393"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Return to sleep sooner after traffic",
+          "name_zh": "业务结束后更快入睡",
+          "idea_en": "Shorten the time the radio stays fully awake after the last packet.",
+          "idea_zh": "缩短最后一个数据包后射频保持完全唤醒的时间。",
+          "strength_en": "Idle listening costs hundreds of milliwatts, so short bursts benefit most.",
+          "strength_zh": "空闲监听要消耗数百毫瓦，短突发业务受益最大。",
+          "limit_en": "Adds delay to the next packet: in a home test with nine phones, some idle phones answered only after 30 to 270 ms, against 8 to 11 ms with a constant trickle of packets.",
+          "limit_zh": "下一个数据包的时延增加：在一项九部手机的家庭测试中，部分空闲手机 30 至 270 ms 后才应答，而持续发送少量数据包时为 8 至 11 ms。",
+          "refs": [
+            {
+              "label": "Aggarwal et al., 2021",
+              "entry": null,
+              "url": "https://par.nsf.gov/servlets/purl/10212393"
+            },
+            {
+              "label": "Nine-phone LLM cluster, 2026",
+              "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+              "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+            }
+          ]
+        },
+        {
+          "name_en": "Give each client a time slot instead of a slice of spectrum",
+          "name_zh": "给终端分配时段而非频率切片",
+          "idea_en": "Serve clients one after another at full width (TWT) rather than in parallel on narrow OFDMA units.",
+          "idea_zh": "按 TWT 让终端逐个使用整个带宽，而不是在窄 OFDMA 单元上并行发送。",
+          "strength_en": "Measured energy per bit stays stable as clients are added.",
+          "strength_zh": "实测增加终端时每比特能耗保持稳定。",
+          "limit_en": "No throughput gain, and the measurement used early Wi-Fi 6 chips.",
+          "limit_zh": "没有吞吐增益，且实测使用的是早期 Wi-Fi 6 芯片。",
+          "refs": [
+            {
+              "label": "Liu and Choi, 2023",
+              "entry": null,
+              "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "One full radio that listens on several links (EMLSR)",
+          "name_zh": "单个完整射频监听多条链路（EMLSR）",
+          "idea_en": "A Wi-Fi 7 client listens on two links but exchanges data on one at a time, instead of running two radios.",
+          "idea_zh": "Wi-Fi 7 终端同时监听两条链路，但每次只在一条上收发，而不是运行两个完整射频。",
+          "strength_en": "Described in the literature as the lower-power multi-link mode.",
+          "strength_zh": "文献中称其为较省电的多链路模式。",
+          "limit_en": "The ns-3 comparison that names energy efficiency in its abstract shows no energy result and lists it as future work.",
+          "limit_zh": "摘要中提到能效的 ns-3 对比并没有给出能耗结果，而是列为后续工作。",
+          "refs": [
+            {
+              "label": "STR and EMLSR comparison, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2501.04149"
+            }
+          ]
+        },
+        {
+          "name_en": "Front end whose current does not grow with width",
+          "name_zh": "电流不随带宽增加的射频前端",
+          "idea_en": "Keep amplifier current constant from 80 to 320 MHz so that wide channels send each bit in less time.",
+          "idea_zh": "使功放电流在 80 至 320 MHz 间保持不变，宽信道便能以更短时间发送每个比特。",
+          "strength_en": "QuantalRF says its front end draws the same current within 2% and so uses half the energy per bit at 320 MHz as at 160 MHz.",
+          "strength_zh": "QuantalRF 称其前端电流变化在 2% 以内，因此 320 MHz 时每比特能耗为 160 MHz 的一半。",
+          "limit_en": "A vendor statement about the front end only; the rest of the radio is not included.",
+          "limit_zh": "仅为厂商对前端部分的说法，不含射频其余部分。",
+          "refs": [
+            {
+              "label": "QuantalRF talk (Wi-Fi NOW), 2026",
+              "entry": "2026-10-22_quantalrf-fard-wifi8-front-end-linearity-beyond-dpd",
+              "url": "https://wifinowglobal.com/resources/the-predistortion-pioneer-who-says-wi-fi-has-outgrown-dpd-quantalrfs-dr-ali-fard-speaks-out-on-wi-fi-8-and-ai-at-the-edge/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-05",
+          "event_en": "Aggarwal et al. compare phone power for 802.11ac, 802.11ax and 60 GHz 802.11ad.",
+          "event_zh": "Aggarwal 等人比较手机在 802.11ac、802.11ax 和 60 GHz 802.11ad 下的功耗。",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10212393"
+        },
+        {
+          "date": "2023-03",
+          "event_en": "Liu and Choi find that a phone's transmit power does not fall with a narrower OFDMA allocation.",
+          "event_zh": "Liu 与 Choi 发现手机发射功耗不随 OFDMA 分配带宽变窄而下降。",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "date": "2025-01",
+          "event_en": "An ns-3 study compares multi-link modes and leaves the energy comparison to future work.",
+          "event_zh": "一项 ns-3 研究比较多链路模式，能耗对比留待后续。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.04149"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A front-end vendor argues that wide-channel efficiency is limited by amplifier linearity.",
+          "event_zh": "一家射频前端厂商提出宽信道能效受限于功放线性度。",
+          "entry": "2026-10-22_quantalrf-fard-wifi8-front-end-linearity-beyond-dpd",
+          "url": "https://wifinowglobal.com/resources/the-predistortion-pioneer-who-says-wi-fi-has-outgrown-dpd-quantalrfs-dr-ali-fard-speaks-out-on-wi-fi-8-and-ai-at-the-edge/"
+        }
+      ],
+      "shipping_en": "The phones and the PC card measured above all use Wi-Fi power save when idle. No vendor-published radio power figure per multi-link mode was found.",
+      "shipping_zh": "上述被测手机和 PC 网卡在空闲时都使用 Wi-Fi 省电模式。未找到厂商按多链路模式公布的射频功耗数据。",
+      "shipping_refs": [
+        {
+          "label": "Liu and Choi, 2023",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "label": "Aggarwal et al., 2021",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10212393"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured power of a phone or laptop using two links at once, EMLSR or a single link under the same traffic.",
+          "zh": "没有在相同业务下对手机或笔记本使用双链路并发、EMLSR 和单链路的功耗实测。"
+        },
+        {
+          "en": "No published phone measurement at 6 GHz with 160 or 320 MHz channels was found.",
+          "zh": "未找到手机在 6 GHz、160 或 320 MHz 信道下的功耗实测。"
+        },
+        {
+          "en": "The OFDMA penalty was measured on early Wi-Fi 6 devices; whether newer chips scale power with bandwidth is not shown.",
+          "zh": "OFDMA 的能耗代价是在早期 Wi-Fi 6 设备上测得的；较新芯片能否随带宽降低功耗没有数据。"
+        }
+      ]
+    },
+    {
+      "id": "access-point-power",
+      "question_en": "How much power does an access point or home gateway use when lightly loaded, and how much can be saved?",
+      "question_zh": "AP 或家庭网关在低负载时耗电多少，能省下多少？",
+      "summary_en": "Most of the power is spent whether or not there is traffic: Cisco lists 15.5 W idle for a Wi-Fi 7 access point and 17.7 W as a typical average over loaded business hours and idle off-hours, and a study of nine home devices estimates that idle power makes up more than 98% of the daily average. MediaTek claims its gateway chip can halve Wi-Fi power, by about 4 W, at off-peak load. A calculation on traffic from 470 campus access points gives a 28% average saving if access points drop to a lower capability and sometimes sleep. No measured saving from a live network was found.",
+      "summary_zh": "无论有无业务，大部分功耗都会产生：Cisco 标称一款 Wi-Fi 7 AP 空闲时 15.5 W，按工作时间有业务、其余时间空闲折算的典型平均值为 17.7 W；一项针对九台家用设备的研究估计，空闲功耗占全天平均功耗的 98% 以上。联发科称其网关芯片在低峰负载时可把 Wi-Fi 功耗减半，约省 4 W。基于 470 个校园 AP 业务数据的计算显示，若 AP 降低工作能力并在部分空闲时段休眠，平均可省 28%。未找到来自在网运行网络的实测节省数据。",
+      "metrics": [
+        {
+          "id": "ap_power_w",
+          "label_en": "Power draw",
+          "label_zh": "功耗",
+          "unit": "W",
+          "better": "lower"
+        },
+        {
+          "id": "ap_saving_pct",
+          "label_en": "Power saved against the reference",
+          "label_zh": "相对参照的功耗节省",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "ap_power_w",
+          "value": 15.5,
+          "value_text": "15.5 W ±2 W idle",
+          "conditions_en": "Cisco CW9176 (tri-band Wi-Fi 7) on 802.3bt power, whole access point, idle; data sheet last updated 27 October 2026",
+          "conditions_zh": "Cisco CW9176（三频 Wi-Fi 7），802.3bt 供电，整机，空闲；数据手册最后更新于 2026 年 10 月 27 日",
+          "evidence": "vendor-claim",
+          "who": "Cisco data sheet",
+          "date": "2026-10-27",
+          "entry": null,
+          "url": "https://www.cisco.com/c/en/us/products/collateral/wireless/wireless-9176-series-access-points-ds.html"
+        },
+        {
+          "metric": "ap_power_w",
+          "value": 17.7,
+          "value_text": "17.7 W ±4 W typical (a time-weighted mix of loaded and idle hours)",
+          "conditions_en": "Same Cisco access point and supply; \"typical\" assumes traffic during business hours (11 hours a day, 6 days a week; 1 Gbps of download on each of the 5 and 6 GHz bands at 160 MHz and 150 Mbps on 2.4 GHz) and idle the rest of the time; 25 °C",
+          "conditions_zh": "同一 Cisco AP 和供电；“典型”假定工作时间（每天 11 小时、每周 6 天）有业务（5 GHz 和 6 GHz 频段各 160 MHz、1 Gbps 下行，2.4 GHz 150 Mbps），其余时间空闲；25 °C",
+          "evidence": "vendor-claim",
+          "who": "Cisco data sheet",
+          "date": "2026-10-27",
+          "entry": null,
+          "url": "https://www.cisco.com/c/en/us/products/collateral/wireless/wireless-9176-series-access-points-ds.html"
+        },
+        {
+          "metric": "ap_power_w",
+          "value": 8,
+          "value_text": "just under 8 W, Wi-Fi part only",
+          "conditions_en": "Typical MediaTek Wi-Fi 7 or Wi-Fi 8 home gateway at about 1 Gbps average, as stated in a keynote",
+          "conditions_zh": "典型的联发科 Wi-Fi 7 或 Wi-Fi 8 家庭网关，平均约 1 Gbps，主题演讲中给出",
+          "evidence": "vendor-claim",
+          "who": "MediaTek (James Chen), reported by Wi-Fi NOW",
+          "date": "2026-10-13",
+          "entry": "2026-10-14_mediatek-on-chip-ai-gateway-wifi-power-networkx",
+          "url": "https://wifinowglobal.com/news-blog/mediatek-at-networkx-on-chip-ai-can-reduce-home-gateway-wi-fi-energy-consumption-by-50-without-impacting-connectivity-performance/"
+        },
+        {
+          "metric": "ap_saving_pct",
+          "value": 50,
+          "value_text": "up to about 50% (about 4 W per home)",
+          "conditions_en": "MediaTek Filogic 8000 gateway platform at about 250 Mbps off-peak demand; fewer transmit antennas and lower transmit power, chosen by on-chip AI",
+          "conditions_zh": "联发科 Filogic 8000 网关平台，低峰需求约 250 Mbps；由片上 AI 减少发射天线数并降低发射功率",
+          "evidence": "vendor-claim",
+          "who": "MediaTek (James Chen), reported by Wi-Fi NOW",
+          "date": "2026-10-13",
+          "entry": "2026-10-14_mediatek-on-chip-ai-gateway-wifi-power-networkx",
+          "url": "https://wifinowglobal.com/news-blog/mediatek-at-networkx-on-chip-ai-can-reduce-home-gateway-wi-fi-energy-consumption-by-50-without-impacting-connectivity-performance/"
+        },
+        {
+          "metric": "ap_saving_pct",
+          "value": 33,
+          "value_text": "33% (about 50% with unused bands switched off)",
+          "conditions_en": "MediaTek Filogic 8800 (Wi-Fi 8), \"typical workloads\", not defined further",
+          "conditions_zh": "联发科 Filogic 8800（Wi-Fi 8），\"典型负载\"，未进一步说明",
+          "evidence": "vendor-claim",
+          "who": "MediaTek and Airoha announcement",
+          "date": "2026-10-06",
+          "entry": "2026-10-12_mediatek-filogic-8800-dso-npca-networkx",
+          "url": "https://www.airoha.com/news/p/nCG3ovL6jpqzGZsB"
+        },
+        {
+          "metric": "ap_saving_pct",
+          "value": 28,
+          "value_text": "28% average over 24 h; up to 35% at night",
+          "conditions_en": "Calculated from 2018-2019 traffic of 470 access points at the University of Oulu; access point uses 20 MHz and one stream at low load and goes to sleep with 50% probability in samples with no traffic; 802.11ac power values",
+          "conditions_zh": "根据奥卢大学 470 个 AP 在 2018-2019 年的业务计算；低负载时用 20 MHz 单流，无业务的采样时段以 50% 概率休眠；采用 802.11ac 功耗值",
+          "evidence": "simulated",
+          "who": "Sanchez-Vital et al.",
+          "date": "2024-11-26",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2411.17424"
+        },
+        {
+          "metric": "ap_saving_pct",
+          "value": 12.05,
+          "value_text": "12.05%",
+          "conditions_en": "Same campus data and model without sleep, only the lower capability at low load",
+          "conditions_zh": "同一校园数据和模型，不休眠，只在低负载时降低工作能力",
+          "evidence": "simulated",
+          "who": "Sanchez-Vital et al.",
+          "date": "2024-11-26",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2411.17424"
+        },
+        {
+          "metric": "ap_saving_pct",
+          "value": 80,
+          "value_text": "80-90% for one access point while it sleeps (lower end listed)",
+          "conditions_en": "Huawei campus access points in sleep mode: non-essential modules off, processor kept on, back in service within one minute",
+          "conditions_zh": "华为园区 AP 休眠模式：关闭非必要模块，保留 CPU，一分钟内恢复工作",
+          "evidence": "vendor-claim",
+          "who": "Huawei support encyclopedia",
+          "date": "2025-12-30",
+          "entry": null,
+          "url": "https://info.support.huawei.com/info-finder/encyclopedia/en/Campus+energy-saving.html"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Step down at low load",
+          "name_zh": "低负载时降低工作能力",
+          "idea_en": "Use fewer antennas, narrower channels or less transmit power until traffic calls for more.",
+          "idea_zh": "在业务量上升之前使用较少天线、较窄信道或较低发射功率。",
+          "strength_en": "The access point stays in service, and MediaTek says its version runs on the gateway processor without extra AI hardware or memory.",
+          "strength_zh": "AP 保持工作；联发科称其方案在网关 CPU 上运行，无需额外 AI 硬件或内存。",
+          "limit_en": "Above a certain load it costs energy: in the 802.11ac model the full-capability mode became more efficient at about 31 Mbps.",
+          "limit_zh": "超过一定负载反而更耗能：在 802.11ac 模型中，约 31 Mbps 起全能力模式更高效。",
+          "refs": [
+            {
+              "label": "MediaTek at Network X, 2026",
+              "entry": "2026-10-14_mediatek-on-chip-ai-gateway-wifi-power-networkx",
+              "url": "https://wifinowglobal.com/news-blog/mediatek-at-networkx-on-chip-ai-can-reduce-home-gateway-wi-fi-energy-consumption-by-50-without-impacting-connectivity-performance/"
+            },
+            {
+              "label": "AP power save primer, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2411.17424"
+            }
+          ]
+        },
+        {
+          "name_en": "Put whole access points to sleep",
+          "name_zh": "让整台 AP 休眠",
+          "idea_en": "Software learns quiet hours from traffic history and turns off surplus access points in dense networks.",
+          "idea_zh": "软件从历史业务中学习低谷时段，在密集部署中关闭多余的 AP。",
+          "strength_en": "The saving per sleeping unit is large because the idle base load goes away.",
+          "strength_zh": "休眠设备的节省很大，因为空闲基础功耗随之消失。",
+          "limit_en": "Works only where neighbours can cover the area; waking takes up to a minute in Huawei's description, and Ruckus notes that sleeping units do not serve clients.",
+          "limit_zh": "只适用于相邻 AP 能覆盖的区域；按华为描述唤醒最多需一分钟，Ruckus 说明休眠设备不为终端提供服务。",
+          "refs": [
+            {
+              "label": "Huawei campus energy saving",
+              "entry": null,
+              "url": "https://info.support.huawei.com/info-finder/encyclopedia/en/Campus+energy-saving.html"
+            },
+            {
+              "label": "RUCKUS One Energy Saving",
+              "entry": null,
+              "url": "https://docs.cloud.ruckuswireless.com/ruckusone/userguide/GUID-FC0437A7-33EF-48F3-A201-8CDD24F54EE3.html"
+            }
+          ]
+        },
+        {
+          "name_en": "Short sleeps between packets",
+          "name_zh": "数据包之间的短休眠",
+          "idea_en": "The access point announces doze periods or wakes up on request, as clients have long done.",
+          "idea_zh": "AP 预告休眠时段或按请求唤醒，与终端长期以来的做法类似。",
+          "strength_en": "Could save during busy hours as well: in the airport, cafeteria and library traces the primer analyses, access points were busy less than 1% of the time.",
+          "strength_zh": "繁忙时段也可能节省：在该综述分析的机场、咖啡馆和图书馆数据中，AP 的忙碌时间占比不到 1%。",
+          "limit_en": "Older clients do not know that the access point is asleep, so gains depend on client support.",
+          "limit_zh": "旧终端不知道 AP 正在休眠，收益取决于终端是否支持。",
+          "refs": [
+            {
+              "label": "AP power save primer, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2411.17424"
+            }
+          ]
+        },
+        {
+          "name_en": "Lower the idle floor of the hardware",
+          "name_zh": "降低硬件的空闲底线",
+          "idea_en": "Design interfaces and processors that use less power when nothing is sent.",
+          "idea_zh": "设计在无数据发送时耗电更少的接口和处理器。",
+          "strength_en": "Addresses the main share: heavy use raised the daily average by less than 1% in the study of nine home devices.",
+          "strength_zh": "针对占比最大的部分：在九台家用设备的研究中，重度使用只使全天平均功耗增加不到 1%。",
+          "limit_en": "That study separates the Wi-Fi share by a model based on data sheets, not by direct measurement.",
+          "limit_zh": "该研究用基于数据手册的模型分离 Wi-Fi 部分，而非直接测量。",
+          "refs": [
+            {
+              "label": "Dethienne et al., 2025",
+              "entry": null,
+              "url": "https://research.dial.uclouvain.be/bitstreams/39d2dbb4-d4d3-478a-b60a-8029f6fcc560/download"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-11",
+          "event_en": "A primer calculates savings of up to 28% on average for access-point power save using campus traffic.",
+          "event_zh": "一篇综述用校园业务计算出 AP 省电平均最多可省 28%。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2411.17424"
+        },
+        {
+          "date": "2025-07",
+          "event_en": "Measurements of nine home gateways and related devices show that idle power dominates.",
+          "event_zh": "对九台家庭网关及相关设备的测量显示空闲功耗占主导。",
+          "entry": null,
+          "url": "https://research.dial.uclouvain.be/bitstreams/39d2dbb4-d4d3-478a-b60a-8029f6fcc560/download"
+        },
+        {
+          "date": "2026-10-06",
+          "event_en": "MediaTek and Airoha claim a 33% saving under typical load for the Filogic 8800.",
+          "event_zh": "联发科与络达称 Filogic 8800 在典型负载下可省 33%。",
+          "entry": "2026-10-12_mediatek-filogic-8800-dso-npca-networkx",
+          "url": "https://www.airoha.com/news/p/nCG3ovL6jpqzGZsB"
+        },
+        {
+          "date": "2026-10-13",
+          "event_en": "MediaTek says on-chip AI can halve gateway Wi-Fi power at off-peak load.",
+          "event_zh": "联发科称片上 AI 可在低峰负载时把网关 Wi-Fi 功耗减半。",
+          "entry": "2026-10-14_mediatek-on-chip-ai-gateway-wifi-power-networkx",
+          "url": "https://wifinowglobal.com/news-blog/mediatek-at-networkx-on-chip-ai-can-reduce-home-gateway-wi-fi-energy-consumption-by-50-without-impacting-connectivity-performance/"
+        }
+      ],
+      "shipping_en": "Enterprise products already offer scheduled or learned power saving: Cisco's data sheet describes shutting off radios during off-hours, RUCKUS One moves eligible access points into a power-save mode in quiet periods, and Huawei describes access-point sleep driven by traffic prediction. Cisco and RUCKUS give no percentage on the pages read. MediaTek's function belongs to its Filogic 8000 Wi-Fi 8 platform.",
+      "shipping_zh": "企业产品已提供按计划或自学习的节能功能：Cisco 数据手册描述在非工作时间关闭射频，RUCKUS One 在低谷时段把符合条件的 AP 转入省电模式，华为描述了基于业务预测的 AP 休眠。Cisco 和 RUCKUS 在所读页面上没有给出百分比。联发科的功能属于其 Filogic 8000 Wi-Fi 8 平台。",
+      "shipping_refs": [
+        {
+          "label": "Cisco Wireless 9176 data sheet",
+          "entry": null,
+          "url": "https://www.cisco.com/c/en/us/products/collateral/wireless/wireless-9176-series-access-points-ds.html"
+        },
+        {
+          "label": "RUCKUS One Energy Saving",
+          "entry": null,
+          "url": "https://docs.cloud.ruckuswireless.com/ruckusone/userguide/GUID-FC0437A7-33EF-48F3-A201-8CDD24F54EE3.html"
+        },
+        {
+          "label": "Huawei campus energy saving",
+          "entry": null,
+          "url": "https://info.support.huawei.com/info-finder/encyclopedia/en/Campus+energy-saving.html"
+        },
+        {
+          "label": "MediaTek at Network X, 2026",
+          "entry": "2026-10-14_mediatek-on-chip-ai-gateway-wifi-power-networkx",
+          "url": "https://wifinowglobal.com/news-blog/mediatek-at-networkx-on-chip-ai-can-reduce-home-gateway-wi-fi-energy-consumption-by-50-without-impacting-connectivity-performance/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No before-and-after energy measurement of a live network with access-point sleep was found.",
+          "zh": "未找到在网运行网络启用 AP 休眠前后的能耗实测。"
+        },
+        {
+          "en": "MediaTek's 50% has not been measured by an outside party, and its effect on client delay when antennas are switched off is not reported.",
+          "zh": "联发科的 50% 没有第三方实测，关闭天线后对终端时延的影响也没有报告。"
+        },
+        {
+          "en": "The campus calculation uses 2018-2019 traffic and 802.11ac power values; no equivalent with Wi-Fi 7 hardware was found.",
+          "zh": "校园计算采用 2018-2019 年业务和 802.11ac 功耗值，未找到使用 Wi-Fi 7 硬件的同类结果。"
+        }
+      ]
+    }
+  ]
+}

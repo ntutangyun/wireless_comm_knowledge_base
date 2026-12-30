@@ -9,7 +9,7 @@ title_zh: "SpaceX 公开说明乌克兰 Starlink 服务的终端白名单与 80 
 url: "https://news.ycombinator.com/item?id=51028286"
 source_quality: full
 topics: [Starlink, Starshield, terminal whitelist, terminal speed limit, in-motion terminals, Space Data Network]
-topic_primary: leo-constellations
+topic_primary: starlink
 topics_secondary: []
 novelty_score: 3
 cover: "assets/2026-12-24_hn-spacex-statement-starlink-ukraine-speed-limit-whitelist/cover.png"

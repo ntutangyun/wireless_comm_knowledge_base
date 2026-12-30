@@ -9,7 +9,7 @@ title_zh: "有线+无线的机器人总线：创耀科技（688259）把倍福�
 url: "https://www.9fzt.com/common/610ed8fd8cb9d27a753ad0c3b6f8ae83.html"
 source_quality: full
 topics: [NearLink, SparkLink, SLE, SLB, EtherCAT, humanoid-robot, embodied-intelligence, industrial-wireless, deterministic, Polar-code, chipset]
-topic_primary: nearlink-slb
+topic_primary: nearlink-sle
 topics_secondary: [nearlink-sle]
 novelty_score: 3
 ---

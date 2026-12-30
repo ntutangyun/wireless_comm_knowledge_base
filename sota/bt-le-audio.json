@@ -1,0 +1,1077 @@
+{
+  "schema_version": 1,
+  "topic": "bt-le-audio",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the topic's 9 primary knowledge-base entries and 4 related entries filed under other topics, the full text of the B-LEgato paper, and about ten outside sources (Bluetooth SIG white paper, LE Audio book, blog posts and codec request, a broadcast-loss model, an assistive-listening paper, Fraunhofer product data, a venue-system review, Microsoft's announcement and Nordic developer-forum threads). Blind spots: very little independent measurement exists, so one paper supplies most measured rows; developer-forum posts show no exact dates, and two of the three forum threads and the broadcast-loss model paper could be re-read only as search excerpts, so only what those excerpts confirm is used; the journal papers on connected-stream performance and on multiparty LE Audio (MANTIS) were not read; Chinese-language sources were not searched systematically. Broadcast encryption and attacks belong to the Bluetooth security topic and are not covered here.",
+  "coverage_zh": "已读：本主题的 9 篇主条目、归在其他主题下的 4 篇相关条目、B-LEgato 论文全文，以及约十个外部来源（Bluetooth SIG 白皮书、LE Audio 专著、博客与编解码器征询、广播丢包模型、辅助听音论文、Fraunhofer 产品资料、场馆系统评测、Microsoft 公告和 Nordic 开发者论坛）。已知盲区：独立实测很少，大部分实测数据来自同一篇论文；开发者论坛不显示确切日期，且三个论坛帖子中的两个以及广播丢包模型论文只能通过搜索摘录复核，因此只采用摘录能确认的内容；未读到关于连接流性能和多方 LE Audio（MANTIS）的期刊/会议论文；未系统检索中文来源。广播加密与攻击属于 Bluetooth 安全主题，此处不涉及。",
+  "threads": [
+    {
+      "id": "venue-coverage-and-handover",
+      "question_en": "How far does one Auracast transmitter reach, and what happens when a listener walks from one transmitter to the next?",
+      "question_zh": "一台 Auracast 发射机能覆盖多远，听众从一台走到另一台时会发生什么？",
+      "summary_en": "Standard Auracast (broadcast audio over Bluetooth LE Audio) defines no handover, so today a receiver has to find and join the next broadcast again. In one lab with four transmitters, B-LEgato reports a median interruption of 10 ms (one audio interval, no lost frame) by time-aligning the transmitters, against 1.0 s for a receiver that rescans, at about 15% more receiver current than a stock receiver on a standard broadcast. Range figures come almost only from vendors, from 30-40 m indoors to about 100 m in line of sight; the one deployment figure is a farthest listener at 35 m.",
+      "summary_zh": "标准 Auracast（基于 Bluetooth LE Audio 的广播音频）没有定义切换，目前接收机必须重新搜索并加入下一个广播。在一个部署四台发射机的实验室里，B-LEgato 通过让各发射机时间对齐，报告中断中位数为 10 ms（一个音频间隔，不丢帧），而重新扫描的接收机为 1.0 s；代价是接收机电流比标准广播下的普通接收机高约 15%。覆盖距离数据几乎都来自厂商，从室内 30-40 m 到视距约 100 m；唯一的部署数据是最远听众距发射机 35 m。",
+      "metrics": [
+        {
+          "id": "switch_gap_ms",
+          "label_en": "Audio interruption when changing transmitter (median)",
+          "label_zh": "更换发射机时的音频中断（中位数）",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "frames_delivered_pct",
+          "label_en": "Audio frames delivered while walking",
+          "label_zh": "步行中送达的音频帧比例",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "range_m",
+          "label_en": "Reach of one transmitter",
+          "label_zh": "单台发射机覆盖距离",
+          "unit": "m",
+          "better": "higher"
+        },
+        {
+          "id": "rx_current_ua",
+          "label_en": "Receiver current, radio and controller",
+          "label_zh": "接收机电流（射频与控制器）",
+          "unit": "µA",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "switch_gap_ms",
+          "value": 10,
+          "value_text": "10 ms median, 30 ms longest, over 74 handovers; 91% lost no frame",
+          "conditions_en": "B-LEgato receiver-driven handover; ten 3-minute walks, four nRF54L15 broadcasters in an industrial IoT lab, 10 ms interval, one retransmission, +2 and -8 dBm",
+          "conditions_zh": "B-LEgato，由接收机决定切换；十次 3 分钟步行，工业物联网实验室内四台 nRF54L15 广播端，10 ms 间隔，重传一次，发射功率 +2 与 -8 dBm",
+          "evidence": "testbed",
+          "who": "B-LEgato (Ghent University - imec)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "metric": "switch_gap_ms",
+          "value": 1000,
+          "value_text": "1.0 s median, up to 6.7 s, over 79 changes",
+          "conditions_en": "Receiver that rescans and rejoins when the signal weakens; same walks",
+          "conditions_zh": "信号变弱时重新扫描并加入的接收机；同样的步行测试",
+          "evidence": "testbed",
+          "who": "Rescan receiver, measured by the B-LEgato authors",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668",
+          "baseline": true
+        },
+        {
+          "metric": "switch_gap_ms",
+          "value": 1700,
+          "value_text": "1.7 s median, up to 2.3 s, only three changes",
+          "conditions_en": "Unmodified nRF Connect SDK broadcast receiver, leaves only after a 1,000 ms sync timeout; same walks",
+          "conditions_zh": "未修改的 nRF Connect SDK 广播接收机，同步超时 1,000 ms 后才离开；同样的步行测试",
+          "evidence": "testbed",
+          "who": "Stock receiver, measured by the B-LEgato authors",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668",
+          "baseline": true
+        },
+        {
+          "metric": "frames_delivered_pct",
+          "value": 93.4,
+          "value_text": "93.4% overall (98.0% at +2 dBm, 90.0% at -8 dBm)",
+          "conditions_en": "B-LEgato; ten 3-minute walks, four nRF54L15 broadcasters in an industrial IoT lab, 10 ms interval, one retransmission, +2 and -8 dBm",
+          "conditions_zh": "B-LEgato；十次 3 分钟步行，工业物联网实验室内四台 nRF54L15 广播端，10 ms 间隔，重传一次，发射功率 +2 与 -8 dBm",
+          "evidence": "testbed",
+          "who": "B-LEgato (Ghent University - imec)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "metric": "frames_delivered_pct",
+          "value": 86.3,
+          "value_text": "86.3% overall (90.6% at +2 dBm, 83.2% at -8 dBm)",
+          "conditions_en": "Rescan receiver; same walks",
+          "conditions_zh": "重新扫描的接收机；同样的步行测试",
+          "evidence": "testbed",
+          "who": "Rescan receiver, measured by the B-LEgato authors",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668",
+          "baseline": true
+        },
+        {
+          "metric": "frames_delivered_pct",
+          "value": 84.2,
+          "value_text": "84.2% overall (93.8% at +2 dBm, 77.2% at -8 dBm)",
+          "conditions_en": "Stock receiver; same walks",
+          "conditions_zh": "普通接收机；同样的步行测试",
+          "evidence": "testbed",
+          "who": "Stock receiver, measured by the B-LEgato authors",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668",
+          "baseline": true
+        },
+        {
+          "metric": "range_m",
+          "value": 35,
+          "value_text": "farthest spectator about 115 feet (35 m) from the transmitter",
+          "conditions_en": "One transmitter beside a pickleball court in San Diego, clear line of sight; coverage checked with a receiver's built-in diagnostics; no loss figure given",
+          "conditions_zh": "圣迭戈一处匹克球场旁的单台发射机，视距无遮挡；用接收机内置诊断功能检查覆盖；未给出丢包数据",
+          "evidence": "field",
+          "who": "Bluetooth SIG case study (Phonak, Listen Technologies)",
+          "date": "2026-12-11",
+          "entry": "2026-12-14_bluetooth-sig-auracast-usa-pickleball-championships-live-commentary",
+          "url": "https://www.bluetooth.com/blog/auracast-broadcast-audio-brings-live-commentary-to-the-usa-pickleball-national-championships/"
+        },
+        {
+          "metric": "range_m",
+          "value": 40,
+          "value_text": "\"up to 30 to 40 meters radius in Japan\" (upper end listed)",
+          "conditions_en": "Auri transmitter in the centre of an office ceiling, no obstructions; method not given",
+          "conditions_zh": "Auri 发射机装在办公室天花板中央，无遮挡；未说明测试方法",
+          "evidence": "vendor-claim",
+          "who": "Ampetronic and Listen Technologies",
+          "date": "2026-06-09",
+          "entry": null,
+          "url": "https://www.bluetooth.com/blog/gn-hearing-japan-implements-auracast-broadcast-audio-in-its-offices/"
+        },
+        {
+          "metric": "range_m",
+          "value": 100,
+          "value_text": "about 100 m with a clear line of sight",
+          "conditions_en": "Auri transmitter, figure relayed by a reviewer; method not given",
+          "conditions_zh": "Auri 发射机，由评测者转述；未说明测试方法",
+          "evidence": "vendor-claim",
+          "who": "Ampetronic and Listen Technologies, relayed by HearingTracker",
+          "date": "2025-06-02",
+          "entry": null,
+          "url": "https://www.hearingtracker.com/videos/i-installed-the-uks-first-auracast-system-ampetronic-auri-unboxing-and-review"
+        },
+        {
+          "metric": "rx_current_ua",
+          "value": 559,
+          "value_text": "559 µA (+15.0%); 569 µA when neighbours are measured every second",
+          "conditions_en": "B-LEgato receiver on nRF54L15, neighbours measured every 10 s, static position, LC3 decoding excluded",
+          "conditions_zh": "nRF54L15 上的 B-LEgato 接收机，每 10 s 测量一次邻近发射机，静止位置，不含 LC3 解码",
+          "evidence": "testbed",
+          "who": "B-LEgato (Ghent University - imec)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "metric": "rx_current_ua",
+          "value": 486,
+          "value_text": "486 µA",
+          "conditions_en": "Stock receiver on a standard broadcast; same board and method",
+          "conditions_zh": "普通接收机接收标准广播；同一开发板与方法",
+          "evidence": "testbed",
+          "who": "Stock receiver, measured by the B-LEgato authors",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Rescan and rejoin",
+          "name_zh": "重新扫描并加入",
+          "idea_en": "The receiver, or a phone acting as assistant, looks for a broadcast with the same name and synchronises again.",
+          "idea_zh": "接收机或充当助手的手机搜索同名广播，再重新同步。",
+          "strength_en": "Works with any standard transmitter and needs no coordination between them.",
+          "strength_zh": "适用于任何标准发射机，发射机之间无需协调。",
+          "limit_en": "About 1 s of silence per change in the B-LEgato test, where the rescan receiver drew 39% more current than a stock receiver on a standard broadcast.",
+          "limit_zh": "在 B-LEgato 的测试中每次更换约有 1 s 静音，重新扫描的接收机电流比标准广播下的普通接收机高 39%。",
+          "refs": [
+            {
+              "label": "B-LEgato (rescan baseline), 2026",
+              "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+              "url": "https://arxiv.org/abs/2612.13668"
+            }
+          ]
+        },
+        {
+          "name_en": "Time-aligned transmitters with different access addresses",
+          "name_zh": "时间对齐、接入地址不同的发射机",
+          "idea_en": "All transmitters send the same frame in the same event; the receiver switches by swapping the access address and checksum seed.",
+          "idea_zh": "所有发射机在同一事件中发送同一帧；接收机只需更换接入地址和 CRC 初值即可切换。",
+          "strength_en": "No new synchronisation; neighbour measurements still succeeded with transmitter offsets of up to ±20 µs, and one commercial receiver played the broadcast unmodified.",
+          "strength_zh": "无需重新同步；发射机之间偏差不超过 ±20 µs 时邻居测量仍能成功，一款商用接收机无需修改即可播放。",
+          "limit_en": "The prototype uses wired (Ethernet) time synchronisation and changed controller firmware on both ends; an extra control slot raises current for every listener.",
+          "limit_zh": "原型采用有线（以太网）时间同步，并修改了两端的控制器固件；额外的控制时隙会增加所有听众的电流。",
+          "refs": [
+            {
+              "label": "B-LEgato, 2026",
+              "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+              "url": "https://arxiv.org/abs/2612.13668"
+            }
+          ]
+        },
+        {
+          "name_en": "Several transmitters with a different delay per seating zone",
+          "name_zh": "多台发射机，按座位区设置不同延迟",
+          "idea_en": "Each zone gets its own broadcast, delayed to match the sound arriving from the loudspeakers.",
+          "idea_zh": "每个座位区使用各自的广播，其延迟与扬声器声音到达时间匹配。",
+          "strength_en": "Addresses the echo that arises when radio audio arrives well before the room sound: the authors put the tolerable difference at about 30 ms.",
+          "strength_zh": "解决无线音频明显早于现场声音而产生的回声：作者认为可容忍的时间差约为 30 ms。",
+          "limit_en": "A 60 m deep hall would need three transmitters by the authors' estimate, and listeners have to pick the right one.",
+          "limit_zh": "按作者估算，纵深 60 m 的大厅需要三台发射机，而且听众要选对广播。",
+          "refs": [
+            {
+              "label": "Kaufmann et al., 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2303.02523"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-03",
+          "event_en": "A requirements paper for assistive listening points out that large halls need several transmitters with matched delays.",
+          "event_zh": "一篇关于辅助听音需求的论文指出，大型厅堂需要多台延迟匹配的发射机。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.02523"
+        },
+        {
+          "date": "2025-06",
+          "event_en": "A reviewer installs an Auri venue transmitter in the UK and relays its 100 m line-of-sight figure.",
+          "event_zh": "一位评测者在英国安装 Auri 场馆发射机，并转述其视距 100 m 的数据。",
+          "entry": null,
+          "url": "https://www.hearingtracker.com/videos/i-installed-the-uks-first-auracast-system-ampetronic-auri-unboxing-and-review"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "The Bluetooth SIG says all five of the largest hearing-aid makers now sell Auracast-capable hearing aids.",
+          "event_zh": "Bluetooth SIG 称五家大型助听器厂商均已推出支持 Auracast 的助听器。",
+          "entry": "2026-10-26_bluetooth-sig-auracast-big-five-hearing-aid-makers",
+          "url": "https://www.bluetooth.com/blog/a-new-milestone-for-auracast-broadcast-audio-and-what-it-means-for-hearing-aid-users/"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "B-LEgato measures switching between synchronised transmitters on walking routes.",
+          "event_zh": "B-LEgato 在步行路线上实测同步发射机之间的切换。",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "The Bluetooth SIG describes live commentary for spectators up to 35 m away at a pickleball championship.",
+          "event_zh": "Bluetooth SIG 介绍在匹克球锦标赛上为最远 35 m 处的观众提供现场解说。",
+          "entry": "2026-12-14_bluetooth-sig-auracast-usa-pickleball-championships-live-commentary",
+          "url": "https://www.bluetooth.com/blog/auracast-broadcast-audio-brings-live-commentary-to-the-usa-pickleball-national-championships/"
+        }
+      ],
+      "shipping_en": "Venue transmitters such as Auri (Ampetronic and Listen Technologies) are on sale, and the Bluetooth SIG says Sonova, Demant, GN, WS Audiology and Starkey all offer Auracast hearing aids. The B-LEgato authors note that Auri advertises roaming between transmitters without disclosing how it works. On the source side, Windows 11 Shared audio (announced May 2026) streams to two LE Audio accessories, and an Android 17 beta makes voice broadcast on Pixel phones reachable from Quick Settings.",
+      "shipping_zh": "Auri（Ampetronic 与 Listen Technologies）等场馆发射机已上市；Bluetooth SIG 称 Sonova、Demant、GN、WS Audiology 和 Starkey 均提供支持 Auracast 的助听器。B-LEgato 作者提到，Auri 宣称支持在发射机之间漫游，但未公开实现方式。在音源侧，Windows 11 的 Shared audio（2026 年 5 月发布）可同时向两个 LE Audio 设备播放，Android 17 测试版让 Pixel 手机可从快捷设置启动语音广播。",
+      "shipping_refs": [
+        {
+          "label": "Bluetooth SIG on hearing-aid makers, 2026",
+          "entry": "2026-10-26_bluetooth-sig-auracast-big-five-hearing-aid-makers",
+          "url": "https://www.bluetooth.com/blog/a-new-milestone-for-auracast-broadcast-audio-and-what-it-means-for-hearing-aid-users/"
+        },
+        {
+          "label": "Auri review, 2025",
+          "entry": null,
+          "url": "https://www.hearingtracker.com/videos/i-installed-the-uks-first-auracast-system-ampetronic-auri-unboxing-and-review"
+        },
+        {
+          "label": "B-LEgato related work, 2026",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "label": "Windows 11 Shared audio, 2026",
+          "entry": null,
+          "url": "https://techcommunity.microsoft.com/blog/windowsosplatform/share-the-moment-listen-together-with-shared-audio/4522401"
+        },
+        {
+          "label": "Android 17 voice broadcast, 2026",
+          "entry": "2026-12-02_x-android-17-voice-broadcast-auracast-pixel-qpr2-beta-4",
+          "url": "https://www.androidauthority.com/pixel-voice-broadcast-android-17-qpr2-beta-4-3704655/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent range measurement with packet loss for a venue transmitter was found; the figures are vendor statements or a single site description.",
+          "zh": "未找到同时给出丢包率的场馆发射机独立覆盖测量；现有数据是厂商说法或单一场地描述。"
+        },
+        {
+          "en": "Handover with encrypted broadcasts was not tested; B-LEgato leaves it to future work.",
+          "zh": "未测试加密广播下的切换；B-LEgato 将其列为后续工作。"
+        },
+        {
+          "en": "B-LEgato was tested with four transmitters in one lab and one type of receiver chip; dense venues with independent broadcasters are not covered.",
+          "zh": "B-LEgato 只测试了四台发射机、一种接收芯片和单一实验室；未覆盖存在其他独立广播的密集场馆。"
+        },
+        {
+          "en": "No source shows hearing aids themselves, rather than development boards, changing transmitter without a gap.",
+          "zh": "没有来源展示助听器本身（而非开发板）无中断地更换发射机。"
+        }
+      ]
+    },
+    {
+      "id": "loss-without-feedback",
+      "question_en": "How many repeats does a broadcast need so that speech still sounds good when packets are lost?",
+      "question_zh": "丢包时，广播需要重复发送多少次才能保证语音质量？",
+      "summary_en": "A broadcast receiver cannot ask for a lost packet, so the transmitter repeats every packet blindly. On a static bench, B-LEgato's authors measured 7-9% frame loss without repeats, 0.3-0.7% with one and 0.06-0.2% with two. While walking between transmitters with one repeat, the computed speech score was 2.82 against 4.26 for clips without loss; replacing the concealment method of the LC3 specification by the LC3plus method raised it by 0.5-0.6. A separate modelling study (Baert et al.) reports that overlap with Wi-Fi channels in use makes frame loss vary widely.",
+      "summary_zh": "广播接收机无法请求重传，因此发射机只能盲目重复发送每个包。在静态台架上，B-LEgato 作者测得无重复时丢帧 7-9%，重复一次为 0.3-0.7%，重复两次为 0.06-0.2%。在发射机之间步行且重复一次时，计算得到的语音评分为 2.82，而无丢包片段为 4.26；把 LC3 规范中的丢包补偿方法换成 LC3plus 的方法可使评分提高 0.5-0.6。另一项建模研究（Baert 等）报告，与正在使用的 Wi-Fi 信道重叠会使丢帧率大幅波动。",
+      "metrics": [
+        {
+          "id": "frame_loss_pct",
+          "label_en": "Audio frame loss",
+          "label_zh": "音频丢帧率",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "pesq",
+          "label_en": "Speech quality score (PESQ)",
+          "label_zh": "语音质量评分（PESQ）",
+          "unit": "MOS",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "frame_loss_pct",
+          "value": 9,
+          "value_text": "7-9% (upper end listed)",
+          "conditions_en": "No retransmission; static bench, nRF54L15 broadcaster and receiver",
+          "conditions_zh": "不重传；静态台架，nRF54L15 广播端与接收机",
+          "evidence": "testbed",
+          "who": "B-LEgato (Ghent University - imec)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "metric": "frame_loss_pct",
+          "value": 0.7,
+          "value_text": "0.3-0.7% (upper end listed)",
+          "conditions_en": "One retransmission; same bench",
+          "conditions_zh": "重传一次；同一台架",
+          "evidence": "testbed",
+          "who": "B-LEgato (Ghent University - imec)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "metric": "frame_loss_pct",
+          "value": 0.2,
+          "value_text": "0.06-0.2% (upper end listed)",
+          "conditions_en": "Two retransmissions; same bench",
+          "conditions_zh": "重传两次；同一台架",
+          "evidence": "testbed",
+          "who": "B-LEgato (Ghent University - imec)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "metric": "frame_loss_pct",
+          "value": 0.01,
+          "value_text": "0.01%",
+          "conditions_en": "Four retransmissions; same bench",
+          "conditions_zh": "重传四次；同一台架",
+          "evidence": "testbed",
+          "who": "B-LEgato (Ghent University - imec)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "metric": "frame_loss_pct",
+          "value": 1.0,
+          "value_text": "1.0% of frames damaged with one broadcaster; 2.4% with four",
+          "conditions_en": "Commercial receiver (MoerLab MoerDuo Plus) on a B-LEgato broadcast; damage detected by comparing the audio with the reference",
+          "conditions_zh": "商用接收机（MoerLab MoerDuo Plus）接收 B-LEgato 广播；通过与参考音频比对判断损坏",
+          "evidence": "testbed",
+          "who": "MoerDuo Plus, measured by the B-LEgato authors",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "metric": "pesq",
+          "value": 2.82,
+          "value_text": "PESQ 2.82; clips without loss score 4.26",
+          "conditions_en": "B-LEgato receiver, one retransmission; loss measured on ten walks and replayed on LC3 speech (16 kHz, 40-byte frames)",
+          "conditions_zh": "B-LEgato 接收机，重传一次；把十次步行中测得的丢包重放到 LC3 语音上（16 kHz，40 字节帧）",
+          "evidence": "testbed",
+          "who": "B-LEgato (Ghent University - imec)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "metric": "pesq",
+          "value": 3.22,
+          "value_text": "PESQ 3.22",
+          "conditions_en": "B-LEgato receiver, two retransmissions; four walks at -8 dBm, same replay method",
+          "conditions_zh": "B-LEgato 接收机，重传两次；四次 -8 dBm 步行，同样的重放方法",
+          "evidence": "testbed",
+          "who": "B-LEgato (Ghent University - imec)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        },
+        {
+          "metric": "pesq",
+          "value": 2.2,
+          "value_text": "PESQ 2.20",
+          "conditions_en": "Stock receiver, one retransmission; same ten walks",
+          "conditions_zh": "普通接收机，重传一次；同样的十次步行",
+          "evidence": "testbed",
+          "who": "Stock receiver, measured by the B-LEgato authors",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Blind repeats inside one interval",
+          "name_zh": "同一间隔内盲重传",
+          "idea_en": "Send each packet again on other channels within the same interval, as many times as airtime allows.",
+          "idea_zh": "在同一间隔内换信道重复发送每个包，次数受空口时间限制。",
+          "strength_en": "Adds no extra interval of delay; one repeat cut bench loss from 7-9% to 0.3-0.7%.",
+          "strength_zh": "不增加额外的间隔时延；一次重传把台架丢帧率从 7-9% 降到 0.3-0.7%。",
+          "limit_en": "Every repeat uses airtime whether needed or not, and leaves less room for more streams.",
+          "limit_zh": "无论是否需要，每次重复都占用空口，留给更多音频流的空间更少。",
+          "refs": [
+            {
+              "label": "B-LEgato, 2026",
+              "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+              "url": "https://arxiv.org/abs/2612.13668"
+            },
+            {
+              "label": "Baert et al., broadcast loss model",
+              "entry": null,
+              "url": "https://imec-publications.be/bitstreams/0f692355-c0d6-4850-9afd-9cec27466ab3/download"
+            }
+          ]
+        },
+        {
+          "name_en": "Early copies in a previous interval",
+          "name_zh": "在前面的间隔提前发送副本",
+          "idea_en": "Send a copy of future packets ahead of time, so that a burst of interference does not hit all copies.",
+          "idea_zh": "提前发送后续包的副本，使一段突发干扰不会同时破坏所有副本。",
+          "strength_en": "Spreads copies in time; a Galaxy S23 was observed sending one retransmission and one early copy of every packet.",
+          "strength_zh": "把副本在时间上分散；实测 Galaxy S23 对每个包发送一次重传和一次提前副本。",
+          "limit_en": "Audio has to be held back for the later intervals, so delay grows.",
+          "limit_zh": "音频需要等待后续间隔，因此时延增加。",
+          "refs": [
+            {
+              "label": "Auracast link-layer capture, 2026",
+              "entry": "2026-09-15_auracast-link-layer-sniffing-toolkit",
+              "url": "https://insinuator.net/2026/09/auracast-part2/"
+            },
+            {
+              "label": "Introduction to LE Audio, 2nd ed., 2024",
+              "entry": null,
+              "url": "https://bluetooth.com/wp-content/uploads/2025/01/Introduction-to-LE-Audio-2.0.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Stronger loss concealment in the receiver",
+          "name_zh": "接收机采用更强的丢包补偿",
+          "idea_en": "Estimate the missing frame from earlier audio, with a better algorithm than the example in the LC3 specification.",
+          "idea_zh": "用优于 LC3 规范示例的算法，由之前的音频估计缺失帧。",
+          "strength_en": "No extra airtime; replacing LC3 concealment by the LC3plus method raised PESQ by 0.5-0.6 in the walking tests. A 25-listener test by Fraunhofer, reported in the Bluetooth SIG white paper, also rated its method significantly above the LC3 example at every loss rate above 0% (1.5% to 12%).",
+          "strength_zh": "不占用额外空口；步行测试中把 LC3 补偿换成 LC3plus 方法使 PESQ 提高 0.5-0.6。Bluetooth SIG 白皮书中由 Fraunhofer 进行的 25 人听音测试也显示，在所有大于 0% 的丢包率（1.5% 至 12%）下，其方法均显著优于 LC3 示例算法。",
+          "limit_en": "Cannot restore long gaps, and depends on what each receiver maker implements.",
+          "limit_zh": "无法恢复较长的缺口，且取决于各接收机厂商的实现。",
+          "refs": [
+            {
+              "label": "LC3 characterization white paper, 2023",
+              "entry": null,
+              "url": "https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf"
+            },
+            {
+              "label": "B-LEgato, 2026",
+              "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+              "url": "https://arxiv.org/abs/2612.13668"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-06",
+          "event_en": "The LC3 white paper reports a listening test of two concealment methods at 0-12% loss.",
+          "event_zh": "LC3 白皮书给出 0-12% 丢包下两种补偿方法的听音测试。",
+          "entry": null,
+          "url": "https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A link-layer capture shows how a shipping phone repeats its Auracast packets.",
+          "event_zh": "链路层抓包展示了一款在售手机如何重复发送 Auracast 数据包。",
+          "entry": "2026-09-15_auracast-link-layer-sniffing-toolkit",
+          "url": "https://insinuator.net/2026/09/auracast-part2/"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "B-LEgato measures loss for 0 to 4 retransmissions on a bench and while walking.",
+          "event_zh": "B-LEgato 在台架和步行中测量 0 至 4 次重传的丢包。",
+          "entry": "2026-12-10_arxiv-blegato-seamless-handover-wide-area-auracast",
+          "url": "https://arxiv.org/abs/2612.13668"
+        }
+      ],
+      "shipping_en": "Repeats are part of every Auracast transmitter: a Samsung Galaxy S23 was observed sending each packet three times. Cloud2GND's Aurawave v1.3 development framework makes a high-reliability mode the default for 48 kHz audio. Fraunhofer offers its LC3plus library, whose concealment can also be applied to plain LC3 streams.",
+      "shipping_zh": "重复发送是所有 Auracast 发射机的组成部分：实测 Samsung Galaxy S23 每个包发送三次。Cloud2GND 的 Aurawave v1.3 开发框架把高可靠模式设为 48 kHz 音频的默认设置。Fraunhofer 提供 LC3plus 库，其补偿算法也可用于普通 LC3 码流。",
+      "shipping_refs": [
+        {
+          "label": "Auracast link-layer capture, 2026",
+          "entry": "2026-09-15_auracast-link-layer-sniffing-toolkit",
+          "url": "https://insinuator.net/2026/09/auracast-part2/"
+        },
+        {
+          "label": "Aurawave v1.3, 2026",
+          "entry": "2026-10-26_audioxpress-cloud2gnd-aurawave-v1-3-aw100-auracast-dev",
+          "url": "https://audioxpress.com/news/cloud-gnd-releases-aurawave-audio-framework-v-and-aw-configuration-tool-for-auracast-development"
+        },
+        {
+          "label": "LC3plus product sheet, 2026",
+          "entry": null,
+          "url": "https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/product-sheets/lc3plus/Fraunhofer%20IIS%20LC3plus%20Product%20Sheet.pdf"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No loss measurement in a crowded venue, where bodies block the signal and many phones use 2.4 GHz.",
+          "zh": "没有在拥挤场馆中的丢包实测，而那里人体遮挡信号且大量手机使用 2.4 GHz。"
+        },
+        {
+          "en": "The walking-test quality scores are computed; no listening test with people was run on broadcast loss patterns.",
+          "zh": "步行测试的质量评分是计算得出的；没有针对广播丢包模式的真人听音测试。"
+        },
+        {
+          "en": "No source shows a transmitter adapting its repeat count to what receivers actually hear.",
+          "zh": "没有来源展示发射机根据接收机实际收听情况调整重复次数。"
+        },
+        {
+          "en": "The loss studies use low-rate speech; how 48 kHz stereo music behaves under the same measured loss is not reported.",
+          "zh": "丢包研究使用低码率语音；同样实测丢包下 48 kHz 立体声音乐的表现未见报告。"
+        }
+      ]
+    },
+    {
+      "id": "end-to-end-latency",
+      "question_en": "How long does sound take from the microphone or player to the ear over LE Audio?",
+      "question_zh": "通过 LE Audio，声音从话筒或播放器到耳朵需要多长时间？",
+      "summary_en": "Measured figures found are few and come from developers on one Nordic development kit: 31 to 46 ms, depending on software version and settings, most of them without a described method. A venue-system vendor states 29 to 45 ms. Calculations in the LE Audio book reach just over 20 ms with everything optimised, and Fraunhofer states 6 ms for LC3plus with 1.25 ms frames, without a described method. No independent comparison across finished earbuds, hearing aids and transmitters was found.",
+      "summary_zh": "能找到的实测数据很少，且都来自开发者在同一款 Nordic 开发套件上的测试：31 至 46 ms，取决于软件版本和设置，且多数未说明测量方法。一家场馆系统厂商给出 29 至 45 ms。LE Audio 专著的计算显示，全部优化后可略高于 20 ms；Fraunhofer 称采用 1.25 ms 帧的 LC3plus 可达 6 ms，但未说明方法。未找到针对成品耳机、助听器和发射机的独立对比测量。",
+      "metrics": [
+        {
+          "id": "latency_ms",
+          "label_en": "End-to-end audio latency",
+          "label_zh": "端到端音频时延",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "latency_ms",
+          "value": 34,
+          "value_text": "around 34 ms",
+          "conditions_en": "nRF5340 Audio DK, probes on the gateway line-in and the headset headphone output, oscilloscope; 20 ms transport latency and 10 ms presentation delay; forum shows relative dates only, year inferred",
+          "conditions_zh": "nRF5340 Audio DK，探头接网关线路输入和耳机端耳机输出，示波器测量；传输时延 20 ms，呈现延迟 10 ms；论坛只显示相对日期，年份为推断",
+          "evidence": "testbed",
+          "who": "Developer on Nordic DevZone",
+          "date": "2023",
+          "entry": null,
+          "url": "https://devzone.nordicsemi.com/f/nordic-q-a/102700/max-transport-latency---nrf5340-audio-dk"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 46,
+          "value_text": "about 46 ms with SDK 2.6.0; about 31 ms with SDK 2.4.0",
+          "conditions_en": "nRF5340 Audio, end-to-end test with two software versions, in a thread about broadcast mode; method not described; year inferred",
+          "conditions_zh": "nRF5340 Audio，两个软件版本下的端到端测试，所在帖子讨论广播模式；未说明测量方法；年份为推断",
+          "evidence": "vendor-claim",
+          "who": "Developer on Nordic DevZone",
+          "date": "2024",
+          "entry": null,
+          "url": "https://devzone.nordicsemi.com/f/nordic-q-a/109772/nrf5340-audio-minimal-audio-latency"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 42,
+          "value_text": "between 31 and 42 ms, not constant (upper end listed)",
+          "conditions_en": "nRF5340 Audio, connected-stream (CIS) mode, SDK 2.1.0, default 48_4 codec setting; \"in a lab environment\", method not described; year inferred",
+          "conditions_zh": "nRF5340 Audio，连接流（CIS）模式，SDK 2.1.0，默认 48_4 编解码设置；“实验室环境”，未说明测量方法；年份为推断",
+          "evidence": "vendor-claim",
+          "who": "Developer on Nordic DevZone",
+          "date": "2022",
+          "entry": null,
+          "url": "https://devzone.nordicsemi.com/f/nordic-q-a/94462/evaluation-of-nrf5340-confirmation-of-findings"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 45,
+          "value_text": "29 to 45 ms depending on sample rate and configuration (upper end listed)",
+          "conditions_en": "Auri RX1 venue receiver; method not given",
+          "conditions_zh": "Auri RX1 场馆接收机；未说明测量方法",
+          "evidence": "vendor-claim",
+          "who": "Auri RX1 figure, relayed by HearingTracker",
+          "date": "2025-06-02",
+          "entry": null,
+          "url": "https://www.hearingtracker.com/videos/i-installed-the-uks-first-auracast-system-ampetronic-auri-unboxing-and-review"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 28,
+          "value_text": "28 ms",
+          "conditions_en": "LC3 with 10 ms frames over LE Audio, from a product-sheet chart; method not given",
+          "conditions_zh": "LE Audio 上 10 ms 帧的 LC3，取自产品资料图表；未说明方法",
+          "evidence": "vendor-claim",
+          "who": "LC3 reference, stated by Fraunhofer IIS",
+          "date": "2026-06",
+          "entry": null,
+          "url": "https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/product-sheets/lc3plus/Fraunhofer%20IIS%20LC3plus%20Product%20Sheet.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "latency_ms",
+          "value": 6,
+          "value_text": "6 ms (15 ms with 5 ms frames, 10 ms with 2.5 ms frames)",
+          "conditions_en": "LC3plus with 1.25 ms frames over LE Audio, fewer retransmissions; vendor-specific mode; method not given",
+          "conditions_zh": "LE Audio 上 1.25 ms 帧的 LC3plus，重传较少；厂商自定义模式；未说明方法",
+          "evidence": "vendor-claim",
+          "who": "Fraunhofer IIS",
+          "date": "2026-06",
+          "entry": null,
+          "url": "https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/product-sheets/lc3plus/Fraunhofer%20IIS%20LC3plus%20Product%20Sheet.pdf"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 20,
+          "value_text": "just over 20 ms",
+          "conditions_en": "Timing calculation for a broadcast: 10 ms frames, all steps in parallel, presentation delay around 7 ms",
+          "conditions_zh": "广播时序计算：10 ms 帧，各步骤并行，呈现延迟约 7 ms",
+          "evidence": "simulated",
+          "who": "Introduction to LE Audio 2.0",
+          "date": "2024-11",
+          "entry": null,
+          "url": "https://bluetooth.com/wp-content/uploads/2025/01/Introduction-to-LE-Audio-2.0.pdf"
+        },
+        {
+          "metric": "latency_ms",
+          "value": 30,
+          "value_text": "close to 30 ms or less",
+          "conditions_en": "Calculation for a two-way gaming setup: full-band stereo to the headset, voice back",
+          "conditions_zh": "双向游戏场景的计算：全频带立体声下行，语音回传",
+          "evidence": "simulated",
+          "who": "Bluetooth SIG (LC3 white paper, citing the Gaming Audio Profile)",
+          "date": "2023-06-13",
+          "entry": null,
+          "url": "https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Keep all repeats inside one interval",
+          "name_zh": "把所有重传放在一个间隔内",
+          "idea_en": "Use the low-latency settings of the Basic Audio Profile, so a packet is delivered or dropped within one or two 10 ms intervals.",
+          "idea_zh": "采用基本音频规范（BAP）的低时延设置，使数据包在一到两个 10 ms 间隔内送达或丢弃。",
+          "strength_en": "Avoids waiting for later intervals; the high-reliability broadcast settings spread repeats over six or more.",
+          "strength_zh": "避免等待后续间隔；而高可靠广播设置把重传分散到六个或更多间隔。",
+          "limit_en": "Fewer chances to recover a packet, especially with large 48 kHz packets.",
+          "limit_zh": "恢复数据包的机会更少，48 kHz 大包尤其明显。",
+          "refs": [
+            {
+              "label": "Introduction to LE Audio, 2nd ed., 2024",
+              "entry": null,
+              "url": "https://bluetooth.com/wp-content/uploads/2025/01/Introduction-to-LE-Audio-2.0.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Shorten the presentation delay",
+          "name_zh": "缩短呈现延迟",
+          "idea_en": "Set the common playback instant earlier than the 40 ms value that every receiver has to support.",
+          "idea_zh": "把统一播放时刻设得比所有接收机必须支持的 40 ms 更早。",
+          "strength_en": "The LE Audio book reaches just over 20 ms in calculation with a delay of around 7 ms.",
+          "strength_zh": "LE Audio 专著的计算在呈现延迟约 7 ms 时得到略高于 20 ms。",
+          "limit_en": "40 ms is the only value every broadcast receiver must support, and the book notes that many implementations keep it.",
+          "limit_zh": "40 ms 是所有广播接收机必须支持的唯一取值，专著指出许多实现仍沿用该值。",
+          "refs": [
+            {
+              "label": "Introduction to LE Audio, 2nd ed., 2024",
+              "entry": null,
+              "url": "https://bluetooth.com/wp-content/uploads/2025/01/Introduction-to-LE-Audio-2.0.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Shorter codec frames",
+          "name_zh": "更短的编解码帧",
+          "idea_en": "Replace 10 ms LC3 frames by LC3plus frames of 5 to 1.25 ms.",
+          "idea_zh": "用 5 至 1.25 ms 的 LC3plus 帧代替 10 ms 的 LC3 帧。",
+          "strength_en": "Fraunhofer lists 2.5 ms codec delay for 1.25 ms frames against 12.5 ms for 10 ms frames.",
+          "strength_zh": "Fraunhofer 给出的编解码时延：1.25 ms 帧为 2.5 ms，10 ms 帧为 12.5 ms。",
+          "limit_en": "Vendor-specific on Bluetooth: both ends must support it, and the end-to-end figures come without a method.",
+          "limit_zh": "在 Bluetooth 上属于厂商自定义模式：两端都要支持，且端到端数据未说明测量方法。",
+          "refs": [
+            {
+              "label": "LC3plus product sheet, 2026",
+              "entry": null,
+              "url": "https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/product-sheets/lc3plus/Fraunhofer%20IIS%20LC3plus%20Product%20Sheet.pdf"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-07",
+          "event_en": "The LE Audio specifications are announced as complete, bringing LC3 and scheduled audio streams.",
+          "event_zh": "LE Audio 规范宣布完成，引入 LC3 和按时隙调度的音频流。",
+          "entry": null,
+          "url": "https://audioxpress.com/news/bluetooth-sig-adopts-high-data-throughput-setting-the-stage-for-standardized-lossless-wireless-audio"
+        },
+        {
+          "date": "2023-06",
+          "event_en": "The LC3 white paper points to a calculated system delay near 30 ms for gaming.",
+          "event_zh": "LC3 白皮书指出游戏场景的系统时延计算值接近 30 ms。",
+          "entry": null,
+          "url": "https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf"
+        },
+        {
+          "date": "2024",
+          "event_en": "A developer reports about 31 ms and about 46 ms on the same Nordic kit with two software versions (year inferred from the software version; the forum shows relative dates only).",
+          "event_zh": "一位开发者报告同一款 Nordic 套件在两个软件版本下分别约为 31 ms 和 46 ms（年份由软件版本推断；论坛只显示相对日期）。",
+          "entry": null,
+          "url": "https://devzone.nordicsemi.com/f/nordic-q-a/109772/nrf5340-audio-minimal-audio-latency"
+        },
+        {
+          "date": "2024-11",
+          "event_en": "The second edition of the LE Audio book explains why real products are slower than the calculation of just over 20 ms.",
+          "event_zh": "LE Audio 专著第二版解释了实际产品为何慢于略高于 20 ms 的计算值。",
+          "entry": null,
+          "url": "https://bluetooth.com/wp-content/uploads/2025/01/Introduction-to-LE-Audio-2.0.pdf"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "Fraunhofer's product sheet states 6 ms end to end for LC3plus with 1.25 ms frames.",
+          "event_zh": "Fraunhofer 产品资料称 1.25 ms 帧的 LC3plus 端到端为 6 ms。",
+          "entry": null,
+          "url": "https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/product-sheets/lc3plus/Fraunhofer%20IIS%20LC3plus%20Product%20Sheet.pdf"
+        }
+      ],
+      "shipping_en": "The Auri venue receiver is described with 29 to 45 ms. Nordic's nRF5340 Audio software lets developers set the presentation delay and retransmissions. No finished consumer earbud or hearing aid with a published, measured LE Audio latency was found.",
+      "shipping_zh": "Auri 场馆接收机的标称时延为 29 至 45 ms。Nordic 的 nRF5340 Audio 软件允许开发者设置呈现延迟和重传次数。未找到公布了 LE Audio 实测时延的成品消费类耳机或助听器。",
+      "shipping_refs": [
+        {
+          "label": "Auri review, 2025",
+          "entry": null,
+          "url": "https://www.hearingtracker.com/videos/i-installed-the-uks-first-auracast-system-ampetronic-auri-unboxing-and-review"
+        },
+        {
+          "label": "Nordic DevZone latency thread",
+          "entry": null,
+          "url": "https://devzone.nordicsemi.com/f/nordic-q-a/102700/max-transport-latency---nrf5340-audio-dk"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent, same-method latency comparison of LE Audio earbuds, hearing aids and Auracast transmitters.",
+          "zh": "没有对 LE Audio 耳机、助听器和 Auracast 发射机采用同一方法的独立时延对比。"
+        },
+        {
+          "en": "Latency and packet loss are not reported together, so the cost of the low settings in lost audio is unknown.",
+          "zh": "时延与丢包没有同时报告，因此低时延设置带来的音频损失不明。"
+        },
+        {
+          "en": "The 6 ms LC3plus figure has no published measurement setup.",
+          "zh": "LC3plus 的 6 ms 数据没有公开测量方法。"
+        },
+        {
+          "en": "For live venues, no measurement compares the radio path with the sound arriving from loudspeakers at different seats.",
+          "zh": "对现场场馆，没有实测比较不同座位上无线音频与扬声器声音的到达时间差。"
+        }
+      ]
+    },
+    {
+      "id": "codec-quality-and-lossless",
+      "question_en": "What bitrate does LE Audio need to sound like the original, and what would lossless require?",
+      "question_zh": "LE Audio 需要多高码率才能听起来与原声无异，无损音频又需要多少？",
+      "summary_en": "In the Bluetooth SIG's listening tests, LC3 at 124 kbps per channel showed no statistically significant difference from the uncoded original in the more sensitive test method, and 96 kbps per channel showed none in a less sensitive online test. Lossless needs several times more: Fraunhofer lists averages of 335 to 1,090 kbps per channel for LC3plus from 48 kHz/16-bit to 96 kHz/24-bit. Bluetooth High Data Throughput (HDT, up to 7.5 Mbps on air) was adopted in November 2026, but it defines no lossless codec; the SIG's codec is still a draft, with the standardised audio application expected in 2027.",
+      "summary_zh": "在 Bluetooth SIG 的听音测试中，采用较灵敏的测试方法时，LC3 在每声道 124 kbps 下与未编码原声无统计显著差异；在灵敏度较低的在线测试中，每声道 96 kbps 即无显著差异。无损则需要数倍码率：Fraunhofer 给出的 LC3plus 平均码率从 48 kHz/16 比特的每声道 335 kbps 到 96 kHz/24 比特的 1,090 kbps。Bluetooth 高数据吞吐（HDT，空口最高 7.5 Mbps）已于 2026 年 11 月获采纳，但未定义无损编解码器；SIG 的编解码器仍是草案，标准化音频应用预计 2027 年推出。",
+      "metrics": [
+        {
+          "id": "transparent_kbps_ch",
+          "label_en": "Bitrate per channel with no significant difference from the original",
+          "label_zh": "与原声无显著差异的每声道码率",
+          "unit": "kbps",
+          "better": "lower"
+        },
+        {
+          "id": "lossless_kbps_ch",
+          "label_en": "Average lossless bitrate per channel",
+          "label_zh": "每声道平均无损码率",
+          "unit": "kbps",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "transparent_kbps_ch",
+          "value": 124,
+          "value_text": "124 kbps mono; 80 kbps already rated significantly better than SBC at 198 kbps",
+          "conditions_en": "LC3, 10 ms frames, 48 kHz mono; BS.1116 lab test, 24 expert listeners, six difficult items; no radio link, no packet loss",
+          "conditions_zh": "LC3，10 ms 帧，48 kHz 单声道；BS.1116 实验室测试，24 名专家听音员，六段高难度素材；无无线链路、无丢包",
+          "evidence": "testbed",
+          "who": "Bluetooth SIG / SenseLab",
+          "date": "2023-06-13",
+          "entry": null,
+          "url": "https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf"
+        },
+        {
+          "metric": "transparent_kbps_ch",
+          "value": 124,
+          "value_text": "2 x 124 kbps stereo; 2 x 80 kbps rated significantly better than SBC at 345 kbps",
+          "conditions_en": "LC3, 10 ms frames, 48 kHz stereo coded as two mono channels; BS.1116 lab test, 24 expert listeners; no radio link, no packet loss",
+          "conditions_zh": "LC3，10 ms 帧，48 kHz 立体声按两个单声道编码；BS.1116 实验室测试，24 名专家听音员；无无线链路、无丢包",
+          "evidence": "testbed",
+          "who": "Bluetooth SIG / SenseLab",
+          "date": "2023-06-13",
+          "entry": null,
+          "url": "https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf"
+        },
+        {
+          "metric": "transparent_kbps_ch",
+          "value": 124,
+          "value_text": "124 kbps mono",
+          "conditions_en": "LC3, 7.5 ms frames, 48 kHz mono; BS.1116 lab test, 20 listeners; no radio link, no packet loss",
+          "conditions_zh": "LC3，7.5 ms 帧，48 kHz 单声道；BS.1116 实验室测试，20 名听音员；无无线链路、无丢包",
+          "evidence": "testbed",
+          "who": "Bluetooth SIG / SenseLab",
+          "date": "2023-06-13",
+          "entry": null,
+          "url": "https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf"
+        },
+        {
+          "metric": "transparent_kbps_ch",
+          "value": 96,
+          "value_text": "2 x 96 kbps stereo",
+          "conditions_en": "LC3, 10 ms frames; less sensitive MUSHRA test taken online by 118 Bluetooth SIG members; no radio link, no packet loss",
+          "conditions_zh": "LC3，10 ms 帧；灵敏度较低的 MUSHRA 测试，118 名 Bluetooth SIG 会员在线参加；无无线链路、无丢包",
+          "evidence": "testbed",
+          "who": "Bluetooth SIG",
+          "date": "2023-06-13",
+          "entry": null,
+          "url": "https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf"
+        },
+        {
+          "metric": "lossless_kbps_ch",
+          "value": 335,
+          "value_text": "335 kbps per channel, about 670 kbps for stereo (derived)",
+          "conditions_en": "LC3plus lossless, 48 kHz / 16-bit, 10 ms frames, average over 14 tracks",
+          "conditions_zh": "LC3plus 无损，48 kHz / 16 比特，10 ms 帧，14 首曲目平均",
+          "evidence": "vendor-claim",
+          "who": "Fraunhofer IIS",
+          "date": "2026-06",
+          "entry": null,
+          "url": "https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/product-sheets/lc3plus/Fraunhofer%20IIS%20LC3plus%20Product%20Sheet.pdf"
+        },
+        {
+          "metric": "lossless_kbps_ch",
+          "value": 705,
+          "value_text": "705 kbps per channel, about 1.41 Mbps for stereo (derived)",
+          "conditions_en": "LC3plus lossless, 48 kHz / 24-bit, same 14 tracks",
+          "conditions_zh": "LC3plus 无损，48 kHz / 24 比特，同样 14 首曲目",
+          "evidence": "vendor-claim",
+          "who": "Fraunhofer IIS",
+          "date": "2026-06",
+          "entry": null,
+          "url": "https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/product-sheets/lc3plus/Fraunhofer%20IIS%20LC3plus%20Product%20Sheet.pdf"
+        },
+        {
+          "metric": "lossless_kbps_ch",
+          "value": 1090,
+          "value_text": "1,090 kbps per channel, about 2.18 Mbps for stereo (derived)",
+          "conditions_en": "LC3plus lossless, 96 kHz / 24-bit, same 14 tracks",
+          "conditions_zh": "LC3plus 无损，96 kHz / 24 比特，同样 14 首曲目",
+          "evidence": "vendor-claim",
+          "who": "Fraunhofer IIS",
+          "date": "2026-06",
+          "entry": null,
+          "url": "https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/product-sheets/lc3plus/Fraunhofer%20IIS%20LC3plus%20Product%20Sheet.pdf"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "LC3 at a moderate bitrate",
+          "name_zh": "中等码率的 LC3",
+          "idea_en": "The codec that every LE Audio device supports; the Basic Audio Profile settings for 48 kHz audio run from 80 to 124 kbps per channel.",
+          "idea_zh": "所有 LE Audio 设备都支持的编解码器；基本音频规范（BAP）为 48 kHz 音频定义的码率为每声道 80 至 124 kbps。",
+          "strength_en": "In the SIG's tests it matched or exceeded SBC at about half the bitrate, which leaves airtime for repeats and saves power.",
+          "strength_zh": "在 SIG 的测试中，约一半码率即可达到或超过 SBC，从而留出重传空口并节省功耗。",
+          "limit_en": "The encoder needs three to four times the computation of SBC; the tests had no packet loss.",
+          "limit_zh": "编码器计算量为 SBC 的三至四倍；测试未包含丢包。",
+          "refs": [
+            {
+              "label": "LC3 characterization white paper, 2023",
+              "entry": null,
+              "url": "https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf"
+            },
+            {
+              "label": "Introduction to LE Audio, 2nd ed., 2024",
+              "entry": null,
+              "url": "https://bluetooth.com/wp-content/uploads/2025/01/Introduction-to-LE-Audio-2.0.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Lossless with automatic fallback",
+          "name_zh": "无损并自动回退",
+          "idea_en": "Send bit-exact audio while the link allows it and drop to high-resolution lossy coding when it does not.",
+          "idea_zh": "链路允许时发送逐比特一致的音频，不允许时降为高解析度有损编码。",
+          "strength_en": "Fraunhofer says the switch happens without any audible interruption, and plans a demonstration over Classic Bluetooth at CES 2027.",
+          "strength_zh": "Fraunhofer 称切换过程没有可闻的中断，并计划在 CES 2027 上用经典蓝牙演示。",
+          "limit_en": "Vendor-specific on Bluetooth, and no measurement of how often it falls back was found.",
+          "limit_zh": "在 Bluetooth 上属于厂商自定义方案，且未找到回退频率的测量数据。",
+          "refs": [
+            {
+              "label": "Fraunhofer CES 2027 preview",
+              "entry": "2026-12-26_fraunhofer-lc3plus-lossless-bluetooth-ces-2027",
+              "url": "https://www.iis.fraunhofer.de/en/muv/2027/ces-2027.html"
+            },
+            {
+              "label": "LC3plus product sheet, 2026",
+              "entry": null,
+              "url": "https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/product-sheets/lc3plus/Fraunhofer%20IIS%20LC3plus%20Product%20Sheet.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "A standard lossless codec over HDT",
+          "name_zh": "基于 HDT 的标准无损编解码器",
+          "idea_en": "Raise the radio rate from 2 to as much as 7.5 Mbps and define a common high-resolution and lossless codec on top.",
+          "idea_zh": "把空口速率从 2 Mbps 提高到最高 7.5 Mbps，并在其上定义通用的高解析度与无损编解码器。",
+          "strength_en": "Enough on-air rate for lossless stereo and multichannel, with interoperability between brands as the aim.",
+          "strength_zh": "空口速率足以支持无损立体声和多声道，目标是实现跨品牌互通。",
+          "limit_en": "Needs new radio hardware; only rates up to 4 Mbps are mandatory in HDT according to the ABI Research note, and the codec is a draft.",
+          "limit_zh": "需要新的射频硬件；据 ABI Research 报告，HDT 只强制支持到 4 Mbps，且编解码器仍是草案。",
+          "refs": [
+            {
+              "label": "Bluetooth SIG HDT adoption, 2026",
+              "entry": "2026-11-05_bluetooth-sig-adopts-hdt-core-7-0-7-5-mbps",
+              "url": "https://www.bluetooth.com/blog/bluetooth-high-data-throughput-delivers-a-higher-level-of-wireless-performance/"
+            },
+            {
+              "label": "HLC codec draft, 2026",
+              "entry": "2026-10-12_bluetooth-sig-hlc-codec-draft-0-9r05",
+              "url": "https://www.bluetooth.com/specifications/specs/high-resolution-lossless-codec/"
+            },
+            {
+              "label": "SIG codec request for information",
+              "entry": null,
+              "url": "https://www.bluetooth.com/codec-rfi/"
+            },
+            {
+              "label": "ABI Research note on HDT, 2026",
+              "entry": "2026-12-17_bluetooth-sig-abi-research-hdt-market-research-note",
+              "url": "https://www.bluetooth.com/bluetooth-resources/hdt-mrn/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-07",
+          "event_en": "The LE Audio specifications, with LC3 as the common codec, are announced as complete.",
+          "event_zh": "以 LC3 为通用编解码器的 LE Audio 规范宣布完成。",
+          "entry": null,
+          "url": "https://audioxpress.com/news/bluetooth-sig-adopts-high-data-throughput-setting-the-stage-for-standardized-lossless-wireless-audio"
+        },
+        {
+          "date": "2023-06",
+          "event_en": "The Bluetooth SIG publishes its LC3 listening-test results.",
+          "event_zh": "Bluetooth SIG 公布 LC3 听音测试结果。",
+          "entry": null,
+          "url": "https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "Fraunhofer's LC3plus sheet lists lossless modes up to 192 kHz with average bitrates.",
+          "event_zh": "Fraunhofer 的 LC3plus 资料列出最高 192 kHz 的无损模式及平均码率。",
+          "entry": null,
+          "url": "https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/product-sheets/lc3plus/Fraunhofer%20IIS%20LC3plus%20Product%20Sheet.pdf"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Ceva and Actions announce HDT audio chips aimed at lossless multichannel sound.",
+          "event_zh": "Ceva 与炬芯科技（Actions）发布面向无损多声道的 HDT 音频芯片。",
+          "entry": "2026-08-05_ceva-actions-ats296x-hdt-audio-socs",
+          "url": "https://audioxpress.com/news/ceva-and-actions-technology-collaborate-to-bring-bluetooth-hdt-audio-chips-to-market"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A draft of the SIG's High-Resolution/Lossless Codec, version 0.9r05, is seen on its website (page undated).",
+          "event_zh": "SIG 网站上出现高解析度/无损编解码器草案 0.9r05 版（页面未标日期）。",
+          "entry": "2026-10-12_bluetooth-sig-hlc-codec-draft-0-9r05",
+          "url": "https://www.bluetooth.com/specifications/specs/high-resolution-lossless-codec/"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "The Bluetooth SIG adopts HDT as an option in Core 7.0 and names premium audio as its lead use, expected in 2027.",
+          "event_zh": "Bluetooth SIG 采纳 HDT 作为 Core 7.0 可选功能，并把高品质音频列为主要应用，预计 2027 年推出。",
+          "entry": "2026-11-05_bluetooth-sig-adopts-hdt-core-7-0-7-5-mbps",
+          "url": "https://www.bluetooth.com/blog/bluetooth-high-data-throughput-delivers-a-higher-level-of-wireless-performance/"
+        }
+      ],
+      "shipping_en": "LC3 ships in LE Audio products. For lossless, the Ceva and Actions ATS296X chips were announced in August 2026 and were in interoperability testing, and Fraunhofer licenses LC3plus with vendor-specific Bluetooth transport. No product using a standardised LE Audio lossless codec was found; the ABI Research note published by the SIG expects that work to finish in 2027.",
+      "shipping_zh": "LC3 已用于 LE Audio 产品。无损方面，Ceva 与炬芯科技的 ATS296X 芯片于 2026 年 8 月发布，当时处于互通测试阶段；Fraunhofer 授权 LC3plus，并提供厂商自定义的 Bluetooth 传输方式。未找到采用标准化 LE Audio 无损编解码器的产品；SIG 发布的 ABI Research 报告预计该工作在 2027 年完成。",
+      "shipping_refs": [
+        {
+          "label": "Ceva and Actions ATS296X, 2026",
+          "entry": "2026-08-05_ceva-actions-ats296x-hdt-audio-socs",
+          "url": "https://audioxpress.com/news/ceva-and-actions-technology-collaborate-to-bring-bluetooth-hdt-audio-chips-to-market"
+        },
+        {
+          "label": "LC3plus product sheet, 2026",
+          "entry": null,
+          "url": "https://www.iis.fraunhofer.de/content/dam/iis/en/doc/ame/product-sheets/lc3plus/Fraunhofer%20IIS%20LC3plus%20Product%20Sheet.pdf"
+        },
+        {
+          "label": "ABI Research note on HDT, 2026",
+          "entry": "2026-12-17_bluetooth-sig-abi-research-hdt-market-research-note",
+          "url": "https://www.bluetooth.com/bluetooth-resources/hdt-mrn/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No published listening test of LC3 against newer lossy Bluetooth codecs under one method was found in the sources read.",
+          "zh": "所读来源中没有用同一方法比较 LC3 与较新有损 Bluetooth 编解码器的听音测试。"
+        },
+        {
+          "en": "No measurement shows lossless audio sustained over HDT with a phone in a pocket or in Wi-Fi interference.",
+          "zh": "没有实测表明手机放在口袋里或存在 Wi-Fi 干扰时，HDT 能持续传输无损音频。"
+        },
+        {
+          "en": "Receiver power for lossless LE Audio is not reported.",
+          "zh": "没有报告无损 LE Audio 的接收功耗。"
+        },
+        {
+          "en": "Whether broadcast audio can carry lossless streams, with no feedback and blind repeats, is not addressed.",
+          "zh": "在无反馈、只能盲重传的情况下，广播音频能否承载无损流，尚无说明。"
+        }
+      ]
+    }
+  ]
+}

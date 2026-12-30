@@ -1,0 +1,1207 @@
+{
+  "schema_version": 1,
+  "topic": "offload-energy",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the topic's 1 primary and 3 secondary knowledge-base entries, about 8 related entries filed under other topics, and about 17 outside papers, vendor documents and project pages found by web search. With one primary entry, the page is built mostly from this survey. Blind spots: no source was found that measures Wi-Fi radio energy or wake schedules for a streamed LLM answer, so results from other traffic and older phones fill the gap; cellular radio energy, Chinese-language sources and paywalled papers were not covered systematically; none of the figures has been independently confirmed.",
+  "coverage_zh": "已读：本主题的 1 篇主条目和 3 篇次条目、归在其他主题下的约 8 篇相关条目，以及经网络搜索找到的约 17 篇外部论文、厂商文档和项目页面。由于主条目只有一篇，本页主要依据上述调研写成。已知盲区：未找到针对流式 LLM 回答实测 Wi-Fi 射频能耗或唤醒时间表的来源，因此以其他流量和较旧手机的结果补充；未系统覆盖蜂窝射频能耗、中文来源和付费论文；所有数据均未经独立验证。",
+  "threads": [
+    {
+      "id": "device-energy-offload-vs-local",
+      "question_en": "How much battery energy does a device save when part or all of an inference request is computed elsewhere?",
+      "question_zh": "把推理请求的一部分或全部放到别处计算，设备能省多少电？",
+      "summary_en": "In the measurements read, sending work away lowered the energy spent on the device, by amounts that depend on what is sent. A MacBook used 48.6 J to fetch a 1,000-word answer against 432 J to generate it. A phone used an estimated 4.8 J to stream a stored KV (key-value) cache over Wi-Fi against 38.7 J to compute it. Splitting a small vision-language model on a drone computer cut onboard energy from about 26 J to 15 J. None of these sources reports the Wi-Fi radio's share of a token stream, and total energy, server included, can move the other way: the same drone study puts a fully cloud request at about 150 J.",
+      "summary_zh": "在所读的实测中，把计算外送都降低了设备侧能耗，降幅取决于外送的内容。MacBook 取回 1,000 词回答耗 48.6 J，本机生成则耗 432 J。手机经 Wi-Fi 流式取回已存的键值缓存（KV cache）估计耗 4.8 J，本地计算耗 38.7 J。在无人机计算平台上切分一个小型视觉语言模型，机载能耗从约 26 J 降到 15 J。这些来源都没有单独给出 token 流中 Wi-Fi 射频的能耗；若计入服务器，总能耗可能反而上升：同一无人机研究中，完全由云端处理的请求约为 150 J。",
+      "metrics": [
+        {
+          "id": "request_energy_j",
+          "label_en": "Device energy per request",
+          "label_zh": "单次请求的设备能耗",
+          "unit": "J",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "request_energy_j",
+          "value": 4.8,
+          "value_text": "4.8 J",
+          "conditions_en": "KV cache streamed over Wi-Fi instead of computed; context loading only, no decoding; Redmi K80 Pro phone, Wi-Fi 7 network card, Qwen3-4B 4-bit, 8K tokens; AP on Gigabit Ethernet, cache fetched from a cloud store, 850 Mbps average; phone processor power estimated by subtracting idle power",
+          "conditions_zh": "经 Wi-Fi 流式取回 KV cache，代替本地计算；只计上下文加载，不含解码；Redmi K80 Pro 手机，Wi-Fi 7 网卡，Qwen3-4B 4 比特，8K token；AP 经千兆以太网上联，缓存取自云存储，平均 850 Mbps；手机处理器功耗由总功耗减去空闲功耗估计",
+          "evidence": "testbed",
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "request_energy_j",
+          "value": 38.7,
+          "value_text": "38.7 J",
+          "conditions_en": "Local prefill with sparse attention, the comparison for the streaming row; Redmi K80 Pro phone, Wi-Fi 7 network card, Qwen3-4B 4-bit, 8K tokens; phone processor power estimated by subtracting idle power",
+          "conditions_zh": "采用稀疏注意力的本地预填充，为流式取回一行的对照；Redmi K80 Pro 手机，Wi-Fi 7 网卡，Qwen3-4B 4 比特，8K token；手机处理器功耗由总功耗减去空闲功耗估计",
+          "evidence": "testbed",
+          "who": "Local prefill, measured by the SparKV authors",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231",
+          "baseline": true
+        },
+        {
+          "metric": "request_energy_j",
+          "value": 20.8,
+          "value_text": "20.8 J",
+          "conditions_en": "KV cache streamed over Wi-Fi instead of computed; context loading only, no decoding; Jetson AGX 64GB, Intel AX200 Wi-Fi, Llama-3.1-8B 4-bit, 24K tokens; AP on Gigabit Ethernet, cache fetched from a cloud store, 850 Mbps average",
+          "conditions_zh": "经 Wi-Fi 流式取回 KV cache，代替本地计算；只计上下文加载，不含解码；Jetson AGX 64GB，Intel AX200 Wi-Fi，Llama-3.1-8B 4 比特，24K token；AP 经千兆以太网上联，缓存取自云存储，平均 850 Mbps",
+          "evidence": "testbed",
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "request_energy_j",
+          "value": 583.6,
+          "value_text": "583.6 J",
+          "conditions_en": "Local prefill with sparse attention, the comparison for the streaming row; Jetson AGX 64GB, Intel AX200 Wi-Fi, Llama-3.1-8B 4-bit, 24K tokens",
+          "conditions_zh": "采用稀疏注意力的本地预填充，为流式取回一行的对照；Jetson AGX 64GB，Intel AX200 Wi-Fi，Llama-3.1-8B 4 比特，24K token",
+          "evidence": "testbed",
+          "who": "Local prefill, measured by the SparKV authors",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231",
+          "baseline": true
+        },
+        {
+          "metric": "request_energy_j",
+          "value": 15.18,
+          "value_text": "15.18 J mean on the client; 52.82 J when generated on the device",
+          "conditions_en": "Text of about 100 words fetched from a server with an RTX 4070 in the same city; MacBook Pro M2, mean over seven models of 1.5B-8B; server energy not counted; type of access link not found in the paper; energy read with the CodeCarbon software tool",
+          "conditions_zh": "从同城一台 RTX 4070 服务器取回约 100 词的文本；MacBook Pro M2，七个 1.5B-8B 模型的平均值；不计服务器能耗；论文中未找到接入链路类型；能耗由 CodeCarbon 软件工具读取",
+          "evidence": "testbed",
+          "who": "Nguyen et al. (CAIN 2025)",
+          "date": "2025-04",
+          "entry": null,
+          "url": "http://www.ivanomalavolta.com/files/papers/CAIN_2025.pdf"
+        },
+        {
+          "metric": "request_energy_j",
+          "value": 52.82,
+          "value_text": "52.82 J mean",
+          "conditions_en": "Same text length generated on the MacBook Pro M2 itself with Ollama; mean over seven models; energy read with the CodeCarbon software tool",
+          "conditions_zh": "同样长度的文本由 MacBook Pro M2 本机用 Ollama 生成；七个模型的平均值；能耗由 CodeCarbon 软件工具读取",
+          "evidence": "testbed",
+          "who": "On-device generation, measured by Nguyen et al.",
+          "date": "2025-04",
+          "entry": null,
+          "url": "http://www.ivanomalavolta.com/files/papers/CAIN_2025.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "request_energy_j",
+          "value": 48.56,
+          "value_text": "48.56 J mean on the client; 431.97 J when generated on the device",
+          "conditions_en": "Text of about 1,000 words fetched from a server with an RTX 4070 in the same city; MacBook Pro M2, mean over seven models of 1.5B-8B; server energy not counted; type of access link not found in the paper; energy read with the CodeCarbon software tool",
+          "conditions_zh": "从同城一台 RTX 4070 服务器取回约 1,000 词的文本；MacBook Pro M2，七个 1.5B-8B 模型的平均值；不计服务器能耗；论文中未找到接入链路类型；能耗由 CodeCarbon 软件工具读取",
+          "evidence": "testbed",
+          "who": "Nguyen et al. (CAIN 2025)",
+          "date": "2025-04",
+          "entry": null,
+          "url": "http://www.ivanomalavolta.com/files/papers/CAIN_2025.pdf"
+        },
+        {
+          "metric": "request_energy_j",
+          "value": 431.97,
+          "value_text": "431.97 J mean",
+          "conditions_en": "Same text length generated on the MacBook Pro M2 itself with Ollama; mean over seven models; energy read with the CodeCarbon software tool",
+          "conditions_zh": "同样长度的文本由 MacBook Pro M2 本机用 Ollama 生成；七个模型的平均值；能耗由 CodeCarbon 软件工具读取",
+          "evidence": "testbed",
+          "who": "On-device generation, measured by Nguyen et al.",
+          "date": "2025-04",
+          "entry": null,
+          "url": "http://www.ivanomalavolta.com/files/papers/CAIN_2025.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "request_energy_j",
+          "value": 15,
+          "value_text": "about 15 J onboard (42% less than fully onboard)",
+          "conditions_en": "Vision encoder and projection on an NVIDIA Jetson, language decoder on a server with an RTX A6000; SmolVLM-256M, inspection images; replayed network trace; about 130 J more is spent on the server",
+          "conditions_zh": "视觉编码器和投影层在 NVIDIA Jetson 上，语言解码器在 RTX A6000 服务器上；SmolVLM-256M，巡检图像；网络为回放轨迹；服务器另耗约 130 J",
+          "evidence": "emulated",
+          "who": "Azimi et al.",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-cloud-edge-split-vlm-drone-uav-profiling",
+          "url": "https://arxiv.org/abs/2609.25415"
+        },
+        {
+          "metric": "request_energy_j",
+          "value": 26,
+          "value_text": "about 26 J",
+          "conditions_en": "Whole SmolVLM-256M on the same Jetson, no network",
+          "conditions_zh": "SmolVLM-256M 全部在同一 Jetson 上运行，不经网络",
+          "evidence": "testbed",
+          "who": "Fully onboard run, measured by Azimi et al.",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-cloud-edge-split-vlm-drone-uav-profiling",
+          "url": "https://arxiv.org/abs/2609.25415",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Send the whole request",
+          "name_zh": "整个请求外送",
+          "idea_en": "The device uploads the prompt, waits, and receives text.",
+          "idea_zh": "设备上传提示词，等待并接收文本。",
+          "strength_en": "Very little compute on the device; on a MacBook, remote fetching used 3.5 to 8.9 times less client energy.",
+          "strength_zh": "设备几乎不做计算；在 MacBook 上，远程取回的客户端能耗低 3.5 至 8.9 倍。",
+          "limit_en": "The device stays awake for the whole answer, and client energy grew with execution time in that study.",
+          "limit_zh": "整个回答期间设备保持唤醒；该研究中客户端能耗随执行时间上升。",
+          "refs": [
+            {
+              "label": "Nguyen et al., CAIN 2025",
+              "entry": null,
+              "url": "http://www.ivanomalavolta.com/files/papers/CAIN_2025.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Fetch the KV cache instead of computing it",
+          "name_zh": "取回 KV cache 而不自行计算",
+          "idea_en": "For a context seen before, stream the stored cache over the wireless link and decode locally.",
+          "idea_zh": "对处理过的上下文，经无线链路流式取回已存缓存，在本地解码。",
+          "strength_en": "Replaces the energy-heavy prefill; the authors put a network interface at 2-3 W against 20-30 W for GPU work on a Jetson Orin NX.",
+          "strength_zh": "省去高能耗的预填充；作者称网络接口约 2-3 W，而 Jetson Orin NX 上 GPU 计算为 20-30 W。",
+          "limit_en": "Needs a stored cache and a fast link (850 Mbps average in the test); decoding energy stays on the device.",
+          "limit_zh": "需要已存缓存和高速链路（测试中平均 850 Mbps）；解码能耗仍由设备承担。",
+          "refs": [
+            {
+              "label": "SparKV, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2604.21231"
+            }
+          ]
+        },
+        {
+          "name_en": "Split the model",
+          "name_zh": "切分模型",
+          "idea_en": "Run the first layers or the vision encoder on the device and send features.",
+          "idea_zh": "设备运行前几层或视觉编码器，再发送特征。",
+          "strength_en": "Smaller upload than images: 376 kB against 821 kB in the drone study.",
+          "strength_zh": "上传量小于图像：无人机研究中为 376 kB 对 821 kB。",
+          "limit_en": "The onboard part still costs energy, and the suitable split depends on the model: the AVERY authors report 93.98% less on-device energy for a split after the first block of a segmentation backbone on a Jetson AGX Xavier, and the drone split saved 42%.",
+          "limit_zh": "机载部分仍耗能，合适的切分点因模型而异：AVERY 作者报告，在 Jetson AGX Xavier 上把分割骨干网络在第一个模块之后切分，设备侧能耗降低 93.98%；无人机研究的切分节省 42%。",
+          "refs": [
+            {
+              "label": "Azimi et al., 2026",
+              "entry": "2026-09-23_arxiv-cloud-edge-split-vlm-drone-uav-profiling",
+              "url": "https://arxiv.org/abs/2609.25415"
+            },
+            {
+              "label": "AVERY, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.18151"
+            }
+          ]
+        },
+        {
+          "name_en": "Tune the local frequencies and offload jointly",
+          "name_zh": "本地调频与卸载联合优化",
+          "idea_en": "Choose processor and memory frequency together with the offloading decision and bandwidth.",
+          "idea_zh": "把处理器频率、内存频率与卸载决策、带宽一起选择。",
+          "strength_en": "Up to 16.1% lower device energy than schemes that leave memory frequency out (simulation with measured device profiles).",
+          "strength_zh": "与不调内存频率的方案相比，设备能耗最多低 16.1%（基于实测设备数据的仿真）。",
+          "limit_en": "Vision, sequence and graph models with an all-or-nothing decision; the radio link is simulated.",
+          "limit_zh": "对象为视觉、序列和图模型，卸载决策为全有或全无；无线链路为仿真。",
+          "refs": [
+            {
+              "label": "Memory-aware offloading, 2026",
+              "entry": "2026-11-11_arxiv-memory-computing-offloading-joint-optimization-energy-efficient-dnn-inference-jetson",
+              "url": "https://arxiv.org/abs/2611.11106"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-03",
+          "event_en": "MELT measures energy per token of LLMs on phones, and suggests offloading to edge devices in the home.",
+          "event_zh": "MELT 测量手机上 LLM 的单 token 能耗，并提出可卸载到家中的边缘设备。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.12844"
+        },
+        {
+          "date": "2025-04",
+          "event_en": "A controlled experiment compares client energy for on-device and remote generation on a laptop.",
+          "event_zh": "一项受控实验在笔记本上比较本机生成与远程生成的客户端能耗。",
+          "entry": null,
+          "url": "http://www.ivanomalavolta.com/files/papers/CAIN_2025.pdf"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "SparKV reports energy for streaming a KV cache over Wi-Fi against local prefill on a phone, a laptop and Jetson boards.",
+          "event_zh": "SparKV 给出手机、笔记本和 Jetson 上经 Wi-Fi 取回 KV cache 与本地预填充的能耗对比。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "A study of two phones and a server adds the server side: per token, phones used on average about 3 times the energy of a batched server, but less than a server handling one request at a time.",
+          "event_zh": "一项针对两部手机和一台服务器的研究计入了服务器侧：按 token 计，手机能耗约为批处理服务器的 3 倍，但低于逐个处理请求的服务器。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.11940"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A drone study measures onboard energy for full, split and cloud vision-language inference.",
+          "event_zh": "一项无人机研究测量了视觉语言模型全机载、切分和云端三种方式的能耗。",
+          "entry": "2026-09-23_arxiv-cloud-edge-split-vlm-drone-uav-profiling",
+          "url": "https://arxiv.org/abs/2609.25415"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Memory frequency is added to the offloading decision (simulation).",
+          "event_zh": "内存频率被纳入卸载决策（仿真）。",
+          "entry": "2026-11-11_arxiv-memory-computing-offloading-joint-optimization-energy-efficient-dnn-inference-jetson",
+          "url": "https://arxiv.org/abs/2611.11106"
+        }
+      ],
+      "shipping_en": "No product was found that states how much battery it saves by offloading inference or that chooses where to run by measured energy. The open-source llama.cpp and Ollama run the same model locally or on a remote server; the choice is left to the user or application.",
+      "shipping_zh": "未找到说明外送推理可省多少电、或按实测能耗选择执行位置的产品。开源的 llama.cpp 和 Ollama 可在本机或远程服务器运行同一模型，由用户或应用自行选择。",
+      "shipping_refs": [
+        {
+          "label": "llama.cpp server README",
+          "entry": null,
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md"
+        },
+        {
+          "label": "Nguyen et al. (Ollama used for both cases)",
+          "entry": null,
+          "url": "http://www.ivanomalavolta.com/files/papers/CAIN_2025.pdf"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No phone measurement separates radio, screen and processor energy while an answer streams in over Wi-Fi.",
+          "zh": "没有手机实测在经 Wi-Fi 接收流式回答时分开给出射频、屏幕和处理器的能耗。"
+        },
+        {
+          "en": "The break-even answer length or link rate at which offloading stops saving device energy is not measured.",
+          "zh": "没有实测外送不再省电时对应的回答长度或链路速率。"
+        },
+        {
+          "en": "No source compares offloading to a home machine and to the cloud from the same phone.",
+          "zh": "没有来源用同一部手机比较外送到家庭主机与外送到云端的能耗。"
+        },
+        {
+          "en": "Energy under weak signal or a busy channel, where retransmissions keep the radio on, is not reported.",
+          "zh": "没有报告信号弱或信道繁忙、重传使射频持续工作时的能耗。"
+        }
+      ]
+    },
+    {
+      "id": "power-save-latency-cost",
+      "question_en": "What does Wi-Fi power save cost in delay and generation speed, and what does it cost to turn it off?",
+      "question_zh": "Wi-Fi 省电会带来多大时延和生成速度损失，关掉它又要付出什么代价？",
+      "summary_en": "Power save adds delay when the gap between packets is longer than the time a phone's radio stays awake. A community project with nine Android phones reports idle-link replies of up to 270 ms with dark screens and 8 to 11 ms with 20 small packets per second; keeping the radios awake raised a three-phone split of a 7B model from 1.01 to 1.42 tokens/s. A 2016 lab study saw one phone's 60 ms path grow to 130 ms when packets were 1 s apart. The project did not measure power, so what the keep-alive costs in battery is unknown.",
+      "summary_zh": "当包间隔超过手机射频保持唤醒的时间时，省电就会增加时延。一个使用九部安卓手机的社区项目报告：熄屏空闲链路的应答时延最长达 270 ms，每秒发 20 个小包后为 8 至 11 ms；保持射频唤醒使 7B 模型在三部手机上的切分推理从 1.01 提高到 1.42 token/s。2016 年的一项实验室研究中，包间隔为 1 秒时，某手机 60 ms 的路径时延增至 130 ms。该项目没有测量功耗，因此保活的耗电代价未知。",
+      "metrics": [
+        {
+          "id": "idle_rtt_ms",
+          "label_en": "Round-trip time on a quiet link",
+          "label_zh": "空闲链路往返时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "split_decode_tps",
+          "label_en": "Generation speed of a split model",
+          "label_zh": "切分模型的生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "idle_rtt_ms",
+          "value": 270,
+          "value_text": "30 to 270 ms median on some phones (upper end listed)",
+          "conditions_en": "Android phones with dark screens, idle link, one home router with two 5 GHz radios",
+          "conditions_zh": "安卓手机熄屏，链路空闲，一台带两个 5 GHz 射频的家用路由器",
+          "evidence": "testbed",
+          "who": "smartphone-llm-cluster (The Geek Freaks)",
+          "date": "2026-12-04",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster",
+          "baseline": true
+        },
+        {
+          "metric": "idle_rtt_ms",
+          "value": 11,
+          "value_text": "8 to 11 ms (upper end listed)",
+          "conditions_en": "Same phones and router, with a keep-alive of 20 small packets per second",
+          "conditions_zh": "同样的手机和路由器，每秒发送 20 个小保活包",
+          "evidence": "testbed",
+          "who": "smartphone-llm-cluster (The Geek Freaks)",
+          "date": "2026-12-04",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        },
+        {
+          "metric": "idle_rtt_ms",
+          "value": 130.03,
+          "value_text": "130.03 ms at the radio, on a path set to 60 ms",
+          "conditions_en": "Google Nexus 4 (Android 4.4.4), one probe per second, lab access point within 0.5 m",
+          "conditions_zh": "Google Nexus 4（Android 4.4.4），每秒一个探测包，实验室 AP 距离 0.5 m 以内",
+          "evidence": "testbed",
+          "who": "Li et al. (CoNEXT 2016)",
+          "date": "2016-12",
+          "entry": null,
+          "url": "https://lakmalrupasinghe.github.io/papers/CoNEXT16_WiFiMeasure.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "idle_rtt_ms",
+          "value": 62.32,
+          "value_text": "62.32 ms at the radio, on a path set to 60 ms",
+          "conditions_en": "Same Nexus 4 and path, one probe every 10 ms, so the radio does not fall asleep",
+          "conditions_zh": "同一 Nexus 4 和路径，每 10 ms 一个探测包，射频不会进入休眠",
+          "evidence": "testbed",
+          "who": "Li et al. (CoNEXT 2016)",
+          "date": "2016-12",
+          "entry": null,
+          "url": "https://lakmalrupasinghe.github.io/papers/CoNEXT16_WiFiMeasure.pdf"
+        },
+        {
+          "metric": "split_decode_tps",
+          "value": 1.01,
+          "value_text": "1.01 tokens/s",
+          "conditions_en": "Mistral 7B Q4_K_M split over three Android phones with llama.cpp RPC, one home router with two 5 GHz radios, CPU only, dark screens; figure from the authors' run notes; Wi-Fi power save active",
+          "conditions_zh": "Mistral 7B Q4_K_M 经 llama.cpp RPC 切分到三部安卓手机，一台带两个 5 GHz 射频的家用路由器，仅 CPU，熄屏；数据来自作者运行笔记；Wi-Fi 省电生效",
+          "evidence": "testbed",
+          "who": "smartphone-llm-cluster (The Geek Freaks)",
+          "date": "2026-12-04",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster",
+          "baseline": true
+        },
+        {
+          "metric": "split_decode_tps",
+          "value": 1.42,
+          "value_text": "1.42 tokens/s",
+          "conditions_en": "Mistral 7B Q4_K_M split over three Android phones with llama.cpp RPC, one home router with two 5 GHz radios, CPU only, dark screens; figure from the authors' run notes; radios kept awake by the keep-alive",
+          "conditions_zh": "Mistral 7B Q4_K_M 经 llama.cpp RPC 切分到三部安卓手机，一台带两个 5 GHz 射频的家用路由器，仅 CPU，熄屏；数据来自作者运行笔记；用保活包保持射频唤醒",
+          "evidence": "testbed",
+          "who": "smartphone-llm-cluster (The Geek Freaks)",
+          "date": "2026-12-04",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Keep-alive packets during generation",
+          "name_zh": "生成期间发送保活包",
+          "idea_en": "The controller sends small packets often enough that the radio never reaches its sleep timer.",
+          "idea_zh": "控制器以足够高的频率发送小包，使射频达不到休眠计时。",
+          "strength_en": "Works from an ordinary application without root; the nine-phone project turns it on only while a split model generates.",
+          "strength_zh": "普通应用即可实现，无需 root；九部手机项目只在切分模型生成时开启。",
+          "limit_en": "Adds airtime and keeps every radio awake; its power cost was not measured.",
+          "limit_zh": "占用空口时间并使所有射频保持唤醒；功耗代价未测。",
+          "refs": [
+            {
+              "label": "smartphone-llm-cluster, 2026",
+              "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+              "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+            },
+            {
+              "label": "Li et al., 2016",
+              "entry": null,
+              "url": "https://lakmalrupasinghe.github.io/papers/CoNEXT16_WiFiMeasure.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Low-latency lock in the phone system",
+          "name_zh": "手机系统的低时延锁",
+          "idea_en": "The application asks Android for low-latency mode, in which the system disables power save.",
+          "idea_zh": "应用向 Android 请求低时延模式，系统随之关闭省电。",
+          "strength_en": "A documented interface since Android 10; no extra packets.",
+          "strength_zh": "自 Android 10 起有公开接口，无需额外发包。",
+          "limit_en": "Active only while the application is in the foreground with the screen on, so it does not cover a phone serving others with a dark screen.",
+          "limit_zh": "仅在应用处于前台且亮屏时生效，因此不适用于熄屏为他人提供算力的手机。",
+          "refs": [
+            {
+              "label": "Android low-latency mode",
+              "entry": null,
+              "url": "https://source.android.com/docs/core/connect/wifi-low-latency?hl=en"
+            }
+          ]
+        },
+        {
+          "name_en": "Adaptive sleep timer",
+          "name_zh": "自适应休眠计时",
+          "idea_en": "The radio stays awake for a fixed time after the last packet and then sleeps until the next beacon with traffic.",
+          "idea_zh": "射频在最后一个包之后保持唤醒一段固定时间，然后休眠，直到有流量指示的信标。",
+          "strength_en": "No application change; packets closer together than the timer see little added delay.",
+          "strength_zh": "应用无需改动；间隔短于计时的包几乎不增加时延。",
+          "limit_en": "The timer differs by phone, about 40 ms to 400 ms in the 2016 test, so the same token rate can fall on either side of it.",
+          "limit_zh": "计时因手机而异，2016 年测试中约为 40 至 400 ms，同样的 token 速率可能落在其任一侧。",
+          "refs": [
+            {
+              "label": "Li et al., 2016",
+              "entry": null,
+              "url": "https://lakmalrupasinghe.github.io/papers/CoNEXT16_WiFiMeasure.pdf"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2010-06",
+          "event_en": "NAPman reports a phone radio at 1,120 mW awake and 72 mW in power save, and schedules at the access point to shorten wake time.",
+          "event_zh": "NAPman 给出手机射频唤醒时 1,120 mW、省电时 72 mW，并通过 AP 侧调度缩短唤醒时间。",
+          "entry": null,
+          "url": "https://microsoft.com/en-us/research/wp-content/uploads/2016/02/NAPman.pdf"
+        },
+        {
+          "date": "2016-12",
+          "event_en": "A lab study attributes inflated phone delay to power save and to sleep of the internal bus to the Wi-Fi chip.",
+          "event_zh": "一项实验室研究把手机时延偏大归因于省电模式和连接 Wi-Fi 芯片的内部总线休眠。",
+          "entry": null,
+          "url": "https://lakmalrupasinghe.github.io/papers/CoNEXT16_WiFiMeasure.pdf"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A nine-phone project publishes tokens per second with and without the radios kept awake.",
+          "event_zh": "九部手机项目公布了射频保持唤醒与否时的每秒 token 数。",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        }
+      ],
+      "shipping_en": "Android offers a low-latency Wi-Fi lock that turns power save off while the application is in front and the screen is on. The smartphone-llm-cluster software has a keep-alive rule that is on by default and active only while a split model generates. No LLM application with a documented power-save policy for a streamed answer was found.",
+      "shipping_zh": "Android 提供低时延 Wi-Fi 锁，在应用处于前台且亮屏时关闭省电。smartphone-llm-cluster 软件带有保活规则，默认开启，仅在切分模型生成时生效。未找到在文档中说明流式回答期间省电策略的 LLM 应用。",
+      "shipping_refs": [
+        {
+          "label": "Android low-latency mode",
+          "entry": null,
+          "url": "https://source.android.com/docs/core/connect/wifi-low-latency?hl=en"
+        },
+        {
+          "label": "smartphone-llm-cluster",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No power measurement of the keep-alive or low-latency mode during an LLM session.",
+          "zh": "没有在 LLM 会话中测量保活或低时延模式的功耗。"
+        },
+        {
+          "en": "The effect of power save on a stream from one provider to one phone, rather than on a split model, is not measured.",
+          "zh": "没有测量省电对单一提供方到单部手机的 token 流（而非切分模型）的影响。"
+        },
+        {
+          "en": "The per-phone timer figures come from phones of 2016 or earlier; no equivalent table for Wi-Fi 6 or Wi-Fi 7 phones was found.",
+          "zh": "各手机的计时数据来自 2016 年及更早的机型；未找到 Wi-Fi 6 或 Wi-Fi 7 手机的同类数据。"
+        },
+        {
+          "en": "The nine-phone result is one router, a few short runs and no independent repeat.",
+          "zh": "九部手机的结果只基于一台路由器和少量短时运行，且无独立复现。"
+        }
+      ]
+    },
+    {
+      "id": "wake-schedule-savings",
+      "question_en": "How much power can scheduled wake-up save, and has it been matched to inference sessions?",
+      "question_zh": "按时间表唤醒能省多少电，是否已与推理会话匹配？",
+      "summary_en": "Target wake time (TWT) lets the access point and a device agree on when the radio wakes. On ten ESP32-C6 boards with periodic sensor-like traffic, it lowered measured power from about 0.47 W to 0.24 W per board. A Galaxy S10 radio drew 365 mW while listening idle, and deep sleep is listed as 0 mW above the phone's baseline. No source read applies TWT to an LLM session, where the wait for the first token and the token spacing are not known in advance; the results below come from other traffic.",
+      "summary_zh": "目标唤醒时间（TWT）让 AP 与设备约定射频何时唤醒。在十块 ESP32-C6 开发板、周期性类传感器流量下，实测每块板功耗从约 0.47 W 降到 0.24 W。Galaxy S10 射频空闲侦听时为 365 mW，深度休眠相对手机基线计为 0 mW。所读来源都没有把 TWT 用于 LLM 会话，而这类会话的首 token 等待和 token 间隔事先未知；以下结果均来自其他流量。",
+      "metrics": [
+        {
+          "id": "station_power_w",
+          "label_en": "Average power per device",
+          "label_zh": "每台设备平均功耗",
+          "unit": "W",
+          "better": "lower"
+        },
+        {
+          "id": "radio_state_mw",
+          "label_en": "Radio power in a given state",
+          "label_zh": "射频在某状态下的功耗",
+          "unit": "mW",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "station_power_w",
+          "value": 0.24,
+          "value_text": "0.24 W per station (approximate); 3.454 W for ten boards and hub",
+          "conditions_en": "TWT on; ten ESP32-C6 boards and one Wi-Fi 6 access point, each board sending periodically in its own wake period; whole-board power by a meter on the USB hub, hub losses estimated",
+          "conditions_zh": "启用 TWT；十块 ESP32-C6 开发板与一台 Wi-Fi 6 AP，各板在各自的唤醒时段内周期发送；用功率计在 USB 集线器处测整板功耗，集线器损耗为估计值",
+          "evidence": "testbed",
+          "who": "TASPER (Busacca et al.)",
+          "date": "2025-09-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        },
+        {
+          "metric": "station_power_w",
+          "value": 0.47,
+          "value_text": "0.47 W per station (approximate); 6.343 W for ten boards and hub",
+          "conditions_en": "Same boards and traffic without TWT",
+          "conditions_zh": "同样的开发板和流量，不启用 TWT",
+          "evidence": "testbed",
+          "who": "No-TWT run, measured by the TASPER authors",
+          "date": "2025-09-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245",
+          "baseline": true
+        },
+        {
+          "metric": "radio_state_mw",
+          "value": 365,
+          "value_text": "365 mW above the phone baseline",
+          "conditions_en": "Samsung Galaxy S10, Wi-Fi 6 radio idle but listening; phone baseline of 377 mW subtracted",
+          "conditions_zh": "三星 Galaxy S10，Wi-Fi 6 射频空闲侦听；已减去手机基线 377 mW",
+          "evidence": "testbed",
+          "who": "Liu and Choi (SIGMETRICS 2023)",
+          "date": "2023-03",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "metric": "radio_state_mw",
+          "value": 1455,
+          "value_text": "1,455 mW above the phone baseline (the paper's text; its Table 4 lists 1,455 to 1,536 mW by setting)",
+          "conditions_en": "Samsung Galaxy S10 transmitting; the authors state it is constant over the tested bandwidths and rates; phone baseline of 377 mW subtracted",
+          "conditions_zh": "三星 Galaxy S10 发送状态；作者称在所测各带宽和速率下恒定；已减去手机基线 377 mW",
+          "evidence": "testbed",
+          "who": "Liu and Choi (SIGMETRICS 2023)",
+          "date": "2023-03",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "metric": "radio_state_mw",
+          "value": 1120,
+          "value_text": "1,120 mW",
+          "conditions_en": "HTC Tilt phone radio in always-awake mode; pre-Wi-Fi 6 hardware; figure stated in the paper's introduction, measurement method not described",
+          "conditions_zh": "HTC Tilt 手机射频始终唤醒模式；早于 Wi-Fi 6 的硬件；数值见论文引言，未说明测量方法",
+          "evidence": "vendor-claim",
+          "who": "NAPman (Rozner et al.)",
+          "date": "2010-06",
+          "entry": null,
+          "url": "https://microsoft.com/en-us/research/wp-content/uploads/2016/02/NAPman.pdf"
+        },
+        {
+          "metric": "radio_state_mw",
+          "value": 72,
+          "value_text": "72 mW",
+          "conditions_en": "Same HTC Tilt radio in sleep or power-save mode; figure stated in the paper's introduction, measurement method not described",
+          "conditions_zh": "同一 HTC Tilt 射频处于休眠或省电模式；数值见论文引言，未说明测量方法",
+          "evidence": "vendor-claim",
+          "who": "NAPman (Rozner et al.)",
+          "date": "2010-06",
+          "entry": null,
+          "url": "https://microsoft.com/en-us/research/wp-content/uploads/2016/02/NAPman.pdf"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Individual wake agreement (TWT)",
+          "name_zh": "单独约定唤醒时间（TWT）",
+          "idea_en": "Each device wakes only in its own periods and sleeps in between.",
+          "idea_zh": "每台设备只在自己的时段唤醒，其余时间休眠。",
+          "strength_en": "With eight clients in the SIGMETRICS study, the radio was active 13% of the time and asleep 75%.",
+          "strength_zh": "SIGMETRICS 研究中八个客户端时，射频活动时间占 13%，休眠占 75%。",
+          "limit_en": "Fits periodic traffic; a reply that arrives between periods waits for the next one.",
+          "limit_zh": "适合周期性流量；在两个时段之间到达的应答要等到下一个时段。",
+          "refs": [
+            {
+              "label": "Wi-Fi 6 measurement study, 2023",
+              "entry": null,
+              "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+            },
+            {
+              "label": "TASPER, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2509.26245"
+            }
+          ]
+        },
+        {
+          "name_en": "Schedules computed for deadline or freshness",
+          "name_zh": "按时限或新鲜度计算时间表",
+          "idea_en": "The access point chooses interval, offset and length for all devices from their energy and delay limits.",
+          "idea_zh": "AP 根据各设备的能耗和时延限制，统一选择间隔、偏移和时长。",
+          "strength_en": "Covers many devices at once; in simulation TASPER used up to 14.86% less energy than the closest compared scheduler.",
+          "strength_zh": "可同时覆盖多台设备；仿真中 TASPER 比最接近的对比调度器最多节能 14.86%。",
+          "limit_en": "Built for periodic status reports, whose timing is known; answer lengths and thinking pauses are not modelled.",
+          "limit_zh": "针对时刻已知的周期性状态上报，没有考虑回答长度和思考停顿。",
+          "refs": [
+            {
+              "label": "TASPER, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2509.26245"
+            },
+            {
+              "label": "Age-Optimal TWT, 2026",
+              "entry": "2026-08-26_arxiv-age-optimal-twt-wifi-status-updating",
+              "url": "https://arxiv.org/abs/2608.21596"
+            }
+          ]
+        },
+        {
+          "name_en": "Wake periods for throughput",
+          "name_zh": "以吞吐为目标的唤醒时段",
+          "idea_en": "Use TWT to separate busy clients in time instead of saving power.",
+          "idea_zh": "用 TWT 在时间上分开繁忙客户端，而不以省电为目标。",
+          "strength_en": "Shown on commercial Wi-Fi 6 clients; the authors report better performance than contention-based access.",
+          "strength_zh": "已在商用 Wi-Fi 6 客户端上验证；作者报告性能优于基于竞争的接入。",
+          "limit_en": "The abstract gives no energy result.",
+          "limit_zh": "摘要没有给出能耗结果。",
+          "refs": [
+            {
+              "label": "Deterministic TWT scheduling, 2025",
+              "entry": "2026-05-03_arxiv-twt-deterministic-scheduling-wifi6",
+              "url": "https://arxiv.org/abs/2505.00447"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2010-06",
+          "event_en": "NAPman reduces phone radio energy from the access point side without changing phones.",
+          "event_zh": "NAPman 不改动手机，仅从 AP 侧降低手机射频能耗。",
+          "entry": null,
+          "url": "https://microsoft.com/en-us/research/wp-content/uploads/2016/02/NAPman.pdf"
+        },
+        {
+          "date": "2023-03",
+          "event_en": "A measurement study gives radio power by state, including TWT sleep, for commercial Wi-Fi 6 devices.",
+          "event_zh": "一项测量研究给出商用 Wi-Fi 6 设备各状态（含 TWT 休眠）的射频功耗。",
+          "entry": null,
+          "url": "https://liux4189.github.io/files/sigmetric23_wifi6_cameraready.pdf"
+        },
+        {
+          "date": "2025-05",
+          "event_en": "An experiment on commercial clients uses TWT for deterministic scheduling.",
+          "event_zh": "一项实验在商用客户端上用 TWT 实现确定性调度。",
+          "entry": "2026-05-03_arxiv-twt-deterministic-scheduling-wifi6",
+          "url": "https://arxiv.org/abs/2505.00447"
+        },
+        {
+          "date": "2025-09",
+          "event_en": "TASPER measures power of ten TWT stations with a meter and finds the datasheet estimate 33% too low.",
+          "event_zh": "TASPER 用功率计测量十个 TWT 站点的功耗，发现按数据手册估算的值偏低 33%。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Age-Optimal TWT designs schedules for information freshness under energy limits (analysis and simulation).",
+          "event_zh": "Age-Optimal TWT 在能耗约束下按信息新鲜度设计时间表（分析与仿真）。",
+          "entry": "2026-08-26_arxiv-age-optimal-twt-wifi-status-updating",
+          "url": "https://arxiv.org/abs/2608.21596"
+        }
+      ],
+      "shipping_en": "TWT is available in commercial Wi-Fi 6 hardware, including the ESP32-C6 boards used in the TASPER test. No product or open-source release that sets wake times from the state of an inference session was found.",
+      "shipping_zh": "商用 Wi-Fi 6 硬件已支持 TWT，包括 TASPER 测试所用的 ESP32-C6 开发板。未找到根据推理会话状态设置唤醒时间的产品或开源软件。",
+      "shipping_refs": [
+        {
+          "label": "TASPER testbed, 2025",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.26245"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of TWT, or any wake schedule, with streamed tokens as the traffic.",
+          "zh": "没有以流式 token 为流量对 TWT 或任何唤醒时间表的实测。"
+        },
+        {
+          "en": "Letting the radio sleep during prefill, when nothing is sent to the device, has not been evaluated in the sources read.",
+          "zh": "所读来源没有评估在预填充阶段（无数据发往设备）让射频休眠的做法。"
+        },
+        {
+          "en": "No result shows how much grouping several tokens per wake period saves and how much delay the user notices.",
+          "zh": "没有结果给出每次唤醒合并发送多个 token 能省多少电、用户会感到多少时延。"
+        },
+        {
+          "en": "The whole-device TWT saving listed here is for small boards; for phones the sources read give radio power by state, and no phone or glasses battery-life result with TWT was found.",
+          "zh": "本页列出的整机 TWT 省电结果针对小型开发板；对手机，所读来源只给出射频各状态的功耗，未找到手机或眼镜启用 TWT 后的续航结果。"
+        }
+      ]
+    },
+    {
+      "id": "glasses-wearables-battery",
+      "question_en": "What does sending camera or sensor data off glasses cost, and how long does the battery last?",
+      "question_zh": "把摄像头或传感器数据从眼镜外送要耗多少电，电池能用多久？",
+      "summary_en": "On an ESP32-based glasses prototype, the camera costs more than the radio: about 0.6 W for continuous capture at 720p and one frame per second, and about 0.4 W more to stream it over Wi-Fi, for a computed battery life of 0.7 h on a 200 mAh cell. A Bluetooth Low Energy (BLE) load at the same 0.8 Mbps raised idle power by only 0.05 W. Meta states up to 8 h of use per charge for Ray-Ban Meta Gen 2 and up to 30 minutes of live streaming. No source read gives glasses energy per question answered by a remote model.",
+      "summary_zh": "在基于 ESP32 的眼镜原型上，摄像头比射频更耗电：720p、每秒一帧连续采集约增加 0.6 W，再经 Wi-Fi 流式外送约增加 0.4 W，按 200 mAh 电池计算续航为 0.7 小时。同为 0.8 Mbps 的低功耗蓝牙（BLE）负载只比空闲功耗高 0.05 W。Meta 称 Ray-Ban Meta 第二代单次充电可使用最长 8 小时，直播最长 30 分钟。所读来源都没有给出由远端模型回答一个问题时眼镜的能耗。",
+      "metrics": [
+        {
+          "id": "device_power_w",
+          "label_en": "Glasses prototype power",
+          "label_zh": "眼镜原型功耗",
+          "unit": "W",
+          "better": "lower"
+        },
+        {
+          "id": "battery_life_h",
+          "label_en": "Battery life",
+          "label_zh": "续航时间",
+          "unit": "h",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "device_power_w",
+          "value": 1.1,
+          "value_text": "1.1 W",
+          "conditions_en": "Camera at 720p, 1 frame/s, streamed over Wi-Fi at 0.8 Mbps; ESP32-S3 with OV5640 camera and nRF52840, power analyser; battery life computed for a 200 mAh cell",
+          "conditions_zh": "摄像头 720p、每秒 1 帧，经 Wi-Fi 以 0.8 Mbps 外送；ESP32-S3 配 OV5640 摄像头和 nRF52840，用功耗分析仪测量；续航按 200 mAh 电池计算",
+          "evidence": "testbed",
+          "who": "EventHOI power study (Zhang et al.)",
+          "date": "2026-11-06",
+          "entry": "2026-11-16_arxiv-eventhoi-event-driven-smartglasses-hoi-logging-ble-uplink",
+          "url": "https://arxiv.org/abs/2611.09089"
+        },
+        {
+          "metric": "device_power_w",
+          "value": 0.7,
+          "value_text": "0.7 W",
+          "conditions_en": "Camera at 720p, 1 frame/s, radio off; ESP32-S3 with OV5640 camera and nRF52840, power analyser; battery life computed for a 200 mAh cell",
+          "conditions_zh": "摄像头 720p、每秒 1 帧，射频关闭；ESP32-S3 配 OV5640 摄像头和 nRF52840，用功耗分析仪测量；续航按 200 mAh 电池计算",
+          "evidence": "testbed",
+          "who": "EventHOI power study (Zhang et al.)",
+          "date": "2026-11-06",
+          "entry": "2026-11-16_arxiv-eventhoi-event-driven-smartglasses-hoi-logging-ble-uplink",
+          "url": "https://arxiv.org/abs/2611.09089",
+          "baseline": true
+        },
+        {
+          "metric": "device_power_w",
+          "value": 0.15,
+          "value_text": "0.15 W",
+          "conditions_en": "BLE sending at 0.8 Mbps, camera off; ESP32-S3 with OV5640 camera and nRF52840, power analyser; battery life computed for a 200 mAh cell",
+          "conditions_zh": "BLE 以 0.8 Mbps 发送，摄像头关闭；ESP32-S3 配 OV5640 摄像头和 nRF52840，用功耗分析仪测量；续航按 200 mAh 电池计算",
+          "evidence": "testbed",
+          "who": "EventHOI power study (Zhang et al.)",
+          "date": "2026-11-06",
+          "entry": "2026-11-16_arxiv-eventhoi-event-driven-smartglasses-hoi-logging-ble-uplink",
+          "url": "https://arxiv.org/abs/2611.09089"
+        },
+        {
+          "metric": "device_power_w",
+          "value": 0.1,
+          "value_text": "0.1 W",
+          "conditions_en": "Idle, camera and radio off; ESP32-S3 with OV5640 camera and nRF52840, power analyser; battery life computed for a 200 mAh cell",
+          "conditions_zh": "空闲，摄像头和射频关闭；ESP32-S3 配 OV5640 摄像头和 nRF52840，用功耗分析仪测量；续航按 200 mAh 电池计算",
+          "evidence": "testbed",
+          "who": "EventHOI power study (Zhang et al.)",
+          "date": "2026-11-06",
+          "entry": "2026-11-16_arxiv-eventhoi-event-driven-smartglasses-hoi-logging-ble-uplink",
+          "url": "https://arxiv.org/abs/2611.09089",
+          "baseline": true
+        },
+        {
+          "metric": "battery_life_h",
+          "value": 0.7,
+          "value_text": "about 0.7 h (computed from measured power)",
+          "conditions_en": "Prototype streaming camera video over Wi-Fi; ESP32-S3 with OV5640 camera and nRF52840, power analyser; battery life computed for a 200 mAh cell",
+          "conditions_zh": "原型经 Wi-Fi 外送摄像头视频；ESP32-S3 配 OV5640 摄像头和 nRF52840，用功耗分析仪测量；续航按 200 mAh 电池计算",
+          "evidence": "testbed",
+          "who": "EventHOI power study (Zhang et al.)",
+          "date": "2026-11-06",
+          "entry": "2026-11-16_arxiv-eventhoi-event-driven-smartglasses-hoi-logging-ble-uplink",
+          "url": "https://arxiv.org/abs/2611.09089"
+        },
+        {
+          "metric": "battery_life_h",
+          "value": 8,
+          "value_text": "up to 8 hours per charge",
+          "conditions_en": "Ray-Ban Meta Gen 2, vendor figure for \"use per charge\", usage pattern not stated; page read on 30 December 2026",
+          "conditions_zh": "Ray-Ban Meta 第二代，厂商给出的单次充电使用时间，未说明使用方式；页面读取日期 2026 年 12 月 30 日",
+          "evidence": "vendor-claim",
+          "who": "Meta",
+          "date": "2026-12-30",
+          "entry": null,
+          "url": "https://www.meta.com/legal/ray-ban-meta/disclosures/"
+        },
+        {
+          "metric": "battery_life_h",
+          "value": 0.5,
+          "value_text": "up to 30 minutes of live streaming",
+          "conditions_en": "Ray-Ban Meta live streaming at 720p, 30 frames/s, 25 °C; the page does not say whether battery, heat or software sets the limit",
+          "conditions_zh": "Ray-Ban Meta 直播，720p、每秒 30 帧、25 °C；页面未说明限制来自电池、发热还是软件",
+          "evidence": "vendor-claim",
+          "who": "Meta",
+          "date": "2026-12-30",
+          "entry": null,
+          "url": "https://www.meta.com/legal/ray-ban-meta/disclosures/"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Trigger the camera and send less",
+          "name_zh": "按需触发摄像头并减少发送",
+          "idea_en": "A low-power event camera and motion sensor decide when to capture, and the video is compressed around hands and objects.",
+          "idea_zh": "由低功耗事件相机和运动传感器决定何时采集，并围绕手和物体压缩视频。",
+          "strength_en": "Upload fits BLE at under 130 kbps; always-on power during idle periods fell 5.8 and 10.4 times against two baselines.",
+          "strength_zh": "上传低于 130 kbps，可用 BLE 承载；空闲时段的常开功耗比两种基线低 5.8 倍和 10.4 倍。",
+          "limit_en": "Built for logging hand-object actions; the savings exclude the idle power of the Raspberry Pi used as host.",
+          "limit_zh": "面向手物交互记录；节省量不含作为主机的 Raspberry Pi 的空闲功耗。",
+          "refs": [
+            {
+              "label": "EventHOI, 2026",
+              "entry": "2026-11-16_arxiv-eventhoi-event-driven-smartglasses-hoi-logging-ble-uplink",
+              "url": "https://arxiv.org/abs/2611.09089"
+            }
+          ]
+        },
+        {
+          "name_en": "Choose per function what runs on the glasses",
+          "name_zh": "按功能决定在眼镜上运行什么",
+          "idea_en": "Compute on the glasses only when it saves more radio power than it costs.",
+          "idea_zh": "只有当省下的射频功耗大于计算功耗时才在眼镜上计算。",
+          "strength_en": "In a system model of Aria2-type glasses, hand tracking on the device cuts power by 14%.",
+          "strength_zh": "在 Aria2 类眼镜的系统模型中，本机手部跟踪使功耗降低 14%。",
+          "limit_en": "Not always a gain: speech recognition on the device raises power by 7% in the same model, because audio is cheap to send.",
+          "limit_zh": "并非总有收益：同一模型中本机语音识别使功耗增加 7%，因为音频外送代价很小。",
+          "refs": [
+            {
+              "label": "Lee et al., 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2512.16045"
+            }
+          ]
+        },
+        {
+          "name_en": "Send through a nearby companion",
+          "name_zh": "经附近的伴随设备转发",
+          "idea_en": "Use BLE to a phone for low rates and keep Wi-Fi for bursts.",
+          "idea_zh": "低速率经 BLE 发到手机，Wi-Fi 只用于突发传输。",
+          "strength_en": "The Aria2 model suggests this can save power below about 1 Mbps.",
+          "strength_zh": "Aria2 模型认为在约 1 Mbps 以下这样可以省电。",
+          "limit_en": "BLE from glasses to an iPhone was as slow as 0.3 Mbps as measured by the EventHOI authors, and the phone pays for the onward hop.",
+          "limit_zh": "EventHOI 作者实测眼镜到 iPhone 的 BLE 速率可低至 0.3 Mbps，且后续一跳的能耗由手机承担。",
+          "refs": [
+            {
+              "label": "Lee et al., 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2512.16045"
+            },
+            {
+              "label": "EventHOI, 2026",
+              "entry": "2026-11-16_arxiv-eventhoi-event-driven-smartglasses-hoi-logging-ble-uplink",
+              "url": "https://arxiv.org/abs/2611.09089"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-12",
+          "event_en": "A full-system power model of Aria2-type glasses shows no single part dominating and sets a target of about 200 mW for all-day use.",
+          "event_zh": "Aria2 类眼镜的整机功耗模型显示没有单一部件占主导，并给出全天使用约 200 mW 的目标。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2512.16045"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "EventHOI measures camera, Wi-Fi and BLE power on a prototype and fits its video upload into BLE.",
+          "event_zh": "EventHOI 在原型上测量摄像头、Wi-Fi 和 BLE 功耗，并把视频上传压缩到 BLE 可承载的速率。",
+          "entry": "2026-11-16_arxiv-eventhoi-event-driven-smartglasses-hoi-logging-ble-uplink",
+          "url": "https://arxiv.org/abs/2611.09089"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Meta's product page lists 4 h (Gen 1) and 8 h (Gen 2) per charge, and 30 minutes of live streaming (as read on this date).",
+          "event_zh": "Meta 产品页列出单次充电 4 小时（第一代）和 8 小时（第二代），直播 30 分钟（按当日读取内容）。",
+          "entry": null,
+          "url": "https://www.meta.com/legal/ray-ban-meta/disclosures/"
+        }
+      ],
+      "shipping_en": "Ray-Ban Meta glasses are on sale with a stated battery life of up to 8 h (Gen 2) and up to 30 minutes of live streaming. Aria Gen 2 research glasses are specified at 6 to 8 h of continuous recording and have Wi-Fi 6E and Bluetooth 5.3. Neither page gives power while an AI assistant is answering.",
+      "shipping_zh": "Ray-Ban Meta 眼镜在售，标称续航最长 8 小时（第二代），直播最长 30 分钟。Aria Gen 2 研究用眼镜标称可连续记录 6 至 8 小时，支持 Wi-Fi 6E 和蓝牙 5.3。两者页面都没有给出 AI 助手回答时的功耗。",
+      "shipping_refs": [
+        {
+          "label": "Ray-Ban Meta disclosures",
+          "entry": null,
+          "url": "https://www.meta.com/legal/ray-ban-meta/disclosures/"
+        },
+        {
+          "label": "Aria Gen 2 hardware specifications",
+          "entry": null,
+          "url": "https://facebookresearch.github.io/projectaria_tools/gen2/technical-specs/device/hardware"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No joules-per-question figure for commercial glasses using a phone, home machine or cloud model.",
+          "zh": "没有商用眼镜借助手机、家庭主机或云端模型时每个问题耗能多少焦耳的数据。"
+        },
+        {
+          "en": "The Wi-Fi and BLE rows use different chips, so they do not isolate the radio technology.",
+          "zh": "Wi-Fi 与 BLE 两行使用不同芯片，不能单独反映无线技术的差别。"
+        },
+        {
+          "en": "The energy of short Wi-Fi bursts against a continuous stream for the same images is not reported.",
+          "zh": "没有报告同样图像用短时 Wi-Fi 突发与连续流传输的能耗对比。"
+        },
+        {
+          "en": "The companion phone's own battery cost for relaying and computing is not measured.",
+          "zh": "没有测量伴随手机转发和计算自身的耗电。"
+        }
+      ]
+    },
+    {
+      "id": "energy-per-token-shared",
+      "question_en": "What does each token cost the devices that compute it, alone or as a group?",
+      "question_zh": "承担计算的设备，单独或成组工作时每个 token 要耗多少能量？",
+      "summary_en": "Reported per-token costs include 0.63 J (Jetson) and 1.28 J (Raspberry Pi 5) for a small drafting model, computed from measured speed and power, and about 0.76 J for a 3B model running alone on a Galaxy S23; the workloads differ, so these are not a ranking. Sharing can lower total energy when it removes storage reloads: prima.cpp reports 57-90% less energy per 1,000 tokens over four home devices than single-device llama.cpp. Its authors also find a cloud GPU about 28% lower than the home group before cooling is counted.",
+      "summary_zh": "已报告的单 token 能耗包括：小型起草模型在 Jetson 上 0.63 J、在 Raspberry Pi 5 上 1.28 J（由实测速度和功率计算），以及 Galaxy S23 单独运行 3B 模型的约 0.76 J；各项工作负载不同，不构成排名。当多机共享能避免反复从存储重载时，总能耗可以下降：prima.cpp 报告四台家庭设备每 1,000 token 的能耗比单机 llama.cpp 低 57-90%。其作者还发现，不计制冷时云端 GPU 比家庭设备组约低 28%。",
+      "metrics": [
+        {
+          "id": "energy_per_token_j",
+          "label_en": "Device energy per token",
+          "label_zh": "单 token 设备能耗",
+          "unit": "J/token",
+          "better": "lower"
+        },
+        {
+          "id": "energy_cut_pct",
+          "label_en": "Energy saved against the stated comparison",
+          "label_zh": "相对所述对照节省的能量",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "energy_per_token_j",
+          "value": 0.63,
+          "value_text": "0.63 J per verified token",
+          "conditions_en": "Llama-3.2-1B-Instruct Q4_K_M drafting on a Jetson AGX Orin for Llama-3.1-70B in the cloud, five tokens per round; computed from measured drafting speed and power, with no real link; drafting only: the server that checks the drafts is not counted",
+          "conditions_zh": "Jetson AGX Orin 上用 Llama-3.2-1B-Instruct Q4_K_M 为云端 Llama-3.1-70B 起草，每轮五个 token；由实测起草速度和功率计算得出，无真实链路；只计起草能耗，不含负责校验的服务器",
+          "evidence": "simulated",
+          "who": "ConfigSpec (Li et al.)",
+          "date": "2026-04-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.09722"
+        },
+        {
+          "metric": "energy_per_token_j",
+          "value": 1.28,
+          "value_text": "1.28 J per verified token",
+          "conditions_en": "Same draft model (Llama-3.2-1B-Instruct Q4_K_M), target and five-token rounds on a Raspberry Pi 5; computed from measured drafting speed and power, with no real link; drafting only: the server that checks the drafts is not counted",
+          "conditions_zh": "同一起草模型（Llama-3.2-1B-Instruct Q4_K_M）、目标模型和每轮五个 token，在 Raspberry Pi 5 上；由实测起草速度和功率计算得出，无真实链路；只计起草能耗，不含负责校验的服务器",
+          "evidence": "simulated",
+          "who": "ConfigSpec (Li et al.)",
+          "date": "2026-04-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.09722"
+        },
+        {
+          "metric": "energy_per_token_j",
+          "value": 0.756,
+          "value_text": "0.21 mWh per token (derived: about 0.76 J)",
+          "conditions_en": "Zephyr-3B 4-bit running entirely on a Galaxy S23 with MLC; no network; a local reference",
+          "conditions_zh": "Zephyr-3B 4 比特完全在 Galaxy S23 上用 MLC 运行；不经网络；作为本地参考",
+          "evidence": "testbed",
+          "who": "MELT (Laskaridis et al.)",
+          "date": "2024-03-19",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.12844",
+          "baseline": true
+        },
+        {
+          "metric": "energy_cut_pct",
+          "value": 57,
+          "value_text": "57-90% less total energy per 1,000 tokens (lower end listed)",
+          "conditions_en": "prima.cpp over a Mac M1 Pro, a Mac M3 Pro, a laptop with an RTX 4090 and an Honor Pad, against llama.cpp on one device; software power readings; range over the single devices compared",
+          "conditions_zh": "prima.cpp 运行于 Mac M1 Pro、Mac M3 Pro、RTX 4090 笔记本和 Honor Pad，对照为单机 llama.cpp；软件读取功耗；范围对应不同的单机对照",
+          "evidence": "testbed",
+          "who": "prima.cpp (Li et al.)",
+          "date": "2026-07-04",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "metric": "energy_cut_pct",
+          "value": 7.1,
+          "value_text": "7.1% less energy than without early stopping",
+          "conditions_en": "HATO: the device stops drafting when the model is uncertain; Qwen2.5-0.5B drafts for Qwen2.5-7B, GSM8K; real model runs, but device and radio cost from formulas",
+          "conditions_zh": "HATO：模型不确定时设备停止起草；Qwen2.5-0.5B 为 Qwen2.5-7B 起草，GSM8K；模型真实运行，但设备与无线开销由公式计算",
+          "evidence": "simulated",
+          "who": "HATO (Tang et al.)",
+          "date": "2026-12-21",
+          "entry": "2026-12-23_arxiv-hato-device-edge-token-offloading-sd",
+          "url": "https://arxiv.org/abs/2612.34111"
+        },
+        {
+          "metric": "energy_cut_pct",
+          "value": 16.1,
+          "value_text": "up to 16.1% less device energy",
+          "conditions_en": "Memory frequency chosen together with processor frequency, bandwidth and offloading, against schemes without memory tuning; vision, sequence and graph models profiled on Jetson TX1, Orin Nano and Orin NX; simulated uplink",
+          "conditions_zh": "内存频率与处理器频率、带宽和卸载联合选择，对照为不调内存频率的方案；视觉、序列和图模型在 Jetson TX1、Orin Nano、Orin NX 上实测剖析；上行链路为仿真",
+          "evidence": "simulated",
+          "who": "Han et al.",
+          "date": "2026-11-08",
+          "entry": "2026-11-11_arxiv-memory-computing-offloading-joint-optimization-energy-efficient-dnn-inference-jetson",
+          "url": "https://arxiv.org/abs/2611.11106"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Draft on the device, check on a server",
+          "name_zh": "设备起草，服务器校验",
+          "idea_en": "A small model proposes a few tokens and a larger remote model accepts or corrects them.",
+          "idea_zh": "小模型提出若干 token，由远端大模型接受或纠正。",
+          "strength_en": "Local cost is that of a small model; in ConfigSpec, two-token drafts gave the lowest device energy.",
+          "strength_zh": "本地只承担小模型的开销；ConfigSpec 中每次起草两个 token 时设备能耗最低。",
+          "limit_en": "That setting gives up speed (up to 40% of goodput), and every round needs a reply over the link; radio energy is not in the ConfigSpec figure.",
+          "limit_zh": "该设置牺牲速度（有效吞吐最多下降 40%），且每轮都要等链路应答；ConfigSpec 的数据不含射频能耗。",
+          "refs": [
+            {
+              "label": "ConfigSpec, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2604.09722"
+            },
+            {
+              "label": "HATO, 2026",
+              "entry": "2026-12-23_arxiv-hato-device-edge-token-offloading-sd",
+              "url": "https://arxiv.org/abs/2612.34111"
+            }
+          ]
+        },
+        {
+          "name_en": "Pool memory across home devices",
+          "name_zh": "汇集家庭设备的内存",
+          "idea_en": "Split a large model by layers so that no device has to reload weights from storage.",
+          "idea_zh": "按层切分大模型，使任何设备都不必从存储重载权重。",
+          "strength_en": "Shorter runs mean less waiting energy; the helpers used 14% of the total in the prima.cpp test.",
+          "strength_zh": "运行时间缩短，等待能耗随之减少；prima.cpp 测试中辅助设备只占总能耗的 14%。",
+          "limit_en": "The gain comes from a model that does not fit one device; a model that fits was not the case tested for energy.",
+          "limit_zh": "收益来自单机装不下的模型；能耗测试没有覆盖单机装得下的情况。",
+          "refs": [
+            {
+              "label": "prima.cpp, 2025 (v3 2026)",
+              "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+              "url": "https://arxiv.org/abs/2504.08791"
+            }
+          ]
+        },
+        {
+          "name_en": "Lower the clock to what the user needs",
+          "name_zh": "按用户所需降低频率",
+          "idea_en": "Run the NPU and memory just fast enough for the user's quality-of-experience target, instead of at the maximum.",
+          "idea_zh": "让 NPU 和内存的频率只需满足用户的体验质量目标，而不是跑在最大频率。",
+          "strength_en": "EnerInfer reports up to 65% better energy efficiency on phones without violating its quality-of-experience target (authors' figure).",
+          "strength_zh": "EnerInfer 报告手机能效最多提高 65%，且不违反其体验质量目标（作者数据）。",
+          "limit_en": "Shown for on-device inference; a provider serving others over a link was not tested.",
+          "limit_zh": "仅在端侧推理上验证，未测试经链路为他人服务的提供方。",
+          "refs": [
+            {
+              "label": "EnerInfer, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2606.23001"
+            }
+          ]
+        },
+        {
+          "name_en": "Pass text rather than state between agents",
+          "name_zh": "智能体之间传文本而非状态",
+          "idea_en": "Count inference, tools and transport together when placing agents.",
+          "idea_zh": "放置智能体时把推理、工具和传输能耗一起计算。",
+          "strength_en": "In the agentic-eCAL model, sending a 2,700-token hand-off costs under 0.25% of workflow energy.",
+          "strength_zh": "在 agentic-eCAL 模型中，传输 2,700 token 的交接内容只占工作流能耗的不到 0.25%。",
+          "limit_en": "Server GPUs and modelled 5G or wired links; each hand-off still triggers new prefill, and no Wi-Fi device was measured.",
+          "limit_zh": "基于服务器 GPU 和建模的 5G 或有线链路；每次交接仍会引发新的预填充，且未实测 Wi-Fi 设备。",
+          "refs": [
+            {
+              "label": "Agentic-eCAL, 2026",
+              "entry": "2026-09-17_arxiv-agentic-ecal-where-agents-live",
+              "url": "https://arxiv.org/abs/2609.18283"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-03",
+          "event_en": "MELT publishes per-token energy for phones and Jetson boards.",
+          "event_zh": "MELT 公布手机和 Jetson 的单 token 能耗。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.12844"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "ConfigSpec computes, from device profiles, the energy per verified token for device-server drafting.",
+          "event_zh": "ConfigSpec 根据设备剖析数据计算端云协作起草时每个被接受 token 的设备能耗。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.09722"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "EnerInfer lowers NPU and memory frequencies on phones while keeping a quality-of-experience target.",
+          "event_zh": "EnerInfer 在保持体验质量目标的前提下降低手机 NPU 和内存频率。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.23001"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "The current prima.cpp version includes an energy comparison of one device, a home group and a cloud GPU.",
+          "event_zh": "prima.cpp 现行版本包含单机、家庭设备组和云端 GPU 的能耗对比。",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "HATO adds a long-term device energy budget to drafting decisions (modelled link).",
+          "event_zh": "HATO 在起草决策中加入设备长期能耗预算（链路为模型）。",
+          "entry": "2026-12-23_arxiv-hato-device-edge-token-offloading-sd",
+          "url": "https://arxiv.org/abs/2612.34111"
+        }
+      ],
+      "shipping_en": "prima.cpp and llama.cpp are open source and can split a model over several devices; the papers and pages read describe no setting that limits energy per device. No product that shares inference among home devices by battery level was found.",
+      "shipping_zh": "prima.cpp 和 llama.cpp 均为开源，可把模型切分到多台设备；所读论文和页面没有提到限制单机能耗的设置。未找到按电量在家庭设备间分担推理的产品。",
+      "shipping_refs": [
+        {
+          "label": "prima.cpp, 2025 (v3 2026)",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "label": "smartphone-llm-cluster (llama.cpp RPC)",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No study measures radio and compute energy separately on each device of a group connected over Wi-Fi.",
+          "zh": "没有研究在经 Wi-Fi 互连的设备组中分别测量每台设备的射频与计算能耗。"
+        },
+        {
+          "en": "The nine-phone Wi-Fi cluster states that its power draw was not measured.",
+          "zh": "九部手机的 Wi-Fi 集群说明其功耗未测。"
+        },
+        {
+          "en": "Battery wear and heat for a phone that serves other devices over long periods are not reported.",
+          "zh": "没有报告手机长时间为其他设备服务时的电池损耗和发热。"
+        },
+        {
+          "en": "ConfigSpec counts only drafting energy; idle and radio energy while waiting for the server are left out.",
+          "zh": "ConfigSpec 只计起草能耗，不含等待服务器期间的空闲和射频能耗。"
+        }
+      ]
+    }
+  ]
+}

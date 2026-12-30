@@ -9,7 +9,7 @@ title_zh: "SpaceX 确认曾对乌克兰的 Starlink 限速，Starlink 与 Starsh
 url: "https://news.ycombinator.com/item?id=50227611"
 source_quality: full
 topics: [Starlink, Starshield, terminal throughput throttling, remote service policy, UAV data link, terms of service enforcement]
-topic_primary: leo-constellations
+topic_primary: starlink
 topics_secondary: []
 novelty_score: 2
 ---

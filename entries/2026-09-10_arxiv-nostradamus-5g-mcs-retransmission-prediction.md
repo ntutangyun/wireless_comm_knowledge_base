@@ -9,7 +9,7 @@ title_zh: "NOSTRAdAMUS：通过预测重传改进 5G AI-RAN 的 MCS 选择"
 url: "https://arxiv.org/abs/2609.09324"
 source_quality: full
 topics: [MCS, HARQ, link-adaptation, OLLA, SALAD, X5G-testbed, AI-RAN, gradient-boosting, gNB, dApp]
-topic_primary: 5g-nr
+topic_primary: cellular-ai
 topics_secondary: [cellular-ai]
 novelty_score: 3
 ---

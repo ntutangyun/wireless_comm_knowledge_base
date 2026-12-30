@@ -1,0 +1,1926 @@
+{
+  "schema_version": 1,
+  "topic": "sat-ai",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the 64 knowledge-base entries filed under this topic (technical points and assessments; most as recorded in the entry, not re-read at the source), a selection of related satellite and cellular entries, and about 25 outside sources (arXiv papers, NASA and ESA pages, operator pages, conference pages). Several outside papers were read as abstracts or in part. Blind spots: company demonstrations rarely publish measurements; ESA's report on the OPS-SAT onboard anomaly detector could not be opened; Chinese-language papers were not searched systematically. About a dozen entries on satellite cybersecurity, signal authentication and testbeds are filed here but fit none of the questions below.",
+  "coverage_zh": "已读：本主题下的 64 篇知识库条目（技术要点与评述；多数以条目记录为准，未回到原文重读）、部分相关的卫星与蜂窝条目，以及约 25 个外部来源（arXiv 论文、NASA 与 ESA 页面、运营方页面、会议页面）。部分外部论文只读了摘要或部分章节。盲区：企业演示很少公布测量数据；ESA 关于 OPS-SAT 星上异常检测的报告无法打开；未系统检索中文论文。约十余篇关于卫星网络安全、信号认证和测试平台的条目归在本主题下，但不属于下列任何问题。",
+  "threads": [
+    {
+      "id": "inference-in-orbit",
+      "question_en": "What AI inference has actually run on a satellite, and what limits it?",
+      "question_zh": "哪些 AI 推理真正在卫星上运行过，受什么限制？",
+      "summary_en": "Onboard inference has moved from small image classifiers to vision-language models (VLMs) of a few billion parameters. Published timings are still thin: a tile encoder took 0.110 s on a CubeSat, while the 26.6 s cycle of the NAVI-Orbital VLM was measured on an engineering model on the ground, not in flight. On the BUPT satellites, heat was the limit seen in practice: one accelerator ran about 9 hours, two ran about 40 minutes, and sustained VLM inference reached the shutdown temperature in 48 s.",
+      "summary_zh": "星上推理已从小型图像分类器发展到数十亿参数的视觉语言模型（VLM）。公开的耗时数据仍很少：某立方星上切片编码器耗时 0.110 秒；NAVI-Orbital 的 VLM 单次循环 26.6 秒则是在地面工程样机上测得，并非在轨数据。在北邮卫星上，实际遇到的限制是散热：单个加速器可运行约 9 小时，两个只有约 40 分钟，持续 VLM 推理 48 秒就触及关机温度。",
+      "metrics": [
+        {
+          "id": "inference_s",
+          "label_en": "Time per inference",
+          "label_zh": "单次推理时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "sustained_min",
+          "label_en": "Continuous compute before the thermal limit",
+          "label_zh": "到达温度上限前的连续计算时间",
+          "unit": "min",
+          "better": "higher"
+        },
+        {
+          "id": "compression_x",
+          "label_en": "Onboard data reduction",
+          "label_zh": "星上数据压缩倍数",
+          "unit": "x",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "inference_s",
+          "value": 0.11,
+          "value_text": "0.110 s encoding time",
+          "conditions_en": "RaVAEn encoder aboard the ION SCV004 satellite (x86 CPU and Myriad X vision processor; the abstract does not say which of the two the figure is for); Sentinel-2 image tiles covering a 4.8 x 4.8 km area",
+          "conditions_zh": "RaVAEn 编码器，运行于 ION SCV004 卫星（x86 CPU 与 Myriad X 视觉处理器，摘要未说明该数值对应哪一个）；Sentinel-2 图像切片，覆盖 4.8 × 4.8 km",
+          "evidence": "field",
+          "who": "RaVAEn on ION SCV004",
+          "date": "2023-07-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2307.08700"
+        },
+        {
+          "metric": "inference_s",
+          "value": 26.6,
+          "value_text": "26.6 s average VLM cycle, five images",
+          "conditions_en": "NAVI-Orbital, Gemma 3 4B with 4-bit quantisation, GPU acceleration; engineering model of the flight computer on the ground (integrated on Jetson Orin development kits); the software later flew on YAM-9",
+          "conditions_zh": "NAVI-Orbital，Gemma 3 4B，4 比特量化，启用 GPU 加速；在地面的飞行计算机工程样机上测得（基于 Jetson Orin 开发套件集成）；该软件后随 YAM-9 上天",
+          "evidence": "testbed",
+          "who": "NAVI-Orbital (JPL and Loft Orbital)",
+          "date": "2026-06-05",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.18271"
+        },
+        {
+          "metric": "inference_s",
+          "value": 2,
+          "value_text": "below 2 s end to end (upper bound listed)",
+          "conditions_en": "Quantised Gemma-3n on a Jetson Orin-based payload processor, about 15 W; images acquired in orbit; the abstract gives no test method and does not say where the timing was taken",
+          "conditions_zh": "量化后的 Gemma-3n，基于 Jetson Orin 的载荷处理器，约 15 W；图像为在轨获取；摘要未说明测试方法和计时地点",
+          "evidence": "vendor-claim",
+          "who": "ImageSat International",
+          "date": "2026-08-25",
+          "entry": null,
+          "url": "https://digitalcommons.usu.edu/smallsat/2026/all2026/63"
+        },
+        {
+          "metric": "inference_s",
+          "value": 0.325,
+          "value_text": "325 ms at 1.8 W",
+          "conditions_en": "CloudScout cloud detector on a Myriad 2 evaluation board on the ground; hyperspectral images emulated from Sentinel-2",
+          "conditions_zh": "CloudScout 云检测网络，地面 Myriad 2 评估板；高光谱图像由 Sentinel-2 数据模拟",
+          "evidence": "testbed",
+          "who": "CloudScout (Giuffrida et al.)",
+          "date": "2020-07",
+          "entry": null,
+          "url": "https://www.mdpi.com/2072-4292/12/14/2205"
+        },
+        {
+          "metric": "sustained_min",
+          "value": 540,
+          "value_text": "540 min to reach 30 °C, the operational limit for surface temperature",
+          "conditions_en": "BUPT-1, about 490 km orbit, one Atlas 200 DK accelerator running at its full computing level",
+          "conditions_zh": "BUPT-1，约 490 km 轨道，单个 Atlas 200 DK 加速器以最高计算档位运行",
+          "evidence": "field",
+          "who": "BUPT-1 measurement study",
+          "date": "2024-01-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.03435"
+        },
+        {
+          "metric": "sustained_min",
+          "value": 40,
+          "value_text": "about 40 min to reach the 30 °C operational limit",
+          "conditions_en": "BUPT-1, two Atlas 200 DK accelerators running at once",
+          "conditions_zh": "BUPT-1，两个 Atlas 200 DK 加速器同时运行",
+          "evidence": "field",
+          "who": "BUPT-1 measurement study",
+          "date": "2024-01-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.03435"
+        },
+        {
+          "metric": "sustained_min",
+          "value": 0.8,
+          "value_text": "48 s from 45 °C to the 55 °C shutdown threshold (0.8 min)",
+          "conditions_en": "Sustained Qwen3-VL-2B inference on the off-the-shelf payloads used on BUPT-1 and BUPT-2; the paper does not state whether this heating run was in orbit",
+          "conditions_zh": "持续 Qwen3-VL-2B 推理，BUPT-1 与 BUPT-2 所用商用现货载荷；论文未说明该升温测试是否在轨进行",
+          "evidence": "testbed",
+          "who": "Li, Zhang, Xu et al. (BUPT)",
+          "date": "2026-08-21",
+          "entry": "2026-08-24_arxiv-ai-infrastructure-in-space-bupt",
+          "url": "https://arxiv.org/abs/2608.21034"
+        },
+        {
+          "metric": "compression_x",
+          "value": 20,
+          "value_text": "about 20 times",
+          "conditions_en": "ELMZip 2.0 neural compression on BlueBON, a Jetson-based 6U CubeSat; images captured in orbit; image-quality figure not given in the abstract",
+          "conditions_zh": "ELMZip 2.0 神经压缩，运行于基于 Jetson 的 6U 立方星 BlueBON；在轨拍摄图像；摘要未给出画质数值",
+          "evidence": "field",
+          "who": "ELMZip 2.0 (Cho et al.)",
+          "date": "2026-12",
+          "entry": null,
+          "url": "https://neurips.cc/virtual/2026/174541"
+        },
+        {
+          "metric": "compression_x",
+          "value": 4.5,
+          "value_text": "size ratio 0.22 (about 4.5 times, derived)",
+          "conditions_en": "Stride sends only regions changed since the last pass; Jetson TX2 flat-sat hardware with real orbit data in simulation",
+          "conditions_zh": "Stride 只发送自上次过境以来变化的区域；Jetson TX2 桌面卫星硬件，配合真实轨道数据仿真",
+          "evidence": "emulated",
+          "who": "Stride (Sun et al.)",
+          "date": "2026-07-28",
+          "entry": "2026-08-03_arxiv-stride-inorbit-edge-eo",
+          "url": "https://arxiv.org/abs/2607.25813"
+        },
+        {
+          "metric": "compression_x",
+          "value": 2.0,
+          "value_text": "size ratio 0.51 (about 2.0 times, derived)",
+          "conditions_en": "CCSDS 121.0-B-3 compression in the same Stride test",
+          "conditions_zh": "同一 Stride 测试中的 CCSDS 121.0-B-3 压缩",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "CCSDS 121.0-B-3, run by the Stride authors",
+          "date": "2026-07-28",
+          "entry": "2026-08-03_arxiv-stride-inorbit-edge-eo",
+          "url": "https://arxiv.org/abs/2607.25813"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Small task-specific networks",
+          "name_zh": "小型专用网络",
+          "idea_en": "A compact network filters or encodes images on a low-power vision chip.",
+          "idea_zh": "用紧凑网络在低功耗视觉芯片上筛选或编码图像。",
+          "strength_en": "Sub-second inference at about 2 W on the CloudScout evaluation board.",
+          "strength_zh": "在 CloudScout 评估板上以约 2 W 功耗实现亚秒级推理。",
+          "limit_en": "A new task normally needs new training and an upload.",
+          "limit_zh": "换任务通常要重新训练并上传模型。",
+          "refs": [
+            {
+              "label": "CloudScout, 2020",
+              "entry": null,
+              "url": "https://www.mdpi.com/2072-4292/12/14/2205"
+            },
+            {
+              "label": "RaVAEn on orbit, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2307.08700"
+            }
+          ]
+        },
+        {
+          "name_en": "General vision-language model on board",
+          "name_zh": "星上通用视觉语言模型",
+          "idea_en": "Operators send a plain-language prompt; the model labels and describes each scene.",
+          "idea_zh": "操作员上传自然语言提示，模型对每个场景分类并描述。",
+          "strength_en": "Re-tasked by prompt: NAVI-Orbital scored 88.16% on a 7,960-image ground benchmark without task training.",
+          "strength_zh": "改提示词即可换任务：NAVI-Orbital 未做任务训练，在 7,960 张图像的地面基准上得到 88.16%。",
+          "limit_en": "Slow and hot; the flight evidence covers two live captures.",
+          "limit_zh": "速度慢、发热大；在轨证据只有两次实拍。",
+          "refs": [
+            {
+              "label": "NAVI-Orbital, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2606.18271"
+            },
+            {
+              "label": "ImageSat Gemma-3n, 2026",
+              "entry": null,
+              "url": "https://digitalcommons.usu.edu/smallsat/2026/all2026/63"
+            }
+          ]
+        },
+        {
+          "name_en": "Look ahead, decide, then point",
+          "name_zh": "先前视、再判断、后指向",
+          "idea_en": "The satellite images the scene ahead, analyses it, and points the main sensor before passing overhead.",
+          "idea_zh": "卫星先拍摄前方场景并分析，在过顶前调整主传感器指向。",
+          "strength_en": "NASA reports the whole sequence took under 90 s on CogniSAT-6 with no human involved.",
+          "strength_zh": "NASA 报告 CogniSAT-6 上整个流程不到 90 秒，无人参与。",
+          "limit_en": "The time budget is fixed by orbital speed, and the satellite had to tilt because it has no separate look-ahead sensor.",
+          "limit_zh": "时间预算由轨道速度决定；该星没有独立前视传感器，只能整星倾斜。",
+          "refs": [
+            {
+              "label": "Dynamic Targeting flight, 2025",
+              "entry": null,
+              "url": "https://www.nasa.gov/science-research/earth-science/how-nasa-is-testing-ai-to-make-earth-observing-satellites-smarter/"
+            }
+          ]
+        },
+        {
+          "name_en": "Send only what changed or matters",
+          "name_zh": "只下传变化或重要的内容",
+          "idea_en": "Compare with an earlier pass or compress with a learned codec before the downlink.",
+          "idea_zh": "下传前与此前过境图像比较，或用学习型编解码器压缩。",
+          "strength_en": "Addresses the downlink, the shared bottleneck in these papers.",
+          "strength_zh": "直接针对这些论文共同指出的下行瓶颈。",
+          "limit_en": "Depends on image registration, cloud filtering or a frozen codec that suits the sensor.",
+          "limit_zh": "依赖图像配准、云过滤，或与传感器匹配的固定编解码器。",
+          "refs": [
+            {
+              "label": "Stride, 2026",
+              "entry": "2026-08-03_arxiv-stride-inorbit-edge-eo",
+              "url": "https://arxiv.org/abs/2607.25813"
+            },
+            {
+              "label": "ELMZip 2.0, 2026",
+              "entry": null,
+              "url": "https://neurips.cc/virtual/2026/174541"
+            }
+          ]
+        },
+        {
+          "name_en": "Survive shutdowns and drift",
+          "name_zh": "应对断电与模型漂移",
+          "idea_en": "Checkpoint inference at model-stage boundaries, send small container updates, and watch for model drift.",
+          "idea_zh": "在模型各阶段边界保存检查点，用小体积增量更新容器，并监测模型漂移。",
+          "strength_en": "In the satellite deployment Rover completed most requests while the baseline completed none.",
+          "strength_zh": "在卫星部署中，Rover 完成了大部分请求，而基线一个也没完成。",
+          "limit_en": "Adds 3.7 to 10.4% energy in normal operation; drift handling is reported only as a case study.",
+          "limit_zh": "正常运行时能耗增加 3.7–10.4%；漂移处理仅有案例研究。",
+          "refs": [
+            {
+              "label": "BUPT in-orbit cases, 2026",
+              "entry": "2026-08-24_arxiv-ai-infrastructure-in-space-bupt",
+              "url": "https://arxiv.org/abs/2608.21034"
+            },
+            {
+              "label": "Orbit-AWARE, 2026",
+              "entry": "2026-11-17_arxiv-orbit-aware-onboard-ai-lifecycle-management",
+              "url": "https://arxiv.org/abs/2611.17689"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-07",
+          "event_en": "CloudScout describes a cloud-detection network for the Phi-Sat-1 satellite.",
+          "event_zh": "CloudScout 论文介绍用于 Phi-Sat-1 卫星的云检测网络。",
+          "entry": null,
+          "url": "https://www.mdpi.com/2072-4292/12/14/2205"
+        },
+        {
+          "date": "2023-07",
+          "event_en": "RaVAEn runs on ION SCV004, including training of a small classifier in orbit.",
+          "event_zh": "RaVAEn 在 ION SCV004 上运行，并在轨训练小型分类器。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2307.08700"
+        },
+        {
+          "date": "2024-01",
+          "event_en": "A BUPT-1 study publishes measured heat and power limits of off-the-shelf computers in orbit.",
+          "event_zh": "BUPT-1 研究公布商用现货计算设备的在轨散热与功耗限制。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.03435"
+        },
+        {
+          "date": "2025-07",
+          "event_en": "CogniSAT-6 flies a look-ahead cloud-avoidance test.",
+          "event_zh": "CogniSAT-6 进行前视避云飞行试验。",
+          "entry": null,
+          "url": "https://www.nasa.gov/science-research/earth-science/how-nasa-is-testing-ai-to-make-earth-observing-satellites-smarter/"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "Starcloud lists Gemma inference on an NVIDIA H100 in orbit.",
+          "event_zh": "Starcloud 列出在轨 NVIDIA H100 上的 Gemma 推理。",
+          "entry": null,
+          "url": "https://starcloud.com/starcloud-1"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "NAVI-Orbital classifies and describes live captures on board YAM-9.",
+          "event_zh": "NAVI-Orbital 在 YAM-9 上对实拍图像进行分类和描述。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.18271"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Google receives a Gemma 4 answer from a prototype satellite carrying tensor processing units (TPUs).",
+          "event_zh": "Google 收到搭载张量处理器（TPU）的原型卫星返回的 Gemma 4 应答。",
+          "entry": "2026-11-02_google-project-suncatcher-prototype-tpu-satellite-first-response-hn",
+          "url": "https://news.ycombinator.com/item?id=50313051"
+        }
+      ],
+      "shipping_en": "In orbit today, by their operators' accounts: Starcloud-1 (NVIDIA H100, since November 2025), DPhi Space Clustergate-2 (NVIDIA GPU, running a Liquid AI model), the 12-satellite Three-Body constellation (10 models deployed as of February 2026) and Google's Suncatcher prototype. These are demonstrations or early services with no published throughput. Loft Orbital and Marlan Space plan 50 Altair satellites with Mistral AI models on board.",
+      "shipping_zh": "据各运营方说法，目前在轨的有：Starcloud-1（NVIDIA H100，2025 年 11 月起）、DPhi Space 的 Clustergate-2（NVIDIA GPU，运行 Liquid AI 模型）、12 星的三体计算星座（截至 2026 年 2 月部署 10 个模型）以及 Google 的 Suncatcher 原型星。它们属于演示或早期服务，均未公布吞吐数据。Loft Orbital 与 Marlan Space 计划部署 50 颗搭载 Mistral AI 模型的 Altair 卫星。",
+      "shipping_refs": [
+        {
+          "label": "Starcloud-1",
+          "entry": null,
+          "url": "https://starcloud.com/starcloud-1"
+        },
+        {
+          "label": "Clustergate-2, 2026",
+          "entry": null,
+          "url": "https://ggba.swiss/en/?p=38538"
+        },
+        {
+          "label": "Three-Body constellation, 2026",
+          "entry": null,
+          "url": "https://en.people.cn/n3/2026/0214/c90000-20426402.html"
+        },
+        {
+          "label": "Suncatcher prototype, 2026",
+          "entry": "2026-11-02_google-project-suncatcher-prototype-tpu-satellite-first-response-hn",
+          "url": "https://news.ycombinator.com/item?id=50313051"
+        },
+        {
+          "label": "Altair constellation, 2026",
+          "entry": "2026-09-14_loft-orbital-marlan-mistral-ai-satellite-constellation",
+          "url": "https://www.satellitetoday.com/earth-observation/2026/09/09/loft-orbital-marlan-space-to-build-ai-constellation-to-serve-france-europe-and-uae/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source gives tokens per second or energy per answer for a language model measured in orbit.",
+          "zh": "没有来源给出在轨实测的语言模型每秒 token 数或单次回答能耗。"
+        },
+        {
+          "en": "NAVI-Orbital reports timing from the ground engineering model only, and its live flight evidence is two images.",
+          "zh": "NAVI-Orbital 只给出地面工程样机的耗时，在轨实拍证据仅两张图像。"
+        },
+        {
+          "en": "Thermal limits are published in detail for one satellite family; no comparable data exists for the H100 or TPU satellites.",
+          "zh": "散热限制只有一个卫星系列有详细公开数据，H100 与 TPU 卫星没有可比数据。"
+        },
+        {
+          "en": "BUPT-1 saw no radiation upsets in four months at about 490 km; the sources read give no matching record for higher orbits.",
+          "zh": "BUPT-1 在约 490 km 轨道四个月未见辐射翻转；所读来源没有更高轨道的对应数据。"
+        }
+      ]
+    },
+    {
+      "id": "llm-serving-across-satellites",
+      "question_en": "How well can moving satellites serve LLM and VLM requests, and where should the session state live?",
+      "question_zh": "运动中的卫星能多好地承载 LLM 与 VLM 请求，会话状态应放在哪里？",
+      "summary_en": "All multi-satellite serving results found are simulations. They place mean or median time to first token (TTFT) between about 40 and 160 ms, with different models, orbits and loads. Where the key-value (KV) cache sits matters: with RASP, moving it once to the predicted return satellite raised requests within target from 85% to 99%, and leaving it in place and relaying tokens did about as well, at more GPU time. Live migration of an ordinary application between hosts has been tested on Raspberry Pi boards on the ground.",
+      "summary_zh": "目前找到的多星推理服务结果全部来自仿真。在不同模型、轨道和负载下，首 token 时延（TTFT）的均值或中位数约为 40 至 160 ms。键值缓存（KV cache）的位置很关键：RASP 把缓存一次性移到预测的返回卫星，达标请求比例从 85% 升到 99%；缓存留在原处并中继 token 的效果相近，但占用更多 GPU 时间。普通应用在宿主之间的热迁移已在地面的 Raspberry Pi 上测试。",
+      "metrics": [
+        {
+          "id": "ttft_ms",
+          "label_en": "Time to first token",
+          "label_zh": "首 token 时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "slo_pct",
+          "label_en": "Requests meeting the service target",
+          "label_zh": "满足服务目标的请求比例",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "downtime_ms",
+          "label_en": "Interruption when an application changes satellite",
+          "label_zh": "应用换星时的中断",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "unavailable_pct",
+          "label_en": "Share of time the model is unavailable",
+          "label_zh": "模型不可用时间占比",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "ttft_ms",
+          "value": 40,
+          "value_text": "about 40 ms mean, of which 29 ms is access round trip",
+          "conditions_en": "AstraLLM; Kimi K2 prefill, 72-GPU rack per satellite, two dawn-dusk rings reached through Starlink relays; packet-level simulation with production chat traces; 0.01 s load reports",
+          "conditions_zh": "AstraLLM；Kimi K2 预填充，每星 72 GPU 机柜，两条晨昏轨道环，经 Starlink 中继接入；包级仿真，使用生产对话轨迹；负载报告周期 0.01 秒",
+          "evidence": "simulated",
+          "who": "AstraLLM (Lin et al., Georgia Tech)",
+          "date": "2026-11-29",
+          "entry": "2026-12-02_arxiv-astrallm-multi-turn-llm-serving-orbital-data-center-satellites",
+          "url": "https://arxiv.org/abs/2611.40049"
+        },
+        {
+          "metric": "ttft_ms",
+          "value": 81,
+          "value_text": "81 ms mean; 605 ms when load reports arrive every 1 s",
+          "conditions_en": "Mooncake scheduler in the same simulation, 0.01 s load reports",
+          "conditions_zh": "同一仿真中的 Mooncake 调度器，负载报告周期 0.01 秒",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Mooncake, run by the AstraLLM authors",
+          "date": "2026-11-29",
+          "entry": "2026-12-02_arxiv-astrallm-multi-turn-llm-serving-orbital-data-center-satellites",
+          "url": "https://arxiv.org/abs/2611.40049"
+        },
+        {
+          "metric": "ttft_ms",
+          "value": 121.0,
+          "value_text": "121.0 ms median; 359.3 ms 99th percentile",
+          "conditions_en": "AsterMind, session kept on one cell; GLM-5.2 on four satellites with eight H200 GPUs each; 24 h, 215,722 requests",
+          "conditions_zh": "AsterMind，会话固定在同一计算单元；GLM-5.2，四颗卫星、每星八块 H200；24 小时、215,722 个请求",
+          "evidence": "simulated",
+          "who": "AsterMind V1 (Guo et al.)",
+          "date": "2026-11-26",
+          "entry": "2026-12-01_arxiv-astermind-v1-orbital-llm-serving-constellation-simulator",
+          "url": "https://arxiv.org/abs/2611.35599"
+        },
+        {
+          "metric": "ttft_ms",
+          "value": 162.8,
+          "value_text": "162.8 ms median; 387.4 ms 99th percentile",
+          "conditions_en": "AsterMind, least-loaded cell chosen for every turn; same workload",
+          "conditions_zh": "AsterMind，每轮选择负载最低的计算单元；相同负载",
+          "evidence": "simulated",
+          "who": "AsterMind V1 (Guo et al.)",
+          "date": "2026-11-26",
+          "entry": "2026-12-01_arxiv-astermind-v1-orbital-llm-serving-constellation-simulator",
+          "url": "https://arxiv.org/abs/2611.35599"
+        },
+        {
+          "metric": "slo_pct",
+          "value": 99.15,
+          "value_text": "99.15% (99.08% with sticky access)",
+          "conditions_en": "RASP moves the cache once to the predicted return satellite; Llama-3-8B on one A100 per satellite, 72 x 22 Starlink shell, access re-selected every 15 s",
+          "conditions_zh": "RASP 将缓存一次性移到预测的返回卫星；Llama-3-8B，每星一块 A100，72 × 22 的 Starlink 壳层，每 15 秒重选接入星",
+          "evidence": "simulated",
+          "who": "RASP (Li et al.)",
+          "date": "2026-12-28",
+          "entry": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+          "url": "https://arxiv.org/abs/2612.45497"
+        },
+        {
+          "metric": "slo_pct",
+          "value": 85.08,
+          "value_text": "85.08% (85.84% with sticky access)",
+          "conditions_en": "Cache migrated at every handover; same setting",
+          "conditions_zh": "每次切换都迁移缓存；同一设置",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Migrate-always policy, run by the RASP authors",
+          "date": "2026-12-28",
+          "entry": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+          "url": "https://arxiv.org/abs/2612.45497"
+        },
+        {
+          "metric": "slo_pct",
+          "value": 99.11,
+          "value_text": "99.11% (98.84% with sticky access)",
+          "conditions_en": "Cache stays on the original satellite and tokens are relayed; same setting, more GPU time per request",
+          "conditions_zh": "缓存留在原卫星并中继 token；同一设置，每个请求占用更多 GPU 时间",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Stay-and-relay policy, run by the RASP authors",
+          "date": "2026-12-28",
+          "entry": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+          "url": "https://arxiv.org/abs/2612.45497"
+        },
+        {
+          "metric": "downtime_ms",
+          "value": 5.96,
+          "value_text": "5.96 ms, 95th percentile over 300 handovers",
+          "conditions_en": "WebAssembly application moved continuously between Raspberry Pi 5 boards on a gigabit switch, orbit timing from ephemeris; not an LLM",
+          "conditions_zh": "WebAssembly 应用在千兆交换机互连的 Raspberry Pi 5 之间持续迁移，按星历给出轨道时序；不是 LLM",
+          "evidence": "emulated",
+          "who": "Virtual Stationarity Runtime (TU Wien)",
+          "date": "2026-10-23",
+          "entry": "2026-10-27_arxiv-virtual-stationarity-runtime-continuous-migration-leo-orbital-edge",
+          "url": "https://arxiv.org/abs/2610.32720"
+        },
+        {
+          "metric": "unavailable_pct",
+          "value": 2.0,
+          "value_text": "2.0% downtime against a 5% target",
+          "conditions_en": "ORBIT; 4-bit 7B VLM split over two satellites, four-satellite case; costs measured on a Jetson Orin NX, orbits and links simulated",
+          "conditions_zh": "ORBIT；4 比特 7B VLM 拆分到两颗卫星，四星场景；开销在 Jetson Orin NX 上实测，轨道与链路为仿真",
+          "evidence": "simulated",
+          "who": "ORBIT (Zhan et al.)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-orbit-battery-aware-scheduling-collaborative-vlm-inference-solar-powered-leo",
+          "url": "https://arxiv.org/abs/2612.13674"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Price each option per turn",
+          "name_zh": "每轮按代价选择",
+          "idea_en": "For every turn, compare returning to the satellite that holds the cache, fetching the cache, or recomputing, including the delay caused to others.",
+          "idea_zh": "每一轮比较回到持有缓存的卫星、取回缓存或重新计算，并计入对其他请求造成的延迟。",
+          "strength_en": "In simulation mean TTFT stays near 40 ms even with load reports one second old.",
+          "strength_zh": "仿真中即使负载报告滞后 1 秒，平均 TTFT 仍约 40 ms。",
+          "limit_en": "Simulated only, and assumes a 72-GPU rack on every compute satellite.",
+          "limit_zh": "仅有仿真，且假设每颗计算卫星都搭载 72 GPU 机柜。",
+          "refs": [
+            {
+              "label": "AstraLLM, 2026",
+              "entry": "2026-12-02_arxiv-astrallm-multi-turn-llm-serving-orbital-data-center-satellites",
+              "url": "https://arxiv.org/abs/2611.40049"
+            }
+          ]
+        },
+        {
+          "name_en": "Predict the return and move the cache once",
+          "name_zh": "预测返回并一次性移动缓存",
+          "idea_en": "Estimate when the user will speak again and which satellite will then be overhead.",
+          "idea_zh": "估计用户何时再次发言，以及届时由哪颗卫星服务。",
+          "strength_en": "Avoids moving the cache at every handover.",
+          "strength_zh": "避免每次切换都搬运缓存。",
+          "limit_en": "The satellite at return was predicted correctly in only 35.8% and 57.5% of measured cases under the two access models.",
+          "limit_zh": "两种接入模型下，返回时的卫星仅在 35.8% 和 57.5% 的测量样本中预测正确。",
+          "refs": [
+            {
+              "label": "RASP, 2026",
+              "entry": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+              "url": "https://arxiv.org/abs/2612.45497"
+            }
+          ]
+        },
+        {
+          "name_en": "Keep the session on one cell",
+          "name_zh": "会话固定在同一单元",
+          "idea_en": "All turns go back to the same group of satellites.",
+          "idea_zh": "所有轮次都回到同一组卫星。",
+          "strength_en": "98.0% cache reuse in the AsterMind case study, against 7.6% for least-loaded routing.",
+          "strength_zh": "AsterMind 案例中缓存复用率 98.0%，最小负载路由为 7.6%。",
+          "limit_en": "Load is less even: least-loaded routing had the lowest time per output token.",
+          "limit_zh": "负载不够均衡：最小负载路由的单 token 时间最低。",
+          "refs": [
+            {
+              "label": "AsterMind V1, 2026",
+              "entry": "2026-12-01_arxiv-astermind-v1-orbital-llm-serving-constellation-simulator",
+              "url": "https://arxiv.org/abs/2611.35599"
+            }
+          ]
+        },
+        {
+          "name_en": "Split one model across satellites under a battery budget",
+          "name_zh": "在电池预算内把模型拆到多颗卫星",
+          "idea_en": "Run front and back halves on neighbours and choose model size from battery state and sunlight.",
+          "idea_zh": "前后两半分别运行在相邻卫星上，按电量和日照选择模型规模。",
+          "strength_en": "Lets small computers host a model that does not fit on one of them.",
+          "strength_zh": "使小型计算机能承载单机放不下的模型。",
+          "limit_en": "Every request depends on an inter-satellite link; tested on image classification only.",
+          "limit_zh": "每个请求都依赖星间链路；只在图像分类上测试。",
+          "refs": [
+            {
+              "label": "ORBIT, 2026",
+              "entry": "2026-12-10_arxiv-orbit-battery-aware-scheduling-collaborative-vlm-inference-solar-powered-leo",
+              "url": "https://arxiv.org/abs/2612.13674"
+            }
+          ]
+        },
+        {
+          "name_en": "Move the running application with the ground point",
+          "name_zh": "让运行中的应用跟随地面位置迁移",
+          "idea_en": "The next satellite replays state changes while the current one keeps running, then takes over.",
+          "idea_zh": "当前卫星继续运行，下一颗卫星重放状态变化后接手。",
+          "strength_en": "Millisecond interruption for ordinary code.",
+          "strength_zh": "对普通代码的中断为毫秒级。",
+          "limit_en": "Single-threaded modules only; model weights and KV caches were not tested.",
+          "limit_zh": "仅支持单线程模块；未测试模型权重和 KV cache。",
+          "refs": [
+            {
+              "label": "Virtual Stationarity, 2026",
+              "entry": "2026-10-27_arxiv-virtual-stationarity-runtime-continuous-migration-leo-orbital-edge",
+              "url": "https://arxiv.org/abs/2610.32720"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-11",
+          "event_en": "Google publishes a design for an 81-satellite TPU cluster, with a 1.6 Tbit/s bench link and TPU radiation tests.",
+          "event_zh": "Google 发表 81 星 TPU 集群设计，含 1.6 Tbit/s 台架链路和 TPU 辐照试验。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.19468"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A survey covers training, inference and LLM adaptation on LEO constellations together.",
+          "event_zh": "一篇综述同时覆盖低轨星座上的训练、推理与 LLM 适配。",
+          "entry": "2026-10-28_arxiv-satellite-intelligence-survey-distributed-training-inference-llm-leo",
+          "url": "https://arxiv.org/abs/2610.35282"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "AsterMind and AstraLLM publish simulators and a scheduler for LLM serving from orbit.",
+          "event_zh": "AsterMind 与 AstraLLM 发表在轨 LLM 服务的仿真平台与调度器。",
+          "entry": "2026-12-02_arxiv-astrallm-multi-turn-llm-serving-orbital-data-center-satellites",
+          "url": "https://arxiv.org/abs/2611.40049"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "The US regulator grants in part the Starmind orbital data centre application.",
+          "event_zh": "美国监管机构部分批准 Starmind 轨道数据中心申请。",
+          "entry": "2026-11-26_fcc-grants-in-part-spacex-starmind-orbital-data-center-backup-ttc-da-26-1273",
+          "url": "https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "ORBIT and RASP add battery limits and return-time prediction to serving decisions.",
+          "event_zh": "ORBIT 与 RASP 在服务决策中加入电池约束和返回时间预测。",
+          "entry": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+          "url": "https://arxiv.org/abs/2612.45497"
+        }
+      ],
+      "shipping_en": "No multi-satellite LLM service was found. Starcloud lists its second satellite for 2027, and Google plans two interconnected satellites in 2027. The AsterMind simulator is stated to be open source.",
+      "shipping_zh": "未找到多星协同的 LLM 服务。Starcloud 官网列出第二颗卫星于 2027 年发射，Google 计划 2027 年发射两颗互联卫星。AsterMind 仿真平台据称已开源。",
+      "shipping_refs": [
+        {
+          "label": "Starcloud roadmap",
+          "entry": null,
+          "url": "https://starcloud.com/starcloud-1"
+        },
+        {
+          "label": "Suncatcher prototype, 2026",
+          "entry": "2026-11-02_google-project-suncatcher-prototype-tpu-satellite-first-response-hn",
+          "url": "https://news.ycombinator.com/item?id=50313051"
+        },
+        {
+          "label": "AsterMind V1, 2026",
+          "entry": "2026-12-01_arxiv-astermind-v1-orbital-llm-serving-constellation-simulator",
+          "url": "https://arxiv.org/abs/2611.35599"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No result measures an LLM session handed between two satellites in orbit.",
+          "zh": "没有在轨两星之间交接 LLM 会话的实测。"
+        },
+        {
+          "en": "AstraLLM and AsterMind assume rack-scale or eight-GPU satellites; neither reports behaviour under a thermal shutdown.",
+          "zh": "AstraLLM 与 AsterMind 假设机柜级或八 GPU 卫星，均未报告过热关机时的表现。"
+        },
+        {
+          "en": "RASP names the missing energy and thermal model as a limit.",
+          "zh": "RASP 自述缺少能耗与散热模型。"
+        },
+        {
+          "en": "One study puts launch and lifetime carbon of orbital compute above ground compute per unit of work; the serving papers do not weigh this.",
+          "zh": "有研究显示轨道算力单位工作量的发射与全生命周期碳排放高于地面，推理服务类论文未计入这一点。"
+        }
+      ]
+    },
+    {
+      "id": "training-in-orbit",
+      "question_en": "How fast can a constellation train a shared model without sending raw data down?",
+      "question_zh": "不下传原始数据，星座能多快训练出共享模型？",
+      "summary_en": "Real training in orbit is limited to small demonstrations: a 129-parameter classifier at 0.091 s per epoch, and a nanoGPT run that Starcloud reports. Everything at constellation scale is simulated. Ground-station visits set the pace in the older federated-learning studies (hours to days for MNIST), while designs that use inter-satellite links report much shorter runs under different assumptions.",
+      "summary_zh": "真正的在轨训练仅限小型演示：一个 129 参数的分类器，每轮 0.091 秒；以及 Starcloud 自述的 nanoGPT 训练。星座规模的结果全部来自仿真。较早的联邦学习研究受地面站过境次数制约（训练 MNIST 需数小时到数天），使用星间链路的方案在不同假设下报告的时间短得多。",
+      "metrics": [
+        {
+          "id": "convergence_h",
+          "label_en": "Time to a trained model",
+          "label_zh": "完成训练所需时间",
+          "unit": "h",
+          "better": "lower"
+        },
+        {
+          "id": "epoch_s",
+          "label_en": "Time per epoch in orbit",
+          "label_zh": "在轨每轮训练时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "allreduce_speedup",
+          "label_en": "Gradient-exchange speed-up",
+          "label_zh": "梯度交换加速比",
+          "unit": "x",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "epoch_s",
+          "value": 0.091,
+          "value_text": "0.091 s per epoch at batch size 256",
+          "conditions_en": "One-layer cloud classifier with 129 parameters trained on RaVAEn features aboard the ION SCV004 satellite",
+          "conditions_zh": "在 ION SCV004 卫星上，基于 RaVAEn 特征训练 129 参数的单层云分类器",
+          "evidence": "field",
+          "who": "RaVAEn on ION SCV004",
+          "date": "2023-07-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2307.08700"
+        },
+        {
+          "metric": "convergence_h",
+          "value": 1.5,
+          "value_text": "90 min, 85.64% accuracy",
+          "conditions_en": "LEOShot, one communication round; 40 satellites, one ground station; MNIST split unevenly between orbits",
+          "conditions_zh": "LEOShot，仅一轮通信；40 颗卫星、一个地面站；MNIST 在轨道间非均匀划分",
+          "evidence": "simulated",
+          "who": "LEOShot (Elmahallawy and Luo)",
+          "date": "2023-05-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2305.12316"
+        },
+        {
+          "metric": "convergence_h",
+          "value": 72,
+          "value_text": "72 h, 61.19% accuracy (3.5 h and 82.67% with an ideally placed server)",
+          "conditions_en": "FedISL with an ordinary ground station; same comparison",
+          "conditions_zh": "FedISL，普通位置地面站；同一对比",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "FedISL, as reported by the LEOShot authors",
+          "date": "2023-05-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2305.12316"
+        },
+        {
+          "metric": "convergence_h",
+          "value": 30,
+          "value_text": "30 h, 87.3% accuracy",
+          "conditions_en": "FedHAP, one high-altitude platform as server; 40 satellites at 2,000 km; MNIST split unevenly",
+          "conditions_zh": "FedHAP，以一个高空平台为服务器；40 颗卫星、2,000 km 轨道；MNIST 非均匀划分",
+          "evidence": "simulated",
+          "who": "FedHAP (Elmahallawy and Luo)",
+          "date": "2022-05-15",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2205.07216"
+        },
+        {
+          "metric": "convergence_h",
+          "value": 0.479,
+          "value_text": "1,725 s (about 0.48 h, converted)",
+          "conditions_en": "SatDL, data moved between satellites before training; CIFAR-100, ResNet-18, 10 training satellites in a 1,584-satellite model; A100 timings, 1 Gbit/s inter-satellite links",
+          "conditions_zh": "SatDL，训练前先在卫星间重分配数据；CIFAR-100、ResNet-18，1,584 星模型中 10 颗训练卫星；按 A100 计时，星间链路 1 Gbit/s",
+          "evidence": "simulated",
+          "who": "SatDL (Wu et al., NUS)",
+          "date": "2026-08-25",
+          "entry": "2026-08-26_arxiv-satdl-joint-data-redistribution-training",
+          "url": "https://arxiv.org/abs/2608.24516"
+        },
+        {
+          "metric": "convergence_h",
+          "value": 0.631,
+          "value_text": "2,270 s (about 0.63 h, converted)",
+          "conditions_en": "Same SatDL setting without moving any data",
+          "conditions_zh": "同一 SatDL 设置，不移动数据",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "No-redistribution baseline, run by the SatDL authors",
+          "date": "2026-08-25",
+          "entry": "2026-08-26_arxiv-satdl-joint-data-redistribution-training",
+          "url": "https://arxiv.org/abs/2608.24516"
+        },
+        {
+          "metric": "allreduce_speedup",
+          "value": 1.95,
+          "value_text": "1.95 times faster than a single ring recomputed per snapshot",
+          "conditions_en": "PCOR splits gradients over two or three trees; 81-satellite optical cluster, 70B-parameter model",
+          "conditions_zh": "PCOR 把梯度分到两或三棵树上；81 星光链路集群，700 亿参数模型",
+          "evidence": "simulated",
+          "who": "PCOR (Gayan et al.)",
+          "date": "2026-12-26",
+          "entry": "2026-12-29_arxiv-pcor-collective-routing-space-ai-clusters",
+          "url": "https://arxiv.org/abs/2612.42567"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Fewer ground rounds",
+          "name_zh": "减少与地面的通信轮次",
+          "idea_en": "Train locally and combine once, or place the server on a high-altitude platform that sees satellites more often.",
+          "idea_zh": "本地训练后只合并一次，或把服务器放在更常见到卫星的高空平台上。",
+          "strength_en": "Cuts days of waiting for ground passes in simulation.",
+          "strength_zh": "仿真中省去数天的过境等待。",
+          "limit_en": "Shown on MNIST and CIFAR-10-class tasks; platforms add hardware.",
+          "limit_zh": "只在 MNIST、CIFAR-10 一类任务上验证；高空平台需额外设备。",
+          "refs": [
+            {
+              "label": "FedHAP, 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2205.07216"
+            },
+            {
+              "label": "LEOShot, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2305.12316"
+            }
+          ]
+        },
+        {
+          "name_en": "Aggregate over inter-satellite links",
+          "name_zh": "经星间链路聚合",
+          "idea_en": "Average models around the stable ring inside an orbit, then exchange with neighbouring orbits when links allow.",
+          "idea_zh": "先在轨道面内稳定的环上平均模型，链路允许时再与相邻轨道面交换。",
+          "strength_en": "Needs no ground server.",
+          "strength_zh": "不需要地面服务器。",
+          "limit_en": "Loses some quality: OrbitALIF reports 21.89 dB against 22.68 dB for the conventional network, and its energy saving is calculated.",
+          "limit_zh": "质量有所下降：OrbitALIF 为 21.89 dB，常规网络为 22.68 dB，其节能数据为计算值。",
+          "refs": [
+            {
+              "label": "OrbitALIF, 2026",
+              "entry": "2026-08-29_arxiv-orbitalif-spiking-federated-learning-leo",
+              "url": "https://arxiv.org/abs/2608.24073"
+            },
+            {
+              "label": "Clustered decentralised learning, 2026",
+              "entry": "2026-11-27_arxiv-decentralized-clustered-federated-learning-cellular-traffic-forecasting-leo",
+              "url": "https://arxiv.org/abs/2611.34049"
+            }
+          ]
+        },
+        {
+          "name_en": "Move some data first",
+          "name_zh": "先移动部分数据",
+          "idea_en": "Redistribute samples so that each satellite sees a more even mix, and stop when transfer costs more than it saves.",
+          "idea_zh": "重新分配样本使各星数据更均衡，当传输代价超过收益时停止。",
+          "strength_en": "Total time fell 3.2 to 18.6% against the strongest baseline per task in simulation.",
+          "strength_zh": "仿真中，相对各任务中最强的基线，总时间减少 3.2–18.6%。",
+          "limit_en": "Raw data crosses satellites, which federated learning tries to avoid.",
+          "limit_zh": "原始数据要在卫星间传输，而这正是联邦学习想避免的。",
+          "refs": [
+            {
+              "label": "SatDL, 2026",
+              "entry": "2026-08-26_arxiv-satdl-joint-data-redistribution-training",
+              "url": "https://arxiv.org/abs/2608.24516"
+            }
+          ]
+        },
+        {
+          "name_en": "Train only a small head on board",
+          "name_zh": "星上只训练小型输出层",
+          "idea_en": "The ground runs the frozen backbone and sends compressed features; satellites train the last layers.",
+          "idea_zh": "地面运行冻结的主干网络并发送压缩特征，卫星只训练最后几层。",
+          "strength_en": "128-byte features kept 94.48% accuracy in an offline test.",
+          "strength_zh": "离线测试中，128 字节特征保持 94.48% 的准确率。",
+          "limit_en": "Needs the ground link for features; tested on 540 online training examples.",
+          "limit_zh": "特征依赖星地链路；在线训练样本仅 540 个。",
+          "refs": [
+            {
+              "label": "Compressed feature delivery, 2026",
+              "entry": "2026-12-18_arxiv-resource-aware-satellite-federated-learning-compressed-feature-delivery-storage",
+              "url": "https://arxiv.org/abs/2612.25735"
+            }
+          ]
+        },
+        {
+          "name_en": "Precomputed routing for tight clusters",
+          "name_zh": "为密集集群预先计算路由",
+          "idea_en": "Compute gradient rings and backups on the ground from known orbits; satellites look them up.",
+          "idea_zh": "在地面按已知轨道计算梯度环和备份，卫星查表使用。",
+          "strength_en": "Backup rings take over within 0.4 s of a failure in simulation.",
+          "strength_zh": "仿真中，故障后 0.4 秒内由备份环接管。",
+          "limit_en": "Requires station keeping, and the authors note that more than two satellites can fail at once during solar particle events; simulation only.",
+          "limit_zh": "需要定点保持；作者指出太阳质子事件期间可能有两颗以上卫星同时失效；仅有仿真。",
+          "refs": [
+            {
+              "label": "PCOR, 2026",
+              "entry": "2026-12-29_arxiv-pcor-collective-routing-space-ai-clusters",
+              "url": "https://arxiv.org/abs/2612.42567"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-05",
+          "event_en": "FedHAP proposes high-altitude platforms as servers for satellite federated learning.",
+          "event_zh": "FedHAP 提出以高空平台作为卫星联邦学习的服务器。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2205.07216"
+        },
+        {
+          "date": "2023-05",
+          "event_en": "LEOShot reduces the exchange to one round.",
+          "event_zh": "LEOShot 把交互减少到一轮。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2305.12316"
+        },
+        {
+          "date": "2023-07",
+          "event_en": "A small classifier is trained aboard ION SCV004.",
+          "event_zh": "在 ION SCV004 上训练小型分类器。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2307.08700"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "Starcloud lists nanoGPT training on its orbiting H100.",
+          "event_zh": "Starcloud 列出在其在轨 H100 上训练 nanoGPT。",
+          "entry": null,
+          "url": "https://starcloud.com/starcloud-1"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "SatDL and OrbitALIF adapt data placement and aggregation to orbital links.",
+          "event_zh": "SatDL 与 OrbitALIF 让数据放置和聚合方式适应轨道链路。",
+          "entry": "2026-08-26_arxiv-satdl-joint-data-redistribution-training",
+          "url": "https://arxiv.org/abs/2608.24516"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "PCOR studies gradient exchange for a 70B-parameter model in an 81-satellite cluster.",
+          "event_zh": "PCOR 研究 81 星集群训练 700 亿参数模型时的梯度交换。",
+          "entry": "2026-12-29_arxiv-pcor-collective-routing-space-ai-clusters",
+          "url": "https://arxiv.org/abs/2612.42567"
+        }
+      ],
+      "shipping_en": "No product trains across satellites. Starcloud lists a nanoGPT training run dated 24 November 2025 on its single satellite, without loss, duration or energy figures.",
+      "shipping_zh": "没有跨卫星训练的产品。Starcloud 列出 2025 年 11 月 24 日在其单颗卫星上完成的 nanoGPT 训练，未给出损失、时长或能耗数据。",
+      "shipping_refs": [
+        {
+          "label": "Starcloud-1",
+          "entry": null,
+          "url": "https://starcloud.com/starcloud-1"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No federated or distributed training between two satellites in orbit was found.",
+          "zh": "未找到两颗在轨卫星之间的联邦或分布式训练。"
+        },
+        {
+          "en": "Convergence times use small benchmarks such as MNIST and CIFAR; none uses a sensor stream from the constellation itself.",
+          "zh": "收敛时间基于 MNIST、CIFAR 等小型基准，没有使用星座自身的传感器数据流。"
+        },
+        {
+          "en": "Google's design paper names undetected radiation-induced bit flips as a particular concern for model training; no source read measures their effect on a training job in orbit.",
+          "zh": "Google 的设计论文把未被发现的辐射致比特翻转列为模型训练的突出隐患；所读来源没有在轨训练任务受其影响的实测。"
+        },
+        {
+          "en": "Poisoned links are studied only in simulation: with half the links attacked, both plain averaging and the median failed without the proposed interleaver.",
+          "zh": "链路投毒只有仿真研究：一半链路受攻击且不用所提交织器时，普通平均与中位数聚合都失效。"
+        }
+      ]
+    },
+    {
+      "id": "learned-network-control",
+      "question_en": "Do learned controllers make better or faster routing, beam and handover decisions than conventional ones?",
+      "question_zh": "在路由、波束和切换决策上，学习型控制器是否比传统方法更好或更快？",
+      "summary_en": "The clearest gain is decision time. Trained graph networks answer in milliseconds to under a second where a solver needs seconds to minutes, usually with similar or slightly lower solution quality. Gains in delay or throughput are larger on paper but are measured against each paper's own baselines, all in simulation. Learned beam schedulers can also be manipulated: the JANUS attack succeeded in 67 to 92% of cases against a learned policy. Timing on satellite-class hardware exists for payload and beam configuration, not for network-wide control.",
+      "summary_zh": "最明确的收益是决策时间。求解器需要数秒到数分钟的问题，训练好的图网络用几毫秒到不足一秒即可给出结果，解的质量通常相近或略低。时延和吞吐的纸面增益更大，但都是相对各论文自选基线的仿真结果。学习型波束调度器也可能被操纵：JANUS 攻击对学习型策略的成功率为 67% 至 92%。星载级硬件上的计时数据只有载荷与波束配置，没有全网控制。",
+      "metrics": [
+        {
+          "id": "decision_ms",
+          "label_en": "Decision time",
+          "label_zh": "决策时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "latency_cut_pct",
+          "label_en": "Mean delay reduction against the paper's baseline",
+          "label_zh": "相对论文基线的平均时延降幅",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "attack_success_pct",
+          "label_en": "Attack success against the scheduler",
+          "label_zh": "针对调度器的攻击成功率",
+          "unit": "%",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "decision_ms",
+          "value": 17,
+          "value_text": "17 ms average; 2,738 times faster than a commercial solver, as stated",
+          "conditions_en": "SaTE traffic engineering with a graph network on a GPU; simulated 4,236-satellite Starlink; read from a page reproducing the paper text",
+          "conditions_zh": "SaTE 流量工程，图网络运行于 GPU；仿真的 4,236 星 Starlink；数据读自转载论文正文的页面",
+          "evidence": "simulated",
+          "who": "SaTE (SIGCOMM 2025)",
+          "date": "2025-09",
+          "entry": null,
+          "url": "https://bxhu2004.pages.dev/sci/BatchPapers/2025-sigcomm/sate"
+        },
+        {
+          "metric": "decision_ms",
+          "value": 620,
+          "value_text": "620 ms",
+          "conditions_en": "NEO-GNN assigns satellites, ground cells and gateways; about 4,750 nodes, Starlink Phase I model over the US",
+          "conditions_zh": "NEO-GNN 分配卫星、地面小区与信关站；约 4,750 个节点，美国上空的 Starlink 一期模型",
+          "evidence": "simulated",
+          "who": "NEO-GNN (Jayarajan et al.)",
+          "date": "2026-06-30",
+          "entry": "2026-07-02_arxiv-neo-gnn-leo-orchestration",
+          "url": "https://arxiv.org/abs/2606.31950"
+        },
+        {
+          "metric": "decision_ms",
+          "value": 64000,
+          "value_text": "more than 64 s (lower bound listed)",
+          "conditions_en": "Gurobi solver on the same assignment problem",
+          "conditions_zh": "Gurobi 求解器，同一分配问题",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Gurobi, run by the NEO-GNN authors",
+          "date": "2026-06-30",
+          "entry": "2026-07-02_arxiv-neo-gnn-leo-orchestration",
+          "url": "https://arxiv.org/abs/2606.31950"
+        },
+        {
+          "metric": "decision_ms",
+          "value": 8,
+          "value_text": "about 8 ms; sum rate about 9% below the iterative solver",
+          "conditions_en": "CRNet beamforming for a geostationary satellite sharing a band with a base station; smallest scenario",
+          "conditions_zh": "CRNet 波束赋形，地球静止轨道卫星与基站共用频段；最小场景",
+          "evidence": "simulated",
+          "who": "CRNet (Xiang et al.)",
+          "date": "2026-12-01",
+          "entry": "2026-12-04_arxiv-crnet-hetero-gnn-qos-beamforming-cognitive-satellite-terrestrial",
+          "url": "https://arxiv.org/abs/2612.00748"
+        },
+        {
+          "metric": "decision_ms",
+          "value": 2000,
+          "value_text": "2.0 s",
+          "conditions_en": "Iterative solver (successive convex approximation) in the same smallest scenario",
+          "conditions_zh": "同一最小场景下的迭代求解器（逐次凸近似）",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Iterative solver, run by the CRNet authors",
+          "date": "2026-12-01",
+          "entry": "2026-12-04_arxiv-crnet-hetero-gnn-qos-beamforming-cognitive-satellite-terrestrial",
+          "url": "https://arxiv.org/abs/2612.00748"
+        },
+        {
+          "metric": "decision_ms",
+          "value": 6.45,
+          "value_text": "6.45 ms for the payload configuration; 24.34 ms with seven beamforming runs",
+          "conditions_en": "Quantised networks on an AMD Versal AI board; bench test, 10,000 runs",
+          "conditions_zh": "量化网络运行于 AMD Versal AI 板卡；台架测试 10,000 次",
+          "evidence": "testbed",
+          "who": "SPAICE project (University of Luxembourg)",
+          "date": "2025-10",
+          "entry": null,
+          "url": "https://orbilu.uni.lu/handle/10993/66173"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 13.4,
+          "value_text": "13.4% lower mean, 66.7% lower 99th-percentile latency",
+          "conditions_en": "RAMA routing with per-satellite memory, frozen weights; 140-satellite Kepler model; against double deep Q-network routing",
+          "conditions_zh": "RAMA 路由，每星带经验记忆，权重冻结；140 星 Kepler 模型；对比双深度 Q 网络路由",
+          "evidence": "simulated",
+          "who": "RAMA (Li and Hu)",
+          "date": "2026-10-30",
+          "entry": "2026-11-03_arxiv-rama-retrieval-augmented-multi-agent-routing-leo",
+          "url": "https://arxiv.org/abs/2610.42068"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 93.2,
+          "value_text": "93.2% lower mean latency",
+          "conditions_en": "Same method on the 1,584-satellite Starlink shell; shortest-path routing with full topology knowledge still did better on almost every measure",
+          "conditions_zh": "同一方法，1,584 星 Starlink 壳层；掌握完整拓扑的最短路径法在几乎所有指标上仍更优",
+          "evidence": "simulated",
+          "who": "RAMA (Li and Hu)",
+          "date": "2026-10-30",
+          "entry": "2026-11-03_arxiv-rama-retrieval-augmented-multi-agent-routing-leo",
+          "url": "https://arxiv.org/abs/2610.42068"
+        },
+        {
+          "metric": "attack_success_pct",
+          "value": 92.09,
+          "value_text": "67.43 to 92.09% depending on injected traffic (upper end listed)",
+          "conditions_en": "JANUS fake-demand attack on a learned beam-hopping policy, 0.2 to 5 Gbit/s injected",
+          "conditions_zh": "JANUS 伪造需求攻击，目标为学习型跳波束策略，注入 0.2–5 Gbit/s",
+          "evidence": "simulated",
+          "who": "JANUS (Aviv et al.)",
+          "date": "2026-09-17",
+          "entry": "2026-09-19_arxiv-janus-dos-beam-hopping-leo",
+          "url": "https://arxiv.org/abs/2609.19977"
+        },
+        {
+          "metric": "attack_success_pct",
+          "value": 98.73,
+          "value_text": "98.73% in a single window, median 0.44 Gbit/s injected",
+          "conditions_en": "Same attack on a rank-based scheduler without learning",
+          "conditions_zh": "同一攻击，目标为不含学习的排序式调度器",
+          "evidence": "simulated",
+          "who": "JANUS (Aviv et al.)",
+          "date": "2026-09-17",
+          "entry": "2026-09-19_arxiv-janus-dos-beam-hopping-leo",
+          "url": "https://arxiv.org/abs/2609.19977"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Graph network trained to imitate or replace a solver",
+          "name_zh": "用图网络模仿或替代求解器",
+          "idea_en": "Satellites, cells, gateways and links become a graph; the network outputs an allocation directly.",
+          "idea_zh": "把卫星、小区、信关站和链路建成图，网络直接输出分配方案。",
+          "strength_en": "Fast, and NEO-GNN kept more than 90% coverage with 40% of satellites failed.",
+          "strength_zh": "速度快；NEO-GNN 在 40% 卫星失效时覆盖率仍超过 90%。",
+          "limit_en": "Feasibility is not guaranteed: CRNet met the rate targets in 71 to 77% of cases in its two small scenarios.",
+          "limit_zh": "不保证可行：CRNet 在两个较小场景中仅 71–77% 的样本满足速率要求。",
+          "refs": [
+            {
+              "label": "SaTE, 2025",
+              "entry": null,
+              "url": "https://bxhu2004.pages.dev/sci/BatchPapers/2025-sigcomm/sate"
+            },
+            {
+              "label": "NEO-GNN, 2026",
+              "entry": "2026-07-02_arxiv-neo-gnn-leo-orchestration",
+              "url": "https://arxiv.org/abs/2606.31950"
+            },
+            {
+              "label": "CRNet, 2026",
+              "entry": "2026-12-04_arxiv-crnet-hetero-gnn-qos-beamforming-cognitive-satellite-terrestrial",
+              "url": "https://arxiv.org/abs/2612.00748"
+            }
+          ]
+        },
+        {
+          "name_en": "Reinforcement learning per beam, satellite or user",
+          "name_zh": "按波束、卫星或用户的强化学习",
+          "idea_en": "Agents choose beams, power, next hop or target satellite from local state.",
+          "idea_zh": "智能体根据本地状态选择波束、功率、下一跳或目标卫星。",
+          "strength_en": "Works without a central solver; one handover agent raised availability to 99.32%, 1.67 points above a threshold rule.",
+          "strength_zh": "无需集中求解；某切换智能体把可用率提高到 99.32%，比门限规则高 1.67 个百分点。",
+          "limit_en": "Trained for one geometry: that agent fell to 47.44% at a 70 degree elevation limit, partly from coverage gaps.",
+          "limit_zh": "针对单一几何训练：该智能体在 70 度仰角门限下降到 47.44%，部分源于覆盖空洞。",
+          "refs": [
+            {
+              "label": "Beam hopping and power, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2501.02309"
+            },
+            {
+              "label": "Topology-aware handover, 2026",
+              "entry": "2026-11-16_arxiv-topology-aware-handover-ppo-leo-service-continuity",
+              "url": "https://arxiv.org/abs/2611.16878"
+            },
+            {
+              "label": "Multi-orbit handover, 2026",
+              "entry": "2026-08-17_arxiv-marl-multi-orbit-handover-power",
+              "url": "https://arxiv.org/abs/2608.14335"
+            },
+            {
+              "label": "Interference-graph beam hopping, 2026",
+              "entry": "2026-10-22_arxiv-interference-graph-marl-beam-hopping-leo",
+              "url": "https://arxiv.org/abs/2610.28248"
+            }
+          ]
+        },
+        {
+          "name_en": "Memory added to a routing agent",
+          "name_zh": "给路由智能体加入记忆",
+          "idea_en": "Each satellite retrieves similar past cases before choosing the next hop.",
+          "idea_zh": "每颗卫星在选择下一跳前检索相似的历史案例。",
+          "strength_en": "Stayed stable under online updating where the baseline degraded.",
+          "strength_zh": "在线更新时保持稳定，而基线性能下降。",
+          "limit_en": "Simulation only, with memory and compute on the satellite not measured.",
+          "limit_zh": "仅有仿真，星上存储与计算开销未实测。",
+          "refs": [
+            {
+              "label": "RAMA, 2026",
+              "entry": "2026-11-03_arxiv-rama-retrieval-augmented-multi-agent-routing-leo",
+              "url": "https://arxiv.org/abs/2610.42068"
+            }
+          ]
+        },
+        {
+          "name_en": "Language model sets goals, a solver decides",
+          "name_zh": "语言模型定目标，求解器做决策",
+          "idea_en": "The model turns an operator request into constraints, weights or solver code; fixed code makes each decision.",
+          "idea_zh": "模型把操作员需求转成约束、权重或求解代码，每次决策由确定性代码完成。",
+          "strength_en": "Keeps the language model out of the fast loop and allows checks on its output.",
+          "strength_zh": "语言模型不进入快速环路，其输出可被校验。",
+          "limit_en": "Tested on small or simulated cases; STR-Agent's request parser was fine-tuned to reach 92.45% accuracy.",
+          "limit_zh": "只在小规模或仿真案例上测试；STR-Agent 的需求解析经微调后准确率为 92.45%。",
+          "refs": [
+            {
+              "label": "ISL-OR-Agent, 2026",
+              "entry": "2026-12-24_arxiv-isl-or-agent-llm-satellite-te-modeling",
+              "url": "https://arxiv.org/abs/2612.34426"
+            },
+            {
+              "label": "Mission-aware LEO sensing, 2026",
+              "entry": "2026-08-27_arxiv-llm-mission-aware-ris-leo-isac-orchestration",
+              "url": "https://arxiv.org/abs/2608.25803"
+            },
+            {
+              "label": "STR-Agent, 2026",
+              "entry": "2026-09-18_arxiv-str-agent-llm-leo-routing",
+              "url": "https://arxiv.org/abs/2609.20347"
+            }
+          ]
+        },
+        {
+          "name_en": "Predict the change, keep the solver",
+          "name_zh": "预测变化，保留求解器",
+          "idea_en": "Predict which links will vanish, then run the usual optimiser on what remains.",
+          "idea_zh": "先预测哪些链路将消失，再对剩余部分运行常规优化器。",
+          "strength_en": "The allocation step stays unchanged and checkable; link prediction reached F1 0.872 for links about to drop.",
+          "strength_zh": "分配步骤不变且可校验；对即将断开链路的预测 F1 为 0.872。",
+          "limit_en": "Labels come from simulated geometry, not observed link failures.",
+          "limit_zh": "标签来自仿真几何，而非实际观测的链路故障。",
+          "refs": [
+            {
+              "label": "Predictive SaTE, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2612.06844"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-10",
+          "event_en": "A study of frequency planning by reinforcement learning warns that no single design works across scenarios.",
+          "event_zh": "一项用强化学习做频率规划的研究指出，没有一种设计适用于所有场景。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2010.08015"
+        },
+        {
+          "date": "2025-01",
+          "event_en": "Joint beam hopping and power control by reinforcement learning is extended to several satellites.",
+          "event_zh": "强化学习的跳波束与功率联合控制扩展到多颗卫星。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.02309"
+        },
+        {
+          "date": "2025-09",
+          "event_en": "SaTE reports millisecond traffic engineering for a 4,236-satellite model.",
+          "event_zh": "SaTE 报告对 4,236 星模型实现毫秒级流量工程。",
+          "entry": null,
+          "url": "https://bxhu2004.pages.dev/sci/BatchPapers/2025-sigcomm/sate"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "The SPAICE project times payload-control networks on a Versal board.",
+          "event_zh": "SPAICE 项目在 Versal 板卡上测得载荷控制网络的耗时。",
+          "entry": null,
+          "url": "https://orbilu.uni.lu/handle/10993/66173"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "NEO-GNN fits full assignment within a 20-second reconfiguration cycle.",
+          "event_zh": "NEO-GNN 在 20 秒重配置周期内完成完整分配。",
+          "entry": "2026-07-02_arxiv-neo-gnn-leo-orchestration",
+          "url": "https://arxiv.org/abs/2606.31950"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "JANUS shows that ordinary-looking demand can steer beam schedulers.",
+          "event_zh": "JANUS 表明看似正常的需求流量可以操纵波束调度器。",
+          "entry": "2026-09-19_arxiv-janus-dos-beam-hopping-leo",
+          "url": "https://arxiv.org/abs/2609.19977"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "RAMA adds retrieved experience to per-satellite routing.",
+          "event_zh": "RAMA 在逐星路由中加入检索到的经验。",
+          "entry": "2026-11-03_arxiv-rama-retrieval-augmented-multi-agent-routing-leo",
+          "url": "https://arxiv.org/abs/2610.42068"
+        }
+      ],
+      "shipping_en": "No operator statement of a learned routing, beam or handover controller in service was found. STR-Agent publishes its code, and the SPAICE boards are a laboratory testbed.",
+      "shipping_zh": "未找到运营商说明其路由、波束或切换已采用学习型控制器。STR-Agent 公开了代码，SPAICE 板卡属于实验室测试平台。",
+      "shipping_refs": [
+        {
+          "label": "STR-Agent, 2026",
+          "entry": "2026-09-18_arxiv-str-agent-llm-leo-routing",
+          "url": "https://arxiv.org/abs/2609.20347"
+        },
+        {
+          "label": "SPAICE project, 2025",
+          "entry": null,
+          "url": "https://orbilu.uni.lu/handle/10993/66173"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No learned controller here was tested on a live constellation or on recorded operator network state.",
+          "zh": "这里没有学习型控制器在真实星座或运营商实际网络状态数据上测试。"
+        },
+        {
+          "en": "No shared benchmark: each routing or beam paper uses its own traffic, geometry and baselines.",
+          "zh": "缺少公共基准：每篇路由或波束论文都用自己的流量、几何和基线。"
+        },
+        {
+          "en": "The defence tested against JANUS lowered attack success on the learned policy by 42.3 points but did not remove it.",
+          "zh": "针对 JANUS 测试的防御把学习型策略的攻击成功率降低 42.3 个百分点，但未能消除。"
+        },
+        {
+          "en": "Decision times for network-wide control come from ground computers, not satellite processors.",
+          "zh": "全网控制的决策时间来自地面计算机，而非星载处理器。"
+        }
+      ]
+    },
+    {
+      "id": "learned-onboard-receiver",
+      "question_en": "Can a learned receiver or channel estimator meet the time and power budget of a satellite payload?",
+      "question_zh": "学习型接收机或信道估计器能否满足卫星载荷的时延和功耗预算？",
+      "summary_en": "For small channel estimators, one result on embedded hardware says yes: ANNA ran in 0.372 ms (99th percentile) on a 10 W board, under the 0.5 ms target its authors adopted, at some cost in accuracy against a larger network. Accuracy across channel types is the weaker point, and full neural receivers have mixed results: an ESA project reports severe throughput loss with its DeepRx variant. All records listed here use simulated channels, and no learned receiver was found running in orbit.",
+      "summary_zh": "对小型信道估计器，已有一项嵌入式硬件结果给出肯定回答：ANNA 在 10 W 板卡上第 99 百分位耗时 0.372 ms，低于作者采用的 0.5 ms 目标，但精度低于更大的网络。跨信道类型的精度是较弱的一环，完整神经接收机的结果也不一致：一个 ESA 项目报告其 DeepRx 变体吞吐严重下降。这里列出的记录都使用仿真信道，未找到在轨运行的学习型接收机。",
+      "metrics": [
+        {
+          "id": "p99_ms",
+          "label_en": "Inference latency, 99th percentile",
+          "label_zh": "推理时延（第 99 百分位）",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "nmse_db",
+          "label_en": "Channel-estimation error (NMSE)",
+          "label_zh": "信道估计误差（NMSE）",
+          "unit": "dB",
+          "better": "lower"
+        },
+        {
+          "id": "snr_loss_db",
+          "label_en": "Gap to the reference receiver",
+          "label_zh": "与参考接收机的差距",
+          "unit": "dB",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "p99_ms",
+          "value": 0.372,
+          "value_text": "0.372 ms, 1.814 mJ per sample",
+          "conditions_en": "ANNA uplink estimator, half-precision on a 10 W Jetson Orin NX; 51 resource blocks at 2 GHz",
+          "conditions_zh": "ANNA 上行估计器，半精度，10 W Jetson Orin NX；2 GHz、51 个资源块",
+          "evidence": "testbed",
+          "who": "ANNA (Camelo Botero et al.)",
+          "date": "2026-11-15",
+          "entry": "2026-11-18_arxiv-anna-attention-free-channel-estimation-regenerative-ntn-payloads",
+          "url": "https://arxiv.org/abs/2611.20271"
+        },
+        {
+          "metric": "p99_ms",
+          "value": 1.515,
+          "value_text": "1.515 ms",
+          "conditions_en": "AttRNet, the most accurate learned model in the same test and board",
+          "conditions_zh": "AttRNet，同一测试和板卡中精度最高的学习型模型",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "AttRNet, run by the ANNA authors",
+          "date": "2026-11-15",
+          "entry": "2026-11-18_arxiv-anna-attention-free-channel-estimation-regenerative-ntn-payloads",
+          "url": "https://arxiv.org/abs/2611.20271"
+        },
+        {
+          "metric": "p99_ms",
+          "value": 0.0595,
+          "value_text": "0.0595 ms",
+          "conditions_en": "HELENA downlink estimator on an RTX PRO 4500 workstation GPU; on the 10 W board it missed the 0.5 ms target",
+          "conditions_zh": "HELENA 下行估计器，RTX PRO 4500 工作站 GPU；在 10 W 板卡上未达到 0.5 ms 目标",
+          "evidence": "testbed",
+          "who": "HELENA for NTN (Camelo Botero et al.)",
+          "date": "2026-09-13",
+          "entry": "2026-09-17_arxiv-helena-ntn-channel-estimation",
+          "url": "https://arxiv.org/abs/2609.14735"
+        },
+        {
+          "metric": "nmse_db",
+          "value": -19.06,
+          "value_text": "-19.06 dB mean",
+          "conditions_en": "ANNA; simulated uplink at 600 km, 0 to 20 dB SNR, receiver frequency correction on",
+          "conditions_zh": "ANNA；仿真上行，600 km 轨道，信噪比 0–20 dB，开启接收端频偏校正",
+          "evidence": "simulated",
+          "who": "ANNA (Camelo Botero et al.)",
+          "date": "2026-11-15",
+          "entry": "2026-11-18_arxiv-anna-attention-free-channel-estimation-regenerative-ntn-payloads",
+          "url": "https://arxiv.org/abs/2611.20271"
+        },
+        {
+          "metric": "nmse_db",
+          "value": -20.19,
+          "value_text": "-20.19 dB mean",
+          "conditions_en": "AttRNet on the same uplink data",
+          "conditions_zh": "AttRNet，同一上行数据",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "AttRNet, run by the ANNA authors",
+          "date": "2026-11-15",
+          "entry": "2026-11-18_arxiv-anna-attention-free-channel-estimation-regenerative-ntn-payloads",
+          "url": "https://arxiv.org/abs/2611.20271"
+        },
+        {
+          "metric": "snr_loss_db",
+          "value": 0.25,
+          "value_text": "about 0.25 dB from the per-channel oracle",
+          "conditions_en": "Selective mixture of neural receivers; simulated uplink, 8-antenna satellite at 600 km, 3.5 GHz, ideal Doppler and timing correction",
+          "conditions_zh": "选择式多专家神经接收机；仿真上行，600 km、8 天线卫星，3.5 GHz，假设多普勒与定时校正理想",
+          "evidence": "simulated",
+          "who": "University of Bremen (Düe et al.)",
+          "date": "2026-11-27",
+          "entry": "2026-12-01_arxiv-deployable-learned-neural-receivers-ntn-mixture-of-experts-satellite-hardware",
+          "url": "https://arxiv.org/abs/2611.37286"
+        },
+        {
+          "metric": "snr_loss_db",
+          "value": 0.2,
+          "value_text": "within 0.2 dB (upper bound listed), at 27% of the cost for 64-APSK",
+          "conditions_en": "KAN-LUT demapper built from lookup tables, against a per-cluster Gaussian log-MAP demapper; 16-, 32- and 64-APSK through a nonlinear amplifier",
+          "conditions_zh": "KAN-LUT 查表解映射器，对比逐簇高斯 log-MAP 解映射器；16/32/64-APSK，经非线性放大器",
+          "evidence": "simulated",
+          "who": "KAN-LUT (Tekbıyık et al.)",
+          "date": "2026-11-15",
+          "entry": "2026-11-18_arxiv-kan-lut-demapper-apsk-nonlinear-satellite-links",
+          "url": "https://arxiv.org/abs/2611.20068"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Compact channel estimator",
+          "name_zh": "紧凑型信道估计器",
+          "idea_en": "A small convolutional network fills in the channel from pilots; the rest of the receiver is conventional.",
+          "idea_zh": "小型卷积网络由导频恢复信道，接收机其余部分保持常规。",
+          "strength_en": "Fits a 0.5 ms budget on a 10 W board.",
+          "strength_zh": "可在 10 W 板卡上满足 0.5 ms 预算。",
+          "limit_en": "Error rate and throughput were not reported, only estimation error.",
+          "limit_zh": "只报告估计误差，未报告误码率和吞吐。",
+          "refs": [
+            {
+              "label": "ANNA, 2026",
+              "entry": "2026-11-18_arxiv-anna-attention-free-channel-estimation-regenerative-ntn-payloads",
+              "url": "https://arxiv.org/abs/2611.20271"
+            },
+            {
+              "label": "HELENA for NTN, 2026",
+              "entry": "2026-09-17_arxiv-helena-ntn-channel-estimation",
+              "url": "https://arxiv.org/abs/2609.14735"
+            }
+          ]
+        },
+        {
+          "name_en": "Neural receiver with several experts",
+          "name_zh": "多专家神经接收机",
+          "idea_en": "Train one receiver per channel type and select one at run time.",
+          "idea_zh": "为每类信道训练一个接收机，运行时选择其一。",
+          "strength_en": "Handles mixed urban and rural channels with one expert executed at a time.",
+          "strength_zh": "每次只运行一个专家，即可应对城市与乡村混合信道。",
+          "limit_en": "Stores about 52 MB for three experts; hardware figures come from a synthesised model file, not a finished deployment.",
+          "limit_zh": "三个专家需存储约 52 MB；硬件数据来自综合后的模型文件，并非完成的部署。",
+          "refs": [
+            {
+              "label": "Bremen neural receiver, 2026",
+              "entry": "2026-12-01_arxiv-deployable-learned-neural-receivers-ntn-mixture-of-experts-satellite-hardware",
+              "url": "https://arxiv.org/abs/2611.37286"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned lookup tables",
+          "name_zh": "学习得到的查找表",
+          "idea_en": "Store the learned functions as tables so that inference is reads and additions.",
+          "idea_zh": "把学到的函数存成表，推理只需查表和加法。",
+          "strength_en": "Tens of kilobytes and about one fifth the cost of an ordinary neural demapper.",
+          "strength_zh": "只需几十 KB，成本约为普通神经解映射器的五分之一。",
+          "limit_en": "Covers demapping only and is simulated.",
+          "limit_zh": "只涉及解映射，且为仿真。",
+          "refs": [
+            {
+              "label": "KAN-LUT, 2026",
+              "entry": "2026-11-18_arxiv-kan-lut-demapper-apsk-nonlinear-satellite-links",
+              "url": "https://arxiv.org/abs/2611.20068"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned transmit precoder",
+          "name_zh": "学习型发射预编码",
+          "idea_en": "A graph network sets beam weights and power with amplifier distortion included.",
+          "idea_zh": "图网络在考虑功放失真的情况下设定波束权重与功率。",
+          "strength_en": "36 to 582 times faster than the iterative solver.",
+          "strength_zh": "比迭代求解器快 36 至 582 倍。",
+          "limit_en": "One geometry and channel model; retraining is needed outside the trained power range.",
+          "limit_zh": "只有一种几何和信道模型；超出训练功率范围需重新训练。",
+          "refs": [
+            {
+              "label": "Nonlinear-amplifier precoder, 2026",
+              "entry": "2026-10-29_arxiv-gnn-precoder-nonlinear-pa-qos-satellite-downlink",
+              "url": "https://arxiv.org/abs/2610.26153"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-09",
+          "event_en": "Learned equalisation of the 5G broadcast channel is trained with data from a real over-the-satellite testbed.",
+          "event_zh": "用真实经星测试床数据训练 5G 广播信道的学习型均衡。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2309.14923"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "ESA lists the AI-DEM demodulator project as completed; the planned port to an onboard processor core was dropped.",
+          "event_zh": "ESA 将 AI-DEM 解调器项目列为完成；原计划移植到星载处理器核的工作被放弃。",
+          "entry": null,
+          "url": "https://resilience.esa.int/archives/projects/aidem"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "ESA's TANNDEM project reports gains for a hybrid decoder and channel estimator, and failure of its DeepRx variant.",
+          "event_zh": "ESA 的 TANNDEM 项目报告混合译码器与信道估计器有增益，而 DeepRx 变体失败。",
+          "entry": null,
+          "url": "https://resilience.esa.int/projects/tanndem"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "HELENA is retrained for satellite channels and misses the 0.5 ms target on a 10 W board.",
+          "event_zh": "HELENA 针对卫星信道重新训练，在 10 W 板卡上未达 0.5 ms 目标。",
+          "entry": "2026-09-17_arxiv-helena-ntn-channel-estimation",
+          "url": "https://arxiv.org/abs/2609.14735"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "ANNA meets that target on the same class of board.",
+          "event_zh": "ANNA 在同类板卡上达到该目标。",
+          "entry": "2026-11-18_arxiv-anna-attention-free-channel-estimation-regenerative-ntn-payloads",
+          "url": "https://arxiv.org/abs/2611.20271"
+        }
+      ],
+      "shipping_en": "No satellite payload with a learned receiver was found. ESA's TANNDEM project tested on Jetson Orin and an AMD (Xilinx) VCK190 board; AI-DEM delivered a GPU-accelerated software simulator.",
+      "shipping_zh": "未找到采用学习型接收机的卫星载荷。ESA 的 TANNDEM 项目在 Jetson Orin 和 AMD（Xilinx）VCK190 板卡上测试；AI-DEM 交付的是 GPU 加速的软件仿真器。",
+      "shipping_refs": [
+        {
+          "label": "ESA TANNDEM",
+          "entry": null,
+          "url": "https://resilience.esa.int/projects/tanndem"
+        },
+        {
+          "label": "ESA AI-DEM",
+          "entry": null,
+          "url": "https://resilience.esa.int/archives/projects/aidem"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No learned receiver was tested on signals received by a satellite in orbit.",
+          "zh": "没有学习型接收机在卫星在轨接收的信号上测试。"
+        },
+        {
+          "en": "ANNA and HELENA report channel error, not block error rate or throughput.",
+          "zh": "ANNA 与 HELENA 报告的是信道误差，而非误块率或吞吐。"
+        },
+        {
+          "en": "The Bremen authors report a cross-scenario mismatch: training and evaluating on the same channel type did not necessarily give the best result, and the cause is not resolved.",
+          "zh": "不来梅的作者报告了跨场景失配：在同一类信道上训练和评估并不一定得到最好的结果，原因尚未厘清。"
+        },
+        {
+          "en": "Radiation effects on the stored weights are not evaluated in these receiver papers.",
+          "zh": "这些接收机论文没有评估辐射对已存权重的影响。"
+        }
+      ]
+    },
+    {
+      "id": "fault-detection-and-repair",
+      "question_en": "How reliably can AI detect satellite faults, interference and attacks, and repair onboard software?",
+      "question_zh": "AI 能多可靠地发现卫星故障、干扰与攻击，并修复星上软件？",
+      "summary_en": "On ESA's public telemetry benchmark, results swing widely with the mission and channel set: scores near 0.95 on small channel subsets do not carry over to full telemetry. In mid-2026 a graph attention network reached 0.78 on the full Mission 1 set. Language-model agents that repair satellite software from the ground restored 192 of 224 faulty applications in a software testbed. None of these repair results comes from a spacecraft.",
+      "summary_zh": "在 ESA 公开的遥测基准上，结果随任务和通道集合变化很大：小通道子集上接近 0.95 的得分不能推广到全量遥测。2026 年年中，图注意力网络在 Mission 1 全通道集上达到 0.78。由地面语言模型智能体修复卫星软件，在软件测试床中恢复了 224 个故障应用中的 192 个。这些修复结果都不是来自真实航天器。",
+      "metrics": [
+        {
+          "id": "event_f05",
+          "label_en": "Event-wise F0.5 on ESA telemetry",
+          "label_zh": "ESA 遥测事件级 F0.5",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "id": "f1",
+          "label_en": "F1 score (other data sets)",
+          "label_zh": "F1 分数（其他数据集）",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "id": "recovery_s",
+          "label_en": "Mean recovery time",
+          "label_zh": "平均恢复时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "repaired_pct",
+          "label_en": "Faulty applications restored",
+          "label_zh": "恢复的故障应用比例",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "event_f05",
+          "value": 0.968,
+          "value_text": "0.968, anomalies only",
+          "conditions_en": "Pruned Telemanom (LSTM forecasting); ESA Mission 1, six-channel subset, real archived telemetry",
+          "conditions_zh": "剪枝版 Telemanom（LSTM 预测）；ESA Mission 1，六通道子集，真实历史遥测",
+          "evidence": "testbed",
+          "who": "ESA-ADB benchmark (Kotowski et al.)",
+          "date": "2024-06-25",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.17826"
+        },
+        {
+          "metric": "event_f05",
+          "value": 0.949,
+          "value_text": "0.949, all events",
+          "conditions_en": "Windowed isolation forest; ESA Mission 2, channels 18 to 28; the authors call this subset relatively trivial",
+          "conditions_zh": "滑窗孤立森林；ESA Mission 2，通道 18–28；作者称该子集相对简单",
+          "evidence": "testbed",
+          "who": "ESA-ADB benchmark (Kotowski et al.)",
+          "date": "2024-06-25",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.17826"
+        },
+        {
+          "metric": "event_f05",
+          "value": 0.7809,
+          "value_text": "0.7809",
+          "conditions_en": "Graph attention network, ESA Mission 1, full channel set; own event-matching rule, so not directly comparable with the rows above",
+          "conditions_zh": "图注意力网络，ESA Mission 1 全通道集；采用自定的事件匹配规则，与上述数据不可直接比较",
+          "evidence": "testbed",
+          "who": "ESA-ADB deployment study",
+          "date": "2026-07-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.07335"
+        },
+        {
+          "metric": "f1",
+          "value": 0.946,
+          "value_text": "0.946",
+          "conditions_en": "Fully connected network on the OPS-SAT telemetry data set; short single-channel segments from a real CubeSat, evaluated on the ground",
+          "conditions_zh": "全连接网络，OPS-SAT 遥测数据集；真实立方星的单通道短片段，地面评测",
+          "evidence": "testbed",
+          "who": "OPSSAT-AD benchmark",
+          "date": "2024-06-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.04730"
+        },
+        {
+          "metric": "f1",
+          "value": 0.8563,
+          "value_text": "85.63% macro-F1, 91.66% accuracy",
+          "conditions_en": "Multimodal Transformer detecting cyberattacks on the UNSW-IoTSAT data set, split to avoid leakage; the data set comes from a hybrid testbed with real sensor readings and simulated orbits",
+          "conditions_zh": "多模态 Transformer 检测网络攻击，UNSW-IoTSAT 数据集，采用防泄漏划分；该数据集来自混合测试床，传感器读数为实测、轨道为仿真",
+          "evidence": "emulated",
+          "who": "Stein et al.",
+          "date": "2026-09-09",
+          "entry": "2026-09-14_arxiv-temporal-multimodal-dl-leo-cyberattack-detection",
+          "url": "https://arxiv.org/abs/2609.10746"
+        },
+        {
+          "metric": "f1",
+          "value": 0.8351,
+          "value_text": "0.8351; false-positive rate 0.0553",
+          "conditions_en": "Agon radio-interference detector, 17,281 snapshots of a public simulated data set of low-orbit interference to a geostationary downlink",
+          "conditions_zh": "Agon 射频干扰检测器，公开仿真数据集中的 17,281 个快照，场景为低轨卫星对静止轨道下行链路的干扰",
+          "evidence": "simulated",
+          "who": "Agon (Yang et al., Fudan)",
+          "date": "2026-06-12",
+          "entry": "2026-06-15_arxiv-agon-satellite-interference-detection",
+          "url": "https://arxiv.org/abs/2606.14147"
+        },
+        {
+          "metric": "recovery_s",
+          "value": 29.94,
+          "value_text": "29.94 s mean",
+          "conditions_en": "DistriMend, ground language-model agent with onboard executors; 8 to 32 satellites as containers, 10 Mbit/s ground link, 54 configurations",
+          "conditions_zh": "DistriMend，地面语言模型智能体加星上执行器；以容器模拟 8–32 颗卫星，星地链路 10 Mbit/s，54 种配置",
+          "evidence": "emulated",
+          "who": "DistriMend (Luo et al.)",
+          "date": "2026-12-29",
+          "entry": "2026-12-30_arxiv-distrimend-llm-repair-orbital-computing",
+          "url": "https://arxiv.org/abs/2612.46481"
+        },
+        {
+          "metric": "repaired_pct",
+          "value": 85.7,
+          "value_text": "192 of 224 (85.7%, derived), within 600 s",
+          "conditions_en": "SatMend, ground language-model agent; 16 to 64 satellites, NASA F Prime components, software in the loop",
+          "conditions_zh": "SatMend，地面语言模型智能体；16–64 颗卫星，NASA F Prime 组件，软件在环",
+          "evidence": "emulated",
+          "who": "SatMend (Luo et al.)",
+          "date": "2026-11-22",
+          "entry": "2026-11-25_arxiv-satmend-llm-agents-software-repair-intermittent-ground-contact",
+          "url": "https://arxiv.org/abs/2611.29227"
+        },
+        {
+          "metric": "repaired_pct",
+          "value": 55.4,
+          "value_text": "124 of 224 (55.4%, derived)",
+          "conditions_en": "RepairAgent in the same SatMend test",
+          "conditions_zh": "同一 SatMend 测试中的 RepairAgent",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "RepairAgent, run by the SatMend authors",
+          "date": "2026-11-22",
+          "entry": "2026-11-25_arxiv-satmend-llm-agents-software-repair-intermittent-ground-contact",
+          "url": "https://arxiv.org/abs/2611.29227"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Forecast and compare",
+          "name_zh": "预测并比较",
+          "idea_en": "A network predicts each telemetry channel and flags large errors.",
+          "idea_zh": "网络预测各遥测通道，偏差过大即告警。",
+          "strength_en": "Needs few labelled faults; piloted by NASA on the SMAP satellite.",
+          "strength_zh": "所需故障标签少；NASA 曾在 SMAP 卫星上试点。",
+          "limit_en": "Weak where telemetry is not periodic or follows commands, as in ESA Mission 2.",
+          "limit_zh": "遥测无周期性或受指令驱动时效果差，如 ESA Mission 2。",
+          "refs": [
+            {
+              "label": "LSTM anomaly detection, 2018",
+              "entry": null,
+              "url": "https://arxiv.org/abs/1802.04431"
+            },
+            {
+              "label": "ESA-ADB, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2406.17826"
+            }
+          ]
+        },
+        {
+          "name_en": "Supervised classifiers",
+          "name_zh": "有监督分类器",
+          "idea_en": "Train on labelled events, with graph attention to link channels.",
+          "idea_zh": "用已标注事件训练，以图注意力关联各通道。",
+          "strength_en": "Scored higher than unsupervised methods on full channel sets.",
+          "strength_zh": "在全通道集上得分高于无监督方法。",
+          "limit_en": "Need labels, which new missions lack; training took up to 91 hours in one study.",
+          "limit_zh": "需要标签，而新任务没有；某研究中训练最长达 91 小时。",
+          "refs": [
+            {
+              "label": "ESA-ADB deployment study, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.07335"
+            },
+            {
+              "label": "OPSSAT-AD, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2407.04730"
+            }
+          ]
+        },
+        {
+          "name_en": "Radio and cyber monitoring",
+          "name_zh": "射频与网络监测",
+          "idea_en": "Pre-train on unlabelled signals or fuse radio, hardware and orbit data, then classify.",
+          "idea_zh": "先用无标签信号预训练，或融合射频、硬件与轨道数据，再做分类。",
+          "strength_en": "Covers threats that telemetry limits miss.",
+          "strength_zh": "覆盖遥测门限发现不了的威胁。",
+          "limit_en": "A detector can be fooled: in simulation, 6 of 23 attackable channels were evaded with small perturbations that passed the link's error check.",
+          "limit_zh": "检测器可被欺骗：仿真中，23 个可攻击通道里有 6 个被能通过链路校验的小扰动绕过。",
+          "refs": [
+            {
+              "label": "Agon, 2026",
+              "entry": "2026-06-15_arxiv-agon-satellite-interference-detection",
+              "url": "https://arxiv.org/abs/2606.14147"
+            },
+            {
+              "label": "Multimodal attack detection, 2026",
+              "entry": "2026-09-14_arxiv-temporal-multimodal-dl-leo-cyberattack-detection",
+              "url": "https://arxiv.org/abs/2609.10746"
+            },
+            {
+              "label": "NullSpace attack, 2026",
+              "entry": "2026-12-08_arxiv-nullspace-attack-ldpc-syndrome-ml-watchdog-keyed-interleaver-amrcc-leo-federated",
+              "url": "https://arxiv.org/abs/2612.06438"
+            }
+          ]
+        },
+        {
+          "name_en": "Ground agent repairs, satellite executes",
+          "name_zh": "地面智能体修复，卫星执行",
+          "idea_en": "A language model diagnoses and writes fixes on the ground; validated actions are sent during contact windows.",
+          "idea_zh": "语言模型在地面诊断并编写修复，经验证的操作在过境窗口内上传。",
+          "strength_en": "Repair continues after contact ends, because actions are already on board.",
+          "strength_zh": "操作已在星上，过境结束后修复仍可继续。",
+          "limit_en": "Short contact hurts: DistriMend service loss rose from 4.08% overall to 17.89% when contact closed 30 s after the fault.",
+          "limit_zh": "过境过短影响明显：故障后 30 秒即失联时，DistriMend 的服务损失由总体 4.08% 升至 17.89%。",
+          "refs": [
+            {
+              "label": "SatMend, 2026",
+              "entry": "2026-11-25_arxiv-satmend-llm-agents-software-repair-intermittent-ground-contact",
+              "url": "https://arxiv.org/abs/2611.29227"
+            },
+            {
+              "label": "DistriMend, 2026",
+              "entry": "2026-12-30_arxiv-distrimend-llm-repair-orbital-computing",
+              "url": "https://arxiv.org/abs/2612.46481"
+            }
+          ]
+        },
+        {
+          "name_en": "Small onboard decision model with a rule checker",
+          "name_zh": "星上小型决策模型加规则检查",
+          "idea_en": "Score a fixed list of actions instead of generating text, then apply hard rules.",
+          "idea_zh": "对固定动作列表打分而非生成文本，再用硬规则检查。",
+          "strength_en": "90.3 ms median decision on an Apple M6 chip; accuracy 85.3% raw and 93.3% with rules.",
+          "strength_zh": "Apple M6 芯片上决策中位数 90.3 ms；原始准确率 85.3%，加规则后 93.3%。",
+          "limit_en": "Synthetic questions only, no satellite hardware.",
+          "limit_zh": "只用合成问题，没有星载硬件。",
+          "refs": [
+            {
+              "label": "SatOps-Decision, 2026",
+              "entry": "2026-11-02_arxiv-satops-decision-discriminative-onboard-satellite-operations",
+              "url": "https://arxiv.org/abs/2610.38697"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018-02",
+          "event_en": "NASA researchers describe LSTM anomaly detection piloted on the SMAP satellite.",
+          "event_zh": "NASA 研究者介绍在 SMAP 卫星试点的 LSTM 异常检测。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1802.04431"
+        },
+        {
+          "date": "2024-06",
+          "event_en": "ESA partners release two labelled benchmarks from real missions, ESA-ADB and OPSSAT-AD.",
+          "event_zh": "ESA 合作方发布两个来自真实任务的标注基准：ESA-ADB 与 OPSSAT-AD。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.17826"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "Agon reports interference detection across C, Ku and Ka bands.",
+          "event_zh": "Agon 报告跨 C、Ku、Ka 频段的干扰检测。",
+          "entry": "2026-06-15_arxiv-agon-satellite-interference-detection",
+          "url": "https://arxiv.org/abs/2606.14147"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "A follow-up study adds graph models and training cost on the ESA benchmark.",
+          "event_zh": "后续研究在 ESA 基准上加入图模型与训练成本。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.07335"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "SatMend tests language-model repair for whole constellations.",
+          "event_zh": "SatMend 测试面向整个星座的语言模型修复。",
+          "entry": "2026-11-25_arxiv-satmend-llm-agents-software-repair-intermittent-ground-contact",
+          "url": "https://arxiv.org/abs/2611.29227"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "DistriMend extends repair to computing jobs that span satellites.",
+          "event_zh": "DistriMend 把修复扩展到跨星计算任务。",
+          "entry": "2026-12-30_arxiv-distrimend-llm-repair-orbital-computing",
+          "url": "https://arxiv.org/abs/2612.46481"
+        }
+      ],
+      "shipping_en": "The ESA-ADB and OPSSAT-AD data sets are public. NASA described a pilot for SMAP in 2018. No operator statement of language-model repair on a flying satellite was found.",
+      "shipping_zh": "ESA-ADB 与 OPSSAT-AD 数据集均已公开。NASA 在 2018 年介绍过 SMAP 试点。未找到运营商在在轨卫星上使用语言模型修复的说明。",
+      "shipping_refs": [
+        {
+          "label": "ESA-ADB, 2024",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.17826"
+        },
+        {
+          "label": "OPSSAT-AD, 2024",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.04730"
+        },
+        {
+          "label": "LSTM anomaly detection, 2018",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1802.04431"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No benchmark covers a constellation of near-identical satellites; the public sets are single missions.",
+          "zh": "没有覆盖大量近似相同卫星的星座级基准，公开数据集都来自单个任务。"
+        },
+        {
+          "en": "In the ESA benchmark no tested method identified the nine true anomalies of Mission 2 accurately among many rare normal events.",
+          "zh": "在 ESA 基准中，没有方法能在大量罕见正常事件中准确找出 Mission 2 的九个真实异常。"
+        },
+        {
+          "en": "Repair agents were tested with injected faults in containers or simulators, not with flight failures.",
+          "zh": "修复智能体只在容器或仿真器中用注入故障测试，没有用真实飞行故障。"
+        },
+        {
+          "en": "Agent repair still relies on ground contact; no result shows the language model itself running on board.",
+          "zh": "智能体修复仍依赖星地联系，没有结果显示语言模型本身在星上运行。"
+        }
+      ]
+    }
+  ]
+}

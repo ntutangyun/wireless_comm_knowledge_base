@@ -9,7 +9,7 @@ title_zh: "从智能体式到自生成式的 AI 原生 6G 网络管理：自编�
 url: "https://arxiv.org/abs/2607.06786"
 source_quality: full
 topics: [6G, AI-native, agentic-AI, autonomous-networks, network-management, LAM]
-topic_primary: 6g-vision
+topic_primary: cellular-ai
 topics_secondary: [cellular-ai]
 novelty_score: 3
 ---

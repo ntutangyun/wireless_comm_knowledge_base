@@ -9,7 +9,7 @@ title_zh: "农田上的高可靠远程控制：面向 LEO 网络远程操控的�
 url: "https://arxiv.org/abs/2608.04326"
 source_quality: abstract_only
 topics: [LEO, NTN, remote-control, latency, Agriculture-4.0, OneWeb]
-topic_primary: sat-direct-device
+topic_primary: leo-constellations
 topics_secondary: [leo-constellations, sat-iot]
 novelty_score: 2
 cover: "https://arxiv.org/html/2608.04326v2/network-overview.png"

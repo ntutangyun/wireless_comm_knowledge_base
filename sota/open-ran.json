@@ -1,0 +1,1615 @@
+{
+  "schema_version": 1,
+  "topic": "open-ran",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: summaries of all 82 primary knowledge-base entries and about 45 entry files in detail (including related entries filed elsewhere), plus about 25 outside papers, operator releases and trade reports found by web and arXiv search. Several outside papers were read only as abstracts or in part. Blind spots: operators and vendors publish few measured figures; Chinese-language operator sources and paywalled papers were not searched; security, slicing and AI compute sharing on GPUs are left to other topics; almost no figure here has been independently confirmed.",
+  "coverage_zh": "已读：本主题全部 82 篇主条目的摘要，并细读约 45 篇条目（含归在其他主题下的相关条目），另有经网络和 arXiv 检索找到的约 25 篇外部论文、运营商新闻稿和行业报道，其中部分外部论文只读了摘要或局部。已知盲区：运营商和厂商很少公布实测数据；未检索中文运营商来源和付费论文；安全、切片以及 GPU 上的 AI 算力共享留给其他主题；这里几乎所有数据都未经独立验证。",
+  "threads": [
+    {
+      "id": "multi-vendor-performance",
+      "question_en": "What throughput do systems with an open fronthaul between radio unit and baseband deliver, and where are they in service?",
+      "question_zh": "在射频单元与基带之间采用开放前传的系统能达到多少吞吐量，又在哪里商用？",
+      "summary_en": "Laboratory systems built on the O-RAN split 7.2x fronthaul report from about 490 Mbps to 1.2 Gbps downlink over the air on up to 100 MHz carriers, with different antenna settings and phones. A London trial reports results as a share of the 3GPP theoretical maximum: 86% indoors, about 80% outdoors in good signal and 28% in poor signal. Operators report large deployments, but AT&T counts traffic on \"open-capable\" hardware, which is not the same as traffic on a mixed-vendor radio network. No operator source read here publishes throughput for a mixed-vendor site next to a single-vendor one.",
+      "summary_zh": "采用 O-RAN split 7.2x 前传的实验室系统，在最大 100 MHz 载波上报告的空口下行约为 490 Mbps 至 1.2 Gbps，天线配置和手机各不相同。伦敦的一项试验以占 3GPP 理论最大值的比例给出结果：室内 86%，室外信号良好时约 80%，信号差时 28%。运营商报告了大规模部署，但 AT&T 统计的是\"具备开放能力\"硬件上的流量，不等于多厂商混合组网上的流量。所读的运营商来源均未公布多厂商站点与单厂商站点的吞吐量对比。",
+      "metrics": [
+        {
+          "id": "dl_mbps",
+          "label_en": "Downlink cell throughput",
+          "label_zh": "小区下行吞吐量",
+          "unit": "Mbps",
+          "better": "higher"
+        },
+        {
+          "id": "dl_pct_theory",
+          "label_en": "Downlink throughput against the 3GPP theoretical maximum",
+          "label_zh": "下行吞吐量占 3GPP 理论最大值的比例",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "dl_mbps",
+          "value": 670.7,
+          "value_text": "670.7 Mb/s TCP (687.3 Mb/s UDP)",
+          "conditions_en": "SORU open-source radio unit with OCUDU baseband on a Jetson AGX Orin; 100 MHz, 2T2R, band n48/n78, one commercial phone, indoor line of sight",
+          "conditions_zh": "SORU 开源射频单元，配合运行于 Jetson AGX Orin 的 OCUDU 基带；100 MHz，2T2R，n48/n78 频段，一部商用手机，室内视距",
+          "evidence": "testbed",
+          "who": "SORU (Zhao, Zhang)",
+          "date": "2026-12-06",
+          "entry": "2026-12-09_arxiv-soru-open-source-5g-o-ru-rfsoc-rust-siderix-conformance-670mbps",
+          "url": "https://arxiv.org/abs/2612.09502"
+        },
+        {
+          "metric": "dl_mbps",
+          "value": 490,
+          "value_text": "about 490 Mbps UDP",
+          "conditions_en": "OCUDU baseband on OpenShift, Foxconn RPQN 4800 radio unit, one Samsung S23; unchanged with a real-time application attached",
+          "conditions_zh": "OpenShift 上的 OCUDU 基带，Foxconn RPQN 4800 射频单元，一部 Samsung S23；接入实时应用后吞吐量不变",
+          "evidence": "testbed",
+          "who": "E3Controller (Feraudo et al.)",
+          "date": "2026-09-02",
+          "entry": "2026-09-04_arxiv-e3controller-dapps-ocudu",
+          "url": "https://arxiv.org/abs/2609.03162"
+        },
+        {
+          "metric": "dl_mbps",
+          "value": 1200,
+          "value_text": "1.2 Gbps maximum with two phones (1.05 Gbps with one)",
+          "conditions_en": "X5G: NVIDIA GPU physical layer, OpenAirInterface upper layers, Foxconn 4T4R radio units; 100 MHz, 4 downlink layers, up to 256-QAM, fixed location, over the air",
+          "conditions_zh": "X5G：NVIDIA GPU 物理层，OpenAirInterface 高层，Foxconn 4T4R 射频单元；100 MHz，下行 4 层，最高 256-QAM，固定位置，空口测试",
+          "evidence": "testbed",
+          "who": "X5G (Villa et al.)",
+          "date": "2025-03-04",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.15935"
+        },
+        {
+          "metric": "dl_mbps",
+          "value": 1650,
+          "value_text": "higher than 1.65 Gbps",
+          "conditions_en": "X5G baseband with a Keysight emulator standing in for the radio unit and up to 25 phones; 100 MHz",
+          "conditions_zh": "X5G 基带，由 Keysight 仿真器代替射频单元和最多 25 部终端；100 MHz",
+          "evidence": "emulated",
+          "who": "X5G (Villa et al.)",
+          "date": "2025-03-04",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.15935"
+        },
+        {
+          "metric": "dl_pct_theory",
+          "value": 86,
+          "value_text": "86% average over ten runs (uplink 76%)",
+          "conditions_en": "Multi-vendor split 7.2x system, commercial phone and core, 4T4R downlink, about 8 m line of sight indoors; vendors not named",
+          "conditions_zh": "多厂商 split 7.2x 系统，商用手机和核心网，下行 4T4R，室内约 8 m 视距；未说明厂商",
+          "evidence": "testbed",
+          "who": "Digital Catapult (Mehran et al.)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-multi-vendor-5g-open-ran-e2e-field-trials-digital-catapult-london",
+          "url": "https://arxiv.org/abs/2612.13275"
+        },
+        {
+          "metric": "dl_pct_theory",
+          "value": 80,
+          "value_text": "80% (uplink 75%)",
+          "conditions_en": "Same programme, outdoor test site in central London, 100 MHz in band n77, 4T4R, several phones in good signal (SS-RSRP -75 to -90 dBm)",
+          "conditions_zh": "同一项目，伦敦市中心室外测试站点，n77 频段 100 MHz，4T4R，多部手机，信号良好（SS-RSRP -75 至 -90 dBm）",
+          "evidence": "testbed",
+          "who": "Digital Catapult (Mehran et al.)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-multi-vendor-5g-open-ran-e2e-field-trials-digital-catapult-london",
+          "url": "https://arxiv.org/abs/2612.13275"
+        },
+        {
+          "metric": "dl_pct_theory",
+          "value": 28,
+          "value_text": "28% (uplink 47%)",
+          "conditions_en": "Same outdoor site, poor signal (SS-RSRP below -105 dBm)",
+          "conditions_zh": "同一室外站点，信号差（SS-RSRP 低于 -105 dBm）",
+          "evidence": "testbed",
+          "who": "Digital Catapult (Mehran et al.)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-multi-vendor-5g-open-ran-e2e-field-trials-digital-catapult-london",
+          "url": "https://arxiv.org/abs/2612.13275"
+        },
+        {
+          "metric": "dl_pct_theory",
+          "value": 62,
+          "value_text": "62% at 509 users (89% up to 100 users)",
+          "conditions_en": "Cabled test with emulated phones and core, 2T2R downlink; checks how many users stay connected",
+          "conditions_zh": "有线连接测试，终端与核心网均为仿真，下行 2T2R；用于检验可保持连接的用户数",
+          "evidence": "emulated",
+          "who": "Digital Catapult (Mehran et al.)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-multi-vendor-5g-open-ran-e2e-field-trials-digital-catapult-london",
+          "url": "https://arxiv.org/abs/2612.13275"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Open baseband with a commercial radio unit",
+          "name_zh": "开源基带配商用射频单元",
+          "idea_en": "Run OCUDU or OpenAirInterface on a server and connect a bought radio unit over split 7.2x.",
+          "idea_zh": "在服务器上运行 OCUDU 或 OpenAirInterface，通过 split 7.2x 连接采购的射频单元。",
+          "strength_en": "Code can be inspected and changed; X5G and the E3Controller tests serve commercial phones.",
+          "strength_zh": "代码可查看和修改；X5G 与 E3Controller 的测试都能服务商用手机。",
+          "limit_en": "Limits come from the pairing: X5G leaves the special slot unused because of its radio unit.",
+          "limit_zh": "受限于具体配对：X5G 因射频单元的限制而未使用特殊时隙。",
+          "refs": [
+            {
+              "label": "X5G, 2024 (v5 2025)",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2406.15935"
+            },
+            {
+              "label": "E3Controller, 2026",
+              "entry": "2026-09-04_arxiv-e3controller-dapps-ocudu",
+              "url": "https://arxiv.org/abs/2609.03162"
+            }
+          ]
+        },
+        {
+          "name_en": "Open radio unit",
+          "name_zh": "开源射频单元",
+          "idea_en": "Build the radio unit itself from published FPGA logic and software.",
+          "idea_zh": "用公开的 FPGA 逻辑和软件实现射频单元本身。",
+          "strength_en": "SORU reports passing all applicable non-FDD fronthaul conformance tests on a commercial tester.",
+          "strength_zh": "SORU 报告在商用测试仪上通过了所有适用的非 FDD 前传一致性测试。",
+          "limit_en": "Category A only, one baseband tested, small transmit gain.",
+          "limit_zh": "仅支持 Category A，只对接过一种基带，发射增益小。",
+          "refs": [
+            {
+              "label": "SORU, 2026",
+              "entry": "2026-12-09_arxiv-soru-open-source-5g-o-ru-rfsoc-rust-siderix-conformance-670mbps",
+              "url": "https://arxiv.org/abs/2612.09502"
+            }
+          ]
+        },
+        {
+          "name_en": "Operator-led mixing of large vendors",
+          "name_zh": "运营商主导的大厂商混合组网",
+          "idea_en": "Keep one main baseband supplier and add radio units from others over the open interface.",
+          "idea_zh": "保留一家主基带供应商，通过开放接口引入其他厂商的射频单元。",
+          "strength_en": "Runs in commercial networks: DOCOMO connects a Nokia baseband to radio units of several suppliers.",
+          "strength_zh": "已用于商用网络：DOCOMO 把 Nokia 基带与多家供应商的射频单元相连。",
+          "limit_en": "Announcements rarely name the radio vendors or give performance; AT&T has not said when Nokia radios will work with Ericsson baseband in its network.",
+          "limit_zh": "公告很少说明射频厂商或给出性能；AT&T 尚未说明 Nokia 射频何时能在其网络中与 Ericsson 基带配合工作。",
+          "refs": [
+            {
+              "label": "DOCOMO and Nokia, 2026",
+              "entry": "2026-10-29_docomo-nokia-multivendor-oran-base-station-commercial-launch",
+              "url": "https://www.docomo.ne.jp/english/info/media_center/pr/2026/0911_00.html"
+            },
+            {
+              "label": "AT&T and Nokia radios, 2026",
+              "entry": "2026-12-26_lightreading-att-nokia-600mhz-open-ran-radios-ericsson-baseband",
+              "url": "https://www.lightreading.com/open-ran/at-t-brings-nokia-back-in-cozy-open-ran-with-ericsson"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-02",
+          "event_en": "A tutorial paper describes the O-RAN architecture, interfaces and open research platforms.",
+          "event_zh": "一篇教程论文介绍 O-RAN 架构、接口和开放研究平台。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2202.01032"
+        },
+        {
+          "date": "2024-06",
+          "event_en": "X5G describes an eight-node private 5G network with GPU baseband and split 7.2 radio units.",
+          "event_zh": "X5G 描述了采用 GPU 基带和 split 7.2 射频单元的八节点 5G 专网。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.15935"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "Vodafone says its German Open RAN site in Hannover is live and that Samsung will equip thousands of sites.",
+          "event_zh": "Vodafone 称其德国汉诺威的 Open RAN 站点已开通，Samsung 将为数千个站点供货。",
+          "entry": null,
+          "url": "https://www.vodafone.com/news/newsroom/technology/vodafone-advances-future-ready-radio-access-network"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "DOCOMO starts commercial operation of a Nokia baseband with radio units from several suppliers.",
+          "event_zh": "DOCOMO 开始商用 Nokia 基带与多家供应商射频单元的组合。",
+          "entry": "2026-10-29_docomo-nokia-multivendor-oran-base-station-commercial-launch",
+          "url": "https://www.docomo.ne.jp/english/info/media_center/pr/2026/0911_00.html"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "The O-RAN ALLIANCE PlugFest tests a shared radio unit, a 15 km fronthaul link and a 64x64 antenna system; no figures are released.",
+          "event_zh": "O-RAN ALLIANCE PlugFest 测试了共享射频单元、15 km 前传链路和 64x64 天线系统，未公布数据。",
+          "entry": "2026-12-26_oran-global-plugfest-fall-2026-ai-driven-solutions-results",
+          "url": "https://www.o-ran.org/press-releases/o-ran-global-plugfest-fall-2026-showcased-ai-driven-solutions-that-improve-network-operations-and-enable-new-use-cases"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "AT&T says 70% of its wireless traffic runs on open-capable platforms.",
+          "event_zh": "AT&T 称其 70% 的无线流量运行在具备开放能力的平台上。",
+          "entry": null,
+          "url": "https://www.telecomtv.com/content/at-t/at-t-achieves-open-ran-goal-building-a-more-flexible-network-56899/"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "SORU releases an open-source radio unit with conformance and over-the-air results.",
+          "event_zh": "SORU 发布开源射频单元，并给出一致性测试和空口结果。",
+          "entry": "2026-12-09_arxiv-soru-open-source-5g-o-ru-rfsoc-rust-siderix-conformance-670mbps",
+          "url": "https://arxiv.org/abs/2612.09502"
+        }
+      ],
+      "shipping_en": "Commercial networks exist. Rakuten Mobile's head of RAN cites more than 152,000 sites and over 330,000 cells in Japan. AT&T reports 70% of wireless traffic on open-capable platforms, DOCOMO runs a multi-vendor Nokia set-up, and Vodafone has started in Germany with Samsung. In open source, OCUDU published its second release in October 2026. All deployment figures are the companies' own.",
+      "shipping_zh": "已有商用网络。乐天移动 RAN 负责人称其在日本有超过 15.2 万个站点、33 万多个小区。AT&T 报告 70% 的无线流量运行在具备开放能力的平台上，DOCOMO 运行 Nokia 参与的多厂商配置，Vodafone 与 Samsung 已在德国启动部署。开源方面，OCUDU 于 2026 年 10 月发布第二个版本。所有部署数字均为企业自述。",
+      "shipping_refs": [
+        {
+          "label": "Rakuten Mobile, RCR Wireless, 2026",
+          "entry": null,
+          "url": "https://rcrwireless.com/20260925/open_ran/rakuten-mobile-o-ran"
+        },
+        {
+          "label": "AT&T, 2026",
+          "entry": null,
+          "url": "https://www.telecomtv.com/content/at-t/at-t-achieves-open-ran-goal-building-a-more-flexible-network-56899/"
+        },
+        {
+          "label": "DOCOMO and Nokia, 2026",
+          "entry": "2026-10-29_docomo-nokia-multivendor-oran-base-station-commercial-launch",
+          "url": "https://www.docomo.ne.jp/english/info/media_center/pr/2026/0911_00.html"
+        },
+        {
+          "label": "Vodafone, 2025",
+          "entry": null,
+          "url": "https://www.vodafone.com/news/newsroom/technology/vodafone-advances-future-ready-radio-access-network"
+        },
+        {
+          "label": "OCUDU second release, 2026",
+          "entry": "2026-10-21_ocudu-second-release-12-premier-members-cohere-zak-otfs-contract",
+          "url": "https://x.com/pulsone/status/2112219811589886384"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source compares a mixed-vendor site with a single-vendor site on the same spectrum and location.",
+          "zh": "没有来源在相同频谱和地点比较多厂商站点与单厂商站点。"
+        },
+        {
+          "en": "The London trial reports no latency and does not name the vendors.",
+          "zh": "伦敦试验未报告时延，也未说明厂商。"
+        },
+        {
+          "en": "Throughput for 64-antenna massive MIMO over the open fronthaul was not found; the PlugFest release gives no numbers.",
+          "zh": "未找到开放前传上 64 天线大规模 MIMO 的吞吐量数据；PlugFest 新闻稿没有给出数字。"
+        }
+      ]
+    },
+    {
+      "id": "control-loop-latency",
+      "question_en": "How quickly can a third-party application read the radio network and act on it?",
+      "question_zh": "第三方应用从读取无线网数据到施加控制需要多长时间？",
+      "summary_en": "It depends on where the application runs. Applications beside or inside the distributed unit (dApps and similar) report loops from microseconds to under half a millisecond for light workloads, and several milliseconds when a large neural network runs in the loop; xApps on the near-real-time RAN Intelligent Controller (RIC) report a few to tens of milliseconds; a language model choosing policies takes more than a second. The figures below cover different parts of the loop, so read each condition. Two studies show that the tail under load decides whether a deadline is met, not the idle median.",
+      "summary_zh": "取决于应用运行的位置。位于分布单元旁边或内部的应用（dApp 及类似形式）在轻量负载下报告的环路为微秒级到不足半毫秒，环路中运行大型神经网络时为数毫秒；近实时 RAN 智能控制器（RIC）上的 xApp 为几到几十毫秒；由语言模型选择策略则需一秒以上。下列数据覆盖环路的不同部分，请逐条看条件。两项研究表明，能否满足时限取决于负载下的尾部时延，而不是空闲时的中位数。",
+      "metrics": [
+        {
+          "id": "loop_ms",
+          "label_en": "Loop or segment latency",
+          "label_zh": "环路或分段时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "deadline_miss_pct",
+          "label_en": "Latency violation ratio",
+          "label_zh": "时延违规比例",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "loop_ms",
+          "value": 0.00522,
+          "value_text": "5.22 microseconds at the 99.9th percentile (0.288 microseconds idle)",
+          "conditions_en": "Scheduler request by direct in-process call, live OCUDU cell on the same NVIDIA DGX Spark; request path only",
+          "conditions_zh": "调度器请求，进程内直接调用，同一台 NVIDIA DGX Spark 上运行 OCUDU 实时小区；仅请求路径",
+          "evidence": "testbed",
+          "who": "DeepSig (O'Shea et al.)",
+          "date": "2026-09-07",
+          "entry": "2026-09-09_arxiv-airan-dapp-interface-timing-measurement",
+          "url": "https://arxiv.org/abs/2609.07805"
+        },
+        {
+          "metric": "loop_ms",
+          "value": 0.181,
+          "value_text": "181 microseconds at the 99.9th percentile (15.6 microseconds idle)",
+          "conditions_en": "Same request sent over SCTP loopback between processes, under the same cell load; misses the 100 microsecond deadline",
+          "conditions_zh": "同一请求经进程间 SCTP 环回发送，小区负载相同；超出 100 微秒时限",
+          "evidence": "testbed",
+          "who": "SCTP path, measured by DeepSig (O'Shea et al.)",
+          "date": "2026-09-07",
+          "entry": "2026-09-09_arxiv-airan-dapp-interface-timing-measurement",
+          "url": "https://arxiv.org/abs/2609.07805",
+          "baseline": true
+        },
+        {
+          "metric": "loop_ms",
+          "value": 0.1,
+          "value_text": "about 100 microseconds median round trip",
+          "conditions_en": "EdgeRIC beside an srsRAN base station, about one hundred physical and virtual users; round trip between base station and controller",
+          "conditions_zh": "EdgeRIC 与 srsRAN 基站同机部署，约一百个实体和虚拟用户；基站与控制器之间的往返",
+          "evidence": "testbed",
+          "who": "EdgeRIC (Ko et al.)",
+          "date": "2023-04-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2304.11199"
+        },
+        {
+          "metric": "loop_ms",
+          "value": 0.12,
+          "value_text": "115-120 microseconds median (upper end listed)",
+          "conditions_en": "One way, from OCUDU physical-layer samples to the application, over the E3 interface; Foxconn radio unit, one phone",
+          "conditions_zh": "单向，OCUDU 物理层采样经 E3 接口到应用；Foxconn 射频单元，一部手机",
+          "evidence": "testbed",
+          "who": "E3Controller (Feraudo et al.)",
+          "date": "2026-09-02",
+          "entry": "2026-09-04_arxiv-e3controller-dapps-ocudu",
+          "url": "https://arxiv.org/abs/2609.03162"
+        },
+        {
+          "metric": "loop_ms",
+          "value": 0.4,
+          "value_text": "about 400 microseconds average, below 450 microseconds",
+          "conditions_en": "Full dApp loop including decoding and decision, OpenAirInterface base station, local inter-process sockets",
+          "conditions_zh": "完整 dApp 环路，含解码与决策；OpenAirInterface 基站，本机进程间套接字",
+          "evidence": "testbed",
+          "who": "dApps framework (Lacava et al.)",
+          "date": "2025-01-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.16502"
+        },
+        {
+          "metric": "loop_ms",
+          "value": 7.31,
+          "value_text": "7.31 ms mean in separated containers (6.05 ms in co-located containers)",
+          "conditions_en": "dApp running the large Xception neural network on OpenAirInterface with a simulated radio link (no over-the-air segment); server with a GPU; the authors call the figures a lower bound",
+          "conditions_zh": "运行大型 Xception 神经网络的 dApp，OpenAirInterface 加仿真射频链路（无空口段）；服务器配有 GPU；作者称这些数值为下限",
+          "evidence": "emulated",
+          "who": "Performance characterization of dApps (Boeira et al.)",
+          "date": "2026-05-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2605.05426"
+        },
+        {
+          "metric": "loop_ms",
+          "value": 4,
+          "value_text": "0.5-4 ms typical (upper end listed); rare spikes above 100 ms",
+          "conditions_en": "xApp with a small model compiled into it, OpenAirInterface and FlexRIC; model inference itself takes 1-25 microseconds",
+          "conditions_zh": "小模型编译进 xApp，OpenAirInterface 与 FlexRIC；模型推理本身仅 1-25 微秒",
+          "evidence": "testbed",
+          "who": "Real-time AI in a near-RT RIC xApp, 2026",
+          "date": "2026-07-02",
+          "entry": "2026-07-04_arxiv-realtime-ai-near-rt-ric-xapp",
+          "url": "https://arxiv.org/abs/2607.01583"
+        },
+        {
+          "metric": "loop_ms",
+          "value": 13.3,
+          "value_text": "13.3 ms median for the decision; state collection within 0.4 ms, action delivery within 2.4 ms",
+          "conditions_en": "xTRUCE arbiter for four xApps, over the air on OpenAirInterface and FlexRIC; 10.7% of calls exceed the 0.1 s epoch",
+          "conditions_zh": "xTRUCE 仲裁四个 xApp，OpenAirInterface 与 FlexRIC 空口测试；10.7% 的调用超过 0.1 秒周期",
+          "evidence": "testbed",
+          "who": "xTRUCE (Xia et al.)",
+          "date": "2026-08-28",
+          "entry": "2026-09-01_arxiv-xtruce-provably-safe-oran-arbiter",
+          "url": "https://arxiv.org/abs/2608.28532"
+        },
+        {
+          "metric": "loop_ms",
+          "value": 1470,
+          "value_text": "1.47 s average policy inference, plus about 1.22 ms to install the policy",
+          "conditions_en": "xApp using Qwen3-8B on a Tesla P100; OpenAirInterface with a simulated radio, one user",
+          "conditions_zh": "xApp 使用 Tesla P100 上的 Qwen3-8B；OpenAirInterface 加仿真射频，一个用户",
+          "evidence": "emulated",
+          "who": "LLM traffic-control xApp (Triolo et al.)",
+          "date": "2026-11-19",
+          "entry": "2026-11-23_arxiv-llm-driven-traffic-control-xapp-dynamic-5g-ran-intents",
+          "url": "https://arxiv.org/abs/2611.25736"
+        },
+        {
+          "metric": "deadline_miss_pct",
+          "value": 3.3,
+          "value_text": "3.3% aggregate",
+          "conditions_en": "RIO, six xApps sharing one GTX 1080; swaps model sizes at runtime; srsRAN, USRP X310, commercial phones",
+          "conditions_zh": "RIO，六个 xApp 共享一块 GTX 1080，运行时切换模型规模；srsRAN，USRP X310，商用手机",
+          "evidence": "testbed",
+          "who": "RIO (Zhang et al.)",
+          "date": "2026-12-29",
+          "entry": "2026-12-30_arxiv-rio-oran-xapp-runtime-orchestration",
+          "url": "https://arxiv.org/abs/2612.46134"
+        },
+        {
+          "metric": "deadline_miss_pct",
+          "value": 85.6,
+          "value_text": "85.6% aggregate",
+          "conditions_en": "Fixed deployment of the same six xApps on the same host",
+          "conditions_zh": "同一主机上同样六个 xApp 的固定部署",
+          "evidence": "testbed",
+          "who": "Static orchestration, measured by the RIO authors",
+          "date": "2026-12-29",
+          "entry": "2026-12-30_arxiv-rio-oran-xapp-runtime-orchestration",
+          "url": "https://arxiv.org/abs/2612.46134",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "xApp on the near-real-time controller",
+          "name_zh": "近实时控制器上的 xApp",
+          "idea_en": "Applications receive reports and send control over the E2 interface, within 10 ms to 1 s.",
+          "idea_zh": "应用经 E2 接口接收上报并下发控制，时间尺度为 10 ms 至 1 s。",
+          "strength_en": "One controller can serve many base stations and is separate from the baseband.",
+          "strength_zh": "一个控制器可服务多个基站，并与基带分离。",
+          "limit_en": "Too slow for per-slot decisions, and co-located applications slow each other down.",
+          "limit_zh": "对逐时隙决策来说太慢，且同机应用会互相拖慢。",
+          "refs": [
+            {
+              "label": "Real-time AI xApp, 2026",
+              "entry": "2026-07-04_arxiv-realtime-ai-near-rt-ric-xapp",
+              "url": "https://arxiv.org/abs/2607.01583"
+            },
+            {
+              "label": "RIO, 2026",
+              "entry": "2026-12-30_arxiv-rio-oran-xapp-runtime-orchestration",
+              "url": "https://arxiv.org/abs/2612.46134"
+            }
+          ]
+        },
+        {
+          "name_en": "Application beside the baseband",
+          "name_zh": "基带旁的应用",
+          "idea_en": "A separate process on the same server reads signals through shared memory or the E3 interface and may return control.",
+          "idea_zh": "同一服务器上的独立进程通过共享内存或 E3 接口读取信号，并可返回控制。",
+          "strength_en": "Sub-millisecond, with access to signal samples; a crash can be isolated from the baseband.",
+          "strength_zh": "亚毫秒级，可访问信号采样；崩溃可与基带隔离。",
+          "limit_en": "Tail latency grows under baseband load: DeepSig measured 787 microseconds over ZeroMQ where 21.3 was seen idle.",
+          "limit_zh": "基带有负载时尾部时延变大：DeepSig 测得 ZeroMQ 从空闲时的 21.3 微秒升至 787 微秒。",
+          "refs": [
+            {
+              "label": "dApps, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2501.16502"
+            },
+            {
+              "label": "E3Controller, 2026",
+              "entry": "2026-09-04_arxiv-e3controller-dapps-ocudu",
+              "url": "https://arxiv.org/abs/2609.03162"
+            },
+            {
+              "label": "EdgeRIC, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2304.11199"
+            }
+          ]
+        },
+        {
+          "name_en": "Application inside the baseband process",
+          "name_zh": "基带进程内的应用",
+          "idea_en": "The application is loaded into the distributed unit and called directly, with the conventional function kept as fallback.",
+          "idea_zh": "应用加载到分布单元中直接调用，并保留传统功能作为回退。",
+          "strength_en": "Allows neural receivers in the signal path; DeepSig ran one for over 260,000 calls without a fallback.",
+          "strength_zh": "可把神经网络接收机放入信号通路；DeepSig 的一项运行超过 26 万次调用且无回退。",
+          "limit_en": "Gives up vendor neutrality and process isolation.",
+          "limit_zh": "牺牲厂商中立性和进程隔离。",
+          "refs": [
+            {
+              "label": "Measured interface requirements, 2026",
+              "entry": "2026-09-09_arxiv-airan-dapp-interface-timing-measurement",
+              "url": "https://arxiv.org/abs/2609.07805"
+            },
+            {
+              "label": "OCUDU dApp platform, 2026",
+              "entry": "2026-09-25_arxiv-ocudu-dapp-platform-live-cell-airan",
+              "url": "https://arxiv.org/abs/2609.07843"
+            }
+          ]
+        },
+        {
+          "name_en": "Language model as slow planner",
+          "name_zh": "用语言模型做慢速规划",
+          "idea_en": "A language model turns an operator goal into a policy, and a fixed checker validates it before use.",
+          "idea_zh": "语言模型把运营商目标转换为策略，由固定校验器检查后下发。",
+          "strength_en": "Handles goals stated in words: goals were met 91% of the time against 52% for one fixed set-up.",
+          "strength_zh": "可处理文字表述的目标：目标满足率为 91%，单一固定配置为 52%。",
+          "limit_en": "More than a second per decision; tested with one user on a simulated radio.",
+          "limit_zh": "每次决策需一秒以上；仅在仿真射频上以一个用户测试。",
+          "refs": [
+            {
+              "label": "LLM traffic-control xApp, 2026",
+              "entry": "2026-11-23_arxiv-llm-driven-traffic-control-xapp-dynamic-5g-ran-intents",
+              "url": "https://arxiv.org/abs/2611.25736"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-12",
+          "event_en": "ColO-RAN tests learned xApps on an emulated network of 7 base stations and 42 users.",
+          "event_zh": "ColO-RAN 在 7 个基站、42 个用户的仿真网络上测试学习型 xApp。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2112.09559"
+        },
+        {
+          "date": "2023-04",
+          "event_en": "EdgeRIC reports a control round trip of about 100 microseconds beside the base station.",
+          "event_zh": "EdgeRIC 报告基站旁控制往返约 100 微秒。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2304.11199"
+        },
+        {
+          "date": "2025-01",
+          "event_en": "A dApp framework reports complete loops below 450 microseconds on OpenAirInterface.",
+          "event_zh": "dApp 框架报告在 OpenAirInterface 上完整环路低于 450 微秒。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.16502"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "Nokia announces an AI-RAN platform that is to support dApps over the E3 interface.",
+          "event_zh": "Nokia 发布将通过 E3 接口支持 dApp 的 AI-RAN 平台。",
+          "entry": "2026-07-19_nokia-commercial-ai-ran-platform-e3-dapps",
+          "url": "https://the-mobile-network.com/2026/07/when-it-comes-to-nokias-new-ai-ran-keep-your-eye-on-the-dapps/"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "DeepSig measures interface tails under live baseband load and releases an in-process dApp platform.",
+          "event_zh": "DeepSig 测量基带实际负载下的接口尾部时延，并发布进程内 dApp 平台。",
+          "entry": "2026-09-09_arxiv-airan-dapp-interface-timing-measurement",
+          "url": "https://arxiv.org/abs/2609.07805"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "RIO shows deadline misses caused by xApps sharing one host and adapts model size at runtime.",
+          "event_zh": "RIO 展示 xApp 共享主机导致的时限违规，并在运行时调整模型规模。",
+          "entry": "2026-12-30_arxiv-rio-oran-xapp-runtime-orchestration",
+          "url": "https://arxiv.org/abs/2612.46134"
+        }
+      ],
+      "shipping_en": "Slow-loop applications are in commercial use: Rakuten says it finished a nationwide deployment of RIC applications, including third-party rApps, and Verizon plans a national rollout of the Ericsson Intelligent Controller. Fast-loop dApps are available as open source for OpenAirInterface and OCUDU. Nokia targets commercial availability of its E3-based platform in 2027. No commercial network running third-party dApps was found.",
+      "shipping_zh": "慢环路应用已商用：乐天称已完成 RIC 应用（含第三方 rApp）的全国部署，Verizon 计划在全国推出 Ericsson Intelligent Controller。快环路 dApp 有面向 OpenAirInterface 和 OCUDU 的开源实现。Nokia 计划其基于 E3 的平台于 2027 年商用。未发现运行第三方 dApp 的商用网络。",
+      "shipping_refs": [
+        {
+          "label": "Rakuten RIC deployment, 2026",
+          "entry": null,
+          "url": "https://symphony.rakuten.com/newsroom/rakuten-mobile-and-rakuten-symphony-advance-open-ran-innovation-with-third-party-rapp-integration-and-nationwide-ric-deployment"
+        },
+        {
+          "label": "Verizon and Ericsson, 2026",
+          "entry": "2026-11-30_comsoc-verizon-ericsson-eic-nationwide-rollout-rapps-aas-cell-shaper",
+          "url": "https://techblog.comsoc.org/2026/11/03/verizon-and-ericsson-advance-ai-native-ran-operations-with-nationwide-eic-rollout/"
+        },
+        {
+          "label": "OCUDU dApp platform, 2026",
+          "entry": "2026-09-25_arxiv-ocudu-dapp-platform-live-cell-airan",
+          "url": "https://arxiv.org/abs/2609.07843"
+        },
+        {
+          "label": "Nokia AI-RAN platform, 2026",
+          "entry": "2026-07-19_nokia-commercial-ai-ran-platform-e3-dapps",
+          "url": "https://the-mobile-network.com/2026/07/when-it-comes-to-nokias-new-ai-ran-keep-your-eye-on-the-dapps/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No loop latency has been published for an xApp or rApp in a commercial network.",
+          "zh": "没有公开的商用网络 xApp 或 rApp 环路时延数据。"
+        },
+        {
+          "en": "Interface tail latency was measured on one integrated host with a 51-resource-block cell, not with several full-bandwidth cells.",
+          "zh": "接口尾部时延只在一台集成主机和 51 个资源块的小区上测过，没有多个满带宽小区的数据。"
+        },
+        {
+          "en": "The authors attribute xApp spikes above 100 ms to operating-system scheduling and suggest a real-time kernel, but no run with that fix is reported.",
+          "zh": "作者把 xApp 超过 100 ms 的尖峰归因于操作系统调度，并建议采用实时内核，但没有报告采用后的测试。"
+        }
+      ]
+    },
+    {
+      "id": "application-conflicts",
+      "question_en": "What happens when several control applications act on the same radio network, and how well can conflicts be found and settled?",
+      "question_zh": "多个控制应用同时作用于同一无线网时会发生什么，冲突能否被发现和解决？",
+      "summary_en": "Harm from uncoordinated applications has been shown on emulated and laboratory networks: PACIFISTA reports up to 30% performance loss, and AURA shows two sensible agents pushing a shared resource limit back and forth. Detectors report near-perfect classification, but on synthetic or simulated conflicts where the rules that define a conflict are known. Newer work places an arbiter between applications and base station. The arbiter tests cover two to four applications, and no conflict data from a commercial network was found.",
+      "summary_zh": "应用之间缺乏协调的危害已在仿真和实验室网络中得到展示：PACIFISTA 报告性能损失最高 30%，AURA 展示了两个各自合理的智能体反复拉扯同一资源上限。检测器报告的分类准确率接近满分，但针对的是合成或仿真冲突，且冲突的判定规则已知。较新的工作在应用与基站之间加入仲裁器。仲裁器测试只涉及两到四个应用，未找到商用网络的冲突数据。",
+      "metrics": [
+        {
+          "id": "perf_loss_pct",
+          "label_en": "Performance loss caused by coexisting applications",
+          "label_zh": "应用共存造成的性能损失",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "service_violation_pct",
+          "label_en": "Service target violated",
+          "label_zh": "服务目标违规比例",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "classification_pct",
+          "label_en": "Conflicts classified correctly",
+          "label_zh": "冲突正确分类比例",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "perf_loss_pct",
+          "value": 30,
+          "value_text": "up to 30% performance degradation",
+          "conditions_en": "xApps with conflicting goals, no mitigation; Colosseum radio emulator, one software base station, 6 users",
+          "conditions_zh": "目标冲突的 xApp，无缓解措施；Colosseum 射频仿真器，一个软件基站，6 个用户",
+          "evidence": "emulated",
+          "who": "PACIFISTA (Brach del Prever et al.)",
+          "date": "2024-05-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.04395"
+        },
+        {
+          "metric": "perf_loss_pct",
+          "value": 16,
+          "value_text": "16% throughput loss",
+          "conditions_en": "xApps with similar goals, same emulator set-up",
+          "conditions_zh": "目标相近的 xApp，同一仿真环境",
+          "evidence": "emulated",
+          "who": "PACIFISTA (Brach del Prever et al.)",
+          "date": "2024-05-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.04395"
+        },
+        {
+          "metric": "service_violation_pct",
+          "value": 0.3,
+          "value_text": "0.3% (0.6% with no agents)",
+          "conditions_en": "AURA arbiter over two agents; throughput target of the neighbouring slice; OpenAirInterface and FlexRIC with simulated radio",
+          "conditions_zh": "AURA 仲裁两个智能体；相邻切片的吞吐量目标；OpenAirInterface 与 FlexRIC，仿真射频",
+          "evidence": "emulated",
+          "who": "AURA (Hashemi Natanzi, Tang)",
+          "date": "2026-09-16",
+          "entry": "2026-09-17_arxiv-aura-agentic-ran-arbitration-oran",
+          "url": "https://arxiv.org/abs/2609.18857"
+        },
+        {
+          "metric": "service_violation_pct",
+          "value": 55,
+          "value_text": "40-55% (upper end listed)",
+          "conditions_en": "Same set-up without arbitration (one agent alone, or both agents)",
+          "conditions_zh": "同一环境，无仲裁（单个智能体或两个智能体）",
+          "evidence": "emulated",
+          "who": "No arbitration, measured by the AURA authors",
+          "date": "2026-09-16",
+          "entry": "2026-09-17_arxiv-aura-agentic-ran-arbitration-oran",
+          "url": "https://arxiv.org/abs/2609.18857",
+          "baseline": true
+        },
+        {
+          "metric": "service_violation_pct",
+          "value": 0,
+          "value_text": "0% at every tested level of false proposals",
+          "conditions_en": "xTRUCE arbiter; committed user rate floor, four xApps with deliberately corrupted proposals, over the air",
+          "conditions_zh": "xTRUCE 仲裁器；承诺的用户速率下限，四个 xApp 的提案被有意破坏，空口测试",
+          "evidence": "testbed",
+          "who": "xTRUCE (Xia et al.)",
+          "date": "2026-08-28",
+          "entry": "2026-09-01_arxiv-xtruce-provably-safe-oran-arbiter",
+          "url": "https://arxiv.org/abs/2608.28532"
+        },
+        {
+          "metric": "service_violation_pct",
+          "value": 24.7,
+          "value_text": "up to 24.7% of physically feasible actions",
+          "conditions_en": "Same test, proposals applied directly, highest corruption level (0.8)",
+          "conditions_zh": "同一测试，提案直接执行，破坏程度最高（0.8）",
+          "evidence": "testbed",
+          "who": "Direct execution, measured by the xTRUCE authors",
+          "date": "2026-08-28",
+          "entry": "2026-09-01_arxiv-xtruce-provably-safe-oran-arbiter",
+          "url": "https://arxiv.org/abs/2608.28532",
+          "baseline": true
+        },
+        {
+          "metric": "classification_pct",
+          "value": 100,
+          "value_text": "100% (200 of 200 conflicts)",
+          "conditions_en": "PolyCoD graph method on synthetic conflicts, 10 xApps, 15 parameters, 20 performance indicators; the conflict definition is built into the method",
+          "conditions_zh": "PolyCoD 图方法，合成冲突，10 个 xApp、15 个参数、20 个性能指标；冲突定义内建于方法中",
+          "evidence": "simulated",
+          "who": "PolyCoD",
+          "date": "2026-12-15",
+          "entry": "2026-12-18_arxiv-polycod-polynomial-time-xapp-conflict-detection-open-ran",
+          "url": "https://arxiv.org/abs/2612.24384"
+        },
+        {
+          "metric": "classification_pct",
+          "value": 81.5,
+          "value_text": "81.5% (163 of 200 conflicts)",
+          "conditions_en": "Two-layer graph neural network on the same synthetic set",
+          "conditions_zh": "两层图神经网络，同一合成数据集",
+          "evidence": "simulated",
+          "who": "Graph neural network, measured by the PolyCoD authors",
+          "date": "2026-12-15",
+          "entry": "2026-12-18_arxiv-polycod-polynomial-time-xapp-conflict-detection-open-ran",
+          "url": "https://arxiv.org/abs/2612.24384",
+          "baseline": true
+        },
+        {
+          "metric": "classification_pct",
+          "value": 99.05,
+          "value_text": "99.05% (graph neural network); 100% with oversampling of rare classes",
+          "conditions_en": "Energy-saving against handover-optimisation xApp, ns3-oran simulation",
+          "conditions_zh": "节能 xApp 与切换优化 xApp 冲突，ns3-oran 仿真",
+          "evidence": "simulated",
+          "who": "AI-Powered Conflict Management in Open RAN",
+          "date": "2026-02-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.19758"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Profile applications before deployment",
+          "name_zh": "部署前对应用画像",
+          "idea_en": "Run each application alone in a test network, record its effect and estimate conflicts from the profiles.",
+          "idea_zh": "在测试网络中单独运行每个应用，记录其影响并据此估计冲突。",
+          "strength_en": "Warns the operator before a live network is touched.",
+          "strength_zh": "在触及现网之前向运营商预警。",
+          "limit_en": "The profile is only as accurate as the test network.",
+          "limit_zh": "画像的准确度取决于测试网络。",
+          "refs": [
+            {
+              "label": "PACIFISTA, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2405.04395"
+            }
+          ]
+        },
+        {
+          "name_en": "Detect conflicts from dependency graphs",
+          "name_zh": "用依赖图检测冲突",
+          "idea_en": "Model which application changes which parameter and which indicator it affects, then search for overlaps.",
+          "idea_zh": "建模各应用改变哪些参数、影响哪些指标，再查找重叠。",
+          "strength_en": "Fast: PolyCoD took 2.29 ms on a small case.",
+          "strength_zh": "速度快：PolyCoD 在小规模案例中用时 2.29 ms。",
+          "limit_en": "Needs the dependencies to be known; finds conflicts but does not settle them.",
+          "limit_zh": "需要已知依赖关系；只发现冲突，不解决冲突。",
+          "refs": [
+            {
+              "label": "PolyCoD, 2026",
+              "entry": "2026-12-18_arxiv-polycod-polynomial-time-xapp-conflict-detection-open-ran",
+              "url": "https://arxiv.org/abs/2612.24384"
+            },
+            {
+              "label": "AI-powered conflict management, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.19758"
+            },
+            {
+              "label": "Conflict mitigation framework, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2305.07117"
+            }
+          ]
+        },
+        {
+          "name_en": "Arbitrate every action",
+          "name_zh": "逐项仲裁",
+          "idea_en": "A gatekeeper checks each proposed action against limits, waiting times and priorities before it reaches the base station.",
+          "idea_zh": "由守门模块在动作到达基站前，按限值、等待时间和优先级逐项检查。",
+          "strength_en": "Works without knowing how the applications decide, including language-model agents.",
+          "strength_zh": "无需了解应用如何决策，也适用于语言模型智能体。",
+          "limit_en": "Someone loses: under AURA the protected slice still missed its delay target 92.9% of the time, against 82.8% with no agents.",
+          "limit_zh": "总有一方受损：AURA 下受保护切片仍有 92.9% 的时间未达时延目标，无智能体时为 82.8%。",
+          "refs": [
+            {
+              "label": "AURA, 2026",
+              "entry": "2026-09-17_arxiv-aura-agentic-ran-arbitration-oran",
+              "url": "https://arxiv.org/abs/2609.18857"
+            },
+            {
+              "label": "xTRUCE, 2026",
+              "entry": "2026-09-01_arxiv-xtruce-provably-safe-oran-arbiter",
+              "url": "https://arxiv.org/abs/2608.28532"
+            }
+          ]
+        },
+        {
+          "name_en": "Try the options in a digital twin",
+          "name_zh": "在数字孪生中试算",
+          "idea_en": "Score the conflicting actions in a simulated copy of the network and apply the preferred one.",
+          "idea_zh": "在网络的仿真副本中为冲突动作打分，执行得分较高者。",
+          "strength_en": "Can weigh energy against rate for each decision.",
+          "strength_zh": "可在每次决策时权衡能耗与速率。",
+          "limit_en": "Depends on twin accuracy: with 10 dB of drift the regret of a COMIX-style method rose from 0.159 to 11.19 in simulation.",
+          "limit_zh": "依赖孪生精度：仿真中出现 10 dB 漂移时，COMIX 类方法的遗憾值从 0.159 升至 11.19。",
+          "refs": [
+            {
+              "label": "COMIX, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2501.14619"
+            },
+            {
+              "label": "Twin-fidelity-aware arbiter, 2026",
+              "entry": "2026-07-28_arxiv-twin-fidelity-xapp-conflict-oran",
+              "url": "https://arxiv.org/abs/2607.22857"
+            }
+          ]
+        },
+        {
+          "name_en": "Intervene only when needed",
+          "name_zh": "仅在必要时干预",
+          "idea_en": "Check whether the goals are compatible, or whether the degradation will pass, before overriding an application.",
+          "idea_zh": "在否决某个应用之前，先判断目标是否相容或劣化是否会自行消失。",
+          "strength_en": "Fewer interventions: 30% fewer than fixed priority in one simulation.",
+          "strength_zh": "干预更少：一项仿真中比固定优先级少 30%。",
+          "limit_en": "Studied for one pair of applications in simulation.",
+          "limit_zh": "仅在仿真中针对一对应用研究过。",
+          "refs": [
+            {
+              "label": "Compatibility conditions, 2026",
+              "entry": "2026-10-14_arxiv-compatibility-aware-conflict-mitigation-ai-ran-agents",
+              "url": "https://arxiv.org/abs/2610.07415"
+            },
+            {
+              "label": "Confidence-aware triage, 2026",
+              "entry": "2026-11-12_arxiv-confidence-aware-xapp-conflict-triage-oran-ns3-oran",
+              "url": "https://arxiv.org/abs/2611.13516"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-01",
+          "event_en": "Team learning lets xApps coordinate their choices in simulation.",
+          "event_zh": "团队学习让多个 xApp 在仿真中协调决策。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2201.07385"
+        },
+        {
+          "date": "2023-05",
+          "event_en": "A conflict detection and mitigation framework for the near-real-time controller is evaluated in simulation.",
+          "event_zh": "面向近实时控制器的冲突检测与缓解框架在仿真中得到评估。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2305.07117"
+        },
+        {
+          "date": "2024-05",
+          "event_en": "PACIFISTA profiles xApps on a radio emulator to predict conflicts before deployment.",
+          "event_zh": "PACIFISTA 在射频仿真器上为 xApp 画像，在部署前预测冲突。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.04395"
+        },
+        {
+          "date": "2025-01",
+          "event_en": "COMIX uses a digital twin to choose between conflicting power-control actions.",
+          "event_zh": "COMIX 用数字孪生在冲突的功率控制动作之间做选择。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.14619"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "xTRUCE checks proposals from language-model xApps over the air.",
+          "event_zh": "xTRUCE 在空口测试中检查语言模型 xApp 的提案。",
+          "entry": "2026-09-01_arxiv-xtruce-provably-safe-oran-arbiter",
+          "url": "https://arxiv.org/abs/2608.28532"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "AURA shows and damps oscillation between two agents on a running 5G stack.",
+          "event_zh": "AURA 在运行中的 5G 协议栈上展示并抑制两个智能体之间的振荡。",
+          "entry": "2026-09-17_arxiv-aura-agentic-ran-arbitration-oran",
+          "url": "https://arxiv.org/abs/2609.18857"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A five-phone testbed logs 147 slice-cap violations in 276 control cycles.",
+          "event_zh": "五部手机的测试床在 276 个控制周期中记录到 147 次切片上限违规。",
+          "entry": "2026-10-27_arxiv-xapp-conflicts-oran-slicing-vs-per-ue-scheduling-testbed",
+          "url": "https://arxiv.org/abs/2610.32254"
+        }
+      ],
+      "shipping_en": "No product with documented automatic conflict resolution between applications of different vendors was found. The research prototypes run mostly on OpenAirInterface with FlexRIC. The AURA authors note that the slice control in upstream OpenAirInterface acknowledged commands without enforcing them, so they added enforcement themselves.",
+      "shipping_zh": "未找到文档中说明可自动解决不同厂商应用间冲突的产品。研究原型多运行于 OpenAirInterface 与 FlexRIC。AURA 作者指出，OpenAirInterface 上游版本的切片控制只确认命令而不执行，他们自行补充了执行机制。",
+      "shipping_refs": [
+        {
+          "label": "AURA, 2026",
+          "entry": "2026-09-17_arxiv-aura-agentic-ran-arbitration-oran",
+          "url": "https://arxiv.org/abs/2609.18857"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of how often conflicts occur among applications in a commercial network.",
+          "zh": "没有商用网络中应用间冲突发生频率的测量。"
+        },
+        {
+          "en": "Detectors have not been tested on conflicts whose cause was unknown beforehand.",
+          "zh": "检测器没有在事先不知成因的冲突上测试过。"
+        },
+        {
+          "en": "No over-the-air test read here covers rApps, xApps and dApps acting together.",
+          "zh": "所读的空口测试均未覆盖 rApp、xApp 和 dApp 同时作用的情形。"
+        }
+      ]
+    },
+    {
+      "id": "compute-and-energy",
+      "question_en": "How much server capacity and energy does a software radio network need, and what reduces it?",
+      "question_zh": "软件化无线网需要多少服务器资源和能耗，哪些方法能降低？",
+      "summary_en": "Measured set-ups draw a large fixed amount of power: in one split 7.2b test the server running the distributed unit used 187 W idle and 194 W at full load. Packing cells on one server and choosing suitable accelerators matters: OpenAirInterface runs report from 45 W to 107 W per 100 MHz cell on three systems. Reported savings range from 3% to 57%, but they refer to different things (processor, server, radio unit or whole network) and different baselines.",
+      "summary_zh": "实测系统的固定功耗很大：在一项 split 7.2b 测试中，运行分布单元的服务器空闲时为 187 W，满载时为 194 W。在一台服务器上承载更多小区并选用合适的加速器很重要：OpenAirInterface 在三种系统上报告每个 100 MHz 小区为 45 W 至 107 W。报告的节能幅度为 3% 至 57%，但对象（处理器、服务器、射频单元或全网）和基线各不相同。",
+      "metrics": [
+        {
+          "id": "power_w",
+          "label_en": "Measured power",
+          "label_zh": "实测功率",
+          "unit": "W",
+          "better": "lower"
+        },
+        {
+          "id": "saving_pct",
+          "label_en": "Energy or power saving against the source's baseline",
+          "label_zh": "相对来源基线的节能或降功耗比例",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "power_w",
+          "value": 45,
+          "value_text": "309 W for 7 cells, almost 45 W per cell",
+          "conditions_en": "Server only: OpenAirInterface, 100 MHz 4x4 cells, efficient processor with an RFSoC decoding accelerator; one cell has a real radio unit, the others run test load",
+          "conditions_zh": "仅服务器：OpenAirInterface，100 MHz 4x4 小区，高能效处理器加 RFSoC 译码加速器；一个小区接真实射频单元，其余为测试负载",
+          "evidence": "testbed",
+          "who": "Beurdouche, Knopp",
+          "date": "2026-05-21",
+          "entry": "2026-05-25_arxiv-vran-openairinterface-multi-instance-scaling",
+          "url": "https://arxiv.org/abs/2605.22638"
+        },
+        {
+          "metric": "power_w",
+          "value": 90,
+          "value_text": "268 W for 3 cells, almost 90 W per cell",
+          "conditions_en": "Server only: same software and cell type on a 32-core Intel processor with built-in decoding acceleration (vRAN Boost)",
+          "conditions_zh": "仅服务器：相同软件和小区类型，32 核 Intel 处理器，内置译码加速（vRAN Boost）",
+          "evidence": "testbed",
+          "who": "Beurdouche, Knopp",
+          "date": "2026-05-21",
+          "entry": "2026-05-25_arxiv-vran-openairinterface-multi-instance-scaling",
+          "url": "https://arxiv.org/abs/2605.22638"
+        },
+        {
+          "metric": "power_w",
+          "value": 107,
+          "value_text": "534 W for 5 cells, almost 107 W per cell",
+          "conditions_en": "Server only: same software and cell type on a high-performance processor without an accelerator",
+          "conditions_zh": "仅服务器：相同软件和小区类型，高性能处理器，无加速器",
+          "evidence": "testbed",
+          "who": "Beurdouche, Knopp",
+          "date": "2026-05-21",
+          "entry": "2026-05-25_arxiv-vran-openairinterface-multi-instance-scaling",
+          "url": "https://arxiv.org/abs/2605.22638"
+        },
+        {
+          "metric": "power_w",
+          "value": 194.2,
+          "value_text": "194.2 W at full downlink load; 187.2 W idle",
+          "conditions_en": "Server running the distributed unit, split 7.2b",
+          "conditions_zh": "运行分布单元的服务器，split 7.2b",
+          "evidence": "testbed",
+          "who": "Enhancing Open RAN Digital Twin Through Power Consumption Measurement",
+          "date": "2025-07-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.00928"
+        },
+        {
+          "metric": "power_w",
+          "value": 46.2,
+          "value_text": "46.2 W at full downlink load; 44.6 W with no traffic",
+          "conditions_en": "Benetel RAN650 outdoor radio unit, split 7.2b",
+          "conditions_zh": "Benetel RAN650 室外射频单元，split 7.2b",
+          "evidence": "testbed",
+          "who": "Enhancing Open RAN Digital Twin Through Power Consumption Measurement",
+          "date": "2025-07-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.00928"
+        },
+        {
+          "metric": "saving_pct",
+          "value": 49,
+          "value_text": "49% (38 W to 19.5 W) at about 50 Mbps",
+          "conditions_en": "Processor pinning plus frequency scaling by a dApp, srsRAN base station; baseline keeps all cores at peak frequency",
+          "conditions_zh": "dApp 控制处理器绑核与调频，srsRAN 基站；基线为所有核保持最高频率",
+          "evidence": "testbed",
+          "who": "Energy-Aware CPU Orchestration in O-RAN",
+          "date": "2025-08-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2508.00629"
+        },
+        {
+          "metric": "saving_pct",
+          "value": 33,
+          "value_text": "up to 33%",
+          "conditions_en": "ALARM, separate settings per protocol layer; srsRAN on small boards, one phone, 20 MHz channels, steady traffic; baseline is default Linux scheduling",
+          "conditions_zh": "ALARM，按协议层分别设置；srsRAN 运行于小型板卡，一部手机，20 MHz 信道，稳定流量；基线为 Linux 默认调度",
+          "evidence": "testbed",
+          "who": "ALARM (Srour et al.)",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-alarm-layer-aware-vran-power",
+          "url": "https://arxiv.org/abs/2609.24765"
+        },
+        {
+          "metric": "saving_pct",
+          "value": 29,
+          "value_text": "up to 45% of processor power, 29% server-wide",
+          "conditions_en": "Virtualised RAN server testbed; conditions beyond this not given in the abstract",
+          "conditions_zh": "虚拟化 RAN 服务器测试床；其他条件摘要未给出",
+          "evidence": "testbed",
+          "who": "Towards Energy Efficient 5G vRAN Servers (NSDI 2025)",
+          "date": "2025-04",
+          "entry": null,
+          "url": "https://www.microsoft.com/en-us/research/publication/towards-energy-efficient-5g-vran-servers"
+        },
+        {
+          "metric": "saving_pct",
+          "value": 14,
+          "value_text": "3%, 10% and 14% for Foxconn, VVDN and Benetel radio units (upper end listed)",
+          "conditions_en": "RAvEES scheduler, radio unit energy only; replay of a 24-hour operator trace; baseline is proportional fair scheduling",
+          "conditions_zh": "RAvEES 调度器，仅射频单元能耗；回放 24 小时运营商流量轨迹；基线为比例公平调度",
+          "evidence": "simulated",
+          "who": "RAvEES",
+          "date": "2026-12-27",
+          "entry": "2026-12-29_arxiv-ravees-ru-aware-energy-scheduler",
+          "url": "https://arxiv.org/abs/2612.43934"
+        },
+        {
+          "metric": "saving_pct",
+          "value": 35,
+          "value_text": "about 35% average, with 3-4 points more throughput outage",
+          "conditions_en": "Switching capacity cells off at low load; three emulated sites with operator load data, 72 hours",
+          "conditions_zh": "低负载时关闭容量小区；三个仿真站点，采用运营商负载数据，72 小时",
+          "evidence": "emulated",
+          "who": "ONDT (Catalan-Cid et al.)",
+          "date": "2026-10-06",
+          "entry": "2026-10-13_arxiv-ondt-modular-oran-digital-twin-xapp-rapp",
+          "url": "https://arxiv.org/abs/2610.07889"
+        },
+        {
+          "metric": "saving_pct",
+          "value": 57,
+          "value_text": "up to 57% better energy efficiency",
+          "conditions_en": "Cell on/off switching by an xApp and rApp pair; commercial RAN emulator with operator topology; efficiency gain, not energy reduction",
+          "conditions_zh": "xApp 与 rApp 配合开关小区；商用 RAN 仿真器，运营商拓扑；为能效提升，而非能耗下降",
+          "evidence": "emulated",
+          "who": "Unified energy testing framework, 2026",
+          "date": "2026-06-01",
+          "entry": "2026-06-03_arxiv-oran-e2e-energy-efficiency-testing",
+          "url": "https://arxiv.org/abs/2606.01931"
+        },
+        {
+          "metric": "saving_pct",
+          "value": 20,
+          "value_text": "around 20% RAN energy",
+          "conditions_en": "Rakuten Mobile live network in Japan; baseline and measurement method not given",
+          "conditions_zh": "乐天移动日本现网；未给出基线和测量方法",
+          "evidence": "vendor-claim",
+          "who": "Rakuten Mobile",
+          "date": "2026-02-19",
+          "entry": null,
+          "url": "https://symphony.rakuten.com/newsroom/rakuten-mobile-receives-world-first-level-4-autonomy-validation-for-ran-energy-efficiency-optimization-in-a-live-open-ran-network-from-tm-forum"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Share one server among cells and other work",
+          "name_zh": "小区与其他任务共享服务器",
+          "idea_en": "Pool several cells, or give unused processor time to other software.",
+          "idea_zh": "汇聚多个小区，或把空闲处理器时间让给其他软件。",
+          "strength_en": "Spreads the fixed power; Concordia reports reclaiming more than 70% of idle processor cycles while meeting the 99.999% deadline requirement.",
+          "strength_zh": "分摊固定功耗；Concordia 报告在满足 99.999% 时限要求的同时回收 70% 以上的空闲处理器周期。",
+          "limit_en": "Pooling can break deadlines: in QEF-Bench, coverage fell from 100% to 17% when 16 blocks shared one RTX 4090.",
+          "limit_zh": "汇聚可能突破时限：QEF-Bench 中 16 个数据块共享一块 RTX 4090 时，时限覆盖率从 100% 降至 17%。",
+          "refs": [
+            {
+              "label": "Concordia, 2021",
+              "entry": null,
+              "url": "https://cs538.github.io/readings/foukas21.pdf"
+            },
+            {
+              "label": "OpenAirInterface multi-instance, 2026",
+              "entry": "2026-05-25_arxiv-vran-openairinterface-multi-instance-scaling",
+              "url": "https://arxiv.org/abs/2605.22638"
+            },
+            {
+              "label": "QEF-Bench, 2026",
+              "entry": "2026-12-25_arxiv-qef-bench-vran-energy-cpu-gpu-substrate",
+              "url": "https://arxiv.org/abs/2612.38697"
+            }
+          ]
+        },
+        {
+          "name_en": "Tune processor settings to the load",
+          "name_zh": "按负载调整处理器",
+          "idea_en": "Pin threads and scale frequency according to measured demand.",
+          "idea_zh": "按实测需求绑定线程并调整频率。",
+          "strength_en": "Needs no new hardware and keeps throughput in the reported tests.",
+          "strength_zh": "无需新硬件，在所报告的测试中吞吐量不变。",
+          "limit_en": "Shown for one small cell at a time; idle power of the server remains.",
+          "limit_zh": "每次只在一个小型小区上验证；服务器空闲功耗仍在。",
+          "refs": [
+            {
+              "label": "ALARM, 2026",
+              "entry": "2026-09-23_arxiv-alarm-layer-aware-vran-power",
+              "url": "https://arxiv.org/abs/2609.24765"
+            },
+            {
+              "label": "Energy-aware CPU orchestration, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2508.00629"
+            }
+          ]
+        },
+        {
+          "name_en": "Offload heavy steps to accelerators",
+          "name_zh": "把重计算交给加速器",
+          "idea_en": "Send channel decoding or the whole physical layer to a GPU or a dedicated block.",
+          "idea_zh": "把信道译码或整个物理层交给 GPU 或专用模块。",
+          "strength_en": "DeepSig reports a 10.3-fold uplink data-channel speed-up on a GPU and six full-rate 4x4 sectors on one small system.",
+          "strength_zh": "DeepSig 报告在 GPU 上将上行数据信道处理加速 10.3 倍，并在一台小型系统上运行六个满速率 4x4 扇区。",
+          "limit_en": "Moving data has a cost: preparing decoder input took about as long as the hardware decoding in one Xeon 6 test.",
+          "limit_zh": "数据搬运有代价：一项 Xeon 6 测试中，准备译码输入的时间与硬件译码接近。",
+          "refs": [
+            {
+              "label": "GPU physical layer for OCUDU, 2026",
+              "entry": "2026-08-07_arxiv-ocudu-gpu-cuda-5g-phy",
+              "url": "https://arxiv.org/abs/2608.04338"
+            },
+            {
+              "label": "Shared silicon, 2026",
+              "entry": "2026-12-29_arxiv-ran-edge-ai-shared-silicon-oran-aal",
+              "url": "https://arxiv.org/abs/2612.41597"
+            }
+          ]
+        },
+        {
+          "name_en": "Let the radio unit rest",
+          "name_zh": "让射频单元休息",
+          "idea_en": "Pack traffic into fewer slots, or switch lightly loaded cells off.",
+          "idea_zh": "把流量集中到更少的时隙，或关闭低负载小区。",
+          "strength_en": "Acts on the radio unit, whose power the server-side methods do not touch.",
+          "strength_zh": "作用于服务器侧方法无法影响的射频单元功耗。",
+          "limit_en": "The gain depends on the radio model: 3% to 14% for the same scheduler; switching cells off costs coverage or rate.",
+          "limit_zh": "收益取决于射频型号：同一调度器为 3% 至 14%；关闭小区会损失覆盖或速率。",
+          "refs": [
+            {
+              "label": "RAvEES, 2026",
+              "entry": "2026-12-29_arxiv-ravees-ru-aware-energy-scheduler",
+              "url": "https://arxiv.org/abs/2612.43934"
+            },
+            {
+              "label": "ONDT energy use case, 2026",
+              "entry": "2026-10-13_arxiv-ondt-modular-oran-digital-twin-xapp-rapp",
+              "url": "https://arxiv.org/abs/2610.07889"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-08",
+          "event_en": "Concordia shares virtualised RAN processors with other workloads.",
+          "event_zh": "Concordia 让虚拟化 RAN 处理器与其他负载共享。",
+          "entry": null,
+          "url": "https://cs538.github.io/readings/foukas21.pdf"
+        },
+        {
+          "date": "2025-07",
+          "event_en": "Measurements of split 7.2b equipment show power changing little with traffic.",
+          "event_zh": "对 split 7.2b 设备的测量显示功率随流量变化很小。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.00928"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "Rakuten reports about 20% RAN energy saving from automated operation in its live network.",
+          "event_zh": "乐天报告现网自动化运行约节省 20% 的 RAN 能耗。",
+          "entry": null,
+          "url": "https://symphony.rakuten.com/newsroom/rakuten-mobile-receives-world-first-level-4-autonomy-validation-for-ran-energy-efficiency-optimization-in-a-live-open-ran-network-from-tm-forum"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "A white paper characterises a replica of a carrier's production O-RAN network with six high-power radio units.",
+          "event_zh": "一份白皮书对某运营商 O-RAN 现网的复制环境（六个大功率射频单元）进行了能耗测量。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.04435"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "OpenAirInterface runs seven 100 MHz cells on one accelerated server.",
+          "event_zh": "OpenAirInterface 在一台带加速的服务器上运行七个 100 MHz 小区。",
+          "entry": "2026-05-25_arxiv-vran-openairinterface-multi-instance-scaling",
+          "url": "https://arxiv.org/abs/2605.22638"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Verizon and Samsung launch commercial sites on Intel Xeon 6, claiming 1.75 times the performance per watt of 4th-generation Xeon.",
+          "event_zh": "Verizon 与 Samsung 开通基于 Intel Xeon 6 的商用站点，称每瓦性能为第四代 Xeon 的 1.75 倍。",
+          "entry": "2026-12-17_samsung-verizon-launch-sites-next-generation-vran-intel-xeon-6",
+          "url": "https://news.samsung.com/global/verizon-and-samsung-launch-sites-with-next-generation-vran"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "RAvEES measures three commercial radio units and schedules to match each one.",
+          "event_zh": "RAvEES 测量三款商用射频单元，并按各自特性调度。",
+          "entry": "2026-12-29_arxiv-ravees-ru-aware-energy-scheduler",
+          "url": "https://arxiv.org/abs/2612.43934"
+        }
+      ],
+      "shipping_en": "Samsung's virtualised RAN runs at commercial Verizon sites on Xeon 6 servers; the companies claim 2.5 times the cell capacity of 4th-generation Xeon, with nine massive MIMO radios on one server, and give no absolute power. Rakuten runs its energy-saving automation in its live network. The research schedulers and tuning tools above were not found in products.",
+      "shipping_zh": "Samsung 的虚拟化 RAN 已在 Verizon 商用站点的 Xeon 6 服务器上运行；两家公司称小区容量为第四代 Xeon 的 2.5 倍，一台服务器承载九个大规模 MIMO 射频，但未给出绝对功耗。乐天在现网运行节能自动化。上述研究类调度器和调优工具未见于产品。",
+      "shipping_refs": [
+        {
+          "label": "Samsung and Verizon, 2026",
+          "entry": "2026-12-17_samsung-verizon-launch-sites-next-generation-vran-intel-xeon-6",
+          "url": "https://news.samsung.com/global/verizon-and-samsung-launch-sites-with-next-generation-vran"
+        },
+        {
+          "label": "Rakuten Mobile, 2026",
+          "entry": null,
+          "url": "https://symphony.rakuten.com/newsroom/rakuten-mobile-receives-world-first-level-4-autonomy-validation-for-ran-energy-efficiency-optimization-in-a-live-open-ran-network-from-tm-forum"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured energy comparison between a software-based site and a purpose-built base station with equal coverage and load was found.",
+          "zh": "未找到在相同覆盖和负载下，软件化站点与专用基站的实测能耗对比。"
+        },
+        {
+          "en": "Operator savings are published without a baseline or method.",
+          "zh": "运营商公布的节能数据没有基线和方法说明。"
+        },
+        {
+          "en": "Per-cell server figures mostly use test load; none covers several cells with real users on a massive MIMO radio.",
+          "zh": "每小区服务器功耗多基于测试负载，没有覆盖大规模 MIMO 射频上多小区真实用户的数据。"
+        },
+        {
+          "en": "Savings from processor, scheduler and cell-switching methods have not been measured together on one system.",
+          "zh": "处理器、调度器和小区开关方法的节能效果没有在同一系统上合并测量。"
+        }
+      ]
+    },
+    {
+      "id": "testing-and-upkeep",
+      "question_en": "Can control applications be tested in a copy of the network, and do they keep working when the network changes?",
+      "question_zh": "控制应用能否在网络副本中测试，网络变化后还能否正常工作？",
+      "summary_en": "A calibrated copy can match averages but not the momentary radio channel: Digital-Twin Parameter Optimization (DTPO) reports a 2.3% mean throughput gap after calibration, against 38.2% in its uncalibrated downlink example. For running networks the copy must also stay current: DT-Ops reports 74% similarity with continuous correction and 41% without. When the network is reconfigured, RANPilot cut the time a learned model is degraded from 29 minutes to 0.9 minutes on a small testbed. Similarity scores are defined differently in each paper.",
+      "summary_zh": "校准后的副本能吻合平均指标，但无法复现瞬时无线信道：数字孪生参数优化（DTPO）报告校准后平均吞吐量差距为 2.3%，其未校准的下行示例为 38.2%。对运行中的网络，副本还必须保持最新：DT-Ops 报告持续校正时相似度为 74%，不校正时为 41%。网络重新配置时，RANPilot 在小型测试床上把学习模型的劣化时间从 29 分钟缩短到 0.9 分钟。各论文的相似度定义不同。",
+      "metrics": [
+        {
+          "id": "kpi_gap_pct",
+          "label_en": "Throughput gap between copy and real network",
+          "label_zh": "副本与真实网络的吞吐量差距",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "similarity_pct",
+          "label_en": "Similarity of copy and real network, as defined by the source",
+          "label_zh": "副本与真实网络的相似度（按来源定义）",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "recovery_min",
+          "label_en": "Time a model stays degraded after a network change",
+          "label_zh": "网络变化后模型处于劣化状态的时间",
+          "unit": "min",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "kpi_gap_pct",
+          "value": 2.3,
+          "value_text": "2.3% mean, per-user throughput",
+          "conditions_en": "DTPO-calibrated twin of an outdoor 5G cell; one commercial radio unit, OCUDU, band n78, 20-100 MHz, still and moving users; ray-traced channel",
+          "conditions_zh": "经 DTPO 校准的室外 5G 小区孪生；一个商用射频单元，OCUDU，n78 频段，20-100 MHz，静止与移动用户；射线追踪信道",
+          "evidence": "testbed",
+          "who": "DTPO (Michigan State University)",
+          "date": "2026-12-14",
+          "entry": "2026-12-16_arxiv-dtpo-digital-twin-5g-oran-sim-to-real-gap",
+          "url": "https://arxiv.org/abs/2612.22701"
+        },
+        {
+          "metric": "kpi_gap_pct",
+          "value": 38.2,
+          "value_text": "38.2% (70.2 Mbps real, 97.0 Mbps in the twin), downlink",
+          "conditions_en": "Example from the same paper before calibration",
+          "conditions_zh": "同一论文校准前的示例",
+          "evidence": "testbed",
+          "who": "Uncalibrated twin, measured by the DTPO authors",
+          "date": "2026-12-14",
+          "entry": "2026-12-16_arxiv-dtpo-digital-twin-5g-oran-sim-to-real-gap",
+          "url": "https://arxiv.org/abs/2612.22701",
+          "baseline": true
+        },
+        {
+          "metric": "similarity_pct",
+          "value": 74,
+          "value_text": "74% average over four indicators",
+          "conditions_en": "DT-Ops; OpenAirInterface, band n78, one user over the air and seven emulated, twelve sessions over three days",
+          "conditions_zh": "DT-Ops；OpenAirInterface，n78 频段，一个空口用户加七个仿真用户，三天内十二次会话",
+          "evidence": "emulated",
+          "who": "DT-Ops",
+          "date": "2026-12-14",
+          "entry": "2026-12-17_arxiv-dt-ops-freshness-guaranteed-operational-digital-twins-open-ran",
+          "url": "https://arxiv.org/abs/2612.23383"
+        },
+        {
+          "metric": "similarity_pct",
+          "value": 41,
+          "value_text": "41%",
+          "conditions_en": "Same test, copy runs without any correction",
+          "conditions_zh": "同一测试，副本不做任何校正",
+          "evidence": "emulated",
+          "who": "Open-loop twin, measured by the DT-Ops authors",
+          "date": "2026-12-14",
+          "entry": "2026-12-17_arxiv-dt-ops-freshness-guaranteed-operational-digital-twins-open-ran",
+          "url": "https://arxiv.org/abs/2612.23383",
+          "baseline": true
+        },
+        {
+          "metric": "similarity_pct",
+          "value": 98.7,
+          "value_text": "average similarity up to 0.987 for throughput (98.7%)",
+          "conditions_en": "Colosseum radio emulator reproducing the indoor Arena testbed, sub-6 GHz, software radios",
+          "conditions_zh": "Colosseum 射频仿真器复现室内 Arena 测试床，6 GHz 以下频段，软件无线电",
+          "evidence": "testbed",
+          "who": "Colosseum as a Digital Twin (Villa et al.)",
+          "date": "2024-01-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.17063"
+        },
+        {
+          "metric": "similarity_pct",
+          "value": 96,
+          "value_text": "up to 96% accuracy in reproducing indicators",
+          "conditions_en": "OpenTwin, simulator tuned from network reports; test conditions not given in the entry",
+          "conditions_zh": "OpenTwin，根据网络上报调整的仿真器；条目未给出测试条件",
+          "evidence": "vendor-claim",
+          "who": "OpenTwin",
+          "date": "2026-05-23",
+          "entry": "2026-05-26_arxiv-opentwin-oran-digital-twin",
+          "url": "https://arxiv.org/abs/2605.24662"
+        },
+        {
+          "metric": "recovery_min",
+          "value": 0.9,
+          "value_text": "0.9 min to regain 95% of the reference quality",
+          "conditions_en": "RANPilot, experience predictor after a planned change; srsRAN, two USRP X310 radios, commercial phones; 8-22 min preparation before the change",
+          "conditions_zh": "RANPilot，计划内变更后的体验质量预测器；srsRAN，两台 USRP X310，商用手机；变更前需 8-22 分钟准备",
+          "evidence": "testbed",
+          "who": "RANPilot (Yu et al.)",
+          "date": "2026-07-06",
+          "entry": "2026-07-07_arxiv-ranpilot-proactive-oran-ai-adaptation",
+          "url": "https://arxiv.org/abs/2607.05038"
+        },
+        {
+          "metric": "recovery_min",
+          "value": 29,
+          "value_text": "29 min",
+          "conditions_en": "Same predictor, retrained after the change",
+          "conditions_zh": "同一预测器，变更后再重新训练",
+          "evidence": "testbed",
+          "who": "Reactive continual learning, measured by the RANPilot authors",
+          "date": "2026-07-06",
+          "entry": "2026-07-07_arxiv-ranpilot-proactive-oran-ai-adaptation",
+          "url": "https://arxiv.org/abs/2607.05038",
+          "baseline": true
+        },
+        {
+          "metric": "recovery_min",
+          "value": 4,
+          "value_text": "3-4 min (upper end listed); 21-26 min when retrained afterwards",
+          "conditions_en": "RANPilot, learned resource allocator, same testbed",
+          "conditions_zh": "RANPilot，学习型资源分配器，同一测试床",
+          "evidence": "testbed",
+          "who": "RANPilot (Yu et al.)",
+          "date": "2026-07-06",
+          "entry": "2026-07-07_arxiv-ranpilot-proactive-oran-ai-adaptation",
+          "url": "https://arxiv.org/abs/2607.05038"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Calibrated ray-traced copy",
+          "name_zh": "校准的射线追踪副本",
+          "idea_en": "Run the real software stack against a channel computed from a 3D map, and tune the map and radio parameters to measurements.",
+          "idea_zh": "让真实协议栈运行在由三维地图计算的信道上，并按实测调整地图和射频参数。",
+          "strength_en": "Policies moved over without retraining: 3.1% delay violations against 2.3% for one trained on real data.",
+          "strength_zh": "策略无需重训即可迁移：时延违规为 3.1%，用真实数据训练的为 2.3%。",
+          "limit_en": "Needs a site map and measurements; momentary channel values still differ.",
+          "limit_zh": "需要站点地图和测量数据；瞬时信道值仍不一致。",
+          "refs": [
+            {
+              "label": "DTPO, 2026",
+              "entry": "2026-12-16_arxiv-dtpo-digital-twin-5g-oran-sim-to-real-gap",
+              "url": "https://arxiv.org/abs/2612.22701"
+            }
+          ]
+        },
+        {
+          "name_en": "Live copy that approves applications",
+          "name_zh": "持续更新并审批应用的副本",
+          "idea_en": "Stream base-station state into the copy, correct drift, and approve an application only if trials show a gain and no safety breach.",
+          "idea_zh": "把基站状态持续输入副本并校正漂移，只有试运行显示有收益且不违反安全条件时才批准应用。",
+          "strength_en": "A verdict every 90 s; 97.5% of unsafe candidates were rejected on OpenAirInterface.",
+          "strength_zh": "每 90 秒给出一次结论；在 OpenAirInterface 上拒绝了 97.5% 的不安全候选。",
+          "limit_en": "Ranking quality falls at 32 users, when the host is nearly full.",
+          "limit_zh": "用户数达到 32、主机接近满载时，排序质量下降。",
+          "refs": [
+            {
+              "label": "DT-Ops, 2026",
+              "entry": "2026-12-17_arxiv-dt-ops-freshness-guaranteed-operational-digital-twins-open-ran",
+              "url": "https://arxiv.org/abs/2612.23383"
+            }
+          ]
+        },
+        {
+          "name_en": "Hardware or GPU radio emulator",
+          "name_zh": "硬件或 GPU 射频仿真器",
+          "idea_en": "Pass real signal samples through an emulated channel so the whole stack reacts.",
+          "idea_zh": "让真实信号采样通过仿真信道，使整个协议栈做出响应。",
+          "strength_en": "Repeatable, and uses unmodified base-station software.",
+          "strength_zh": "可重复，且使用未经修改的基站软件。",
+          "limit_en": "Scale is limited: MIRAGE keeps real time for eight single-antenna links on one H100.",
+          "limit_zh": "规模受限：MIRAGE 在一块 H100 上只能实时支持八条单天线链路。",
+          "refs": [
+            {
+              "label": "Colosseum, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2303.17063"
+            },
+            {
+              "label": "MIRAGE, 2026",
+              "entry": "2026-11-02_arxiv-mirage-gpu-iq-channel-emulator-5g-nr-digital-twin",
+              "url": "https://arxiv.org/abs/2610.38918"
+            }
+          ]
+        },
+        {
+          "name_en": "Prepare or retrain the model for change",
+          "name_zh": "为变化预先适配或重训模型",
+          "idea_en": "Generate data for a planned change in advance, or learn when retraining is worthwhile.",
+          "idea_zh": "为计划内变更提前生成数据，或学习何时值得重训。",
+          "strength_en": "Shorter degraded periods; ADORN reports 60-75% fewer retraining runs in simulation.",
+          "strength_zh": "劣化时间更短；ADORN 在仿真中报告重训次数减少 60-75%。",
+          "limit_en": "RANPilot covers planned changes only; ADORN gives up 1-2 points of accuracy.",
+          "limit_zh": "RANPilot 只覆盖计划内变更；ADORN 牺牲 1-2 个百分点的精度。",
+          "refs": [
+            {
+              "label": "RANPilot, 2026",
+              "entry": "2026-07-07_arxiv-ranpilot-proactive-oran-ai-adaptation",
+              "url": "https://arxiv.org/abs/2607.05038"
+            },
+            {
+              "label": "ADORN, 2026",
+              "entry": "2026-07-10_arxiv-adorn-oran-drift-retraining",
+              "url": "https://arxiv.org/abs/2607.08443"
+            }
+          ]
+        },
+        {
+          "name_en": "Check whether learning is needed",
+          "name_zh": "先判断是否需要学习",
+          "idea_en": "Compare the learned controller with the built-in scheduler or a simple rule on the same traffic.",
+          "idea_zh": "在相同流量上把学习型控制器与内置调度器或简单规则比较。",
+          "strength_en": "Avoids upkeep: native priority delivered 99.80% of urgent packets on time against 13.77% for learned caps in one overload test.",
+          "strength_zh": "可免去维护：一项过载测试中，内置优先级按时送达 99.80% 的紧急包，学习型限额为 13.77%。",
+          "limit_en": "Simulation only; the result reversed when urgent and bulk data shared one flow.",
+          "limit_zh": "仅有仿真；当紧急数据与大块数据共用一条流时结论相反。",
+          "refs": [
+            {
+              "label": "Learning under restricted RAN control, 2026",
+              "entry": "2026-12-30_arxiv-restricted-ran-control-learning-vs-native-qos",
+              "url": "https://arxiv.org/abs/2612.46626"
+            },
+            {
+              "label": "Heuristic versus DDQN, 2026",
+              "entry": "2026-10-27_arxiv-heuristic-vs-ddqn-oran-mobility-robustness-xapp",
+              "url": "https://arxiv.org/abs/2610.32257"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-12",
+          "event_en": "ColO-RAN offers large-scale testing of learned xApps with software radios in the loop.",
+          "event_zh": "ColO-RAN 提供带软件无线电的学习型 xApp 大规模测试环境。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2112.09559"
+        },
+        {
+          "date": "2023-03",
+          "event_en": "Colosseum is compared with the real testbed it reproduces.",
+          "event_zh": "Colosseum 与其复现的真实测试床进行对比。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.17063"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "OpenTwin places a self-correcting simulator in the slow-loop controller.",
+          "event_zh": "OpenTwin 在慢环路控制器中放入可自我校正的仿真器。",
+          "entry": "2026-05-26_arxiv-opentwin-oran-digital-twin",
+          "url": "https://arxiv.org/abs/2605.24662"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "RANPilot prepares models before a planned network change.",
+          "event_zh": "RANPilot 在计划内网络变更之前预先适配模型。",
+          "entry": "2026-07-07_arxiv-ranpilot-proactive-oran-ai-adaptation",
+          "url": "https://arxiv.org/abs/2607.05038"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "DTPO measures what a calibrated copy of an outdoor cell can and cannot reproduce.",
+          "event_zh": "DTPO 测量室外小区的校准副本能复现和不能复现的内容。",
+          "entry": "2026-12-16_arxiv-dtpo-digital-twin-5g-oran-sim-to-real-gap",
+          "url": "https://arxiv.org/abs/2612.22701"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "DT-Ops bounds how stale the copy may be and uses it to approve or reject xApps.",
+          "event_zh": "DT-Ops 限定副本的最大滞后，并用它批准或拒绝 xApp。",
+          "entry": "2026-12-17_arxiv-dt-ops-freshness-guaranteed-operational-digital-twins-open-ran",
+          "url": "https://arxiv.org/abs/2612.23383"
+        }
+      ],
+      "shipping_en": "Test equipment is commercial: the ONDT twin uses Keysight's RICtest emulator and Juniper controllers. DTPO links its source code. No operator was found that documents using a live digital twin to approve third-party control applications.",
+      "shipping_zh": "测试设备已商用：ONDT 孪生使用 Keysight 的 RICtest 仿真器和 Juniper 控制器。DTPO 提供源代码链接。未找到有运营商在文档中说明使用实时数字孪生审批第三方控制应用。",
+      "shipping_refs": [
+        {
+          "label": "ONDT, 2026",
+          "entry": "2026-10-13_arxiv-ondt-modular-oran-digital-twin-xapp-rapp",
+          "url": "https://arxiv.org/abs/2610.07889"
+        },
+        {
+          "label": "DTPO, 2026",
+          "entry": "2026-12-16_arxiv-dtpo-digital-twin-5g-oran-sim-to-real-gap",
+          "url": "https://arxiv.org/abs/2612.22701"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "DT-Ops has one over-the-air user; its accuracy with many real users is not shown.",
+          "zh": "DT-Ops 只有一个空口用户，未展示大量真实用户下的精度。"
+        },
+        {
+          "en": "No copy has been checked against a commercial multi-cell network with interference between cells.",
+          "zh": "没有副本与存在小区间干扰的商用多小区网络核对过。"
+        },
+        {
+          "en": "Recovery after unplanned changes, such as a failed cell, is not measured in the RANPilot tests read here.",
+          "zh": "所读的 RANPilot 测试没有测量小区故障等计划外变化后的恢复。"
+        },
+        {
+          "en": "There is no common definition of similarity between a copy and the real network.",
+          "zh": "副本与真实网络的相似度没有统一定义。"
+        }
+      ]
+    }
+  ]
+}

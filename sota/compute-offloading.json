@@ -1,0 +1,1865 @@
+{
+  "schema_version": 1,
+  "topic": "compute-offloading",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the 27 primary knowledge-base entries in full, the summaries of the 19 secondary entries, and about 20 outside sources (arXiv papers, one product manual, one trade-press report, one platform documentation page and one project blog). Several entries were checked against the current version of the paper. Blind spots: few results use a real Wi-Fi link, and most are measured by the system's own authors; the DS-Net and EMMI figures come from summaries or abstracts; paywalled venues and Chinese-language sites were not searched; offloading of non-AI tasks is left out. Session handover is covered under its own topic.",
+  "coverage_zh": "已读：27 条主要知识库条目全文、19 条次要条目的摘要，以及约 20 个外部来源（arXiv 论文、一份产品手册、一篇行业媒体报道、一个平台文档页面和一篇项目博客）。部分条目已与论文当前版本核对。盲区：使用真实 Wi-Fi 链路的结果很少，且多为系统作者自测；DS-Net 与 EMMI 的数据来自概述或摘要；未检索付费渠道和中文网站；非 AI 任务的卸载未纳入。会话切换见其专门主题。",
+  "threads": [
+    {
+      "id": "latency-cost-of-each-mode",
+      "question_en": "On the same hardware, what do full offload, routing, model split and speculative decoding each cost in time to first token and time per token?",
+      "question_zh": "在同一套硬件上，整体卸载、路由、模型切分和投机解码各自的首 token 时延与逐 token 时延是多少？",
+      "summary_en": "One study runs all four modes on one Jetson and one RTX 4090 server. With an 8B model that fits the server, plain full offload gave 73 ms to first token and 41 ms per token; splitting the model after its first layer gave 367 and 104 ms, and speculative decoding with hidden-state feedback gave 613 and 64 ms. The extra time is mostly tensor transfer: 491 ms of downlink for that speculative design and 175 ms of uplink for the split. The result is specific to these implementations: designs that exchange only token ids avoid the large transfer, as the next thread shows.",
+      "summary_zh": "有一项研究在同一台 Jetson 和同一台 RTX 4090 服务器上运行了全部四种模式。8B 模型可完整放入服务器时，整体卸载的首 token 时延为 73 ms、逐 token 时延为 41 ms；在第一层后切分模型为 367 ms 和 104 ms；需要回传隐藏状态的投机解码为 613 ms 和 64 ms。多出的时间主要是张量传输：该投机解码方案下行 491 ms，模型切分上行 175 ms。该结果只针对这些具体实现：只交换 token 编号的方案可避免大量传输，见下一条线索。",
+      "metrics": [
+        {
+          "id": "ttft",
+          "label_en": "Time to first token",
+          "label_zh": "首 token 时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "tpot",
+          "label_en": "Time per output token",
+          "label_zh": "逐 token 时延",
+          "unit": "ms/token",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "ttft",
+          "value": 73.13,
+          "value_text": "73.13 ms",
+          "conditions_en": "Full offload; Llama 3.1 8B at the edge (RTX 4090), Jetson AGX Orin as device; 200-token input, 64 tokens out; local network without shaping, about 248 Mbps up and 258 Mbps down, medium not clearly named",
+          "conditions_zh": "整体卸载；边缘侧 Llama 3.1 8B（RTX 4090），设备为 Jetson AGX Orin；输入 200 token、输出 64 token；未整形的局域网，上行约 248 Mbps、下行约 258 Mbps，未明确说明介质",
+          "evidence": "testbed",
+          "who": "Edge-device collaboration study (arXiv 2611.27994)",
+          "date": "2026-12-03",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "metric": "ttft",
+          "value": 61.11,
+          "value_text": "61.11 ms (six of ten requests went to the small model)",
+          "conditions_en": "Routing between Qwen2-1.5B and the 8B model, both at the edge; Llama 3.1 8B at the edge (RTX 4090), Jetson AGX Orin as device; 200-token input, 64 tokens out; local network without shaping, about 248 Mbps up and 258 Mbps down, medium not clearly named",
+          "conditions_zh": "在同处边缘侧的 Qwen2-1.5B 与 8B 模型间路由；边缘侧 Llama 3.1 8B（RTX 4090），设备为 Jetson AGX Orin；输入 200 token、输出 64 token；未整形的局域网，上行约 248 Mbps、下行约 258 Mbps，未明确说明介质",
+          "evidence": "testbed",
+          "who": "Edge-device collaboration study (arXiv 2611.27994)",
+          "date": "2026-12-03",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "metric": "ttft",
+          "value": 367.1,
+          "value_text": "367.10 ms, of which 175.19 ms uplink",
+          "conditions_en": "Model split after layer 1; Llama 3.1 8B at the edge (RTX 4090), Jetson AGX Orin as device; 200-token input, 64 tokens out; local network without shaping, about 248 Mbps up and 258 Mbps down, medium not clearly named",
+          "conditions_zh": "在第 1 层后切分模型；边缘侧 Llama 3.1 8B（RTX 4090），设备为 Jetson AGX Orin；输入 200 token、输出 64 token；未整形的局域网，上行约 248 Mbps、下行约 258 Mbps，未明确说明介质",
+          "evidence": "testbed",
+          "who": "Edge-device collaboration study (arXiv 2611.27994)",
+          "date": "2026-12-03",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "metric": "ttft",
+          "value": 613.39,
+          "value_text": "613.39 ms, of which 491.37 ms downlink",
+          "conditions_en": "Speculative decoding with an EAGLE-3 draft model on the device, which needs hidden states from the server; Llama 3.1 8B at the edge (RTX 4090), Jetson AGX Orin as device; 200-token input, 64 tokens out; local network without shaping, about 248 Mbps up and 258 Mbps down, medium not clearly named",
+          "conditions_zh": "投机解码，设备侧为 EAGLE-3 草稿模型，需要服务器回传隐藏状态；边缘侧 Llama 3.1 8B（RTX 4090），设备为 Jetson AGX Orin；输入 200 token、输出 64 token；未整形的局域网，上行约 248 Mbps、下行约 258 Mbps，未明确说明介质",
+          "evidence": "testbed",
+          "who": "Edge-device collaboration study (arXiv 2611.27994)",
+          "date": "2026-12-03",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "metric": "ttft",
+          "value": 84.53,
+          "value_text": "84.53 ms",
+          "conditions_en": "Full offload, same setup with 5 ms delay, 1 ms jitter and 1% loss added in each direction by tc-netem",
+          "conditions_zh": "整体卸载，同一设置，用 tc-netem 在每个方向加入 5 ms 时延、1 ms 抖动和 1% 丢包",
+          "evidence": "emulated",
+          "who": "Edge-device collaboration study (arXiv 2611.27994)",
+          "date": "2026-12-03",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "metric": "ttft",
+          "value": 1275.92,
+          "value_text": "1275.92 ms, of which 1070 ms uplink",
+          "conditions_en": "Model split, same setup with 5 ms delay, 1 ms jitter and 1% loss added in each direction",
+          "conditions_zh": "模型切分，同一设置，每个方向加入 5 ms 时延、1 ms 抖动和 1% 丢包",
+          "evidence": "emulated",
+          "who": "Edge-device collaboration study (arXiv 2611.27994)",
+          "date": "2026-12-03",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "metric": "tpot",
+          "value": 41.2,
+          "value_text": "41.20 ms per token",
+          "conditions_en": "Full offload; Llama 3.1 8B at the edge (RTX 4090), Jetson AGX Orin as device; 200-token input, 64 tokens out; local network without shaping, about 248 Mbps up and 258 Mbps down, medium not clearly named",
+          "conditions_zh": "整体卸载；边缘侧 Llama 3.1 8B（RTX 4090），设备为 Jetson AGX Orin；输入 200 token、输出 64 token；未整形的局域网，上行约 248 Mbps、下行约 258 Mbps，未明确说明介质",
+          "evidence": "testbed",
+          "who": "Edge-device collaboration study (arXiv 2611.27994)",
+          "date": "2026-12-03",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "metric": "tpot",
+          "value": 103.73,
+          "value_text": "103.73 ms per token",
+          "conditions_en": "Model split after layer 1; Llama 3.1 8B at the edge (RTX 4090), Jetson AGX Orin as device; 200-token input, 64 tokens out; local network without shaping, about 248 Mbps up and 258 Mbps down, medium not clearly named",
+          "conditions_zh": "在第 1 层后切分模型；边缘侧 Llama 3.1 8B（RTX 4090），设备为 Jetson AGX Orin；输入 200 token、输出 64 token；未整形的局域网，上行约 248 Mbps、下行约 258 Mbps，未明确说明介质",
+          "evidence": "testbed",
+          "who": "Edge-device collaboration study (arXiv 2611.27994)",
+          "date": "2026-12-03",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "metric": "tpot",
+          "value": 63.61,
+          "value_text": "63.61 ms per token",
+          "conditions_en": "Speculative decoding with an EAGLE-3 draft model on the device, which needs hidden states from the server; Llama 3.1 8B at the edge (RTX 4090), Jetson AGX Orin as device; 200-token input, 64 tokens out; local network without shaping, about 248 Mbps up and 258 Mbps down, medium not clearly named",
+          "conditions_zh": "投机解码，设备侧为 EAGLE-3 草稿模型，需要服务器回传隐藏状态；边缘侧 Llama 3.1 8B（RTX 4090），设备为 Jetson AGX Orin；输入 200 token、输出 64 token；未整形的局域网，上行约 248 Mbps、下行约 258 Mbps，未明确说明介质",
+          "evidence": "testbed",
+          "who": "Edge-device collaboration study (arXiv 2611.27994)",
+          "date": "2026-12-03",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "metric": "tpot",
+          "value": 36.47,
+          "value_text": "36.47 ms per token at 15 ms round trip; 44.47 ms at 65 ms",
+          "conditions_en": "Speculative decoding exchanging tokens only; Qwen 32B on an A100, draft model on an RTX 4090; round-trip time varied in a sensitivity test, how it was set is not described in the passage read",
+          "conditions_zh": "只交换 token 的投机解码；A100 上的 Qwen 32B，草稿模型在 RTX 4090 上；敏感性测试中改变往返时延，所读段落未说明设置方式",
+          "evidence": "emulated",
+          "who": "SpecEdge (Park et al.)",
+          "date": "2025-05-16",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.17052"
+        },
+        {
+          "metric": "tpot",
+          "value": 99.63,
+          "value_text": "99.63 ms per token at 15 ms round trip",
+          "conditions_en": "Comparison: model split with one quarter of the layers on the RTX 4090; same model and test as the row above",
+          "conditions_zh": "对照：四分之一的层放在 RTX 4090 上的模型切分；模型与测试同上一行",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "SpecEdge authors",
+          "date": "2025-05-16",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.17052"
+        },
+        {
+          "metric": "tpot",
+          "value": 42.36,
+          "value_text": "42.36 ms per token",
+          "conditions_en": "Comparison: speculative decoding entirely on the A100 server, network delay not counted; same model and test",
+          "conditions_zh": "对照：完全在 A100 服务器上做投机解码，不计网络时延；模型与测试相同",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "SpecEdge authors",
+          "date": "2025-05-16",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.17052"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Full offload",
+          "name_zh": "整体卸载",
+          "idea_en": "The device sends the prompt and receives tokens; the server runs the whole model.",
+          "idea_zh": "设备发送提示词并接收 token，整个模型在服务器上运行。",
+          "strength_en": "Kilobytes of traffic, so it changed little under added delay and loss in the four-mode study.",
+          "strength_zh": "流量仅为 KB 级，因此在四模式研究中受附加时延和丢包影响较小。",
+          "limit_en": "The prompt leaves the device, and the server carries all the compute.",
+          "limit_zh": "提示词会离开设备，且全部计算由服务器承担。",
+          "refs": [
+            {
+              "label": "Four-mode study, 2026",
+              "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+              "url": "https://arxiv.org/abs/2611.27994"
+            }
+          ]
+        },
+        {
+          "name_en": "Routing to a small or large model",
+          "name_zh": "在大小模型间路由",
+          "idea_en": "A light classifier sends easy requests to a small model.",
+          "idea_zh": "轻量分类器把简单请求交给小模型。",
+          "strength_en": "Lower average latency with no extra transfer.",
+          "strength_zh": "降低平均时延，且不增加传输。",
+          "limit_en": "Quality depends on the router; the study used a keyword and length rule on ten latency queries.",
+          "limit_zh": "质量取决于路由器；该研究使用基于关键词和长度的规则，时延测试仅十个问题。",
+          "refs": [
+            {
+              "label": "Four-mode study, 2026",
+              "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+              "url": "https://arxiv.org/abs/2611.27994"
+            }
+          ]
+        },
+        {
+          "name_en": "Model split",
+          "name_zh": "模型切分",
+          "idea_en": "The device runs the early (and sometimes the last) layers and sends hidden states instead of text.",
+          "idea_zh": "设备运行前几层（有时也运行最后几层），发送隐藏状态而非文本。",
+          "strength_en": "Raw text stays on the device; one wide-area system reports 8.7 to 9.3 tokens/s for a 7B model over a link of about 80 ms by adding lookahead decoding.",
+          "strength_zh": "原始文本留在设备上；一个广域网系统叠加前瞻解码后，在约 80 ms 链路上报告 7B 模型 8.7 至 9.3 token/s。",
+          "limit_en": "A round trip per token and large prefill uploads; the slowest per-token time in the four-mode study.",
+          "limit_zh": "每个 token 一次往返，预填充上传量大；在四模式研究中逐 token 时延最长。",
+          "refs": [
+            {
+              "label": "Four-mode study, 2026",
+              "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+              "url": "https://arxiv.org/abs/2611.27994"
+            },
+            {
+              "label": "Privacy-aware split over WAN, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.16760"
+            }
+          ]
+        },
+        {
+          "name_en": "Speculative decoding across the link",
+          "name_zh": "跨链路投机解码",
+          "idea_en": "The device drafts several tokens and the server checks them in one pass.",
+          "idea_zh": "设备起草多个 token，服务器一次前向完成校验。",
+          "strength_en": "Several tokens per round trip.",
+          "strength_zh": "一次往返可得到多个 token。",
+          "limit_en": "What is exchanged decides the outcome: hidden states cost about 491 ms to start in the four-mode study, token ids cost little.",
+          "limit_zh": "交换的内容决定效果：四模式研究中，隐藏状态使启动多花约 491 ms，而 token 编号开销很小。",
+          "refs": [
+            {
+              "label": "Four-mode study, 2026",
+              "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+              "url": "https://arxiv.org/abs/2611.27994"
+            },
+            {
+              "label": "SpecEdge, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2505.17052"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-05",
+          "event_en": "SpecEdge compares token-only speculative decoding with a layer split over round trips from 15 to 65 ms.",
+          "event_zh": "SpecEdge 在 15 至 65 ms 往返时延下比较只传 token 的投机解码与按层切分。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.17052"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "A wide-area split system reports 8.7 to 9.3 tokens/s for a 7B model at about 80 ms.",
+          "event_zh": "一个广域网切分系统报告 7B 模型在约 80 ms 链路上达到 8.7 至 9.3 token/s。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.16760"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "The four-mode study publishes a stage-by-stage latency breakdown over shaped Ethernet.",
+          "event_zh": "四模式研究发布在整形以太网上的分阶段时延分解。",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Its second version re-measures with six network profiles and changes the figures (for example, model-split time to first token from 315 to 367 ms).",
+          "event_zh": "其第二版在六种网络条件下重新测量并更新数据（例如模型切分的首 token 时延由 315 ms 变为 367 ms）。",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        }
+      ],
+      "shipping_en": "The products found do full offload. LM Studio's LM Link lets a laptop or iPhone use a model running on the owner's own computer over an encrypted Tailscale link; a June 2026 report describes the feature as free during a preview period. No product that splits one LLM between a phone and a home computer was found.",
+      "shipping_zh": "所发现的产品采用整体卸载。LM Studio 的 LM Link 让笔记本或 iPhone 经加密的 Tailscale 链路使用用户自己电脑上运行的模型；2026 年 6 月的报道称该功能在预览期内免费。未发现把一个 LLM 切分在手机与家用电脑之间的产品。",
+      "shipping_refs": [
+        {
+          "label": "LM Link documentation",
+          "entry": null,
+          "url": "https://lmstudio.ai/docs/lmlink"
+        },
+        {
+          "label": "LM Link on iPhone, June 2026",
+          "entry": null,
+          "url": "https://9to5mac.com/2026/06/04/lm-studio-now-lets-you-use-your-iphone-to-talk-to-local-models-on-your-mac/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source read measures all four modes over a named Wi-Fi radio; the four-mode study adds impairments with software and does not clearly name the link medium.",
+          "zh": "所读来源均未在明确的 Wi-Fi 射频上测量全部四种模式；四模式研究用软件加入损伤，且未明确说明链路介质。"
+        },
+        {
+          "en": "The four-mode study uses a 200-token prompt and one 8B model; long agent prompts and models too large for the server are not covered.",
+          "zh": "四模式研究只用 200 token 的提示词和一个 8B 模型，未覆盖长智能体提示词和服务器装不下的模型。"
+        },
+        {
+          "en": "Device energy per mode is not reported in that latency comparison.",
+          "zh": "该时延对比没有给出各模式的设备能耗。"
+        }
+      ]
+    },
+    {
+      "id": "speculative-decoding-over-a-link",
+      "question_en": "How much does drafting tokens on the device and checking them on a server gain, and how slow can the link be?",
+      "question_zh": "设备起草 token、服务器校验，能带来多大收益？链路最慢可以到什么程度？",
+      "summary_en": "On a real phone over commercial LTE/5G, HyCo reports 35.0 tokens/s and 38.6% less server GPU time per token than server-side self-speculation, with an acceptance rule that slightly relaxes the output distribution (27.7% with exact checking). On emulated wide-area links, plain draft-and-wait can be slower than not speculating at all, while designs that keep drafting during the round trip report up to 2.9 to 3.5 times the remote autoregressive speed for a 1B/70B pair, and about 0.9 to 1.8 times for Qwen pairs with a 32B target. Payload design sets the tolerable bandwidth: sending whole-vocabulary probabilities fails at 1 Mbps in simulation, while index-only exchange holds its speedup.",
+      "summary_zh": "在真实手机经商用 LTE/5G 的测试中，HyCo 报告 35.0 token/s，每 token 的服务器 GPU 时间比服务器端自投机少 38.6%，其接受规则略微放宽了输出分布（精确校验时为 27.7%）。在仿真广域网链路上，简单的“起草后等待”可能比不做投机还慢；在往返期间继续起草的方案，对 1B/70B 组合报告最高 2.9 至 3.5 倍于远端自回归的速度，对 32B 目标的 Qwen 组合约为 0.9 至 1.8 倍。载荷设计决定可容忍的带宽：在仿真中，传输全词表概率在 1 Mbps 下失效，而只传编号的方案可保持加速。",
+      "metrics": [
+        {
+          "id": "gen_speed",
+          "label_en": "Generation speed",
+          "label_zh": "生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        {
+          "id": "speedup",
+          "label_en": "Speedup over remote autoregressive decoding",
+          "label_zh": "相对远端自回归解码的加速比",
+          "unit": "x",
+          "better": "higher"
+        },
+        {
+          "id": "server_saving",
+          "label_en": "Server GPU time saved per token",
+          "label_zh": "每 token 节省的服务器 GPU 时间",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "latency_cut",
+          "label_en": "Per-token latency reduction against the named comparison",
+          "label_zh": "相对所述对照的逐 token 时延降幅",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "gen_speed",
+          "value": 35.0,
+          "value_text": "35.0 ± 0.7 tokens/s (mean time to first token 846 ms in one run)",
+          "conditions_en": "Gemma 4 26B target on one RTX PRO 6000; its multi-token head and Gemma 4 E2B on a Galaxy S26 Ultra NPU; commercial LTE/5G; one client; Spec-Bench; relaxed acceptance",
+          "conditions_zh": "目标模型 Gemma 4 26B，单块 RTX PRO 6000；其多 token 预测头与 Gemma 4 E2B 在 Galaxy S26 Ultra 的 NPU 上；商用 LTE/5G；单客户端；Spec-Bench；放宽接受规则",
+          "evidence": "testbed",
+          "who": "HyCo authors",
+          "date": "2026-10-15",
+          "entry": "2026-10-16_arxiv-hyco-hybrid-drafting-mobile-cloud-speculative-decoding",
+          "url": "https://arxiv.org/abs/2610.21436"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 26.4,
+          "value_text": "26.4 tokens/s",
+          "conditions_en": "Comparison: the small model alone on the same phone, 8K context, no server",
+          "conditions_zh": "对照：同一手机上单独运行小模型，8K 上下文，不用服务器",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "HyCo authors",
+          "date": "2026-10-15",
+          "entry": "2026-10-16_arxiv-hyco-hybrid-drafting-mobile-cloud-speculative-decoding",
+          "url": "https://arxiv.org/abs/2610.21436"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 18.9,
+          "value_text": "18.9 ± 0.1 tokens/s",
+          "conditions_en": "Comparison: SpecEdge-style drafting with the small model only, same phone, network and acceptance rule",
+          "conditions_zh": "对照：仅用小模型起草的 SpecEdge 式方案，手机、网络与接受规则相同",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "HyCo authors (testing a SpecEdge-style design)",
+          "date": "2026-10-15",
+          "entry": "2026-10-16_arxiv-hyco-hybrid-drafting-mobile-cloud-speculative-decoding",
+          "url": "https://arxiv.org/abs/2610.21436"
+        },
+        {
+          "metric": "server_saving",
+          "value": 38.6,
+          "value_text": "38.6 ± 0.2% (29.2% on 32K-token summaries)",
+          "conditions_en": "HyCo against server-side self-speculation; same phone and network; relaxed acceptance",
+          "conditions_zh": "HyCo 相对服务器端自投机；手机与网络相同；放宽接受规则",
+          "evidence": "testbed",
+          "who": "HyCo authors",
+          "date": "2026-10-15",
+          "entry": "2026-10-16_arxiv-hyco-hybrid-drafting-mobile-cloud-speculative-decoding",
+          "url": "https://arxiv.org/abs/2610.21436"
+        },
+        {
+          "metric": "server_saving",
+          "value": 27.7,
+          "value_text": "27.7% (11.9% on 32K-token summaries)",
+          "conditions_en": "As above, with exact checking of the server model's sampling distribution",
+          "conditions_zh": "同上，但精确保持服务器模型的采样分布",
+          "evidence": "testbed",
+          "who": "HyCo authors",
+          "date": "2026-10-15",
+          "entry": "2026-10-16_arxiv-hyco-hybrid-drafting-mobile-cloud-speculative-decoding",
+          "url": "https://arxiv.org/abs/2610.21436"
+        },
+        {
+          "metric": "speedup",
+          "value": 3.52,
+          "value_text": "3.52x (remote decoding alone: 6.86 tokens/s)",
+          "conditions_en": "LLaMA 1B draft on Jetson AGX Orin, 70B target on four A100; HumanEval; link shaped to 100 Mbps with added latency; largest value in the table",
+          "conditions_zh": "Jetson AGX Orin 上的 LLaMA 1B 起草，四块 A100 上的 70B 目标；HumanEval；链路整形为 100 Mbps 并加入时延；为表中最大值",
+          "evidence": "emulated",
+          "who": "AceSpec authors",
+          "date": "2026-09-02",
+          "entry": "2026-09-03_arxiv-acespec-edge-cloud-speculative-decoding-wan",
+          "url": "https://arxiv.org/abs/2609.02514"
+        },
+        {
+          "metric": "speedup",
+          "value": 0.98,
+          "value_text": "0.98x",
+          "conditions_en": "AceSpec with a Qwen 1.7B draft and 32B target; HumanEval; same Jetson, servers and shaped link; smallest value in the table",
+          "conditions_zh": "AceSpec，Qwen 1.7B 起草、32B 目标；HumanEval；Jetson、服务器与整形链路相同；为表中最小值",
+          "evidence": "emulated",
+          "who": "AceSpec authors",
+          "date": "2026-09-02",
+          "entry": "2026-09-03_arxiv-acespec-edge-cloud-speculative-decoding-wan",
+          "url": "https://arxiv.org/abs/2609.02514"
+        },
+        {
+          "metric": "speedup",
+          "value": 0.44,
+          "value_text": "0.44x",
+          "conditions_en": "Comparison: plain draft-and-wait speculative decoding, Qwen 0.6B/32B, HumanEval, same shaped link",
+          "conditions_zh": "对照：简单“起草后等待”的投机解码，Qwen 0.6B/32B，HumanEval，整形链路相同",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "AceSpec authors (testing plain speculative decoding)",
+          "date": "2026-09-02",
+          "entry": "2026-09-03_arxiv-acespec-edge-cloud-speculative-decoding-wan",
+          "url": "https://arxiv.org/abs/2609.02514"
+        },
+        {
+          "metric": "speedup",
+          "value": 1.92,
+          "value_text": "up to 1.92x",
+          "conditions_en": "Draft on an RTX 4090, target on two A100; GSM8K; local network with 0.5 ms round trip and 84.3 Mbps; exact target distribution",
+          "conditions_zh": "RTX 4090 起草，两块 A100 运行目标模型；GSM8K；局域网往返 0.5 ms、84.3 Mbps；精确保持目标分布",
+          "evidence": "testbed",
+          "who": "DISCO authors (KAIST)",
+          "date": "2026-10-25",
+          "entry": "2026-10-28_arxiv-disco-distributed-speculative-decoding-server-side-draft-replica",
+          "url": "https://arxiv.org/abs/2610.35957"
+        },
+        {
+          "metric": "speedup",
+          "value": 1.63,
+          "value_text": "1.34 to 1.63x over draft lengths 2 to 8 (upper end listed)",
+          "conditions_en": "DISCO, Qwen2.5 0.5B/32B, GSM8K; simulated 1 Mbps link, 20 ms round trip",
+          "conditions_zh": "DISCO，Qwen2.5 0.5B/32B，GSM8K；仿真 1 Mbps 链路，往返 20 ms",
+          "evidence": "simulated",
+          "who": "DISCO authors (KAIST)",
+          "date": "2026-10-25",
+          "entry": "2026-10-28_arxiv-disco-distributed-speculative-decoding-server-side-draft-replica",
+          "url": "https://arxiv.org/abs/2610.35957"
+        },
+        {
+          "metric": "speedup",
+          "value": 0.04,
+          "value_text": "0.02 to 0.04x (upper end listed)",
+          "conditions_en": "Comparison: sending the full draft distribution over the vocabulary, same simulated 1 Mbps link",
+          "conditions_zh": "对照：上传全词表草稿分布，同一仿真 1 Mbps 链路",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "DISCO authors (testing DSD)",
+          "date": "2026-10-25",
+          "entry": "2026-10-28_arxiv-disco-distributed-speculative-decoding-server-side-draft-replica",
+          "url": "https://arxiv.org/abs/2610.35957"
+        },
+        {
+          "metric": "latency_cut",
+          "value": 22.4,
+          "value_text": "up to 22.4% against SpecDec++",
+          "conditions_en": "Online choice of draft length; Qwen2.5 0.5B on a Jetson Orin Nano Super, 7B on an RTX 3090 Ti; LAN with 20 ms delay injected",
+          "conditions_zh": "在线选择起草长度；Jetson Orin Nano Super 上的 Qwen2.5 0.5B，RTX 3090 Ti 上的 7B；局域网注入 20 ms 时延",
+          "evidence": "emulated",
+          "who": "UCB-SpecStop authors",
+          "date": "2026-05-17",
+          "entry": "2026-12-30_arxiv-delay-adaptive-speculative-decoding-jetson-netem",
+          "url": "https://arxiv.org/abs/2606.20591"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Keep drafting while waiting",
+          "name_zh": "等待期间继续起草",
+          "idea_en": "The device goes on drafting during the round trip, and may keep several branches so that a rejection is resolved locally.",
+          "idea_zh": "设备在往返期间继续起草，并可保留多条分支，使被拒绝时能在本地恢复。",
+          "strength_en": "Hides delay when the draft is right; AceSpec reports unchanged throughput from 100 Mbps down to 50 kbps.",
+          "strength_zh": "草稿正确时可掩盖时延；AceSpec 报告带宽从 100 Mbps 降至 50 kbps 时吞吐不变。",
+          "limit_en": "Uses spare device compute; AceSpec falls below remote decoding when the draft model is too slow for the device.",
+          "limit_zh": "占用设备空闲算力；草稿模型对设备过慢时，AceSpec 低于远端解码。",
+          "refs": [
+            {
+              "label": "SpecEdge, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2505.17052"
+            },
+            {
+              "label": "PicoSpec, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2603.19133"
+            },
+            {
+              "label": "AceSpec, 2026",
+              "entry": "2026-09-03_arxiv-acespec-edge-cloud-speculative-decoding-wan",
+              "url": "https://arxiv.org/abs/2609.02514"
+            }
+          ]
+        },
+        {
+          "name_en": "Shrink what crosses the link",
+          "name_zh": "缩小跨链路载荷",
+          "idea_en": "Send token ids and a few probabilities, and rebuild the rest from a copy of the draft model on the server, or choose per device which side does the correction.",
+          "idea_zh": "只发 token 编号和少量概率，其余由服务器上的草稿模型副本重建；或按设备选择由哪一侧做修正。",
+          "strength_en": "DISCO keeps its speedup at 1 Mbps in simulation.",
+          "strength_zh": "DISCO 在仿真中于 1 Mbps 下仍保持加速。",
+          "limit_en": "DISCO needs identical draft weights on both sides, and its model puts the break-even against DSSD (which sends sparser probabilities and needs no server copy) near 109 Mbps, above which the extra server work costs more than it saves.",
+          "limit_zh": "DISCO 要求两侧草稿权重一致；其模型给出相对 DSSD（传输稀疏概率、服务器无需草稿副本）的盈亏平衡点约 109 Mbps，高于此值时额外的服务器计算得不偿失。",
+          "refs": [
+            {
+              "label": "DISCO, 2026",
+              "entry": "2026-10-28_arxiv-disco-distributed-speculative-decoding-server-side-draft-replica",
+              "url": "https://arxiv.org/abs/2610.35957"
+            },
+            {
+              "label": "Multi-SPIN, 2026",
+              "entry": "2026-09-01_arxiv-multi-spin-wireless-speculative-inference",
+              "url": "https://arxiv.org/abs/2608.29618"
+            }
+          ]
+        },
+        {
+          "name_en": "Adapt the draft length",
+          "name_zh": "自适应起草长度",
+          "idea_en": "Choose how many tokens to draft from the delay, the acceptance rate, the entropy or the load.",
+          "idea_zh": "按时延、接受率、熵或负载决定起草多少 token。",
+          "strength_en": "One study proves the preferred length does not decrease with delay; a fixed length lost 14.0 to 18.7% when delay drifted.",
+          "strength_zh": "一项研究证明适宜长度不随时延增加而减小；时延漂移时固定长度损失 14.0 至 18.7%。",
+          "limit_en": "Tested with injected delay or modelled channels; ELIAS and HATO are not measured over a radio.",
+          "limit_zh": "均在注入时延或建模信道上测试；ELIAS 与 HATO 没有射频实测。",
+          "refs": [
+            {
+              "label": "UCB-SpecStop, 2026",
+              "entry": "2026-12-30_arxiv-delay-adaptive-speculative-decoding-jetson-netem",
+              "url": "https://arxiv.org/abs/2606.20591"
+            },
+            {
+              "label": "ELIAS, 2026",
+              "entry": "2026-12-11_arxiv-elias-adaptive-speculative-decoding-edge-cloud-simulated-wireless-channel",
+              "url": "https://arxiv.org/abs/2612.13901"
+            },
+            {
+              "label": "HATO, 2026",
+              "entry": "2026-12-23_arxiv-hato-device-edge-token-offloading-sd",
+              "url": "https://arxiv.org/abs/2612.34111"
+            }
+          ]
+        },
+        {
+          "name_en": "Schedule many devices on one checker",
+          "name_zh": "多设备共享校验端的调度",
+          "idea_en": "Batch checks from several devices and order them by when each will need the answer.",
+          "idea_zh": "把多台设备的校验合批，并按各自需要结果的时间排序。",
+          "strength_en": "CGSpec reports 12.2% and 10.2% more system throughput than SpecEdge with 8 and 16 clients.",
+          "strength_zh": "CGSpec 报告在 8 和 16 个客户端时系统吞吐比 SpecEdge 高 12.2% 和 10.2%。",
+          "limit_en": "CGSpec's clients are datacentre GPUs with injected 4G/5G-like delay.",
+          "limit_zh": "CGSpec 的客户端是数据中心 GPU，并注入类 4G/5G 时延。",
+          "refs": [
+            {
+              "label": "CGSpec, 2026",
+              "entry": "2026-11-25_arxiv-cgspec-multi-client-edge-cloud-speculative-decoding-emulated-5g-4g",
+              "url": "https://arxiv.org/abs/2611.30455"
+            },
+            {
+              "label": "SLED, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2506.09397"
+            }
+          ]
+        },
+        {
+          "name_en": "Move the large model's own draft head to the phone",
+          "name_zh": "把大模型自带的草稿头移到手机",
+          "idea_en": "The phone runs the server model's multi-token prediction head for depth and one small-model pass for alternatives.",
+          "idea_zh": "手机运行服务器模型的多 token 预测头以获得深度，并用一次小模型前向提供备选分支。",
+          "strength_en": "Fewer sequential passes on the phone NPU; 1.9 times the delivery speed of a small-model-only draft in the same test.",
+          "strength_zh": "减少手机 NPU 上的顺序前向；同一测试中交付速度为仅用小模型起草的 1.9 倍。",
+          "limit_en": "Needs access to the server model's head and hidden states; phone energy was not measured.",
+          "limit_zh": "需要获得服务器模型的预测头与隐藏状态；未测手机能耗。",
+          "refs": [
+            {
+              "label": "HyCo, 2026",
+              "entry": "2026-10-16_arxiv-hyco-hybrid-drafting-mobile-cloud-speculative-decoding",
+              "url": "https://arxiv.org/abs/2610.21436"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-05",
+          "event_en": "SpecEdge reports 2.22 times the server throughput with drafting on consumer GPUs at about 14 ms round trip.",
+          "event_zh": "SpecEdge 报告在约 14 ms 往返时延下，用消费级 GPU 起草使服务器吞吐达 2.22 倍。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.17052"
+        },
+        {
+          "date": "2025-06",
+          "event_en": "SLED tests Raspberry Pi and Jetson boards drafting for a shared server, with a fallback to the local draft when packets are lost.",
+          "event_zh": "SLED 测试由树莓派和 Jetson 为共享服务器起草，并在丢包时退回本地草稿。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2506.09397"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "PicoSpec overlaps drafting with checking and reports up to 2.9 times remote decoding over a wide-area link.",
+          "event_zh": "PicoSpec 使起草与校验重叠，报告在广域网上最高 2.9 倍于远端解码。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.19133"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "AceSpec adds a local tree cache for rejected drafts and tests down to 10 kbps.",
+          "event_zh": "AceSpec 为被拒草稿加入本地树缓存，并测试至 10 kbps。",
+          "entry": "2026-09-03_arxiv-acespec-edge-cloud-speculative-decoding-wan",
+          "url": "https://arxiv.org/abs/2609.02514"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "HyCo publishes measurements from a phone NPU over commercial LTE/5G.",
+          "event_zh": "HyCo 发布手机 NPU 经商用 LTE/5G 的实测。",
+          "entry": "2026-10-16_arxiv-hyco-hybrid-drafting-mobile-cloud-speculative-decoding",
+          "url": "https://arxiv.org/abs/2610.21436"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "DISCO removes vocabulary-sized payloads in both directions while keeping the exact output distribution.",
+          "event_zh": "DISCO 在保持精确输出分布的同时，去除双向的词表级载荷。",
+          "entry": "2026-10-28_arxiv-disco-distributed-speculative-decoding-server-side-draft-replica",
+          "url": "https://arxiv.org/abs/2610.35957"
+        }
+      ],
+      "shipping_en": "Research code only was found: SpecEdge and UCB-SpecStop are described as public. No phone, router or desktop product that drafts on one device and checks on another was found.",
+      "shipping_zh": "仅发现研究代码：SpecEdge 与 UCB-SpecStop 称已公开。未发现在一台设备上起草、另一台设备上校验的手机、路由器或桌面产品。",
+      "shipping_refs": [
+        {
+          "label": "SpecEdge code",
+          "entry": null,
+          "url": "https://github.com/kaist-ina/specedge"
+        },
+        {
+          "label": "UCB-SpecStop code",
+          "entry": null,
+          "url": "https://github.com/szpsunkk/UCB-SpecStop"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No tokens-per-second result for a phone drafting over a named Wi-Fi network was found; the phone result is LTE/5G and the others use wired, emulated or simulated links.",
+          "zh": "未找到手机经明确的 Wi-Fi 网络起草的 token/s 结果；手机实测走 LTE/5G，其余为有线、仿真整形或模拟链路。"
+        },
+        {
+          "en": "Phone energy per token is not reported: HyCo names it as unmeasured.",
+          "zh": "没有手机每 token 能耗数据：HyCo 明确说明未测。"
+        },
+        {
+          "en": "HyCo serves one client at a time; the multi-client results read use GPU or single-board clients on wired wide-area or emulated links, not phones on a radio link.",
+          "zh": "HyCo 一次只服务一个客户端；所读的多客户端结果使用 GPU 或单板机客户端，链路为有线广域网或仿真链路，而非经射频链路的手机。"
+        },
+        {
+          "en": "Behaviour when the wireless link changes mid-reply is modelled (two-state channel, delay drift) but not measured.",
+          "zh": "回答过程中无线链路变化的影响只有建模（两状态信道、时延漂移），没有实测。"
+        }
+      ]
+    },
+    {
+      "id": "what-a-camera-device-sends",
+      "question_en": "For image and video questions answered by a remote model, what should the camera device send: pixels, visual tokens, text or nothing until asked?",
+      "question_zh": "由远端模型回答图像与视频问题时，摄像设备应发送什么：像素、视觉 token、文本，还是等到提问才发送？",
+      "summary_en": "In the two measurements read, sending visual tokens helps on slow links and matters less on fast ones. At a 1 Mbps shaped uplink, one embedded board answered in 6.94 s with compressed tokens, 9.32 s sending the image and 7.98 s alone. On a replayed LTE trace, a drone-type setup cut transfer time from 3.20 to 1.47 s in the 2.1 Mbps interval, but only from 0.104 to 0.047 s at 65 Mbps, where running everything remotely needs less compute time. For video, recent systems avoid uploading frames for every question by keeping captions on the device, a token memory in the cloud, or a mix of text and video.",
+      "summary_zh": "在所读的两项测量中，发送视觉 token 在慢链路上有帮助，在快链路上意义较小。上行整形为 1 Mbps 时，某嵌入式板卡发送压缩 token 的回答时延为 6.94 s，发送图像为 9.32 s，仅本机运行为 7.98 s。在重放的 LTE 轨迹上，类无人机设置在 2.1 Mbps 区段把传输时间从 3.20 s 降到 1.47 s；而在 65 Mbps 时只从 0.104 s 降到 0.047 s，此时全部远端运行的计算时间更短。对视频，近期系统通过在设备上保存字幕、在云端保存 token 记忆，或混合文本与视频，避免每次提问都上传画面。",
+      "metrics": [
+        {
+          "id": "e2e_latency",
+          "label_en": "End-to-end answer time",
+          "label_zh": "端到端回答时延",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "transfer_time",
+          "label_en": "Transfer time per request",
+          "label_zh": "每请求传输时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "payload",
+          "label_en": "Upload per request",
+          "label_zh": "每请求上传量",
+          "unit": "kB",
+          "better": "lower"
+        },
+        {
+          "id": "upload_cut",
+          "label_en": "Upload reduction against the named comparison",
+          "label_zh": "相对所述对照的上传量降幅",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "speedup",
+          "label_en": "End-to-end speedup against the named comparison",
+          "label_zh": "相对所述对照的端到端加速比",
+          "unit": "x",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "e2e_latency",
+          "value": 6.94,
+          "value_text": "6.94 s (network 1.62 s)",
+          "conditions_en": "Vision encoder and token compressor on an NXP i.MX95 board, language model on a GPU server; uplink shaped to 1 Mbps; full token set sent",
+          "conditions_zh": "视觉编码器与 token 压缩器在 NXP i.MX95 板卡上，语言模型在 GPU 服务器上；上行整形为 1 Mbps；发送全部 token",
+          "evidence": "emulated",
+          "who": "Progressive semantic communication (Hsu et al.)",
+          "date": "2026-04-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.26508"
+        },
+        {
+          "metric": "e2e_latency",
+          "value": 9.32,
+          "value_text": "9.32 s (network 8.75 s)",
+          "conditions_en": "Comparison: image sent to the server, same 1 Mbps uplink",
+          "conditions_zh": "对照：把图像发送给服务器，同为 1 Mbps 上行",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "Same authors",
+          "date": "2026-04-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.26508"
+        },
+        {
+          "metric": "e2e_latency",
+          "value": 7.98,
+          "value_text": "7.98 s",
+          "conditions_en": "Comparison: everything on the i.MX95 board",
+          "conditions_zh": "对照：全部在 i.MX95 板卡上运行",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Same authors",
+          "date": "2026-04-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.26508"
+        },
+        {
+          "metric": "e2e_latency",
+          "value": 2.427,
+          "value_text": "2426.73 ms",
+          "conditions_en": "Qwen2.5-VL-7B split between a Jetson AGX Xavier rover and an AGX Thor server; real private 5G (band n78, 20 MHz); lowest-delay of three link conditions, earliest split point",
+          "conditions_zh": "Qwen2.5-VL-7B 切分在 Jetson AGX Xavier 小车与 AGX Thor 服务器之间；真实 5G 专网（n78，20 MHz）；三种链路条件中时延最低者，最早切分点",
+          "evidence": "testbed",
+          "who": "Where Should Models Run authors",
+          "date": "2026-11-07",
+          "entry": "2026-11-11_arxiv-where-should-models-run-collaborative-inference-embodied-6g-private-5g-testbed",
+          "url": "https://arxiv.org/abs/2611.11023"
+        },
+        {
+          "metric": "transfer_time",
+          "value": 1.47,
+          "value_text": "1.47 s",
+          "conditions_en": "Drone-type split: SmolVLM-256M vision part on a Jetson, language part on an RTX A6000; replayed LTE trace interval averaging 2.1 Mbps; INT8 visual tokens",
+          "conditions_zh": "类无人机切分：SmolVLM-256M 视觉部分在 Jetson、语言部分在 RTX A6000；重放 LTE 轨迹中平均 2.1 Mbps 的区段；INT8 视觉 token",
+          "evidence": "emulated",
+          "who": "Azimi et al.",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-cloud-edge-split-vlm-drone-uav-profiling",
+          "url": "https://arxiv.org/abs/2609.25415"
+        },
+        {
+          "metric": "transfer_time",
+          "value": 3.2,
+          "value_text": "3.20 s",
+          "conditions_en": "Comparison: JPEG images sent instead, same trace interval",
+          "conditions_zh": "对照：改为发送 JPEG 图像，轨迹区段相同",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "Azimi et al.",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-cloud-edge-split-vlm-drone-uav-profiling",
+          "url": "https://arxiv.org/abs/2609.25415"
+        },
+        {
+          "metric": "payload",
+          "value": 375.84,
+          "value_text": "375.84 kB on average",
+          "conditions_en": "INT8 visual tokens, SmolVLM-256M, inspection images",
+          "conditions_zh": "INT8 视觉 token，SmolVLM-256M，巡检图像",
+          "evidence": "testbed",
+          "who": "Azimi et al.",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-cloud-edge-split-vlm-drone-uav-profiling",
+          "url": "https://arxiv.org/abs/2609.25415"
+        },
+        {
+          "metric": "payload",
+          "value": 821.45,
+          "value_text": "821.45 kB on average",
+          "conditions_en": "Comparison: JPEG images for the same task",
+          "conditions_zh": "对照：同一任务的 JPEG 图像",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Azimi et al.",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-cloud-edge-split-vlm-drone-uav-profiling",
+          "url": "https://arxiv.org/abs/2609.25415"
+        },
+        {
+          "metric": "upload_cut",
+          "value": 64,
+          "value_text": "64% less uplink data per query on Video-MME (44% on CG-Bench)",
+          "conditions_en": "Captions kept on a Jetson AGX Orin and pixels sent only when needed, against fetching frames for every query; Qwen3.5-27B in the cloud; link shaped to 14 Mbps up, 24 ms",
+          "conditions_zh": "字幕存于 Jetson AGX Orin，仅在需要时发送像素，对照为每次提问都取帧；云端 Qwen3.5-27B；链路整形为上行 14 Mbps、24 ms",
+          "evidence": "emulated",
+          "who": "Aperture authors",
+          "date": "2026-12-07",
+          "entry": "2026-12-09_arxiv-aperture-zero-streaming-edge-cloud-video-queries-uplink-budget",
+          "url": "https://arxiv.org/abs/2612.10795"
+        },
+        {
+          "metric": "speedup",
+          "value": 1.86,
+          "value_text": "1.42 to 1.86x (upper end listed)",
+          "conditions_en": "Visual-token memory kept in the cloud, against edge-cloud systems that upload frames per query; Jetson TX2 NX and A40 GPUs; uplink capped at 8 Mbps",
+          "conditions_zh": "云端保存视觉 token 记忆，对照为每次提问上传帧的端云系统；Jetson TX2 NX 与 A40 GPU；上行限为 8 Mbps",
+          "evidence": "emulated",
+          "who": "Muse authors",
+          "date": "2026-12-01",
+          "entry": "2026-12-09_arxiv-muse-memory-device-cloud-online-video-understanding-uplink-constrained",
+          "url": "https://arxiv.org/abs/2612.01295"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Vision encoder on the device, language model remote",
+          "name_zh": "视觉编码在设备，语言模型在远端",
+          "idea_en": "Send visual tokens, usually quantised or compressed, instead of the image.",
+          "idea_zh": "发送量化或压缩后的视觉 token，而非图像。",
+          "strength_en": "Smaller upload and no raw pixels sent; the drone study measured 42% less device energy than running everything on board.",
+          "strength_zh": "上传更小且不发送原始像素；无人机研究测得设备能耗比全部机载运行低 42%。",
+          "limit_en": "The device still pays for the vision encoder: 3.2 s on the i.MX95 board and about 1.4 s for the drone setup.",
+          "limit_zh": "设备仍需承担视觉编码：i.MX95 板卡约 3.2 s，无人机设置约 1.4 s。",
+          "refs": [
+            {
+              "label": "Progressive tokens, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2604.26508"
+            },
+            {
+              "label": "Drone VLM profiling, 2026",
+              "entry": "2026-09-23_arxiv-cloud-edge-split-vlm-drone-uav-profiling",
+              "url": "https://arxiv.org/abs/2609.25415"
+            },
+            {
+              "label": "EMMI, 2026",
+              "entry": "2026-09-11_arxiv-emmi-edge-multimodal-compression-cloud-mllm",
+              "url": "https://arxiv.org/abs/2609.11058"
+            }
+          ]
+        },
+        {
+          "name_en": "Move the split point with the link",
+          "name_zh": "随链路移动切分点",
+          "idea_en": "Predict latency for each candidate split and pick one per link state, or hold several split points in one model.",
+          "idea_zh": "预测各候选切分点的时延并按链路状态选择，或在一个模型内保留多个切分点。",
+          "strength_en": "On private 5G the deepest candidate split cut latency by 18.86% in the slowest link condition; DS-Net reports switching in milliseconds.",
+          "strength_zh": "在 5G 专网最慢的链路条件下，最深的候选切分点使时延降低 18.86%；DS-Net 报告毫秒级切换。",
+          "limit_en": "The preferred split differs by model, so one rule does not fit all; the 5G test covers one model and one route.",
+          "limit_zh": "适宜的切分点因模型而异，单一规则不通用；5G 测试只覆盖一个模型和一条路线。",
+          "refs": [
+            {
+              "label": "Where Should Models Run, 2026",
+              "entry": "2026-11-11_arxiv-where-should-models-run-collaborative-inference-embodied-6g-private-5g-testbed",
+              "url": "https://arxiv.org/abs/2611.11023"
+            },
+            {
+              "label": "DS-Net, 2026",
+              "entry": "2026-10-20_arxiv-ds-net-dynamic-split-network-edge-cloud-collaborative-inference",
+              "url": "https://arxiv.org/abs/2610.23949"
+            }
+          ]
+        },
+        {
+          "name_en": "Answer from text or memory, send pixels on demand",
+          "name_zh": "先用文本或记忆作答，按需发送像素",
+          "idea_en": "Keep captions or a compact token memory and upload frames only when confidence is low.",
+          "idea_zh": "保存字幕或紧凑的 token 记忆，仅在置信度低时上传画面。",
+          "strength_en": "Uploads follow questions rather than recording time; Muse needs at most 30 KB/s to keep its memory current.",
+          "strength_zh": "上传量取决于提问而非录制时长；Muse 维持记忆最多只需 30 KB/s。",
+          "limit_en": "Captioning is slow on small devices, and both systems were tested on capped links only.",
+          "limit_zh": "小型设备生成字幕较慢；两个系统都只在限速链路上测试。",
+          "refs": [
+            {
+              "label": "Aperture, 2026",
+              "entry": "2026-12-09_arxiv-aperture-zero-streaming-edge-cloud-video-queries-uplink-budget",
+              "url": "https://arxiv.org/abs/2612.10795"
+            },
+            {
+              "label": "Muse, 2026",
+              "entry": "2026-12-09_arxiv-muse-memory-device-cloud-online-video-understanding-uplink-constrained",
+              "url": "https://arxiv.org/abs/2612.01295"
+            }
+          ]
+        },
+        {
+          "name_en": "Choose text, video or both per segment",
+          "name_zh": "逐段选择文本、视频或两者",
+          "idea_en": "Pick the mix from measured uplink rate and a latency target.",
+          "idea_zh": "根据实测上行速率与时延目标选择组合。",
+          "strength_en": "MoS reports up to 94.3% fewer missed latency targets than the streaming systems it compares.",
+          "strength_zh": "MoS 报告时延超标次数比其对照的流式系统最多减少 94.3%。",
+          "limit_en": "Text needs a caption model on the device; in its tests text-only was slower than video over Wi-Fi at 30.6 Mbps.",
+          "limit_zh": "文本方式需要设备上的字幕模型；其测试中，在 30.6 Mbps 的 Wi-Fi 上纯文本比视频更慢。",
+          "refs": [
+            {
+              "label": "MoS, 2026",
+              "entry": "2026-11-30_arxiv-mos-mixture-of-modality-streaming-video-llm-4g-5g-uplink",
+              "url": "https://arxiv.org/abs/2611.33898"
+            }
+          ]
+        },
+        {
+          "name_en": "Generate on the device, correct from the cloud",
+          "name_zh": "设备生成、云端修正",
+          "idea_en": "For generated video, a small local model always produces the next chunk and a large one sends a compressed correction.",
+          "idea_zh": "对生成式视频，本地小模型始终生成下一段，大模型发送压缩后的修正。",
+          "strength_en": "A late correction lowers quality instead of stopping playback.",
+          "strength_zh": "修正迟到只会降低质量，不会中断播放。",
+          "limit_en": "Network results replay old cellular traces and assume the cloud model is on time, which it was not on one GPU.",
+          "limit_zh": "网络结果重放较早的蜂窝轨迹，并假设云端模型按时完成，而单 GPU 上未能做到。",
+          "refs": [
+            {
+              "label": "LatentDuet, 2026",
+              "entry": "2026-12-07_arxiv-latentduet-streaming-video-edge-generation-cloud-corrections-cellular-traces",
+              "url": "https://arxiv.org/abs/2612.02544"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-04",
+          "event_en": "A compressed-token system on an embedded board is measured end to end at a 1 Mbps uplink.",
+          "event_zh": "嵌入式板卡上的压缩 token 系统在 1 Mbps 上行下完成端到端测量。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.26508"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A drone study measures on-board, cloud and split operation of the same model on the same hardware.",
+          "event_zh": "一项无人机研究在同一硬件上测量同一模型的机载、云端与切分运行。",
+          "entry": "2026-09-23_arxiv-cloud-edge-split-vlm-drone-uav-profiling",
+          "url": "https://arxiv.org/abs/2609.25415"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Split points of a 7B vision-language model are compared over a real private 5G link.",
+          "event_zh": "在真实 5G 专网上比较 7B 视觉语言模型的切分点。",
+          "entry": "2026-11-11_arxiv-where-should-models-run-collaborative-inference-embodied-6g-private-5g-testbed",
+          "url": "https://arxiv.org/abs/2611.11023"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "MoS mixes captions and video according to the uplink and also ports its client to a Pixel 10.",
+          "event_zh": "MoS 按上行状况混合字幕与视频，并把客户端移植到 Pixel 10。",
+          "entry": "2026-11-30_arxiv-mos-mixture-of-modality-streaming-video-llm-4g-5g-uplink",
+          "url": "https://arxiv.org/abs/2611.33898"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Muse and Aperture answer many video questions without uploading frames for each one.",
+          "event_zh": "Muse 与 Aperture 在回答许多视频问题时无需逐次上传画面。",
+          "entry": "2026-12-09_arxiv-muse-memory-device-cloud-online-video-understanding-uplink-constrained",
+          "url": "https://arxiv.org/abs/2612.01295"
+        }
+      ],
+      "shipping_en": "No shipping product that documents sending visual tokens in place of images was found in the sources read; the systems here are research prototypes.",
+      "shipping_zh": "所读来源中未发现说明以视觉 token 代替图像传输的上市产品；此处系统均为研究原型。",
+      "shipping_refs": [],
+      "open_problems": [
+        {
+          "en": "No end-to-end comparison of image upload and visual-token upload over a real home Wi-Fi network was found.",
+          "zh": "未找到在真实家庭 Wi-Fi 上对比图像上传与视觉 token 上传的端到端测量。"
+        },
+        {
+          "en": "The split and token results use one request at a time; several cameras sharing one access point and one GPU are not shown.",
+          "zh": "切分与 token 结果均为单请求；没有多路摄像设备共享一个 AP 和一块 GPU 的结果。"
+        },
+        {
+          "en": "The private 5G study could not measure device energy and does not include the cost of switching the split point.",
+          "zh": "5G 专网研究无法测量设备能耗，也未计入切换切分点的开销。"
+        }
+      ]
+    },
+    {
+      "id": "robot-control-with-a-remote-model",
+      "question_en": "Can a robot act on a large remote model when the wireless link adds delay, and what must cross the link?",
+      "question_zh": "当无线链路带来时延时，机器人能否依靠远端大模型行动？链路上需要传什么？",
+      "summary_en": "Two systems tested over real Wi-Fi keep a small policy on the robot and treat the remote model as delayed guidance. AsyncVLA succeeded in 85% of navigation trials while the delay from sending an image to receiving guidance over Wi-Fi ranged from 0.28 to 6.0 s, against 45% for its remote-only counterpart. LeapBot-CE cut each cloud update from 36.1 to 0.34 MB, bringing median delivery on campus Wi-Fi from 3,167 to 43 ms. For a factory-type setup with a strong server, one study reports plain remote inference up to about three times faster than on-robot inference; its Wi-Fi 7 latency is a configured value added to measured server time, not a link measured in that paper.",
+      "summary_zh": "两个在真实 Wi-Fi 上测试的系统都在机器人上保留小策略，把远端模型当作有延迟的指引。AsyncVLA 在经 Wi-Fi 从发出图像到收到指引的时延为 0.28 至 6.0 s 时，导航成功率为 85%，其仅远端的对应方案为 45%。LeapBot-CE 把每次云端更新从 36.1 MB 压到 0.34 MB，校园 Wi-Fi 上的传送中位时延由 3,167 ms 降至 43 ms。针对配有强服务器的工厂类设置，一项研究报告直接远端推理比机载推理最多快约三倍；其 Wi-Fi 7 时延是加到实测服务器时间上的设定值，并非该论文实测的链路。",
+      "metrics": [
+        {
+          "id": "success",
+          "label_en": "Task success rate",
+          "label_zh": "任务成功率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "delivery",
+          "label_en": "Delivery time of one remote update",
+          "label_zh": "单次远端更新的传送时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "payload",
+          "label_en": "Data per remote update or step",
+          "label_zh": "每次远端更新或每步的数据量",
+          "unit": "kB",
+          "better": "lower"
+        },
+        {
+          "id": "remote_gain",
+          "label_en": "Latency gain of remote over on-robot inference",
+          "label_zh": "远端相对机载推理的时延收益",
+          "unit": "x",
+          "better": "higher"
+        },
+        {
+          "id": "rtt_shared",
+          "label_en": "Round-trip time on a shared Wi-Fi network",
+          "label_zh": "共享 Wi-Fi 上的往返时延",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "success",
+          "value": 85,
+          "value_text": "0.85 success rate",
+          "conditions_en": "AsyncVLA: 8.27B remote model on an RTX 4090 plus a 76M model on a Jetson Orin robot; pose-goal navigation; real Wi-Fi, 0.28 to 6.0 s from sending an image to receiving guidance; 20 trials",
+          "conditions_zh": "AsyncVLA：RTX 4090 上的 8.27B 远端模型加 Jetson Orin 机器人上的 76M 模型；位姿目标导航；真实 Wi-Fi，从发出图像到收到指引为 0.28 至 6.0 s；20 次试验",
+          "evidence": "testbed",
+          "who": "AsyncVLA authors",
+          "date": "2026-02-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.13476"
+        },
+        {
+          "metric": "success",
+          "value": 45,
+          "value_text": "0.45 success rate",
+          "conditions_en": "Comparison: OmniVLA, 8.26B, run only on the workstation; same robot and task",
+          "conditions_zh": "对照：仅在工作站运行的 OmniVLA（8.26B）；机器人与任务相同",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "AsyncVLA authors (testing OmniVLA)",
+          "date": "2026-02-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.13476"
+        },
+        {
+          "metric": "success",
+          "value": 85,
+          "value_text": "17 of 20 trials (19 of 20 without added delay)",
+          "conditions_en": "LeapBot-CE: 5B cloud model on an RTX 4090D, 1.02B action model on a Jetson AGX Orin; real robot; 0 to 400 ms random delay added",
+          "conditions_zh": "LeapBot-CE：RTX 4090D 上的 5B 云端模型，Jetson AGX Orin 上的 1.02B 动作模型；真实机器人；随机附加 0 至 400 ms 时延",
+          "evidence": "emulated",
+          "who": "LeapBot-CE authors",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-leapbot-ce-cloud-edge-planning-token-codec-campus-wifi-world-action-model",
+          "url": "https://arxiv.org/abs/2612.13438"
+        },
+        {
+          "metric": "success",
+          "value": 30,
+          "value_text": "6 of 20 trials (19 of 20 without added delay)",
+          "conditions_en": "Comparison: FastWAM under the same added delay",
+          "conditions_zh": "对照：相同附加时延下的 FastWAM",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "LeapBot-CE authors (testing FastWAM)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-leapbot-ce-cloud-edge-planning-token-codec-campus-wifi-world-action-model",
+          "url": "https://arxiv.org/abs/2612.13438"
+        },
+        {
+          "metric": "success",
+          "value": 91,
+          "value_text": "91% on LIBERO-Long",
+          "conditions_en": "CRC: server VLM queried once per second, Octo-Small on the robot side; simulator with emulated Internet delay of 146 or 176 ms mean; no bandwidth limit",
+          "conditions_zh": "CRC：每秒查询一次服务器 VLM，机器人侧为 Octo-Small；仿真器加平均 146 或 176 ms 的仿真互联网时延；未限带宽",
+          "evidence": "simulated",
+          "who": "CRC authors (Kamiguchi and Nishio)",
+          "date": "2026-12-01",
+          "entry": "2026-12-08_arxiv-crc-cloud-assisted-vla-latent-tokens-small-vla-robot-network-delay",
+          "url": "https://arxiv.org/abs/2612.00984"
+        },
+        {
+          "metric": "delivery",
+          "value": 42.86,
+          "value_text": "42.86 ms median (97.33 ms at the 95th percentile)",
+          "conditions_en": "LeapBot-CE codec payload of 0.34 MB, cloud to Jetson; campus Wi-Fi, about 87 to 94 Mbps in that direction",
+          "conditions_zh": "LeapBot-CE 编码后载荷 0.34 MB，云端到 Jetson；校园 Wi-Fi，该方向约 87 至 94 Mbps",
+          "evidence": "testbed",
+          "who": "LeapBot-CE authors",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-leapbot-ce-cloud-edge-planning-token-codec-campus-wifi-world-action-model",
+          "url": "https://arxiv.org/abs/2612.13438"
+        },
+        {
+          "metric": "delivery",
+          "value": 3166.88,
+          "value_text": "3166.88 ms median",
+          "conditions_en": "Comparison: the same state uncompressed, 36.1 MB, same Wi-Fi link",
+          "conditions_zh": "对照：同一状态不压缩，36.1 MB，Wi-Fi 链路相同",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "LeapBot-CE authors",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-leapbot-ce-cloud-edge-planning-token-codec-campus-wifi-world-action-model",
+          "url": "https://arxiv.org/abs/2612.13438"
+        },
+        {
+          "metric": "payload",
+          "value": 136,
+          "value_text": "136 KB per step (1,088 KB unpruned); success 95.4% against 96.9%",
+          "conditions_en": "ComVLA: 32 of 512 visual tokens at 16-bit; OpenVLA-OFT on LIBERO; simulated 20 MHz fading channel",
+          "conditions_zh": "ComVLA：512 个视觉 token 取 32 个，16 比特；OpenVLA-OFT，LIBERO；仿真 20 MHz 衰落信道",
+          "evidence": "simulated",
+          "who": "ComVLA authors",
+          "date": "2026-09-07",
+          "entry": "2026-09-09_arxiv-comvla-channel-adaptive-split-inference-robotics",
+          "url": "https://arxiv.org/abs/2609.07838"
+        },
+        {
+          "metric": "remote_gain",
+          "value": 3,
+          "value_text": "up to about 3x lower latency (server time measured, network latency added)",
+          "conditions_en": "Four VLA models on an RTX 6000 Pro or H100 server, against a Jetson AGX Thor on the robot (70 W); the paper adds a Wi-Fi 7 network latency taken from a configuration in earlier work to measured server time, so no Wi-Fi link is measured in it",
+          "conditions_zh": "四种 VLA 模型在 RTX 6000 Pro 或 H100 服务器上运行，对照为机器人上的 Jetson AGX Thor（70 W）；论文把取自此前工作配置的 Wi-Fi 7 网络时延加到实测服务器时间上，本身并未实测 Wi-Fi 链路",
+          "evidence": "simulated",
+          "who": "Robion authors",
+          "date": "2026-09-10",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.12075"
+        },
+        {
+          "metric": "rtt_shared",
+          "value": 25,
+          "value_text": "close to 25 ms mean, up to 50 ms standard deviation",
+          "conditions_en": "Ping of an idle client on a Wi-Fi 6 access point while other clients each send 50 Mbps of replayed robot traffic; highest load tested",
+          "conditions_zh": "Wi-Fi 6 AP 上空闲终端的 ping，其他终端各发送 50 Mbps 重放机器人流量；为所测最高负载",
+          "evidence": "testbed",
+          "who": "Pohland et al. (Microsoft)",
+          "date": "2026-03-18",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.18284"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Small policy on the robot, delayed guidance from the server",
+          "name_zh": "机器人上的小策略加服务器延迟指引",
+          "idea_en": "A local model acts on the current image and takes the remote model's compact output as an input that may be old.",
+          "idea_zh": "本地模型依据当前图像行动，把远端模型的紧凑输出当作可能过时的输入。",
+          "strength_en": "Keeps control running when an update is late.",
+          "strength_zh": "更新迟到时控制不中断。",
+          "limit_en": "Must be trained with stale inputs: without that training LeapBot-CE falls from 70.7% to 4.4% success at its longest delay window.",
+          "limit_zh": "必须用过时输入训练：不做该训练时，LeapBot-CE 在最长时延窗口下成功率从 70.7% 降至 4.4%。",
+          "refs": [
+            {
+              "label": "AsyncVLA, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.13476"
+            },
+            {
+              "label": "LeapBot-CE, 2026",
+              "entry": "2026-12-10_arxiv-leapbot-ce-cloud-edge-planning-token-codec-campus-wifi-world-action-model",
+              "url": "https://arxiv.org/abs/2612.13438"
+            },
+            {
+              "label": "CRC, 2026",
+              "entry": "2026-12-08_arxiv-crc-cloud-assisted-vla-latent-tokens-small-vla-robot-network-delay",
+              "url": "https://arxiv.org/abs/2612.00984"
+            }
+          ]
+        },
+        {
+          "name_en": "Send fewer visual tokens",
+          "name_zh": "发送更少的视觉 token",
+          "idea_en": "Pick the tokens that match the instruction, with the number fixed or tied to channel capacity.",
+          "idea_zh": "选取与指令相关的 token，数量固定或随信道容量变化。",
+          "strength_en": "No change to the policy; one method keeps 79.9% average success with 90% of tokens removed.",
+          "strength_zh": "无需改动策略；一种方法去除 90% token 后平均成功率仍为 79.9%。",
+          "limit_en": "Neither study is measured over a radio (one uses a modelled fading channel, the other an error-free analytic link), and the remote model still sits inside the control loop.",
+          "limit_zh": "两项研究均无射频实测（一项用建模衰落信道，另一项用无差错的解析链路），且远端模型仍处于控制环内。",
+          "refs": [
+            {
+              "label": "ComVLA, 2026",
+              "entry": "2026-09-09_arxiv-comvla-channel-adaptive-split-inference-robotics",
+              "url": "https://arxiv.org/abs/2609.07838"
+            },
+            {
+              "label": "Language-guided selection, 2026",
+              "entry": "2026-12-04_arxiv-language-guided-vision-token-selection-split-inference-vla-uplink",
+              "url": "https://arxiv.org/abs/2612.03186"
+            }
+          ]
+        },
+        {
+          "name_en": "Run the whole policy on a strong nearby server",
+          "name_zh": "在附近的强服务器上运行整个策略",
+          "idea_en": "Send camera images and receive a chunk of actions.",
+          "idea_zh": "发送相机图像，接收一段动作。",
+          "strength_en": "Simple, and one server can serve several robots.",
+          "strength_zh": "实现简单，一台服务器可服务多个机器人。",
+          "limit_en": "Sensitive to delay and contention: a measurement study reports that a few tens of milliseconds can lower manipulation accuracy by over 10%.",
+          "limit_zh": "对时延与竞争敏感：一项测量研究报告，数十毫秒时延可使操作准确率下降超过 10%。",
+          "refs": [
+            {
+              "label": "Robion, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2609.12075"
+            },
+            {
+              "label": "Offload or Overload, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2603.18284"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-02",
+          "event_en": "AsyncVLA measures navigation over Wi-Fi with delays of up to 6 s.",
+          "event_zh": "AsyncVLA 在时延最高 6 s 的 Wi-Fi 上测量导航。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.13476"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "A Microsoft study measures robot workloads on board, at the edge and in the cloud, with Wi-Fi 6 and private 5G testbeds.",
+          "event_zh": "微软的一项研究在 Wi-Fi 6 与 5G 专网测试床上测量机器人负载的机载、边缘与云端运行。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.18284"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "ComVLA ties the visual-token count to channel capacity in simulation.",
+          "event_zh": "ComVLA 在仿真中把视觉 token 数量与信道容量关联。",
+          "entry": "2026-09-09_arxiv-comvla-channel-adaptive-split-inference-robotics",
+          "url": "https://arxiv.org/abs/2609.07838"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "Robion reports server inference for four robot models, with a Wi-Fi 7 latency setting added to measured server time.",
+          "event_zh": "Robion 报告四种机器人模型的服务器推理，并在实测服务器时间上加入 Wi-Fi 7 时延设定。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.12075"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "LeapBot-CE compresses cloud planning state about 105 times and measures it on campus Wi-Fi.",
+          "event_zh": "LeapBot-CE 把云端规划状态压缩约 105 倍，并在校园 Wi-Fi 上测量。",
+          "entry": "2026-12-10_arxiv-leapbot-ce-cloud-edge-planning-token-codec-campus-wifi-world-action-model",
+          "url": "https://arxiv.org/abs/2612.13438"
+        }
+      ],
+      "shipping_en": "No packaged product was found in the sources read; these are research systems running on laboratory robots or simulators.",
+      "shipping_zh": "所读来源中未发现打包产品；这些是运行在实验室机器人或仿真器上的研究系统。",
+      "shipping_refs": [],
+      "open_problems": [
+        {
+          "en": "LeapBot-CE injects its delay rather than observing it, and measures one campus Wi-Fi link.",
+          "zh": "LeapBot-CE 的时延是注入而非观测所得，且只测量了一条校园 Wi-Fi 链路。"
+        },
+        {
+          "en": "No result shows a robot roaming between access points while a remote model guides it.",
+          "zh": "没有机器人在远端模型指引下于 AP 之间漫游的结果。"
+        },
+        {
+          "en": "Shared Wi-Fi delay was measured with ping during replayed traffic, not as task success of several robots.",
+          "zh": "共享 Wi-Fi 的时延是在重放流量时用 ping 测得，而非多个机器人的任务成功率。"
+        }
+      ]
+    },
+    {
+      "id": "choosing-the-mode-at-run-time",
+      "question_en": "How should a device decide, request by request or token by token, whether to compute locally or hand over to a remote model?",
+      "question_zh": "设备应如何逐请求或逐 token 决定在本地计算还是交给远端模型？",
+      "summary_en": "Watching the link alone can mislead. On a private 5G testbed with emulated uplink outages, a policy that saw only signal strength missed 47.1% of latency targets under server load, while one that also saw the server's load missed 1.4%; a simple load threshold tuned by hand did about as well (1.6%). Those figures are for the device's highest power mode; averaged over three modes the two load-aware policies missed about 33%. For reasoning models, NETSTOP decides at every token and reports missed targets falling from 88% to 20% when 20 replayed requests share a link shaped to 10 Mbps. Work on cost instead of latency, such as MinionS, lets a cloud model plan and the device read the documents.",
+      "summary_zh": "只看链路可能造成误判。在仿真上行中断的 5G 专网测试床上，只看信号强度的策略在服务器有负载时有 47.1% 的请求超出时延目标，而同时看到服务器负载的策略为 1.4%；人工调好的简单负载阈值效果相近（1.6%）。以上为设备最高功耗模式的数据；三种模式平均，两种感知负载的策略超标率约 33%。对推理型模型，NETSTOP 在每个 token 处做决定，报告 20 个重放请求共享整形为 10 Mbps 的链路时超标率从 88% 降到 20%。以成本而非时延为目标的工作（如 MinionS）则由云端模型规划、设备读取文档。",
+      "metrics": [
+        {
+          "id": "missed",
+          "label_en": "Latency targets missed",
+          "label_zh": "时延目标超标率",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "cloud_cost",
+          "label_en": "Cloud cost relative to cloud only",
+          "label_zh": "相对纯云端的云端成本",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "ttft_cut",
+          "label_en": "Tail time-to-first-token reduction",
+          "label_zh": "首 token 尾时延降幅",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "missed",
+          "value": 1.4,
+          "value_text": "1.4%",
+          "conditions_en": "Robot vision-language questions; Qwen2.5-VL-3B on a Jetson AGX Orin or 7B on an RTX A6000 edge server; private 5G (n79, 100 MHz) with emulated uplink outages and a server load schedule; policy sees link, load and radio state; highest power mode, four seeds",
+          "conditions_zh": "机器人视觉语言问答；Jetson AGX Orin 上的 Qwen2.5-VL-3B 或 RTX A6000 边缘服务器上的 7B；5G 专网（n79，100 MHz），仿真上行中断并施加服务器负载；策略可见链路、负载与无线状态；最高功耗模式，四个随机种子",
+          "evidence": "emulated",
+          "who": "Shin et al. (ETRI)",
+          "date": "2026-11-27",
+          "entry": "2026-12-01_arxiv-congestion-aware-sequential-offloading-robot-vlm-private-5g-mec",
+          "url": "https://arxiv.org/abs/2611.37337"
+        },
+        {
+          "metric": "missed",
+          "value": 1.6,
+          "value_text": "1.6%",
+          "conditions_en": "Robot vision-language questions; Qwen2.5-VL-3B on a Jetson AGX Orin or 7B on an RTX A6000 edge server; private 5G (n79, 100 MHz) with emulated uplink outages and a server load schedule; hand-tuned server-load threshold; highest power mode",
+          "conditions_zh": "机器人视觉语言问答；Jetson AGX Orin 上的 Qwen2.5-VL-3B 或 RTX A6000 边缘服务器上的 7B；5G 专网（n79，100 MHz），仿真上行中断并施加服务器负载；人工调节的服务器负载阈值；最高功耗模式",
+          "evidence": "emulated",
+          "who": "Shin et al. (ETRI)",
+          "date": "2026-11-27",
+          "entry": "2026-12-01_arxiv-congestion-aware-sequential-offloading-robot-vlm-private-5g-mec",
+          "url": "https://arxiv.org/abs/2611.37337"
+        },
+        {
+          "metric": "missed",
+          "value": 47.1,
+          "value_text": "47.1%",
+          "conditions_en": "Comparison: SW-UCB policy using signal strength only; same testbed, highest power mode",
+          "conditions_zh": "对照：仅用信号强度的 SW-UCB 策略；测试床相同，最高功耗模式",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "Shin et al. (ETRI)",
+          "date": "2026-11-27",
+          "entry": "2026-12-01_arxiv-congestion-aware-sequential-offloading-robot-vlm-private-5g-mec",
+          "url": "https://arxiv.org/abs/2611.37337"
+        },
+        {
+          "metric": "missed",
+          "value": 33.2,
+          "value_text": "33.2% (load threshold 32.7%, signal-only policy 56.6%)",
+          "conditions_en": "Same testbed and policy as the 1.4% row, averaged over three device power modes; the local model misses every target in the two lower modes",
+          "conditions_zh": "测试床与策略同 1.4% 一行，对三种设备功耗模式取平均；在两种较低模式下本地模型全部超标",
+          "evidence": "emulated",
+          "who": "Shin et al. (ETRI)",
+          "date": "2026-11-27",
+          "entry": "2026-12-01_arxiv-congestion-aware-sequential-offloading-robot-vlm-private-5g-mec",
+          "url": "https://arxiv.org/abs/2611.37337"
+        },
+        {
+          "metric": "missed",
+          "value": 20,
+          "value_text": "about 20% (87.7% without the coordinator)",
+          "conditions_en": "NETSTOP with its priced coordinator: DeepSeek-R1-Distill-Qwen-1.5B on two Jetson AGX Orin boards with an AGX Thor gateway; Gemini 3.1 Pro through an API; contention test with 20 trace-driven requests replayed, 15 s deadline per request, link shaped to 10 Mbps",
+          "conditions_zh": "NETSTOP 及其定价协调器：两块 Jetson AGX Orin 上的 DeepSeek-R1-Distill-Qwen-1.5B，以 AGX Thor 为网关；经 API 使用 Gemini 3.1 Pro；竞争测试重放 20 个轨迹驱动的请求，每请求期限 15 s，链路整形为 10 Mbps",
+          "evidence": "emulated",
+          "who": "NETSTOP (Wu et al.)",
+          "date": "2026-12-09",
+          "entry": "2026-12-11_arxiv-netstop-network-aware-stopping-edge-reasoning-escalate-frontier-model-bandwidth",
+          "url": "https://arxiv.org/abs/2612.14117"
+        },
+        {
+          "metric": "missed",
+          "value": 2.2,
+          "value_text": "about 2.2% (other constrained learners about 3 to 3.4%)",
+          "conditions_en": "WEALR: robot model run locally or at an indoor base station; ray-traced channels and scaled GPU timings",
+          "conditions_zh": "WEALR：机器人模型在本地或室内基站运行；射线追踪信道与缩放的 GPU 时延",
+          "evidence": "simulated",
+          "who": "WEALR authors",
+          "date": "2026-11-14",
+          "entry": "2026-11-18_arxiv-wealr-wireless-edge-assisted-latent-reasoning-vla-physical-ai",
+          "url": "https://arxiv.org/abs/2611.19131"
+        },
+        {
+          "metric": "cloud_cost",
+          "value": 18.0,
+          "value_text": "18.0% of cloud cost, keeping 97.9% of cloud-only performance",
+          "conditions_en": "MinionS: 8B local model reads documents, GPT-4o plans and combines; average over three document tasks; link not part of the test",
+          "conditions_zh": "MinionS：本地 8B 模型读取文档，GPT-4o 负责规划与汇总；三项文档任务平均；测试不涉及链路",
+          "evidence": "testbed",
+          "who": "Minions (Narayan et al.)",
+          "date": "2025-02-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.15964"
+        },
+        {
+          "metric": "ttft_cut",
+          "value": 52.23,
+          "value_text": "52.23% on average over the cost-budget range (0 to 52.23% over services, devices and constraints)",
+          "conditions_en": "DiSCo: request sent to phone or server under a server-cost cap; Command API trace with a Xiaomi 14 profile running a 0.5B model; against random dispatch",
+          "conditions_zh": "DiSCo：在服务器成本上限下把请求发往手机或服务器；Command API 轨迹与运行 0.5B 模型的小米 14 性能数据；对照为随机分派",
+          "evidence": "simulated",
+          "who": "DiSCo (Sun, Wang and Lai)",
+          "date": "2025-02-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.11417"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Decide per request from link, load and device state",
+          "name_zh": "依据链路、负载与设备状态逐请求决定",
+          "idea_en": "A learned policy or a threshold picks local or remote for each request.",
+          "idea_zh": "由学习策略或阈值为每个请求选择本地或远端。",
+          "strength_en": "Knowing server load avoided queueing in the 5G study.",
+          "strength_zh": "在 5G 研究中，掌握服务器负载可避免排队。",
+          "limit_en": "That study assumes an exact load report, and the learned policy must be retrained when hardware or models change.",
+          "limit_zh": "该研究假设负载上报精确；硬件或模型变化时学习策略需重新训练。",
+          "refs": [
+            {
+              "label": "Congestion-aware offloading, 2026",
+              "entry": "2026-12-01_arxiv-congestion-aware-sequential-offloading-robot-vlm-private-5g-mec",
+              "url": "https://arxiv.org/abs/2611.37337"
+            },
+            {
+              "label": "WEALR, 2026",
+              "entry": "2026-11-18_arxiv-wealr-wireless-edge-assisted-latent-reasoning-vla-physical-ai",
+              "url": "https://arxiv.org/abs/2611.19131"
+            }
+          ]
+        },
+        {
+          "name_en": "Decide during generation",
+          "name_zh": "在生成过程中决定",
+          "idea_en": "Track how fast uncertainty falls and stop, continue or escalate the partial reasoning.",
+          "idea_zh": "跟踪不确定性下降速度，决定停止、继续或上交部分推理过程。",
+          "strength_en": "Adapts to difficulty that is unknown at the start; the NETSTOP rule costs 0.42 ms per token.",
+          "strength_zh": "可适应开始时未知的难度；NETSTOP 的规则每 token 仅需 0.42 ms。",
+          "limit_en": "The partial reasoning is sent to the remote model as text; NETSTOP is tested on benchmark questions (GSM8K, MATH, MMLU).",
+          "limit_zh": "部分推理过程以文本形式交给远端模型；NETSTOP 在基准题（GSM8K、MATH、MMLU）上测试。",
+          "refs": [
+            {
+              "label": "NETSTOP, 2026",
+              "entry": "2026-12-11_arxiv-netstop-network-aware-stopping-edge-reasoning-escalate-frontier-model-bandwidth",
+              "url": "https://arxiv.org/abs/2612.14117"
+            },
+            {
+              "label": "Elastic semantic communications, 2026",
+              "entry": "2026-11-18_arxiv-elastic-semantic-communications-implicit-reasoning-device-edge-agents",
+              "url": "https://arxiv.org/abs/2611.20399"
+            }
+          ]
+        },
+        {
+          "name_en": "Race or migrate between endpoints",
+          "name_zh": "在两端之间竞速或迁移",
+          "idea_en": "Start where the first token is expected sooner, then move generation to the cheaper side.",
+          "idea_zh": "在预计更早出首 token 的一端开始，再把生成迁移到更便宜的一端。",
+          "strength_en": "Smooths server delay spikes under a cost limit.",
+          "strength_zh": "在成本限制下平滑服务器时延尖峰。",
+          "limit_en": "DiSCo evaluates with recorded service traces and different models on each side, so output quality may change at the switch.",
+          "limit_zh": "DiSCo 用记录的服务轨迹评估，两端模型不同，切换时输出质量可能变化。",
+          "refs": [
+            {
+              "label": "DiSCo, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2502.11417"
+            }
+          ]
+        },
+        {
+          "name_en": "Cloud plans, device reads",
+          "name_zh": "云端规划、设备读取",
+          "idea_en": "The remote model breaks a task into small jobs that the local model runs over private documents.",
+          "idea_zh": "远端模型把任务拆成小任务，由本地模型在私有文档上执行。",
+          "strength_en": "Long documents stay local, and cloud cost falls.",
+          "strength_zh": "长文档留在本地，云端成本下降。",
+          "limit_en": "Aimed at cost; the paper's headline results do not include network time.",
+          "limit_zh": "以成本为目标；论文的主要结果不含网络时间。",
+          "refs": [
+            {
+              "label": "Minions, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2502.15964"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-02",
+          "event_en": "DiSCo and Minions propose request dispatch with migration, and cloud-planned local work.",
+          "event_zh": "DiSCo 与 Minions 分别提出带迁移的请求分派，以及云端规划、本地执行的方式。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.11417"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "A retrospective by the Minions authors describes OpenJarvis, an open-source framework with per-query routing between local and cloud models.",
+          "event_zh": "Minions 作者的一篇回顾文章介绍 OpenJarvis：一个开源框架，可在本地与云端模型间逐请求路由。",
+          "entry": null,
+          "url": "https://hazyresearch.stanford.edu/blog/2026-05-15-minions-to-openjarvis-retrospective"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A private 5G testbed study shows server load changing the offload decision more widely than link quality.",
+          "event_zh": "一项 5G 专网测试床研究表明，服务器负载对卸载决策的影响范围大于链路质量。",
+          "entry": "2026-12-01_arxiv-congestion-aware-sequential-offloading-robot-vlm-private-5g-mec",
+          "url": "https://arxiv.org/abs/2611.37337"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "NETSTOP ties the stopping point of a reasoning model to measured bandwidth.",
+          "event_zh": "NETSTOP 把推理型模型的停止点与实测带宽关联。",
+          "entry": "2026-12-11_arxiv-netstop-network-aware-stopping-edge-reasoning-escalate-frontier-model-bandwidth",
+          "url": "https://arxiv.org/abs/2612.14117"
+        }
+      ],
+      "shipping_en": "Android documents a hybrid mode in Firebase AI Logic: an app can prefer the on-device model or the cloud, with automatic fallback when the preferred one is unavailable. The choice is by availability; the page leaves rules based on network latency, battery or query difficulty to the app. OpenJarvis offers open-source per-query routing between local and cloud models.",
+      "shipping_zh": "Android 文档介绍了 Firebase AI Logic 的混合模式：应用可优先使用端侧模型或云端，首选不可用时自动回退。该选择依据可用性；基于网络时延、电量或问题难度的规则由应用自行实现。OpenJarvis 提供本地与云端模型间的开源逐请求路由。",
+      "shipping_refs": [
+        {
+          "label": "Android hybrid inference",
+          "entry": null,
+          "url": "https://developer.android.com/ai/hybrid"
+        },
+        {
+          "label": "OpenJarvis retrospective",
+          "entry": null,
+          "url": "https://hazyresearch.stanford.edu/blog/2026-05-15-minions-to-openjarvis-retrospective"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No run-time policy in the sources read was tested on a real Wi-Fi link; the closest uses private 5G with emulated outages.",
+          "zh": "所读来源中没有在真实 Wi-Fi 上测试的运行时策略；最接近的使用带仿真中断的 5G 专网。"
+        },
+        {
+          "en": "How a home server should report its load, and how stale a report can be, is not tested: the 5G study assumes an exact report.",
+          "zh": "家用服务器如何上报负载、上报可滞后多久均未测试：5G 研究假设上报精确。"
+        },
+        {
+          "en": "The policies choose between local and full remote execution; none switches among split, speculative and full offload at run time in a measured system.",
+          "zh": "这些策略只在本地与完全远端之间选择；没有实测系统在运行时切换切分、投机与整体卸载。"
+        }
+      ]
+    },
+    {
+      "id": "sharing-the-kv-cache",
+      "question_en": "When is it worth sending a precomputed key-value (KV) cache between a device and a helper instead of recomputing it or sending text?",
+      "question_zh": "何时值得在设备与协助方之间传送预先计算的键值（KV）缓存，而不是重新计算或发送文本？",
+      "summary_en": "In the measurements read, it pays when the device is slow at reading prompts and the link is fast. Over Wi-Fi at about 850 Mbps, a phone started answering an 8K-token context in 2.1 s by fetching the cache against 13.6 s by computing it, while a laptop with a strong GPU gained much less (2.6 against 3.4 s at 12K). On 2.4 GHz Wi-Fi 4, a Raspberry Pi Zero 2W gained about 14-fold (derived: 12.59 s against 0.87 s) but a Raspberry Pi 5 with a larger cache gained nothing. The reverse direction, a device sending a compact cache so that a larger model can use private history without the text, has been shown only with a modelled link.",
+      "summary_zh": "在所读的测量中，当设备读取提示词较慢而链路较快时才划算。在约 850 Mbps 的 Wi-Fi 上，手机通过获取缓存在 2.1 s 内开始回答 8K token 上下文，自行计算则需 13.6 s；而带强 GPU 的笔记本收益小得多（12K 时 2.6 s 对 3.4 s）。在 2.4 GHz Wi-Fi 4 上，树莓派 Zero 2W 快约 14 倍（推算：12.59 s 对 0.87 s），而缓存更大的树莓派 5 没有收益。反方向，即设备发送紧凑缓存，使更大的模型在不接收文本的情况下利用私有历史，目前只在建模链路上展示过。",
+      "metrics": [
+        {
+          "id": "ttft",
+          "label_en": "Time to first token",
+          "label_zh": "首 token 时延",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "energy",
+          "label_en": "Device energy to prepare the context",
+          "label_zh": "准备上下文的设备能耗",
+          "unit": "J",
+          "better": "lower"
+        },
+        {
+          "id": "speedup",
+          "label_en": "Speedup against the named comparison",
+          "label_zh": "相对所述对照的加速比",
+          "unit": "x",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "ttft",
+          "value": 2.1,
+          "value_text": "2.1 s",
+          "conditions_en": "Redmi K80 Pro phone, Qwen3-4B, 8K-token context; compressed cache fetched from a cloud server through a Wi-Fi access point, 850 Mbps on average; 4-bit model",
+          "conditions_zh": "Redmi K80 Pro 手机，Qwen3-4B，8K token 上下文；压缩缓存经 Wi-Fi AP 从云服务器获取，平均 850 Mbps；4 比特模型",
+          "evidence": "testbed",
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "ttft",
+          "value": 13.6,
+          "value_text": "13.6 s",
+          "conditions_en": "Comparison: the same phone and context computed locally on the NPU",
+          "conditions_zh": "对照：同一手机与上下文，在 NPU 上本地计算",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "ttft",
+          "value": 2.6,
+          "value_text": "2.6 s",
+          "conditions_en": "Laptop with RTX 5080, Qwen3-4B, 12K-token context; compressed cache fetched from a cloud server through a Wi-Fi access point, 850 Mbps on average; 4-bit model",
+          "conditions_zh": "RTX 5080 笔记本，Qwen3-4B，12K token 上下文；压缩缓存经 Wi-Fi AP 从云服务器获取，平均 850 Mbps；4 比特模型",
+          "evidence": "testbed",
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "ttft",
+          "value": 3.4,
+          "value_text": "3.4 s",
+          "conditions_en": "Comparison: the same laptop and context computed locally",
+          "conditions_zh": "对照：同一笔记本与上下文，本地计算",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "ttft",
+          "value": 0.87,
+          "value_text": "0.87 s",
+          "conditions_en": "Raspberry Pi Zero 2W, Gemma 3 270M, full cache hit of 2.25 MB from a Raspberry Pi 5 server; 2.4 GHz Wi-Fi 4",
+          "conditions_zh": "树莓派 Zero 2W，Gemma 3 270M，从树莓派 5 服务器完整命中 2.25 MB 缓存；2.4 GHz Wi-Fi 4",
+          "evidence": "testbed",
+          "who": "Distributed prompt caching (Matsutani et al.)",
+          "date": "2026-02-26",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.22812"
+        },
+        {
+          "metric": "ttft",
+          "value": 12.59,
+          "value_text": "12.59 s",
+          "conditions_en": "Comparison: same board and prompts without a cache hit",
+          "conditions_zh": "对照：同一板卡与提示词，未命中缓存",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Distributed prompt caching authors",
+          "date": "2026-02-26",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.22812"
+        },
+        {
+          "metric": "ttft",
+          "value": 2.89,
+          "value_text": "2.89 s (2.70 s without the cache)",
+          "conditions_en": "Raspberry Pi 5, 1B model, full cache hit of 9.94 MB; same Wi-Fi 4 network",
+          "conditions_zh": "树莓派 5，1B 模型，完整命中 9.94 MB 缓存；同一 Wi-Fi 4 网络",
+          "evidence": "testbed",
+          "who": "Distributed prompt caching authors",
+          "date": "2026-02-26",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.22812"
+        },
+        {
+          "metric": "energy",
+          "value": 4.8,
+          "value_text": "4.8 J",
+          "conditions_en": "Redmi K80 Pro phone, Qwen3-4B, 8K-token context; compressed cache fetched from a cloud server through a Wi-Fi access point, 850 Mbps on average; 4-bit model",
+          "conditions_zh": "Redmi K80 Pro 手机，Qwen3-4B，8K token 上下文；压缩缓存经 Wi-Fi AP 从云服务器获取，平均 850 Mbps；4 比特模型",
+          "evidence": "testbed",
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "energy",
+          "value": 38.7,
+          "value_text": "38.7 J",
+          "conditions_en": "Comparison: the same phone and context computed locally",
+          "conditions_zh": "对照：同一手机与上下文，本地计算",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "speedup",
+          "value": 3.27,
+          "value_text": "3.27x against generating on the phone alone (1.82x against an adapted CacheGen)",
+          "conditions_en": "SAKURA: image editing with reusable cache streamed to a OnePlus 15; commercial 5G downlink traces replayed by link shaping",
+          "conditions_zh": "SAKURA：可复用缓存流式传到 OnePlus 15 进行图像编辑；用链路整形重放商用 5G 下行轨迹",
+          "evidence": "emulated",
+          "who": "SAKURA authors",
+          "date": "2026-10-21",
+          "entry": "2026-10-23_arxiv-sakura-kv-cache-streaming-bandwidth-adaptive-private-image-editing-phones",
+          "url": "https://arxiv.org/abs/2610.29733"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Download a compressed cache",
+          "name_zh": "下载压缩缓存",
+          "idea_en": "Store caches for reused text on a server, compress them, and fetch at the bitrate the link allows.",
+          "idea_zh": "在服务器保存可复用文本的缓存，压缩后按链路允许的码率获取。",
+          "strength_en": "Replaces the slow prompt-reading step on weak devices and saves device energy.",
+          "strength_zh": "替代弱设备上缓慢的提示词读取，并节省设备能耗。",
+          "limit_en": "Works only for context that was computed before with the same model; gives nothing when transfer takes as long as computing.",
+          "limit_zh": "仅适用于此前用同一模型算过的上下文；传输与计算耗时相当时没有收益。",
+          "refs": [
+            {
+              "label": "CacheGen, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2310.07240"
+            },
+            {
+              "label": "Distributed prompt caching, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.22812"
+            },
+            {
+              "label": "SAKURA, 2026",
+              "entry": "2026-10-23_arxiv-sakura-kv-cache-streaming-bandwidth-adaptive-private-image-editing-phones",
+              "url": "https://arxiv.org/abs/2610.29733"
+            }
+          ]
+        },
+        {
+          "name_en": "Mix download and local compute",
+          "name_zh": "下载与本地计算混合",
+          "idea_en": "Decide chunk by chunk whether to fetch or compute, and overlap the two.",
+          "idea_zh": "逐块决定获取还是计算，并使两者重叠。",
+          "strength_en": "SparKV reports 1.3 to 5.1 times lower time to first token than the methods it compares, on a campus Wi-Fi 6 testbed.",
+          "strength_zh": "SparKV 在校园 Wi-Fi 6 测试床上报告，首 token 时延比其对照方法低 1.3 至 5.1 倍。",
+          "limit_en": "Needs a cost model of both the device and the link.",
+          "limit_zh": "需要设备与链路两方面的开销模型。",
+          "refs": [
+            {
+              "label": "SparKV, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2604.21231"
+            }
+          ]
+        },
+        {
+          "name_en": "Upload a small cache instead of private text",
+          "name_zh": "上传小缓存以代替私有文本",
+          "idea_en": "The device sends selected, low-bit cache entries that a translator adapts for a larger model.",
+          "idea_zh": "设备发送筛选后的低比特缓存条目，由转换器适配给更大的模型。",
+          "strength_en": "FaithKV reports tens to a few hundred KiB per request and one round trip.",
+          "strength_zh": "FaithKV 报告每请求数十至数百 KiB，且只需一次往返。",
+          "limit_en": "Needs a trained translator per model pair; latency combines server GPU timing with calculated transfer time, and a cache is not shown to hide the text from an attacker.",
+          "limit_zh": "每对模型都需训练转换器；时延由服务器 GPU 计时加计算出的传输时间组成；也未证明缓存能对攻击者隐藏文本。",
+          "refs": [
+            {
+              "label": "FaithKV, 2026",
+              "entry": "2026-12-21_arxiv-faithkv-device-edge-kv-cache-collaboration-wireless-bandwidth",
+              "url": "https://arxiv.org/abs/2612.28330"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-10",
+          "event_en": "CacheGen encodes KV caches for streaming and falls back to text when bandwidth drops.",
+          "event_zh": "CacheGen 为流式传输编码 KV 缓存，并在带宽下降时退回发送文本。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2310.07240"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "Distributed prompt caching is measured between Raspberry Pi boards over 2.4 GHz Wi-Fi.",
+          "event_zh": "在树莓派之间经 2.4 GHz Wi-Fi 测量分布式提示缓存。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.22812"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "SparKV measures cache download against local compute on a phone, a laptop and Jetson boards over Wi-Fi.",
+          "event_zh": "SparKV 在手机、笔记本和 Jetson 上经 Wi-Fi 对比缓存下载与本地计算。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "SAKURA applies rate-adaptive cache streaming to image editing on a phone.",
+          "event_zh": "SAKURA 把速率自适应的缓存流式传输用于手机图像编辑。",
+          "entry": "2026-10-23_arxiv-sakura-kv-cache-streaming-bandwidth-adaptive-private-image-editing-phones",
+          "url": "https://arxiv.org/abs/2610.29733"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "FaithKV studies sending a device cache to a larger model of a different size.",
+          "event_zh": "FaithKV 研究把设备缓存发送给规模不同的更大模型。",
+          "entry": "2026-12-21_arxiv-faithkv-device-edge-kv-cache-collaboration-wireless-bandwidth",
+          "url": "https://arxiv.org/abs/2612.28330"
+        }
+      ],
+      "shipping_en": "No consumer product that moves KV caches between a phone or laptop and a home machine was found. The systems listed are research prototypes.",
+      "shipping_zh": "未发现在手机或笔记本与家用机器之间传送 KV 缓存的消费产品。所列系统均为研究原型。",
+      "shipping_refs": [],
+      "open_problems": [
+        {
+          "en": "SparKV and SAKURA fetch caches from a cloud server; no phone result was found for a cache held by a home computer or access point on the same Wi-Fi network.",
+          "zh": "SparKV 与 SAKURA 从云服务器获取缓存；未找到缓存存放在同一 Wi-Fi 网络内家用电脑或 AP 上的手机结果。"
+        },
+        {
+          "en": "Upload of a device cache has no measured radio, phone latency or battery result; the FaithKV authors leave these to future work.",
+          "zh": "上传设备缓存没有射频、手机时延或耗电实测；FaithKV 作者将其留待后续。"
+        },
+        {
+          "en": "What an eavesdropper or the helper can recover from a sent cache is not tested in the sources read for this thread.",
+          "zh": "本线索所读来源未测试窃听者或协助方能从所传缓存中恢复什么。"
+        }
+      ]
+    }
+  ]
+}

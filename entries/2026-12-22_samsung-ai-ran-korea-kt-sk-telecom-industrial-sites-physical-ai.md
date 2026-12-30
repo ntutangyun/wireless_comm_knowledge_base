@@ -9,7 +9,7 @@ title_zh: "三星在韩国推进 AI RAN 迈向 6G（KT 造船厂焊接机器人�
 url: "https://news.samsung.com/global/samsung-advances-ai-ran-in-korea-on-the-road-to-6g"
 source_quality: full
 topics: [AI RAN, Network in a Server, NIS, vRAN, Massive MIMO, KT, SK Telecom, physical AI, industrial 5G, 6G Vision Fest]
-topic_primary: open-ran
+topic_primary: cellular-ai
 topics_secondary: [cellular-ai, 6g-vision]
 novelty_score: 3
 ---

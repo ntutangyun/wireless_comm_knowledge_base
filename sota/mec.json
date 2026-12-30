@@ -1,0 +1,1380 @@
+{
+  "schema_version": 1,
+  "topic": "mec",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the topic's 9 primary knowledge-base entries and about 15 related entries filed under other topics, plus about 20 outside papers, vendor pages and project pages found by web search (edge latency measurements, application relocation, inference at the edge, user-plane forwarding, operator edge offers). BALANCE, MORES and HiP4-UPF were read as abstracts only. Blind spots: commercial UPF products, Chinese-language operator reports and paywalled papers were not searched systematically; one published comparison of migration strategies for vehicle applications could not be opened; none of the figures has been independently confirmed.",
+  "coverage_zh": "已读：本主题的 9 篇主条目和归在其他主题下的约 15 篇相关条目，另有经网络搜索找到的约 20 篇外部论文、厂商页面和项目页面（边缘时延测量、应用迁移、边缘推理、用户面转发、运营商边缘产品）。BALANCE、MORES 和 HiP4-UPF 只读了摘要。已知盲区：未系统检索商用 UPF 产品、中文运营商报告和付费论文；一篇比较车辆应用迁移策略的论文未能打开；所有数据均未经独立验证。",
+  "threads": [
+    {
+      "id": "edge-vs-cloud-latency",
+      "question_en": "How much round-trip time does a server at the mobile network edge save compared with a cloud region?",
+      "question_zh": "把服务器放在移动网络边缘，与放在云区域相比，往返时延能省多少？",
+      "summary_en": "The saving depends mainly on how far away the nearest cloud region is. In a Norwegian study the edge site measured 44.62 ms against 47.69 ms for the nearest cloud region and 78.49 ms for a region in Sweden; in a Singapore testbed the edge measured about 20 ms against about 84 ms for a cloud region in Mumbai. In a 2021 crowdsourced study in China, the median 5G round trip to the nearest edge site was about 10 ms, 1.35 times faster than the nearest cloud site. None of these figures is under 9 ms; the 2021 study attributes 98% of the 5G delay to the nearest edge site to the first three network hops.",
+      "summary_zh": "能省多少主要取决于最近的云区域有多远。挪威的一项研究中，边缘站点测得 44.62 ms，最近云区域为 47.69 ms，瑞典的云区域为 78.49 ms；新加坡的一个测试床中，边缘约 20 ms，位于孟买的云区域约 84 ms。2021 年中国的一项众包测量中，5G 到最近边缘站点的往返时延中位数约 10 ms，比最近的云站点快 1.35 倍。这些数据都不低于 9 ms；2021 年的研究把 5G 到最近边缘站点时延的 98% 归于前三跳。",
+      "metrics": [
+        {
+          "id": "rtt_ms",
+          "label_en": "Round-trip time to the server",
+          "label_zh": "到服务器的往返时延",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "rtt_ms",
+          "value": 44.62,
+          "value_text": "44.62 ms (the text calls it an average; the figure plots P99 latency by hour), volatility 0.021",
+          "conditions_en": "HTTP request to a small inference server in Telenor's experimental 5G MEC network, 24-hour run in Norway",
+          "conditions_zh": "向部署在 Telenor 实验性 5G MEC 网络中的小型推理服务器发 HTTP 请求，挪威，24 小时测量",
+          "evidence": "testbed",
+          "who": "Sharma et al. (UiT, Telenor)",
+          "date": "2026-07-04",
+          "entry": "2026-07-07_arxiv-5g-mec-powerline-latency-cost",
+          "url": "https://arxiv.org/abs/2607.03993"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 47.69,
+          "value_text": "47.69 ms (nearest cloud region); 48.80 ms and 78.49 ms for the other two",
+          "conditions_en": "Same client and service, server in Azure Norway East; the others are Norway West and Sweden Central",
+          "conditions_zh": "同一客户端和服务，服务器在 Azure 挪威东部；另两个为挪威西部和瑞典中部",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Cloud comparison, measured by Sharma et al.",
+          "date": "2026-07-04",
+          "entry": "2026-07-07_arxiv-5g-mec-powerline-latency-cost",
+          "url": "https://arxiv.org/abs/2607.03993"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 10.4,
+          "value_text": "10.4 ms median (the paper's introduction gives 11.7 ms); 1.35 times faster than the nearest cloud site",
+          "conditions_en": "Nearest site of the NEP public edge platform, commercial 3.5 GHz 5G in China, stationary phones; almost all 5G samples from Beijing; June to August 2020",
+          "conditions_zh": "到公共边缘平台 NEP 最近站点，中国商用 3.5 GHz 5G，手机静止；5G 样本几乎全部来自北京；2020 年 6 月至 8 月",
+          "evidence": "field",
+          "who": "Xu et al. (IMC 2021)",
+          "date": "2021-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2109.03395"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 34.2,
+          "value_text": "34.2 ms median; 1.42 times faster than the nearest cloud site",
+          "conditions_en": "Same study over LTE; the first two network hops alone average 47.8 ms on LTE against 9.0 ms on Wi-Fi",
+          "conditions_zh": "同一研究的 LTE 结果；LTE 仅前两跳平均就需 47.8 ms，Wi-Fi 为 9.0 ms",
+          "evidence": "field",
+          "baseline": true,
+          "who": "Xu et al. (IMC 2021)",
+          "date": "2021-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2109.03395"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 37,
+          "value_text": "about 37 ms average (35 ms on 4G in the same test); lowest 5G sample 24.3 ms",
+          "conditions_en": "YouTube video over commercial 5G in London, server also in London; per-packet latency taken from QUIC traces",
+          "conditions_zh": "伦敦商用 5G 上播放 YouTube 视频，服务器也在伦敦；时延由 QUIC 抓包逐包得出",
+          "evidence": "field",
+          "who": "Song et al. (Queen Mary University of London, Essex)",
+          "date": "2025-07",
+          "entry": null,
+          "url": "https://repository.essex.ac.uk/40893/1/Unlocking%20the%20power%20of%204G.pdf"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 19.96,
+          "value_text": "19.963 ms mean, standard deviation 6.235 ms (TCP smoothed RTT)",
+          "conditions_en": "5G standalone testbed in Singapore, inference server on the same cluster as the base-station software",
+          "conditions_zh": "新加坡 5G 独立组网测试床，推理服务器与基站软件在同一集群",
+          "evidence": "testbed",
+          "who": "Yet et al. (SUTD)",
+          "date": "2026-02-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 83.9,
+          "value_text": "83.898 ms mean, standard deviation 5.517 ms",
+          "conditions_en": "Same testbed, server in AWS Mumbai (chosen because the nearer region had no suitable GPU)",
+          "conditions_zh": "同一测试床，服务器在 AWS 孟买（因更近的区域没有合适的 GPU）",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Cloud comparison, measured by Yet et al.",
+          "date": "2026-02-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 9,
+          "value_text": "about 9 ms ping",
+          "conditions_en": "Private 5G standalone network, 100 MHz in band n79, MEC server wired to the user plane function (UPF), one radio hop",
+          "conditions_zh": "5G 独立组网专网，n79 频段 100 MHz，MEC 服务器有线接到用户面功能（UPF），仅一跳无线",
+          "evidence": "testbed",
+          "who": "Shin et al. (ETRI)",
+          "date": "2026-11-27",
+          "entry": "2026-12-01_arxiv-congestion-aware-sequential-offloading-robot-vlm-private-5g-mec",
+          "url": "https://arxiv.org/abs/2611.37337"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Edge site inside the operator network",
+          "name_zh": "运营商网络内的边缘站点",
+          "idea_en": "Place the server next to a local UPF so that traffic leaves the mobile network early (local breakout).",
+          "idea_zh": "把服务器放在本地 UPF 旁，让流量尽早离开移动网络（本地分流）。",
+          "strength_en": "Lower variation: volatility 0.021 for the edge site in the Telenor test, against 0.089 to 0.201 for cloud regions measured from other locations in the same study.",
+          "strength_zh": "波动更小：Telenor 测试中边缘站点的波动系数为 0.021，同一研究在其他地点测得的云区域为 0.089 至 0.201。",
+          "limit_en": "In that test the nearest cloud region was only 7% slower than the edge site, and at a location with poor coverage every cloud region measured about 660 ms (the edge site was not measured there).",
+          "limit_zh": "在该测试中，最近的云区域只比边缘站点慢 7%；在覆盖差的地点，到各云区域都约 660 ms（该地点未测边缘站点）。",
+          "refs": [
+            {
+              "label": "Telenor MEC study, 2026",
+              "entry": "2026-07-07_arxiv-5g-mec-powerline-latency-cost",
+              "url": "https://arxiv.org/abs/2607.03993"
+            },
+            {
+              "label": "Device-RAN-cloud LLM, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.23722"
+            }
+          ]
+        },
+        {
+          "name_en": "Public edge sites outside the mobile core",
+          "name_zh": "移动核心网之外的公共边缘站点",
+          "idea_en": "A dense set of small data centres reached over the normal Internet path.",
+          "idea_zh": "密集部署小型数据中心，经普通互联网路径访问。",
+          "strength_en": "Works with any access network and needs no operator integration.",
+          "strength_zh": "适用于任何接入网，不需要与运营商集成。",
+          "limit_en": "Servers were still 5 to 12 hops away (median 8) in the NEP study.",
+          "limit_zh": "NEP 研究中服务器仍在 5 到 12 跳之外（中位数 8 跳）。",
+          "refs": [
+            {
+              "label": "NEP edge platform study, 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2109.03395"
+            }
+          ]
+        },
+        {
+          "name_en": "Fewer detours between operator and Internet",
+          "name_zh": "减少运营商到互联网的绕行",
+          "idea_en": "Measure and improve where traffic leaves the operator network, instead of adding servers.",
+          "idea_zh": "测量并改进流量离开运营商网络的位置，而不是增加服务器。",
+          "strength_en": "Shows where the delay arises: for three US operators, paths through the exit points add a median of 43.9 to 62.1 ms over an ideal direct path.",
+          "strength_zh": "能说明时延来自哪里：美国三家运营商经出口点的路径比理想直连路径的中位时延多 43.9 至 62.1 ms。",
+          "limit_en": "The authors estimate that ideal placement of the same number of exits recovers only a few milliseconds; the rest is routing and other overhead.",
+          "limit_zh": "作者估计，出口数量不变时，最优选址只能收回几毫秒，其余来自路由和其他开销。",
+          "refs": [
+            {
+              "label": "Operator exit points, 2026",
+              "entry": "2026-10-16_arxiv-bounding-mobile-latency-mno-exit-points",
+              "url": "https://arxiv.org/abs/2610.19156"
+            }
+          ]
+        },
+        {
+          "name_en": "Control the queue at the base station",
+          "name_zh": "控制基站处的排队",
+          "idea_en": "The edge server paces each flow so that the radio link does not build a queue.",
+          "idea_zh": "边缘服务器控制每条流的发送速率，避免在无线链路处形成排队。",
+          "strength_en": "On a three-device testbed, one-way delay was 6.5 and 8.5 ms, against 464.9 ms for a TCP Cubic flow.",
+          "strength_zh": "在三终端测试床上，单向时延为 6.5 和 8.5 ms，TCP Cubic 流为 464.9 ms。",
+          "limit_en": "Throughput was 16% and 27% lower than Cubic; downlink only, and the number of flows must be known.",
+          "limit_zh": "吞吐比 Cubic 低 16% 和 27%；只针对下行，且需要知道流的数量。",
+          "refs": [
+            {
+              "label": "RAPID, 2026",
+              "entry": "2026-10-13_arxiv-rapid-proactive-rate-control-5g-edge-prb",
+              "url": "https://arxiv.org/abs/2610.13749"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-09",
+          "event_en": "A crowdsourced study of a commercial edge platform in China compares edge and cloud round trips over Wi-Fi, LTE and 5G.",
+          "event_zh": "对中国一家商用边缘平台的众包研究，比较了 Wi-Fi、LTE 和 5G 下边缘与云的往返时延。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2109.03395"
+        },
+        {
+          "date": "2025-07",
+          "event_en": "Measurements in London find video latency on 5G similar to 4G even with a server in the same city.",
+          "event_zh": "伦敦的测量发现，即使服务器在同城，5G 视频时延也与 4G 相近。",
+          "entry": null,
+          "url": "https://repository.essex.ac.uk/40893/1/Unlocking%20the%20power%20of%204G.pdf"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "A 5G testbed reports edge and cloud round trips together with model response times.",
+          "event_zh": "一个 5G 测试床同时给出边缘与云的往返时延和模型响应时间。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "A Norwegian study measures the nearest cloud region 7% slower than an edge site and finds both short of an 8 ms grid-protection target.",
+          "event_zh": "挪威的研究测得最近云区域只比边缘站点慢 7%，且两者都达不到电网保护的 8 ms 目标。",
+          "entry": "2026-07-07_arxiv-5g-mec-powerline-latency-cost",
+          "url": "https://arxiv.org/abs/2607.03993"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A US study separates the delay added by operator exit points from other delay.",
+          "event_zh": "美国的研究把运营商出口点带来的时延与其他时延分开。",
+          "entry": "2026-10-16_arxiv-bounding-mobile-latency-mno-exit-points",
+          "url": "https://arxiv.org/abs/2610.19156"
+        }
+      ],
+      "shipping_en": "Operator edge compute is on sale but the offers change. The AWS Wavelength Zone list read on 2026-12-30 shows sites with KDDI (Tokyo, Osaka), BT (Manchester), Orange (Casablanca) and Sonatel (Dakar) and no US site; Verizon's own page still offers Wavelength in the US, and a Verizon site in Kansas was announced in May 2025, so the US status is unclear. Microsoft's documentation states that Azure Private 5G Core would retire on 30 September 2025. A 2022 case study says China Mobile had built about 1,000 sets of MEC equipment by 2021. Federation between five European operators was described in February 2026 as running in lab and pre-production environments.",
+      "shipping_zh": "运营商边缘算力已有商用，但供应情况在变。2026-12-30 查看的 AWS Wavelength Zone 列表中有 KDDI（东京、大阪）、BT（曼彻斯特）、Orange（卡萨布兰卡）和 Sonatel（达喀尔）的站点，没有美国站点；而 Verizon 自己的页面仍在提供美国的 Wavelength，2025 年 5 月还宣布了堪萨斯州的站点，因此美国的现状不明。微软文档写明 Azure Private 5G Core 于 2025 年 9 月 30 日退役。2022 年的一份案例称，中国移动到 2021 年已建成约 1,000 套 MEC 设备。五家欧洲运营商之间的边缘联邦在 2026 年 2 月被描述为运行在实验室和预生产环境。",
+      "shipping_refs": [
+        {
+          "label": "AWS Wavelength Zone list, read 2026-12-30",
+          "entry": null,
+          "url": "https://docs.aws.amazon.com/wavelength/latest/developerguide/available-wavelength-zones.html"
+        },
+        {
+          "label": "Verizon 5G Edge page, read 2026-12-30",
+          "entry": null,
+          "url": "https://www.verizon.com/business/solutions/5g/edge-computing/aws-wavelength-5g/"
+        },
+        {
+          "label": "AWS and Verizon, Lenexa zone, 2025",
+          "entry": null,
+          "url": "https://aws.amazon.com/about-aws/whats-new/2025/05/aws-wavelength-zone-lenexa-kansas/"
+        },
+        {
+          "label": "Azure Private 5G Core overview",
+          "entry": null,
+          "url": "https://learn.microsoft.com/en-us/previous-versions/azure/private-5g-core/private-5g-core-overview"
+        },
+        {
+          "label": "TM Forum on China Mobile MEC, 2022",
+          "entry": null,
+          "url": "https://inform.tmforum.org/research-and-analysis/case-studies/developing-scalable-5g-services-at-the-edge-through-unified-resource-management-and-new-service-operations"
+        },
+        {
+          "label": "European edge federation, 2026",
+          "entry": null,
+          "url": "https://tecknexus.com/european-edge-federation-dt-orange-telefonica-tim-vodafone/"
+        },
+        {
+          "label": "ETSI OpenOP Release 1, 2026",
+          "entry": null,
+          "url": "https://www.etsi.org/newsroom/press-releases/2653-openop-release-1-telco-cloud-6g-experimentation"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No study read compares an operator edge site with a cloud region over 5G for users who are moving.",
+          "zh": "所读研究中，没有在用户移动时比较 5G 下运营商边缘站点与云区域的。"
+        },
+        {
+          "en": "The Telenor edge site is described as experimental; no comparable measurement of a commercial operator edge product was found.",
+          "zh": "Telenor 的边缘站点被称为实验性网络；未找到对商用运营商边缘产品的同类测量。"
+        },
+        {
+          "en": "No source splits an edge round trip into radio, transport, UPF and server time on a public 5G network.",
+          "zh": "没有来源在公共 5G 网络上把边缘往返时延拆分为无线、传输、UPF 和服务器各段。"
+        },
+        {
+          "en": "No latency measurement across two operators' federated edge sites was found.",
+          "zh": "未找到跨两家运营商联邦边缘站点的时延测量。"
+        }
+      ]
+    },
+    {
+      "id": "application-relocation",
+      "question_en": "How long is an application interrupted when it follows a moving user to another edge site?",
+      "question_zh": "应用随移动用户迁到另一个边缘站点时，会中断多久？",
+      "summary_en": "Moving a whole container or virtual machine takes seconds in the testbeds read: 3 to 9 s for containers and 15 to 25 s for virtual machines as seen from outside. EdgeWarp, which synchronises application state before the handover, reports 6.8 ms of blocking migration time for a mapping application, against 82.3 ms for its reactive baseline, using a base-station emulator. For language-model sessions the state is much larger, and the figure listed is simulated. No measurement on a commercial network was found.",
+      "summary_zh": "在所读的测试床中，整体迁移容器或虚拟机需要数秒：从外部看，容器为 3 至 9 秒，虚拟机为 15 至 25 秒。EdgeWarp 在切换前同步应用状态，对一个地图应用报告的阻塞迁移时间为 6.8 ms，其被动式基线为 82.3 ms，测试使用基站模拟器。大语言模型会话的状态大得多，这里列出的数据来自仿真。未找到商用网络上的测量。",
+      "metrics": [
+        {
+          "id": "interruption_ms",
+          "label_en": "Application interruption or blocking migration time",
+          "label_zh": "应用中断或阻塞迁移时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "rtt_p95_ms",
+          "label_en": "95th-percentile round-trip time while the user moves",
+          "label_zh": "用户移动期间的往返时延 P95",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "interruption_ms",
+          "value": 6.8,
+          "value_text": "6.8 ms blocking state migration time (62.8 ms when 57.3% of the state is changing)",
+          "conditions_en": "CarMap mapping application, 4.1% of state changing, target base station known 100 ms ahead; servers with a base-station emulator",
+          "conditions_zh": "CarMap 地图应用，4.1% 的状态在变化，提前 100 ms 得知目标基站；服务器加基站模拟器",
+          "evidence": "emulated",
+          "who": "EdgeWarp (Ahmad et al.)",
+          "date": "2024-12-14",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.10927"
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 82.3,
+          "value_text": "82.3 ms in the text, 82.4 ms in the paper's table (158.9 ms when 57.3% of the state is changing)",
+          "conditions_en": "CarMap, migration starts together with the 5G handover; same setup",
+          "conditions_zh": "CarMap，迁移与 5G 切换同时开始；同一环境",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "Reactive baseline, measured by the EdgeWarp authors",
+          "date": "2024-12-14",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.10927"
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 140,
+          "value_text": "more than 140 ms",
+          "conditions_en": "Application downtime for CarMap moved with the CRIU process checkpoint tool, as listed in the EdgeWarp paper's Table 1; the paper does not describe how it was obtained",
+          "conditions_zh": "用 CRIU 进程检查点工具迁移 CarMap 时的应用停机时间，见 EdgeWarp 论文表 1；论文未说明该数值如何得到",
+          "evidence": "vendor-claim",
+          "baseline": true,
+          "who": "CRIU, as stated by the EdgeWarp authors",
+          "date": "2024-12-14",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.10927"
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 1200,
+          "value_text": "more than 1.2 s",
+          "conditions_en": "Application downtime for CarMap with container migration (Docker, LXC), as listed in the EdgeWarp paper's Table 1 with references to earlier work; the paper does not describe how it was obtained",
+          "conditions_zh": "用容器迁移（Docker、LXC）迁移 CarMap 时的应用停机时间，见 EdgeWarp 论文表 1（引用了已有工作）；论文未说明该数值如何得到",
+          "evidence": "vendor-claim",
+          "baseline": true,
+          "who": "Container migration, as stated by the EdgeWarp authors",
+          "date": "2024-12-14",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.10927"
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 9000,
+          "value_text": "3 s to 9 s (upper end listed); 1 s to 3 s as logged inside the cluster",
+          "conditions_en": "Three container applications relocated in Kubernetes under an ETSI-style MEC orchestrator (Open Source MANO); service polled over HTTP; no radio link",
+          "conditions_zh": "三个容器应用在 ETSI 式 MEC 编排器（Open Source MANO）下于 Kubernetes 中迁移；用 HTTP 持续探测；无无线链路",
+          "evidence": "testbed",
+          "who": "Bernad et al.",
+          "date": "2024-12-29",
+          "entry": null,
+          "url": "https://repository.ukim.mk/bitstream/20.500.12188/33236/1/IFIP%20Container%20Relocation.pdf"
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 25000,
+          "value_text": "15 s to 25 s (upper end listed); 5 s to 9 s as logged internally",
+          "conditions_en": "Virtual machines, live migration, same orchestrator",
+          "conditions_zh": "虚拟机热迁移，同一编排器",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Virtual-machine comparison, measured by Bernad et al.",
+          "date": "2024-12-29",
+          "entry": null,
+          "url": "https://repository.ukim.mk/bitstream/20.500.12188/33236/1/IFIP%20Container%20Relocation.pdf"
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 353,
+          "value_text": "353 ms at 8K tokens (229 ms at 4K, 590 ms at 16K)",
+          "conditions_en": "Key-value (KV) cache of a language-model session, sent in order of importance until 99% of full accuracy; Qwen3-8B, 20 Gbps shared backhaul",
+          "conditions_zh": "大语言模型会话的键值缓存（KV cache）按重要性发送，直到达到完整精度的 99%；Qwen3-8B，共享回传 20 Gbps",
+          "evidence": "simulated",
+          "who": "ImpactHO (Kim et al.)",
+          "date": "2026-08-11",
+          "entry": "2026-08-14_arxiv-impactho-kv-cache-edge-llm-handover",
+          "url": "https://arxiv.org/abs/2608.10545"
+        },
+        {
+          "metric": "rtt_p95_ms",
+          "value": 12.2,
+          "value_text": "12.2 ms (median 5.7 ms), no packet loss in about 600 pings",
+          "conditions_en": "Traffic route follows the user between two edge nodes whose containers both run all the time; free5GC core with a simulated device (UERANSIM); path delay varied with a traffic shaper to imitate movement, no radio; six route changes in 600 s",
+          "conditions_zh": "流量路由随用户在两个边缘节点之间切换，两个节点上的容器始终运行；free5GC 核心网，终端为 UERANSIM 模拟；用流量整形改变路径时延来模拟移动，无无线链路；600 秒内六次路由切换",
+          "evidence": "emulated",
+          "who": "SubEdge (Rage, Pozza, Tafazolli)",
+          "date": "2026-06-29",
+          "entry": "2026-06-30_arxiv-subedge-subscriber-centric-mec-6g",
+          "url": "https://arxiv.org/abs/2606.30554"
+        },
+        {
+          "metric": "rtt_p95_ms",
+          "value": 22.9,
+          "value_text": "22.9 ms (median 13.3 ms)",
+          "conditions_en": "Same setup, traffic stays on the first node",
+          "conditions_zh": "同一环境，流量固定在第一个节点",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "Static placement, measured by the SubEdge authors",
+          "date": "2026-06-29",
+          "entry": "2026-06-30_arxiv-subedge-subscriber-centric-mec-6g",
+          "url": "https://arxiv.org/abs/2606.30554"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Synchronise state before the handover",
+          "name_zh": "切换前同步状态",
+          "idea_en": "Predict the next base station, copy most of the state early and send only the last changes during the handover.",
+          "idea_zh": "预测下一个基站，提前复制大部分状态，切换时只发送最后的变化。",
+          "strength_en": "EdgeWarp's predictor named the right base station at least 100 ms ahead in 97% of cases on recorded radio traces.",
+          "strength_zh": "在录制的无线轨迹上，EdgeWarp 的预测器在 97% 的情况下至少提前 100 ms 给出正确基站。",
+          "limit_en": "The application must keep its state in a modified data store, and gains shrink when much of the state changes.",
+          "limit_zh": "应用须把状态放在修改过的数据存储中；状态变化比例高时收益变小。",
+          "refs": [
+            {
+              "label": "EdgeWarp, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2412.10927"
+            }
+          ]
+        },
+        {
+          "name_en": "Move the container and coordinate it with the handover",
+          "name_zh": "迁移容器并与切换协调",
+          "idea_en": "Choose the time and target of the container move and of the base-station change together.",
+          "idea_zh": "把容器迁移和基站切换的时间与目标一起决定。",
+          "strength_en": "Works for unmodified containers; one testbed study reports 30% to 40% lower downtime than other planners.",
+          "strength_zh": "适用于未修改的容器；一项测试床研究报告停机时间比其他方案低 30% 至 40%。",
+          "limit_en": "Downtime is still set by how long the application takes to stop, copy and restart.",
+          "limit_zh": "停机时间仍由应用停止、复制和重启所需时间决定。",
+          "refs": [
+            {
+              "label": "Coordinated migration and handover, 2020",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2009.05682"
+            },
+            {
+              "label": "MEC-NFV relocation, 2024",
+              "entry": null,
+              "url": "https://repository.ukim.mk/bitstream/20.500.12188/33236/1/IFIP%20Container%20Relocation.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Steer traffic through core-network interfaces",
+          "name_zh": "通过核心网接口引导流量",
+          "idea_en": "Start the application at the new site, then ask the 5G core to route that subscriber's traffic there.",
+          "idea_zh": "先在新站点启动应用，再请求 5G 核心网把该用户的流量导向新站点。",
+          "strength_en": "SubEdge uses existing exposure interfaces without changing the core; 1,560 routing updates all succeeded.",
+          "strength_zh": "SubEdge 使用现有的能力开放接口，不改核心网；1,560 次路由更新全部成功。",
+          "limit_en": "Tested with one simulated device and two nodes whose containers were already running, so no container was started or moved during the test; the 1,560 operations are routing requests.",
+          "limit_zh": "只用一台模拟终端和两个节点测试，两个节点上的容器事先已在运行，测试中没有启动或迁移容器；1,560 次操作是路由请求。",
+          "refs": [
+            {
+              "label": "SubEdge, 2026",
+              "entry": "2026-06-30_arxiv-subedge-subscriber-centric-mec-6g",
+              "url": "https://arxiv.org/abs/2606.30554"
+            }
+          ]
+        },
+        {
+          "name_en": "Let the client connection move",
+          "name_zh": "让客户端连接自行迁移",
+          "idea_en": "Use QUIC, which can keep a connection when addresses change, with a controller telling the client the new server.",
+          "idea_zh": "使用地址变化时仍能保持连接的 QUIC，由控制器把新服务器告知客户端。",
+          "strength_en": "Does not need the old server to stay reachable; tried on a campus 5G testbed with two stations.",
+          "strength_zh": "不要求旧服务器保持可达；已在有两个基站的校园 5G 测试床上试验。",
+          "limit_en": "Requires a changed QUIC client; the text gives results as plots without interruption figures.",
+          "limit_zh": "需要修改 QUIC 客户端；正文以图给出结果，没有中断时间数值。",
+          "refs": [
+            {
+              "label": "SDSM, 2025",
+              "entry": null,
+              "url": "https://link.springer.com/article/10.1007/s10922-025-09909-0"
+            }
+          ]
+        },
+        {
+          "name_en": "Move the user-plane anchor, or remove it",
+          "name_zh": "移动或取消用户面锚点",
+          "idea_en": "Re-select the UPF separately from the radio path, or end user traffic at the base station with no central anchor.",
+          "idea_zh": "让 UPF 的选择与无线路径分开，或在基站直接终结用户流量、不设中心锚点。",
+          "strength_en": "EnCoR reports handover completion of 275 ms against 738 ms at 64 handovers per second, with unmodified phones.",
+          "strength_zh": "EnCoR 报告在每秒 64 次切换时，切换完成时间为 275 ms，对照为 738 ms，手机无需修改。",
+          "limit_en": "The benefit of separate UPF selection is only 0.32 to 0.39 ms in simulation when re-anchoring is almost free; EnCoR loses more packets during handover.",
+          "limit_zh": "仿真中，当重新锚定几乎无开销时，UPF 独立选择只带来 0.32 至 0.39 ms 的收益；EnCoR 切换时丢包更多。",
+          "refs": [
+            {
+              "label": "Coupled vs decoupled UPF, 2026",
+              "entry": "2026-12-16_arxiv-coupled-vs-decoupled-upf-anchoring-mobile-urllc-open-ran",
+              "url": "https://arxiv.org/abs/2612.22506"
+            },
+            {
+              "label": "EnCoR, 2026",
+              "entry": "2026-05-27_arxiv-encor-anchorless-cellular-core",
+              "url": "https://arxiv.org/abs/2605.22524"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-09",
+          "event_en": "A testbed study plans container migration and base-station handover together.",
+          "event_zh": "一项测试床研究把容器迁移与基站切换一起规划。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2009.05682"
+        },
+        {
+          "date": "2023-03",
+          "event_en": "A simulated ETSI MEC design with vehicles as extra hosts reports about 7 ms downtime for applications with very small state.",
+          "event_zh": "一个以车辆为额外主机的 ETSI MEC 仿真设计，对状态极小的应用报告约 7 ms 停机时间。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.15836"
+        },
+        {
+          "date": "2024-12",
+          "event_en": "EdgeWarp synchronises application state in two steps ahead of a predicted handover.",
+          "event_zh": "EdgeWarp 在预测的切换之前分两步同步应用状态。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.10927"
+        },
+        {
+          "date": "2024-12",
+          "event_en": "Relocation times for containers and virtual machines are measured under a MEC orchestrator.",
+          "event_zh": "在 MEC 编排器下测量了容器与虚拟机的迁移时间。",
+          "entry": null,
+          "url": "https://repository.ukim.mk/bitstream/20.500.12188/33236/1/IFIP%20Container%20Relocation.pdf"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "SubEdge proposes moving an inference container and its traffic route per subscriber; its test switches the route between two containers that are already running.",
+          "event_zh": "SubEdge 提出以单个用户为单位迁移推理容器及其流量路由；其测试是在两个已运行的容器之间切换路由。",
+          "entry": "2026-06-30_arxiv-subedge-subscriber-centric-mec-6g",
+          "url": "https://arxiv.org/abs/2606.30554"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "ImpactHO treats the cached context of a language model as state to hand over.",
+          "event_zh": "ImpactHO 把大语言模型的缓存上下文当作需要切换的状态。",
+          "entry": "2026-08-14_arxiv-impactho-kv-cache-edge-llm-handover",
+          "url": "https://arxiv.org/abs/2608.10545"
+        }
+      ],
+      "shipping_en": "No product with a published application-interruption figure was found. Kubernetes and CRIU, which most of these systems build on, are open source. ETSI's OpenOP Release 1 (March 2026) manages applications across edge zones and is described as mainly for experimentation. The European operators' federation demonstration claims mobility-aware continuity but the article read gives no figures.",
+      "shipping_zh": "未找到公布应用中断时间的产品。这些系统大多基于开源的 Kubernetes 和 CRIU。ETSI 的 OpenOP Release 1（2026 年 3 月）可跨边缘区域管理应用，说明中称主要用于实验。欧洲运营商的联邦演示称支持感知移动性的连续性，但所读文章没有给出数据。",
+      "shipping_refs": [
+        {
+          "label": "ETSI OpenOP Release 1, 2026",
+          "entry": null,
+          "url": "https://www.etsi.org/newsroom/press-releases/2653-openop-release-1-telco-cloud-6g-experimentation"
+        },
+        {
+          "label": "European edge federation, 2026",
+          "entry": null,
+          "url": "https://tecknexus.com/european-edge-federation-dt-orange-telefonica-tim-vodafone/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No interruption time measured with a phone moving between two real base stations and two edge sites was found, other than plots without figures.",
+          "zh": "除只有曲线、没有数值的结果外，未找到手机在两个真实基站和两个边缘站点之间移动时的中断时间测量。"
+        },
+        {
+          "en": "No measurement of relocation between edge sites of two different operators was found.",
+          "zh": "未找到在两家不同运营商的边缘站点之间迁移的测量。"
+        },
+        {
+          "en": "Authors measure different things (blocking time, HTTP outage, ping percentiles), so the figures cannot be placed on one scale.",
+          "zh": "各作者测量的量不同（阻塞时间、HTTP 不可用时间、ping 百分位），无法放在同一尺度上比较。"
+        },
+        {
+          "en": "Prediction-based results do not report the bandwidth used to prepare sites that the user never reaches.",
+          "zh": "基于预测的结果没有报告为用户最终未到达的站点做准备所耗的带宽。"
+        }
+      ]
+    },
+    {
+      "id": "inference-at-the-mobile-edge",
+      "question_en": "What response time does a device get when it sends AI inference to a server at the 5G edge?",
+      "question_zh": "终端把 AI 推理交给 5G 边缘服务器时，响应时间是多少？",
+      "summary_en": "On one 5G testbed, a quantized 3B vision-language model answered in 391 ms on average from the edge, 529 ms from a cloud region in another country and 5.2 s on the robot's own computer. In that test compute time is larger than the network share: the edge round trip is about 20 ms. Server load also matters: on a private 5G network the median latency of a shared 7B model rose from 0.83 s to 10.1 s with ten other clients.",
+      "summary_zh": "在一个 5G 测试床上，量化后的 3B 视觉语言模型从边缘返回结果平均需 391 ms，从另一国家的云区域返回需 529 ms，在机器人自带计算机上需 5.2 秒。该测试中计算时间大于网络时间：到边缘的往返时延约 20 ms。服务器负载也有影响：在一个 5G 专网上，共享的 7B 模型在另有十个客户端时，时延中位数从 0.83 秒升到 10.1 秒。",
+      "metrics": [
+        {
+          "id": "e2e_ms",
+          "label_en": "End-to-end response time",
+          "label_zh": "端到端响应时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "hit_05s_pct",
+          "label_en": "Requests answered within 0.5 s",
+          "label_zh": "0.5 秒内完成的请求比例",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "e2e_ms",
+          "value": 391,
+          "value_text": "391 ms mean, standard deviation 29 ms",
+          "conditions_en": "Qwen2.5-VL 3B, AWQ quantization, one image per request; GPU slice of a GH200 server that also runs the 5G base station; 5G standalone testbed",
+          "conditions_zh": "Qwen2.5-VL 3B，AWQ 量化，每个请求一张图；GH200 服务器的一个 GPU 分区，同机运行 5G 基站；5G 独立组网测试床",
+          "evidence": "testbed",
+          "who": "Yet et al. (SUTD)",
+          "date": "2026-02-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "metric": "e2e_ms",
+          "value": 529,
+          "value_text": "529 ms mean, standard deviation 35 ms",
+          "conditions_en": "Same model and device, H100 server in AWS Mumbai",
+          "conditions_zh": "同一模型和终端，服务器为 AWS 孟买的 H100",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Cloud comparison, measured by Yet et al.",
+          "date": "2026-02-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "metric": "e2e_ms",
+          "value": 5195,
+          "value_text": "5,195 ms mean, standard deviation 178 ms",
+          "conditions_en": "Same model run on the device, Jetson Orin NX",
+          "conditions_zh": "同一模型在终端 Jetson Orin NX 上本地运行",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "On-device comparison, measured by Yet et al.",
+          "date": "2026-02-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "metric": "e2e_ms",
+          "value": 402,
+          "value_text": "402 ms mean, standard deviation 25 ms (cloud: 513 ms)",
+          "conditions_en": "Qwen2.5-VL 7B, AWQ quantization, edge server, same testbed",
+          "conditions_zh": "Qwen2.5-VL 7B，AWQ 量化，边缘服务器，同一测试床",
+          "evidence": "testbed",
+          "who": "Yet et al. (SUTD)",
+          "date": "2026-02-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "metric": "e2e_ms",
+          "value": 830,
+          "value_text": "0.83 s median, no other clients",
+          "conditions_en": "7B vision-language model on an RTX A6000 MEC server, Jetson AGX Orin client, private 5G standalone, 100 MHz in band n79",
+          "conditions_zh": "RTX A6000 MEC 服务器上的 7B 视觉语言模型，客户端为 Jetson AGX Orin，5G 独立组网专网，n79 频段 100 MHz",
+          "evidence": "testbed",
+          "who": "Shin et al. (ETRI)",
+          "date": "2026-11-27",
+          "entry": "2026-12-01_arxiv-congestion-aware-sequential-offloading-robot-vlm-private-5g-mec",
+          "url": "https://arxiv.org/abs/2611.37337"
+        },
+        {
+          "metric": "e2e_ms",
+          "value": 10100,
+          "value_text": "10.1 s median with 10 concurrent clients",
+          "conditions_en": "Same server and network, 10 other clients active",
+          "conditions_zh": "同一服务器和网络，另有 10 个并发客户端",
+          "evidence": "testbed",
+          "who": "Shin et al. (ETRI)",
+          "date": "2026-11-27",
+          "entry": "2026-12-01_arxiv-congestion-aware-sequential-offloading-robot-vlm-private-5g-mec",
+          "url": "https://arxiv.org/abs/2611.37337"
+        },
+        {
+          "metric": "hit_05s_pct",
+          "value": 98.3,
+          "value_text": "98.3% within 0.5 s, 100% within 1.0 s",
+          "conditions_en": "Qwen2.5-VL 3B AWQ, edge; about 900 requests at one per 0.5 s",
+          "conditions_zh": "Qwen2.5-VL 3B AWQ，边缘；约 900 个请求，每 0.5 秒一个",
+          "evidence": "testbed",
+          "who": "Yet et al. (SUTD)",
+          "date": "2026-02-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "metric": "hit_05s_pct",
+          "value": 18.3,
+          "value_text": "18.3% within 0.5 s, 100% within 1.0 s",
+          "conditions_en": "Same model and requests, AWS Mumbai",
+          "conditions_zh": "同一模型和请求，AWS 孟买",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Cloud comparison, measured by Yet et al.",
+          "date": "2026-02-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Run the whole model at the edge",
+          "name_zh": "整个模型在边缘运行",
+          "idea_en": "The device sends the input and receives the answer; the edge server may share its GPU with base-station software.",
+          "idea_zh": "终端发送输入并接收结果；边缘服务器的 GPU 可与基站软件共用。",
+          "strength_en": "Simple, and with a fixed GPU partition the base station's timing indicators stayed normal with up to 20 parallel clients, as the authors report.",
+          "strength_zh": "实现简单；采用固定 GPU 分区时，作者报告在最多 20 个并行客户端下基站定时指标保持正常。",
+          "limit_en": "Response time follows server load, which the device normally cannot see.",
+          "limit_zh": "响应时间随服务器负载变化，而终端通常看不到负载。",
+          "refs": [
+            {
+              "label": "Device-RAN-cloud LLM, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.23722"
+            },
+            {
+              "label": "ETRI robot offloading, 2026",
+              "entry": "2026-12-01_arxiv-congestion-aware-sequential-offloading-robot-vlm-private-5g-mec",
+              "url": "https://arxiv.org/abs/2611.37337"
+            },
+            {
+              "label": "T-Mobile stadium trial, 2026",
+              "entry": "2026-12-26_lightreading-tmobile-ai-ran-stadium-trial-physical-ai-nokia-nvidia",
+              "url": "https://www.lightreading.com/ai-machine-learning/t-mobile-connects-talking-robots-in-latest-ai-ran-test-with-nokia-and-nvidia"
+            }
+          ]
+        },
+        {
+          "name_en": "Split the network between device and edge",
+          "name_zh": "把网络在终端与边缘之间拆分",
+          "idea_en": "The device runs the first layers and sends an intermediate result.",
+          "idea_zh": "终端运行前几层，把中间结果发给边缘。",
+          "strength_en": "The split can follow the device's compute power; in the marker-detection study payload ranges from 1,024 kB down to 0.06 kB.",
+          "strength_zh": "可按终端算力选择拆分点；在标记检测研究中，载荷从 1,024 kB 到 0.06 kB 不等。",
+          "limit_en": "On the measured 20 MHz link (39.9 ms plus 0.18 ms per kB), sending 256 kB takes 80 ms to save 14 ms of computing on the profiled laptop processor; earlier splits pay off only for a device about four or more times slower. Total time was computed, not run end to end.",
+          "limit_zh": "在实测的 20 MHz 链路上（39.9 ms 加每 kB 0.18 ms），传输 256 kB 需 80 ms，却只省下 14 ms 计算（按所测笔记本处理器）；只有终端慢约四倍以上时，较早拆分才划算。总时间是计算得出，不是端到端实跑。",
+          "refs": [
+            {
+              "label": "Edge SLAM split inference, 2026",
+              "entry": "2026-08-12_arxiv-5g-edge-slam-semantic-fiducial",
+              "url": "https://arxiv.org/abs/2608.09620"
+            }
+          ]
+        },
+        {
+          "name_en": "Offload only extra reasoning steps",
+          "name_zh": "只卸载额外的推理步骤",
+          "idea_en": "The device keeps the base computation and asks the server for more recurrent steps when needed.",
+          "idea_zh": "终端保留基本计算，需要时再请求服务器执行更多循环步骤。",
+          "strength_en": "Lets the amount of traffic and compute vary with the task; about 18% higher system throughput than a standard reinforcement-learning baseline, per the abstract.",
+          "strength_zh": "通信量和计算量可随任务变化；摘要称系统吞吐比标准强化学习基线高约 18%。",
+          "limit_en": "Wireless technology and latency are not given in the abstract.",
+          "limit_zh": "摘要未给出无线制式和时延。",
+          "refs": [
+            {
+              "label": "MORES, 2026",
+              "entry": "2026-07-11_arxiv-mores-distributed-llm-inference",
+              "url": "https://arxiv.org/abs/2607.08116"
+            }
+          ]
+        },
+        {
+          "name_en": "Schedule users across decoding modes",
+          "name_zh": "在不同解码方式间调度用户",
+          "idea_en": "One server runs normal and speculative decoding together and assigns each user to one of them.",
+          "idea_zh": "同一服务器同时运行普通解码和推测解码，并为每个用户选择一种。",
+          "strength_en": "Uses limited memory for the users who need speed.",
+          "strength_zh": "把有限内存用在需要速度的用户上。",
+          "limit_en": "The abstract gives no figures and does not name the radio link.",
+          "limit_zh": "摘要没有给出数值，也未说明无线链路。",
+          "refs": [
+            {
+              "label": "BALANCE, 2026",
+              "entry": "2026-08-08_arxiv-balance-hybrid-speculative-edge-llm",
+              "url": "https://arxiv.org/abs/2608.05926"
+            }
+          ]
+        },
+        {
+          "name_en": "Manage radio and compute under one delay budget",
+          "name_zh": "用一个时延预算统一管理无线和计算",
+          "idea_en": "Put compute in the base station and let slow radio time be recovered by faster compute, and the reverse.",
+          "idea_zh": "把算力放进基站，让无线与计算可以相互弥补时间。",
+          "strength_en": "In system simulation with an 80 ms budget, MediaTek and Purdue authors report 60% more served load than separate budgets with the server 20 ms away (80 against 50 prompts per second).",
+          "strength_zh": "联发科与普渡大学的作者在 80 ms 预算的系统仿真中报告，与预算分开管理、服务器距离 20 ms 的方案相比，可承载负载多 60%（每秒 80 对 50 个提示）。",
+          "limit_en": "Simulation only.",
+          "limit_zh": "仅有仿真。",
+          "refs": [
+            {
+              "label": "RAN-integrated compute, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2504.16529"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-04",
+          "event_en": "A simulation study argues for joint radio and compute budgets for language models in the base station.",
+          "event_zh": "一项仿真研究主张在基站内为大语言模型统一管理无线与计算预算。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.16529"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "Device, base-station edge and cloud are compared on one 5G testbed with the same models.",
+          "event_zh": "在同一 5G 测试床上，用相同模型比较终端、基站边缘和云。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "A split marker-detection network is evaluated against a measured 5G link model.",
+          "event_zh": "用实测的 5G 链路模型评估拆分式标记检测网络。",
+          "entry": "2026-08-12_arxiv-5g-edge-slam-semantic-fiducial",
+          "url": "https://arxiv.org/abs/2608.09620"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Robot offloading over private 5G is measured with server load and radio-state effects.",
+          "event_zh": "在 5G 专网上测量机器人卸载，并考虑服务器负载和无线状态的影响。",
+          "entry": "2026-12-01_arxiv-congestion-aware-sequential-offloading-robot-vlm-private-5g-mec",
+          "url": "https://arxiv.org/abs/2611.37337"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "T-Mobile, Nokia and Nvidia run 5G and two AI applications on one GPU platform at a stadium.",
+          "event_zh": "T-Mobile、Nokia 与 Nvidia 在一座体育场用同一 GPU 平台运行 5G 和两个 AI 应用。",
+          "entry": "2026-12-26_lightreading-tmobile-ai-ran-stadium-trial-physical-ai-nokia-nvidia",
+          "url": "https://www.lightreading.com/ai-machine-learning/t-mobile-connects-talking-robots-in-latest-ai-ran-test-with-nokia-and-nvidia"
+        }
+      ],
+      "shipping_en": "Trials rather than general services were found. At a Los Angeles stadium, T-Mobile, Nokia and Nvidia ran a private 5G network, video analytics and talking robots on one GPU platform; Nokia says the robots answered twice as fast as with cloud models, without giving figures. The MORES abstract links to released code.",
+      "shipping_zh": "找到的是试验，而不是普遍提供的服务。在洛杉矶一座体育场，T-Mobile、Nokia 和 Nvidia 用同一 GPU 平台运行 5G 专网、视频分析和对话机器人；Nokia 称机器人的响应速度是使用云端模型时的两倍，但没有给出数据。MORES 的摘要附有代码链接。",
+      "shipping_refs": [
+        {
+          "label": "T-Mobile stadium trial, 2026",
+          "entry": "2026-12-26_lightreading-tmobile-ai-ran-stadium-trial-physical-ai-nokia-nvidia",
+          "url": "https://www.lightreading.com/ai-machine-learning/t-mobile-connects-talking-robots-in-latest-ai-ran-test-with-nokia-and-nvidia"
+        },
+        {
+          "label": "MORES, 2026",
+          "entry": "2026-07-11_arxiv-mores-distributed-llm-inference",
+          "url": "https://arxiv.org/abs/2607.08116"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No edge-versus-cloud comparison with the cloud region in the same city was found; the one listed used a region in another country.",
+          "zh": "未找到与同城云区域对比的边缘推理测试；这里列出的对比使用的是另一国家的云区域。"
+        },
+        {
+          "en": "No multi-user measurement on a public 5G network was found; both testbeds are private or laboratory networks.",
+          "zh": "未找到公共 5G 网络上的多用户测量；两个测试床都是专网或实验室网络。"
+        },
+        {
+          "en": "The MORES and BALANCE abstracts do not give absolute response times over a named radio link.",
+          "zh": "MORES 和 BALANCE 的摘要没有给出具体无线链路上的绝对响应时间。"
+        },
+        {
+          "en": "No source measures inference continuing while the device changes base station and server.",
+          "zh": "没有来源测量终端更换基站和服务器时推理是否能继续。"
+        }
+      ]
+    },
+    {
+      "id": "edge-upf-forwarding",
+      "question_en": "How fast can the 5G user plane function run on the small servers or switches available at an edge site?",
+      "question_zh": "在边缘站点有限的服务器或交换机上，5G 用户面功能能跑多快？",
+      "summary_en": "With one worker core and the same UPF pipeline, one 2026 comparison measured 3.69 million packets per second (Mpps) with AF_XDP and 2.99 Mpps with DPDK, and 13.09 Mpps with DPDK on eight workers. Forwarding adds microseconds to about a millisecond, far below the tens of milliseconds of the 5G round trips in the first thread. One SmartNIC study measured 130 µs against 138 µs for its software UPF, and P4 switch designs take forwarding off the server cores, but limited on-chip memory restricts sessions and functions.",
+      "summary_zh": "2026 年的一项对比在相同 UPF 流水线、单个工作核下测得：AF_XDP 为每秒 369 万包（3.69 Mpps），DPDK 为 2.99 Mpps；DPDK 用八个工作核时为 13.09 Mpps。转发带来的时延从几微秒到约一毫秒，远低于第一个问题中 5G 往返的几十毫秒。一项智能网卡研究测得 130 µs，其软件 UPF 为 138 µs；P4 交换机方案让转发不再占用服务器 CPU 核，但片上内存有限，会限制会话数和功能。",
+      "metrics": [
+        {
+          "id": "mpps",
+          "label_en": "UPF forwarding rate",
+          "label_zh": "UPF 转发速率",
+          "unit": "Mpps",
+          "better": "higher"
+        },
+        {
+          "id": "fwd_latency_us",
+          "label_en": "UPF forwarding latency (statistic in the value)",
+          "label_zh": "UPF 转发时延（统计口径见数值说明）",
+          "unit": "µs",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "mpps",
+          "value": 3.69,
+          "value_text": "3.69 Mpps",
+          "conditions_en": "AF_XDP, one worker; SD-Core BESS-UPF, 64-byte frames, Xeon Gold 6148, Intel XXV710; traffic looped inside the network card, not sent over a cable",
+          "conditions_zh": "AF_XDP，单工作核；SD-Core BESS-UPF，64 字节帧，Xeon Gold 6148，Intel XXV710；流量在网卡内部环回，未经过线缆",
+          "evidence": "testbed",
+          "who": "Valia et al. (coRAN Labs)",
+          "date": "2026-06-22",
+          "entry": "2026-08-19_arxiv-upf-dataplane-io-modes-5g-core",
+          "url": "https://arxiv.org/abs/2608.14589"
+        },
+        {
+          "metric": "mpps",
+          "value": 2.99,
+          "value_text": "2.99 Mpps",
+          "conditions_en": "DPDK, one worker; same pipeline and hardware",
+          "conditions_zh": "DPDK，单工作核；相同流水线和硬件",
+          "evidence": "testbed",
+          "who": "Valia et al. (coRAN Labs)",
+          "date": "2026-06-22",
+          "entry": "2026-08-19_arxiv-upf-dataplane-io-modes-5g-core",
+          "url": "https://arxiv.org/abs/2608.14589"
+        },
+        {
+          "metric": "mpps",
+          "value": 13.09,
+          "value_text": "13.09 Mpps (10.30 Mpps with four workers)",
+          "conditions_en": "DPDK, eight workers; same pipeline and hardware; the authors note that their traffic generator tops out near 10.5 Mpps, so this figure was obtained by recirculating traffic inside the card and not by direct generator load",
+          "conditions_zh": "DPDK，八个工作核；相同流水线和硬件；作者说明流量发生器上限约 10.5 Mpps，该数值是靠网卡内部回环叠加负载得到的，不是发生器直接施加的负载",
+          "evidence": "testbed",
+          "who": "Valia et al. (coRAN Labs)",
+          "date": "2026-06-22",
+          "entry": "2026-08-19_arxiv-upf-dataplane-io-modes-5g-core",
+          "url": "https://arxiv.org/abs/2608.14589"
+        },
+        {
+          "metric": "mpps",
+          "value": 0.224,
+          "value_text": "0.224 Mpps",
+          "conditions_en": "AF_PACKET through the normal kernel stack, one worker; same pipeline and hardware",
+          "conditions_zh": "AF_PACKET，经普通内核协议栈，单工作核；相同流水线和硬件",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Kernel-stack comparison, measured by Valia et al.",
+          "date": "2026-06-22",
+          "entry": "2026-08-19_arxiv-upf-dataplane-io-modes-5g-core",
+          "url": "https://arxiv.org/abs/2608.14589"
+        },
+        {
+          "metric": "fwd_latency_us",
+          "value": 8.1,
+          "value_text": "8.1 µs average, 16.2 µs P99",
+          "conditions_en": "DPDK mode with four workers, same SD-Core BESS-UPF test",
+          "conditions_zh": "同一 SD-Core BESS-UPF 测试的 DPDK 方式，四个工作核",
+          "evidence": "testbed",
+          "who": "Valia et al. (coRAN Labs)",
+          "date": "2026-06-22",
+          "entry": "2026-08-19_arxiv-upf-dataplane-io-modes-5g-core",
+          "url": "https://arxiv.org/abs/2608.14589"
+        },
+        {
+          "metric": "fwd_latency_us",
+          "value": 130,
+          "value_text": "130 µs at 64-byte packets (222 µs at 1,400 bytes)",
+          "conditions_en": "Data forwarding moved to a Netronome Agilio CX 2x10GbE SmartNIC; emulated radio-network traffic",
+          "conditions_zh": "数据转发卸载到 Netronome Agilio CX 2x10GbE 智能网卡；模拟的无线接入网流量",
+          "evidence": "testbed",
+          "who": "Bose et al. (IIT Bombay)",
+          "date": "2021-06",
+          "entry": null,
+          "url": "https://faculty.iiitd.ac.in/~rinku/resources/papers/2021-apnet-p4upf.pdf"
+        },
+        {
+          "metric": "fwd_latency_us",
+          "value": 138,
+          "value_text": "138 µs at 64-byte packets (294 µs at 1,400 bytes)",
+          "conditions_en": "DPDK software UPF in the same study",
+          "conditions_zh": "同一研究中的 DPDK 软件 UPF",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Software comparison, measured by Bose et al.",
+          "date": "2021-06",
+          "entry": null,
+          "url": "https://faculty.iiitd.ac.in/~rinku/resources/papers/2021-apnet-p4upf.pdf"
+        },
+        {
+          "metric": "fwd_latency_us",
+          "value": 1243,
+          "value_text": "P99 about 1,243 µs under heavy load (574 µs under light load)",
+          "conditions_en": "Open5GS in containers, broadband slice, three slices sharing one host; base station and devices simulated with UERANSIM; time between the N3 and N6 interfaces",
+          "conditions_zh": "容器化 Open5GS，宽带切片，三个切片共用一台主机；基站和终端由 UERANSIM 模拟；N3 到 N6 接口之间的时间",
+          "evidence": "emulated",
+          "who": "Mishra and Pandey",
+          "date": "2026-05-27",
+          "entry": "2026-05-29_arxiv-per-slice-upf-latency-ebpf-5gc",
+          "url": "https://arxiv.org/abs/2605.28185"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Kernel bypass with DPDK",
+          "name_zh": "用 DPDK 绕过内核",
+          "idea_en": "Dedicated cores poll the network card directly.",
+          "idea_zh": "专用 CPU 核直接轮询网卡。",
+          "strength_en": "Scales with cores, up to eight workers in the test read.",
+          "strength_zh": "可随核数扩展，所读测试中到八个工作核。",
+          "limit_en": "Takes over the network card and needs reserved cores and memory, which is costly on a small edge server.",
+          "limit_zh": "独占网卡并需要预留 CPU 核和内存，对小型边缘服务器代价较高。",
+          "refs": [
+            {
+              "label": "UPF I/O modes, 2026",
+              "entry": "2026-08-19_arxiv-upf-dataplane-io-modes-5g-core",
+              "url": "https://arxiv.org/abs/2608.14589"
+            }
+          ]
+        },
+        {
+          "name_en": "Fast path in the Linux kernel (AF_XDP, eBPF)",
+          "name_zh": "Linux 内核快速路径（AF_XDP、eBPF）",
+          "idea_en": "Packets are handled at the network driver, and the kernel keeps control of the card.",
+          "idea_zh": "在网卡驱动处处理数据包，网卡仍由内核管理。",
+          "strength_en": "Highest single-worker rate in that comparison, and it fits container platforms.",
+          "strength_zh": "在该对比中单工作核速率最高，且适合容器平台。",
+          "limit_en": "Stopped scaling at about two workers there, and was not usable on the virtual functions of that card.",
+          "limit_zh": "在该测试中约两个工作核后不再扩展，且无法用于该网卡的虚拟功能。",
+          "refs": [
+            {
+              "label": "UPF I/O modes, 2026",
+              "entry": "2026-08-19_arxiv-upf-dataplane-io-modes-5g-core",
+              "url": "https://arxiv.org/abs/2608.14589"
+            }
+          ]
+        },
+        {
+          "name_en": "SmartNIC offload",
+          "name_zh": "智能网卡卸载",
+          "idea_en": "Steering, forwarding or signalling handling moves to the network card.",
+          "idea_zh": "把分流、转发或信令处理移到网卡。",
+          "strength_en": "Steering packets to cores in the card gave 45% more throughput and up to 37% lower latency.",
+          "strength_zh": "由网卡把数据包分配到 CPU 核，吞吐提高 45%，时延最多降低 37%。",
+          "limit_en": "Offloading forwarding alone cut the session-signalling rate by 86%.",
+          "limit_zh": "只卸载转发会使会话信令处理速率下降 86%。",
+          "refs": [
+            {
+              "label": "P4 SmartNIC UPF, 2021",
+              "entry": null,
+              "url": "https://faculty.iiitd.ac.in/~rinku/resources/papers/2021-apnet-p4upf.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "UPF in a P4 switch",
+          "name_zh": "在 P4 交换机中实现 UPF",
+          "idea_en": "The site's switch does the tunnelling and rule matching; servers only buffer packets for idle devices.",
+          "idea_zh": "由站点交换机完成隧道处理和规则匹配，服务器只为空闲终端缓存数据包。",
+          "strength_en": "No server cores for forwarding; HiP4-UPF reports 1.9 times more devices than SD-Fabric on a switch.",
+          "strength_zh": "转发不占服务器 CPU 核；HiP4-UPF 报告在交换机上支持的终端数是 SD-Fabric 的 1.9 倍。",
+          "limit_en": "Switch memory limits the number of sessions, and buffering still needs a server.",
+          "limit_zh": "交换机内存限制会话数，缓存仍需服务器。",
+          "refs": [
+            {
+              "label": "P4-based UPF, 2021",
+              "entry": null,
+              "url": "https://www.cs.princeton.edu/~jrex/papers/up4-sosr21.pdf"
+            },
+            {
+              "label": "HiP4-UPF, 2024",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/atc24/presentation/wen"
+            },
+            {
+              "label": "QoS data plane on Tofino, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.00196"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-06",
+          "event_en": "SmartNIC designs are compared with a DPDK software UPF, including signalling load.",
+          "event_zh": "将智能网卡方案与 DPDK 软件 UPF 对比，并考虑信令负载。",
+          "entry": null,
+          "url": "https://faculty.iiitd.ac.in/~rinku/resources/papers/2021-apnet-p4upf.pdf"
+        },
+        {
+          "date": "2021-09",
+          "event_en": "A P4 switch UPF is described in limited deployment on three university campuses.",
+          "event_zh": "一个 P4 交换机 UPF 在三所大学校园有限部署。",
+          "entry": null,
+          "url": "https://www.cs.princeton.edu/~jrex/papers/up4-sosr21.pdf"
+        },
+        {
+          "date": "2024-07",
+          "event_en": "HiP4-UPF fits all UPF functions except packet buffering on a P4 switch.",
+          "event_zh": "HiP4-UPF 把除数据包缓存外的 UPF 功能全部放进 P4 交换机。",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/atc24/presentation/wen"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "A Tofino design reports sub-millisecond delay for delay-critical flows with 40,000 concurrent flows.",
+          "event_zh": "一个 Tofino 方案在 40,000 条并发流下，对时延关键流报告亚毫秒时延。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.00196"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "Kernel tracing attributes forwarding delay to individual slices on a shared host.",
+          "event_zh": "通过内核跟踪把转发时延归到共享主机上的各个切片。",
+          "entry": "2026-05-29_arxiv-per-slice-upf-latency-ebpf-5gc",
+          "url": "https://arxiv.org/abs/2605.28185"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "Four packet input/output modes are compared on one UPF pipeline.",
+          "event_zh": "在同一 UPF 流水线上比较四种数据包收发方式。",
+          "entry": "2026-08-19_arxiv-upf-dataplane-io-modes-5g-core",
+          "url": "https://arxiv.org/abs/2608.14589"
+        }
+      ],
+      "shipping_en": "Open-source UPFs used in these tests include SD-Core BESS-UPF and Open5GS. The P4 switch UPF was reported in 2021 as in limited deployment on three campuses. Commercial UPF products were not surveyed, and no independently measured figure for one was found.",
+      "shipping_zh": "这些测试使用的开源 UPF 包括 SD-Core BESS-UPF 和 Open5GS。P4 交换机 UPF 在 2021 年被报告为在三所校园有限部署。未系统调查商用 UPF 产品，也未找到其独立测量数据。",
+      "shipping_refs": [
+        {
+          "label": "UPF I/O modes, 2026",
+          "entry": "2026-08-19_arxiv-upf-dataplane-io-modes-5g-core",
+          "url": "https://arxiv.org/abs/2608.14589"
+        },
+        {
+          "label": "Per-slice UPF latency, 2026",
+          "entry": "2026-05-29_arxiv-per-slice-upf-latency-ebpf-5gc",
+          "url": "https://arxiv.org/abs/2605.28185"
+        },
+        {
+          "label": "P4-based UPF, 2021",
+          "entry": null,
+          "url": "https://www.cs.princeton.edu/~jrex/papers/up4-sosr21.pdf"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No throughput-per-watt comparison of these options on edge-class servers was found; the main comparison used a dual-socket data-centre host.",
+          "zh": "未找到这些方案在边缘级服务器上的每瓦吞吐对比；主要对比使用双路数据中心主机。"
+        },
+        {
+          "en": "The 2026 comparison looped traffic inside the network card, so rates over real links are not shown.",
+          "zh": "2026 年的对比让流量在网卡内环回，没有给出真实链路上的速率。"
+        },
+        {
+          "en": "No measurement of a UPF sharing one small server with AI or other edge applications was found.",
+          "zh": "未找到 UPF 与 AI 或其他边缘应用共用一台小型服务器时的测量。"
+        },
+        {
+          "en": "The 2026 comparison used synthetic load; no source read shows a software UPF measured with tens of thousands of real subscribers.",
+          "zh": "2026 年的对比使用合成负载；所读来源中没有软件 UPF 在数万真实用户下的测量。"
+        }
+      ]
+    },
+    {
+      "id": "content-caching-at-the-edge",
+      "question_en": "How much faster is content served from a cache inside the 5G network, and how is the cache filled?",
+      "question_zh": "从 5G 网络内部的缓存提供内容能快多少？缓存又如何填充？",
+      "summary_en": "In the one testbed measurement found, a cache in the local data network returned the first byte of a video segment in about 1.5 ms, a commercial content delivery network (CDN) hit took 30.4 ms and the origin server 123.4 ms. The devices in that test were attached over Wi-Fi to the 5G core, not over 5G radio. Work on deciding what to cache is mostly evaluated in simulation, and no operator hit-rate figures were found.",
+      "summary_zh": "在找到的唯一一项测试床测量中，本地数据网络内的缓存约 1.5 ms 返回视频分段的首字节，商用内容分发网络（CDN）命中需 30.4 ms，源站需 123.4 ms。该测试中的终端经 Wi-Fi 接入 5G 核心网，而不是 5G 无线。决定缓存什么内容的研究大多只做仿真，未找到运营商的命中率数据。",
+      "metrics": [
+        {
+          "id": "ttfb_ms",
+          "label_en": "Time to first byte of a video segment",
+          "label_zh": "视频分段首字节时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "hits_per_1000",
+          "label_en": "Cache hits per 1,000 requests",
+          "label_zh": "每 1,000 个请求的缓存命中数",
+          "unit": "hits",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "ttfb_ms",
+          "value": 1.5,
+          "value_text": "about 1.5 ms average, cache hit",
+          "conditions_en": "Varnish cache in the 5G local data network; devices attached over Wi-Fi through the non-3GPP gateway; terrestrial backhaul; about 180 s per run",
+          "conditions_zh": "5G 本地数据网络中的 Varnish 缓存；终端经 Wi-Fi 和非 3GPP 网关接入；地面回传；每次约 180 秒",
+          "evidence": "testbed",
+          "who": "5G-EMERGE (Verde et al.)",
+          "date": "2026-11-30",
+          "entry": "2026-12-02_arxiv-5g-emerge-media-delivery-5g-edge-cache-multicast-testbed",
+          "url": "https://arxiv.org/abs/2611.41159"
+        },
+        {
+          "metric": "ttfb_ms",
+          "value": 30.4,
+          "value_text": "30.4 ms average, cache hit",
+          "conditions_en": "Same testbed, commercial CDN (Gcore)",
+          "conditions_zh": "同一测试床，商用 CDN（Gcore）",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "CDN comparison, measured by the 5G-EMERGE authors",
+          "date": "2026-11-30",
+          "entry": "2026-12-02_arxiv-5g-emerge-media-delivery-5g-edge-cache-multicast-testbed",
+          "url": "https://arxiv.org/abs/2611.41159"
+        },
+        {
+          "metric": "ttfb_ms",
+          "value": 160.7,
+          "value_text": "160.7 ms average, cache miss; 549.6 ms when the CDN held a second request for the same segment",
+          "conditions_en": "Same testbed, commercial CDN (Gcore)",
+          "conditions_zh": "同一测试床，商用 CDN（Gcore）；后者为 CDN 挂起对同一分段的第二个请求时",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "CDN comparison, measured by the 5G-EMERGE authors",
+          "date": "2026-11-30",
+          "entry": "2026-12-02_arxiv-5g-emerge-media-delivery-5g-edge-cache-multicast-testbed",
+          "url": "https://arxiv.org/abs/2611.41159"
+        },
+        {
+          "metric": "ttfb_ms",
+          "value": 123.4,
+          "value_text": "123.4 ms average, of which about 44.7 ms is round-trip time",
+          "conditions_en": "Same testbed, origin server on AWS",
+          "conditions_zh": "同一测试床，源站在 AWS",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Origin comparison, measured by the 5G-EMERGE authors",
+          "date": "2026-11-30",
+          "entry": "2026-12-02_arxiv-5g-emerge-media-delivery-5g-edge-cache-multicast-testbed",
+          "url": "https://arxiv.org/abs/2611.41159"
+        },
+        {
+          "metric": "hits_per_1000",
+          "value": 607,
+          "value_text": "607 hits on an easy station, 366 on a difficult one",
+          "conditions_en": "Caching policy trained across many base stations, then adapted to an unseen one; synthetic requests",
+          "conditions_zh": "缓存策略在多个基站上训练后适配到未见过的基站；合成请求",
+          "evidence": "simulated",
+          "who": "MGCS (Niknia and Wang)",
+          "date": "2026-09-14",
+          "entry": "2026-09-21_arxiv-metarl-clustered-bs-sampling-edge-caching",
+          "url": "https://arxiv.org/abs/2609.16370"
+        },
+        {
+          "metric": "hits_per_1000",
+          "value": 596,
+          "value_text": "596 on the easy station, 333 on the difficult one",
+          "conditions_en": "Policy trained from scratch at the same stations",
+          "conditions_zh": "在相同基站上从零训练的策略",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "From-scratch comparison, by the MGCS authors",
+          "date": "2026-09-14",
+          "entry": "2026-09-21_arxiv-metarl-clustered-bs-sampling-edge-caching",
+          "url": "https://arxiv.org/abs/2609.16370"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Web cache in the local data network",
+          "name_zh": "本地数据网络中的 Web 缓存",
+          "idea_en": "The 5G core sends requests for chosen sites to a local cache through DNS and a local UPF.",
+          "idea_zh": "5G 核心网通过 DNS 和本地 UPF 把指定网站的请求导向本地缓存。",
+          "strength_en": "Removes the wide-area path for repeated requests, and is transparent to the device.",
+          "strength_zh": "重复请求不再经过广域网，对终端透明。",
+          "limit_en": "The first request still pays the full path; the test used a fixed DNS rule, not the standard edge discovery function.",
+          "limit_zh": "首次请求仍走完整路径；测试使用固定 DNS 规则，而不是标准的边缘发现功能。",
+          "refs": [
+            {
+              "label": "5G-EMERGE, 2026",
+              "entry": "2026-12-02_arxiv-5g-emerge-media-delivery-5g-edge-cache-multicast-testbed",
+              "url": "https://arxiv.org/abs/2611.41159"
+            }
+          ]
+        },
+        {
+          "name_en": "Fill the edge by multicast",
+          "name_zh": "用组播填充边缘",
+          "idea_en": "Live content reaches the edge server once, by satellite in this project, and the UPF copies it to each device.",
+          "idea_zh": "直播内容只向边缘服务器发送一次（该项目用卫星），由 UPF 复制给各终端。",
+          "strength_en": "Load between edge server and UPF stayed at about 1.2 Mbit/s when a second viewer joined.",
+          "strength_zh": "第二个观众加入时，边缘服务器与 UPF 之间的负载仍约为 1.2 Mbit/s。",
+          "limit_en": "Shown with two devices; copies are still sent per device after the UPF.",
+          "limit_zh": "只用两台终端演示；UPF 之后仍按终端逐份发送。",
+          "refs": [
+            {
+              "label": "5G-EMERGE, 2026",
+              "entry": "2026-12-02_arxiv-5g-emerge-media-delivery-5g-edge-cache-multicast-testbed",
+              "url": "https://arxiv.org/abs/2611.41159"
+            }
+          ]
+        },
+        {
+          "name_en": "Learn what to cache",
+          "name_zh": "学习缓存什么内容",
+          "idea_en": "A policy trained over many base stations is adapted to each station's own demand.",
+          "idea_zh": "在多个基站上训练策略，再适配各基站自身的需求。",
+          "strength_en": "Choosing training stations by similarity gave about 26% lower training loss at convergence than random choice.",
+          "strength_zh": "按相似度选择训练基站，收敛时的训练损失比随机选择低约 26%。",
+          "limit_en": "Hits after adaptation were about the same as with random selection (607 and 366 against 593 and 367).",
+          "limit_zh": "适配后的命中数与随机选择相近（607 和 366 对 593 和 367）。",
+          "refs": [
+            {
+              "label": "MGCS caching, 2026",
+              "entry": "2026-09-21_arxiv-metarl-clustered-bs-sampling-edge-caching",
+              "url": "https://arxiv.org/abs/2609.16370"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-09",
+          "event_en": "A study of a commercial Chinese edge platform finds that edge placement gives modest gains for live streaming, with processing as the main delay.",
+          "event_zh": "对中国一家商用边缘平台的研究发现，边缘部署对直播的改善有限，主要时延来自处理。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2109.03395"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A caching study reduces the training cost of policies shared across base stations.",
+          "event_zh": "一项缓存研究降低了多基站共享策略的训练开销。",
+          "entry": "2026-09-21_arxiv-metarl-clustered-bs-sampling-edge-caching",
+          "url": "https://arxiv.org/abs/2609.16370"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "5G-EMERGE measures origin, CDN, local cache and multicast on one distributed 5G testbed.",
+          "event_zh": "5G-EMERGE 在同一分布式 5G 测试床上测量源站、CDN、本地缓存和组播。",
+          "entry": "2026-12-02_arxiv-5g-emerge-media-delivery-5g-edge-cache-multicast-testbed",
+          "url": "https://arxiv.org/abs/2611.41159"
+        }
+      ],
+      "shipping_en": "The testbed cache is Varnish, an open-source web cache, and the CDN is a commercial service (Gcore). No operator product that places a third-party cache behind a local 5G UPF, with published performance, was found.",
+      "shipping_zh": "测试床使用的缓存是开源 Web 缓存 Varnish，CDN 是商用服务（Gcore）。未找到把第三方缓存部署在本地 5G UPF 之后并公布性能的运营商产品。",
+      "shipping_refs": [
+        {
+          "label": "5G-EMERGE, 2026",
+          "entry": "2026-12-02_arxiv-5g-emerge-media-delivery-5g-edge-cache-multicast-testbed",
+          "url": "https://arxiv.org/abs/2611.41159"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No first-byte time for an edge cache measured over 5G radio was found; the testbed used Wi-Fi access.",
+          "zh": "未找到经 5G 无线测量的边缘缓存首字节时间；测试床使用 Wi-Fi 接入。"
+        },
+        {
+          "en": "No cache hit rate measured on live operator traffic was found.",
+          "zh": "未找到基于运营商现网流量的缓存命中率。"
+        },
+        {
+          "en": "Multicast to the edge was tested with two viewers; behaviour under packet loss is left as future work by the authors.",
+          "zh": "到边缘的组播只用两个观众测试；丢包下的表现被作者列为后续工作。"
+        }
+      ]
+    }
+  ]
+}

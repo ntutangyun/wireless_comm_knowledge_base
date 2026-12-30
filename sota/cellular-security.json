@@ -1,0 +1,2219 @@
+{
+  "schema_version": 1,
+  "topic": "cellular-security",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: 50 of the topic’s 73 primary knowledge-base entries in the entry file (some only in part) and the summaries of the other 23, plus the summaries of its 15 secondary entries. Outside sources: about 28 papers, vendor pages, advisories and news reports found by web search. Many outside papers were read as abstracts only (among them ConSeT, FBSDetector, LTrack, DoSQ, the random access jammer, CoreCrisis and LLFuzz). Most figures are the authors’ own and have not been independently repeated; vulnerability reports are described at claim level, without attack steps. Entries that got no thread: attacks on AI models in the radio and on LLM-driven network control, security of integrated sensing, physical-layer secrecy, railway radio, legal analysis and chip location. Not searched systematically: 3GPP and GSMA documents, Chinese-language sources and paywalled papers.",
+  "coverage_zh": "已读：本主题 73 篇主条目中的 50 篇条目文件（部分仅读其中一部分）及其余 23 篇的摘要，另读 15 篇次级条目的摘要。外部来源：经网络搜索找到的约 28 篇论文、厂商页面、安全公告和新闻报道。许多外部论文仅读摘要（包括 ConSeT、FBSDetector、LTrack、DoSQ、随机接入干扰机、CoreCrisis 和 LLFuzz）。多数数据来自作者自测，未经独立复现；漏洞报告只在结论层面描述，不含攻击步骤。未单独设问题的条目：针对无线 AI 模型和 LLM 网络控制的攻击、通感一体安全、物理层保密、铁路无线通信、法律分析以及芯片定位。未系统检索：3GPP 与 GSMA 文档、中文来源和付费论文。",
+  "threads": [
+    {
+      "id": "pre-authentication-attacks",
+      "question_en": "What can an attacker without network keys do to a 4G or 5G phone, or to the cell it uses, over the air?",
+      "question_zh": "攻击者不掌握任何网络密钥时，能通过空口对 4G/5G 手机或其所在小区做什么？",
+      "summary_en": "Messages exchanged before authentication are unprotected, and the tests read here use them to crash modems, block service or force a downgrade. SNI5GECT injects such messages without running a fake base station, and a 2026 test kept phones in a connection loop for more than an hour in a shielded lab. Modem testing keeps finding new flaws, but the counts below use different targets and definitions and cannot be compared directly. Phones now ship partial defences; no authenticated broadcast from base stations was found in service.",
+      "summary_zh": "鉴权之前交换的消息没有保护，本页所读的测试利用这些消息使调制解调器崩溃、阻断服务或迫使终端降级。SNI5GECT 无需架设伪基站即可注入此类消息；2026 年的一项测试在屏蔽实验室中让手机陷入连接循环超过一小时。针对调制解调器的测试不断发现新缺陷，但下列数量的测试对象和统计口径不同，不能直接比较。手机已具备部分防护功能，但未发现已投入使用的基站广播认证。",
+      "metrics": [
+        {
+          "id": "new_flaws",
+          "label_en": "Flaws reported in commercial modems",
+          "label_zh": "在商用调制解调器中报告的缺陷数",
+          "unit": "flaws",
+          "better": "neutral"
+        },
+        {
+          "id": "unique_crashes",
+          "label_en": "Unique crashes triggered",
+          "label_zh": "触发的不同崩溃数",
+          "unit": "crashes",
+          "better": "neutral"
+        },
+        {
+          "id": "injection_success",
+          "label_en": "Messages successfully injected",
+          "label_zh": "消息注入成功率",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "time_to_block",
+          "label_en": "Time to exhaust the cell",
+          "label_zh": "耗尽小区资源所需时间",
+          "unit": "s",
+          "better": "neutral"
+        },
+        {
+          "id": "denial_duration",
+          "label_en": "Denial of service sustained",
+          "label_zh": "拒绝服务持续时间",
+          "unit": "min",
+          "better": "neutral"
+        },
+        {
+          "id": "fbs_detection",
+          "label_en": "Fake base station detection accuracy",
+          "label_zh": "伪基站检测准确率",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "new_flaws",
+          "value": 10,
+          "value_text": "10 of the 14 disclosed vulnerabilities affect commercial 5G modems",
+          "conditions_en": "Qualcomm and MediaTek 5G modems, rogue base station in a lab; the authors estimate over 626 5G phone models affected, by web scraping",
+          "conditions_zh": "高通与联发科 5G 调制解调器，实验室伪基站；作者通过网页抓取估计受影响的 5G 手机超过 626 款",
+          "evidence": "testbed",
+          "who": "5Ghoul (Garbelini et al.)",
+          "date": "2023-12-07",
+          "entry": null,
+          "url": "https://asset-group.github.io/disclosures/5ghoul/disclosure.html"
+        },
+        {
+          "metric": "new_flaws",
+          "value": 9,
+          "value_text": "9 previously unknown memory corruptions (2 PDCP, 2 RLC, 5 MAC)",
+          "conditions_en": "15 commercial basebands from five vendors, over-the-air tests of the layers below RRC",
+          "conditions_zh": "五家厂商的 15 款商用基带，对 RRC 以下各层做空口测试",
+          "evidence": "testbed",
+          "who": "LLFuzz (Hoang et al.)",
+          "date": "2025-08",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/hoang"
+        },
+        {
+          "metric": "new_flaws",
+          "value": 7,
+          "value_text": "7 previously unknown vulnerabilities, 3 of them high-severity CVEs",
+          "conditions_en": "Commercial smartphones, RRC messages that are well formed but inconsistent; the authors count 64 chipset models and over 542 phone models affected; number of phones tested not given in the abstract",
+          "conditions_zh": "商用智能手机，使用格式合法但语义矛盾的 RRC 消息；作者统计涉及 64 款芯片和超过 542 款手机；摘要未给出实测手机数量",
+          "evidence": "testbed",
+          "who": "ConSeT (Huang et al.)",
+          "date": "2026-04-05",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.04283"
+        },
+        {
+          "metric": "unique_crashes",
+          "value": 31,
+          "value_text": "31 unique crashes (167 in total) within 60 agent turns",
+          "conditions_en": "Five phones (four MediaTek, one UNISOC), rogue gNB on a USRP B210, test plan driven by an LLM agent, best runs",
+          "conditions_zh": "五部手机（四部联发科、一部紫光展锐），USRP B210 伪 gNB，由 LLM 智能体制定测试策略，取最佳运行结果",
+          "evidence": "testbed",
+          "who": "5uGUE (Hua et al.)",
+          "date": "2026-10-21",
+          "entry": "2026-10-22_arxiv-5ugue-agentic-hil-fuzzing-5g-devices",
+          "url": "https://arxiv.org/abs/2610.29155"
+        },
+        {
+          "metric": "unique_crashes",
+          "value": 6,
+          "value_text": "6 unique crashes (13 in total) in 150 minutes",
+          "conditions_en": "5Ghoul fuzzer as the comparison on the same authors’ testbed",
+          "conditions_zh": "同一作者测试平台上的对照：5Ghoul 模糊测试工具",
+          "evidence": "testbed",
+          "who": "5Ghoul, re-run by the 5uGUE authors",
+          "date": "2026-10-21",
+          "entry": "2026-10-22_arxiv-5ugue-agentic-hil-fuzzing-5g-devices",
+          "url": "https://arxiv.org/abs/2610.29155",
+          "baseline": true
+        },
+        {
+          "metric": "injection_success",
+          "value": 95.89,
+          "value_text": "95.89% (70 of 73)",
+          "conditions_en": "Downlink message injected after the Registration Request, 5 m from the phone, USRP software radio, no fake base station",
+          "conditions_zh": "在 Registration Request 之后注入下行消息，距手机 5 m，USRP 软件无线电，不架设伪基站",
+          "evidence": "testbed",
+          "who": "SNI5GECT (Luo et al.)",
+          "date": "2025-08",
+          "entry": null,
+          "url": "https://asset-group.github.io/papers/SNI5GECT.pdf"
+        },
+        {
+          "metric": "injection_success",
+          "value": 83.56,
+          "value_text": "83.56% (61 of 73)",
+          "conditions_en": "Same test at 20 m",
+          "conditions_zh": "同一测试，距离 20 m",
+          "evidence": "testbed",
+          "who": "SNI5GECT (Luo et al.)",
+          "date": "2025-08",
+          "entry": null,
+          "url": "https://asset-group.github.io/papers/SNI5GECT.pdf"
+        },
+        {
+          "metric": "time_to_block",
+          "value": 3.6,
+          "value_text": "about 3.6 s to fill all 90 configured user contexts, at about 25 incomplete requests per second",
+          "conditions_en": "One modified OpenAirInterface terminal against an OpenAirInterface gNB, over the air; a commercial phone could then no longer attach",
+          "conditions_zh": "一台改造的 OpenAirInterface 终端对 OpenAirInterface gNB，空口测试；此后商用手机无法接入",
+          "evidence": "testbed",
+          "who": "Abou Hasna and El Falou (KAUST)",
+          "date": "2026-08-17",
+          "entry": "2026-08-19_arxiv-rrc-storm-attack-5g-oai-mitigation",
+          "url": "https://arxiv.org/abs/2608.16441"
+        },
+        {
+          "metric": "denial_duration",
+          "value": 60,
+          "value_text": "more than one hour",
+          "conditions_en": "5G reject loop, fake base stations on USRP B210 radios, shielded enclosure; among the 11 phones studied one model stopped after five attempts",
+          "conditions_zh": "5G 拒绝循环，USRP B210 伪基站，屏蔽环境；所研究的 11 款手机中有一款在五次尝试后停止",
+          "evidence": "testbed",
+          "who": "RRC Ping-Pong (Nechwatal et al.)",
+          "date": "2026-11-27",
+          "entry": "2026-12-01_arxiv-rrc-ping-pong-connection-loop-dos-4g-5g-fake-base-station-11-smartphones",
+          "url": "https://arxiv.org/abs/2611.37545"
+        },
+        {
+          "metric": "fbs_detection",
+          "value": 96,
+          "value_text": "96%, with a false positive rate of 2.96%",
+          "conditions_en": "Machine learning on layer-3 traces in the phone; test conditions beyond “real-world scenarios” not given in the abstract; figures from the revised version of the paper (the first version, January 2024, gave 92%)",
+          "conditions_zh": "在手机侧对第三层信令记录做机器学习；除“真实场景”外，摘要未给出测试条件；数据取自论文修订版（2024 年 1 月的首版为 92%）",
+          "evidence": "testbed",
+          "who": "FBSDetector (Mubasshir et al.)",
+          "date": "2025-01-28",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.04958"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Fake base station",
+          "name_zh": "伪基站",
+          "idea_en": "A radio imitates a legitimate cell and uses the unprotected messages that precede authentication.",
+          "idea_zh": "用无线电设备模仿合法小区，利用鉴权之前未受保护的消息。",
+          "strength_en": "Works with low-cost software radios and open-source stacks.",
+          "strength_zh": "使用低成本软件无线电和开源协议栈即可实现。",
+          "limit_en": "The phone must first be drawn to the fake cell, and newer phones give up after a few failures in many cases.",
+          "limit_zh": "须先把手机吸引到伪小区，且许多新手机在几次失败后就会放弃。",
+          "refs": [
+            {
+              "label": "5Ghoul disclosure, 2023",
+              "entry": null,
+              "url": "https://asset-group.github.io/disclosures/5ghoul/disclosure.html"
+            },
+            {
+              "label": "RRC Ping-Pong, 2026",
+              "entry": "2026-12-01_arxiv-rrc-ping-pong-connection-loop-dos-4g-5g-fake-base-station-11-smartphones",
+              "url": "https://arxiv.org/abs/2611.37545"
+            },
+            {
+              "label": "5G-Shark, 2026",
+              "entry": "2026-09-23_arxiv-5g-shark-subscriber-privacy-auditor",
+              "url": "https://arxiv.org/abs/2609.24656"
+            }
+          ]
+        },
+        {
+          "name_en": "Injection beside a real cell",
+          "name_zh": "在真实小区旁注入消息",
+          "idea_en": "The attacker listens to a real connection, tracks its state and inserts a message at the right moment.",
+          "idea_zh": "攻击者监听真实连接并跟踪其状态，在合适时刻插入消息。",
+          "strength_en": "No fake cell to detect.",
+          "strength_zh": "没有可供检测的伪小区。",
+          "limit_en": "Limited to messages before encryption starts; success falls with distance.",
+          "limit_zh": "只能作用于加密开始之前的消息；成功率随距离下降。",
+          "refs": [
+            {
+              "label": "SNI5GECT, USENIX Security 2025",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/luo-shijie"
+            }
+          ]
+        },
+        {
+          "name_en": "Automated modem testing",
+          "name_zh": "调制解调器自动化测试",
+          "idea_en": "Tools generate faulty or inconsistent messages and watch phones for crashes; recent tools use LLMs to derive rules or plan tests.",
+          "idea_zh": "工具生成异常或自相矛盾的消息并观察手机是否崩溃；近期工具用 LLM 提取规则或规划测试。",
+          "strength_en": "Finds flaws in closed firmware without source code.",
+          "strength_zh": "无需源代码即可发现封闭固件中的缺陷。",
+          "limit_en": "A crash rarely shows its cause, so counts of crashes are not counts of exploitable flaws.",
+          "limit_zh": "崩溃通常无法说明根因，崩溃数不等于可利用缺陷数。",
+          "refs": [
+            {
+              "label": "LLFuzz, USENIX Security 2025",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/hoang"
+            },
+            {
+              "label": "ConSeT, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2604.04283"
+            },
+            {
+              "label": "5uGUE, 2026",
+              "entry": "2026-10-22_arxiv-5ugue-agentic-hil-fuzzing-5g-devices",
+              "url": "https://arxiv.org/abs/2610.29155"
+            }
+          ]
+        },
+        {
+          "name_en": "Stop-gap filtering in the base station",
+          "name_zh": "基站侧临时过滤",
+          "idea_en": "The gNB watches for abnormal patterns or applies small match-and-drop rules until a permanent fix arrives.",
+          "idea_zh": "gNB 监测异常模式，或在永久修复到来前应用小型匹配与丢弃规则。",
+          "strength_en": "Needs no change in phones; Buckler expressed fixes for 20 published attacks with five hooks.",
+          "strength_zh": "无需改动手机；Buckler 用五个挂接点为 20 种已公开攻击写出了临时修复。",
+          "limit_en": "Buckler’s authors found only 43 of 64 surveyed attacks reachable from the RAN; grouping by distance can penalise nearby legitimate users.",
+          "limit_zh": "Buckler 作者调研的 64 种攻击中只有 43 种可在 RAN 侧干预；按距离分组可能误伤附近的合法用户。",
+          "refs": [
+            {
+              "label": "Buckler, 2026",
+              "entry": "2026-09-02_arxiv-buckler-ran-vulnerability-hotfixing",
+              "url": "https://arxiv.org/abs/2608.30615"
+            },
+            {
+              "label": "RRC storm mitigation, 2026",
+              "entry": "2026-08-19_arxiv-rrc-storm-attack-5g-oai-mitigation",
+              "url": "https://arxiv.org/abs/2608.16441"
+            }
+          ]
+        },
+        {
+          "name_en": "Warnings and switches in the phone",
+          "name_zh": "手机侧告警与开关",
+          "idea_en": "The operating system lets users disable 2G and unencrypted links and warns about identifier requests, or software classifies suspicious cells.",
+          "idea_zh": "操作系统允许用户关闭 2G 和未加密连接，并对标识请求发出告警；或由软件识别可疑小区。",
+          "strength_en": "Can protect users whatever network they are on.",
+          "strength_zh": "无论用户处于哪个网络都可能提供保护。",
+          "limit_en": "Android’s alerts need modem support and are off by default.",
+          "limit_zh": "Android 的告警需要调制解调器支持，且默认关闭。",
+          "refs": [
+            {
+              "label": "Google, Android 14 cellular security, 2023",
+              "entry": null,
+              "url": "https://security.googleblog.com/2023/08/android-14-introduces-first-of-its-kind.html"
+            },
+            {
+              "label": "Android Open Source Project, mobile network security",
+              "entry": null,
+              "url": "https://source.android.com/docs/security/features/cellular-security/mobile-network-security"
+            },
+            {
+              "label": "FBSDetector, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2401.04958"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-12-07",
+          "event_en": "5Ghoul discloses flaws in Qualcomm and MediaTek 5G modems that a rogue base station can trigger.",
+          "event_zh": "5Ghoul 披露高通和联发科 5G 调制解调器中可由伪基站触发的缺陷。",
+          "entry": null,
+          "url": "https://asset-group.github.io/disclosures/5ghoul/disclosure.html"
+        },
+        {
+          "date": "2025-08",
+          "event_en": "LLFuzz extends over-the-air testing to the PDCP, RLC and MAC layers.",
+          "event_zh": "LLFuzz 将空口测试扩展到 PDCP、RLC 和 MAC 层。",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/hoang"
+        },
+        {
+          "date": "2025-08",
+          "event_en": "SNI5GECT shows message injection next to a real 5G cell without a fake base station.",
+          "event_zh": "SNI5GECT 展示在真实 5G 小区旁注入消息，无需伪基站。",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/luo-shijie"
+        },
+        {
+          "date": "2026-08-17",
+          "event_en": "An RRC signalling storm is reproduced over the air on open-source 5G software, with a defence in the gNB.",
+          "event_zh": "在开源 5G 软件上通过空口复现 RRC 信令风暴，并给出 gNB 侧防护。",
+          "entry": "2026-08-19_arxiv-rrc-storm-attack-5g-oai-mitigation",
+          "url": "https://arxiv.org/abs/2608.16441"
+        },
+        {
+          "date": "2026-10-21",
+          "event_en": "An LLM agent plans modem tests on five phones; MediaTek confirms two high-severity flaws.",
+          "event_zh": "LLM 智能体在五部手机上规划调制解调器测试；联发科确认两个高危缺陷。",
+          "entry": "2026-10-22_arxiv-5ugue-agentic-hil-fuzzing-5g-devices",
+          "url": "https://arxiv.org/abs/2610.29155"
+        },
+        {
+          "date": "2026-11-27",
+          "event_en": "Connection loops are tested on 11 phones in 4G and 5G standalone; effects differ by chipset.",
+          "event_zh": "在 11 款手机上测试 4G 与 5G 独立组网的连接循环；效果因芯片而异。",
+          "entry": "2026-12-01_arxiv-rrc-ping-pong-connection-loop-dos-4g-5g-fake-base-station-11-smartphones",
+          "url": "https://arxiv.org/abs/2611.37545"
+        }
+      ],
+      "shipping_en": "Android 12 added a switch to turn off 2G and Android 14 an option to refuse unencrypted links. Android’s notifications for unencrypted networks and identifier requests require modem support for version 3.0 of its radio interface, and the setting is off by default. The attack and mitigation code for the RRC storm is open source.",
+      "shipping_zh": "Android 12 增加了关闭 2G 的开关，Android 14 增加了拒绝未加密连接的选项。Android 对未加密网络和标识请求的通知要求调制解调器支持 3.0 版无线接口，且该设置默认关闭。RRC 风暴的攻击与防护代码均已开源。",
+      "shipping_refs": [
+        {
+          "label": "Google, Android 14 cellular security, 2023",
+          "entry": null,
+          "url": "https://security.googleblog.com/2023/08/android-14-introduces-first-of-its-kind.html"
+        },
+        {
+          "label": "Android Open Source Project, mobile network security",
+          "entry": null,
+          "url": "https://source.android.com/docs/security/features/cellular-security/mobile-network-security"
+        },
+        {
+          "label": "RRC storm code and paper, 2026",
+          "entry": "2026-08-19_arxiv-rrc-storm-attack-5g-oai-mitigation",
+          "url": "https://arxiv.org/abs/2608.16441"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The connection-loop attack was tested only in shielded enclosures; no result shows how stable it is with real fading and competing cells.",
+          "zh": "连接循环攻击只在屏蔽环境中测试；尚无结果说明在真实衰落和其他小区竞争下是否稳定。"
+        },
+        {
+          "en": "The 5uGUE authors could not determine root causes in closed firmware, so how many crashes can be exploited further is unknown.",
+          "zh": "5uGUE 作者无法在封闭固件中确定根因，因此有多少崩溃可被进一步利用尚不清楚。"
+        },
+        {
+          "en": "The gNB storm defence was shown against one attacker; several attackers at different distances were not reported.",
+          "zh": "gNB 侧风暴防护只针对单个攻击者验证；未报告多个攻击者处于不同距离的情况。"
+        }
+      ]
+    },
+    {
+      "id": "subscriber-tracking",
+      "question_en": "How well does 5G stop outsiders from identifying and following a subscriber?",
+      "question_zh": "5G 能在多大程度上阻止外部人员识别和跟踪用户？",
+      "summary_en": "5G standalone can encrypt the permanent identity (SUPI) into a concealed one (SUCI), and a 2024 study observed this in a real European network. Protection is uneven: in a 2026 audit all seven tested devices exposed the permanent identity on non-standalone 5G, and some operators changed temporary identities in small, predictable steps. A known person can still be probed for, scheduling information can be read passively, and interconnect signalling (SS7 and Diameter) is still used for location tracking.",
+      "summary_zh": "5G 独立组网可以把永久标识（SUPI）加密为隐藏标识（SUCI），2024 年的一项研究在欧洲真实网络中观察到了这一功能。但保护并不均衡：2026 年的一次审计中，七台受测设备在 5G 非独立组网下全部暴露了永久标识，部分运营商的临时标识以很小且可预测的步长变化。攻击者仍可探测某个已知用户是否在场，调度信息可被被动读取，网间信令（SS7 与 Diameter）也仍被用于位置跟踪。",
+      "metrics": [
+        {
+          "id": "identity_exposed",
+          "label_en": "Devices exposing the permanent identity",
+          "label_zh": "暴露永久标识的设备占比",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "temp_id_step",
+          "label_en": "Typical step between temporary identities, share of range",
+          "label_zh": "临时标识变化步长占取值范围的比例",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "probe_rate",
+          "label_en": "Known identities tested per second",
+          "label_zh": "每秒可探测的已知标识数",
+          "unit": "identities/s",
+          "better": "neutral"
+        },
+        {
+          "id": "location_error",
+          "label_en": "Passive location error",
+          "label_zh": "被动定位误差",
+          "unit": "m",
+          "better": "neutral"
+        },
+        {
+          "id": "traffic_recovered",
+          "label_en": "Lower-layer traffic recovered by a passive receiver",
+          "label_zh": "被动接收机恢复的底层流量占比",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "scheduling_messages",
+          "label_en": "Scheduling messages decoded in 10 s",
+          "label_zh": "10 秒内解出的调度消息数",
+          "unit": "messages",
+          "better": "neutral"
+        },
+        {
+          "id": "reidentification",
+          "label_en": "Returning users re-identified",
+          "label_zh": "回访用户被重新识别的比例",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "identity_exposed",
+          "value": 100,
+          "value_text": "all seven devices (100%, derived)",
+          "conditions_en": "5G non-standalone service of commercial operators, forced re-registration through a rogue cell, seven commercial devices",
+          "conditions_zh": "商用运营商的 5G 非独立组网，经伪小区强制重新注册，七台商用设备",
+          "evidence": "testbed",
+          "who": "5G-Shark (Lasierra et al.)",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-5g-shark-subscriber-privacy-auditor",
+          "url": "https://arxiv.org/abs/2609.24656"
+        },
+        {
+          "metric": "temp_id_step",
+          "value": 0.11,
+          "value_text": "at most 0.11% of the effective range",
+          "conditions_en": "Operator A (both modes) and operator B non-standalone; part of 3,742 temporary identities observed at three operators",
+          "conditions_zh": "运营商 A（两种组网）与运营商 B 非独立组网；三家运营商共观察 3,742 个临时标识",
+          "evidence": "field",
+          "who": "5G-Shark (Lasierra et al.)",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-5g-shark-subscriber-privacy-auditor",
+          "url": "https://arxiv.org/abs/2609.24656"
+        },
+        {
+          "metric": "temp_id_step",
+          "value": 2.74,
+          "value_text": "2.74% of the effective range",
+          "conditions_en": "Operator B, 5G standalone, same data collection",
+          "conditions_zh": "运营商 B，5G 独立组网，同一批数据",
+          "evidence": "field",
+          "who": "5G-Shark (Lasierra et al.)",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-5g-shark-subscriber-privacy-auditor",
+          "url": "https://arxiv.org/abs/2609.24656"
+        },
+        {
+          "metric": "temp_id_step",
+          "value": 29,
+          "value_text": "roughly 29% expected if identities were re-drawn uniformly",
+          "conditions_en": "Calculated reference, not a measured network",
+          "conditions_zh": "计算得到的参考值，并非实测网络",
+          "evidence": "simulated",
+          "who": "Uniform re-randomisation reference, by the 5G-Shark authors",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-5g-shark-subscriber-privacy-auditor",
+          "url": "https://arxiv.org/abs/2609.24656",
+          "baseline": true
+        },
+        {
+          "metric": "probe_rate",
+          "value": 8.3,
+          "value_text": "8.3 per second (500 identities in 60 s)",
+          "conditions_en": "Own 5G standalone lab network without throttling, Quectel RM500Q module",
+          "conditions_zh": "自建 5G 独立组网实验网络，无限速，移远 RM500Q 模组",
+          "evidence": "testbed",
+          "who": "SUCI-Catcher (Chlosta et al.)",
+          "date": "2021-06-28",
+          "entry": null,
+          "url": "https://montsecure.com/files/5g_suci_catcher.pdf"
+        },
+        {
+          "metric": "probe_rate",
+          "value": 1.1,
+          "value_text": "1.1 per second; 0.5 per second in the other two networks",
+          "conditions_en": "Rate limit derived by the authors from the authentication throttling they measured over four minutes in three commercial 4G networks (5G concealment was not yet deployed); the attack itself was not run there",
+          "conditions_zh": "作者根据在三家商用 4G 网络中四分钟内实测的鉴权限速推算（当时 5G 标识隐藏尚未部署）；未在这些网络中实施攻击",
+          "evidence": "field",
+          "who": "SUCI-Catcher (Chlosta et al.)",
+          "date": "2021-06-28",
+          "entry": null,
+          "url": "https://montsecure.com/files/5g_suci_catcher.pdf"
+        },
+        {
+          "metric": "location_error",
+          "value": 6,
+          "value_text": "less than 6 m in 90% of cases",
+          "conditions_en": "LTE, line of sight, passive uplink and downlink receiver",
+          "conditions_zh": "LTE，视距，被动上下行接收机",
+          "evidence": "testbed",
+          "who": "LTrack (Kotuliak et al.)",
+          "date": "2021-06-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.05007"
+        },
+        {
+          "metric": "traffic_recovered",
+          "value": 84,
+          "value_text": "84–98% of downlink and uplink traffic (lower end plotted)",
+          "conditions_en": "srsRAN gNB, 40 MHz channel in band n41, single-antenna mode, three phones, receiver up to about 18 m away; payload encryption is not broken",
+          "conditions_zh": "srsRAN gNB，n41 频段 40 MHz，单天线模式，三部手机，接收机最远约 18 m；未破解载荷加密",
+          "evidence": "testbed",
+          "who": "NRSnooper (Hoang et al.)",
+          "date": "2026-11-22",
+          "entry": "2026-11-25_arxiv-nrsnooper-real-time-bidirectional-traffic-decoding-commercial-5g-nr",
+          "url": "https://arxiv.org/abs/2611.29439"
+        },
+        {
+          "metric": "scheduling_messages",
+          "value": 12556,
+          "value_text": "12,556 in a 10-second capture",
+          "conditions_en": "Commercial 5G standalone network U, band n41, passive receiver",
+          "conditions_zh": "商用 5G 独立组网 U，n41 频段，被动接收机",
+          "evidence": "field",
+          "who": "NRSnooper (Hoang et al.)",
+          "date": "2026-11-22",
+          "entry": "2026-11-25_arxiv-nrsnooper-real-time-bidirectional-traffic-decoding-commercial-5g-nr",
+          "url": "https://arxiv.org/abs/2611.29439"
+        },
+        {
+          "metric": "scheduling_messages",
+          "value": 5108,
+          "value_text": "5,108 in the same capture",
+          "conditions_en": "Same recorded signal, network U",
+          "conditions_zh": "同一段录制信号，网络 U",
+          "evidence": "field",
+          "who": "5GDescrambler, re-run by the NRSnooper authors",
+          "date": "2026-11-22",
+          "entry": "2026-11-25_arxiv-nrsnooper-real-time-bidirectional-traffic-decoding-commercial-5g-nr",
+          "url": "https://arxiv.org/abs/2611.29439",
+          "baseline": true
+        },
+        {
+          "metric": "reidentification",
+          "value": 49.3,
+          "value_text": "49.3%, which the authors equate with guessing",
+          "conditions_en": "Software SIM in a trusted execution environment with rotating device profiles, plus TLS obfuscation; 600-client data set, 140 returning; simulated radio",
+          "conditions_zh": "可信执行环境中的软件 SIM，设备配置轮换，并加 TLS 混淆；600 个客户端的数据集，其中 140 个回访；无线链路为模拟",
+          "evidence": "emulated",
+          "who": "Di5Guise (Ebadi et al.)",
+          "date": "2026-06-15",
+          "entry": "2026-06-17_arxiv-di5guise-vsim-5g-privacy",
+          "url": "https://arxiv.org/abs/2606.16943"
+        },
+        {
+          "metric": "reidentification",
+          "value": 91.4,
+          "value_text": "91.4%",
+          "conditions_en": "Conventional eSIM with TLS obfuscation, same data set",
+          "conditions_zh": "传统 eSIM 加 TLS 混淆，同一数据集",
+          "evidence": "emulated",
+          "who": "eSIM reference, measured by the Di5Guise authors",
+          "date": "2026-06-15",
+          "entry": "2026-06-17_arxiv-di5guise-vsim-5g-privacy",
+          "url": "https://arxiv.org/abs/2606.16943",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Concealed permanent identity (SUCI)",
+          "name_zh": "隐藏永久标识（SUCI）",
+          "idea_en": "The SIM or phone encrypts the permanent identity with the home operator’s public key, freshly each time.",
+          "idea_zh": "SIM 卡或手机每次用归属运营商公钥重新加密永久标识。",
+          "strength_en": "Stops simple identity collection when it is enabled on 5G standalone.",
+          "strength_zh": "在 5G 独立组网中启用后，可阻止简单的标识收集。",
+          "limit_en": "Optional for operators, absent in non-standalone 5G, and it does not hide whether a known person is present.",
+          "limit_zh": "对运营商而言是可选功能，非独立组网中不具备，也无法隐藏某个已知用户是否在场。",
+          "refs": [
+            {
+              "label": "Eleftherakis et al., 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2409.17700"
+            },
+            {
+              "label": "SUCI-Catchers, WiSec 2021",
+              "entry": null,
+              "url": "https://montsecure.com/files/5g_suci_catcher.pdf"
+            },
+            {
+              "label": "5G-Shark, 2026",
+              "entry": "2026-09-23_arxiv-5g-shark-subscriber-privacy-auditor",
+              "url": "https://arxiv.org/abs/2609.24656"
+            }
+          ]
+        },
+        {
+          "name_en": "Passive reading of scheduling information",
+          "name_zh": "被动读取调度信息",
+          "idea_en": "A receiver recovers the control messages that tell each phone when to transmit, without sending anything.",
+          "idea_zh": "接收机在不发射的情况下恢复指示各手机收发时机的控制消息。",
+          "strength_en": "Leaves no radio trace; recent tools work on commercial cells.",
+          "strength_zh": "不留下无线痕迹；近期工具可用于商用小区。",
+          "limit_en": "Payload stays encrypted, and turning the data into tracking of a person needs a further step the 5G tools did not demonstrate.",
+          "limit_zh": "载荷仍然加密；要把数据变成对个人的跟踪还需额外步骤，这些 5G 工具并未演示。",
+          "refs": [
+            {
+              "label": "5GDescrambler, 2026",
+              "entry": "2026-09-09_arxiv-5gdescrambler-dci-side-channel-tracking",
+              "url": "https://arxiv.org/abs/2609.07367"
+            },
+            {
+              "label": "NRSnooper, 2026",
+              "entry": "2026-11-25_arxiv-nrsnooper-real-time-bidirectional-traffic-decoding-commercial-5g-nr",
+              "url": "https://arxiv.org/abs/2611.29439"
+            },
+            {
+              "label": "LTrack, 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2106.05007"
+            }
+          ]
+        },
+        {
+          "name_en": "Interconnect signalling abuse",
+          "name_zh": "滥用网间信令",
+          "idea_en": "An actor with access to SS7 or Diameter sends location queries that look like roaming traffic.",
+          "idea_zh": "拥有 SS7 或 Diameter 接入权的人员发送看似漫游业务的位置查询。",
+          "strength_en": "Works at a distance, with no equipment near the target.",
+          "strength_zh": "可远程实施，目标附近无需任何设备。",
+          "limit_en": "Signalling firewalls can block it; the data read here come from blocked messages, so the success rate is unknown.",
+          "limit_zh": "信令防火墙可以拦截；本页所读数据来自被拦截的消息，因此成功率未知。",
+          "refs": [
+            {
+              "label": "Citizen Lab, 2026",
+              "entry": "2026-12-30_citizenlab-ss7-diameter-sim-surveillance-40c3",
+              "url": "https://citizenlab.ca/research/uncovering-global-telecom-exploitation-by-covert-surveillance-actors/"
+            }
+          ]
+        },
+        {
+          "name_en": "Unlinkable device and SIM identities",
+          "name_zh": "不可关联的设备与 SIM 标识",
+          "idea_en": "Rotating device profiles or zero-knowledge proofs hide the fixed eSIM identifier from operators and provisioning servers.",
+          "idea_zh": "通过轮换设备配置或零知识证明，对运营商和下发服务器隐藏固定的 eSIM 标识。",
+          "strength_en": "Addresses a link that SUCI does not cover.",
+          "strength_zh": "解决了 SUCI 未覆盖的关联问题。",
+          "limit_en": "Prototype cost: ZK-eSIM took 98.2 s end to end against 53.7 s for the conventional flow.",
+          "limit_zh": "原型有代价：ZK-eSIM 端到端耗时 98.2 s，传统流程为 53.7 s。",
+          "refs": [
+            {
+              "label": "Di5Guise, 2026",
+              "entry": "2026-06-17_arxiv-di5guise-vsim-5g-privacy",
+              "url": "https://arxiv.org/abs/2606.16943"
+            },
+            {
+              "label": "ZK-eSIM, 2026",
+              "entry": "2026-09-15_arxiv-zk-esim-provisioning-privacy",
+              "url": "https://arxiv.org/abs/2609.07654"
+            }
+          ]
+        },
+        {
+          "name_en": "Altered channel reports",
+          "name_zh": "改动信道上报",
+          "idea_en": "The phone slightly changes its channel report so that a network-side model cannot locate it from that report.",
+          "idea_zh": "手机对信道上报做微小改动，使网络侧模型无法据此定位。",
+          "strength_en": "Keeps the throughput loss within a chosen budget.",
+          "strength_zh": "可把吞吐损失控制在设定范围内。",
+          "limit_en": "Shown only in simulation, and only against location from channel reports.",
+          "limit_zh": "仅有仿真结果，且只针对基于信道上报的定位。",
+          "refs": [
+            {
+              "label": "HideOut, 2026",
+              "entry": "2026-11-04_arxiv-hideout-csi-location-privacy-rate-constrained-perturbation",
+              "url": "https://arxiv.org/abs/2611.00088"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-06-09",
+          "event_en": "LTrack demonstrates passive location of LTE phones and links it to the permanent identity.",
+          "event_zh": "LTrack 演示对 LTE 手机的被动定位，并将其与永久标识关联。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.05007"
+        },
+        {
+          "date": "2021-06-28",
+          "event_en": "SUCI-Catcher shows that a known subscriber can still be probed for in 5G standalone.",
+          "event_zh": "SUCI-Catcher 表明在 5G 独立组网中仍可探测某个已知用户是否在场。",
+          "entry": null,
+          "url": "https://montsecure.com/files/5g_suci_catcher.pdf"
+        },
+        {
+          "date": "2024-09-26",
+          "event_en": "A European study observes identity concealment in a real 5G standalone network.",
+          "event_zh": "一项欧洲研究在真实 5G 独立组网中观察到标识隐藏功能。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2409.17700"
+        },
+        {
+          "date": "2026-04-23",
+          "event_en": "Citizen Lab reports two tracking campaigns over SS7, Diameter and SIM-targeted SMS, with more than 15,700 attempts by one cluster since October 2022.",
+          "event_zh": "Citizen Lab 报告两起利用 SS7、Diameter 和针对 SIM 卡短信的跟踪活动，其中一个团伙自 2022 年 10 月以来尝试超过 15,700 次。",
+          "entry": "2026-12-30_citizenlab-ss7-diameter-sim-surveillance-40c3",
+          "url": "https://citizenlab.ca/research/uncovering-global-telecom-exploitation-by-covert-surveillance-actors/"
+        },
+        {
+          "date": "2026-09-07",
+          "event_en": "5GDescrambler recovers 5G scheduling messages by algebra instead of brute force.",
+          "event_zh": "5GDescrambler 以代数方法而非穷举恢复 5G 调度消息。",
+          "entry": "2026-09-09_arxiv-5gdescrambler-dci-side-channel-tracking",
+          "url": "https://arxiv.org/abs/2609.07367"
+        },
+        {
+          "date": "2026-09-21",
+          "event_en": "5G-Shark audits three operators and separates design limits from operator choices.",
+          "event_zh": "5G-Shark 审计三家运营商，并区分协议设计限制与运营商实现问题。",
+          "entry": "2026-09-23_arxiv-5g-shark-subscriber-privacy-auditor",
+          "url": "https://arxiv.org/abs/2609.24656"
+        },
+        {
+          "date": "2026-11-22",
+          "event_en": "NRSnooper decodes both directions on two commercial 5G standalone networks, including phones already connected.",
+          "event_zh": "NRSnooper 在两个商用 5G 独立组网上解码双向数据，包括已处于连接状态的手机。",
+          "entry": "2026-11-25_arxiv-nrsnooper-real-time-bidirectional-traffic-decoding-commercial-5g-nr",
+          "url": "https://arxiv.org/abs/2611.29439"
+        }
+      ],
+      "shipping_en": "Identity concealment runs in at least some commercial 5G standalone networks in Europe, according to a 2024 study; a 2023 study in Spain found security features still being rolled out. Android can notify the user when a network requests the device or subscriber identity, on supported modems. The 5G-Shark and NRSnooper authors describe their tools as open source. No product with unlinkable eSIM identities was found.",
+      "shipping_zh": "据 2024 年的研究，欧洲至少部分商用 5G 独立组网已启用标识隐藏；2023 年在西班牙的研究发现安全功能仍在部署中。在支持的调制解调器上，Android 可在网络索取设备或用户标识时通知用户。5G-Shark 与 NRSnooper 的作者称其工具为开源。未发现采用不可关联 eSIM 标识的产品。",
+      "shipping_refs": [
+        {
+          "label": "Eleftherakis et al., 2024",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2409.17700"
+        },
+        {
+          "label": "Lasierra et al., 2023",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2305.08635"
+        },
+        {
+          "label": "Android Open Source Project, mobile network security",
+          "entry": null,
+          "url": "https://source.android.com/docs/security/features/cellular-security/mobile-network-security"
+        },
+        {
+          "label": "5G-Shark, 2026",
+          "entry": "2026-09-23_arxiv-5g-shark-subscriber-privacy-auditor",
+          "url": "https://arxiv.org/abs/2609.24656"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source read counts how many operators worldwide enable identity concealment.",
+          "zh": "所读资料均未统计全球有多少运营商启用了标识隐藏。"
+        },
+        {
+          "en": "Neither 5G scheduling decoder demonstrates following one person across cells or sessions.",
+          "zh": "两款 5G 调度解码工具均未演示跨小区或跨会话跟踪同一个人。"
+        },
+        {
+          "en": "The interconnect data come from blocked queries; how many location queries succeed is not known.",
+          "zh": "网间信令数据来自被拦截的查询；成功的位置查询有多少尚不清楚。"
+        },
+        {
+          "en": "The SUCI probing attack was run on a lab network; its speed on operators that changed their throttling since 2021 has not been reported.",
+          "zh": "SUCI 探测攻击在实验网络中进行；2021 年之后运营商限速若有变化，其速度未见报告。"
+        }
+      ]
+    },
+    {
+      "id": "core-network-attacks",
+      "question_en": "How exposed is the 4G/5G core to a malicious phone, base station or signalling peer, and what contains the damage?",
+      "question_zh": "面对恶意手机、基站或信令对端，4G/5G 核心网的暴露程度如何？哪些措施能限制损害？",
+      "summary_en": "Every group that tested core software read here found crashes or logic flaws, in open-source cores and also in commercial ones. Counts range from 13 to 119 per study but depend on targets, interfaces and what counts as a flaw. A second problem is tunnelling: a phone can wrap a GTP-U packet inside its own traffic and reach internal interfaces if the user plane function forwards it. Lab defences drop such packets in the kernel or separate slices physically; they were tested on emulated networks only.",
+      "summary_zh": "本页所读的核心网软件测试均发现崩溃或逻辑缺陷，既有开源核心网，也有商用核心网。各研究的数量从 13 到 119 不等，但取决于测试对象、接口和缺陷口径。另一问题是隧道嵌套：如果用户面功能予以转发，手机可以在自身流量中再封装 GTP-U 报文，从而到达内部接口。实验室防护方法在内核中丢弃此类报文，或对切片做物理隔离，但都只在仿真网络上测试过。",
+      "metrics": [
+        {
+          "id": "flaws_found",
+          "label_en": "Previously unknown flaws reported in the study",
+          "label_zh": "研究报告的此前未知缺陷数",
+          "unit": "flaws",
+          "better": "neutral"
+        },
+        {
+          "id": "time_to_crash",
+          "label_en": "Time to crash the function",
+          "label_zh": "使网元崩溃所需时间",
+          "unit": "s",
+          "better": "neutral"
+        },
+        {
+          "id": "victim_loss",
+          "label_en": "Packet loss in the victim slice under flooding",
+          "label_zh": "洪泛攻击下受害切片的丢包率",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "revoke_delay",
+          "label_en": "Delay to remove the offending user",
+          "label_zh": "移除攻击用户的时延",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "flaws_found",
+          "value": 119,
+          "value_text": "119 vulnerabilities",
+          "conditions_en": "Seven LTE and three 5G core implementations, open source and proprietary, fuzzed on the interfaces facing base stations",
+          "conditions_zh": "七种 LTE 与三种 5G 核心网实现，含开源与专有软件，对面向基站的接口做模糊测试",
+          "evidence": "testbed",
+          "who": "RANsacked (Bennett et al.)",
+          "date": "2024-10",
+          "entry": null,
+          "url": "https://cise.ufl.edu/~butler/pubs/ccs24-bennett-ransacked.pdf"
+        },
+        {
+          "metric": "flaws_found",
+          "value": 95,
+          "value_text": "95 (17 in open-source, 78 in commercial implementations)",
+          "conditions_en": "Diameter S6a and Cx interfaces, two open-source and two anonymised commercial implementations, isolated lab; assumes a reachable interface without TLS",
+          "conditions_zh": "Diameter S6a 与 Cx 接口，两种开源和两种匿名商用实现，隔离实验环境；假设接口可达且未启用 TLS",
+          "evidence": "testbed",
+          "who": "LENS (Yi et al.)",
+          "date": "2026-10-16",
+          "entry": "2026-10-20_arxiv-lens-llm-diameter-field-exploitability-s6a-cx",
+          "url": "https://arxiv.org/abs/2610.22943"
+        },
+        {
+          "metric": "flaws_found",
+          "value": 45,
+          "value_text": "45 (22 crashes, 9 decoder bugs, 14 protocol violations); 42 confirmed by developers",
+          "conditions_en": "Access and mobility function of five open-source 5G cores, messages from a compromised base station",
+          "conditions_zh": "五种开源 5G 核心网的接入与移动性管理功能，消息来自被攻陷的基站",
+          "evidence": "testbed",
+          "who": "TESSERACT (Alam and Chowdhury)",
+          "date": "2026-12-28",
+          "entry": "2026-12-30_arxiv-tesseract-ngap-5g-core-fuzzing",
+          "url": "https://arxiv.org/abs/2612.45682"
+        },
+        {
+          "metric": "flaws_found",
+          "value": 20,
+          "value_text": "20 new, plus 34 known issues reproduced",
+          "conditions_en": "Two open-source and two commercial LTE/5G cores; crashes caused by message timing, not content",
+          "conditions_zh": "两种开源与两种商用 LTE/5G 核心网；崩溃由消息时序而非内容引起",
+          "evidence": "testbed",
+          "who": "Kairos",
+          "date": "2026-05-29",
+          "entry": "2026-06-01_arxiv-kairos-timing-induced-failures-5g-core",
+          "url": "https://arxiv.org/abs/2605.30985"
+        },
+        {
+          "metric": "flaws_found",
+          "value": 13,
+          "value_text": "13 crashing vulnerabilities, plus 7 categories of deviation from the specification",
+          "conditions_en": "Three open-source and one commercial 5G core, messages from a phone",
+          "conditions_zh": "三种开源与一种商用 5G 核心网，消息来自手机侧",
+          "evidence": "testbed",
+          "who": "CoreCrisis (Dong et al.)",
+          "date": "2025-08",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/dong-yilu"
+        },
+        {
+          "metric": "time_to_crash",
+          "value": 6.2,
+          "value_text": "6.2 s until the process ran out of memory",
+          "conditions_en": "free5GC access and mobility function capped at 256 MB, 48 parallel senders posing as a base station, no IPsec on the N2 interface; software senders, no radio",
+          "conditions_zh": "free5GC 接入与移动性管理功能，内存上限 256 MB，48 个并发发送方冒充基站，N2 接口未启用 IPsec；发送方为软件，无无线链路",
+          "evidence": "emulated",
+          "who": "Drishti (Ramachandran et al.)",
+          "date": "2026-08-31",
+          "entry": "2026-09-08_arxiv-drishti-5g-core-vulnerability-auditing",
+          "url": "https://arxiv.org/abs/2608.30112"
+        },
+        {
+          "metric": "victim_loss",
+          "value": 29.9,
+          "value_text": "about 29.9% (29.7% in the second URLLC slice)",
+          "conditions_en": "Fully shared user plane, 10,000 packets per second flood from another slice, Free5GC and UERANSIM in virtual machines",
+          "conditions_zh": "用户面完全共享，另一切片以每秒 10,000 包洪泛，虚拟机中的 Free5GC 与 UERANSIM",
+          "evidence": "emulated",
+          "who": "Shared-infrastructure reference, by AbdulGhaffar and Matrawy",
+          "date": "2026-11-18",
+          "entry": "2026-11-23_arxiv-slice-isolation-as-a-service-cross-slice-gtp-in-gtp-defense",
+          "url": "https://arxiv.org/abs/2611.23826",
+          "baseline": true
+        },
+        {
+          "metric": "victim_loss",
+          "value": 29.8,
+          "value_text": "about 29.8% (30.6% in the second URLLC slice)",
+          "conditions_en": "Same flood; separate user plane containers for the URLLC slices on a shared host",
+          "conditions_zh": "同一洪泛；URLLC 切片使用独立用户面容器，但共用主机",
+          "evidence": "emulated",
+          "who": "Slice Isolation-as-a-Service (AbdulGhaffar and Matrawy)",
+          "date": "2026-11-18",
+          "entry": "2026-11-23_arxiv-slice-isolation-as-a-service-cross-slice-gtp-in-gtp-defense",
+          "url": "https://arxiv.org/abs/2611.23826"
+        },
+        {
+          "metric": "victim_loss",
+          "value": 0,
+          "value_text": "0%",
+          "conditions_en": "Same flood; separate containers and separate physical hosts for the URLLC slices",
+          "conditions_zh": "同一洪泛；URLLC 切片的容器与物理主机均独立",
+          "evidence": "emulated",
+          "who": "Slice Isolation-as-a-Service (AbdulGhaffar and Matrawy)",
+          "date": "2026-11-18",
+          "entry": "2026-11-23_arxiv-slice-isolation-as-a-service-cross-slice-gtp-in-gtp-defense",
+          "url": "https://arxiv.org/abs/2611.23826"
+        },
+        {
+          "metric": "revoke_delay",
+          "value": 132.6,
+          "value_text": "132.6 ms on average; the packets themselves are dropped in under 0.4 µs each",
+          "conditions_en": "Nested GTP-U flood, kernel filter on the user plane function plus automatic session release, Free5GC and UERANSIM in virtual machines",
+          "conditions_zh": "嵌套 GTP-U 洪泛；用户面功能上的内核过滤加自动释放会话，虚拟机中的 Free5GC 与 UERANSIM",
+          "evidence": "emulated",
+          "who": "AbdulGhaffar and Matrawy",
+          "date": "2026-11-22",
+          "entry": "2026-11-25_arxiv-closed-loop-ebpf-xdp-defense-nested-gtp-u-attacks-5g",
+          "url": "https://arxiv.org/abs/2611.29756"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Fuzzing the core from outside",
+          "name_zh": "从外部对核心网做模糊测试",
+          "idea_en": "Tools send malformed, inconsistent or badly timed messages as a phone or base station and watch for crashes and rule violations.",
+          "idea_zh": "工具以手机或基站身份发送畸形、矛盾或时序异常的消息，观察崩溃和违规行为。",
+          "strength_en": "Can be used on commercial cores without source code.",
+          "strength_zh": "无需源代码即可用于商用核心网。",
+          "limit_en": "Results depend on seeds and covered procedures; commercial targets are often anonymised (as in LENS), so others cannot check them.",
+          "limit_zh": "结果取决于种子和所覆盖的流程；商用对象往往匿名（如 LENS），外界无法核对。",
+          "refs": [
+            {
+              "label": "RANsacked, CCS 2024",
+              "entry": null,
+              "url": "https://cise.ufl.edu/~butler/pubs/ccs24-bennett-ransacked.pdf"
+            },
+            {
+              "label": "CoreCrisis, USENIX Security 2025",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/dong-yilu"
+            },
+            {
+              "label": "Kairos, 2026",
+              "entry": "2026-06-01_arxiv-kairos-timing-induced-failures-5g-core",
+              "url": "https://arxiv.org/abs/2605.30985"
+            },
+            {
+              "label": "TESSERACT, 2026",
+              "entry": "2026-12-30_arxiv-tesseract-ngap-5g-core-fuzzing",
+              "url": "https://arxiv.org/abs/2612.45682"
+            }
+          ]
+        },
+        {
+          "name_en": "AI-assisted reading of code and specifications",
+          "name_zh": "AI 辅助阅读代码与规范",
+          "idea_en": "An LLM proposes suspicious code or protocol fields; people or test benches confirm them.",
+          "idea_zh": "由 LLM 提出可疑代码或协议字段，再由人员或测试平台确认。",
+          "strength_en": "Also finds weaknesses in specifications and in earlier fixes.",
+          "strength_zh": "还能发现规范本身和既有修复中的弱点。",
+          "limit_en": "Confirming a candidate remains the expensive step.",
+          "limit_zh": "确认候选缺陷仍是成本最高的一步。",
+          "refs": [
+            {
+              "label": "Drishti, 2026",
+              "entry": "2026-09-08_arxiv-drishti-5g-core-vulnerability-auditing",
+              "url": "https://arxiv.org/abs/2608.30112"
+            },
+            {
+              "label": "LENS, 2026",
+              "entry": "2026-10-20_arxiv-lens-llm-diameter-field-exploitability-s6a-cx",
+              "url": "https://arxiv.org/abs/2610.22943"
+            }
+          ]
+        },
+        {
+          "name_en": "Filtering nested tunnels",
+          "name_zh": "过滤嵌套隧道",
+          "idea_en": "The user plane function, or a kernel program in front of it, drops user packets that contain another GTP-U packet.",
+          "idea_zh": "用户面功能或其前置内核程序丢弃内含另一层 GTP-U 的用户报文。",
+          "strength_en": "Stops the traffic before it reaches internal interfaces.",
+          "strength_zh": "在流量到达内部接口之前即予阻断。",
+          "limit_en": "The tested filter handles only cleartext, unfragmented IPv4 and relies on trustworthy source addresses.",
+          "limit_zh": "所测过滤器只处理明文、未分片的 IPv4，并依赖可信的源地址。",
+          "refs": [
+            {
+              "label": "Shaik and Jaschek, Black Hat USA 2025",
+              "entry": null,
+              "url": "https://i.blackhat.com/BH-USA-25/Presentations/BHUSA_2025_The5GTitanic_AltafShaik.pdf"
+            },
+            {
+              "label": "Trend Micro, 2023",
+              "entry": null,
+              "url": "https://www.trendmicro.com/en_us/research/23/i/attacks-on-5g-infrastructure-from-users-devices.html"
+            },
+            {
+              "label": "eBPF closed loop, 2026",
+              "entry": "2026-11-25_arxiv-closed-loop-ebpf-xdp-defense-nested-gtp-u-attacks-5g",
+              "url": "https://arxiv.org/abs/2611.29756"
+            },
+            {
+              "label": "GTP-Guard design, 2026",
+              "entry": "2026-10-12_arxiv-gtp-guard-xdp-5g-core-admission-control",
+              "url": "https://arxiv.org/abs/2610.02296"
+            }
+          ]
+        },
+        {
+          "name_en": "Physical slice separation",
+          "name_zh": "切片物理隔离",
+          "idea_en": "Sensitive slices get their own user plane instances on their own hosts.",
+          "idea_zh": "敏感切片在独立主机上运行独立的用户面实例。",
+          "strength_en": "In the lab test it stopped both reflection and flooding.",
+          "strength_zh": "在实验测试中同时阻止了反射和洪泛攻击。",
+          "limit_en": "About 50% more CPU at 10 slices; separate containers on a shared host did not help.",
+          "limit_zh": "10 个切片时 CPU 需求增加约 50%；仅在共用主机上隔离容器没有效果。",
+          "refs": [
+            {
+              "label": "Slice Isolation-as-a-Service, 2026",
+              "entry": "2026-11-23_arxiv-slice-isolation-as-a-service-cross-slice-gtp-in-gtp-defense",
+              "url": "https://arxiv.org/abs/2611.23826"
+            }
+          ]
+        },
+        {
+          "name_en": "Traffic anomaly detection",
+          "name_zh": "流量异常检测",
+          "idea_en": "Classifiers watch signalling or user flows and flag attacks, in some systems tied to the subscriber.",
+          "idea_zh": "分类器监测信令或用户流并标记攻击，部分系统可关联到具体用户。",
+          "strength_en": "A tree model reached 0.99 on a public 5G data set with the lowest CPU time of the three detectors compared.",
+          "strength_zh": "在公开 5G 数据集上，树模型各项指标达 0.99，且在所比较的三种检测器中 CPU 耗时最少。",
+          "limit_en": "Results come from lab data; a graph model for signalling was slower than its own test traffic.",
+          "limit_zh": "结果来自实验数据；一种用于信令的图模型处理速度低于其测试流量。",
+          "refs": [
+            {
+              "label": "5G-NIDD comparison, 2026",
+              "entry": "2026-08-28_arxiv-5g-intrusion-detection-cost-tradeoff",
+              "url": "https://arxiv.org/abs/2608.26844"
+            },
+            {
+              "label": "Continuous-time graphs, 2026",
+              "entry": "2026-11-06_arxiv-continuous-time-graph-5g-core-anomaly-detection",
+              "url": "https://arxiv.org/abs/2611.06225"
+            },
+            {
+              "label": "KAVACH, 2026",
+              "entry": "2026-12-17_arxiv-kavach-subscriber-attributed-threat-detection-private-5g",
+              "url": "https://arxiv.org/abs/2612.24592"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-09",
+          "event_en": "Trend Micro describes nested GTP-U packets sent from user devices into 5G cores.",
+          "event_zh": "Trend Micro 描述从用户设备向 5G 核心网发送嵌套 GTP-U 报文的问题。",
+          "entry": null,
+          "url": "https://www.trendmicro.com/en_us/research/23/i/attacks-on-5g-infrastructure-from-users-devices.html"
+        },
+        {
+          "date": "2024-10",
+          "event_en": "RANsacked reports 119 flaws across LTE and 5G cores.",
+          "event_zh": "RANsacked 报告 LTE 与 5G 核心网中的 119 个缺陷。",
+          "entry": null,
+          "url": "https://cise.ufl.edu/~butler/pubs/ccs24-bennett-ransacked.pdf"
+        },
+        {
+          "date": "2025-08-07",
+          "event_en": "Black Hat talk tests tunnelling into internal interfaces on four open-source and two commercial private cores; the speakers report more than 80% of them affected.",
+          "event_zh": "Black Hat 演讲在四种开源和两种商用专网核心网上测试通过隧道进入内部接口；演讲者称其中超过 80% 受影响。",
+          "entry": null,
+          "url": "https://i.blackhat.com/BH-USA-25/Presentations/BHUSA_2025_The5GTitanic_AltafShaik.pdf"
+        },
+        {
+          "date": "2025-08-28",
+          "event_en": "Korea’s privacy regulator fines SK Telecom after a core-network breach; more than 26 million SIM authentication keys had been stored unencrypted.",
+          "event_zh": "韩国隐私监管机构因核心网入侵事件对 SK Telecom 处以罚款；超过 2600 万个 SIM 鉴权密钥此前未加密存储。",
+          "entry": null,
+          "url": "https://www.theregister.com/2025/08/28/sk_telecom_regulator_fine/"
+        },
+        {
+          "date": "2026-05-29",
+          "event_en": "Kairos reports crashes caused by message timing alone.",
+          "event_zh": "Kairos 报告仅由消息时序引起的崩溃。",
+          "entry": "2026-06-01_arxiv-kairos-timing-induced-failures-5g-core",
+          "url": "https://arxiv.org/abs/2605.30985"
+        },
+        {
+          "date": "2026-10-16",
+          "event_en": "LENS reports 78 flaws in two commercial Diameter implementations.",
+          "event_zh": "LENS 在两种商用 Diameter 实现中报告 78 个缺陷。",
+          "entry": "2026-10-20_arxiv-lens-llm-diameter-field-exploitability-s6a-cx",
+          "url": "https://arxiv.org/abs/2610.22943"
+        },
+        {
+          "date": "2026-12-28",
+          "event_en": "TESSERACT reports 45 further flaws in five open-source 5G cores.",
+          "event_zh": "TESSERACT 在五种开源 5G 核心网中再报告 45 个缺陷。",
+          "entry": "2026-12-30_arxiv-tesseract-ngap-5g-core-fuzzing",
+          "url": "https://arxiv.org/abs/2612.45682"
+        }
+      ],
+      "shipping_en": "Fixes reach open-source cores: the TESSERACT authors report 14 of their findings fixed, and Open5GS fixed one Drishti finding within 15 days. The Black Hat speakers say all affected vendors were told and some had fixed the tunnelling flaws. The speakers recommend firewalls and point to GSMA guidelines; no measurement of how widely nested tunnels are blocked in operator networks was found.",
+      "shipping_zh": "开源核心网正在获得修复：TESSERACT 作者称其发现中有 14 个已修复，Open5GS 在 15 天内修复了 Drishti 的一项发现。Black Hat 演讲者称已通知所有受影响厂商，部分厂商已修复隧道问题。演讲者建议部署防火墙，并提到 GSMA 的相关指南；未找到运营商网络中嵌套隧道拦截普及程度的测量数据。",
+      "shipping_refs": [
+        {
+          "label": "TESSERACT, 2026",
+          "entry": "2026-12-30_arxiv-tesseract-ngap-5g-core-fuzzing",
+          "url": "https://arxiv.org/abs/2612.45682"
+        },
+        {
+          "label": "Drishti, 2026",
+          "entry": "2026-09-08_arxiv-drishti-5g-core-vulnerability-auditing",
+          "url": "https://arxiv.org/abs/2608.30112"
+        },
+        {
+          "label": "Shaik and Jaschek, Black Hat USA 2025",
+          "entry": null,
+          "url": "https://i.blackhat.com/BH-USA-25/Presentations/BHUSA_2025_The5GTitanic_AltafShaik.pdf"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The nested-tunnel defences were not run on bare metal, with several attackers, or at operator traffic rates.",
+          "zh": "嵌套隧道防护尚未在裸机、多攻击者或运营商级流量下测试。"
+        },
+        {
+          "en": "LENS anonymises its commercial cores and the Kairos and CoreCrisis summaries read here do not name theirs (RANsacked names one), so for most findings it is not known which deployed products are affected.",
+          "zh": "LENS 对商用核心网做了匿名处理，本页所读的 Kairos 与 CoreCrisis 摘要也未给出产品名称（RANsacked 点名了一款），因此多数发现对应哪些在网产品尚不清楚。"
+        },
+        {
+          "en": "TESSERACT did not test messages sent by the core to the base station, and it reports no test of a commercial product.",
+          "zh": "TESSERACT 未测试核心网发往基站的消息，也未报告对商用产品的测试。"
+        }
+      ]
+    },
+    {
+      "id": "open-ran-interface-trust",
+      "question_en": "What happens when a link or component inside a split or open radio access network is compromised, and what does protecting it cost?",
+      "question_zh": "拆分式或开放式无线接入网内部的链路或组件被攻陷时会怎样？保护它们需要多少代价？",
+      "summary_en": "Splitting the base station exposes timing, midhaul and controller links that used to be inside one box. In lab tests, false timing messages stopped a production-ready private cell in about two seconds, and a compromised central unit could cut service or redirect traffic using messages the specification allows. Measured protection costs were tens to hundreds of microseconds on fronthaul and E2 links and tens of milliseconds for checking a controller application. Encryption of a link does not help when the component at its end is the attacker.",
+      "summary_zh": "拆分基站使原本在同一设备内的定时、中传和控制器链路暴露出来。实验室测试中，伪造的定时消息约两秒就使一个生产级专网小区停止工作；被攻陷的集中单元可以利用规范允许的消息切断服务或重定向流量。实测防护代价为：前传与 E2 链路数十至数百微秒，校验控制器应用数十毫秒。如果链路端点组件本身就是攻击者，链路加密无济于事。",
+      "metrics": [
+        {
+          "id": "time_to_outage",
+          "label_en": "Time from attack to cell failure",
+          "label_zh": "从攻击到小区失效的时间",
+          "unit": "s",
+          "better": "neutral"
+        },
+        {
+          "id": "service_loss",
+          "label_en": "Service loss per attack message",
+          "label_zh": "每次攻击消息造成的业务中断",
+          "unit": "s",
+          "better": "neutral"
+        },
+        {
+          "id": "link_delay",
+          "label_en": "Delay added by link protection",
+          "label_zh": "链路保护增加的时延",
+          "unit": "µs",
+          "better": "lower"
+        },
+        {
+          "id": "check_time",
+          "label_en": "Time added by an integrity check",
+          "label_zh": "完整性校验增加的时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "timing_detection",
+          "label_en": "Timing attack detection accuracy",
+          "label_zh": "定时攻击检测准确率",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "time_to_outage",
+          "value": 2,
+          "value_text": "approximately 2 seconds",
+          "conditions_en": "Spoofed timing (PTP) messages on the fronthaul switch of a production-ready private 5G cell; the radio unit needed a manual reboot, which may be specific to that unit",
+          "conditions_zh": "在生产级 5G 专网小区的前传交换网络中伪造定时（PTP）消息；射频单元需手动重启，可能与该型号有关",
+          "evidence": "testbed",
+          "who": "TIMESAFE (Groen et al.)",
+          "date": "2024-12-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.13049"
+        },
+        {
+          "metric": "service_loss",
+          "value": 14.5,
+          "value_text": "about 14.5 s for all users of the distributed unit",
+          "conditions_en": "F1 Reset sent by a compromised central unit; Open5GS and OCUDU in containers, interface protection off; the paper used virtual srsRAN phones over an emulated radio link for its multi-phone runs",
+          "conditions_zh": "被攻陷的集中单元发送 F1 Reset；容器化 Open5GS 与 OCUDU，接口保护关闭；论文的多终端测试使用虚拟 srsRAN 终端和模拟无线链路",
+          "evidence": "emulated",
+          "who": "Michaelides et al.",
+          "date": "2026-11-30",
+          "entry": "2026-12-04_arxiv-cu-cp-compromise-e1-f1-c-stride-92-findings-17-attacks-control-user-plane-boundary",
+          "url": "https://arxiv.org/abs/2612.00321"
+        },
+        {
+          "metric": "service_loss",
+          "value": 14,
+          "value_text": "about 14 s for one user per message",
+          "conditions_en": "Context release without notifying the phone; same setup",
+          "conditions_zh": "在不通知手机的情况下释放上下文；同一环境",
+          "evidence": "emulated",
+          "who": "Michaelides et al.",
+          "date": "2026-11-30",
+          "entry": "2026-12-04_arxiv-cu-cp-compromise-e1-f1-c-stride-92-findings-17-attacks-control-user-plane-boundary",
+          "url": "https://arxiv.org/abs/2612.00321"
+        },
+        {
+          "metric": "link_delay",
+          "value": 21.5,
+          "value_text": "about 22 µs (61.12 µs to 82.64 µs, difference derived)",
+          "conditions_en": "IPsec on the E2 link, small packets, Colosseum network emulator",
+          "conditions_zh": "E2 链路启用 IPsec，小包，Colosseum 网络仿真平台",
+          "evidence": "emulated",
+          "who": "Groen et al.",
+          "date": "2024-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.15076"
+        },
+        {
+          "metric": "link_delay",
+          "value": 39,
+          "value_text": "about 39 µs",
+          "conditions_en": "MACsec on the open fronthaul, small packets, private 5G network",
+          "conditions_zh": "开放前传启用 MACsec，小包，5G 专网",
+          "evidence": "testbed",
+          "who": "Groen et al.",
+          "date": "2024-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.15076"
+        },
+        {
+          "metric": "link_delay",
+          "value": 218,
+          "value_text": "about 218 µs with encryption (about 153 µs without)",
+          "conditions_en": "MACsec on the open fronthaul, 9,000-byte packets, private 5G network",
+          "conditions_zh": "开放前传启用 MACsec，9000 字节大包，5G 专网",
+          "evidence": "testbed",
+          "who": "Groen et al.",
+          "date": "2024-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.15076"
+        },
+        {
+          "metric": "check_time",
+          "value": 18.7,
+          "value_text": "about 18.7 ms per check with SHA-256",
+          "conditions_en": "Runtime check of a 10 MB controller application on a FlexRIC platform, 50 rounds",
+          "conditions_zh": "在 FlexRIC 平台上对 10 MB 控制器应用做运行时校验，50 轮",
+          "evidence": "testbed",
+          "who": "Alimohammadi et al.",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-rapp-xapp-attestation-oran",
+          "url": "https://arxiv.org/abs/2609.24296"
+        },
+        {
+          "metric": "check_time",
+          "value": 373.4,
+          "value_text": "373.4 ms more (1,886 ms to 2,260 ms)",
+          "conditions_en": "Certificate and TPM check of the phone-side device before registration, private 5G prototype, six trials",
+          "conditions_zh": "注册前对终端设备做证书与 TPM 校验，5G 专网原型，六次试验",
+          "evidence": "testbed",
+          "who": "Battlefield 5G (Emran et al.)",
+          "date": "2026-08-11",
+          "entry": "2026-08-13_arxiv-battlefield-5g-tpm-ue-attestation",
+          "url": "https://arxiv.org/abs/2608.11293"
+        },
+        {
+          "metric": "timing_detection",
+          "value": 97.5,
+          "value_text": "over 97.5%",
+          "conditions_en": "Machine-learning monitor in the distributed unit, authors’ own timing-attack data",
+          "conditions_zh": "分布单元内的机器学习监测，作者自建的定时攻击数据",
+          "evidence": "testbed",
+          "who": "TIMESAFE (Groen et al.)",
+          "date": "2024-12-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.13049"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Encrypting internal links",
+          "name_zh": "内部链路加密",
+          "idea_en": "IPsec, TLS or MACsec protects the traffic between radio, distributed, central units and controllers.",
+          "idea_zh": "用 IPsec、TLS 或 MACsec 保护射频单元、分布单元、集中单元与控制器之间的流量。",
+          "strength_en": "Blocks outsiders on the transport network; the rogue-unit attack read here relied on this protection being off.",
+          "strength_zh": "可阻止传输网络上的外部攻击者；本页所读的伪单元攻击正是以未启用保护为前提。",
+          "limit_en": "Uses part of the fronthaul delay budget, and is optional in several places.",
+          "limit_zh": "占用部分前传时延预算，且在多处为可选项。",
+          "refs": [
+            {
+              "label": "Groen et al., 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2404.15076"
+            },
+            {
+              "label": "Rogue distributed unit, 2026",
+              "entry": "2026-10-27_arxiv-f1-midhaul-rogue-o-du-attack-6g-oriented-oran-testbed",
+              "url": "https://arxiv.org/abs/2610.33526"
+            },
+            {
+              "label": "O-RAN security update, 2026",
+              "entry": "2026-07-11_oran-security-update-2026",
+              "url": "https://www.o-ran.org/blog/o-ran-alliance-security-update-2026"
+            }
+          ]
+        },
+        {
+          "name_en": "Authenticated timing",
+          "name_zh": "定时认证",
+          "idea_en": "Timing messages carry a light authentication code whose key is revealed later, so the clock is corrected at once and verified afterwards.",
+          "idea_zh": "定时消息携带轻量认证码，密钥稍后公布，因此可先校时、后验证。",
+          "strength_en": "Accuracy matched unprotected timing in the test, with under 1% CPU load.",
+          "strength_zh": "测试中精度与未保护的定时相当，CPU 占用低于 1%。",
+          "limit_en": "A false sample can act briefly before it is rejected; tested on a lab fronthaul.",
+          "limit_zh": "伪造样本在被剔除前会短暂生效；仅在实验室前传上测试。",
+          "refs": [
+            {
+              "label": "PRTESLA-C, 2026",
+              "entry": "2026-09-23_arxiv-tick-tock-oran-fronthaul-sync-security",
+              "url": "https://arxiv.org/abs/2609.22525"
+            }
+          ]
+        },
+        {
+          "name_en": "Monitoring for attacks",
+          "name_zh": "攻击监测",
+          "idea_en": "Models watch timing messages or radio counters and raise an alarm.",
+          "idea_zh": "用模型监测定时消息或无线计数器并告警。",
+          "strength_en": "Needs no protocol change.",
+          "strength_zh": "无需修改协议。",
+          "limit_en": "Reported on the authors’ own data; it alerts but does not prevent.",
+          "limit_zh": "结果基于作者自有数据；只能告警，不能阻止。",
+          "refs": [
+            {
+              "label": "TIMESAFE, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2412.13049"
+            },
+            {
+              "label": "Explainable detection xApp, 2026",
+              "entry": "2026-08-19_arxiv-xai-anomaly-detection-oran-nextg",
+              "url": "https://arxiv.org/abs/2608.14826"
+            },
+            {
+              "label": "DAST, 2026",
+              "entry": "2026-06-05_arxiv-dast-vlm-llm-oran-cross-interface-anomaly",
+              "url": "https://arxiv.org/abs/2606.06261"
+            }
+          ]
+        },
+        {
+          "name_en": "Checking components while they run",
+          "name_zh": "运行时组件校验",
+          "idea_en": "A verifier repeatedly checks the memory or measurements of applications and devices and withdraws access on failure.",
+          "idea_zh": "验证方反复检查应用或设备的内存与度量值，失败时撤销访问权限。",
+          "strength_en": "Covers compromise after admission, which link encryption does not.",
+          "strength_zh": "覆盖准入之后被攻陷的情况，这是链路加密做不到的。",
+          "limit_en": "Only measured parts are covered; prototypes with one device or one application.",
+          "limit_zh": "只覆盖被度量的部分；目前是单设备或单应用的原型。",
+          "refs": [
+            {
+              "label": "rApp/xApp attestation, 2026",
+              "entry": "2026-09-23_arxiv-rapp-xapp-attestation-oran",
+              "url": "https://arxiv.org/abs/2609.24296"
+            },
+            {
+              "label": "TRACE-5G, 2026",
+              "entry": "2026-11-23_arxiv-trace-5g-runtime-attestation-continuous-enforcement-ue",
+              "url": "https://arxiv.org/abs/2611.25272"
+            },
+            {
+              "label": "Battlefield 5G, 2026",
+              "entry": "2026-08-13_arxiv-battlefield-5g-tpm-ue-attestation",
+              "url": "https://arxiv.org/abs/2608.11293"
+            }
+          ]
+        },
+        {
+          "name_en": "Systematic threat analysis",
+          "name_zh": "系统化威胁分析",
+          "idea_en": "Every interface procedure or published threat is catalogued and queried for gaps.",
+          "idea_zh": "对每个接口流程或已公开威胁做编目，并查询其中的空白。",
+          "strength_en": "Showed that the E1 and F1 links had no documented threats in the O-RAN threat model version examined.",
+          "strength_zh": "发现所查版本的 O-RAN 威胁模型中没有 E1 与 F1 链路的威胁记录。",
+          "limit_en": "A catalogue does not show that a threat works; each needs a test.",
+          "limit_zh": "编目不能证明威胁可行，仍需逐一测试。",
+          "refs": [
+            {
+              "label": "O-RAN security graph, 2026",
+              "entry": "2026-09-09_arxiv-queryable-graph-oran-security-framework",
+              "url": "https://arxiv.org/abs/2609.06855"
+            },
+            {
+              "label": "Central unit STRIDE study, 2026",
+              "entry": "2026-12-04_arxiv-cu-cp-compromise-e1-f1-c-stride-92-findings-17-attacks-control-user-plane-boundary",
+              "url": "https://arxiv.org/abs/2612.00321"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-04-23",
+          "event_en": "Measured cost of encrypting the E2 and open fronthaul links is published.",
+          "event_zh": "公布 E2 与开放前传链路加密的实测代价。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.15076"
+        },
+        {
+          "date": "2024-12-17",
+          "event_en": "Spoofed timing is shown to stop a production-ready private cell.",
+          "event_zh": "证明伪造定时可使生产级专网小区停止工作。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.13049"
+        },
+        {
+          "date": "2026-02-24",
+          "event_en": "O-RAN ALLIANCE reports TLS 1.3 made mandatory across its interfaces and fronthaul security completed in its specifications.",
+          "event_zh": "O-RAN 联盟称其规范已强制各接口使用 TLS 1.3，并完成前传安全部分。",
+          "entry": "2026-07-11_oran-security-update-2026",
+          "url": "https://www.o-ran.org/blog/o-ran-alliance-security-update-2026"
+        },
+        {
+          "date": "2026-09-18",
+          "event_en": "An authenticated timing scheme is tested on hardware-timestamped fronthaul links.",
+          "event_zh": "在硬件时间戳前传链路上测试定时认证方案。",
+          "entry": "2026-09-23_arxiv-tick-tock-oran-fronthaul-sync-security",
+          "url": "https://arxiv.org/abs/2609.22525"
+        },
+        {
+          "date": "2026-10-24",
+          "event_en": "A rogue distributed unit is accepted on an unprotected midhaul in a virtual testbed.",
+          "event_zh": "虚拟测试平台中，未受保护的中传链路接受了伪分布单元。",
+          "entry": "2026-10-27_arxiv-f1-midhaul-rogue-o-du-attack-6g-oriented-oran-testbed",
+          "url": "https://arxiv.org/abs/2610.33526"
+        },
+        {
+          "date": "2026-11-30",
+          "event_en": "Seventeen attacks by a compromised central unit are validated.",
+          "event_zh": "验证了被攻陷集中单元可实施的 17 种攻击。",
+          "entry": "2026-12-04_arxiv-cu-cp-compromise-e1-f1-c-stride-92-findings-17-attacks-control-user-plane-boundary",
+          "url": "https://arxiv.org/abs/2612.00321"
+        }
+      ],
+      "shipping_en": "The protections exist in specifications: the O-RAN ALLIANCE says its 2026 releases require TLS 1.3 on its interfaces and complete fronthaul security. The sources read do not say how many deployed networks turn them on. The controller-application checks and authenticated timing are research prototypes; the TIMESAFE framework is open source.",
+      "shipping_zh": "防护措施已写入规范：O-RAN 联盟称其 2026 年版本要求接口使用 TLS 1.3，并完成了前传安全部分。所读资料未说明有多少已部署网络启用了这些措施。控制器应用校验和定时认证仍是研究原型；TIMESAFE 框架已开源。",
+      "shipping_refs": [
+        {
+          "label": "O-RAN security update, 2026",
+          "entry": "2026-07-11_oran-security-update-2026",
+          "url": "https://www.o-ran.org/blog/o-ran-alliance-security-update-2026"
+        },
+        {
+          "label": "TIMESAFE, 2024",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.13049"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Attacks by a compromised central unit were validated with interface protection off and on one software stack; no operator network was tested.",
+          "zh": "被攻陷集中单元的攻击是在关闭接口保护、单一软件栈上验证的；未在运营商网络中测试。"
+        },
+        {
+          "en": "The timing-attack outage was shown on one radio unit model; other vendors’ units are not reported.",
+          "zh": "定时攻击致停仅在一种射频单元上展示；未报告其他厂商设备。"
+        },
+        {
+          "en": "The runtime check of controller applications was not tested with many applications or with legitimate updates.",
+          "zh": "控制器应用的运行时校验未在大量应用并存或正常升级的情况下测试。"
+        }
+      ]
+    },
+    {
+      "id": "jamming-and-false-feedback",
+      "question_en": "How much harm can targeted jamming or false channel reports do in 5G, and how reliably can the network notice?",
+      "question_zh": "针对性干扰或虚假信道上报能对 5G 造成多大影响？网络能否可靠察觉？",
+      "summary_en": "Jammers that follow the cell’s own schedule need to hit only a small part of the signal: testbed results include a 66.9% cut in uplink throughput and near-complete blocking of the random access channel. Detectors using counters the network already collects reach F1 scores around 0.9 on lab data, but most of these figures come from one testbed, and learned models lose recall on patterns they were not trained on. False channel reports from an authenticated phone are a newer concern, studied only in simulation so far.",
+      "summary_zh": "跟随小区自身调度的干扰机只需击中少部分信号：测试平台结果包括上行吞吐下降 66.9%，以及随机接入信道几乎完全被阻断。利用网络已有计数器的检测器在实验数据上 F1 约为 0.9，但这些数据大多来自同一测试平台，且学习型模型遇到未训练过的干扰模式时召回率下降。已鉴权手机上报虚假信道信息是较新的问题，目前只有仿真研究。",
+      "metrics": [
+        {
+          "id": "throughput_cut",
+          "label_en": "Victim throughput reduction",
+          "label_zh": "受害者吞吐下降幅度",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "access_blocked",
+          "label_en": "Random access attempts disrupted",
+          "label_zh": "随机接入尝试受干扰比例",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "detect_f1",
+          "label_en": "Jamming detection F1 score",
+          "label_zh": "干扰检测 F1 值",
+          "unit": "(0–1)",
+          "better": "higher"
+        },
+        {
+          "id": "retransmission",
+          "label_en": "Blocks needing retransmission under jamming",
+          "label_zh": "干扰下需要重传的传输块占比",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "slots_captured",
+          "label_en": "Downlink slots taken by a false reporter",
+          "label_zh": "虚假上报者占用的下行时隙比例",
+          "unit": "%",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "throughput_cut",
+          "value": 66.9,
+          "value_text": "66.9% (uplink down to 0.73 Mbit/s)",
+          "conditions_en": "A compromised phone passes its uplink grants to an external jammer; srsRAN, 20 MHz, band n2, lab",
+          "conditions_zh": "被攻陷手机把上行授权信息传给外部干扰机；srsRAN，20 MHz，n2 频段，实验室",
+          "evidence": "testbed",
+          "who": "STORM-RJ (Alaimo et al.)",
+          "date": "2026-06-12",
+          "entry": "2026-06-15_arxiv-storm-rj-5g-uplink-jamming",
+          "url": "https://arxiv.org/abs/2606.14465"
+        },
+        {
+          "metric": "throughput_cut",
+          "value": 50,
+          "value_text": "up to 50% of the target’s goodput",
+          "conditions_en": "Jammer decodes scheduling messages itself; private 5G testbed, YouTube Live; a nearby phone was largely unaffected",
+          "conditions_zh": "干扰机自行解码调度消息；5G 专网测试平台，YouTube 直播；旁边的手机基本不受影响",
+          "evidence": "testbed",
+          "who": "DoSQ (Ashik et al.)",
+          "date": "2026-07-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.16102"
+        },
+        {
+          "metric": "access_blocked",
+          "value": 99.9,
+          "value_text": "more than 99.9%",
+          "conditions_en": "Jamming limited to the random access channel, under 1% of cell resources, OpenAirInterface testbed",
+          "conditions_zh": "仅干扰随机接入信道，占小区资源不足 1%，OpenAirInterface 测试平台",
+          "evidence": "testbed",
+          "who": "Stegmann et al.",
+          "date": "2024-10-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2410.08729"
+        },
+        {
+          "metric": "detect_f1",
+          "value": 0.888,
+          "value_text": "0.888 (recall 0.971, precision 0.826)",
+          "conditions_en": "Statistical ensemble without labelled data, per-phone counters, band n78 testbed, about 25 hours, 1–3 phones",
+          "conditions_zh": "无需标注数据的统计集成方法，按手机统计的计数器，n78 测试平台，约 25 小时，1–3 部手机",
+          "evidence": "testbed",
+          "who": "Gopal et al. (NIST)",
+          "date": "2026-10-14",
+          "entry": "2026-10-16_arxiv-nist-o-ran-native-jamming-detection-statistical-ensemble",
+          "url": "https://arxiv.org/abs/2610.20816"
+        },
+        {
+          "metric": "detect_f1",
+          "value": 0.962,
+          "value_text": "0.962",
+          "conditions_en": "Same ensemble after tuning with labelled data; same testbed",
+          "conditions_zh": "同一集成方法，用标注数据调参后；同一测试平台",
+          "evidence": "testbed",
+          "who": "Gopal et al. (NIST)",
+          "date": "2026-10-14",
+          "entry": "2026-10-16_arxiv-nist-o-ran-native-jamming-detection-statistical-ensemble",
+          "url": "https://arxiv.org/abs/2610.20816"
+        },
+        {
+          "metric": "detect_f1",
+          "value": 0.911,
+          "value_text": "0.911",
+          "conditions_en": "Machine-learning classifiers trained in one environment; same testbed",
+          "conditions_zh": "在单一环境训练的机器学习分类器；同一测试平台",
+          "evidence": "testbed",
+          "who": "Machine-learning reference, by Gopal et al.",
+          "date": "2026-10-14",
+          "entry": "2026-10-16_arxiv-nist-o-ran-native-jamming-detection-statistical-ensemble",
+          "url": "https://arxiv.org/abs/2610.20816",
+          "baseline": true
+        },
+        {
+          "metric": "detect_f1",
+          "value": 0.918,
+          "value_text": "0.918 mean",
+          "conditions_en": "Ensemble calibrated without labels, ten recordings, each left out in turn",
+          "conditions_zh": "无标注校准的集成方法，十组记录，逐一留出验证",
+          "evidence": "testbed",
+          "who": "Gopal et al. (NIST), second study",
+          "date": "2026-11-03",
+          "entry": "2026-11-10_arxiv-benchmarking-unsupervised-jamming-detection-5g-open-ran",
+          "url": "https://arxiv.org/abs/2611.04369"
+        },
+        {
+          "metric": "detect_f1",
+          "value": 0.521,
+          "value_text": "0.521 mean",
+          "conditions_en": "Best autoencoder variant, same ten recordings",
+          "conditions_zh": "表现最佳的自编码器变体，同样十组记录",
+          "evidence": "testbed",
+          "who": "Autoencoder reference, by Gopal et al.",
+          "date": "2026-11-03",
+          "entry": "2026-11-10_arxiv-benchmarking-unsupervised-jamming-detection-5g-open-ran",
+          "url": "https://arxiv.org/abs/2611.04369",
+          "baseline": true
+        },
+        {
+          "metric": "retransmission",
+          "value": 5.99,
+          "value_text": "5.99%",
+          "conditions_en": "Controller application caps the modulation scheme when errors rise; Keysight test set and channel emulator, pulsed noise",
+          "conditions_zh": "误码升高时控制器应用限制调制编码等级；是德科技测试仪与信道仿真器，脉冲噪声",
+          "evidence": "emulated",
+          "who": "JD-xApp (Hoffmann et al.)",
+          "date": "2026-09-16",
+          "entry": "2026-09-17_arxiv-jamming-detection-xapp-ocudu",
+          "url": "https://arxiv.org/abs/2609.18499"
+        },
+        {
+          "metric": "retransmission",
+          "value": 37.84,
+          "value_text": "37.84%",
+          "conditions_en": "Same test without the application",
+          "conditions_zh": "同一测试，不启用该应用",
+          "evidence": "emulated",
+          "who": "Unprotected reference, by Hoffmann et al.",
+          "date": "2026-09-16",
+          "entry": "2026-09-17_arxiv-jamming-detection-xapp-ocudu",
+          "url": "https://arxiv.org/abs/2609.18499",
+          "baseline": true
+        },
+        {
+          "metric": "slots_captured",
+          "value": 94,
+          "value_text": "94–95% of downlink slots (lower end plotted)",
+          "conditions_en": "One of four phones over-reports its spatial rank by one layer; proportional fair scheduler, 100 MHz carrier, ray-traced channel",
+          "conditions_zh": "四部手机中一部将空间秩多报一层；比例公平调度，100 MHz 载波，射线追踪信道",
+          "evidence": "simulated",
+          "who": "Barker et al.",
+          "date": "2026-11-04",
+          "entry": "2026-11-06_arxiv-ri-inflation-prb-starvation-pf-scheduler-5g-nr",
+          "url": "https://arxiv.org/abs/2611.07225"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Schedule-aware jamming",
+          "name_zh": "感知调度的干扰",
+          "idea_en": "The jammer learns which resources the victim will use and transmits only there.",
+          "idea_zh": "干扰机获知受害者将使用的资源，只在这些资源上发射。",
+          "strength_en": "Low power and hard to see in average signal strength.",
+          "strength_zh": "功率低，从平均信号强度难以察觉。",
+          "limit_en": "Needs a compromised phone or real-time decoding of scheduling messages, and tight timing.",
+          "limit_zh": "需要被攻陷的手机或实时解码调度消息，且对时序要求严格。",
+          "refs": [
+            {
+              "label": "STORM-RJ, 2026",
+              "entry": "2026-06-15_arxiv-storm-rj-5g-uplink-jamming",
+              "url": "https://arxiv.org/abs/2606.14465"
+            },
+            {
+              "label": "DoSQ, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.16102"
+            },
+            {
+              "label": "Smart PRACH jamming, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2410.08729"
+            }
+          ]
+        },
+        {
+          "name_en": "Detection from network counters",
+          "name_zh": "基于网络计数器的检测",
+          "idea_en": "A controller application looks for unusual signal, error or measurement counts.",
+          "idea_zh": "控制器应用查找信号、误码或测量次数的异常。",
+          "strength_en": "Uses data the base station already reports.",
+          "strength_zh": "利用基站已上报的数据。",
+          "limit_en": "Learned models need training data that resemble the site; statistical ones raise more false alarms.",
+          "limit_zh": "学习型模型需要与现场相似的训练数据；统计方法误报更多。",
+          "refs": [
+            {
+              "label": "NIST ensemble, 2026",
+              "entry": "2026-10-16_arxiv-nist-o-ran-native-jamming-detection-statistical-ensemble",
+              "url": "https://arxiv.org/abs/2610.20816"
+            },
+            {
+              "label": "NIST unsupervised benchmark, 2026",
+              "entry": "2026-11-10_arxiv-benchmarking-unsupervised-jamming-detection-5g-open-ran",
+              "url": "https://arxiv.org/abs/2611.04369"
+            },
+            {
+              "label": "SAJD, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.17519"
+            }
+          ]
+        },
+        {
+          "name_en": "Detection from the broadcast signal",
+          "name_zh": "基于广播信号的检测",
+          "idea_en": "A receiver analyses the synchronisation block directly.",
+          "idea_zh": "接收机直接分析同步信号块。",
+          "strength_en": "Works without access to the network’s internal data.",
+          "strength_zh": "无需访问网络内部数据。",
+          "limit_en": "Covers jamming of that block only; accuracy varies by model (91.53% and 96.83% for two models on one testbed data set).",
+          "limit_zh": "只覆盖对该信号块的干扰；准确率因模型而异（同一测试数据集上两种模型分别为 91.53% 和 96.83%）。",
+          "refs": [
+            {
+              "label": "DT-DDNN, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2403.02645"
+            },
+            {
+              "label": "Convolutional Tsetlin Machine, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2603.07336"
+            }
+          ]
+        },
+        {
+          "name_en": "Riding out the attack",
+          "name_zh": "抗干扰运行",
+          "idea_en": "The network lowers the modulation scheme or keeps spare resource blocks for critical traffic.",
+          "idea_zh": "网络降低调制编码等级，或为关键业务预留资源块。",
+          "strength_en": "Keeps latency-critical traffic moving while the jammer is active.",
+          "strength_zh": "干扰持续期间仍可维持时延敏感业务。",
+          "limit_en": "Costs capacity; the capping step has not yet been run over the air.",
+          "limit_zh": "牺牲容量；限制调制等级的步骤尚未在空口运行。",
+          "refs": [
+            {
+              "label": "JD-xApp, 2026",
+              "entry": "2026-09-17_arxiv-jamming-detection-xapp-ocudu",
+              "url": "https://arxiv.org/abs/2609.18499"
+            },
+            {
+              "label": "Resource reservation, 2026",
+              "entry": "2026-06-01_arxiv-jamming-resilient-prb-reservation-oran",
+              "url": "https://arxiv.org/abs/2605.30622"
+            }
+          ]
+        },
+        {
+          "name_en": "Verifying phone reports",
+          "name_zh": "核验手机上报",
+          "idea_en": "The gNB compares channel reports with its own evidence before acting on them.",
+          "idea_zh": "gNB 在采用信道上报前与自身证据比对。",
+          "strength_en": "Targets false reports from an authenticated phone.",
+          "strength_zh": "针对已鉴权手机的虚假上报。",
+          "limit_en": "Simulation with ideal evidence, which the authors call an upper bound.",
+          "limit_zh": "仿真中使用理想证据，作者称之为上限。",
+          "refs": [
+            {
+              "label": "ZT-LA, 2026",
+              "entry": "2026-12-14_arxiv-zt-la-zero-trust-link-adaptation-adversarial-csi-wheatley-csi",
+              "url": "https://arxiv.org/abs/2612.17018"
+            },
+            {
+              "label": "Rank inflation, 2026",
+              "entry": "2026-11-06_arxiv-ri-inflation-prb-starvation-pf-scheduler-5g-nr",
+              "url": "https://arxiv.org/abs/2611.07225"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-03-05",
+          "event_en": "A neural detector for jamming of the synchronisation block is published.",
+          "event_zh": "发表针对同步信号块干扰的神经网络检测器。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.02645"
+        },
+        {
+          "date": "2024-10-11",
+          "event_en": "A random access jammer is built from off-the-shelf parts on an open-source testbed.",
+          "event_zh": "用商用现成器件在开源测试平台上实现随机接入干扰机。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2410.08729"
+        },
+        {
+          "date": "2026-06-12",
+          "event_en": "STORM-RJ follows per-slot uplink grants in real time.",
+          "event_zh": "STORM-RJ 实时跟随逐时隙的上行授权。",
+          "entry": "2026-06-15_arxiv-storm-rj-5g-uplink-jamming",
+          "url": "https://arxiv.org/abs/2606.14465"
+        },
+        {
+          "date": "2026-09-16",
+          "event_en": "A jamming detection application runs over the air on open-source base station software; its mitigation is lab-only.",
+          "event_zh": "干扰检测应用在开源基站软件上完成空口运行；其缓解功能仅在实验室验证。",
+          "entry": "2026-09-17_arxiv-jamming-detection-xapp-ocudu",
+          "url": "https://arxiv.org/abs/2609.18499"
+        },
+        {
+          "date": "2026-10-14",
+          "event_en": "NIST compares label-free and learned detectors on about 25 hours of data.",
+          "event_zh": "NIST 用约 25 小时数据比较无标注与学习型检测器。",
+          "entry": "2026-10-16_arxiv-nist-o-ran-native-jamming-detection-statistical-ensemble",
+          "url": "https://arxiv.org/abs/2610.20816"
+        },
+        {
+          "date": "2026-11-04",
+          "event_en": "Simulation shows that one false rank report can starve other phones.",
+          "event_zh": "仿真表明一个虚假的秩上报即可使其他手机得不到资源。",
+          "entry": "2026-11-06_arxiv-ri-inflation-prb-starvation-pf-scheduler-5g-nr",
+          "url": "https://arxiv.org/abs/2611.07225"
+        }
+      ],
+      "shipping_en": "No commercial base station feature with published jamming-detection results was found. The nearest to deployment are controller applications tested with open-source base station software and laboratory equipment.",
+      "shipping_zh": "未发现公布了干扰检测结果的商用基站功能。最接近部署的是在开源基站软件和实验室设备上测试的控制器应用。",
+      "shipping_refs": [
+        {
+          "label": "JD-xApp, 2026",
+          "entry": "2026-09-17_arxiv-jamming-detection-xapp-ocudu",
+          "url": "https://arxiv.org/abs/2609.18499"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Neither NIST study tests its detectors on a commercial network.",
+          "zh": "两项 NIST 研究均未在商用网络上测试检测器。"
+        },
+        {
+          "en": "False rank and channel reports have not been sent by a real phone to a real scheduler; the evidence is simulation only.",
+          "zh": "尚无真实手机向真实调度器发送虚假秩或信道上报；证据仅限仿真。"
+        },
+        {
+          "en": "Detection and automatic mitigation have not been shown together over the air.",
+          "zh": "尚未在空口同时展示检测与自动缓解。"
+        }
+      ]
+    },
+    {
+      "id": "post-quantum-migration",
+      "question_en": "What does it cost to move 4G/5G key exchange, identity protection and signatures to post-quantum cryptography?",
+      "question_zh": "将 4G/5G 的密钥交换、标识保护和签名迁移到后量子密码需要多大代价？",
+      "summary_en": "Inside the core and on the E2 link, hybrid or post-quantum key exchange added a few milliseconds per connection in lab tests. Signatures sent over the air are harder: broadcasting a standard ML-DSA signature with system information took up to about five seconds on a testbed, and in a vehicle simulation the larger signature cut message delivery sharply while a smaller one did not. Operators have run trials for subscriber identity (2023) and roaming (2026); no commercial launch was found.",
+      "summary_zh": "在核心网内部和 E2 链路上，实验测试显示混合或后量子密钥交换每次连接增加数毫秒。空口签名更困难：在测试平台上随系统信息广播标准 ML-DSA 签名最长约需五秒；在车联网仿真中，较大的签名使消息送达率大幅下降，较小的签名则没有。运营商已就用户标识（2023 年）和漫游（2026 年）开展试验；未发现商用发布。",
+      "metrics": [
+        {
+          "id": "added_latency",
+          "label_en": "Latency added per connection or registration",
+          "label_zh": "每次连接或注册增加的时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "broadcast_delay",
+          "label_en": "Delay to authenticate a base station broadcast",
+          "label_zh": "认证基站广播所需时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "v2x_delivery",
+          "label_en": "Vehicle messages received",
+          "label_zh": "车辆消息接收率",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "added_latency",
+          "value": 3.383,
+          "value_text": "+3.383 ms median (22.968 to 26.351 ms)",
+          "conditions_en": "Hybrid X25519MLKEM768 key exchange between two proxies on one AMF–NRF link, Open5GS on one virtual machine, 120 registrations; classical certificates kept",
+          "conditions_zh": "一条 AMF–NRF 链路上两个代理之间采用混合 X25519MLKEM768 密钥交换，单虚拟机 Open5GS，120 次注册；保留传统证书",
+          "evidence": "emulated",
+          "who": "Verma (C-DOT)",
+          "date": "2026-11-20",
+          "entry": "2026-11-24_arxiv-post-quantum-migration-brownfield-5g-core-hybrid-key-establishment-bcee",
+          "url": "https://arxiv.org/abs/2611.27735"
+        },
+        {
+          "metric": "added_latency",
+          "value": 7,
+          "value_text": "+7 ms median (257 to 264 ms, difference derived)",
+          "conditions_en": "Hybrid BIKE key exchange and hybrid ML-DSA signatures on core TLS links, phone registration time, Open5GS with simulated radio, up to 120 phones",
+          "conditions_zh": "核心网 TLS 链路采用混合 BIKE 密钥交换与混合 ML-DSA 签名，统计手机注册时间，Open5GS 加模拟无线侧，最多 120 部手机",
+          "evidence": "emulated",
+          "who": "Attema et al.",
+          "date": "2025-12-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2512.20243"
+        },
+        {
+          "metric": "added_latency",
+          "value": 5,
+          "value_text": "approximately 3–5 ms (upper end plotted)",
+          "conditions_en": "ML-KEM in the IPsec tunnel setup of the E2 link, srsRAN, Open5GS and FlexRIC, compared with classical IPsec",
+          "conditions_zh": "E2 链路 IPsec 隧道建立采用 ML-KEM，srsRAN、Open5GS 与 FlexRIC，与传统 IPsec 相比",
+          "evidence": "testbed",
+          "who": "Perera et al.",
+          "date": "2026-01-28",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.20378"
+        },
+        {
+          "metric": "broadcast_delay",
+          "value": 160.07,
+          "value_text": "160.07 ms",
+          "conditions_en": "Hash-chain authentication anchored by one compact post-quantum signature per epoch, first system information block, srsRAN and USRP B210 over the air",
+          "conditions_zh": "哈希链认证，每个周期由一个紧凑后量子签名锚定，首个系统信息块，srsRAN 与 USRP B210 空口测试",
+          "evidence": "testbed",
+          "who": "EMULSION (Darzi et al.)",
+          "date": "2026-06-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.30542"
+        },
+        {
+          "metric": "broadcast_delay",
+          "value": 1920,
+          "value_text": "up to 1,920 ms, 13 fragments",
+          "conditions_en": "FN-DSA signature on the same testbed",
+          "conditions_zh": "同一测试平台，FN-DSA 签名",
+          "evidence": "testbed",
+          "who": "FN-DSA reference, by the EMULSION authors",
+          "date": "2026-06-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.30542",
+          "baseline": true
+        },
+        {
+          "metric": "broadcast_delay",
+          "value": 5282,
+          "value_text": "up to 5,282 ms, 34 fragments",
+          "conditions_en": "ML-DSA signature on the same testbed",
+          "conditions_zh": "同一测试平台，ML-DSA 签名",
+          "evidence": "testbed",
+          "who": "ML-DSA reference, by the EMULSION authors",
+          "date": "2026-06-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.30542",
+          "baseline": true
+        },
+        {
+          "metric": "v2x_delivery",
+          "value": 49.949,
+          "value_text": "49.949%",
+          "conditions_en": "FN-DSA-512, 900-byte messages, 75 vehicles on 1 km of highway, 40 MHz sidelink, ns-3",
+          "conditions_zh": "FN-DSA-512，900 字节消息，1 km 高速路 75 辆车，40 MHz 侧行链路，ns-3",
+          "evidence": "simulated",
+          "who": "Shaik et al.",
+          "date": "2026-12-20",
+          "entry": "2026-12-25_arxiv-pqc-signature-overhead-nr-v2x-sidelink",
+          "url": "https://arxiv.org/abs/2612.33376"
+        },
+        {
+          "metric": "v2x_delivery",
+          "value": 14.014,
+          "value_text": "14.014%",
+          "conditions_en": "ML-DSA-44, 2,720-byte messages, same simulation",
+          "conditions_zh": "ML-DSA-44，2720 字节消息，同一仿真",
+          "evidence": "simulated",
+          "who": "Shaik et al.",
+          "date": "2026-12-20",
+          "entry": "2026-12-25_arxiv-pqc-signature-overhead-nr-v2x-sidelink",
+          "url": "https://arxiv.org/abs/2612.33376"
+        },
+        {
+          "metric": "v2x_delivery",
+          "value": 49.956,
+          "value_text": "49.956%",
+          "conditions_en": "Classical ECDSA P-256, 300-byte messages, same simulation",
+          "conditions_zh": "传统 ECDSA P-256，300 字节消息，同一仿真",
+          "evidence": "simulated",
+          "who": "Classical reference, by Shaik et al.",
+          "date": "2026-12-20",
+          "entry": "2026-12-25_arxiv-pqc-signature-overhead-nr-v2x-sidelink",
+          "url": "https://arxiv.org/abs/2612.33376",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Hybrid key exchange on core and roaming links",
+          "name_zh": "核心网与漫游链路混合密钥交换",
+          "idea_en": "TLS or IPsec combines a classical and a post-quantum exchange, so both must fail for the key to leak.",
+          "idea_zh": "TLS 或 IPsec 将传统与后量子密钥交换结合，两者同时失效密钥才会泄露。",
+          "strength_en": "Small measured delay; can be added by software or by proxies around unchanged functions.",
+          "strength_zh": "实测时延增量小；可通过软件或在不改动网元的情况下以代理方式引入。",
+          "limit_en": "The proxy test and the roaming trial changed key exchange; signatures stayed classical in the proxy test.",
+          "limit_zh": "代理测试和漫游试验改动的是密钥交换；代理测试中签名仍为传统算法。",
+          "refs": [
+            {
+              "label": "Proxy-based migration, 2026",
+              "entry": "2026-11-24_arxiv-post-quantum-migration-brownfield-5g-core-hybrid-key-establishment-bcee",
+              "url": "https://arxiv.org/abs/2611.27735"
+            },
+            {
+              "label": "Ericsson and Telefónica Germany, 2026",
+              "entry": "2026-12-24_ericsson-telefonica-germany-quantum-safe-5g-roaming-poc",
+              "url": "https://www.ericsson.com/en/press-releases/3/2026/ericsson-and-telefonica-germany-achieve-interoperable-quantum-safe-5g-roaming"
+            },
+            {
+              "label": "Perera et al., 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2601.20378"
+            }
+          ]
+        },
+        {
+          "name_en": "Post-quantum subscriber identity",
+          "name_zh": "后量子用户标识保护",
+          "idea_en": "The permanent identity is encrypted with a post-quantum scheme, or the login protocol itself is extended.",
+          "idea_zh": "用后量子算法加密永久标识，或扩展鉴权协议本身。",
+          "strength_en": "Protects recorded identities against later decryption.",
+          "strength_zh": "防止被记录的标识日后遭解密。",
+          "limit_en": "The SK Telecom and Thales trial published no performance figures.",
+          "limit_zh": "SK Telecom 与 Thales 的试验未公布性能数据。",
+          "refs": [
+            {
+              "label": "SK Telecom and Thales, 2023",
+              "entry": null,
+              "url": "https://news.sktelecom.com/en/628"
+            },
+            {
+              "label": "5G-AKA-HPQC, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2502.02851"
+            }
+          ]
+        },
+        {
+          "name_en": "Amortised broadcast signatures",
+          "name_zh": "分摊式广播签名",
+          "idea_en": "One signature covers many broadcasts, with short codes in each message.",
+          "idea_zh": "一个签名覆盖多次广播，每条消息只携带短认证码。",
+          "strength_en": "Fits in one system information block without fragmentation.",
+          "strength_zh": "可放入一个系统信息块，无需分片。",
+          "limit_en": "Needs loose time synchronisation, a provisioned root key and support in phones.",
+          "limit_zh": "需要一定的时间同步、预置根密钥以及手机支持。",
+          "refs": [
+            {
+              "label": "EMULSION, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2606.30542"
+            }
+          ]
+        },
+        {
+          "name_en": "Compact or shared signatures for vehicles",
+          "name_zh": "车联网紧凑或共享签名",
+          "idea_en": "Smaller signatures, or one group signature per roadside cell followed by lighter ones.",
+          "idea_zh": "采用较小的签名，或在每个路侧小区使用一次群签名，随后使用较轻的签名。",
+          "strength_en": "Keeps messages small enough for the shared channel.",
+          "strength_zh": "使消息大小适合共享信道。",
+          "limit_en": "Evidence is simulated or uses emulated links.",
+          "limit_zh": "证据来自仿真或模拟链路。",
+          "refs": [
+            {
+              "label": "V2X signature study, 2026",
+              "entry": "2026-12-25_arxiv-pqc-signature-overhead-nr-v2x-sidelink",
+              "url": "https://arxiv.org/abs/2612.33376"
+            },
+            {
+              "label": "qDGSP, 2026",
+              "entry": "2026-10-22_arxiv-qdgsp-quantum-seeded-pq-group-signatures-5g-v2x",
+              "url": "https://arxiv.org/abs/2610.27316"
+            }
+          ]
+        },
+        {
+          "name_en": "Keys from the radio channel",
+          "name_zh": "从无线信道提取密钥",
+          "idea_en": "Both ends derive secret bits from the same fading channel and mix them with a post-quantum key.",
+          "idea_zh": "两端从同一衰落信道中提取密钥比特，并与后量子密钥混合。",
+          "strength_en": "Adds protection that does not rest on a mathematical assumption.",
+          "strength_zh": "提供不依赖数学假设的附加保护。",
+          "limit_en": "In the lab over-the-air sessions no usable key was obtained; keys appeared only with an emulated fading channel.",
+          "limit_zh": "实验室空口会话未得到可用密钥；仅在模拟衰落信道下得到密钥。",
+          "refs": [
+            {
+              "label": "Entropy-bounded keys, 2026",
+              "entry": "2026-12-04_arxiv-entropy-bounded-secret-key-generation-live-5g-nr-stack-oai-guard-band-extraction",
+              "url": "https://arxiv.org/abs/2612.00344"
+            },
+            {
+              "label": "Hybrid with ML-KEM-768, 2026",
+              "entry": "2026-12-04_arxiv-hybrid-physical-layer-ml-kem-768-key-establishment-5g-nr-rrc",
+              "url": "https://arxiv.org/abs/2612.00403"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-12-19",
+          "event_en": "SK Telecom and Thales trial post-quantum SIM cards for identity protection on a 5G standalone network.",
+          "event_zh": "SK Telecom 与 Thales 在 5G 独立组网上试验用于标识保护的后量子 SIM 卡。",
+          "entry": null,
+          "url": "https://news.sktelecom.com/en/628"
+        },
+        {
+          "date": "2025-12-23",
+          "event_en": "TNO, CWI and Nokia Bell Labs measure post-quantum TLS in a test 5G core.",
+          "event_zh": "TNO、CWI 与诺基亚贝尔实验室在测试 5G 核心网中测量后量子 TLS。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2512.20243"
+        },
+        {
+          "date": "2026-01-28",
+          "event_en": "ML-KEM is tested on the E2 link of an open-source O-RAN setup.",
+          "event_zh": "在开源 O-RAN 平台的 E2 链路上测试 ML-KEM。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.20378"
+        },
+        {
+          "date": "2026-06-29",
+          "event_en": "Broadcast authentication with a post-quantum root is shown over the air.",
+          "event_zh": "空口演示以后量子签名为根的广播认证。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.30542"
+        },
+        {
+          "date": "2026-11-20",
+          "event_en": "Hybrid key exchange is added to a core link by proxies, with rollback.",
+          "event_zh": "通过代理为核心网链路加入混合密钥交换，并可回退。",
+          "entry": "2026-11-24_arxiv-post-quantum-migration-brownfield-5g-core-hybrid-key-establishment-bcee",
+          "url": "https://arxiv.org/abs/2611.27735"
+        },
+        {
+          "date": "2026-12-21",
+          "event_en": "Ericsson and Telefónica Germany report a lab proof of concept for quantum-safe roaming.",
+          "event_zh": "爱立信与德国 Telefónica 公布抗量子漫游的实验室概念验证。",
+          "entry": "2026-12-24_ericsson-telefonica-germany-quantum-safe-5g-roaming-poc",
+          "url": "https://www.ericsson.com/en/press-releases/3/2026/ericsson-and-telefonica-germany-achieve-interoperable-quantum-safe-5g-roaming"
+        }
+      ],
+      "shipping_en": "Trials only, in the sources read. Ericsson says commercial introduction of its roaming solution will come in phases and expects 5G standards to be updated and 6G to support post-quantum cryptography from its first release.",
+      "shipping_zh": "所读资料中仅有试验。爱立信称其漫游方案将分阶段商用，并预计 5G 标准将更新、6G 从首个版本起支持后量子密码。",
+      "shipping_refs": [
+        {
+          "label": "Ericsson and Telefónica Germany, 2026",
+          "entry": "2026-12-24_ericsson-telefonica-germany-quantum-safe-5g-roaming-poc",
+          "url": "https://www.ericsson.com/en/press-releases/3/2026/ericsson-and-telefonica-germany-achieve-interoperable-quantum-safe-5g-roaming"
+        },
+        {
+          "label": "SK Telecom and Thales, 2023",
+          "entry": null,
+          "url": "https://news.sktelecom.com/en/628"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No published timing for post-quantum identity encryption on a real SIM card was found.",
+          "zh": "未找到在真实 SIM 卡上进行后量子标识加密的公开耗时数据。"
+        },
+        {
+          "en": "The core-network tests use one host or simulated phones; none reports load at operator scale.",
+          "zh": "核心网测试使用单主机或模拟手机；均未报告运营商规模的负载。"
+        },
+        {
+          "en": "The roaming proof of concept gives no latency or capacity figures.",
+          "zh": "漫游概念验证未给出时延或容量数据。"
+        },
+        {
+          "en": "The effect of large signatures on vehicle messages has not been measured on real radios.",
+          "zh": "大尺寸签名对车辆消息的影响尚未在真实无线设备上测量。"
+        }
+      ]
+    }
+  ]
+}

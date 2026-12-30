@@ -1,0 +1,1831 @@
+{
+  "schema_version": 1,
+  "topic": "security-privacy",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: all 58 primary knowledge-base entries of this topic (some only in part) and the summaries of the 28 secondary ones, plus about 20 outside papers, vendor pages and advisories found by web search. Most figures are the authors’ or vendors’ own and have not been independently repeated; several papers were read only as abstracts. Vulnerability reports are described at claim level, without attack steps. Secure ranging is covered on the Wi-Fi ranging page, and attacks on or through sensing on the Wi-Fi sensing page. Entries that got no thread: hiding data in preambles, identifying overlapping signals, robot-fleet security, assisted penetration testing, open firmware for one USB chip, a hidden smart-speaker network, and proxy malware on home devices. Chinese-language sources and paywalled papers were not searched systematically.",
+  "coverage_zh": "已读：本主题全部 58 篇主条目（部分只读了部分内容）和 28 篇次要条目的摘要，另有经网络搜索找到的约 20 篇外部论文、厂商页面和安全公告。多数数据为作者或厂商自报，未经独立复现；部分论文只读了摘要。漏洞报告只描述其主张，不写攻击步骤。安全测距见 Wi-Fi 测距页面，针对感知或利用感知的攻击见 Wi-Fi 感知页面。未单独成题的条目包括：在前导码中隐藏数据、重叠信号识别、机器人车队安全、辅助渗透测试、某款 USB 芯片的开源固件、智能音箱的隐藏网络，以及家庭设备上的代理恶意软件。未系统检索中文来源和付费论文。",
+  "threads": [
+    {
+      "id": "device-tracking",
+      "question_en": "Can a phone or laptop still be tracked by its Wi-Fi signals when it changes its MAC address?",
+      "question_zh": "手机或笔记本更换 MAC 地址后，还能通过其 Wi-Fi 信号被跟踪吗？",
+      "summary_en": "Yes in the studies read. Passive listeners re-link randomised MAC (medium access control) addresses from what scanning frames contain and how they are timed: 89.6% clustering accuracy on 22 phones in one study, 92-97% pairwise accuracy on public traces in another. A simulation of 512 pedestrians finds that Wi-Fi addresses alone give no complete trace, while combining Wi-Fi, Bluetooth Low Energy (BLE) and LTE does for 83.4% of users. The accuracy measures differ between papers, so the percentages cannot be compared directly.",
+      "summary_zh": "从所读研究看，可以。被动监听者利用扫描帧的内容和发送节奏，把随机化后的 MAC 地址重新关联起来：一项研究对 22 部手机的聚类准确率为 89.6%，另一项在公开数据上的成对判别准确率为 92-97%。一项 512 名行人的仿真发现，只看 Wi-Fi 地址得不到任何完整轨迹，而把 Wi-Fi、低功耗蓝牙（BLE）和 LTE 结合起来，可还原 83.4% 用户的完整轨迹。各论文的准确率定义不同，百分比不能直接比较。",
+      "metrics": [
+        {
+          "id": "relink_accuracy_pct",
+          "label_en": "Accuracy of re-linking changed addresses",
+          "label_zh": "重新关联已更换地址的准确率",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "full_trace_pct",
+          "label_en": "Users whose full trace is recovered",
+          "label_zh": "被还原完整轨迹的用户比例",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "hardware_addr_pct",
+          "label_en": "Probe requests sent with the hardware address",
+          "label_zh": "使用硬件地址发送的探测请求比例",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "relink_accuracy_pct",
+          "value": 89.6,
+          "value_text": "up to 89.6% global accuracy; about 88% without signal strength",
+          "conditions_en": "22 phones, six manufacturers; clustering of probe requests; three simulated signal-strength readings fitted to one 15 x 10 m hall",
+          "conditions_zh": "22 部手机、6 家厂商；对探测请求聚类；使用三路仿真信号强度，模型按一个 15 x 10 m 大厅拟合",
+          "evidence": "emulated",
+          "who": "Puig et al. (UPF)",
+          "date": "2026-06-24",
+          "entry": "2026-06-26_arxiv-ml-mac-randomization-privacy",
+          "url": "https://arxiv.org/abs/2606.25788"
+        },
+        {
+          "metric": "relink_accuracy_pct",
+          "value": 97,
+          "value_text": "typically 92-97% (upper end listed)",
+          "conditions_en": "Deciding whether two bursts come from one device, probe requests only; public traces from a mall, a university and labelled single devices; random forest",
+          "conditions_zh": "只用探测请求，判断两组突发帧是否来自同一设备；公开数据来自商场、大学和带标签的单设备采集；随机森林",
+          "evidence": "testbed",
+          "who": "StateFi (Mishra and Cunche)",
+          "date": "2026-01-14",
+          "entry": "2026-05-04_arxiv-statefi-fsm-device-fingerprinting",
+          "url": "https://arxiv.org/abs/2507.02478"
+        },
+        {
+          "metric": "relink_accuracy_pct",
+          "value": 98,
+          "value_text": "93-98% discrimination accuracy (upper end listed)",
+          "conditions_en": "Linking a probe request to an earlier one from the same device within 60-600 s windows; Infocom’21 dataset",
+          "conditions_zh": "在 60-600 秒窗口内把探测请求关联到同一设备先前的请求；Infocom’21 数据集",
+          "evidence": "testbed",
+          "who": "StateFi (Mishra and Cunche)",
+          "date": "2026-01-14",
+          "entry": "2026-05-04_arxiv-statefi-fsm-device-fingerprinting",
+          "url": "https://arxiv.org/abs/2507.02478"
+        },
+        {
+          "metric": "relink_accuracy_pct",
+          "value": 86,
+          "value_text": "at most 86% (the earlier method levels off there)",
+          "conditions_en": "Same dataset and measure; signature from frame contents, sequence numbers and signal strength at several listeners",
+          "conditions_zh": "同一数据集和指标；特征为帧内容、序列号和多监听点信号强度",
+          "evidence": "testbed",
+          "who": "Infocom’21 method, as reported by the StateFi authors",
+          "date": "2026-01-14",
+          "entry": "2026-05-04_arxiv-statefi-fsm-device-fingerprinting",
+          "url": "https://arxiv.org/abs/2507.02478",
+          "baseline": true
+        },
+        {
+          "metric": "relink_accuracy_pct",
+          "value": 96,
+          "value_text": "about 96% of Android phones",
+          "conditions_en": "Share of Android phones for which randomisation was defeated by passive identification; devices of 2017 and earlier; a different measure from the rows above",
+          "conditions_zh": "被动识别可破解随机化的 Android 手机比例；2017 年及以前的设备；与上面各行指标不同",
+          "evidence": "field",
+          "who": "Martin et al.",
+          "date": "2017-03-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1703.02874"
+        },
+        {
+          "metric": "full_trace_pct",
+          "value": 83.4,
+          "value_text": "83.4% with LTE, BLE and Wi-Fi together",
+          "conditions_en": "512 simulated pedestrians, 3.87 km2 city area, two hours, listeners everywhere; error figures taken from real devices",
+          "conditions_zh": "512 名仿真行人，3.87 km2 城区，两小时，监听点全覆盖；误差参数取自真实设备",
+          "evidence": "simulated",
+          "who": "CrossLink",
+          "date": "2026-09-09",
+          "entry": "2026-09-10_arxiv-crosslink-cross-protocol-identifier-linking",
+          "url": "https://arxiv.org/abs/2609.09963"
+        },
+        {
+          "metric": "full_trace_pct",
+          "value": 0,
+          "value_text": "0% with Wi-Fi alone; 21.9% with BLE alone",
+          "conditions_en": "Same simulation, one radio technology observed",
+          "conditions_zh": "同一仿真，只观察一种无线制式",
+          "evidence": "simulated",
+          "who": "CrossLink authors, single-protocol case",
+          "date": "2026-09-09",
+          "entry": "2026-09-10_arxiv-crosslink-cross-protocol-identifier-linking",
+          "url": "https://arxiv.org/abs/2609.09963",
+          "baseline": true
+        },
+        {
+          "metric": "hardware_addr_pct",
+          "value": 56.0,
+          "value_text": "56.0% in 2019-2020; 81.6% in the 2016 collection",
+          "conditions_en": "Probe requests collected in the wild; the authors warn that devices often near the collection kits are over-represented",
+          "conditions_zh": "在真实环境采集的探测请求；作者提醒常在采集设备附近的终端占比偏高",
+          "evidence": "field",
+          "who": "Fenske et al.",
+          "date": "2021-03-16",
+          "entry": null,
+          "url": "https://www.petsymposium.org/popets/2021/popets-2021-0042.pdf"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Fingerprint what the scan contains",
+          "name_zh": "利用扫描帧内容做指纹",
+          "idea_en": "Compare capability fields, vendor elements and network names in probe requests, which stay the same when the address changes.",
+          "idea_zh": "比较探测请求中的能力字段、厂商信元和网络名，这些内容在换地址后不变。",
+          "strength_en": "Needs one passive receiver and no labels; splitting the capability field into bits raised accuracy in the UPF study.",
+          "strength_zh": "只需一台被动接收机，不需要标签；UPF 研究中把能力字段按比特拆开提高了准确率。",
+          "limit_en": "Identical phone models look alike, and devices that sent only 5-7 frames were never recognised.",
+          "limit_zh": "同型号手机难以区分；只发出 5-7 帧的设备完全无法识别。",
+          "refs": [
+            {
+              "label": "Puig et al., 2026",
+              "entry": "2026-06-26_arxiv-ml-mac-randomization-privacy",
+              "url": "https://arxiv.org/abs/2606.25788"
+            },
+            {
+              "label": "Martin et al., 2017",
+              "entry": null,
+              "url": "https://arxiv.org/abs/1703.02874"
+            }
+          ]
+        },
+        {
+          "name_en": "Fingerprint behaviour over time",
+          "name_zh": "利用时间行为做指纹",
+          "idea_en": "Model the order and timing of management frames, or the pattern of scanning across channels.",
+          "idea_zh": "对管理帧的顺序和间隔，或跨信道扫描的规律建模。",
+          "strength_en": "Survives address, channel and network-name changes; channel patterns can separate phones of the same model.",
+          "strength_zh": "更换地址、信道或网络名后仍有效；跨信道规律可区分同型号手机。",
+          "limit_en": "Supervised versions need labelled bursts, and results come from collected traces rather than live tracking.",
+          "limit_zh": "监督方法需要带标签的突发帧；结果来自已采集的数据，不是实时跟踪。",
+          "refs": [
+            {
+              "label": "StateFi, 2025 (v2 2026)",
+              "entry": "2026-05-04_arxiv-statefi-fsm-device-fingerprinting",
+              "url": "https://arxiv.org/abs/2507.02478"
+            },
+            {
+              "label": "Baccichet et al., 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2408.01578"
+            }
+          ]
+        },
+        {
+          "name_en": "Bridge several radios",
+          "name_zh": "跨多种无线制式关联",
+          "idea_en": "Use a stable BLE or cellular identifier to cover the moment when the Wi-Fi address changes, and the reverse.",
+          "idea_zh": "在 Wi-Fi 地址变化时用仍稳定的 BLE 或蜂窝标识衔接，反之亦然。",
+          "strength_en": "Uses only the mismatch between rotation times, no fingerprint and no implementation flaw.",
+          "strength_zh": "只利用各制式更换时刻不一致，不依赖指纹或实现缺陷。",
+          "limit_en": "Needs many listeners; the 12-phone test left Wi-Fi out because its addresses changed too quickly.",
+          "limit_zh": "需要大量监听点；12 部手机的实测未纳入 Wi-Fi，因为其地址变化过快。",
+          "refs": [
+            {
+              "label": "CrossLink, 2026",
+              "entry": "2026-09-10_arxiv-crosslink-cross-protocol-identifier-linking",
+              "url": "https://arxiv.org/abs/2609.09963"
+            }
+          ]
+        },
+        {
+          "name_en": "Change the address during a connection",
+          "name_zh": "连接期间更换地址",
+          "idea_en": "Both ends derive a new over-the-air address from the session key and the time, without extra frames.",
+          "idea_zh": "两端由会话密钥和时间推导新的空口地址，无需额外帧。",
+          "strength_en": "Closes the gap in which a connected device keeps one address; copy and download speeds were similar to the unmodified driver.",
+          "strength_zh": "弥补已连接设备地址不变的缺口；拷贝和下载速度与未修改驱动相近。",
+          "limit_en": "Tested on four small computers with old Atheros cards; with WPA2 a listener who knows the passphrase can still link the addresses.",
+          "limit_zh": "仅在四台装有旧 Atheros 网卡的小型机上测试；在 WPA2 下，知道口令的监听者仍可关联地址。",
+          "refs": [
+            {
+              "label": "Jin and Papadimitratos, 2024",
+              "entry": "2026-05-05_arxiv-mac-rerandomization-runtime",
+              "url": "https://arxiv.org/abs/2405.15747"
+            }
+          ]
+        },
+        {
+          "name_en": "Hide which devices belong together",
+          "name_zh": "隐藏设备之间的归属关系",
+          "idea_en": "Answer reconnection requests in the same way whether or not the peer is known, and reject replayed or relayed ones.",
+          "idea_zh": "无论是否认识对方，都以相同方式回应重连请求，并拒绝重放或中继的请求。",
+          "strength_en": "Addresses a leak that changing addresses does not touch; the fixes were checked with a formal model.",
+          "strength_zh": "针对换地址无法解决的泄露；修改方案经过形式化模型验证。",
+          "limit_en": "Needs protocol changes in Wi-Fi Direct and Bluetooth.",
+          "limit_zh": "需要修改 Wi-Fi Direct 和蓝牙协议。",
+          "refs": [
+            {
+              "label": "Jangid et al., 2026",
+              "entry": "2026-08-13_arxiv-association-privacy-wifi-p2p-ble",
+              "url": "https://arxiv.org/abs/2608.11337"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2017-03",
+          "event_en": "A wide measurement study defeats randomisation on about 96% of Android phones.",
+          "event_zh": "一项大规模测量研究可破解约 96% Android 手机的地址随机化。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1703.02874"
+        },
+        {
+          "date": "2021-03",
+          "event_en": "Lab tests of 160 phone models find much better protection on very new phones, but scan contents that still narrow most devices down to a small class.",
+          "event_zh": "对 160 款手机的实验室测试发现很新的机型保护明显改善，但多数设备的扫描内容仍可把它缩小到一小类机型。",
+          "entry": null,
+          "url": "https://www.petsymposium.org/popets/2021/popets-2021-0042.pdf"
+        },
+        {
+          "date": "2024-05",
+          "event_en": "A driver prototype changes the address during a connection without new frames.",
+          "event_zh": "驱动原型在连接期间更换地址，且不增加新帧。",
+          "entry": "2026-05-05_arxiv-mac-rerandomization-runtime",
+          "url": "https://arxiv.org/abs/2405.15747"
+        },
+        {
+          "date": "2024-08",
+          "event_en": "Channel-scanning patterns are used to separate phones of the same model.",
+          "event_zh": "利用跨信道扫描规律区分同型号手机。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2408.01578"
+        },
+        {
+          "date": "2025-07",
+          "event_en": "StateFi moves from frame contents to frame-sequence behaviour.",
+          "event_zh": "StateFi 从帧内容转向帧序列行为。",
+          "entry": "2026-05-04_arxiv-statefi-fsm-device-fingerprinting",
+          "url": "https://arxiv.org/abs/2507.02478"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Association inference shows that relations between devices leak even when addresses change.",
+          "event_zh": "关联推断表明，即使更换地址，设备之间的关系仍会泄露。",
+          "entry": "2026-08-13_arxiv-association-privacy-wifi-p2p-ble",
+          "url": "https://arxiv.org/abs/2608.11337"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "CrossLink combines Wi-Fi, BLE and LTE identifiers.",
+          "event_zh": "CrossLink 联合使用 Wi-Fi、BLE 和 LTE 标识。",
+          "entry": "2026-09-10_arxiv-crosslink-cross-protocol-identifier-linking",
+          "url": "https://arxiv.org/abs/2609.09963"
+        }
+      ],
+      "shipping_en": "Address changing is standard in phones. Apple devices offer Off, Fixed and Rotating (every two weeks); Fixed is the default on WPA2 or stronger networks and Rotating on weaker ones. Android keeps one random address per network by default; from Android 12 some networks can use a changing one, renewed only at a new connection. No product that changes the address during a connection was found.",
+      "shipping_zh": "手机普遍支持更换地址。Apple 设备提供关闭、固定和轮换（每两周）三档；WPA2 或更强的网络默认固定，较弱的网络默认轮换。Android 默认每个网络使用一个固定的随机地址；Android 12 起部分网络可使用变化的地址，但只在重新连接时更新。未找到在连接期间更换地址的产品。",
+      "shipping_refs": [
+        {
+          "label": "Apple private Wi-Fi address, 2025",
+          "entry": null,
+          "url": "https://support.apple.com/en-nz/102509"
+        },
+        {
+          "label": "Android MAC randomization behavior",
+          "entry": null,
+          "url": "https://source.android.com/docs/core/connect/wifi-mac-randomization-behavior"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No recent count of what share of phones in use can still be tracked; the large lab study covers models up to 2020.",
+          "zh": "没有近期数据说明在用手机中还有多大比例可被跟踪；大规模实验室研究只覆盖到 2020 年的机型。"
+        },
+        {
+          "en": "No test of tracking a live crowd with known ground truth over days.",
+          "zh": "没有在已知真值条件下对真实人群连续多日跟踪的测试。"
+        },
+        {
+          "en": "The cost of changing addresses during a connection has not been measured on Wi-Fi 6 or Wi-Fi 7 hardware.",
+          "zh": "连接期间换地址的代价没有在 Wi-Fi 6 或 Wi-Fi 7 硬件上测过。"
+        },
+        {
+          "en": "No source tests address changing together with hiding of the radio fingerprint, so protection against both is unmeasured.",
+          "zh": "没有来源同时测试更换地址与隐藏射频指纹，因此两者兼顾的效果未知。"
+        }
+      ]
+    },
+    {
+      "id": "protected-network-attacks",
+      "question_en": "What can someone nearby, or on the same network, still do to a WPA2 or WPA3 network, and can it be detected?",
+      "question_zh": "附近的人或同一网络内的用户，对 WPA2 或 WPA3 网络还能做什么？能否检测出来？",
+      "summary_en": "Protected management frames stop forged disconnects: 0% of clients dropped with them, 100% without, in one testbed. Separation between users of one network is weaker: AirSnitch got past client isolation on every router and network it tested. Many networks are also set up with old protection; in a sample of 1,087 industrial networks, 1.9% used WPA3. Machine-learning detectors score above 0.99 on attack types seen in training, but 0.859 (a different measure) on types they were not trained on.",
+      "summary_zh": "受保护管理帧能阻止伪造断连：在一个测试平台上，启用时客户端掉线率为 0%，不启用时为 100%。同一网络内用户之间的隔离较弱：AirSnitch 在其测试的每台路由器和每个网络上都绕过了客户端隔离。许多网络仍使用旧的保护方式；在 1,087 个工业网络样本中，只有 1.9% 使用 WPA3。机器学习检测器对训练中见过的攻击类型得分超过 0.99，对未训练过的类型则为 0.859（指标不同）。",
+      "metrics": [
+        {
+          "id": "clients_dropped_pct",
+          "label_en": "Clients disconnected by forged frames",
+          "label_zh": "被伪造帧断开的客户端比例",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "devices_affected_pct",
+          "label_en": "Tested devices or networks affected",
+          "label_zh": "受影响的被测设备或网络比例",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "network_share_pct",
+          "label_en": "Share of surveyed networks",
+          "label_zh": "占所调查网络的比例",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "detection_score",
+          "label_en": "Attack detection score (0-1)",
+          "label_zh": "攻击检测得分（0-1）",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "clients_dropped_pct",
+          "value": 0,
+          "value_text": "0% disconnected",
+          "conditions_en": "WPA2 with protected management frames, and WPA3; software access point, commodity cards, three clients, five repetitions",
+          "conditions_zh": "启用受保护管理帧的 WPA2 以及 WPA3；软件 AP、普通网卡，三台客户端，重复五次",
+          "evidence": "testbed",
+          "who": "Carbajal and Jodeiri Akbarfam (Washington State University)",
+          "date": "2026-02-26",
+          "entry": "2026-05-30_arxiv-deauth-resilience-pmf-testbed",
+          "url": "https://arxiv.org/abs/2602.23513"
+        },
+        {
+          "metric": "clients_dropped_pct",
+          "value": 100,
+          "value_text": "100% disconnected, in about 0.22-0.28 s",
+          "conditions_en": "Open, WPA1, and WPA2 without protected management frames; same testbed",
+          "conditions_zh": "开放网络、WPA1 以及未启用受保护管理帧的 WPA2；同一平台",
+          "evidence": "testbed",
+          "who": "Carbajal and Jodeiri Akbarfam, unprotected case",
+          "date": "2026-02-26",
+          "entry": "2026-05-30_arxiv-deauth-resilience-pmf-testbed",
+          "url": "https://arxiv.org/abs/2602.23513",
+          "baseline": true
+        },
+        {
+          "metric": "devices_affected_pct",
+          "value": 100,
+          "value_text": "every tested router and network affected by at least one attack",
+          "conditions_en": "Client isolation on; five home routers, DD-WRT, OpenWrt, and Ubiquiti, Cisco and LANCOM equipment; the attacker is already a user of the network",
+          "conditions_zh": "开启客户端隔离；五款家用路由器、DD-WRT、OpenWrt，以及 Ubiquiti、Cisco、LANCOM 设备；攻击者已是网络用户",
+          "evidence": "testbed",
+          "who": "AirSnitch (Zhou et al.)",
+          "date": "2026-02-24",
+          "entry": "2026-05-03_ndss-airsnitch-wifi-client-isolation",
+          "url": "https://news.ucr.edu/articles/2026/02/24/ucr-computer-scientists-reveal-wi-fi-security-flaws"
+        },
+        {
+          "metric": "devices_affected_pct",
+          "value": 93.75,
+          "value_text": "75 of 80 networks (93.75%)",
+          "conditions_en": "Taking over a victim’s TCP connection by watching the size of encrypted frames; 80 real networks",
+          "conditions_zh": "通过观察加密帧长度劫持受害者 TCP 连接；80 个真实网络",
+          "evidence": "field",
+          "who": "Off-path TCP hijacking study",
+          "date": "2024-02-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2402.12716"
+        },
+        {
+          "metric": "devices_affected_pct",
+          "value": 76.5,
+          "value_text": "52 of 68 devices that support fragmentation (76.5%, derived)",
+          "conditions_en": "Accepting frame fragments whose packet numbers do not follow each other; devices of 2021",
+          "conditions_zh": "接受包序号不连续的帧分片；2021 年的设备",
+          "evidence": "testbed",
+          "who": "FragAttacks (Vanhoef)",
+          "date": "2021-05",
+          "entry": null,
+          "url": "https://papers.mathyvanhoef.com/usenix2021.pdf"
+        },
+        {
+          "metric": "network_share_pct",
+          "value": 1.9,
+          "value_text": "WPA3 1.9%; WPA2 73.9%; WEP, WPA or open 14.1% (sum derived)",
+          "conditions_en": "1,087 industrial networks picked by network name from the crowdsourced WiGLE database; 10% unknown",
+          "conditions_zh": "按网络名从众包数据库 WiGLE 中筛出的 1,087 个工业网络；10% 未知",
+          "evidence": "field",
+          "who": "Kampourakis et al. (NTNU)",
+          "date": "2025-09-21",
+          "entry": "2026-08-19_arxiv-industrial-wifi-wigle-measurement",
+          "url": "https://arxiv.org/abs/2509.16987"
+        },
+        {
+          "metric": "network_share_pct",
+          "value": 45,
+          "value_text": "45% advertised Wi-Fi Protected Setup (WPS)",
+          "conditions_en": "Drive survey near stadiums, airports and tourist areas in three Mexican cities; 84,588 signals",
+          "conditions_zh": "在墨西哥三座城市的体育场、机场和旅游区附近驾车采集；84,588 个信号",
+          "evidence": "field",
+          "who": "Kaspersky",
+          "date": "2026-06-02",
+          "entry": null,
+          "url": "https://securelist.com/wardriving-assessment-in-mexico-fifa-world-cup-2026/119996/"
+        },
+        {
+          "metric": "detection_score",
+          "value": 0.9963,
+          "value_text": "Macro-F1 0.9963",
+          "conditions_en": "14 classes of the AWID3 dataset, all attack types also in training",
+          "conditions_zh": "AWID3 数据集 14 类，所有攻击类型都出现在训练集中",
+          "evidence": "testbed",
+          "who": "AS-MoE (Titouni et al.)",
+          "date": "2026-12-04",
+          "entry": "2026-12-10_arxiv-as-moe-sparse-expert-80211-intrusion-detection",
+          "url": "https://arxiv.org/abs/2612.07101"
+        },
+        {
+          "metric": "detection_score",
+          "value": 0.859,
+          "value_text": "area under the ROC curve 0.859; 73.5% of unseen-type frames flagged at 3.8% false alarms",
+          "conditions_en": "AWID3, each of 13 attack types left out of training in turn; signal strength and addresses removed",
+          "conditions_zh": "AWID3，依次把 13 类攻击之一排除在训练之外；去除信号强度和地址",
+          "evidence": "testbed",
+          "who": "ZeroSphere (Himeur et al.)",
+          "date": "2026-12-02",
+          "entry": "2026-12-04_arxiv-zerosphere-open-set-recognition-wifi-intrusion-detection-awid3",
+          "url": "https://arxiv.org/abs/2612.03530"
+        },
+        {
+          "metric": "detection_score",
+          "value": 0.821,
+          "value_text": "area under the ROC curve 0.821",
+          "conditions_en": "Same left-out test, random forest confidence",
+          "conditions_zh": "同一留出测试，随机森林置信度",
+          "evidence": "testbed",
+          "who": "Random forest, measured by the ZeroSphere authors",
+          "date": "2026-12-02",
+          "entry": "2026-12-04_arxiv-zerosphere-open-set-recognition-wifi-intrusion-detection-awid3",
+          "url": "https://arxiv.org/abs/2612.03530",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Protect management frames",
+          "name_zh": "保护管理帧",
+          "idea_en": "Sign disconnect and similar frames so that a forged one is ignored.",
+          "idea_zh": "对断连等管理帧做完整性保护，使伪造帧被忽略。",
+          "strength_en": "No forged disconnect succeeded in the five-setting comparison.",
+          "strength_zh": "在五种配置的对比中没有伪造断连成功。",
+          "limit_en": "Depends on the implementation: a researcher’s report on one vendor driver, CVE records for hostapd and the OpenWrt 25.12.7 notes each describe a way to disconnect clients despite it in specific software.",
+          "limit_zh": "取决于具体实现：一位研究者针对某厂商驱动的报告、hostapd 的 CVE 记录以及 OpenWrt 25.12.7 发布说明，分别描述了在特定软件中绕过该保护断开客户端的方式。",
+          "refs": [
+            {
+              "label": "Deauthentication testbed, 2026",
+              "entry": "2026-05-30_arxiv-deauth-resilience-pmf-testbed",
+              "url": "https://arxiv.org/abs/2602.23513"
+            },
+            {
+              "label": "OpenWrt 25.12.7, 2026",
+              "entry": "2026-12-26_openwrt-25-12-7-security-release-hostapd-iwinfo",
+              "url": "https://github.com/openwrt/openwrt/releases/tag/v25.12.7"
+            },
+            {
+              "label": "mt_wifi report, 2026",
+              "entry": "2026-12-15_saenguine-mediatek-mt-wifi-driver-wpa3-auth-bypass-report",
+              "url": "https://subjective.work/blog/saenguine/en.html"
+            },
+            {
+              "label": "hostapd CVE records, 2026",
+              "entry": "2026-12-24_hostapd-2-12-cve-batch-mlo-ft-owe-proofnet",
+              "url": "https://www.vulncheck.com/advisories/hostapd-2.12-through-2.12.2-missing-authorization-via-ap-mld-link-reconfiguration-request"
+            }
+          ]
+        },
+        {
+          "name_en": "Separate users at every layer",
+          "name_zh": "在各层隔离用户",
+          "idea_en": "Give each group its own broadcast key and check a client’s identity at the radio, switching and IP layers.",
+          "idea_zh": "为每个组使用独立的广播密钥，并在无线、交换和 IP 层都核对客户端身份。",
+          "strength_en": "Targets the three root causes named by AirSnitch.",
+          "strength_zh": "针对 AirSnitch 指出的三个根因。",
+          "limit_en": "Isolation has no common definition, so each vendor differs; Cisco says the attacks are opportunistic and unlikely to work in a properly layered network.",
+          "limit_zh": "隔离没有统一定义，各厂商做法不同；Cisco 认为这类攻击属机会性攻击，在分层防护得当的网络中不易成功。",
+          "refs": [
+            {
+              "label": "AirSnitch, 2026",
+              "entry": "2026-05-03_ndss-airsnitch-wifi-client-isolation",
+              "url": "https://news.ucr.edu/articles/2026/02/24/ucr-computer-scientists-reveal-wi-fi-security-flaws"
+            },
+            {
+              "label": "AirSnitch paper (PDF)",
+              "entry": null,
+              "url": "https://www.cs.ucr.edu/~zhiyunq/pub/ndss26_airsnitch.pdf"
+            },
+            {
+              "label": "Cisco recommendations, 2026",
+              "entry": null,
+              "url": "https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/225587-review-and-recommendations-for.html"
+            }
+          ]
+        },
+        {
+          "name_en": "Bind the channel into the key exchange",
+          "name_zh": "把信道信息绑定进密钥交换",
+          "idea_en": "Sign the operating channel in the WPA2 handshake so that a relay on another channel is noticed.",
+          "idea_zh": "在 WPA2 握手中对工作信道做认证，使另一信道上的中继被发现。",
+          "strength_en": "Adds 23 bytes and about 17 lines of code; checked with a formal model.",
+          "strength_zh": "只增加 23 字节和约 17 行代码；经过形式化模型检验。",
+          "limit_en": "The paper reports no run of the full relay attack against the protected build.",
+          "limit_zh": "论文没有报告对加固版本运行完整中继攻击的结果。",
+          "refs": [
+            {
+              "label": "A-OCI, 2026",
+              "entry": "2026-12-07_arxiv-authenticated-operating-channel-info-wpa2-4way-handshake-krack-mitigation",
+              "url": "https://arxiv.org/abs/2612.05034"
+            }
+          ]
+        },
+        {
+          "name_en": "Detect attacks by listening",
+          "name_zh": "通过监听检测攻击",
+          "idea_en": "Classify captured frames, or spectrum readings for jamming, with a trained model.",
+          "idea_zh": "用训练好的模型对捕获的帧分类，或用频谱读数识别干扰。",
+          "strength_en": "Works beside existing access points without changing clients.",
+          "strength_zh": "可与现有 AP 并行工作，无需改动客户端。",
+          "limit_en": "Weak on new conditions: at least 97% of key-reinstallation and malware frames were not flagged as unknown in the ZeroSphere test, and a jamming detector fell to F1 0.11-0.31 on a held-out low-power 5 GHz jamming case.",
+          "limit_zh": "对新条件效果差：在 ZeroSphere 的测试中，至少 97% 的密钥重装攻击帧和恶意软件帧未被标为未知；在未参与训练的 5 GHz 低功率干扰条件下，干扰检测 F1 降到 0.11-0.31。",
+          "refs": [
+            {
+              "label": "ZeroSphere, 2026",
+              "entry": "2026-12-04_arxiv-zerosphere-open-set-recognition-wifi-intrusion-detection-awid3",
+              "url": "https://arxiv.org/abs/2612.03530"
+            },
+            {
+              "label": "AS-MoE, 2026",
+              "entry": "2026-12-10_arxiv-as-moe-sparse-expert-80211-intrusion-detection",
+              "url": "https://arxiv.org/abs/2612.07101"
+            },
+            {
+              "label": "WiFiSpectralJam, 2026",
+              "entry": "2026-08-18_arxiv-wifispectraljam-jamming-dataset",
+              "url": "https://arxiv.org/abs/2608.15728"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-08",
+          "event_en": "Dragonblood shows password leaks in early WPA3 software; searching ten billion passwords cost under US$1 of cloud time.",
+          "event_zh": "Dragonblood 揭示早期 WPA3 软件的口令泄露；搜索一百亿个口令的云计算费用不到 1 美元。",
+          "entry": null,
+          "url": "https://papers.mathyvanhoef.com/dragonblood.pdf"
+        },
+        {
+          "date": "2021-05",
+          "event_en": "FragAttacks finds every tested device open to at least one flaw in frame splitting or merging.",
+          "event_zh": "FragAttacks 发现每台被测设备都至少受一个分片或聚合缺陷影响。",
+          "entry": null,
+          "url": "https://papers.mathyvanhoef.com/usenix2021.pdf"
+        },
+        {
+          "date": "2024-02",
+          "event_en": "Encrypted frame sizes are shown to be enough to take over TCP connections.",
+          "event_zh": "研究表明仅凭加密帧长度即可劫持 TCP 连接。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2402.12716"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "AirSnitch bypasses client isolation on all tested equipment.",
+          "event_zh": "AirSnitch 在所有被测设备上绕过客户端隔离。",
+          "entry": "2026-05-03_ndss-airsnitch-wifi-client-isolation",
+          "url": "https://news.ucr.edu/articles/2026/02/24/ucr-computer-scientists-reveal-wi-fi-security-flaws"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "A field study demonstrates session theft and fake hotspots on paid rural Wi-Fi in the Philippines and India.",
+          "event_zh": "一项实地研究在菲律宾和印度的农村付费 Wi-Fi 上演示了会话盗用和假热点。",
+          "entry": "2026-05-04_arxiv-rural-wifi-security-piso-pmwani",
+          "url": "https://arxiv.org/abs/2604.02774"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "ZeroSphere scores intrusion detectors on attack types they were not trained on.",
+          "event_zh": "ZeroSphere 用未训练过的攻击类型评估入侵检测器。",
+          "entry": "2026-12-04_arxiv-zerosphere-open-set-recognition-wifi-intrusion-detection-awid3",
+          "url": "https://arxiv.org/abs/2612.03530"
+        }
+      ],
+      "shipping_en": "WPA3 and protected management frames ship in current equipment, and OpenWrt offers WPA3-only and mixed modes. OpenWrt 25.12.6 stopped offering two newer WPA3 options by default because some clients failed to connect; the project puts the share of incompatible clients at about 15%. For client isolation, Cisco recommends layered network controls rather than a single fix.",
+      "shipping_zh": "WPA3 和受保护管理帧已在现有设备中提供，OpenWrt 支持纯 WPA3 和混合模式。OpenWrt 25.12.6 因部分客户端无法连接，默认不再提供两项较新的 WPA3 选项；该项目称约 15% 的客户端不兼容。对于客户端隔离，Cisco 建议采用分层网络控制，而不是单一修复。",
+      "shipping_refs": [
+        {
+          "label": "OpenWrt 25.12.6, 2026",
+          "entry": "2026-10-19_openwrt-25-12-6-release-gcmp256-sae-ext-key-default-off-hostapd-mlo-fixes",
+          "url": "https://forum.openwrt.org/t/openwrt-25-12-6-service-release/254604"
+        },
+        {
+          "label": "OpenWrt WPA3 and Pixel thread, 2026",
+          "entry": "2026-09-17_openwrt-wpa3-sae-ft-pixel-interop-thread",
+          "url": "https://forum.openwrt.org/t/google-pixel-phones-wi-fi-encryption-wpa3-sae-problems/251780"
+        },
+        {
+          "label": "Cisco on AirSnitch, 2026",
+          "entry": null,
+          "url": "https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/225587-review-and-recommendations-for.html"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source re-tests client isolation after vendors have issued fixes.",
+          "zh": "没有来源在厂商发布修复后重新测试客户端隔离。"
+        },
+        {
+          "en": "No representative count of WPA3-only, mixed and WPA2 networks in homes was found; the surveys read cover industrial sites and tourist areas.",
+          "zh": "未找到家庭中纯 WPA3、混合模式和 WPA2 网络的代表性统计；所读调查只覆盖工业场所和旅游区。"
+        },
+        {
+          "en": "The intrusion detectors are scored on one recorded dataset; none reports false alarms per day on a live network.",
+          "zh": "入侵检测器都在同一录制数据集上评分，没有报告在真实网络上每天的误报数。"
+        },
+        {
+          "en": "Attacks and detection on multi-link Wi-Fi 7 connections are not measured in these papers.",
+          "zh": "这些论文没有测量 Wi-Fi 7 多链路连接上的攻击与检测。"
+        }
+      ]
+    },
+    {
+      "id": "driver-firmware-flaws",
+      "question_en": "How exposed are Wi-Fi chips, drivers and access-point software to attacks sent over the air, before any login?",
+      "question_zh": "Wi-Fi 芯片、驱动和 AP 软件在登录之前，对空口攻击的暴露程度如何？",
+      "summary_en": "Many of the flaws disclosed in late 2026 sit in the code that reads incoming frames or runs the login, not in the encryption itself. CERT/CC describes a pre-login memory overflow in MediaTek access-point drivers, and an independent researcher claims to have joined WPA3 networks without the password through the same vendor’s mt_wifi driver. The December 2026 bulletins of MediaTek and Qualcomm list further Wi-Fi flaws, including one in a Wi-Fi 8 element. Counts below depend on how hard someone looked, so they do not rank vendors.",
+      "summary_zh": "2026 年底披露的缺陷有许多位于解析接收帧或执行登录流程的代码，而不是加密算法本身。CERT/CC 描述了 MediaTek AP 驱动中登录前即可触发的内存溢出；一位独立研究者称，通过同一厂商的 mt_wifi 驱动可在不知道口令的情况下加入 WPA3 网络。MediaTek 和 Qualcomm 的 2026 年 12 月公告还列出其他 Wi-Fi 缺陷，其中包括一个 Wi-Fi 8 信元的解析缺陷。下列数量取决于查找力度，不能用来给厂商排名。",
+      "metrics": [
+        {
+          "id": "flaws_count",
+          "label_en": "Flaws listed in one study or bulletin",
+          "label_zh": "单项研究或公告列出的缺陷数",
+          "unit": "flaws",
+          "better": "neutral"
+        },
+        {
+          "id": "cvss",
+          "label_en": "Severity score (CVSS)",
+          "label_zh": "严重性评分（CVSS）",
+          "unit": "points",
+          "better": "neutral"
+        },
+        {
+          "id": "key_state_s",
+          "label_en": "Time to find the random-generator state of a captured login",
+          "label_zh": "还原已捕获登录的随机数发生器状态所需时间",
+          "unit": "s",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "flaws_count",
+          "value": 21,
+          "value_text": "21 previously unknown flaws, 7 with CVE numbers",
+          "conditions_en": "Automatic testing with sent and received frames, eight Wi-Fi cards, 24 hours each",
+          "conditions_zh": "用收发双向帧自动测试，八款 Wi-Fi 网卡，每款 24 小时",
+          "evidence": "testbed",
+          "who": "DualFuzz (Chen et al., Tsinghua University)",
+          "date": "2025-11",
+          "entry": null,
+          "url": "https://tsingpig.github.io/files/ASE%202025%20papers/ASE%202025/pdfs/ASE2025-5DQL9ko9OwpjaORDC0qal7/573300a765/573300a765.pdf"
+        },
+        {
+          "metric": "flaws_count",
+          "value": 35,
+          "value_text": "35 entries marked wlan: 19 High, 16 Medium",
+          "conditions_en": "One monthly bulletin with its two later updates; many chipsets",
+          "conditions_zh": "一期月度公告及其两次更新；涉及多款芯片",
+          "evidence": "vendor-claim",
+          "who": "MediaTek",
+          "date": "2026-12-28",
+          "entry": "2026-12-29_mediatek-dec-bulletin-wlan-cves-ap-chipsets",
+          "url": "https://www.mediatek.com/product-security-bulletin/December-2026"
+        },
+        {
+          "metric": "flaws_count",
+          "value": 8,
+          "value_text": "8 CVE records",
+          "conditions_en": "hostapd access-point software, mostly 2.12 to 2.12.2; multi-link, fast roaming and open-encryption code; scores and text by VulnCheck",
+          "conditions_zh": "hostapd AP 软件，多为 2.12 至 2.12.2；涉及多链路、快速漫游和开放加密代码；评分与描述出自 VulnCheck",
+          "evidence": "vendor-claim",
+          "who": "proofnet Security Research, records by VulnCheck",
+          "date": "2026-12-21",
+          "entry": "2026-12-24_hostapd-2-12-cve-batch-mlo-ft-owe-proofnet",
+          "url": "https://www.vulncheck.com/advisories/hostapd-2.12-through-2.12.2-missing-authorization-via-ap-mld-link-reconfiguration-request"
+        },
+        {
+          "metric": "flaws_count",
+          "value": 13,
+          "value_text": "13 issues in 1,116 test cases",
+          "conditions_en": "Wi-Fi calling (VoWiFi) on 21 commercial phones",
+          "conditions_zh": "21 款商用手机的 Wi-Fi 通话（VoWiFi）",
+          "evidence": "testbed",
+          "who": "VWAttacker (Karim et al.)",
+          "date": "2025-08-02",
+          "entry": "2026-05-01_arxiv-vwattacker-vowifi-security",
+          "url": "https://arxiv.org/abs/2508.01469"
+        },
+        {
+          "metric": "cvss",
+          "value": 8.8,
+          "value_text": "8.8 in the CISA-ADP record; TP-Link rates the same flaw 6.4",
+          "conditions_en": "CVE-2026-79062, fragment reassembly in MediaTek access-point drivers; attacker in radio range, no login",
+          "conditions_zh": "CVE-2026-79062，MediaTek AP 驱动的分片重组；攻击者在无线范围内，无需登录",
+          "evidence": "vendor-claim",
+          "who": "CISA-ADP score, cited with the TP-Link advisory",
+          "date": "2026-12-14",
+          "entry": "2026-12-22_tplink-advisory-mediatek-wifi-ap-driver-fragment-reassembly-cve-2026-79062",
+          "url": "https://www.vigi.com/us/support/faq/5434/"
+        },
+        {
+          "metric": "cvss",
+          "value": 7.5,
+          "value_text": "7.5 for each of four flaws",
+          "conditions_en": "Malformed elements in received frames cause a temporary crash; one is in the Wi-Fi 8 UHR Operation element",
+          "conditions_zh": "接收帧中的畸形信元导致短暂崩溃；其中一个位于 Wi-Fi 8 的 UHR Operation 信元",
+          "evidence": "vendor-claim",
+          "who": "Qualcomm",
+          "date": "2026-12-08",
+          "entry": "2026-12-30_qualcomm-dec-bulletin-wlan-cves-uhr-element",
+          "url": "https://docs.qualcomm.com/product/publicresources/securitybulletin/december-2026-bulletin.html"
+        },
+        {
+          "metric": "cvss",
+          "value": 10.0,
+          "value_text": "10.0 for the highest of the UniFi OS flaws",
+          "conditions_en": "Management software of access points, reached over the network rather than by radio; from press reports, the vendor page could not be read",
+          "conditions_zh": "AP 管理软件，经网络而非无线触达；据媒体报道，厂商页面无法读取",
+          "evidence": "vendor-claim",
+          "who": "Ubiquiti bulletin 067, via beyondmachines.net",
+          "date": "2026-08-26",
+          "entry": "2026-08-29_ubiquiti-unifi-bulletin-067-22-cves",
+          "url": "https://beyondmachines.net/event_details/ubiquiti-patches-22-vulnerabilities-in-unifi-ecosystem-including-three-cvss-10-0-flaws-i-h-1-7-g"
+        },
+        {
+          "metric": "key_state_s",
+          "value": 2.4,
+          "value_text": "about 2.4 s in one run; full search estimated at about 10 s",
+          "conditions_en": "32-bit random generator in the mt_wifi driver, one captured WPA3 login, one router model, laptop; single unreviewed report",
+          "conditions_zh": "mt_wifi 驱动中的 32 位随机数发生器，一次捕获的 WPA3 登录，一款路由器，笔记本；单一且未经评审的报告",
+          "evidence": "testbed",
+          "who": "SAEnguine report (independent researcher)",
+          "date": "2026-12-12",
+          "entry": "2026-12-15_saenguine-mediatek-mt-wifi-driver-wpa3-auth-bypass-report",
+          "url": "https://subjective.work/blog/saenguine/en.html"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Send malformed frames and watch",
+          "name_zh": "发送畸形帧并观察",
+          "idea_en": "Generate unusual frames automatically and look for crashes or wrong replies.",
+          "idea_zh": "自动生成异常帧，观察是否崩溃或应答错误。",
+          "strength_en": "Works on closed products; testing both directions found flaws that one-way tools missed in the DualFuzz comparison.",
+          "strength_zh": "可用于闭源产品；在 DualFuzz 的对比中，双向测试发现了单向工具遗漏的缺陷。",
+          "limit_en": "Sees only visible failures, and each device needs its own radio time.",
+          "limit_zh": "只能看到外在故障，且每台设备都要占用空口测试时间。",
+          "refs": [
+            {
+              "label": "DualFuzz, 2025",
+              "entry": null,
+              "url": "https://tsingpig.github.io/files/ASE%202025%20papers/ASE%202025/pdfs/ASE2025-5DQL9ko9OwpjaORDC0qal7/573300a765/573300a765.pdf"
+            },
+            {
+              "label": "VWAttacker, 2025",
+              "entry": "2026-05-01_arxiv-vwattacker-vowifi-security",
+              "url": "https://arxiv.org/abs/2508.01469"
+            }
+          ]
+        },
+        {
+          "name_en": "Analyse the driver file",
+          "name_zh": "分析驱动文件",
+          "idea_en": "Turn the compiled driver into readable code and prove whether a size check allows too much data.",
+          "idea_zh": "把编译后的驱动还原为可读代码，并证明长度检查是否放行过多数据。",
+          "strength_en": "By the speaker’s account, one pipeline checked 260 guarded copy sites and found 15 proven overflows, one of them CVE-2026-79062.",
+          "strength_zh": "据演讲者称，一套流程检查了 260 处带长度检查的内存拷贝，发现 15 处已证明的溢出，其中之一为 CVE-2026-79062。",
+          "limit_en": "The speaker’s own account; technical details are withheld, with a full write-up promised by February 2027.",
+          "limit_zh": "为演讲者自述；技术细节暂未公开，称将在 2027 年 2 月前发布完整报告。",
+          "refs": [
+            {
+              "label": "frag8 talk, 2026",
+              "entry": "2026-12-30_40c3-frag8-mediatek-wifi-driver-preauth-overflow",
+              "url": "https://media.ccc.de/v/40c3-2843-frag8-how-one-wifi-driver-bug-hits-every-router-that-ships-it"
+            }
+          ]
+        },
+        {
+          "name_en": "Run the driver outside the kernel",
+          "name_zh": "在内核之外运行驱动",
+          "idea_en": "Load the Linux driver as an ordinary program so that normal debugging and testing tools apply.",
+          "idea_zh": "把 Linux 驱动作为普通程序加载，以便使用常规调试和测试工具。",
+          "strength_en": "A crash does not take the computer down.",
+          "strength_zh": "崩溃不会使整机瘫痪。",
+          "limit_en": "Experimental; its tester was not shown and no flaw found with it was reported.",
+          "limit_zh": "仍属实验性；未展示测试器，也未报告用它发现的缺陷。",
+          "refs": [
+            {
+              "label": "Exsul, 2026",
+              "entry": "2026-12-30_40c3-exsul-linux-wifi-drivers-userspace",
+              "url": "https://media.ccc.de/v/40c3-2663-the-kernel-is-optional-running-wi-fi-drivers-in-userspace"
+            }
+          ]
+        },
+        {
+          "name_en": "Replace the vendor driver",
+          "name_zh": "更换厂商驱动",
+          "idea_en": "Install firmware built on open drivers and hostapd, where fixes are public.",
+          "idea_zh": "安装基于开源驱动和 hostapd 的固件，其修复公开可查。",
+          "strength_en": "Removes the closed login code criticised in the mt_wifi reports.",
+          "strength_zh": "去掉 mt_wifi 报告所指出问题的闭源登录代码。",
+          "limit_en": "Open software has flaws too: OpenWrt 25.12.7 fixed a severe web-server flaw and a forced-disconnect flaw.",
+          "limit_zh": "开源软件同样有缺陷：OpenWrt 25.12.7 修复了一个严重的 Web 服务器缺陷和一个强制断连缺陷。",
+          "refs": [
+            {
+              "label": "mt_wifi follow-up, 2026",
+              "entry": "2026-12-24_mt-wifi-followup-glinet-4-11-5-fix-residual-flaws",
+              "url": "https://subjective.work/blog/piskuit/en.html"
+            },
+            {
+              "label": "OpenWrt 25.12.7, 2026",
+              "entry": "2026-12-26_openwrt-25-12-7-security-release-hostapd-iwinfo",
+              "url": "https://github.com/openwrt/openwrt/releases/tag/v25.12.7"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-05",
+          "event_en": "FragAttacks reports common coding errors in frame splitting besides three design flaws.",
+          "event_zh": "FragAttacks 除三个设计缺陷外，还报告了分片处理中的常见编码错误。",
+          "entry": null,
+          "url": "https://papers.mathyvanhoef.com/usenix2021.pdf"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "DualFuzz reports 21 unknown flaws in eight Wi-Fi cards.",
+          "event_zh": "DualFuzz 报告八款 Wi-Fi 网卡中的 21 个未知缺陷。",
+          "entry": null,
+          "url": "https://tsingpig.github.io/files/ASE%202025%20papers/ASE%202025/pdfs/ASE2025-5DQL9ko9OwpjaORDC0qal7/573300a765/573300a765.pdf"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A researcher discloses a pre-login flaw in Broadcom router code that he dates back to at least 2010.",
+          "event_zh": "一位研究者披露 Broadcom 路由器代码中登录前即可触发的缺陷，称其至少可追溯到 2010 年。",
+          "entry": "2026-10-19_hn-broadcom-wifi-wps-eap-parser-overflow-ecos-linux-routers",
+          "url": "https://news.ycombinator.com/item?id=50122058"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A report claims password-free joining of WPA3 networks through MediaTek’s mt_wifi driver.",
+          "event_zh": "一份报告称可通过 MediaTek 的 mt_wifi 驱动免口令加入 WPA3 网络。",
+          "entry": "2026-12-15_saenguine-mediatek-mt-wifi-driver-wpa3-auth-bypass-report",
+          "url": "https://subjective.work/blog/saenguine/en.html"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "CERT/CC publishes a note on CVE-2026-79062 in MediaTek access-point drivers.",
+          "event_zh": "CERT/CC 就 MediaTek AP 驱动的 CVE-2026-79062 发布通告。",
+          "entry": null,
+          "url": "https://kb.cert.org/vuls/id/171529"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A re-test of the GL.iNet update reports that some mt_wifi problems remain.",
+          "event_zh": "对 GL.iNet 更新的复测称部分 mt_wifi 问题仍然存在。",
+          "entry": "2026-12-24_mt-wifi-followup-glinet-4-11-5-fix-residual-flaws",
+          "url": "https://subjective.work/blog/piskuit/en.html"
+        }
+      ],
+      "shipping_en": "Fixes are available for part of these flaws: TP-Link lists fixed firmware for 27 product versions, Keenetic shipped a patched driver in KeeneticOS 5.2, GL.iNet released 4.11.5, and OpenWrt released 25.12.7. MediaTek and Qualcomm say patches went to device makers before publication; neither bulletin says which products carry them.",
+      "shipping_zh": "部分缺陷已有修复：TP-Link 列出 27 个产品版本的修复固件，Keenetic 在 KeeneticOS 5.2 中提供了修补后的驱动，GL.iNet 发布 4.11.5，OpenWrt 发布 25.12.7。MediaTek 和 Qualcomm 称已在公告前把补丁交给设备厂商，但公告都没有说明哪些产品已经包含补丁。",
+      "shipping_refs": [
+        {
+          "label": "TP-Link advisory, 2026",
+          "entry": "2026-12-22_tplink-advisory-mediatek-wifi-ap-driver-fragment-reassembly-cve-2026-79062",
+          "url": "https://www.vigi.com/us/support/faq/5434/"
+        },
+        {
+          "label": "frag8 and CERT/CC note, 2026",
+          "entry": "2026-12-30_40c3-frag8-mediatek-wifi-driver-preauth-overflow",
+          "url": "https://media.ccc.de/v/40c3-2843-frag8-how-one-wifi-driver-bug-hits-every-router-that-ships-it"
+        },
+        {
+          "label": "GL.iNet 4.11.5 re-test, 2026",
+          "entry": "2026-12-24_mt-wifi-followup-glinet-4-11-5-fix-residual-flaws",
+          "url": "https://subjective.work/blog/piskuit/en.html"
+        },
+        {
+          "label": "OpenWrt 25.12.7, 2026",
+          "entry": "2026-12-26_openwrt-25-12-7-security-release-hostapd-iwinfo",
+          "url": "https://github.com/openwrt/openwrt/releases/tag/v25.12.7"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The WPA3 password-bypass report rests on one researcher and one router model; no independent confirmation was found.",
+          "zh": "WPA3 免口令报告只依据一位研究者和一款路由器，未找到独立验证。"
+        },
+        {
+          "en": "No measurement of how many routers in use have received the December 2026 fixes.",
+          "zh": "没有数据说明在用路由器中有多少已获得 2026 年 12 月的修复。"
+        },
+        {
+          "en": "No systematic test of Wi-Fi 7 multi-link and Wi-Fi 8 frame-reading code across vendors was found.",
+          "zh": "未找到对各厂商 Wi-Fi 7 多链路和 Wi-Fi 8 帧解析代码的系统测试。"
+        },
+        {
+          "en": "The same flaw is scored 6.4 and 8.8 by different parties, so severity scores alone do not settle priority.",
+          "zh": "同一缺陷被不同机构评为 6.4 和 8.8，仅凭评分无法确定优先级。"
+        }
+      ]
+    },
+    {
+      "id": "stronger-key-setup",
+      "question_en": "What does it cost to make Wi-Fi login and key setup stronger, including against quantum computers?",
+      "question_zh": "加强 Wi-Fi 登录与密钥建立（包括抗量子计算机）要付出多大代价？",
+      "summary_en": "On a real Wi-Fi link in an office, enterprise login with post-quantum certificates took 0.19 s for ML-DSA-65 at 5 GHz against 0.08 s for RSA-2048, and 0.34 s against 0.11 s at 2.4 GHz; some hash-based signatures took seconds. For password-less encrypted networks, adding the ML-KEM-768 key exchange costs 2,296 bytes, with processing time measured only in a simulator without radios. Password-based WPA3 login has no measured post-quantum replacement in the sources read.",
+      "summary_zh": "在办公室真实 Wi-Fi 链路上，使用抗量子证书的企业登录在 5 GHz 上用 ML-DSA-65 需 0.19 秒，RSA-2048 为 0.08 秒；2.4 GHz 上分别为 0.34 秒和 0.11 秒；某些基于哈希的签名需要数秒。对于无口令的加密网络，加入 ML-KEM-768 密钥交换增加 2,296 字节，其处理时间只在无射频的仿真环境中测过。所读来源中，基于口令的 WPA3 登录没有经过实测的抗量子替代方案。",
+      "metrics": [
+        {
+          "id": "login_ms",
+          "label_en": "Login time",
+          "label_zh": "登录时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "added_bytes",
+          "label_en": "Extra bytes on the air per login",
+          "label_zh": "每次登录增加的空口字节数",
+          "unit": "bytes",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "login_ms",
+          "value": 190,
+          "value_text": "0.19 s median",
+          "conditions_en": "WPA-Enterprise (EAP-TLS) with ML-DSA-65 certificates and ML-KEM-768; 5 GHz, 20 MHz, same room, 100 runs; mini computers as access point and server",
+          "conditions_zh": "WPA-Enterprise（EAP-TLS），ML-DSA-65 证书加 ML-KEM-768；5 GHz，20 MHz，同一房间，100 次；迷你主机充当 AP 和服务器",
+          "evidence": "testbed",
+          "who": "WPA-Enterprise post-quantum study",
+          "date": "2026-01-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.22892"
+        },
+        {
+          "metric": "login_ms",
+          "value": 80,
+          "value_text": "0.08 s median",
+          "conditions_en": "Same setup, 5 GHz, RSA-2048 certificates with X25519",
+          "conditions_zh": "同一设置，5 GHz，RSA-2048 证书加 X25519",
+          "evidence": "testbed",
+          "who": "Classical login, same authors",
+          "date": "2026-01-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.22892",
+          "baseline": true
+        },
+        {
+          "metric": "login_ms",
+          "value": 340,
+          "value_text": "0.34 s median (RSA-2048: 0.11 s)",
+          "conditions_en": "ML-DSA-65 with ML-KEM-768; 2.4 GHz, lowest rate 1 Mbps, same room",
+          "conditions_zh": "ML-DSA-65 加 ML-KEM-768；2.4 GHz，最低速率 1 Mbps，同一房间",
+          "evidence": "testbed",
+          "who": "WPA-Enterprise post-quantum study",
+          "date": "2026-01-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.22892"
+        },
+        {
+          "metric": "login_ms",
+          "value": 740,
+          "value_text": "0.74 s median (RSA-2048: 0.17 s)",
+          "conditions_en": "ML-DSA-65 with ML-KEM-768; 2.4 GHz, signal below -70 dBm behind a wall",
+          "conditions_zh": "ML-DSA-65 加 ML-KEM-768；2.4 GHz，隔墙，信号低于 -70 dBm",
+          "evidence": "testbed",
+          "who": "WPA-Enterprise post-quantum study",
+          "date": "2026-01-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.22892"
+        },
+        {
+          "metric": "login_ms",
+          "value": 5910,
+          "value_text": "5.91 s median",
+          "conditions_en": "SLH-DSA-256f signatures with ML-KEM-1024; 2.4 GHz, signal below -70 dBm",
+          "conditions_zh": "SLH-DSA-256f 签名加 ML-KEM-1024；2.4 GHz，信号低于 -70 dBm",
+          "evidence": "testbed",
+          "who": "WPA-Enterprise post-quantum study",
+          "date": "2026-01-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.22892"
+        },
+        {
+          "metric": "login_ms",
+          "value": 1.41,
+          "value_text": "1.41 ms median against 1.17 ms without",
+          "conditions_en": "Association exchange only, password-less encryption (OWE) with ML-KEM-768 added; Linux radio simulator, no airtime",
+          "conditions_zh": "仅关联交互，无口令加密（OWE）加入 ML-KEM-768；Linux 射频仿真，不含空口时间",
+          "evidence": "emulated",
+          "who": "Abascal et al.",
+          "date": "2026-11-16",
+          "entry": "2026-11-18_arxiv-hybrid-ml-kem-owe-fils-post-quantum-wifi-key-establishment-hostapd",
+          "url": "https://arxiv.org/abs/2611.21528"
+        },
+        {
+          "metric": "login_ms",
+          "value": 257.1,
+          "value_text": "256.6-257.1 ms (upper end listed); 231.7 ms without",
+          "conditions_en": "Enterprise login (EAP-TEAP) with added decoy challenges; Linux radio simulator",
+          "conditions_zh": "企业登录（EAP-TEAP）加入诱饵挑战；Linux 射频仿真",
+          "evidence": "emulated",
+          "who": "Physical Layer Deception for EAP-TEAP",
+          "date": "2026-10-01",
+          "entry": "2026-10-12_arxiv-pld-eap-teap-wifi-auth",
+          "url": "https://arxiv.org/abs/2610.01580"
+        },
+        {
+          "metric": "added_bytes",
+          "value": 2296,
+          "value_text": "2,296 bytes (ML-KEM-512: 1,588; ML-KEM-1024: 3,168)",
+          "conditions_en": "Request plus response of OWE association with ML-KEM-768; captured frames in simulator",
+          "conditions_zh": "OWE 关联请求加响应，ML-KEM-768；在仿真环境中抓取的帧",
+          "evidence": "emulated",
+          "who": "Abascal et al.",
+          "date": "2026-11-16",
+          "entry": "2026-11-18_arxiv-hybrid-ml-kem-owe-fils-post-quantum-wifi-key-establishment-hostapd",
+          "url": "https://arxiv.org/abs/2611.21528"
+        },
+        {
+          "metric": "added_bytes",
+          "value": 23,
+          "value_text": "23 bytes per protected handshake message",
+          "conditions_en": "Signed channel information in the WPA2 handshake; Raspberry Pi 3 B+ access point",
+          "conditions_zh": "WPA2 握手中的带认证信道信息；Raspberry Pi 3 B+ 作 AP",
+          "evidence": "testbed",
+          "who": "A-OCI (Agrawal et al.)",
+          "date": "2026-12-03",
+          "entry": "2026-12-07_arxiv-authenticated-operating-channel-info-wpa2-4way-handshake-krack-mitigation",
+          "url": "https://arxiv.org/abs/2612.05034"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Post-quantum certificates for enterprise login",
+          "name_zh": "企业登录使用抗量子证书",
+          "idea_en": "Swap the certificate signatures and key exchange inside EAP-TLS, the TLS-based login method.",
+          "idea_zh": "在基于 TLS 的登录方法 EAP-TLS 中替换证书签名和密钥交换。",
+          "strength_en": "Fits existing servers with small code changes; resuming an earlier session removes most of the extra time.",
+          "strength_zh": "对现有服务器只需少量代码修改；恢复先前会话可消除大部分额外时间。",
+          "limit_en": "The stock limits on message rounds had to be raised, and weak 2.4 GHz links amplify large signatures.",
+          "limit_zh": "需要放宽默认的消息往返次数限制；弱 2.4 GHz 链路会放大大签名的代价。",
+          "refs": [
+            {
+              "label": "WPA-Enterprise study, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2601.22892"
+            }
+          ]
+        },
+        {
+          "name_en": "Hybrid key exchange in existing frames",
+          "name_zh": "在现有帧中做混合密钥交换",
+          "idea_en": "Carry a classical and an ML-KEM exchange together and derive the key from both.",
+          "idea_zh": "同时携带经典交换和 ML-KEM 交换，由两者共同导出密钥。",
+          "strength_en": "No extra round trip; ML-KEM-768 still fits one frame each way at a 1,500-byte limit.",
+          "strength_zh": "不增加往返；在 1,500 字节限制下 ML-KEM-768 每个方向仍可用一帧发送。",
+          "limit_en": "Does not identify the access point, and an attacker can strip the offer before connection in the prototype.",
+          "limit_zh": "不能证明 AP 身份；在原型中，攻击者可在连接前去掉该能力通告。",
+          "refs": [
+            {
+              "label": "Abascal et al., 2026",
+              "entry": "2026-11-18_arxiv-hybrid-ml-kem-owe-fils-post-quantum-wifi-key-establishment-hostapd",
+              "url": "https://arxiv.org/abs/2611.21528"
+            }
+          ]
+        },
+        {
+          "name_en": "Sign the frames sent before login",
+          "name_zh": "为登录前的帧签名",
+          "idea_en": "Hide signature bits in the preamble of the frames exchanged during connection.",
+          "idea_zh": "把签名比特隐藏在连接过程所交换帧的前导码中。",
+          "strength_en": "Detected 96-100% of relayed connections with about 2.2% more connection time, by the authors’ account.",
+          "strength_zh": "据作者报告，可检出 96-100% 的中继连接，连接时间约增加 2.2%。",
+          "limit_en": "Needs changes to the radio itself; shown on software-defined radios.",
+          "limit_zh": "需要改动射频处理本身；只在软件无线电上展示。",
+          "refs": [
+            {
+              "label": "Hoque and Rahbari, 2025",
+              "entry": "2026-05-05_arxiv-wifi6-ce-preamble-signature",
+              "url": "https://arxiv.org/abs/2501.01517"
+            }
+          ]
+        },
+        {
+          "name_en": "Set up the key over light",
+          "name_zh": "用光链路建立密钥",
+          "idea_en": "Run the key handshake over a LiFi link confined to the room, then use the key on Wi-Fi.",
+          "idea_zh": "在局限于室内的 LiFi 链路上完成密钥握手，再把密钥用于 Wi-Fi。",
+          "strength_en": "The handshake never crosses the radio channel; Wi-Fi traffic continued at about 80 Mbps in the demonstration.",
+          "strength_zh": "握手不经过无线电信道；演示中 Wi-Fi 流量维持在约 80 Mbps。",
+          "limit_en": "Key renewal failed when the light link was more than about 25 degrees off axis.",
+          "limit_zh": "光链路偏离轴线约 25 度以上时密钥更新失败。",
+          "refs": [
+            {
+              "label": "LightGuard, 2026",
+              "entry": "2026-06-01_arxiv-lightguard-lifi-key-bootstrapping",
+              "url": "https://arxiv.org/abs/2604.01092"
+            }
+          ]
+        },
+        {
+          "name_en": "Personal passwords on one network name",
+          "name_zh": "同一网络名下的个人口令",
+          "idea_en": "Learn which resident key a client uses on a WPA2 helper network, then move it to WPA3.",
+          "idea_zh": "先在 WPA2 辅助网络上识别客户端使用的住户口令，再把它转到 WPA3。",
+          "strength_en": "Works with unmodified phones; tested with 1,000 keys held on a server.",
+          "strength_zh": "无需改动手机；以服务器保存的 1,000 个口令做了测试。",
+          "limit_en": "The first contact still allows offline password guessing, and parts of the paper’s results table are still to be filled in.",
+          "limit_zh": "首次接入仍可被离线猜测口令；论文结果表中仍有部分数据待补。",
+          "refs": [
+            {
+              "label": "RA-CAPD, 2026",
+              "entry": "2026-10-15_arxiv-ra-capd-radius-companion-psk-wpa3-multi-psk",
+              "url": "https://arxiv.org/abs/2610.14410"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-08",
+          "event_en": "Dragonblood analyses the WPA3 password handshake and finds side-channel leaks.",
+          "event_zh": "Dragonblood 分析 WPA3 口令握手并发现侧信道泄露。",
+          "entry": null,
+          "url": "https://papers.mathyvanhoef.com/dragonblood.pdf"
+        },
+        {
+          "date": "2025-01",
+          "event_en": "A preamble-signature scheme protects connection frames on a Wi-Fi 6 radio prototype.",
+          "event_zh": "一种前导码签名方案在 Wi-Fi 6 射频原型上保护连接过程的帧。",
+          "entry": "2026-05-05_arxiv-wifi6-ce-preamble-signature",
+          "url": "https://arxiv.org/abs/2501.01517"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "Post-quantum enterprise login is timed on a real 2.4 and 5 GHz link.",
+          "event_zh": "在真实 2.4 和 5 GHz 链路上测量抗量子企业登录的时间。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.22892"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Cisco announces a Wi-Fi 7 access point with post-quantum functions.",
+          "event_zh": "Cisco 发布带抗量子功能的 Wi-Fi 7 AP。",
+          "entry": "2026-11-25_cisco-cw9176isec-quantum-resilient-wifi7-ap-pqc-over-the-air-auto-macsec",
+          "url": "https://blogs.cisco.com/networking/wireless-is-the-next-security-frontier-and-cisco-is-leading-the-way"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A hybrid ML-KEM exchange for password-less encryption is built into hostapd and wpa_supplicant.",
+          "event_zh": "在 hostapd 与 wpa_supplicant 中实现用于无口令加密的混合 ML-KEM 交换。",
+          "entry": "2026-11-18_arxiv-hybrid-ml-kem-owe-fils-post-quantum-wifi-key-establishment-hostapd",
+          "url": "https://arxiv.org/abs/2611.21528"
+        }
+      ],
+      "shipping_en": "Cisco announced the CW9176ISEC access point in October 2026 and says post-quantum protection over the air will be available from January across its Wi-Fi 7 access points, with an Intel client chipset and Windows support. The post gives no algorithm or timing figures. The enterprise-login study publishes its patches for hostapd and FreeRADIUS.",
+      "shipping_zh": "Cisco 于 2026 年 10 月发布 CW9176ISEC AP，并称从 1 月起在其 Wi-Fi 7 AP 上提供空口抗量子保护，客户端侧由 Intel 芯片和 Windows 支持。文章没有给出算法或时延数据。企业登录研究公开了其对 hostapd 和 FreeRADIUS 的补丁。",
+      "shipping_refs": [
+        {
+          "label": "Cisco CW9176ISEC, 2026",
+          "entry": "2026-11-25_cisco-cw9176isec-quantum-resilient-wifi7-ap-pqc-over-the-air-auto-macsec",
+          "url": "https://blogs.cisco.com/networking/wireless-is-the-next-security-frontier-and-cisco-is-leading-the-way"
+        },
+        {
+          "label": "WPA-Enterprise study, 2026",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.22892"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured post-quantum replacement for the WPA3 password handshake was found.",
+          "zh": "未找到经过实测的 WPA3 口令握手抗量子替代方案。"
+        },
+        {
+          "en": "The post-quantum exchange for password-less networks has not been timed on real radios.",
+          "zh": "无口令网络的抗量子交换没有在真实射频上测过时间。"
+        },
+        {
+          "en": "No measurement on low-power Internet-of-Things clients.",
+          "zh": "没有在低功耗物联网客户端上的测量。"
+        },
+        {
+          "en": "No figures on how longer logins affect roaming between access points or many clients joining at once.",
+          "zh": "没有数据说明登录变长对 AP 间漫游或大量客户端同时接入的影响。"
+        }
+      ]
+    },
+    {
+      "id": "radio-fingerprint-authentication",
+      "question_en": "Can a Wi-Fi device be recognised by the imperfections of its radio, on another day, in another place, and when unknown devices appear?",
+      "question_zh": "能否凭射频硬件的细微缺陷识别 Wi-Fi 设备，并在换日期、换地点以及出现未知设备时仍有效？",
+      "summary_en": "With 10 to 24 known devices, recent methods report above 95% on the day and place of training. The drop elsewhere is the main issue: a receiver set costing about US$30 kept above 95.5% for eight days but 86.74% on day nine, and 66.07% at 4 m without line of sight. A dataset paper shows accuracy falling from 99% to under 33% when only the receiver changes. The tests involve tens of devices, not the hundreds a site may hold.",
+      "summary_zh": "在 10 至 24 台已知设备的条件下，近期方法在训练当天和训练地点报告的准确率超过 95%。主要问题是换条件后的下降：一套约 30 美元的接收机 8 天内保持 95.5% 以上，第 9 天为 86.74%，4 m 非视距处为 66.07%。一篇数据集论文显示，仅更换接收机，准确率就从 99% 降到 33% 以下。这些测试只涉及几十台设备，而不是一个场所可能拥有的数百台。",
+      "metrics": [
+        {
+          "id": "id_accuracy_pct",
+          "label_en": "Device identification accuracy",
+          "label_zh": "设备识别准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "attack_success_pct",
+          "label_en": "Impersonation success",
+          "label_zh": "冒充成功率",
+          "unit": "%",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "id_accuracy_pct",
+          "value": 99.34,
+          "value_text": "up to 99.34%",
+          "conditions_en": "24 ESP32-C5 transmitters, three ESP32-C5 receivers, 802.11g on channel 11; same 2 m position as in training",
+          "conditions_zh": "24 台 ESP32-C5 发射机，3 台 ESP32-C5 接收机，信道 11 上的 802.11g；与训练相同的 2 m 位置",
+          "evidence": "testbed",
+          "who": "DeDom with DriftMix (Pan et al.)",
+          "date": "2026-12-15",
+          "entry": "2026-12-17_arxiv-channel-robust-rf-fingerprinting-esp32-commodity-wifi-chips",
+          "url": "https://arxiv.org/abs/2612.23552"
+        },
+        {
+          "metric": "id_accuracy_pct",
+          "value": 86.74,
+          "value_text": "86.74% nine days later; above 95.5% up to eight days",
+          "conditions_en": "Same system, no retraining",
+          "conditions_zh": "同一系统，不重新训练",
+          "evidence": "testbed",
+          "who": "DeDom with DriftMix (Pan et al.)",
+          "date": "2026-12-15",
+          "entry": "2026-12-17_arxiv-channel-robust-rf-fingerprinting-esp32-commodity-wifi-chips",
+          "url": "https://arxiv.org/abs/2612.23552"
+        },
+        {
+          "metric": "id_accuracy_pct",
+          "value": 66.07,
+          "value_text": "66.07%",
+          "conditions_en": "Same system, 4 m without line of sight",
+          "conditions_zh": "同一系统，4 m 非视距",
+          "evidence": "testbed",
+          "who": "DeDom with DriftMix (Pan et al.)",
+          "date": "2026-12-15",
+          "entry": "2026-12-17_arxiv-channel-robust-rf-fingerprinting-esp32-commodity-wifi-chips",
+          "url": "https://arxiv.org/abs/2612.23552"
+        },
+        {
+          "metric": "id_accuracy_pct",
+          "value": 47.56,
+          "value_text": "47.56%",
+          "conditions_en": "CSI-RFF with the same training aid, same 4 m position without line of sight",
+          "conditions_zh": "CSI-RFF 加相同训练辅助，同一 4 m 非视距位置",
+          "evidence": "testbed",
+          "who": "CSI-RFF, measured by Pan et al.",
+          "date": "2026-12-15",
+          "entry": "2026-12-17_arxiv-channel-robust-rf-fingerprinting-esp32-commodity-wifi-chips",
+          "url": "https://arxiv.org/abs/2612.23552",
+          "baseline": true
+        },
+        {
+          "metric": "id_accuracy_pct",
+          "value": 90.16,
+          "value_text": "90.16% average; 96.74% at the enrolment place",
+          "conditions_en": "10 USB adapters, 10 labelled packets each, four unseen indoor places, 802.11g; software-defined radio receiver",
+          "conditions_zh": "10 个 USB 网卡，每个 10 个带标签数据包，四个未见过的室内地点，802.11g；软件无线电接收机",
+          "evidence": "testbed",
+          "who": "Ambient-signal pre-training (Southeast University et al.)",
+          "date": "2026-12-11",
+          "entry": "2026-12-15_arxiv-rf-fingerprinting-pretraining-ambient-wifi-signals",
+          "url": "https://arxiv.org/abs/2612.18358"
+        },
+        {
+          "metric": "id_accuracy_pct",
+          "value": 99.53,
+          "value_text": "99.53% average",
+          "conditions_en": "19 Wi-Fi network cards, four channel measurements per decision, unseen real scenarios",
+          "conditions_zh": "19 块 Wi-Fi 网卡，每次判定用 4 个信道测量，未见过的真实场景",
+          "evidence": "testbed",
+          "who": "DeepCRF (Kong and Chen)",
+          "date": "2024-11-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2411.06925"
+        },
+        {
+          "metric": "id_accuracy_pct",
+          "value": 95.91,
+          "value_text": "95.91%, including rejection of unknown devices",
+          "conditions_en": "12 known and 7 unknown devices; DeepCRF dataset with augmentation",
+          "conditions_zh": "12 台已知、7 台未知设备；DeepCRF 数据集加数据增强",
+          "evidence": "testbed",
+          "who": "C2T-OpenMax (Zhang et al., Xidian University)",
+          "date": "2026-09-02",
+          "entry": "2026-09-04_arxiv-c2t-openmax-open-set-wifi-rff",
+          "url": "https://arxiv.org/abs/2609.02007"
+        },
+        {
+          "metric": "id_accuracy_pct",
+          "value": 33,
+          "value_text": "less than 33%, from 99% on the training receiver",
+          "conditions_en": "Classifier trained on one receiver and tested on different receivers; WiSig dataset, software-defined radio receivers",
+          "conditions_zh": "在一台接收机上训练，在其他接收机上测试；WiSig 数据集，软件无线电接收机",
+          "evidence": "testbed",
+          "who": "WiSig (Hanna et al.), receiver-change test",
+          "date": "2021-12-31",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2112.15363"
+        },
+        {
+          "metric": "attack_success_pct",
+          "value": 95,
+          "value_text": "about 95% in one attempt (single antenna); about 76% within five attempts (several antennas)",
+          "conditions_en": "Defeating channel-based device authentication by rebuilding the channel from overheard beamforming feedback; three commodity access points",
+          "conditions_zh": "由窃听到的波束成形反馈重建信道，从而破解基于信道的设备认证；三款普通 AP",
+          "evidence": "testbed",
+          "who": "BFIAttack",
+          "date": "2026-04-05",
+          "entry": "2026-05-25_arxiv-bfi-attack-wifi-phy-security",
+          "url": "https://arxiv.org/abs/2604.04179"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Remove the channel, keep the radio",
+          "name_zh": "去除信道、保留硬件特征",
+          "idea_en": "Estimate and divide out the propagation channel so that only transmitter errors remain.",
+          "idea_zh": "估计并消除传播信道，只留下发射机误差。",
+          "strength_en": "Works from normal channel measurements; one study reports stable features for more than a year.",
+          "strength_zh": "可使用普通信道测量；一项研究报告特征一年以上保持稳定。",
+          "limit_en": "Some versions need line of sight, and heavy multipath still lowers accuracy.",
+          "limit_zh": "部分方法要求视距，严重多径仍会降低准确率。",
+          "refs": [
+            {
+              "label": "CSI-RFF, 2026",
+              "entry": "2026-05-04_arxiv-csi-rff-microsignals-fingerprinting",
+              "url": "https://arxiv.org/abs/2602.22738"
+            },
+            {
+              "label": "DeDom, 2026",
+              "entry": "2026-12-17_arxiv-channel-robust-rf-fingerprinting-esp32-commodity-wifi-chips",
+              "url": "https://arxiv.org/abs/2612.23552"
+            },
+            {
+              "label": "DeepCRF, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2411.06925"
+            }
+          ]
+        },
+        {
+          "name_en": "Learn from unlabelled traffic",
+          "name_zh": "利用无标签流量学习",
+          "idea_en": "Pre-train on ambient Wi-Fi packets, then enrol each device with a few labelled packets.",
+          "idea_zh": "先用环境 Wi-Fi 数据包预训练，再用少量带标签数据包登记每台设备。",
+          "strength_en": "Ten packets per device were enough for 90.16% in new places.",
+          "strength_zh": "每台设备 10 个数据包即可在新地点达到 90.16%。",
+          "limit_en": "Shown with ten devices and one laboratory receiver.",
+          "limit_zh": "只用 10 台设备和一台实验室接收机验证。",
+          "refs": [
+            {
+              "label": "Ambient pre-training, 2026",
+              "entry": "2026-12-15_arxiv-rf-fingerprinting-pretraining-ambient-wifi-signals",
+              "url": "https://arxiv.org/abs/2612.18358"
+            }
+          ]
+        },
+        {
+          "name_en": "Adapt when conditions change",
+          "name_zh": "条件变化时自适应",
+          "idea_en": "Weight parts of the signal by quality and refresh class profiles from unlabelled captures.",
+          "idea_zh": "按质量对信号各部分加权，并用无标签数据更新类别特征。",
+          "strength_en": "Needs no retraining and runs in 1.82 ms on one processor core.",
+          "strength_zh": "无需重新训练，单核处理器上运行 1.82 ms。",
+          "limit_en": "Across three public datasets the reported score is 57.50-65.05% (Macro-F1), depending on the variant.",
+          "limit_zh": "在三个公开数据集上，不同变体报告的得分为 57.50-65.05%（Macro-F1）。",
+          "refs": [
+            {
+              "label": "GSDF, 2026",
+              "entry": "2026-11-19_arxiv-gsdf-capc-null-subcarrier-rffi-80211ag-cross-domain",
+              "url": "https://arxiv.org/abs/2611.22812"
+            }
+          ]
+        },
+        {
+          "name_en": "Reject unknown devices",
+          "name_zh": "拒绝未知设备",
+          "idea_en": "Model how far known devices spread and refuse signals outside that range.",
+          "idea_zh": "对已知设备的分布范围建模，拒绝范围之外的信号。",
+          "strength_en": "Matches real networks, where new devices keep appearing.",
+          "strength_zh": "符合真实网络不断出现新设备的情况。",
+          "limit_en": "Tested with at most seven unknown devices in the C2T-OpenMax study.",
+          "limit_zh": "C2T-OpenMax 研究最多只测试了 7 台未知设备。",
+          "refs": [
+            {
+              "label": "C2T-OpenMax, 2026",
+              "entry": "2026-09-04_arxiv-c2t-openmax-open-set-wifi-rff",
+              "url": "https://arxiv.org/abs/2609.02007"
+            },
+            {
+              "label": "HoRFFI, 2026",
+              "entry": "2026-08-06_arxiv-horffi-open-set-rf-fingerprint",
+              "url": "https://arxiv.org/abs/2608.04881"
+            }
+          ]
+        },
+        {
+          "name_en": "Check what the benchmark measures",
+          "name_zh": "检验基准到底测到了什么",
+          "idea_en": "Compare real device groupings with random ones to see whether the label carries identity.",
+          "idea_zh": "把真实设备分组与随机分组比较，检验标签是否真正携带身份信息。",
+          "strength_en": "Separates hardware identity from recording-session effects.",
+          "strength_zh": "可区分硬件身份与采集批次的影响。",
+          "limit_en": "On one 123-device dataset the two could not be separated.",
+          "limit_zh": "在一个 123 台设备的数据集上两者无法分开。",
+          "refs": [
+            {
+              "label": "Cross-corpus study, 2026",
+              "entry": "2026-11-17_arxiv-rf-fingerprint-cross-corpus-wisig-smorffi-lora-identity",
+              "url": "https://arxiv.org/abs/2611.14835"
+            },
+            {
+              "label": "Theory framework, 2026",
+              "entry": "2026-08-12_arxiv-rff-authentication-theory-framework",
+              "url": "https://arxiv.org/abs/2608.06805"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-12",
+          "event_en": "WiSig releases recordings of 174 transmitters and 41 receivers and shows the effect of changing receiver or day.",
+          "event_zh": "WiSig 公开 174 台发射机和 41 台接收机的数据，展示更换接收机或日期的影响。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2112.15363"
+        },
+        {
+          "date": "2024-11",
+          "event_en": "DeepCRF extends channel-based fingerprints to places without line of sight.",
+          "event_zh": "DeepCRF 把基于信道的指纹扩展到非视距场景。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2411.06925"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "BFIAttack shows that overheard beamforming feedback can defeat channel-based authentication.",
+          "event_zh": "BFIAttack 表明窃听到的波束成形反馈可破解基于信道的认证。",
+          "entry": "2026-05-25_arxiv-bfi-attack-wifi-phy-security",
+          "url": "https://arxiv.org/abs/2604.04179"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "C2T-OpenMax tests known and unknown devices together.",
+          "event_zh": "C2T-OpenMax 同时测试已知和未知设备。",
+          "entry": "2026-09-04_arxiv-c2t-openmax-open-set-wifi-rff",
+          "url": "https://arxiv.org/abs/2609.02007"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A cross-dataset study asks whether benchmarks measure the device or the recording session.",
+          "event_zh": "一项跨数据集研究追问基准测到的是设备还是采集批次。",
+          "entry": "2026-11-17_arxiv-rf-fingerprint-cross-corpus-wisig-smorffi-lora-identity",
+          "url": "https://arxiv.org/abs/2611.14835"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "ESP32 boards replace laboratory radios as receivers.",
+          "event_zh": "ESP32 开发板代替实验室无线电作为接收机。",
+          "entry": "2026-12-17_arxiv-channel-robust-rf-fingerprinting-esp32-commodity-wifi-chips",
+          "url": "https://arxiv.org/abs/2612.23552"
+        }
+      ],
+      "shipping_en": "No access point or network product that logs devices in by radio fingerprint was found. Datasets are public (WiSig; the DeepCRF dataset is reused by others).",
+      "shipping_zh": "未找到凭射频指纹认证设备的 AP 或网络产品。已有公开数据集（WiSig；DeepCRF 数据集也被他人使用）。",
+      "shipping_refs": [
+        {
+          "label": "WiSig dataset, 2021",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2112.15363"
+        },
+        {
+          "label": "DeepCRF, 2024",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2411.06925"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No test with hundreds of enrolled Wi-Fi devices of the same model on an operating network.",
+          "zh": "没有在运行中的网络上对数百台同型号已登记 Wi-Fi 设备的测试。"
+        },
+        {
+          "en": "The two December 2026 studies listed use 802.11g frames only; behaviour with Wi-Fi 6 and Wi-Fi 7 frames was not measured in them.",
+          "zh": "所列的两项 2026 年 12 月研究只用 802.11g 帧，没有测量 Wi-Fi 6 和 Wi-Fi 7 帧下的表现。"
+        },
+        {
+          "en": "Accuracy beyond nine days without retraining is not reported for the low-cost ESP32 receivers.",
+          "zh": "低成本 ESP32 接收机没有报告不重新训练时超过 9 天的准确率。"
+        },
+        {
+          "en": "None of the identification accuracies listed is for an attacker who deliberately copies a fingerprint.",
+          "zh": "所列识别准确率都不是针对刻意复制指纹的攻击者得出的。"
+        }
+      ]
+    },
+    {
+      "id": "activity-leak-encrypted-wifi",
+      "question_en": "What can a listener who has not joined the network learn about what someone is doing on an encrypted Wi-Fi link?",
+      "question_zh": "未加入网络的监听者，能从加密 Wi-Fi 链路得知用户在做什么？",
+      "summary_en": "Frame length, timing and signal power stay visible under WPA2 and WPA3. From these, researchers report recognising phone apps (above 96% for known apps, above 86% when unknown ones appear), use of cloud language models (95.15%), and websites opened on a headset through a wall (89.2%). Detail is harder: the type of task given to a language model was recognised at 62.68%. Other work reads typing from channel measurements. All use small groups of apps, devices or volunteers, and no source shows a deployed countermeasure.",
+      "summary_zh": "在 WPA2 和 WPA3 下，帧长、时序和信号功率仍然可见。研究者据此报告可识别手机应用（已知应用超过 96%，出现未知应用时超过 86%）、是否在使用云端大语言模型（95.15%），以及隔墙识别头显打开的网站（89.2%）。细节更难：对大语言模型任务类型的识别为 62.68%。另有工作从信道测量中推断键入内容。这些研究的应用、设备或志愿者数量都较少，也没有来源展示已部署的对策。",
+      "metrics": [
+        {
+          "id": "activity_accuracy_pct",
+          "label_en": "Recognition of apps, sites, services or users",
+          "label_zh": "应用、网站、服务或用户的识别率",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "typing_accuracy_pct",
+          "label_en": "Recovery of typed keys or codes",
+          "label_zh": "键入内容或密码的还原率",
+          "unit": "%",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "activity_accuracy_pct",
+          "value": 95.15,
+          "value_text": "Macro-F1 95.15%",
+          "conditions_en": "Detecting use of cloud language models from frame direction, length and time; one access point, one 2.4 GHz channel, one corridor",
+          "conditions_zh": "由帧方向、长度和时间检测是否使用云端大语言模型；一台 AP、一个 2.4 GHz 信道、一条走廊",
+          "evidence": "testbed",
+          "who": "TokenSniffer (Huang et al.)",
+          "date": "2026-12-19",
+          "entry": "2026-12-23_arxiv-tokensniffer-llm-activity-inference-encrypted-80211-frames",
+          "url": "https://arxiv.org/abs/2612.32380"
+        },
+        {
+          "metric": "activity_accuracy_pct",
+          "value": 62.68,
+          "value_text": "Macro-F1 62.68%",
+          "conditions_en": "Same system, recognising which of eight task types was asked",
+          "conditions_zh": "同一系统，识别八类任务中的哪一类",
+          "evidence": "testbed",
+          "who": "TokenSniffer (Huang et al.)",
+          "date": "2026-12-19",
+          "entry": "2026-12-23_arxiv-tokensniffer-llm-activity-inference-encrypted-80211-frames",
+          "url": "https://arxiv.org/abs/2612.32380"
+        },
+        {
+          "metric": "activity_accuracy_pct",
+          "value": 96,
+          "value_text": "over 96% known apps; over 86% when unknown apps appear",
+          "conditions_en": "Phone apps and in-app actions from encrypted frames; more than 40 apps, over 125 hours; distance not given in the abstract",
+          "conditions_zh": "由加密帧识别手机应用及应用内操作；40 多个应用，超过 125 小时；摘要未给出距离",
+          "evidence": "testbed",
+          "who": "MACPrint",
+          "date": "2024-08-14",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2408.07263"
+        },
+        {
+          "metric": "activity_accuracy_pct",
+          "value": 98.4,
+          "value_text": "98.4% overall accuracy for user recognition",
+          "conditions_en": "Recognising the user rather than the app; 12 phone users, 40 apps, three environments; laptop with a dual-band card",
+          "conditions_zh": "识别的是用户而非应用；12 名手机用户，40 个应用，三种环境；笔记本加双频网卡",
+          "evidence": "testbed",
+          "who": "U-Print (Huang et al.)",
+          "date": "2025-11-05",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.03229"
+        },
+        {
+          "metric": "activity_accuracy_pct",
+          "value": 89.2,
+          "value_text": "89.2% over 50 websites",
+          "conditions_en": "Headset use inferred from received power only, behind a 6.7 cm plastic wall, 5 m from the router; Wi-Fi 5, four headsets, 20 people",
+          "conditions_zh": "仅凭接收功率推断头显使用情况，隔 6.7 cm 塑料墙，距路由器 5 m；Wi-Fi 5，四款头显，20 人",
+          "evidence": "testbed",
+          "who": "MetaSpy (Ni et al.)",
+          "date": "2026-10-11",
+          "entry": "2026-10-15_arxiv-metaspy-through-wall-vr-wifi-power-side-channel",
+          "url": "https://arxiv.org/abs/2610.15865"
+        },
+        {
+          "metric": "typing_accuracy_pct",
+          "value": 88.9,
+          "value_text": "88.9% for single keys; up to 65.8% top-10 for app passwords",
+          "conditions_en": "Smartphone typing read from unencrypted beamforming feedback; authors’ figures, test setup not given in the abstract",
+          "conditions_zh": "由未加密的波束成形反馈推断智能手机键入；为作者自报数据，摘要未给出测试设置",
+          "evidence": "vendor-claim",
+          "who": "WiKI-Eve",
+          "date": "2023-09-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2309.03492"
+        },
+        {
+          "metric": "typing_accuracy_pct",
+          "value": 91.92,
+          "value_text": "91.92% within 2,500 guesses; 19.42% within 100",
+          "conditions_en": "Six-digit laptop codes, ten volunteers, nine laptops; needs forged frames, an ESP32 and two microphones nearby",
+          "conditions_zh": "笔记本六位数字密码，10 名志愿者，9 台笔记本；需要伪造帧、ESP32 和附近两个麦克风",
+          "evidence": "testbed",
+          "who": "AirKey (Wu et al.)",
+          "date": "2026-08-04",
+          "entry": "2026-08-05_arxiv-airkey-ack-csi-acoustic-pin-inference",
+          "url": "https://arxiv.org/abs/2608.03151"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Classify frame length and timing",
+          "name_zh": "按帧长与时序分类",
+          "idea_en": "Train a model on the sizes, directions and gaps of encrypted frames.",
+          "idea_zh": "用加密帧的长度、方向和间隔训练模型。",
+          "strength_en": "Needs only a card in monitor mode; no key and no contact with the victim.",
+          "strength_zh": "只需一块监听模式网卡，不需要密钥，也不接触受害者。",
+          "limit_en": "Background apps cut TokenSniffer’s task accuracy by 15.75-23.90 points in a test on one service, and models must be trained for each service.",
+          "limit_zh": "后台应用会使 TokenSniffer 的任务识别率在针对一种服务的测试中下降 15.75-23.90 个百分点，且需针对每种服务训练。",
+          "refs": [
+            {
+              "label": "TokenSniffer, 2026",
+              "entry": "2026-12-23_arxiv-tokensniffer-llm-activity-inference-encrypted-80211-frames",
+              "url": "https://arxiv.org/abs/2612.32380"
+            },
+            {
+              "label": "MACPrint, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2408.07263"
+            },
+            {
+              "label": "U-Print, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.03229"
+            }
+          ]
+        },
+        {
+          "name_en": "Measure signal power through a wall",
+          "name_zh": "隔墙测量信号功率",
+          "idea_en": "Follow the router’s transmitted power, which rises and falls with traffic.",
+          "idea_zh": "跟踪路由器发射功率随流量的起伏。",
+          "strength_en": "Simple hardware that never decodes a frame.",
+          "strength_zh": "硬件简单，完全不解码帧。",
+          "limit_en": "Tested at 5-8 m from the router; accuracy dropped to about 83% on average with several routers around.",
+          "limit_zh": "只在距路由器 5-8 m 处测试；周围有多台路由器时平均准确率降到约 83%。",
+          "refs": [
+            {
+              "label": "MetaSpy, 2026",
+              "entry": "2026-10-15_arxiv-metaspy-through-wall-vr-wifi-power-side-channel",
+              "url": "https://arxiv.org/abs/2610.15865"
+            }
+          ]
+        },
+        {
+          "name_en": "Read finger movement from the channel",
+          "name_zh": "从信道读取手指动作",
+          "idea_en": "Use beamforming feedback or the channel of forced acknowledgements to follow the hand.",
+          "idea_zh": "利用波束成形反馈或被迫发送的确认帧信道跟踪手部动作。",
+          "strength_en": "Does not need hacked Wi-Fi hardware or access to the network.",
+          "strength_zh": "不需要破解 Wi-Fi 硬件，也不需要接入网络。",
+          "limit_en": "AirKey needs hundreds of guesses, which an account lockout prevents, and microphones close by.",
+          "limit_zh": "AirKey 需要数百次猜测，账户锁定可以阻止；还需要在附近放置麦克风。",
+          "refs": [
+            {
+              "label": "WiKI-Eve, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2309.03492"
+            },
+            {
+              "label": "AirKey, 2026",
+              "entry": "2026-08-05_arxiv-airkey-ack-csi-acoustic-pin-inference",
+              "url": "https://arxiv.org/abs/2608.03151"
+            }
+          ]
+        },
+        {
+          "name_en": "Blur the traffic",
+          "name_zh": "模糊流量特征",
+          "idea_en": "Split packets into random sizes, or let another transmitter send random frames.",
+          "idea_zh": "把数据包切成随机大小，或让另一发射机发送随机帧。",
+          "strength_en": "Random transmissions lowered MetaSpy’s accuracy by 33-50% on average; adaptive splitting limits delay when the network is busy.",
+          "strength_zh": "随机发射使 MetaSpy 准确率平均下降 33-50%；自适应切分可在网络繁忙时限制时延。",
+          "limit_en": "Costs airtime, power or delay; the adaptive splitting was evaluated in simulation only.",
+          "limit_zh": "消耗空口时间、功率或带来时延；自适应切分只做过仿真。",
+          "refs": [
+            {
+              "label": "MetaSpy countermeasures, 2026",
+              "entry": "2026-10-15_arxiv-metaspy-through-wall-vr-wifi-power-side-channel",
+              "url": "https://arxiv.org/abs/2610.15865"
+            },
+            {
+              "label": "Alyami et al., adaptive segmentation",
+              "entry": null,
+              "url": "https://par.nsf.gov/servlets/purl/10545685"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-09",
+          "event_en": "WiKI-Eve reads phone typing from unencrypted beamforming feedback.",
+          "event_zh": "WiKI-Eve 由未加密的波束成形反馈推断手机键入。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2309.03492"
+        },
+        {
+          "date": "2024-08",
+          "event_en": "MACPrint tests app recognition when unknown apps are present.",
+          "event_zh": "MACPrint 测试存在未知应用时的识别。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2408.07263"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "U-Print goes from recognising apps to recognising the user.",
+          "event_zh": "U-Print 从识别应用扩展到识别用户。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.03229"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "AirKey obtains channel data from forced acknowledgements without joining the network.",
+          "event_zh": "AirKey 无需加入网络，从被迫发送的确认帧中获得信道数据。",
+          "entry": "2026-08-05_arxiv-airkey-ack-csi-acoustic-pin-inference",
+          "url": "https://arxiv.org/abs/2608.03151"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "MetaSpy infers headset use from Wi-Fi power through a wall.",
+          "event_zh": "MetaSpy 隔墙由 Wi-Fi 功率推断头显使用情况。",
+          "entry": "2026-10-15_arxiv-metaspy-through-wall-vr-wifi-power-side-channel",
+          "url": "https://arxiv.org/abs/2610.15865"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "TokenSniffer applies frame analysis to language-model traffic.",
+          "event_zh": "TokenSniffer 把帧分析用于大语言模型流量。",
+          "entry": "2026-12-23_arxiv-tokensniffer-llm-activity-inference-encrypted-80211-frames",
+          "url": "https://arxiv.org/abs/2612.32380"
+        }
+      ],
+      "shipping_en": "No Wi-Fi product that hides frame sizes or timing was found, and the papers name no deployed defence. Identification of people from beamforming feedback is covered on the Wi-Fi sensing page.",
+      "shipping_zh": "未找到隐藏帧长或时序的 Wi-Fi 产品，论文也没有提到已部署的防御。由波束成形反馈识别人员的内容见 Wi-Fi 感知页面。",
+      "shipping_refs": [],
+      "open_problems": [
+        {
+          "en": "No attack was measured on Wi-Fi 7 multi-link connections, where frames spread over several bands.",
+          "zh": "没有在 Wi-Fi 7 多链路连接（帧分散在多个频段）上测量攻击。"
+        },
+        {
+          "en": "TokenSniffer uses one access point and one channel; results in an apartment block with many networks are not reported.",
+          "zh": "TokenSniffer 只用一台 AP 和一个信道，没有报告多网络公寓楼中的结果。"
+        },
+        {
+          "en": "No defence has been measured on a real access point for both protection and lost throughput.",
+          "zh": "没有在真实 AP 上同时测量防御效果和吞吐损失。"
+        },
+        {
+          "en": "How quickly the trained models go out of date as apps and services change is not reported in the abstracts and entries read.",
+          "zh": "所读摘要和条目没有报告应用和服务变化后训练模型多快失效。"
+        }
+      ]
+    }
+  ]
+}

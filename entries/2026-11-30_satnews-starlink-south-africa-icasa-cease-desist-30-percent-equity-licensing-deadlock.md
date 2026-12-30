@@ -9,7 +9,7 @@ title_zh: "南非上空的 Starlink 仍无牌照：ICASA 停止令、30% 本地�
 url: "https://satnews.com/2026/11/17/starlink-satellites-pass-over-south-africa-but-licensing-approval-remains-stalled/"
 source_quality: full
 topics: [Starlink, South Africa, ICASA, licensing, local equity, grey-market terminals, regulation]
-topic_primary: starlink
+topic_primary: ngso-regulation
 topics_secondary: [ngso-regulation]
 novelty_score: 2
 ---

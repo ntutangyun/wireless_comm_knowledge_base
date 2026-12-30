@@ -9,7 +9,7 @@ title_zh: "基于 5G 通感一体（ISAC）与 O-RAN 的无人机检测与三维
 url: "https://arxiv.org/abs/2608.05826"
 source_quality: abstract_only
 topics: [5G-NR, O-RAN, ISAC, sensing, xApp, UAV]
-topic_primary: 5g-nr
+topic_primary: 6g-vision
 topics_secondary: [open-ran, cellular-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2608.05826v1/rdmap_preeca.png"

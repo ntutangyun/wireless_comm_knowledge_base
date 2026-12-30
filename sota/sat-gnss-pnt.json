@@ -1,0 +1,1827 @@
+{
+  "schema_version": 1,
+  "topic": "sat-gnss-pnt",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the 30 knowledge-base entries on this topic, three related entries filed under other topics, and about 30 outside sources (arXiv and navigation-journal papers, conference slides, agency and vendor pages, trade press) found by web search. A few journal papers were read only as abstracts. Not covered as threads: link scheduling and routing between navigation satellites (two entries), military signals, and receiver chips. Blind spots: most Chinese-language work on BeiDou, commercial receiver test reports, and Galileo quarterly performance reports, which were not opened.",
+  "coverage_zh": "已读：本主题的 30 篇知识库条目、归在其他主题下的 3 篇相关条目，以及通过网页搜索找到的约 30 个外部来源（arXiv 与导航期刊论文、会议幻灯片、机构与厂商页面、行业媒体）。少数期刊论文只读到摘要。未单列问题的内容：导航卫星星间链路调度与路由（两篇条目）、军用信号、接收机芯片。盲区：大部分中文北斗研究、商用接收机测试报告，以及未打开的 Galileo 季度性能报告。",
+  "threads": [
+    {
+      "id": "broadband-leo-signals-positioning",
+      "question_en": "How accurately can a receiver find its position and time from the signals of broadband and other communication satellites in low Earth orbit (LEO)?",
+      "question_zh": "接收机利用低轨（LEO）宽带等通信卫星的信号，定位和授时能做到多准？",
+      "summary_en": "Live-signal tests span from hundreds of metres to a few metres, and the difference lies mostly in who supplies orbit and clock data. With no help from the operator, published Starlink results report about 8 to 270 m; with a reference station that supplies corrections and decoded data, tests with Starlink and OneWeb reached metre-level position error bounds in some directions and timing of about 11 to 70 ns. All of these are short, single-site tests, and Starlink's frame timing as transmitted today is described by its investigators as essentially incompatible with accurate positioning unless corrected.",
+      "summary_zh": "实际信号试验的误差从数百米到几米不等，差别主要在于由谁提供轨道和钟差数据。没有运营商配合时，已发表的 Starlink 结果约为 8 至 270 米；由参考站提供改正数和解调数据时，Starlink 与 OneWeb 试验在部分方向上达到米级误差界，授时约 11 至 70 ns。这些都是单一地点的短时试验；研究者指出，Starlink 目前的帧定时若不加改正，基本无法用于高精度定位。",
+      "metrics": [
+        {
+          "id": "horizontal_error",
+          "label_en": "Position error of a single final estimate (horizontal unless the row says 3D)",
+          "label_zh": "单次最终估计的定位误差（除注明三维外均为水平）",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "horizontal_95",
+          "label_en": "Horizontal position error bound, 95%",
+          "label_zh": "水平定位误差界（95%）",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "timing_95",
+          "label_en": "Timing error bound, 95%",
+          "label_zh": "授时误差界（95%）",
+          "unit": "ns",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "horizontal_95",
+          "value": 2.33,
+          "value_text": "2.33 m horizontal, 3.37 m vertical (95%)",
+          "conditions_en": "Starlink Ku-band pseudorange, six satellites over 13 min, static user with 80 mm feedhorn and 25 MHz bandwidth; clock models and demodulated pilot data supplied by a 90 cm reference dish",
+          "conditions_zh": "Starlink Ku 频段伪距，13 分钟内六颗卫星；静止用户，80 mm 馈源喇叭、25 MHz 带宽；钟差模型和解调导频数据由 90 cm 参考天线站提供",
+          "evidence": "testbed",
+          "who": "Morgan et al. (UT Austin, CesiumAstro)",
+          "date": "2026-11-10",
+          "entry": "2026-11-12_arxiv-starlink-pseudorange-pnt-mock-fused-leo-gnss",
+          "url": "https://arxiv.org/abs/2611.13655"
+        },
+        {
+          "metric": "horizontal_95",
+          "value": 36.38,
+          "value_text": "95% error ellipse with 36.38 m semi-major and 2.40 m semi-minor axis",
+          "conditions_en": "OneWeb Ku-band, 12 satellites over about 30 min, reference station about 3 km away, zenith-pointing feedhorn; post-processed",
+          "conditions_zh": "OneWeb Ku 频段，约 30 分钟内 12 颗卫星；参考站距离约 3 km，天顶指向馈源喇叭；事后处理",
+          "evidence": "testbed",
+          "who": "Komodromos et al. (UT Austin)",
+          "date": "2025-04-28",
+          "entry": null,
+          "url": "https://radionavlab.ae.utexas.edu/wp-content/uploads/komodromos2025_network_aided_plans.pdf"
+        },
+        {
+          "metric": "horizontal_error",
+          "value": 0.35,
+          "value_text": "final position estimate within 0.35 m of the true position; the 95% ellipse of the same solution is far larger (36.38 m by 2.40 m)",
+          "conditions_en": "Same OneWeb test: one solution, 12 satellites, reference station about 3 km away",
+          "conditions_zh": "同一 OneWeb 试验：单次解算，12 颗卫星，参考站距离约 3 km",
+          "evidence": "testbed",
+          "who": "Komodromos et al. (UT Austin)",
+          "date": "2025-04-28",
+          "entry": null,
+          "url": "https://radionavlab.ae.utexas.edu/wp-content/uploads/komodromos2025_network_aided_plans.pdf"
+        },
+        {
+          "metric": "horizontal_error",
+          "value": 5.1,
+          "value_text": "5.1 m in two dimensions, 5.8 m in three",
+          "conditions_en": "Stationary receiver; Doppler-type tracking of 4 Starlink, 2 OneWeb, 1 Orbcomm and 1 Iridium satellites; initial guess about 3,600 km away",
+          "conditions_zh": "静止接收机；跟踪 4 颗 Starlink、2 颗 OneWeb、1 颗 Orbcomm、1 颗 Iridium；初始位置偏离约 3600 km",
+          "evidence": "testbed",
+          "who": "Kassas et al. (Ohio State University)",
+          "date": "2023-08",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10510325"
+        },
+        {
+          "metric": "horizontal_error",
+          "value": 4.4,
+          "value_text": "4.4 m final 3D error and 9.5 m 3D root-mean-square error over the part of the drive without GNSS (3D figures, not horizontal)",
+          "conditions_en": "Ground vehicle with inertial unit and altimeter, base station about 1.5 km away; 4 Starlink, 1 OneWeb, 2 Orbcomm and 1 Iridium satellites; GNSS cut off early, then 0.92 km driven in 123 s without it",
+          "conditions_zh": "地面车辆，带惯性单元和高度计，基站距离约 1.5 km；使用 4 颗 Starlink、1 颗 OneWeb、2 颗 Orbcomm 和 1 颗 Iridium 卫星；行驶初期即切断 GNSS，此后 123 秒无 GNSS 行驶 0.92 km；所给误差为三维值",
+          "evidence": "testbed",
+          "who": "Kassas et al. (Ohio State University)",
+          "date": "2023-08",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10510325"
+        },
+        {
+          "metric": "horizontal_error",
+          "value": 7.7,
+          "value_text": "7.7 m horizontal",
+          "conditions_en": "Six Starlink satellites, carrier-phase tracking, receiver altitude known",
+          "conditions_zh": "六颗 Starlink 卫星，载波相位跟踪，接收机高度已知",
+          "evidence": "testbed",
+          "who": "Khalife, Neinavaie and Kassas",
+          "date": "2021-09-20",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10413006"
+        },
+        {
+          "metric": "horizontal_error",
+          "value": 10,
+          "value_text": "10 m horizontal",
+          "conditions_en": "Six Starlink satellites, Doppler tracking; other conditions not given in the abstract",
+          "conditions_zh": "六颗 Starlink 卫星，多普勒跟踪；其他条件摘要未给出",
+          "evidence": "testbed",
+          "who": "Neinavaie, Khalife and Kassas",
+          "date": "2021-11-11",
+          "entry": null,
+          "url": "https://doi.org/10.1109/taes.2021.3127488"
+        },
+        {
+          "metric": "horizontal_error",
+          "value": 268,
+          "value_text": "about 268 m after post-fit refinement (the abstract says positioning error, not explicitly horizontal)",
+          "conditions_en": "Starlink Doppler over 600 s, low-gain and narrowband front end, no reference station mentioned in the abstract",
+          "conditions_zh": "Starlink 多普勒，观测 600 秒，低增益窄带前端；摘要未提及参考站",
+          "evidence": "testbed",
+          "who": "Zanirato et al.",
+          "date": "2026-02-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.06682"
+        },
+        {
+          "metric": "timing_95",
+          "value": 11.19,
+          "value_text": "11.19 ns (95%)",
+          "conditions_en": "Same Starlink test as the 2.33 m row, stable oven-controlled oscillator",
+          "conditions_zh": "与 2.33 米一行相同的 Starlink 试验，使用稳定的恒温晶振",
+          "evidence": "testbed",
+          "who": "Morgan et al. (UT Austin, CesiumAstro)",
+          "date": "2026-11-10",
+          "entry": "2026-11-12_arxiv-starlink-pseudorange-pnt-mock-fused-leo-gnss",
+          "url": "https://arxiv.org/abs/2611.13655"
+        },
+        {
+          "metric": "timing_95",
+          "value": 69.49,
+          "value_text": "within about 69.49 ns with 95% confidence",
+          "conditions_en": "Same OneWeb test as above",
+          "conditions_zh": "与上述 OneWeb 试验相同",
+          "evidence": "testbed",
+          "who": "Komodromos et al. (UT Austin)",
+          "date": "2025-04-28",
+          "entry": null,
+          "url": "https://radionavlab.ae.utexas.edu/wp-content/uploads/komodromos2025_network_aided_plans.pdf"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Doppler from signals of opportunity",
+          "name_zh": "机会信号多普勒定位",
+          "idea_en": "Track the carrier frequency of communication satellites and solve for position from its change, using public orbit files.",
+          "idea_zh": "跟踪通信卫星的载波频率，用其变化解算位置，轨道取自公开星历。",
+          "strength_en": "Needs no cooperation and avoids the unsynchronised satellite clocks that affect code ranging.",
+          "strength_zh": "无需运营商配合，也避开了卫星钟不同步对码测距的影响。",
+          "limit_en": "Public orbit files are inaccurate: an overview reports kilometre-level simulated errors for plain Doppler. A geometry study shows that clock-bias observability and error growth come from the same coupling.",
+          "limit_zh": "公开星历不准：一篇综述的仿真显示单纯多普勒误差达公里级；另一项几何分析表明，钟差可观测性与误差放大来自同一耦合。",
+          "refs": [
+            {
+              "label": "Overview and SionnaNTN-RT, 2026",
+              "entry": "2026-11-10_arxiv-leo-signals-of-opportunity-doppler-positioning-sionnantn-rt",
+              "url": "https://arxiv.org/abs/2611.03440"
+            },
+            {
+              "label": "Doppler geometry, 2026",
+              "entry": "2026-09-17_arxiv-doppler-leo-navigation-gdop-geometry",
+              "url": "https://arxiv.org/abs/2609.11296"
+            },
+            {
+              "label": "Zanirato et al., 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.06682"
+            }
+          ]
+        },
+        {
+          "name_en": "Differential Doppler with a base station",
+          "name_zh": "带基站的差分多普勒",
+          "idea_en": "A receiver at a known place observes the same satellites and cancels common orbit and clock errors.",
+          "idea_zh": "已知位置的接收机观测相同卫星，抵消公共的轨道和钟差。",
+          "strength_en": "In simulation the overview reports about 2.9 to 5.8 m; a field test with 5 to 10 s Iridium snapshots reports about 47% less position error with three satellites.",
+          "strength_zh": "上述综述的仿真误差约 2.9 至 5.8 米；一项 Iridium 实测只用 5 至 10 秒快照、三颗卫星，报告定位误差降低约 47%。",
+          "limit_en": "Needs a base within view of the same satellites and a data link to it.",
+          "limit_zh": "需要能看到相同卫星的基站以及与其相连的数据链路。",
+          "refs": [
+            {
+              "label": "Overview and SionnaNTN-RT, 2026",
+              "entry": "2026-11-10_arxiv-leo-signals-of-opportunity-doppler-positioning-sionnantn-rt",
+              "url": "https://arxiv.org/abs/2611.03440"
+            },
+            {
+              "label": "Iridium snapshots, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2603.15908"
+            },
+            {
+              "label": "Multi-constellation tests, 2023",
+              "entry": null,
+              "url": "https://par.nsf.gov/servlets/purl/10510325"
+            }
+          ]
+        },
+        {
+          "name_en": "Network-aided or fused pseudorange",
+          "name_zh": "网络辅助或融合式伪距",
+          "idea_en": "A reference network or the operator supplies satellite clock and orbit models, and optionally the decoded data as extra pilots, so the broadband signal is used like GNSS.",
+          "idea_zh": "由参考网络或运营商提供卫星钟差和轨道模型，并可把解调数据当作额外导频，使宽带信号像 GNSS 一样使用。",
+          "strength_en": "Gives nanosecond-scale timing as well as position; the Starlink test had one pilot strategy that costs the operator no capacity.",
+          "strength_zh": "除位置外还能给出纳秒级时间；Starlink 试验中有一种导频方案不占用运营商容量。",
+          "limit_en": "The published tests supply these data by experiment, not as a service. The Starlink authors say a real service needs orbits to a few metres and clocks to about 10 ns.",
+          "limit_zh": "已发表试验中的这些数据由实验者自行提供，并非现成服务。Starlink 论文作者指出，实际服务需要几米精度的轨道和约 10 ns 的钟差。",
+          "refs": [
+            {
+              "label": "Mock fused Starlink, 2026",
+              "entry": "2026-11-12_arxiv-starlink-pseudorange-pnt-mock-fused-leo-gnss",
+              "url": "https://arxiv.org/abs/2611.13655"
+            },
+            {
+              "label": "OneWeb, 2025",
+              "entry": null,
+              "url": "https://radionavlab.ae.utexas.edu/wp-content/uploads/komodromos2025_network_aided_plans.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Positioning from 5G satellite broadcast blocks",
+          "name_zh": "利用 5G 卫星广播同步块定位",
+          "idea_en": "Use the synchronization signal blocks (SSB) that a 5G non-terrestrial network must broadcast to every phone.",
+          "idea_zh": "利用 5G 非地面网络必须向所有手机广播的同步信号块（SSB）。",
+          "strength_en": "Always on and standardised; no change to the standard is needed.",
+          "strength_zh": "始终发射且已标准化，无需修改标准。",
+          "limit_en": "Simulation only so far: 0.52 m root-mean-square 3D error in one study, below 10 m on average in another; residual orbit and atmospheric errors would add to this.",
+          "limit_zh": "目前只有仿真：一项研究三维均方根误差 0.52 米，另一项平均低于 10 米；残余轨道和大气误差会使其变差。",
+          "refs": [
+            {
+              "label": "SSB bounds, 2026",
+              "entry": "2026-08-15_arxiv-ssb-leo-positioning-nr-ntn-crlb",
+              "url": "https://arxiv.org/abs/2608.10270"
+            },
+            {
+              "label": "SSB with Starlink geometry, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.00967"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-09",
+          "event_en": "Khalife, Neinavaie and Kassas report a 7.7 m horizontal error from the carrier phase of six Starlink satellites.",
+          "event_zh": "研究者利用六颗 Starlink 卫星的载波相位，报告 7.7 米水平误差。",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10413006"
+        },
+        {
+          "date": "2022-10",
+          "event_en": "UT Austin publishes the Starlink Ku-band signal structure with the exact synchronization sequences, which makes pseudorange measurement possible.",
+          "event_zh": "UT Austin 公布 Starlink Ku 频段信号结构及同步序列的确切取值，使伪距测量成为可能。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2210.11578"
+        },
+        {
+          "date": "2023-08",
+          "event_en": "Four constellations are combined on a stationary receiver (5.1 m) and a moving vehicle.",
+          "event_zh": "四个星座的信号被联合用于静止接收机（5.1 米）和行驶车辆。",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10510325"
+        },
+        {
+          "date": "2025-01",
+          "event_en": "Measurements show Starlink frame timing is only loosely tied to GPS time (within a few ms), with abrupt jumps of up to hundreds of ns on some satellites.",
+          "event_zh": "测量表明 Starlink 帧定时与 GPS 时仅松散对齐（几毫秒以内），部分卫星有高达数百纳秒的突跳。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.05302"
+        },
+        {
+          "date": "2025-04",
+          "event_en": "A OneWeb field test with one reference station reports pseudorange positioning with nanosecond-scale timing.",
+          "event_zh": "OneWeb 单参考站实测给出伪距定位和纳秒级授时结果。",
+          "entry": null,
+          "url": "https://radionavlab.ae.utexas.edu/wp-content/uploads/komodromos2025_network_aided_plans.pdf"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "UT Austin reports that Starlink has shut down the coarse location feature in its terminals.",
+          "event_zh": "UT Austin 报告 Starlink 关闭了终端中的粗略定位功能。",
+          "entry": null,
+          "url": "https://radionavlab.ae.utexas.edu/?p=5298"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A Starlink test that emulates operator support reports 95% bounds of 2.33 m horizontal and 11.19 ns.",
+          "event_zh": "一项模拟运营商配合的 Starlink 试验给出 95% 误差界：水平 2.33 米、时间 11.19 ns。",
+          "entry": "2026-11-12_arxiv-starlink-pseudorange-pnt-mock-fused-leo-gnss",
+          "url": "https://arxiv.org/abs/2611.13655"
+        }
+      ],
+      "shipping_en": "No commercial positioning service on broadband downlinks was found. Starlink terminals once exposed a coarse location output in a debug menu; UT Austin reported its shutdown in May 2026. Eutelsat's US arm says a US Space Force order for OneWeb service includes alternative positioning, navigation and timing solutions, without naming the technology; the press report notes that the contracting notice listed no navigation scope.",
+      "shipping_zh": "未发现基于宽带下行信号的商用定位服务。Starlink 终端曾在调试菜单中提供粗略位置，UT Austin 于 2026 年 5 月报告该功能已关闭。Eutelsat 美国子公司称其获得的美国太空军 OneWeb 服务订单包含替代定位、导航与授时方案，但未说明所用技术；媒体指出采购公告并未列出导航内容。",
+      "shipping_refs": [
+        {
+          "label": "Starlink location feature removed, 2026",
+          "entry": null,
+          "url": "https://radionavlab.ae.utexas.edu/?p=5298"
+        },
+        {
+          "label": "Eutelsat order, 2026",
+          "entry": "2026-11-30_techtimes-eutelsat-network-solutions-space-force-warrior-plans-oneweb-award-alternative-pnt",
+          "url": "https://www.techtimes.com/articles/330947/20261117/space-force-oneweb-contract-adds-gps-backup-eutelsat-unit-says-june-notice-listed-no-navigation.htm"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No operator-supplied orbit and clock stream has been used in a published test; in the Starlink and OneWeb tests the researchers generated it themselves.",
+          "zh": "已发表试验都没有使用运营商提供的轨道和钟差数据流；Starlink 与 OneWeb 试验中的数据均由研究者自行生成。"
+        },
+        {
+          "en": "The pseudorange tests cover static users for 13 to 30 minutes; none of the sources read shows a moving user with 95% bounds.",
+          "zh": "伪距试验只覆盖 13 至 30 分钟的静止用户；所读资料中没有移动用户的 95% 误差界。"
+        },
+        {
+          "en": "The 5G broadcast-block approach has no live-satellite measurement in the sources read.",
+          "zh": "所读资料中，5G 广播同步块方案没有真实卫星实测。"
+        }
+      ]
+    },
+    {
+      "id": "dedicated-leo-pnt",
+      "question_en": "What do purpose-built navigation signals from low Earth orbit add to GNSS, and what has been measured from satellites already in orbit?",
+      "question_zh": "专门设计的低轨导航信号能为 GNSS 增加什么，在轨卫星已经测到了什么？",
+      "summary_en": "Dedicated low-orbit positioning, navigation and timing (LEO-PNT) has moved from plans to signals in orbit, but with a few satellites per system. Measured gains so far are faster convergence of precise point positioning (PPP) with two CENTISPACE satellites, position fixes from a single Xona Pulsar satellite with errors from metres to tens of metres, and tens-of-nanoseconds timing from Iridium. Claims of centimetre accuracy and signals up to 100 times stronger than GPS come from the vendor; no full-constellation measurement exists.",
+      "summary_zh": "专用低轨定位导航授时（LEO-PNT）已从规划走到在轨发射信号，但每个系统只有少量卫星。目前测到的收益包括：两颗 CENTISPACE 卫星使精密单点定位（PPP）更快收敛；仅用一颗 Xona Pulsar 卫星定位，误差为几米到几十米；Iridium 授时达到几十纳秒。厘米级精度和比 GPS 强至多 100 倍的信号是厂商说法；尚无完整星座的实测。",
+      "metrics": [
+        {
+          "id": "ppp_convergence",
+          "label_en": "PPP convergence time",
+          "label_zh": "PPP 收敛时间",
+          "unit": "min",
+          "better": "lower"
+        },
+        {
+          "id": "single_sat_error",
+          "label_en": "Horizontal error with one satellite",
+          "label_zh": "单星定位水平误差",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "timing_mtie",
+          "label_en": "Timing wander against UTC (maximum time interval error)",
+          "label_zh": "相对 UTC 的时间漂移（最大时间间隔误差 MTIE）",
+          "unit": "ns",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "ppp_convergence",
+          "value": 10.8,
+          "value_text": "22.4 min reduced to 10.8 min (51.8% less)",
+          "conditions_en": "BeiDou-3 kinematic float PPP plus two CENTISPACE satellites; 12 stations; orbits and clocks from regional stations and onboard data",
+          "conditions_zh": "北斗三号动态浮点 PPP 加两颗 CENTISPACE 卫星；12 个测站；轨道钟差由区域站与星载数据联合求得",
+          "evidence": "field",
+          "who": "Chen et al.",
+          "date": "2026-08-10",
+          "entry": null,
+          "url": "https://doi.org/10.1186/s43020-026-00212-0"
+        },
+        {
+          "metric": "ppp_convergence",
+          "value": 22.4,
+          "value_text": "22.4 min",
+          "conditions_en": "BeiDou-3 alone, same 12 stations",
+          "conditions_zh": "仅北斗三号，相同 12 个测站",
+          "evidence": "field",
+          "baseline": true,
+          "who": "Chen et al. (reference without LEO)",
+          "date": "2026-08-10",
+          "entry": null,
+          "url": "https://doi.org/10.1186/s43020-026-00212-0"
+        },
+        {
+          "metric": "ppp_convergence",
+          "value": 5.7,
+          "value_text": "14.2 min reduced to 5.7 min; 3D precision 4.6 cm to 3.8 cm",
+          "conditions_en": "Three GNSS systems plus two CENTISPACE experimental satellites in orbit; statistics over 14 constellation combinations and 42 sets of PPP results; the slides do not describe the method",
+          "conditions_zh": "三个 GNSS 系统加两颗在轨 CENTISPACE 试验卫星；14 种星座组合、42 组 PPP 结果的统计；幻灯片未说明方法",
+          "evidence": "vendor-claim",
+          "who": "Beijing Future Navigation (operator), ICG-17 slides",
+          "date": "2023-10",
+          "entry": null,
+          "url": "https://www.unoosa.org/documents/pdf/icg/2023/ICG-17/icg17_wgs_07_02.pdf"
+        },
+        {
+          "metric": "ppp_convergence",
+          "value": 14.2,
+          "value_text": "14.2 min",
+          "conditions_en": "Three GNSS systems without LEO, same data set",
+          "conditions_zh": "三个 GNSS 系统，不加低轨，同一数据集",
+          "evidence": "vendor-claim",
+          "baseline": true,
+          "who": "Beijing Future Navigation (reference without LEO)",
+          "date": "2023-10",
+          "entry": null,
+          "url": "https://www.unoosa.org/documents/pdf/icg/2023/ICG-17/icg17_wgs_07_02.pdf"
+        },
+        {
+          "metric": "ppp_convergence",
+          "value": 16.7,
+          "value_text": "32.7 min reduced to 16.7 min",
+          "conditions_en": "One GNSS system plus the same two satellites",
+          "conditions_zh": "单个 GNSS 系统加同样两颗卫星",
+          "evidence": "vendor-claim",
+          "who": "Beijing Future Navigation (operator), ICG-17 slides",
+          "date": "2023-10",
+          "entry": null,
+          "url": "https://www.unoosa.org/documents/pdf/icg/2023/ICG-17/icg17_wgs_07_02.pdf"
+        },
+        {
+          "metric": "single_sat_error",
+          "value": 5.3,
+          "value_text": "5.30 m horizontal, 18.39 m in three dimensions",
+          "conditions_en": "Pulsar-0 satellite only, outdoor antenna, static, code and Doppler over a pass; preliminary trial",
+          "conditions_zh": "仅用 Pulsar-0 一颗卫星，室外天线，静止，单次过境的码和多普勒；初步试验",
+          "evidence": "testbed",
+          "who": "Marathe et al. (Xona)",
+          "date": "2026-02-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.06376"
+        },
+        {
+          "metric": "single_sat_error",
+          "value": 38.7,
+          "value_text": "38.70 m horizontal, 101.02 m in three dimensions; a separate table of five indoor logs, solved with a damped solver started near the user, gives 0.6 to 3.0 m",
+          "conditions_en": "Pulsar-0 only, indoor antenna, under one minute of data; GPS could not be acquired there",
+          "conditions_zh": "仅用 Pulsar-0，室内天线，数据不足一分钟；该处无法捕获 GPS",
+          "evidence": "testbed",
+          "who": "Marathe et al. (Xona)",
+          "date": "2026-02-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.06376"
+        },
+        {
+          "metric": "timing_mtie",
+          "value": 60,
+          "value_text": "close to 60 ns with ionospheric corrections; under 80 ns without, with maximum offset from UTC(NIST) under 40 ns",
+          "conditions_en": "Iridium timing receiver with a miniature atomic clock oscillator, compared with UTC(NIST) in Boulder over 40 days, LEO signals only",
+          "conditions_zh": "带微型原子钟振荡器的 Iridium 授时接收机，在 Boulder 与 UTC(NIST) 比对 40 天，仅用低轨信号",
+          "evidence": "testbed",
+          "who": "Johnson and Novick (NIST)",
+          "date": "2026-01-26",
+          "entry": null,
+          "url": "https://www.nist.gov/publications/validating-timing-performance-improvement-ionospheric-corrections-iridium-pnt-receivers"
+        },
+        {
+          "metric": "timing_mtie",
+          "value": 90,
+          "value_text": "under 80 ns for 66 days, 90 ns at 100 days",
+          "conditions_en": "Satelles STL receiver with rubidium oscillator, compared with UTC(NIST) for 100 days",
+          "conditions_zh": "带铷钟的 Satelles STL 接收机，与 UTC(NIST) 比对 100 天",
+          "evidence": "testbed",
+          "who": "Novick and Johnson (NIST)",
+          "date": "2024-01-25",
+          "entry": null,
+          "url": "https://nist.gov/publications/long-term-timing-performance-satellite-time-and-location-receivers-utilizing-signals"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "L-band signals next to GPS",
+          "name_zh": "紧邻 GPS 的 L 频段信号",
+          "idea_en": "Broadcast GNSS-like signals from about 1,080 km so that existing receivers need only a firmware change (Xona Pulsar).",
+          "idea_zh": "从约 1080 km 高度播发类 GNSS 信号，现有接收机只需升级固件（Xona Pulsar）。",
+          "strength_en": "In the live trial Pulsar was received about 10 to 15 dB stronger than GPS.",
+          "strength_zh": "实测中 Pulsar 的接收功率比 GPS 高约 10 至 15 dB。",
+          "limit_en": "Shares spectrum with GNSS. Xona's own simulation finds GPS L5 loss above 3 dB for spacecraft just below its orbits in under 1% of the time.",
+          "limit_zh": "与 GNSS 共用频谱。Xona 自己的仿真显示，紧邻其轨道下方的航天器上，GPS L5 载噪比下降超过 3 dB 的时间不到 1%。",
+          "refs": [
+            {
+              "label": "FCC authorization, 2026",
+              "entry": "2026-08-28_xona-pulsar-fcc-full-constellation-authorization",
+              "url": "https://satnews.com/2026/08/03/fcc-authorizes-xona-space-systems-for-full-commercial-pulsar-leo-constellation-deployment/"
+            },
+            {
+              "label": "Single-satellite trial, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.06376"
+            },
+            {
+              "label": "Compatibility study, 2026",
+              "entry": "2026-09-17_arxiv-xona-pulsar-spaceborne-gnss-compat",
+              "url": "https://arxiv.org/abs/2609.17174"
+            },
+            {
+              "label": "Acquisition workload, 2026",
+              "entry": "2026-10-21_arxiv-leo-pnt-l1-acquisition-complexity-xona-pulsar",
+              "url": "https://arxiv.org/abs/2610.26353"
+            }
+          ]
+        },
+        {
+          "name_en": "C-band or multi-band signals",
+          "name_zh": "C 频段或多频段信号",
+          "idea_en": "Leave the crowded L band: TrustPoint uses C band; ESA's Celeste demonstrators transmit in L and S band.",
+          "idea_zh": "离开拥挤的 L 频段：TrustPoint 使用 C 频段；ESA 的 Celeste 验证星在 L 和 S 频段发射。",
+          "strength_en": "TrustPoint claims fewer regulatory burdens and less ionospheric disturbance.",
+          "strength_zh": "TrustPoint 称监管负担更小、受电离层扰动更少。",
+          "limit_en": "No positioning accuracy has been published in the sources read.",
+          "limit_zh": "所读资料中未见定位精度数据。",
+          "refs": [
+            {
+              "label": "TrustPoint, 2026",
+              "entry": "2026-09-11_trustpoint-endurosat-cband-pnt-constellation",
+              "url": "https://payloadspace.com/trustpoint-taps-endurosat-to-build-40-sat-gnss-constellation/"
+            },
+            {
+              "label": "Celeste, 2026",
+              "entry": null,
+              "url": "https://www.esa.int/Applications/Navigation/ESA_s_Celeste_broadcasts_first_navigation_signal_from_low_Earth_orbit"
+            }
+          ]
+        },
+        {
+          "name_en": "LEO satellites as moving reference stations",
+          "name_zh": "低轨卫星作为移动参考站",
+          "idea_en": "LEO satellites carry GNSS receivers and improve the GNSS orbit and clock products themselves.",
+          "idea_zh": "低轨卫星搭载 GNSS 接收机，直接改进 GNSS 轨道和钟差产品。",
+          "strength_en": "With five CENTISPACE satellites, BeiDou medium-orbit 3D orbit error fell from 54.7 cm to 11.4 cm relative to regional stations alone.",
+          "strength_zh": "加入五颗 CENTISPACE 卫星后，北斗中轨卫星三维轨道误差由仅用区域站的 54.7 cm 降到 11.4 cm。",
+          "limit_en": "A decentralised 400-satellite version exists only as a single-epoch simulation.",
+          "limit_zh": "400 颗卫星的去中心化方案仅有单历元仿真。",
+          "refs": [
+            {
+              "label": "CENTISPACE, 2026",
+              "entry": null,
+              "url": "https://doi.org/10.1186/s43020-026-00212-0"
+            },
+            {
+              "label": "Ground-space coordination, 2026",
+              "entry": "2026-08-20_arxiv-ground-space-gnss-reference-coordination",
+              "url": "https://arxiv.org/abs/2608.18636"
+            }
+          ]
+        },
+        {
+          "name_en": "Navigation as a share of a broadband payload",
+          "name_zh": "在宽带载荷中划出导航份额",
+          "idea_en": "A communication constellation gives spare beams and power to ranging.",
+          "idea_zh": "通信星座把富余的波束和功率用于测距。",
+          "strength_en": "Simulation with 264 satellites serves all traffic and still reaches 70.5 to 92.9% coverage with 95% availability.",
+          "strength_zh": "264 颗卫星的仿真在满足全部通信需求的同时，可用性达 95% 的覆盖面积仍有 70.5% 至 92.9%。",
+          "limit_en": "Simulation only; the highest figure needs ranging built into the communication waveform.",
+          "limit_zh": "仅有仿真；最高值要求把测距信号嵌入通信波形。",
+          "refs": [
+            {
+              "label": "Beam scheduling, 2026",
+              "entry": "2026-08-31_arxiv-leo-beam-scheduling-com-pnt-fused",
+              "url": "https://arxiv.org/abs/2608.28217"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-10",
+          "event_en": "The CENTISPACE operator reports in-orbit PPP results with two experimental satellites.",
+          "event_zh": "CENTISPACE 运营方公布两颗试验卫星的在轨 PPP 结果。",
+          "entry": null,
+          "url": "https://www.unoosa.org/documents/pdf/icg/2023/ICG-17/icg17_wgs_07_02.pdf"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "Xona publishes position fixes made with one satellite, Pulsar-0.",
+          "event_zh": "Xona 发表仅用 Pulsar-0 一颗卫星的定位结果。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.06376"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "ESA receives initial navigation signals from its two Celeste demonstrators, launched on 28 March.",
+          "event_zh": "ESA 收到 3 月 28 日发射的两颗 Celeste 验证星开始播发的导航信号。",
+          "entry": null,
+          "url": "https://www.esa.int/Applications/Navigation/ESA_s_Celeste_broadcasts_first_navigation_signal_from_low_Earth_orbit"
+        },
+        {
+          "date": "2026-08-03",
+          "event_en": "The FCC authorizes Xona's 258-satellite constellation, with half due in orbit by July 2032.",
+          "event_zh": "FCC 批准 Xona 的 258 颗卫星星座，要求 2032 年 7 月前半数在轨。",
+          "entry": "2026-08-28_xona-pulsar-fcc-full-constellation-authorization",
+          "url": "https://satnews.com/2026/08/03/fcc-authorizes-xona-space-systems-for-full-commercial-pulsar-leo-constellation-deployment/"
+        },
+        {
+          "date": "2026-08-10",
+          "event_en": "Real-data PPP and orbit results with up to five CENTISPACE satellites are published.",
+          "event_zh": "使用最多五颗 CENTISPACE 卫星的 PPP 与定轨实测结果发表。",
+          "entry": null,
+          "url": "https://doi.org/10.1186/s43020-026-00212-0"
+        },
+        {
+          "date": "2026-09-10",
+          "event_en": "TrustPoint orders 40 C-band satellites from EnduroSat; first launch not before 2027.",
+          "event_zh": "TrustPoint 向 EnduroSat 订购 40 颗 C 频段卫星，首发不早于 2027 年。",
+          "entry": "2026-09-11_trustpoint-endurosat-cband-pnt-constellation",
+          "url": "https://payloadspace.com/trustpoint-taps-endurosat-to-build-40-sat-gnss-constellation/"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Six Xona satellites are launched; the company plans beta service in early 2027.",
+          "event_zh": "六颗 Xona 卫星发射；公司计划 2027 年初开始测试服务。",
+          "entry": null,
+          "url": "https://www.satellitetoday.com/technology/2026/10/23/xona-prepares-to-start-navigation-service-in-beta-with-recent-launch-and-250m-raise/"
+        }
+      ],
+      "shipping_en": "Iridium's timing and location service (formerly Satelles STL) is on sale and has been compared with UTC(NIST) by NIST staff. Xona plans beta service in early 2027. Celeste is a demonstration mission and TrustPoint's constellation is on order.",
+      "shipping_zh": "Iridium 的授时与定位服务（原 Satelles STL）已商用，NIST 人员做过与 UTC(NIST) 的比对。Xona 计划 2027 年初开始测试服务。Celeste 属于验证任务，TrustPoint 的星座已下订单。",
+      "shipping_refs": [
+        {
+          "label": "NIST on Iridium PNT, 2026",
+          "entry": null,
+          "url": "https://www.nist.gov/publications/validating-timing-performance-improvement-ionospheric-corrections-iridium-pnt-receivers"
+        },
+        {
+          "label": "Xona launch, 2026",
+          "entry": null,
+          "url": "https://www.satellitetoday.com/technology/2026/10/23/xona-prepares-to-start-navigation-service-in-beta-with-recent-launch-and-250m-raise/"
+        },
+        {
+          "label": "TrustPoint order, 2026",
+          "entry": "2026-09-11_trustpoint-endurosat-cband-pnt-constellation",
+          "url": "https://payloadspace.com/trustpoint-taps-endurosat-to-build-40-sat-gnss-constellation/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No published test uses four or more dedicated LEO navigation satellites at once for a stand-alone fix.",
+          "zh": "没有公开试验同时用四颗以上专用低轨导航卫星独立定位。"
+        },
+        {
+          "en": "Jamming resistance is argued from received power; no measured jamming margin against a GNSS receiver was found.",
+          "zh": "抗干扰能力是由接收功率推出的，未找到相对 GNSS 接收机的实测抗干扰余量。"
+        },
+        {
+          "en": "In the 2026 CENTISPACE paper, BeiDou-only PPP with the orbit and clock products from regional stations plus five LEO satellites failed to converge at 6 of 14 stations outside China; no global result with so few LEO satellites was found.",
+          "zh": "在 2026 年的 CENTISPACE 论文中，用区域站加五颗低轨卫星得到的轨道和钟差产品做仅北斗 PPP，中国以外 14 个站中有 6 个未能收敛；未见低轨卫星数如此少时的全球结果。"
+        }
+      ]
+    },
+    {
+      "id": "spoofing-detection",
+      "question_en": "How reliably can a receiver, vehicle or network notice that its GNSS position or time is being faked?",
+      "question_zh": "接收机、车辆或网络能多可靠地发现 GNSS 位置或时间被伪造？",
+      "summary_en": "Reported detection figures are high for attacks that contradict another sensor, but most come from attacks injected into recorded data or from simulation. Checks based only on the relative geometry of a drone swarm fail against a common shift of the whole swarm. Tests on signals from the Norwegian Jammertest exercise are the main over-the-air evidence found: phones reached 86.7% area under the detection curve, and a two-antenna statistic flagged every large position error in its data set.",
+      "summary_zh": "对于与其他传感器相矛盾的攻击，已报道的检测指标较高，但大多来自在录制数据中注入的攻击或仿真。只依赖无人机群相对几何的检查，无法发现整群同步平移。本页找到的空口证据主要来自挪威 Jammertest 演练：手机检测的曲线下面积为 86.7%，双天线统计量在其数据集中标出了所有大的位置误差。",
+      "metrics": [
+        {
+          "id": "f1",
+          "label_en": "Detection F1 score",
+          "label_zh": "检测 F1 分数",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "auc",
+          "label_en": "Area under the detection curve (50% is chance)",
+          "label_zh": "检测曲线下面积（50% 相当于随机）",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "detection_rate",
+          "label_en": "Detection rate",
+          "label_zh": "检测率",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "f1",
+          "value": 95.89,
+          "value_text": "macro F1 95.89%; 97.18% on the held-out KITTI data",
+          "conditions_en": "Vehicle; text description of GNSS motion against inertial motion, Qwen3-1.7B model; instrumented car in Clemson, routes not used in training; spoofed trajectories, not radio attacks",
+          "conditions_zh": "车辆；把 GNSS 运动与惯性运动写成文本后由 Qwen3-1.7B 判断；Clemson 实车数据，路线未参与训练；伪造的是轨迹而非射频信号",
+          "evidence": "emulated",
+          "who": "Enan et al. (Clemson, Alabama)",
+          "date": "2026-08-17",
+          "entry": "2026-08-20_arxiv-slm-gnss-spoofing-driving-narratives",
+          "url": "https://arxiv.org/abs/2608.17092"
+        },
+        {
+          "metric": "f1",
+          "value": 94,
+          "value_text": "F1 94 to 95%; 23 to 32% for the same type of model without fine-tuning",
+          "conditions_en": "Vehicle; camera, speed, acceleration and yaw rate checked by a vision-language model; real drives in Tuscaloosa with three attack types",
+          "conditions_zh": "车辆；视觉语言模型核对摄像头、速度、加速度和横摆角速度；Tuscaloosa 实际行驶数据，三类攻击",
+          "evidence": "emulated",
+          "who": "Aldeen et al.",
+          "date": "2026-07-27",
+          "entry": "2026-07-28_arxiv-vlm-gnss-spoofing-detection",
+          "url": "https://arxiv.org/abs/2607.23962"
+        },
+        {
+          "metric": "auc",
+          "value": 86.7,
+          "value_text": "AUC 86.7% federated, 86.5% with central training",
+          "conditions_en": "Six phones on vehicles at Jammertest 2024, 85 drives; self-supervised LSTM; training and test drives kept apart",
+          "conditions_zh": "Jammertest 2024 期间车载的六部手机，85 段行驶；自监督 LSTM；训练与测试行驶段分开",
+          "evidence": "testbed",
+          "who": "Liu and Papadimitratos (KTH)",
+          "date": "2025-05-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.06171"
+        },
+        {
+          "metric": "auc",
+          "value": 83.4,
+          "value_text": "AUC 83.4%",
+          "conditions_en": "Same phones and drives, position-based statistical detector",
+          "conditions_zh": "相同手机和行驶数据，基于位置的统计检测器",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Liu and Papadimitratos (comparison method)",
+          "date": "2025-05-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.06171"
+        },
+        {
+          "metric": "auc",
+          "value": 56,
+          "value_text": "AUC about 48 to 56%, i.e. chance level",
+          "conditions_en": "Drone swarm shifted as one rigid body; four defences that use only relative geometry",
+          "conditions_zh": "无人机群整体刚性平移；四种只用相对几何的防御",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Park and Yoo (existing defences as run by the authors)",
+          "date": "2026-08-07",
+          "entry": "2026-08-12_arxiv-rigid-covert-gnss-spoofing-uav-swarms",
+          "url": "https://arxiv.org/abs/2608.06885"
+        },
+        {
+          "metric": "detection_rate",
+          "value": 60,
+          "value_text": "13 to 60% of 10 s windows in straight flight; every window during a turn with a precise Doppler receiver",
+          "conditions_en": "16 drones 30 m apart, one ground transmitter per satellite 5 km away; pseudorange and Doppler parallax test, false-alarm rate 2^-9 per window",
+          "conditions_zh": "16 架无人机，间距 30 米，每颗卫星对应一台 5 km 外的地面发射机；伪距与多普勒视差检验，每窗口虚警率 2^-9",
+          "evidence": "simulated",
+          "who": "Park and Yoo (Jeonbuk National University)",
+          "date": "2026-11-19",
+          "entry": "2026-11-23_arxiv-gnss-wasp-uav-swarm-transmitter-parallax-detection",
+          "url": "https://arxiv.org/abs/2611.26023"
+        },
+        {
+          "metric": "detection_rate",
+          "value": 5,
+          "value_text": "at most 5%",
+          "conditions_en": "Same swarm, pairwise-distance countermeasure",
+          "conditions_zh": "同一机群，采用成对距离检查",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Park and Yoo (existing countermeasure as run by the authors)",
+          "date": "2026-11-19",
+          "entry": "2026-11-23_arxiv-gnss-wasp-uav-swarm-transmitter-parallax-detection",
+          "url": "https://arxiv.org/abs/2611.26023"
+        },
+        {
+          "metric": "detection_rate",
+          "value": 95,
+          "value_text": "above 95% for drift above 0.5 ns/s, false positives below 1%",
+          "conditions_en": "Mobile network timing: base stations grouped by the grandmaster clock that feeds them; well-provisioned timing network",
+          "conditions_zh": "移动网络定时：按供时主时钟对基站分组；定时网络配置良好",
+          "evidence": "simulated",
+          "who": "Sharma, Owens and Kiernan",
+          "date": "2026-07-13",
+          "entry": "2026-07-14_arxiv-gnss-spoofing-detection-tdd-3gpp",
+          "url": "https://arxiv.org/abs/2607.11398"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Compare GNSS with other sensors",
+          "name_zh": "与其他传感器交叉核对",
+          "idea_en": "Check whether the movement GNSS reports matches cameras, inertial sensors or network positions.",
+          "idea_zh": "检查 GNSS 给出的运动是否与摄像头、惯性传感器或网络定位一致。",
+          "strength_en": "No change to the GNSS receiver; a 1.7-billion-parameter model answered in 122.7 ms on average.",
+          "strength_zh": "无需改动 GNSS 接收机；17 亿参数的模型平均 122.7 ms 给出结果。",
+          "limit_en": "An attack that stays consistent with vehicle motion is outside these tests.",
+          "limit_zh": "与车辆运动保持一致的攻击不在这些试验范围内。",
+          "refs": [
+            {
+              "label": "Small language model, 2026",
+              "entry": "2026-08-20_arxiv-slm-gnss-spoofing-driving-narratives",
+              "url": "https://arxiv.org/abs/2608.17092"
+            },
+            {
+              "label": "Vision-language model, 2026",
+              "entry": "2026-07-28_arxiv-vlm-gnss-spoofing-detection",
+              "url": "https://arxiv.org/abs/2607.23962"
+            },
+            {
+              "label": "Phones at Jammertest, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2505.06171"
+            }
+          ]
+        },
+        {
+          "name_en": "Antenna geometry",
+          "name_zh": "天线几何",
+          "idea_en": "Two or more antennas reveal that false signals come from one direction or give the same position.",
+          "idea_zh": "两根以上天线可发现伪造信号来自同一方向，或给出相同位置。",
+          "strength_en": "Works on the signal itself. A two-antenna statistic always flagged large errors in Jammertest 2024 data.",
+          "strength_zh": "直接作用于信号本身；双天线统计量在 Jammertest 2024 数据中始终标出大误差。",
+          "limit_en": "Direction accuracy collapses in some directions under jamming; methods to repair this are simulated only.",
+          "limit_zh": "存在压制干扰时，某些方向的测向精度会急剧下降；补救方法只有仿真。",
+          "refs": [
+            {
+              "label": "Dual antenna, 2025",
+              "entry": null,
+              "url": "https://web.stanford.edu/group/scpnt/gpslab/pubs/papers/blanch_ION_GNSS_2025_dual_antennas.pdf"
+            },
+            {
+              "label": "Calibrated array, 2025",
+              "entry": null,
+              "url": "https://navi.ion.org/content/72/1/navi.675"
+            },
+            {
+              "label": "Array rotation, 2026",
+              "entry": "2026-11-19_arxiv-rotation-enhanced-swn-music-gnss-doa-under-jamming",
+              "url": "https://arxiv.org/abs/2611.22574"
+            }
+          ]
+        },
+        {
+          "name_en": "Compare many receivers",
+          "name_zh": "多接收机比对",
+          "idea_en": "Nearby receivers should see consistent signals, so a local fake breaks the pattern.",
+          "idea_zh": "相邻接收机的观测应当一致，局部伪造会打破这种一致性。",
+          "strength_en": "Uses existing reference stations or the measurements a swarm already makes.",
+          "strength_zh": "可利用现有参考站，或机群本来就有的测量值。",
+          "limit_en": "A common shift of all receivers is invisible without an absolute reference; the station study flagged anomalies but had no confirmed attack.",
+          "limit_zh": "若所有接收机同步平移，没有绝对参考就无法发现；参考站研究标出了异常，但没有经证实的攻击。",
+          "refs": [
+            {
+              "label": "Reference-station network, 2026",
+              "entry": "2026-08-12_arxiv-cors-network-gnss-integrity-monitoring",
+              "url": "https://arxiv.org/abs/2608.08831"
+            },
+            {
+              "label": "Rigid swarm shift, 2026",
+              "entry": "2026-08-12_arxiv-rigid-covert-gnss-spoofing-uav-swarms",
+              "url": "https://arxiv.org/abs/2608.06885"
+            },
+            {
+              "label": "Parallax test, 2026",
+              "entry": "2026-11-23_arxiv-gnss-wasp-uav-swarm-transmitter-parallax-detection",
+              "url": "https://arxiv.org/abs/2611.26023"
+            }
+          ]
+        },
+        {
+          "name_en": "Detectors trained across a fleet",
+          "name_zh": "跨机队训练的检测器",
+          "idea_en": "Vehicles or phones train one detector without sharing raw data.",
+          "idea_zh": "车辆或手机共同训练一个检测器而不共享原始数据。",
+          "strength_en": "Keeps location data on the device.",
+          "strength_zh": "位置数据留在设备上。",
+          "limit_en": "Compromised members can plant blind spots: two of ten clients did so by inflating self-reported accuracy. The proposed defence fails when clients differ strongly.",
+          "limit_zh": "被攻陷的成员可植入盲区：十个客户端中有两个通过虚报准确率做到了这一点；所提防御在客户端差异较大时失效。",
+          "refs": [
+            {
+              "label": "Behavioural probing, 2026",
+              "entry": "2026-10-13_arxiv-receiver-domain-probing-federated-gps-spoofing-uav",
+              "url": "https://arxiv.org/abs/2610.10360"
+            },
+            {
+              "label": "Phones at Jammertest, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2505.06171"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-05",
+          "event_en": "A phone-based self-supervised detector is evaluated on Jammertest 2024 drives.",
+          "event_zh": "基于手机的自监督检测器在 Jammertest 2024 行驶数据上得到评估。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.06171"
+        },
+        {
+          "date": "2025-09",
+          "event_en": "Stanford extends two-antenna protection levels to unknown vehicle orientation, tested on Jammertest 2024 data.",
+          "event_zh": "斯坦福把双天线保护级方法扩展到载体姿态未知的情形，并用 Jammertest 2024 数据测试。",
+          "entry": null,
+          "url": "https://web.stanford.edu/group/scpnt/gpslab/pubs/papers/blanch_ION_GNSS_2025_dual_antennas.pdf"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "A proof shows that a common shift of a swarm cannot be seen by relative-geometry checks.",
+          "event_zh": "有论文证明，机群整体平移无法被相对几何检查发现。",
+          "entry": "2026-08-12_arxiv-rigid-covert-gnss-spoofing-uav-swarms",
+          "url": "https://arxiv.org/abs/2608.06885"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A study of ship tracking data from over 367,000 vessels finds 31 persistent anomaly hotspots, at least 22 with strong evidence of GPS spoofing.",
+          "event_zh": "对 36.7 万余艘船舶的跟踪数据研究发现 31 个持续异常热点，其中至少 22 个有明显的 GPS 欺骗证据。",
+          "entry": "2026-10-12_arxiv-maritime-gps-spoofing-measurement-ais",
+          "url": "https://arxiv.org/abs/2609.37676"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A survey collects spoofing effects and defences specific to smartphones.",
+          "event_zh": "一篇综述汇总了针对智能手机的欺骗影响与防御方法。",
+          "entry": "2026-10-12_arxiv-gnss-spoofing-mobile-devices-survey",
+          "url": "https://arxiv.org/abs/2610.01294"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "GhostLock cancels the genuine GPS signal without feedback from the victim, over about 4 feet in the over-the-air test; defences that need the genuine signal lose their reference.",
+          "event_zh": "GhostLock 无需受害端反馈即可抵消真实 GPS 信号，空口试验距离约 4 英尺；依赖真实信号的防御会失去参考。",
+          "entry": "2026-10-19_arxiv-ghostlock-blind-gps-signal-nullification",
+          "url": "https://arxiv.org/abs/2610.20831"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A 40C3 talk shows recorded jamming and spoofing inside a receiver; switching the spoofer on raised the band level by 1.5 dB, which the speaker says a receiver can watch for.",
+          "event_zh": "40C3 的一场演讲展示了接收机内部录得的压制与欺骗过程；欺骗源开启时频段电平上升 1.5 dB，演讲者称接收机可据此监测。",
+          "entry": "2026-12-30_40c3-bare-metal-gps-jamming-spoofing",
+          "url": "https://events.ccc.de/congress/2026/hub/event/40c3-3162-bare-metal-gps-hello-satellite-learning-signal-processing-in-python-all-the-way-down-to-the-fpga/"
+        }
+      ],
+      "shipping_en": "The detectors on this page are research code; no product with a published detection rate was found. Signal authentication, which is in products, is covered in its own thread.",
+      "shipping_zh": "本页的检测器均为研究代码，未找到公布检测率的产品。已进入产品的信号认证另见单独的问题。",
+      "shipping_refs": [
+        {
+          "label": "Smartphone survey, 2026",
+          "entry": "2026-10-12_arxiv-gnss-spoofing-mobile-devices-survey",
+          "url": "https://arxiv.org/abs/2610.01294"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The vehicle results use altered trajectories; none of them transmits a spoofing signal to the car's receiver.",
+          "zh": "车辆类结果使用篡改后的轨迹，均未向车载接收机发射欺骗信号。"
+        },
+        {
+          "en": "No detector was tested against signal cancellation followed by spoofing.",
+          "zh": "没有检测器针对“先抵消真实信号再欺骗”的攻击做过测试。"
+        },
+        {
+          "en": "Swarm results have no flight or cabled radio test; the authors plan a cabled one.",
+          "zh": "机群结果没有飞行或有线射频测试；作者计划开展有线测试。"
+        },
+        {
+          "en": "False-alarm rates over weeks of normal driving are not reported in the sources read.",
+          "zh": "所读资料没有给出数周正常行驶中的虚警率。"
+        }
+      ]
+    },
+    {
+      "id": "interference-localization-classification",
+      "question_en": "How closely can a GNSS jammer or spoofer be located, and can the type of interference be recognised at a new site?",
+      "question_zh": "GNSS 干扰源或欺骗源能定位到多近，换一个地点还能识别干扰类型吗？",
+      "summary_en": "Aircraft position broadcasts (ADS-B) have placed real jammers within kilometres to a little over ten kilometres, and one satellite in a single pass located a cooperative test spoofer within 68 m with the authors' main method and within 1.9 km with a simpler per-signal method. The phone-based figure of 50 m comes from a simulator, not the street. For recognising the interference type, accuracy near 99% at one site fell to 22% or lower at another site a short distance away.",
+      "summary_zh": "利用飞机位置广播（ADS-B），真实干扰源的定位误差从几公里到十几公里；单颗卫星一次过境，用作者的主要方法把配合试验的欺骗源定位到 68 米以内，用较简单的逐信号方法则在 1.9 km 以内。手机众包的 50 米来自模拟器，而非实际街道。在识别干扰类型方面，同一场地约 99% 的准确率，到附近另一场地降至 22% 或更低。",
+      "metrics": [
+        {
+          "id": "location_error",
+          "label_en": "Location error of the source",
+          "label_zh": "干扰源定位误差",
+          "unit": "km",
+          "better": "lower"
+        },
+        {
+          "id": "class_accuracy",
+          "label_en": "Interference classification accuracy",
+          "label_zh": "干扰分类准确率",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "location_error",
+          "value": 12.3,
+          "value_text": "median 12.3 km",
+          "conditions_en": "Two real events, three screening rules each; ADS-B reports; reference positions from the authorities; one stationary source assumed",
+          "conditions_zh": "两个真实事件，各用三种筛选规则；ADS-B 报文；参考位置由主管部门提供；假设单个静止干扰源",
+          "evidence": "field",
+          "who": "LFL (Tian, Wang and Chen)",
+          "date": "2026-12-29",
+          "entry": "2026-12-30_arxiv-gnss-interference-localization-adsb-lfl",
+          "url": "https://arxiv.org/abs/2612.46456"
+        },
+        {
+          "metric": "location_error",
+          "value": 17.4,
+          "value_text": "median 17.4 km",
+          "conditions_en": "Same events, line-of-sight-only method",
+          "conditions_zh": "相同事件，仅用视距方法",
+          "evidence": "field",
+          "baseline": true,
+          "who": "Tian, Wang and Chen (comparison method)",
+          "date": "2026-12-29",
+          "entry": "2026-12-30_arxiv-gnss-interference-localization-adsb-lfl",
+          "url": "https://arxiv.org/abs/2612.46456"
+        },
+        {
+          "metric": "location_error",
+          "value": 4,
+          "value_text": "within 4 km of the true location; 95% confidence region equivalent to a 10 km radius",
+          "conditions_en": "One real event near Denver airport, January 2022; one hour of ADS-B data, single static jammer",
+          "conditions_zh": "丹佛机场附近一次真实事件（2022 年 1 月）；一小时 ADS-B 数据，单个静止干扰源",
+          "evidence": "field",
+          "who": "Liu et al. (Stanford)",
+          "date": "2025-08-25",
+          "entry": null,
+          "url": "https://navi.ion.org/content/72/3/navi.716"
+        },
+        {
+          "metric": "location_error",
+          "value": 0.068,
+          "value_text": "final estimate within 68 m of the true location; the 95% horizontal error ellipse has a 6.7 km semi-major axis and contains the true location",
+          "conditions_en": "One LEO satellite, single pass, about 18 s of data; spoofing signal sent on purpose in S band from a known ground station; position from the clock-drift history of the satellite's spoofed receiver, with an altitude constraint",
+          "conditions_zh": "单颗低轨卫星单次过境，约 18 秒数据；由已知地面站在 S 频段有意发射欺骗信号；利用星上被欺骗接收机的钟漂变化过程定位，并加高度约束",
+          "evidence": "testbed",
+          "who": "Clements et al. (UT Austin, Spire Global)",
+          "date": "2025-03-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2503.17791"
+        },
+        {
+          "metric": "location_error",
+          "value": 1.9,
+          "value_text": "maximum error 1.9 km over seven fixes (0.28 to 1.9 km); two of the seven 95% ellipses contained the true position",
+          "conditions_en": "Same capture; conventional Doppler location from each of the seven spoofed signals separately, which the authors show to be biased",
+          "conditions_zh": "同一次采集；对七路欺骗信号分别做常规多普勒定位，作者指出这种做法有偏",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Clements et al. (per-signal Doppler alternative)",
+          "date": "2025-03-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2503.17791"
+        },
+        {
+          "metric": "location_error",
+          "value": 0.05,
+          "value_text": "median 50 m",
+          "conditions_en": "Samsung S20+ carrier-to-noise readings, signals from a Spirent simulator, path-loss exponent 2; error grows with higher exponents",
+          "conditions_zh": "Samsung S20+ 载噪比读数，信号由 Spirent 模拟器产生，路径损耗指数为 2；指数越大误差越大",
+          "evidence": "emulated",
+          "who": "Olsson et al.",
+          "date": "2023-05-03",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2305.02038"
+        },
+        {
+          "metric": "class_accuracy",
+          "value": 99,
+          "value_text": "about 99% in Area 1; 97 to 99% in Area 2",
+          "conditions_en": "Jammertest 2025 recordings on GPS L1 and Galileo E1/E5; trained and tested in the same area",
+          "conditions_zh": "Jammertest 2025 录制数据，GPS L1 与 Galileo E1/E5；同一区域训练和测试",
+          "evidence": "testbed",
+          "who": "Heublein et al. (Fraunhofer IIS)",
+          "date": "2026-08-16",
+          "entry": "2026-08-18_arxiv-jammertest-2025-gnss-interference-dataset-ml",
+          "url": "https://arxiv.org/abs/2608.15819"
+        },
+        {
+          "metric": "class_accuracy",
+          "value": 21.86,
+          "value_text": "21.86%",
+          "conditions_en": "Same recordings, trained in Area 1 and tested in Area 2, dual-band module",
+          "conditions_zh": "同一批数据，区域 1 训练、区域 2 测试，双频模块",
+          "evidence": "testbed",
+          "who": "Heublein et al. (Fraunhofer IIS)",
+          "date": "2026-08-16",
+          "entry": "2026-08-18_arxiv-jammertest-2025-gnss-interference-dataset-ml",
+          "url": "https://arxiv.org/abs/2608.15819"
+        },
+        {
+          "metric": "class_accuracy",
+          "value": 4.59,
+          "value_text": "4.59%",
+          "conditions_en": "Same change of area, four-element controlled-pattern antenna array",
+          "conditions_zh": "同样更换区域，四阵元抗干扰天线阵",
+          "evidence": "testbed",
+          "who": "Heublein et al. (Fraunhofer IIS)",
+          "date": "2026-08-16",
+          "entry": "2026-08-18_arxiv-jammertest-2025-gnss-interference-dataset-ml",
+          "url": "https://arxiv.org/abs/2608.15819"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Aircraft as sensors",
+          "name_zh": "以飞机为传感器",
+          "idea_en": "Aircraft broadcast how good their navigation is; the pattern of degraded and normal reports points to the source.",
+          "idea_zh": "飞机会广播自身导航质量，由降级与正常报文的分布推断干扰源位置。",
+          "strength_en": "Uses data that already exist over wide areas; normal reports also serve as evidence.",
+          "strength_zh": "利用已有的大范围数据；正常报文也可作为证据。",
+          "limit_en": "Depends on where aircraft fly. A second source raised the median error from 22.00 to 51.72 km in one test. Several published cases lack a confirmed source position.",
+          "limit_zh": "取决于航线分布。一项测试中，第二个干扰源使误差中位数由 22.00 km 升至 51.72 km。一些已发表案例没有经确认的干扰源位置。",
+          "refs": [
+            {
+              "label": "LFL, 2026",
+              "entry": "2026-12-30_arxiv-gnss-interference-localization-adsb-lfl",
+              "url": "https://arxiv.org/abs/2612.46456"
+            },
+            {
+              "label": "Stanford, 2025",
+              "entry": null,
+              "url": "https://navi.ion.org/content/72/3/navi.716"
+            },
+            {
+              "label": "Radio horizon method, 2023",
+              "entry": null,
+              "url": "https://disco.cs.rptu.de/downloads/publicationfiles/jammer_on_the_horizon.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Listening from orbit",
+          "name_zh": "在轨侦听",
+          "idea_en": "A LEO satellite records the interference and locates it from the Doppler history.",
+          "idea_zh": "低轨卫星记录干扰信号，由多普勒变化过程定位。",
+          "strength_en": "Covers places without ground sensors; one satellite is enough when a frequency history can be extracted.",
+          "strength_zh": "可覆盖没有地面传感器的地区；能提取频率变化过程时单颗卫星即可。",
+          "limit_en": "Locating from the Doppler of each spoofed signal separately is biased: in the test only two of seven 95% ellipses held the true position. The paper also shows that transmitter clock instability degrades the fix.",
+          "limit_zh": "对每路欺骗信号分别做多普勒定位会有偏：试验中七个 95% 误差椭圆只有两个包含真实位置。论文还表明发射机时钟不稳定会降低定位精度。",
+          "refs": [
+            {
+              "label": "Single-satellite test, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2503.17791"
+            }
+          ]
+        },
+        {
+          "name_en": "Phones and fixed stations",
+          "name_zh": "手机与固定测站",
+          "idea_en": "Many receivers report signal quality; the pattern of loss gives the position.",
+          "idea_zh": "众多接收机上报信号质量，由下降分布推断位置。",
+          "strength_en": "No dedicated hardware; a state network of 50 stations flagged two anomalous sites.",
+          "strength_zh": "无需专用硬件；一个州级 50 站网络标出两个异常站点。",
+          "limit_en": "Phone gain readings were too noisy to use; the station study had no confirmed interferer.",
+          "limit_zh": "手机增益读数噪声过大而无法使用；测站研究没有经证实的干扰源。",
+          "refs": [
+            {
+              "label": "Phones, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2305.02038"
+            },
+            {
+              "label": "Station network, 2026",
+              "entry": "2026-08-12_arxiv-cors-network-gnss-integrity-monitoring",
+              "url": "https://arxiv.org/abs/2608.08831"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned interference classifiers",
+          "name_zh": "学习型干扰分类器",
+          "idea_en": "Neural networks label the interference from raw samples or spectrograms.",
+          "idea_zh": "神经网络根据原始采样或频谱图标注干扰类型。",
+          "strength_en": "Training on both areas brought characterization accuracy back to about 89 to 92%.",
+          "strength_zh": "用两个区域联合训练后，特征识别准确率恢复到约 89% 至 92%。",
+          "limit_en": "Poor transfer to new sites and antennas; ray-traced training data gave 37.8% on real recordings. Shared models can leak from partner stations.",
+          "limit_zh": "换场地和天线后迁移很差；用射线追踪数据训练在真实数据上仅 37.8%。共享模型还可能从合作站点泄露。",
+          "refs": [
+            {
+              "label": "Jammertest data, 2026",
+              "entry": "2026-08-18_arxiv-jammertest-2025-gnss-interference-dataset-ml",
+              "url": "https://arxiv.org/abs/2608.15819"
+            },
+            {
+              "label": "Model leak tracing, 2026",
+              "entry": "2026-09-09_arxiv-zk-trace-federated-gnss-collusion-tracing",
+              "url": "https://arxiv.org/abs/2609.08763"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-05",
+          "event_en": "Phone carrier-to-noise readings locate a simulated jammer with 50 m median error.",
+          "event_zh": "利用手机载噪比读数定位模拟干扰源，误差中位数 50 米。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2305.02038"
+        },
+        {
+          "date": "2023-09",
+          "event_en": "Baltic jamming events are analysed by intersecting aircraft radio horizons.",
+          "event_zh": "通过飞机无线电视距圆相交分析波罗的海干扰事件。",
+          "entry": null,
+          "url": "https://disco.cs.rptu.de/downloads/publicationfiles/jammer_on_the_horizon.pdf"
+        },
+        {
+          "date": "2025-03",
+          "event_en": "A single-satellite spoofer location test with a known transmitter is published.",
+          "event_zh": "发表了使用已知发射机的单星欺骗源定位试验。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2503.17791"
+        },
+        {
+          "date": "2025-08",
+          "event_en": "Stanford reports a 4 km error for the 2022 Denver event, with confidence bounds.",
+          "event_zh": "斯坦福对 2022 年丹佛事件给出 4 km 误差及置信界。",
+          "entry": null,
+          "url": "https://navi.ion.org/content/72/3/navi.716"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "The Jammertest 2025 data set is released with cross-site tests.",
+          "event_zh": "Jammertest 2025 数据集及跨场地测试发布。",
+          "entry": "2026-08-18_arxiv-jammertest-2025-gnss-interference-dataset-ml",
+          "url": "https://arxiv.org/abs/2608.15819"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "LFL adds normal aircraft reports as evidence and tests on two real events.",
+          "event_zh": "LFL 把正常飞机报文也作为证据，并在两个真实事件上测试。",
+          "entry": "2026-12-30_arxiv-gnss-interference-localization-adsb-lfl",
+          "url": "https://arxiv.org/abs/2612.46456"
+        }
+      ],
+      "shipping_en": "HawkEye 360 sells satellite detection of jamming and spoofing and states kilometre-level location of spoofers; no test method is given. The UT Austin paper also names Spire Global as offering emitter location as a service.",
+      "shipping_zh": "HawkEye 360 销售基于卫星的干扰与欺骗检测服务，称欺骗源定位可达公里级，但未说明测试方法。UT Austin 论文还提到 Spire Global 提供发射源定位服务。",
+      "shipping_refs": [
+        {
+          "label": "HawkEye 360, 2025",
+          "entry": null,
+          "url": "https://satnews.com/2025/07/31/hawkeye-360-launches-advanced-gnss-interference-detection-capabilities/"
+        },
+        {
+          "label": "Clements et al., 2025",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2503.17791"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No real event with two or more confirmed simultaneous sources was located in the sources read.",
+          "zh": "所读资料中没有对两个及以上经确认的同时干扰源进行定位的真实事件。"
+        },
+        {
+          "en": "Phone-based location has no outdoor result with a real jammer among the sources read.",
+          "zh": "所读资料中，手机定位没有针对真实干扰源的室外结果。"
+        },
+        {
+          "en": "No classifier is shown to keep its accuracy at a site or antenna absent from training.",
+          "zh": "没有分类器被证明能在训练中未出现的场地或天线上保持准确率。"
+        }
+      ]
+    },
+    {
+      "id": "signal-authentication",
+      "question_en": "What can satellite signal authentication prove to a civil receiver today, and how long does it take?",
+      "question_zh": "卫星信号认证今天能向民用接收机证明什么，需要多长时间？",
+      "summary_en": "Galileo's navigation message authentication (OSNMA) has been operational since 24 July 2025 and proves where the orbit and clock data came from, not the distance measurement. An optimised open-source receiver needed 68.8 s on average for an authenticated fix under open sky and 146.1 s in a dense urban walk. Authentication of the ranging signal itself has been shown with two Galileo satellites for timing, and with one Xona satellite; neither is a full service yet.",
+      "summary_zh": "Galileo 导航电文认证（OSNMA）自 2025 年 7 月 24 日起投入运行，它证明轨道和钟差数据的来源，而不证明测距本身。经优化的开源接收机获得认证定位平均需 68.8 秒（开阔天空），在密集城区步行时为 146.1 秒。对测距信号本身的认证，已用两颗 Galileo 卫星完成授时演示，并用一颗 Xona 卫星做过演示，均未成为完整服务。",
+      "metrics": [
+        {
+          "id": "ttfaf",
+          "label_en": "Average time to first authenticated fix (hot start)",
+          "label_zh": "首次认证定位平均时间（热启动）",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "auth_latency",
+          "label_en": "Delay to authenticate a ranging measurement",
+          "label_zh": "测距认证延迟",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "auth_timing",
+          "label_en": "Error of authenticated time",
+          "label_zh": "认证授时误差",
+          "unit": "ns",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "ttfaf",
+          "value": 68.8,
+          "value_text": "68.8 s average, 44.0 s lowest, 87.0 s at the 95th percentile",
+          "conditions_en": "OSNMA, open sky, recorded real signals, all optimisations, receiver clock within 17 s",
+          "conditions_zh": "OSNMA，开阔天空，真实信号录制回放，启用全部优化，接收机时间误差 17 秒以内",
+          "evidence": "testbed",
+          "who": "OSNMAlib (Galan et al.)",
+          "date": "2024-03-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.14739"
+        },
+        {
+          "metric": "ttfaf",
+          "value": 87.5,
+          "value_text": "87.5 s average, 129.0 s at the 95th percentile",
+          "conditions_en": "Same software, walk around the Atomium in Brussels (light urban)",
+          "conditions_zh": "相同软件，布鲁塞尔原子球塔周边步行（轻度城区）",
+          "evidence": "testbed",
+          "who": "OSNMAlib (Galan et al.)",
+          "date": "2024-03-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.14739"
+        },
+        {
+          "metric": "ttfaf",
+          "value": 146.1,
+          "value_text": "146.1 s average, 305.0 s at the 95th percentile",
+          "conditions_en": "Same software, walk in the European District in Brussels (dense urban)",
+          "conditions_zh": "相同软件，布鲁塞尔欧盟区步行（密集城区）",
+          "evidence": "testbed",
+          "who": "OSNMAlib (Galan et al.)",
+          "date": "2024-03-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.14739"
+        },
+        {
+          "metric": "ttfaf",
+          "value": 266.1,
+          "value_text": "266.1 s average, 427.0 s at the 95th percentile",
+          "conditions_en": "Same dense urban walk with only the basic data-link optimisation, 30 s time limit",
+          "conditions_zh": "同一密集城区步行，仅用基本数据关联优化，时间门限 30 秒",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Galan et al. (reference configuration)",
+          "date": "2024-03-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.14739"
+        },
+        {
+          "metric": "auth_latency",
+          "value": 10,
+          "value_text": "at least 10 s; one authenticated epoch every 30 s",
+          "conditions_en": "Galileo Signal Authentication Service (SAS) on E6-C, two satellites, at most one in view; keys fetched over the internet",
+          "conditions_zh": "Galileo 信号认证服务（SAS），E6-C 信号，两颗卫星，同一时刻最多可见一颗；密钥经互联网获取",
+          "evidence": "testbed",
+          "who": "Galan-Figueras et al. (KU Leuven and partners)",
+          "date": "2026-09-14",
+          "entry": "2026-09-16_arxiv-galileo-sas-authenticated-timing",
+          "url": "https://arxiv.org/abs/2609.15824"
+        },
+        {
+          "metric": "auth_latency",
+          "value": 4,
+          "value_text": "4 s time-to-authentication target",
+          "conditions_en": "Xona Pulsar watermark, target for dual-frequency receivers without a network connection once the whole constellation is operating; not a measurement",
+          "conditions_zh": "Xona Pulsar 水印，整个星座运行后面向双频接收机、无需网络连接的设计目标；并非实测",
+          "evidence": "vendor-claim",
+          "who": "Anderson (Xona)",
+          "date": "2025-09-25",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.21601"
+        },
+        {
+          "metric": "auth_timing",
+          "value": 20,
+          "value_text": "20.0 ns root mean square (5.99 m)",
+          "conditions_en": "Same SAS test; one satellite over 210 min, open sky, surveyed static antenna, instrument bias removed",
+          "conditions_zh": "同一 SAS 试验；单颗卫星 210 分钟，开阔天空，已测定位置的静止天线，已扣除仪器偏差",
+          "evidence": "testbed",
+          "who": "Galan-Figueras et al. (KU Leuven and partners)",
+          "date": "2026-09-14",
+          "entry": "2026-09-16_arxiv-galileo-sas-authenticated-timing",
+          "url": "https://arxiv.org/abs/2609.15824"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Message authentication (OSNMA)",
+          "name_zh": "电文认证（OSNMA）",
+          "idea_en": "The satellite signs its navigation data and reveals the key later.",
+          "idea_zh": "卫星对导航数据签名，稍后公布密钥。",
+          "strength_en": "Free, worldwide, and already in receivers.",
+          "strength_zh": "免费、全球可用，且已进入接收机。",
+          "limit_en": "Does not authenticate the distance measurement, does not stop jamming, and takes about a minute or more.",
+          "limit_zh": "不认证测距值，不能防压制干扰，且需约一分钟或更久。",
+          "refs": [
+            {
+              "label": "OSNMAlib, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2403.14739"
+            },
+            {
+              "label": "One year of OSNMA, 2026",
+              "entry": null,
+              "url": "https://www.gsc-europa.eu/node/7832"
+            }
+          ]
+        },
+        {
+          "name_en": "Encrypted ranging code opened later (SAS)",
+          "name_zh": "事后解密的测距码（SAS）",
+          "idea_en": "The receiver records an encrypted signal and checks it when the decryption key is published.",
+          "idea_zh": "接收机先录下加密信号，待密钥公布后核对。",
+          "strength_en": "Covers the ranging signal; uses the existing Galileo E6 signal.",
+          "strength_zh": "覆盖测距信号，利用现有 Galileo E6 信号。",
+          "limit_en": "Two satellites only; the test needed outside orbit data and a known position.",
+          "limit_zh": "目前只有两颗卫星；试验依赖外部轨道数据和已知位置。",
+          "refs": [
+            {
+              "label": "Authenticated time, 2026",
+              "entry": "2026-09-16_arxiv-galileo-sas-authenticated-timing",
+              "url": "https://arxiv.org/abs/2609.15824"
+            }
+          ]
+        },
+        {
+          "name_en": "Watermark in the ranging code",
+          "name_zh": "测距码水印",
+          "idea_en": "A few code chips are flipped in a secret pattern that is revealed seconds later.",
+          "idea_zh": "按秘密图样翻转少量码片，几秒后公布图样。",
+          "strength_en": "A receiver can decide from 1 s of ranging samples per signal; the signal loses 0.364 dB. Injected fakes were rejected in a test on orbit recordings.",
+          "strength_zh": "接收机用每路信号 1 秒的测距采样即可判定；信号损失 0.364 dB。用在轨录制数据做的注入试验中，伪造信号被识别。",
+          "limit_en": "Replay that estimates the secret chips on the fly was left for later study; the author is from the vendor.",
+          "limit_zh": "实时估计秘密码片的转发攻击留待后续研究；作者来自厂商。",
+          "refs": [
+            {
+              "label": "Pulsar watermark, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2509.21601"
+            },
+            {
+              "label": "Xona authorization, 2026",
+              "entry": "2026-08-28_xona-pulsar-fcc-full-constellation-authorization",
+              "url": "https://satnews.com/2026/08/03/fcc-authorizes-xona-space-systems-for-full-commercial-pulsar-leo-constellation-deployment/"
+            }
+          ]
+        },
+        {
+          "name_en": "Time transfer with entangled photons",
+          "name_zh": "纠缠光子时间传递",
+          "idea_en": "Entangled photon pairs carry both the time comparison and the keys that protect it.",
+          "idea_zh": "纠缠光子对同时承载时间比对和保护它的密钥。",
+          "strength_en": "Bench result of about 63 ps precision with no GNSS reference.",
+          "strength_zh": "实验台精度约 63 ps，不依赖 GNSS。",
+          "limit_en": "Satellite path emulated on a 1.2 m bench with 63 dB loss; no pointing or turbulence.",
+          "limit_zh": "卫星链路由 1.2 米实验台加 63 dB 衰减模拟；未含跟瞄和湍流。",
+          "refs": [
+            {
+              "label": "Quantum time transfer, 2026",
+              "entry": "2026-08-29_arxiv-quantum-secure-time-transfer-satellites",
+              "url": "https://arxiv.org/abs/2608.24092"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-11",
+          "event_en": "Galileo starts the public test phase of OSNMA.",
+          "event_zh": "Galileo 开始 OSNMA 公开测试阶段。",
+          "entry": null,
+          "url": "https://www.euspa.europa.eu/newsroom-events/news/testing-operations-galileo-osnma-service-now-available-users"
+        },
+        {
+          "date": "2024-03",
+          "event_en": "OSNMAlib optimisations bring the open-sky average to 68.8 s.",
+          "event_zh": "OSNMAlib 优化使开阔天空平均时间降至 68.8 秒。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.14739"
+        },
+        {
+          "date": "2025-07-24",
+          "event_en": "OSNMA is declared operational.",
+          "event_zh": "OSNMA 宣布投入运行。",
+          "entry": null,
+          "url": "https://www.euspa.europa.eu/newsroom-events/news/testing-operations-galileo-osnma-service-now-available-users"
+        },
+        {
+          "date": "2025-09",
+          "event_en": "Xona reports an authenticated ranging measurement from the Pulsar-0 satellite.",
+          "event_zh": "Xona 报告用 Pulsar-0 卫星完成经认证的测距。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.21601"
+        },
+        {
+          "date": "2025-12",
+          "event_en": "New EU trucks and buses must carry a smart tachograph with OSNMA.",
+          "event_zh": "欧盟新登记的卡车和客车须配备支持 OSNMA 的智能行车记录仪。",
+          "entry": null,
+          "url": "https://www.gsc-europa.eu/node/7832"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A time solution from the authenticated Galileo E6-C ranging signal is published.",
+          "event_zh": "发表了基于经认证的 Galileo E6-C 测距信号的授时结果。",
+          "entry": "2026-09-16_arxiv-galileo-sas-authenticated-timing",
+          "url": "https://arxiv.org/abs/2609.15824"
+        }
+      ],
+      "shipping_en": "OSNMA is in smart tachographs and professional and timing receivers; the European GNSS Service Centre names STMicroelectronics, Furuno and Qualinx among those integrating it. OSNMAlib is open source. SAS and the Pulsar watermark are not commercial services yet.",
+      "shipping_zh": "OSNMA 已用于智能行车记录仪、专业接收机和授时接收机；欧洲 GNSS 服务中心提到的集成厂商包括 STMicroelectronics、Furuno 和 Qualinx。OSNMAlib 为开源软件。SAS 与 Pulsar 水印尚非商用服务。",
+      "shipping_refs": [
+        {
+          "label": "One year of OSNMA, 2026",
+          "entry": null,
+          "url": "https://www.gsc-europa.eu/node/7832"
+        },
+        {
+          "label": "OSNMA operational, 2025",
+          "entry": null,
+          "url": "https://www.euspa.europa.eu/newsroom-events/news/testing-operations-galileo-osnma-service-now-available-users"
+        },
+        {
+          "label": "OSNMAlib, 2024",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.14739"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No position fix (as opposed to time) from authenticated ranging signals was found; SAS has at most one satellite in view.",
+          "zh": "未找到基于认证测距信号的定位结果（只有授时）；SAS 同一时刻最多可见一颗卫星。"
+        },
+        {
+          "en": "The SAS test had no spoofing signal, so its detection performance is not measured.",
+          "zh": "SAS 试验没有施加欺骗信号，检测性能未测。"
+        },
+        {
+          "en": "The urban OSNMA figures come from two walks in one city; no vehicle result was read.",
+          "zh": "城区 OSNMA 数据来自同一城市的两次步行；未读到车载结果。"
+        }
+      ]
+    },
+    {
+      "id": "accuracy-in-hard-conditions",
+      "question_en": "What accuracy do satellite navigation receivers reach where signals are reflected, weak or few, and what brings the error down?",
+      "question_zh": "在信号被反射、微弱或卫星很少的环境中，卫星导航接收机能达到什么精度，误差靠什么降低？",
+      "summary_en": "The answer depends on the setting. Phones in cars reached sub-metre scores after offline processing that joins carrier phase and inertial data over the whole drive; a low-cost receiver in unseen Asian cities still had about 19 m with learned corrections. Free Galileo corrections gave decimetre accuracy after several minutes of convergence. On the Moon, accumulating measurements from a stationary receiver cut errors from kilometres to about 110 m.",
+      "summary_zh": "答案取决于场景。车载手机经离线处理、把整段行驶的载波相位与惯性数据联合求解后，得分达到亚米级；低成本接收机在未参与训练的亚洲城市中，即便使用学习型改正，误差仍约 19 米。免费的 Galileo 改正数在数分钟收敛后达到分米级。在月面，静止接收机累积多历元测量，误差由公里级降到约 110 米。",
+      "metrics": [
+        {
+          "id": "mean_p50_p95",
+          "label_en": "Mean of 50th and 95th percentile error",
+          "label_zh": "50% 与 95% 分位误差的均值",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "ppp_horizontal_95",
+          "label_en": "PPP horizontal error after convergence, 95%",
+          "label_zh": "PPP 收敛后水平误差（95%）",
+          "unit": "cm",
+          "better": "lower"
+        },
+        {
+          "id": "lunar_3d_67",
+          "label_en": "Lunar surface 3D error, 67th percentile",
+          "label_zh": "月面三维误差（67% 分位）",
+          "unit": "m",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "mean_p50_p95",
+          "value": 0.731,
+          "value_text": "score 0.731 m (0.495 m at 50%, 0.967 m at 95%)",
+          "conditions_en": "Phones in cars, 40 drives of the Google Smartphone Decimeter Challenge 2023 training set; offline, with inertial data and carrier phase",
+          "conditions_zh": "车载手机，Google 智能手机分米挑战赛 2023 训练集 40 段行驶；离线处理，含惯性数据和载波相位",
+          "evidence": "field",
+          "who": "gtsam_gnss (Suzuki)",
+          "date": "2025-02-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.08158"
+        },
+        {
+          "metric": "mean_p50_p95",
+          "value": 4.756,
+          "value_text": "score 4.756 m",
+          "conditions_en": "Same drives, standard solution supplied with the data",
+          "conditions_zh": "相同行驶数据，随数据提供的常规解",
+          "evidence": "field",
+          "baseline": true,
+          "who": "Suzuki (challenge baseline)",
+          "date": "2025-02-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.08158"
+        },
+        {
+          "metric": "mean_p50_p95",
+          "value": 2.64,
+          "value_text": "2.64 m (3D)",
+          "conditions_en": "u-blox F9R in a car around Toulouse, code only, same type of area as training; about 100,000-parameter network plus factor graph",
+          "conditions_zh": "图卢兹车载 u-blox F9R，仅用码观测，区域类型与训练相同；约 10 万参数网络加因子图",
+          "evidence": "field",
+          "who": "Barbero and Ekambi",
+          "date": "2026-08-26",
+          "entry": "2026-08-28_arxiv-jepa-ssl-gnss-pvt-urban-multipath",
+          "url": "https://arxiv.org/abs/2608.25674"
+        },
+        {
+          "metric": "mean_p50_p95",
+          "value": 18.96,
+          "value_text": "18.96 m (3D); 21.26 m without self-supervised pretraining",
+          "conditions_en": "Same network on open Tokyo and Hong Kong data never used in training",
+          "conditions_zh": "同一网络，用于从未参与训练的东京和香港公开数据",
+          "evidence": "field",
+          "who": "Barbero and Ekambi",
+          "date": "2026-08-26",
+          "entry": "2026-08-28_arxiv-jepa-ssl-gnss-pvt-urban-multipath",
+          "url": "https://arxiv.org/abs/2608.25674"
+        },
+        {
+          "metric": "mean_p50_p95",
+          "value": 28.76,
+          "value_text": "28.76 m (3D)",
+          "conditions_en": "Same Tokyo and Hong Kong data, no learned corrections",
+          "conditions_zh": "相同的东京和香港数据，不加学习型改正",
+          "evidence": "field",
+          "baseline": true,
+          "who": "Barbero and Ekambi (reference without learning)",
+          "date": "2026-08-26",
+          "entry": "2026-08-28_arxiv-jepa-ssl-gnss-pvt-urban-multipath",
+          "url": "https://arxiv.org/abs/2608.25674"
+        },
+        {
+          "metric": "ppp_horizontal_95",
+          "value": 13.1,
+          "value_text": "13.1 cm horizontal, 18.6 cm vertical; 95% convergence in 7.5 min",
+          "conditions_en": "Galileo and GPS with Galileo High Accuracy Service test signals broadcast in summer 2022, kinematic-mode float PPP at stations worldwide, post-processed",
+          "conditions_zh": "Galileo 与 GPS，使用 2022 年夏季播发的 Galileo 高精度服务（HAS）测试信号，全球多个测站的动态模式浮点 PPP，事后处理",
+          "evidence": "field",
+          "who": "Naciri et al.",
+          "date": "2023-02-15",
+          "entry": null,
+          "url": "https://doi.org/10.1007/s10291-023-01410-y"
+        },
+        {
+          "metric": "lunar_3d_67",
+          "value": 110,
+          "value_text": "about 110 m at 67%, about 210 m at 95%",
+          "conditions_en": "LuGRE receiver on the lunar surface, GPS L1 only, 120 epochs combined, altitude constraint; post-processed",
+          "conditions_zh": "月面 LuGRE 接收机，仅 GPS L1，合并 120 个历元并加高度约束；事后处理",
+          "evidence": "field",
+          "who": "Kim et al.",
+          "date": "2026-11-20",
+          "entry": "2026-11-26_arxiv-multi-epoch-batch-least-squares-lunar-surface-lugre-gps-l1-ca",
+          "url": "https://arxiv.org/abs/2611.28385"
+        },
+        {
+          "metric": "lunar_3d_67",
+          "value": 130000,
+          "value_text": "130 km",
+          "conditions_en": "Same mission, onboard single-epoch solution as cited in the paper",
+          "conditions_zh": "同一任务，论文引用的星上单历元解",
+          "evidence": "field",
+          "baseline": true,
+          "who": "LuGRE onboard solution, cited by Kim et al.",
+          "date": "2026-11-20",
+          "entry": "2026-11-26_arxiv-multi-epoch-batch-least-squares-lunar-surface-lugre-gps-l1-ca",
+          "url": "https://arxiv.org/abs/2611.28385"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Factor graph optimisation",
+          "name_zh": "因子图优化",
+          "idea_en": "Solve for the whole trajectory at once from code, Doppler, carrier phase and inertial data instead of epoch by epoch.",
+          "idea_zh": "把码、多普勒、载波相位和惯性数据放在一起，对整段轨迹统一求解，而非逐历元求解。",
+          "strength_en": "Resists outliers; open-source package available.",
+          "strength_zh": "抗异常值能力较强；有开源软件包。",
+          "limit_en": "The phone scores are from offline processing of recorded drives.",
+          "limit_zh": "手机成绩来自对录制数据的离线处理。",
+          "refs": [
+            {
+              "label": "gtsam_gnss, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2502.08158"
+            },
+            {
+              "label": "Hong Kong study, 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2106.01594"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned multipath corrections",
+          "name_zh": "学习型多径改正",
+          "idea_en": "A small network predicts a range correction and its uncertainty for each satellite, then a classical solver uses both.",
+          "idea_zh": "小型网络为每颗卫星预测测距改正及其不确定度，再交由传统解算器使用。",
+          "strength_en": "Pretraining on unlabelled data cut the error in unseen cities by a further 2.3 m (derived from 21.26 and 18.96 m).",
+          "strength_zh": "用无标注数据预训练，使未见城市的误差再降 2.3 米（由 21.26 与 18.96 米推算）。",
+          "limit_en": "It lost 0.44 m on a nearby, slightly different route.",
+          "limit_zh": "在附近略有不同的路线上反而差了 0.44 米。",
+          "refs": [
+            {
+              "label": "Self-supervised corrections, 2026",
+              "entry": "2026-08-28_arxiv-jepa-ssl-gnss-pvt-urban-multipath",
+              "url": "https://arxiv.org/abs/2608.25674"
+            }
+          ]
+        },
+        {
+          "name_en": "Precise corrections from satellites",
+          "name_zh": "星播精密改正",
+          "idea_en": "Satellites broadcast precise orbit, clock and bias corrections, so no local base station is needed.",
+          "idea_zh": "卫星播发精密轨道、钟差和偏差改正，无需本地基站。",
+          "strength_en": "Free and global through Galileo.",
+          "strength_zh": "Galileo 免费向全球提供。",
+          "limit_en": "Needs minutes to converge and starts again after signal loss in the plain form.",
+          "limit_zh": "需要数分钟收敛；基本形式在失锁后需重新收敛。",
+          "refs": [
+            {
+              "label": "Galileo HAS test, 2023",
+              "entry": null,
+              "url": "https://doi.org/10.1007/s10291-023-01410-y"
+            },
+            {
+              "label": "HAS service page",
+              "entry": null,
+              "url": "https://www.euspa.europa.eu/galileo-has"
+            }
+          ]
+        },
+        {
+          "name_en": "Accumulate or choose measurements",
+          "name_zh": "累积或筛选测量值",
+          "idea_en": "A stationary receiver adds up many epochs; a receiver with many satellites picks a subset with good geometry.",
+          "idea_zh": "静止接收机累积多个历元；可见卫星很多时，挑选几何较好的子集。",
+          "strength_en": "Works with one frequency and few satellites; subset choice saves computation.",
+          "strength_zh": "单频、少星也可用；筛选子集可节省计算。",
+          "limit_en": "The lunar method assumes no movement; satellite choice was tested on geometry only, with hypothetical LEO ranging.",
+          "limit_zh": "月面方法假设接收机不动；选星方法只做了几何仿真，低轨测距为假设。",
+          "refs": [
+            {
+              "label": "Lunar batch solution, 2026",
+              "entry": "2026-11-26_arxiv-multi-epoch-batch-least-squares-lunar-surface-lugre-gps-l1-ca",
+              "url": "https://arxiv.org/abs/2611.28385"
+            },
+            {
+              "label": "Satellite selection, 2026",
+              "entry": "2026-12-08_arxiv-volume-greedy-cached-tetrahedral-gdop-gnss-leo-pnt-satellite-selection",
+              "url": "https://arxiv.org/abs/2612.06152"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-06",
+          "event_en": "A factor graph formulation of GNSS and real-time kinematic positioning is tested in Hong Kong urban canyons.",
+          "event_zh": "GNSS 与 RTK 的因子图方法在香港城市峡谷中测试。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.01594"
+        },
+        {
+          "date": "2023-02",
+          "event_en": "A study of Galileo High Accuracy Service test signals reports 13.1 cm horizontal (95%).",
+          "event_zh": "对 Galileo HAS 测试信号的研究报告水平 13.1 cm（95%）。",
+          "entry": null,
+          "url": "https://doi.org/10.1007/s10291-023-01410-y"
+        },
+        {
+          "date": "2025-02",
+          "event_en": "An open-source factor graph package reports a 0.731 m score on phone data.",
+          "event_zh": "开源因子图软件包在手机数据上报告 0.731 米得分。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.08158"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Self-supervised pretraining is tested on cities absent from training.",
+          "event_zh": "自监督预训练在未参与训练的城市上测试。",
+          "entry": "2026-08-28_arxiv-jepa-ssl-gnss-pvt-urban-multipath",
+          "url": "https://arxiv.org/abs/2608.25674"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "About 110 m accuracy is obtained from GPS measurements recorded on the Moon.",
+          "event_zh": "由月面录得的 GPS 测量值得到约 110 米精度。",
+          "entry": "2026-11-26_arxiv-multi-epoch-batch-least-squares-lunar-surface-lugre-gps-l1-ca",
+          "url": "https://arxiv.org/abs/2611.28385"
+        }
+      ],
+      "shipping_en": "Galileo's High Accuracy Service has been open since 2023, free of charge, over the E6-B signal and the internet, with decimetre-level accuracy stated by the operator. The factor graph package gtsam_gnss is open source. No product using the learned corrections was found.",
+      "shipping_zh": "Galileo 高精度服务自 2023 年起免费开放，通过 E6-B 信号和互联网提供，运营方称精度为分米级。因子图软件包 gtsam_gnss 为开源。未发现采用学习型改正的产品。",
+      "shipping_refs": [
+        {
+          "label": "Galileo HAS",
+          "entry": null,
+          "url": "https://www.euspa.europa.eu/galileo-has"
+        },
+        {
+          "label": "gtsam_gnss, 2025",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2502.08158"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The sub-metre phone scores are offline; no real-time figure on the same drives was read.",
+          "zh": "手机亚米级成绩为离线结果；未读到同一数据上的实时结果。"
+        },
+        {
+          "en": "Learned corrections were scored by two averaged percentiles; no integrity test (how often the stated uncertainty is wrong) is reported.",
+          "zh": "学习型改正只用两个分位数的均值评估，没有完好性测试（即所给不确定度出错的频率）。"
+        },
+        {
+          "en": "The lunar result needs a stationary receiver and an altitude constraint; no moving case is shown.",
+          "zh": "月面结果要求接收机静止并加高度约束，没有移动情形。"
+        }
+      ]
+    }
+  ]
+}

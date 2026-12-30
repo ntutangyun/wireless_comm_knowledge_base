@@ -1,0 +1,1079 @@
+{
+  "schema_version": 1,
+  "topic": "compute-discovery",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: all 4 knowledge-base entries of this topic (it has no secondary entries), plus about 25 outside papers, IETF documents, vendor documents and project pages found by web search. With so few entries, the page rests mainly on the outside survey. Blind spots: no source measures provider discovery or compute-aware access-point choice for LLMs on real Wi-Fi, so GPU-cluster, emulated and simulated results fill the gap; a Columbia University study of mDNS traffic on campus Wi-Fi and the Saturn thesis could not be opened; 3GPP and ETSI documents, Chinese-language sources and paywalled papers were not searched systematically; no figure has been independently confirmed.",
+  "coverage_zh": "已读：本主题全部 4 篇知识库条目（没有次要条目），以及经网络搜索找到的约 25 篇外部论文、IETF 文档、厂商文档和项目页面。由于条目很少，本页主要依据外部调研。已知盲区：没有来源在真实 Wi-Fi 上测量面向 LLM 的提供方发现或感知算力的接入点选择，因此以 GPU 集群、模拟和仿真结果补充；哥伦比亚大学关于校园 Wi-Fi 中 mDNS 流量的研究和 Saturn 学位论文未能打开；未系统检索 3GPP 与 ETSI 文档、中文来源和付费论文；所有数据均未经独立验证。",
+  "threads": [
+    {
+      "id": "local-provider-discovery",
+      "question_en": "How does a device find a machine on the same local network that can run a model, and how long does finding or losing it take?",
+      "question_zh": "设备如何在同一局域网内找到能运行模型的机器，发现它或察觉它离开需要多久？",
+      "summary_en": "Software for home inference clusters now finds machines automatically; NVIDIA PAIR does it with multicast DNS (mDNS), the mechanism used to find printers. PAIR keeps the announcement small and fetches the model list and load over an authenticated connection afterwards. Two IETF individual drafts from 2026 propose common record formats for model servers and for agents, and the model-server draft deliberately leaves out model selection, model catalogues and GPU resource details. No source read measures how long an inference provider takes to be found over Wi-Fi, so the records are phone-to-phone radio discovery times and the timer settings of two systems.",
+      "summary_zh": "面向家庭推理集群的软件已能自动发现机器；NVIDIA PAIR 用的是组播 DNS（mDNS），也就是查找打印机所用的机制。PAIR 让通告保持很小，模型列表和负载随后通过经认证的连接获取。2026 年有两份 IETF 个人草案分别为模型服务器和智能体提出通用记录格式，其中模型服务器草案有意不包含模型选择、模型目录和 GPU 资源细节。所读来源均未测量经 Wi-Fi 发现推理提供方所需的时间，因此记录列出的是手机之间的无线发现时间，以及两个系统的定时器设置。",
+      "metrics": [
+        {
+          "id": "discovery_s",
+          "label_en": "Time to find a nearby device",
+          "label_zh": "发现邻近设备的时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "expiry_s",
+          "label_en": "Time without contact before a provider is dropped (setting)",
+          "label_zh": "失联多久后移除提供方（设定值）",
+          "unit": "s",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "discovery_s",
+          "value": 8.164,
+          "value_text": "8,164 ms mean of ten attempts (6,000 to 13,176 ms)",
+          "conditions_en": "Wi-Fi Direct device discovery between a Galaxy S8+ and a Huawei P9 at short range; finds the device only, not a model or its load",
+          "conditions_zh": "Galaxy S8+ 与 Huawei P9 之间的 Wi-Fi Direct 设备发现，近距离；只发现设备，不涉及模型或负载",
+          "evidence": "testbed",
+          "who": "Rodriguez Medel and Camara Brito (INATEL)",
+          "date": "2021-04",
+          "entry": null,
+          "url": "https://www.scitepress.org/Papers/2021/103990/103990.pdf"
+        },
+        {
+          "metric": "discovery_s",
+          "value": 1.7231,
+          "value_text": "1,723.1 ms mean of ten attempts (373 to 4,366 ms)",
+          "conditions_en": "Classic Bluetooth device discovery, same two phones and same test app series; device only",
+          "conditions_zh": "经典蓝牙设备发现，同样两部手机、同一组测试应用；只发现设备",
+          "evidence": "testbed",
+          "who": "Rodriguez Medel and Camara Brito (INATEL)",
+          "date": "2021-04",
+          "entry": null,
+          "url": "https://www.scitepress.org/Papers/2021/103990/103990.pdf"
+        },
+        {
+          "metric": "expiry_s",
+          "value": 60,
+          "value_text": "12 consecutive missed scans, one scan every 5 s, 'about a minute'",
+          "conditions_en": "NVIDIA PAIR design value from its documentation, not a measurement; applies to an unverified mDNS sighting. A paired peer is kept while authenticated reads or recent inference still succeed",
+          "conditions_zh": "NVIDIA PAIR 文档给出的设计值，并非实测；适用于未经验证的 mDNS 观测。已配对的节点只要认证读取或近期推理仍成功就会保留",
+          "evidence": "vendor-claim",
+          "who": "NVIDIA PAIR documentation (read December 2026)",
+          "date": "2026-12",
+          "entry": null,
+          "url": "https://docs.nvidia.com/local-ai/nvpair/architecture.md"
+        },
+        {
+          "metric": "expiry_s",
+          "value": 15,
+          "value_text": "15 s node timeout, with a heartbeat every 2 s",
+          "conditions_en": "G-TRAC prototype setting, not a measurement; peers report to a stable anchor node, and clients refresh their copy of the registry every 2 s",
+          "conditions_zh": "G-TRAC 原型的设定值，并非实测；各节点向一个稳定的锚点节点上报，客户端每 2 秒刷新本地登记表副本",
+          "evidence": "vendor-claim",
+          "who": "G-TRAC (Nguyen and Elmroth, Umeå University)",
+          "date": "2026-03-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.28622"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Announce over mDNS, fetch details afterwards",
+          "name_zh": "用 mDNS 通告，再单独获取细节",
+          "idea_en": "Each machine multicasts one short record with its identity and ports; the model list, hardware and GPU load are read over a separate connection.",
+          "idea_zh": "每台机器组播一条含身份和端口的短记录；模型列表、硬件和 GPU 负载通过另一条连接读取。",
+          "strength_en": "No server or typed address is needed, and large or fast-changing facts stay out of multicast.",
+          "strength_zh": "不需要服务器或手工输入地址，体积大或变化快的信息不进入组播。",
+          "limit_en": "Works on one local link only. PAIR's own documentation notes that some networks block or filter multicast, so it also accepts typed addresses.",
+          "limit_zh": "只在同一本地链路内有效。PAIR 文档也说明有些网络会阻断或过滤组播，因此同时支持手工输入地址。",
+          "refs": [
+            {
+              "label": "NVIDIA PAIR, 2026",
+              "entry": "2026-10-13_nvidia-personal-ai-router-pair-home-inference-cluster",
+              "url": "https://www.sdxcentral.com/news/nvidia-brings-ai-data-center-networking-to-the-home-with-personal-ai-router/"
+            },
+            {
+              "label": "PAIR architecture documentation",
+              "entry": null,
+              "url": "https://docs.nvidia.com/local-ai/nvpair/architecture.md"
+            }
+          ]
+        },
+        {
+          "name_en": "Put connection settings in the announcement",
+          "name_zh": "把连接参数放进通告",
+          "idea_en": "A DNS service record carries the interface type, address path and hints such as priority, so any client can build the server's address.",
+          "idea_zh": "用 DNS 服务记录携带接口类型、地址路径以及优先级等提示，任何客户端都能据此拼出服务地址。",
+          "strength_en": "Independent of vendor: Saturn lists seven reference clients in five languages that share only the record format.",
+          "strength_zh": "与厂商无关：Saturn 列出五种语言的七个参考客户端，它们只共用记录格式。",
+          "limit_en": "The record is unauthenticated. The IETF draft tells clients to treat it as untrusted and does not cover models, GPU resources or moving a running session.",
+          "limit_zh": "记录未经认证。IETF 草案要求客户端视其为不可信，且不涉及模型、GPU 资源或迁移进行中的会话。",
+          "refs": [
+            {
+              "label": "Saturn, 2026",
+              "entry": null,
+              "url": "https://github.com/jperrello/Saturn"
+            },
+            {
+              "label": "IETF draft: local LLM API discovery, 2026",
+              "entry": null,
+              "url": "https://www.ietf.org/archive/id/draft-cui-dawn-local-llm-api-discovery-01.txt"
+            }
+          ]
+        },
+        {
+          "name_en": "Enumerate agents locally, then read their description",
+          "name_zh": "先在本地枚举智能体，再读取其描述",
+          "idea_en": "A shared DNS service type lists agents on the link; the client then fetches the Agent2Agent (A2A) card or connects by Model Context Protocol (MCP).",
+          "idea_zh": "用统一的 DNS 服务类型列出链路上的智能体，客户端再获取 Agent2Agent（A2A）名片或通过 Model Context Protocol（MCP）连接。",
+          "strength_en": "Fills a gap in protocols that assume the address is already known, without changing them.",
+          "strength_zh": "弥补了这些协议假定已知地址的缺口，且无需改动协议本身。",
+          "limit_en": "An individual draft with no measurements.",
+          "limit_zh": "仍是个人草案，没有测量数据。",
+          "refs": [
+            {
+              "label": "IETF draft: zero-configuration agent discovery, 2026",
+              "entry": null,
+              "url": "https://www.ietf.org/archive/id/draft-jakab-dawn-agent-discovery-mdns-01.txt"
+            }
+          ]
+        },
+        {
+          "name_en": "Gossip a full registry to every node",
+          "name_zh": "以 gossip 方式把完整登记表同步到每个节点",
+          "idea_en": "Nodes exchange state with random peers until each holds a complete copy of who offers what.",
+          "idea_zh": "节点与随机对端交换状态，直到每个节点都持有完整的服务登记表。",
+          "strength_en": "Lookups are local and survive the loss of any node; OpenTela reports over 22 months of operation serving 13 million requests.",
+          "strength_zh": "查询在本地完成，任一节点丢失都不影响；OpenTela 报告已运行 22 个月以上，处理 1300 万次请求。",
+          "limit_en": "Built for research computing clusters; the cost of the background traffic on a shared Wi-Fi channel is not reported.",
+          "limit_zh": "面向科研计算集群；未报告后台流量在共享 Wi-Fi 信道上的开销。",
+          "refs": [
+            {
+              "label": "OpenTela, OSDI 2026",
+              "entry": null,
+              "url": "https://www.cl.cam.ac.uk/~ey204/pubs/2026_OSDI_OpenTela.pdf"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-04",
+          "event_en": "A phone test measures Wi-Fi Direct discovery at 8.2 s and Classic Bluetooth at 1.7 s on average.",
+          "event_zh": "一项手机测试测得 Wi-Fi Direct 平均发现时间 8.2 秒，经典蓝牙 1.7 秒。",
+          "entry": null,
+          "url": "https://www.scitepress.org/Papers/2021/103990/103990.pdf"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "Saturn releases version 1.0 of an mDNS format for announcing AI endpoints on a local network.",
+          "event_zh": "Saturn 发布 1.0 版，定义在局域网内通告 AI 接口的 mDNS 格式。",
+          "entry": null,
+          "url": "https://github.com/jperrello/Saturn"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "NVIDIA introduces PAIR, which finds home machines by mDNS and admits them with a PIN.",
+          "event_zh": "NVIDIA 推出 PAIR，用 mDNS 发现家中机器并以 PIN 码准入。",
+          "entry": "2026-10-13_nvidia-personal-ai-router-pair-home-inference-cluster",
+          "url": "https://www.sdxcentral.com/news/nvidia-brings-ai-data-center-networking-to-the-home-with-personal-ai-router/"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "An IETF individual draft revision describes mDNS discovery with worked cases for A2A and MCP agents.",
+          "event_zh": "一份 IETF 个人草案的修订版描述了 mDNS 发现，并给出 A2A 和 MCP 智能体的实例。",
+          "entry": null,
+          "url": "https://www.ietf.org/archive/id/draft-jakab-dawn-agent-discovery-mdns-01.txt"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "An IETF individual draft revision defines a local service record for LLM interfaces and excludes GPU resource discovery and model selection from its scope.",
+          "event_zh": "一份 IETF 个人草案的修订版定义了 LLM 接口的本地服务记录，并把 GPU 资源发现和模型选择排除在范围之外。",
+          "entry": null,
+          "url": "https://www.ietf.org/archive/id/draft-cui-dawn-local-llm-api-discovery-01.txt"
+        }
+      ],
+      "shipping_en": "NVIDIA PAIR (open source, version 1.2.0 released 17 December 2026) discovers and pairs machines running Windows, Linux or macOS. The open-source exo states that devices on the same network and the same version find each other automatically. Saturn is an open-source research artifact with a build for OpenWrt routers.",
+      "shipping_zh": "NVIDIA PAIR（开源，2026 年 12 月 17 日发布 1.2.0 版）可发现并配对运行 Windows、Linux 或 macOS 的机器。开源软件 exo 说明，同一网络内版本相同的设备会自动互相发现。Saturn 是开源研究成果，提供可在 OpenWrt 路由器上运行的版本。",
+      "shipping_refs": [
+        {
+          "label": "PAIR releases",
+          "entry": null,
+          "url": "https://github.com/NVIDIA/Personal-AI-Router/releases"
+        },
+        {
+          "label": "exo README",
+          "entry": null,
+          "url": "https://github.com/exo-explore/exo"
+        },
+        {
+          "label": "Saturn repository",
+          "entry": null,
+          "url": "https://github.com/jperrello/Saturn"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of the time from joining a Wi-Fi network to having a usable inference provider.",
+          "zh": "没有测量从接入 Wi-Fi 网络到获得可用推理提供方所需的时间。"
+        },
+        {
+          "en": "No test of mDNS provider discovery with multicast loss, client isolation or several access points and subnets.",
+          "zh": "没有在组播丢包、客户端隔离或多接入点、多子网条件下测试 mDNS 提供方发现。"
+        },
+        {
+          "en": "The airtime and battery cost of keeping provider announcements and load reports fresh on phones or glasses is not reported.",
+          "zh": "未报告在手机或眼镜上保持提供方通告和负载信息新鲜所需的空口时间与电量开销。"
+        },
+        {
+          "en": "The IETF draft on LLM interfaces leaves cryptographic protection of the announcement itself unspecified.",
+          "zh": "关于 LLM 接口的 IETF 草案尚未规定如何对通告本身做密码学保护。"
+        }
+      ]
+    },
+    {
+      "id": "provider-selection-signals",
+      "question_en": "What should a provider report, and how much does choosing by it improve speed or success?",
+      "question_zh": "提供方应当上报什么信息，按这些信息选择能把速度或成功率提高多少？",
+      "summary_en": "Sources use four kinds of signal: whether the model is present, current load, expected latency on this link and hardware, and past reliability. A 2022 test with home users and volunteer laptops reports 18-46% lower latency when each client probes candidates itself. In GPU clusters, routers that learn or tune the weights of load, cache and network delay report lower first-token tails than fixed rules. The shipping home router, NVIDIA PAIR, uses model presence, job count and coarse GPU use, and its documentation says it ignores GPU model, free memory, measured latency and whether the model is already loaded. The percentages below are each against a different comparison method. The one result here that models Wi-Fi is a simulation.",
+      "summary_zh": "各来源使用四类信号：是否已有模型、当前负载、在该链路和硬件上的预期时延，以及历史可靠性。2022 年一项有家庭用户和志愿者笔记本参与的测试报告，由客户端自行探测候选节点可使时延降低 18-46%。在 GPU 集群中，能学习或调整负载、缓存和网络时延权重的路由器，报告的首 token 尾时延低于固定规则。已发布的家用路由软件 NVIDIA PAIR 使用是否有模型、任务数和粗粒度 GPU 占用；其文档说明不考虑 GPU 型号、空闲显存、实测时延以及模型是否已载入。下列百分比各自对应不同的对比方法。这里唯一对 Wi-Fi 建模的结果来自仿真。",
+      "metrics": [
+        {
+          "id": "latency_cut_pct",
+          "label_en": "Latency reduction against the source's comparison method",
+          "label_zh": "相对来源所用对比方法的时延降幅",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "success_pct",
+          "label_en": "Requests or tasks completed successfully",
+          "label_zh": "请求或任务成功率",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "latency_cut_pct",
+          "value": 46,
+          "value_text": "18%-46% lower average end-to-end latency (upper end listed)",
+          "conditions_en": "Client probes network delay and processing time of candidates; augmented-reality object recognition frames, not an LLM; 15 home users, 5 volunteer laptops and 4 cloud edge instances in one city; against locality-based, resource-aware and dedicated-only selection",
+          "conditions_zh": "客户端探测候选节点的网络时延和处理时间；任务为增强现实物体识别帧，不是 LLM；同一城市 15 名家庭用户、5 台志愿者笔记本和 4 个云边缘实例；对比就近、按资源和仅用专用节点三类选择",
+          "evidence": "testbed",
+          "who": "Huang et al. (University of Minnesota)",
+          "date": "2022-07",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10354987"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 51.1,
+          "value_text": "18 min down to 8 min 48 s on average (51% derived)",
+          "conditions_en": "PAIR, five parallel sub-agents, Qwen 3.6 35B A3B; one RTX Spark laptop against three machines (laptop, DGX Spark, RTX 5090). Mostly the effect of added hardware; NVIDIA calls it an unofficial demo, not a benchmark; network not stated",
+          "conditions_zh": "PAIR，五个并行子智能体，Qwen 3.6 35B A3B；一台 RTX Spark 笔记本对比三台机器（笔记本、DGX Spark、RTX 5090）。主要反映硬件增加的效果；NVIDIA 称其为非正式演示而非基准；未说明网络",
+          "evidence": "vendor-claim",
+          "who": "NVIDIA PAIR",
+          "date": "2026-09-03",
+          "entry": "2026-10-13_nvidia-personal-ai-router-pair-home-inference-cluster",
+          "url": "https://developer.nvidia.com/blog/nvidia-pair-virtual-inference-router-expands-available-compute-on-your-local-network/"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 77.4,
+          "value_text": "up to 4.42 times lower 99th-percentile time to first token (77% derived)",
+          "conditions_en": "Lodestar, router that learns online from load, cache and request features; upper end on mixed-GPU cloud clusters, Llama 3 8B; against a prefix-cache and load-aware rule; no wireless link",
+          "conditions_zh": "Lodestar，根据负载、缓存和请求特征在线学习的路由器；混合 GPU 云集群上的最大值，Llama 3 8B；对比兼顾前缀缓存与负载的规则；无无线链路",
+          "evidence": "testbed",
+          "who": "Lodestar (Lim et al.)",
+          "date": "2026-05-31",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.00946"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 15.5,
+          "value_text": "6.9-15.5% lower 95th-percentile time to first token (upper end listed)",
+          "conditions_en": "GORGO, weighs network delay, prefill cost and queue; Qwen3.5-35B-A3B on L40S GPUs in three world regions, replayed synthetic trace built from production metadata; against common load-balancing policies",
+          "conditions_zh": "GORGO，综合网络时延、预填充代价和排队；Qwen3.5-35B-A3B，三个地区的 L40S GPU，回放由生产元数据生成的合成轨迹；对比常用负载均衡策略",
+          "evidence": "testbed",
+          "who": "GORGO (Ricci Toniolo et al.)",
+          "date": "2026-06-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.11688"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 27.6,
+          "value_text": "up to 27.6% lower average latency (241.0 s to 174.6 s)",
+          "conditions_en": "WWW.Serve, peers learn of each other by gossip; mixed models and GPUs, one of four settings; against each node serving only its own users; link not stated",
+          "conditions_zh": "WWW.Serve，节点以 gossip 互相获知；混合模型与 GPU，四种设置之一；对比各节点只服务自己的用户；未说明链路",
+          "evidence": "testbed",
+          "who": "WWW.Serve (Wang et al., Carnegie Mellon University)",
+          "date": "2026-03-21",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.20661"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 22.6,
+          "value_text": "0.266 s to 0.206 s per request (23% derived)",
+          "conditions_en": "Routing to the peer with the longest cached prompt prefix; 2 ms emulated delay, requests skewed to few topics; 0.5B model, four nodes sharing one H100, one output token; against no routing",
+          "conditions_zh": "路由到缓存提示词前缀最长的节点；模拟时延 2 ms，请求集中于少数主题；0.5B 模型，四个节点共用一块 H100，只输出一个 token；对比不路由",
+          "evidence": "emulated",
+          "who": "Nair and Saini (University of Texas at Austin)",
+          "date": "2026-05-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.17059"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": -143,
+          "value_text": "0.323 s rises to 0.785 s (143% slower, derived)",
+          "conditions_en": "Same system with 200 ms emulated delay and evenly spread requests: forwarding costs more than the cache saves",
+          "conditions_zh": "同一系统，模拟时延 200 ms、请求均匀分布：转发的代价超过缓存节省",
+          "evidence": "emulated",
+          "who": "Nair and Saini (University of Texas at Austin)",
+          "date": "2026-05-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.17059"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 17.1,
+          "value_text": "14.542 s to 12.049 s average (17% derived; the abstract states 20%)",
+          "conditions_en": "A planner splits tasks across the device and several edge access points; modelled 40 MHz Wi-Fi at 5 GHz with contention, 2-4 access points with 7B/14B/32B models, 5-7 users; against sending everything to the nearest access point",
+          "conditions_zh": "由规划模型把任务拆分到终端和多个边缘接入点；建模的 5 GHz、40 MHz Wi-Fi（含竞争），2-4 个接入点分别带 7B/14B/32B 模型，5-7 个用户；对比全部发给最近接入点",
+          "evidence": "simulated",
+          "who": "Han and Sun (Sun Yat-sen University)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21399"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 6.4,
+          "value_text": "47.1 ms to 44.1 ms mean (6.4% derived)",
+          "conditions_en": "MO-HAN predicts latency from passive link measurements and avoids needless switching; ESP32 client sending 400-600 KB synthetic frames, methods compared on one recorded dataset; against always using the nearest server",
+          "conditions_zh": "MO-HAN 由被动链路测量预测时延并避免不必要的切换；ESP32 客户端发送 400-600 KB 合成帧，各方法在同一份记录数据上比较；对比始终使用最近的服务器",
+          "evidence": "emulated",
+          "who": "MO-HAN (Burbano et al., FH Dortmund)",
+          "date": "2025-11-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.10146"
+        },
+        {
+          "metric": "success_pct",
+          "value": 100,
+          "value_text": "100% of 100 requests for 10-token and for 20-token answers; slightly lower at 50 tokens",
+          "conditions_en": "G-TRAC, chooses by trust score and latency; GPT-2 model with 36 layers split across peers, real devices with injected failures and delays, 336 emulated peers",
+          "conditions_zh": "G-TRAC，按信任分与时延选择；36 层 GPT-2 模型拆分到多个节点，真实设备加注入的故障和时延，336 个模拟节点",
+          "evidence": "emulated",
+          "who": "G-TRAC (Nguyen and Elmroth, Umeå University)",
+          "date": "2026-03-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.28622"
+        },
+        {
+          "metric": "success_pct",
+          "value": 20,
+          "value_text": "never above 20% (upper bound listed)",
+          "conditions_en": "Same test, choosing by reported latency alone: fast but unreliable peers attract the traffic",
+          "conditions_zh": "同一测试，只按上报时延选择：速度快但不可靠的节点吸引了流量",
+          "evidence": "emulated",
+          "who": "Shortest-path baseline, measured by the G-TRAC authors",
+          "date": "2026-03-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.28622",
+          "baseline": true
+        },
+        {
+          "metric": "success_pct",
+          "value": 76.98,
+          "value_text": "76.98% end to end (79.84% of matched tasks; 96.42% matched)",
+          "conditions_en": "Auction that checks compute, memory, link rate and agent capability before matching; simulated driving-assistance tasks, 1-10 MHz modelled links with fading, no named radio",
+          "conditions_zh": "匹配前检查算力、内存、链路速率和智能体能力的拍卖机制；仿真的辅助驾驶任务，1-10 MHz 带衰落的建模链路，未指明无线制式",
+          "evidence": "simulated",
+          "who": "Tong et al.",
+          "date": "2026-12-09",
+          "entry": "2026-12-11_arxiv-internet-of-agents-resource-capability-aware-neural-auction-wireless-task-allocation",
+          "url": "https://arxiv.org/abs/2612.14229"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Filter by model, then rank by load",
+          "name_zh": "先按模型筛选，再按负载排序",
+          "idea_en": "Keep only machines that hold the requested model, then prefer the one with fewest pending jobs and least GPU pressure.",
+          "idea_zh": "只保留持有所请求模型的机器，再优先选择待处理任务最少、GPU 压力最小的一台。",
+          "strength_en": "Simple and explainable; PAIR also counts requests it has just sent, so a burst does not land on one machine.",
+          "strength_zh": "简单、可解释；PAIR 还会计入自己刚发出的请求，避免突发请求集中到一台机器。",
+          "limit_en": "PAIR's documentation states that a mixed cluster can still favour a slower machine and that a request can go to a machine that must load the model from cold.",
+          "limit_zh": "PAIR 文档说明，混合集群中仍可能偏向较慢的机器，请求也可能被发到需要冷启动载入模型的机器。",
+          "refs": [
+            {
+              "label": "NVIDIA PAIR, 2026",
+              "entry": "2026-10-13_nvidia-personal-ai-router-pair-home-inference-cluster",
+              "url": "https://www.sdxcentral.com/news/nvidia-brings-ai-data-center-networking-to-the-home-with-personal-ai-router/"
+            },
+            {
+              "label": "PAIR architecture documentation",
+              "entry": null,
+              "url": "https://docs.nvidia.com/local-ai/nvpair/architecture.md"
+            }
+          ]
+        },
+        {
+          "name_en": "Client probes the candidates",
+          "name_zh": "客户端探测候选节点",
+          "idea_en": "The client takes a short list and asks each candidate for its round-trip time and the processing time it would get.",
+          "idea_zh": "客户端先取得一份短名单，再向每个候选查询往返时延和预计处理时间。",
+          "strength_en": "Captures the client's own link and mixed hardware without a central model; backup connections are ready when a node leaves.",
+          "strength_zh": "无需中心模型即可反映客户端自身链路和异构硬件；节点离开时备用连接已就绪。",
+          "limit_en": "Probing costs traffic and test runs, and simultaneous choices can collide. The user test ran image recognition, not token generation.",
+          "limit_zh": "探测会消耗流量和测试计算，同时选择可能冲突。用户测试运行的是图像识别而非 token 生成。",
+          "refs": [
+            {
+              "label": "Huang et al., ICDCS 2022",
+              "entry": null,
+              "url": "https://par.nsf.gov/servlets/purl/10354987"
+            },
+            {
+              "label": "Prequal, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2312.10172"
+            }
+          ]
+        },
+        {
+          "name_en": "Learn or tune a latency score",
+          "name_zh": "学习或调整时延评分",
+          "idea_en": "Combine load, cached context, request length and network delay in one score and adjust it from observed results.",
+          "idea_zh": "把负载、已缓存上下文、请求长度和网络时延合成一个评分，并按观测结果调整。",
+          "strength_en": "Adapts to mixed GPUs without hand-set rules; Lodestar reports learning within 5 minutes and about 3 ms of added routing time.",
+          "strength_zh": "无需人工规则即可适应混合 GPU；Lodestar 报告 5 分钟内学会策略，路由约增加 3 ms。",
+          "limit_en": "Needs steady traffic to learn from. GORGO's authors show that tuning only for the first token can send all traffic to one replica.",
+          "limit_zh": "需要持续流量才能学习。GORGO 作者表明，只针对首 token 调优可能把全部流量送到同一副本。",
+          "refs": [
+            {
+              "label": "Lodestar, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2606.00946"
+            },
+            {
+              "label": "GORGO, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.11688"
+            }
+          ]
+        },
+        {
+          "name_en": "Follow the cached context",
+          "name_zh": "跟随已缓存的上下文",
+          "idea_en": "Peers share summaries of what they have cached, and a request goes to the longest match.",
+          "idea_zh": "各节点共享缓存摘要，请求发往匹配最长的节点。",
+          "strength_en": "Stale summaries cause only a cache miss, not a wrong answer.",
+          "strength_zh": "摘要过期只会导致缓存未命中，不会产生错误回答。",
+          "limit_en": "Concentrates load: one node took 65-76% of evenly spread requests in a four-node test.",
+          "limit_zh": "会使负载集中：四节点测试中，均匀请求下单个节点承担了 65-76%。",
+          "refs": [
+            {
+              "label": "Nair and Saini, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2606.17059"
+            }
+          ]
+        },
+        {
+          "name_en": "Weigh reliability or run an auction",
+          "name_zh": "考虑可靠性或采用拍卖",
+          "idea_en": "Score peers by past failures, or let providers bid after checking that they can meet the task's needs.",
+          "idea_zh": "按历史故障给节点评分，或在确认能满足任务需求后让提供方竞价。",
+          "strength_en": "Avoids fast but unreliable peers and covers machines with different owners.",
+          "strength_zh": "避开快但不可靠的节点，也适用于归属不同的机器。",
+          "limit_en": "Shown with injected failures or in simulation only.",
+          "limit_zh": "只在注入故障或仿真条件下验证。",
+          "refs": [
+            {
+              "label": "G-TRAC, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2603.28622"
+            },
+            {
+              "label": "Tong et al., 2026",
+              "entry": "2026-12-11_arxiv-internet-of-agents-resource-capability-aware-neural-auction-wireless-task-allocation",
+              "url": "https://arxiv.org/abs/2612.14229"
+            },
+            {
+              "label": "WWW.Serve, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2603.20661"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-07",
+          "event_en": "A test with home users and volunteer laptops reports lower latency when clients probe candidates themselves.",
+          "event_zh": "一项有家庭用户和志愿者笔记本参与的测试报告，由客户端自行探测候选可降低时延。",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10354987"
+        },
+        {
+          "date": "2023-12",
+          "event_en": "Google describes Prequal, which picks servers by probed latency and requests in flight instead of processor load.",
+          "event_zh": "Google 介绍 Prequal，按探测到的时延和在途请求数选服务器，而不是按处理器负载。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.10172"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "G-TRAC shows that choosing by reported latency alone fails when fast peers are unreliable.",
+          "event_zh": "G-TRAC 表明，当快速节点不可靠时，只按上报时延选择会失败。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.28622"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "A simulation spreads LLM subtasks over several Wi-Fi access points with different models.",
+          "event_zh": "一项仿真把 LLM 子任务分配到带有不同模型的多个 Wi-Fi 接入点。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21399"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "Lodestar learns routing online on mixed-GPU clusters.",
+          "event_zh": "Lodestar 在混合 GPU 集群上在线学习路由策略。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.00946"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "NVIDIA PAIR brings per-request machine selection to home networks.",
+          "event_zh": "NVIDIA PAIR 把逐请求的机器选择带到家庭网络。",
+          "entry": "2026-10-13_nvidia-personal-ai-router-pair-home-inference-cluster",
+          "url": "https://www.sdxcentral.com/news/nvidia-brings-ai-data-center-networking-to-the-home-with-personal-ai-router/"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "An auction design treats agent capability, compute, memory and link rate as joint conditions (simulation).",
+          "event_zh": "一种拍卖设计把智能体能力、算力、内存和链路速率作为联合条件（仿真）。",
+          "entry": "2026-12-11_arxiv-internet-of-agents-resource-capability-aware-neural-auction-wireless-task-allocation",
+          "url": "https://arxiv.org/abs/2612.14229"
+        }
+      ],
+      "shipping_en": "NVIDIA PAIR selects one machine per request among paired home machines; it supports Ollama, LM Studio, llama.cpp and vLLM. Google states that Prequal runs in YouTube, as a general load balancer rather than an LLM router. No access point that steers clients by compute load was found.",
+      "shipping_zh": "NVIDIA PAIR 在已配对的家用机器中为每个请求选择一台，支持 Ollama、LM Studio、llama.cpp 和 vLLM。Google 称 Prequal 已用于 YouTube，但它是通用负载均衡器，不是 LLM 路由器。未找到会按算力负载引导客户端的接入点产品。",
+      "shipping_refs": [
+        {
+          "label": "PAIR repository",
+          "entry": null,
+          "url": "https://github.com/NVIDIA/Personal-AI-Router"
+        },
+        {
+          "label": "Prequal, 2023",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.10172"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No real Wi-Fi measurement compares choosing the nearest access point with choosing by compute load for LLM requests.",
+          "zh": "没有在真实 Wi-Fi 上比较 LLM 请求按最近接入点选择与按算力负载选择的实测。"
+        },
+        {
+          "en": "How old a load report may be before it misleads selection has not been measured on a home network.",
+          "zh": "负载信息过期多久会误导选择，尚无家庭网络上的测量。"
+        },
+        {
+          "en": "The gain from reporting free memory or whether a model is already loaded is not quantified for phones and laptops.",
+          "zh": "上报空闲内存或模型是否已载入能带来多少收益，在手机和笔记本上尚未量化。"
+        },
+        {
+          "en": "PAIR's published comparison adds machines, so the effect of its selection rule alone is unknown.",
+          "zh": "PAIR 公布的对比同时增加了机器，其选择规则本身的效果不明。"
+        }
+      ]
+    },
+    {
+      "id": "agent-capability-discovery",
+      "question_en": "How does an agent find the right agent or tool by what it can do, and how accurate is that as the catalogue grows?",
+      "question_zh": "智能体如何按能力找到合适的智能体或工具，目录变大后准确率如何？",
+      "summary_en": "Agent2Agent (A2A) and Model Context Protocol (MCP) define how to describe an agent or tool once it is reached; A2A does not prescribe a registry interface, and its discovery page covers neither local-network discovery nor live load. In published tests, listing every tool in the prompt loses accuracy as the list grows, while searching an index or letting the model ask for a tool keeps the prompt short. The figures come from different benchmarks and models, are the authors' own, and none involves a network link or compute availability.",
+      "summary_zh": "Agent2Agent（A2A）和 Model Context Protocol（MCP）规定了连接后如何描述智能体或工具；A2A 没有规定登记处接口，其发现说明页既不涉及局域网发现，也不涉及实时负载。在已发表的测试中，把全部工具列入提示词时，准确率随列表变长而下降；检索索引或让模型主动请求工具则能保持提示词简短。这些数据来自不同的基准和模型，均为作者自报，且都不涉及网络链路或算力可用性。",
+      "metrics": [
+        {
+          "id": "selection_accuracy_pct",
+          "label_en": "Correct selection or task answer",
+          "label_zh": "选择或任务回答正确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "prompt_tokens",
+          "label_en": "Prompt tokens per request",
+          "label_zh": "每次请求的提示词 token 数",
+          "unit": "tokens",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "selection_accuracy_pct",
+          "value": 95.19,
+          "value_text": "95.19% single-turn (90.32% multi-turn)",
+          "conditions_en": "MCP-Zero, model writes a request for the tool it needs; APIBank full tool pool, Claude 3.5 Sonnet, top-1 result; software benchmark, no network link",
+          "conditions_zh": "MCP-Zero，模型主动写出所需工具的请求；APIBank 全量工具池，Claude 3.5 Sonnet，取第一名结果；软件基准，无网络链路",
+          "evidence": "emulated",
+          "who": "MCP-Zero (Fei et al.)",
+          "date": "2025-06-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2506.01056"
+        },
+        {
+          "metric": "selection_accuracy_pct",
+          "value": 69.23,
+          "value_text": "69.23% single-turn (60.22% multi-turn); 97.60% with a small hand-picked set",
+          "conditions_en": "All tool descriptions placed in the prompt; same benchmark and model",
+          "conditions_zh": "把全部工具描述放入提示词；同一基准和模型",
+          "evidence": "emulated",
+          "who": "Standard tool calling, measured by the MCP-Zero authors",
+          "date": "2025-06-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2506.01056",
+          "baseline": true
+        },
+        {
+          "metric": "selection_accuracy_pct",
+          "value": 43.13,
+          "value_text": "43.13%",
+          "conditions_en": "RAG-MCP, semantic search picks the server description before the model is called; web-search subset of MCPBench, qwen-max, 20 trials per method",
+          "conditions_zh": "RAG-MCP，在调用模型前用语义检索选出服务器描述；MCPBench 网络搜索子集，qwen-max，每种方法 20 次试验",
+          "evidence": "emulated",
+          "who": "RAG-MCP (Gan and Sun)",
+          "date": "2025-05-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.03275"
+        },
+        {
+          "metric": "selection_accuracy_pct",
+          "value": 13.62,
+          "value_text": "13.62%",
+          "conditions_en": "All server descriptions placed in the prompt; same RAG-MCP test",
+          "conditions_zh": "把全部服务器描述放入提示词；同一 RAG-MCP 测试",
+          "evidence": "emulated",
+          "who": "Full-prompt baseline, measured by the RAG-MCP authors",
+          "date": "2025-05-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.03275",
+          "baseline": true
+        },
+        {
+          "metric": "selection_accuracy_pct",
+          "value": 58,
+          "value_text": "top-1 accuracy 0.58; 0.36 for dense retrieval and 0.35 for keyword search",
+          "conditions_en": "Semantic agent index with 4,000 agents; authors' simulation",
+          "conditions_zh": "4,000 个智能体的语义索引；作者的仿真",
+          "evidence": "simulated",
+          "who": "Guo et al. (Xi'an Jiaotong University)",
+          "date": "2025-11-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.19113"
+        },
+        {
+          "metric": "prompt_tokens",
+          "value": 111,
+          "value_text": "111 tokens; 6,308.2 with all tools in the prompt",
+          "conditions_en": "MCP-Zero, APIBank full tool pool, single-turn",
+          "conditions_zh": "MCP-Zero，APIBank 全量工具池，单轮",
+          "evidence": "emulated",
+          "who": "MCP-Zero (Fei et al.)",
+          "date": "2025-06-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2506.01056"
+        },
+        {
+          "metric": "prompt_tokens",
+          "value": 1084,
+          "value_text": "1,084 tokens; 2,133.84 with all servers in the prompt",
+          "conditions_en": "RAG-MCP, web-search subset of MCPBench",
+          "conditions_zh": "RAG-MCP，MCPBench 网络搜索子集",
+          "evidence": "emulated",
+          "who": "RAG-MCP (Gan and Sun)",
+          "date": "2025-05-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.03275"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Description at a known address",
+          "name_zh": "在已知地址放置描述",
+          "idea_en": "An A2A agent publishes a card at a fixed path; a client that knows the host reads it.",
+          "idea_zh": "A2A 智能体在固定路径发布名片，知道主机地址的客户端即可读取。",
+          "strength_en": "No extra service is required, and normal web caching applies.",
+          "strength_zh": "不需要额外服务，可使用普通的网页缓存机制。",
+          "limit_en": "The host must already be known, and the card is not a live load report.",
+          "limit_zh": "必须事先知道主机地址，且名片不是实时负载信息。",
+          "refs": [
+            {
+              "label": "A2A agent discovery documentation",
+              "entry": null,
+              "url": "https://a2a-protocol.org/latest/topics/agent-discovery/"
+            }
+          ]
+        },
+        {
+          "name_en": "Search an index of descriptions",
+          "name_zh": "检索描述索引",
+          "idea_en": "Descriptions are embedded in an index and only the closest matches reach the model, optionally re-ranked by a small model.",
+          "idea_zh": "把描述嵌入索引，只把最接近的结果交给模型，也可由小模型重新排序。",
+          "strength_en": "Keeps the prompt short and lets entries be added without retraining the main model.",
+          "strength_zh": "提示词保持简短，新增条目无需重新训练主模型。",
+          "limit_en": "RAG-MCP's authors report that precision still falls as the registry grows to thousands of servers.",
+          "limit_zh": "RAG-MCP 作者报告，登记处增至数千台服务器时精度仍会下降。",
+          "refs": [
+            {
+              "label": "RAG-MCP, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2505.03275"
+            },
+            {
+              "label": "Guo et al., 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.19113"
+            },
+            {
+              "label": "Pacioni et al., position paper",
+              "entry": null,
+              "url": "https://ceur-ws.org/Vol-4270/short8.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Let the model ask for what it needs",
+          "name_zh": "让模型主动提出需求",
+          "idea_en": "The model states the missing capability during the task and receives matching tools, repeatedly if needed.",
+          "idea_zh": "模型在任务中说明缺少的能力并获得匹配的工具，必要时可重复进行。",
+          "strength_en": "Handles tasks that need tools from several servers.",
+          "strength_zh": "可处理需要多个服务器工具的任务。",
+          "limit_en": "Depends on how well the model words the request; GPT-4.1 showed no improvement in the authors' large-scale test, which they attribute to its already strong baseline.",
+          "limit_zh": "依赖模型表述请求的能力；在作者的大规模测试中 GPT-4.1 没有提升，作者归因于其基线本来就高。",
+          "refs": [
+            {
+              "label": "MCP-Zero, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2506.01056"
+            }
+          ]
+        },
+        {
+          "name_en": "Match capability together with physical resources",
+          "name_zh": "把能力与物理资源一起匹配",
+          "idea_en": "A task is matched only to agents that meet its needs in reasoning, compute, memory and link rate.",
+          "idea_zh": "任务只匹配在推理能力、算力、内存和链路速率上都满足要求的智能体。",
+          "strength_en": "Joins the capability question to the provider question.",
+          "strength_zh": "把能力匹配与提供方选择结合起来。",
+          "limit_en": "Simulation only, with no named radio and no real agents on a network.",
+          "limit_zh": "仅有仿真，未指明无线制式，也没有真实联网的智能体。",
+          "refs": [
+            {
+              "label": "Tong et al., 2026",
+              "entry": "2026-12-11_arxiv-internet-of-agents-resource-capability-aware-neural-auction-wireless-task-allocation",
+              "url": "https://arxiv.org/abs/2612.14229"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-05",
+          "event_en": "RAG-MCP measures tool selection by retrieval against listing every server.",
+          "event_zh": "RAG-MCP 测量了检索式工具选择与列出全部服务器的差异。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.03275"
+        },
+        {
+          "date": "2025-06",
+          "event_en": "MCP-Zero has the model request tools and tests on 2,797 tools from 308 servers.",
+          "event_zh": "MCP-Zero 让模型主动请求工具，并在 308 台服务器的 2,797 个工具上测试。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2506.01056"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "A simulated agent index is evaluated at up to 4,000 agents.",
+          "event_zh": "一种智能体索引在最多 4,000 个智能体的仿真中得到评估。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.19113"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "An IETF individual draft revision gives worked local-network discovery cases for A2A and MCP.",
+          "event_zh": "一份 IETF 个人草案的修订版给出 A2A 与 MCP 的局域网发现实例。",
+          "entry": null,
+          "url": "https://www.ietf.org/archive/id/draft-jakab-dawn-agent-discovery-mdns-01.txt"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "An auction design matches agents on capability and wireless resources together (simulation).",
+          "event_zh": "一种拍卖设计同时按能力和无线资源匹配智能体（仿真）。",
+          "entry": "2026-12-11_arxiv-internet-of-agents-resource-capability-aware-neural-auction-wireless-task-allocation",
+          "url": "https://arxiv.org/abs/2612.14229"
+        }
+      ],
+      "shipping_en": "A2A documents three ways to find an agent: a fixed web path, a curated registry and direct configuration; it states that no standard registry interface is prescribed. No product was found that ranks agents by both capability and live compute load on a local network.",
+      "shipping_zh": "A2A 文档给出三种发现智能体的方式：固定网页路径、受管理的登记处和直接配置，并说明未规定标准的登记处接口。未找到能在局域网内同时按能力和实时算力负载排序智能体的产品。",
+      "shipping_refs": [
+        {
+          "label": "A2A agent discovery documentation",
+          "entry": null,
+          "url": "https://a2a-protocol.org/latest/topics/agent-discovery/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "None of the selection tests includes a network link, so the delay that discovery adds to an agent task over Wi-Fi is unknown.",
+          "zh": "这些选择测试都不含网络链路，因此经 Wi-Fi 的发现过程给智能体任务增加多少时延尚不清楚。"
+        },
+        {
+          "en": "No source read tests whether an advertised capability is true before a task is sent.",
+          "zh": "所读来源都没有测试在发送任务前核实所通告的能力是否属实。"
+        },
+        {
+          "en": "Accuracy with a few dozen household agents whose descriptions overlap has not been reported separately.",
+          "zh": "家庭中几十个描述相近的智能体这一规模下的准确率没有单独报告。"
+        }
+      ]
+    },
+    {
+      "id": "inference-as-network-service",
+      "question_en": "How far have operators and standards bodies got in offering nearby compute or inference as a network service?",
+      "question_zh": "运营商和标准组织在把就近算力或推理作为网络服务开放方面进展到哪一步？",
+      "summary_en": "Interfaces for finding a nearby edge site exist, but a common interface for asking the network to run a chosen model at a stated latency was not found in a released standard. The IETF published requirements for Computing-Aware Traffic Steering (CATS) in October 2026, and its metrics document was still a draft in December. Inference on Demand (IoD) prototypes a request for a model and a range of split points, tested with emulated phones and a small image classifier. China Mobile names on-demand inference offloading as a 6G direction without figures.",
+      "summary_zh": "查找就近边缘站点的接口已经存在，但在已发布的标准中未找到可请求网络以指定时延运行所选模型的通用接口。IETF 于 2026 年 10 月发布了算力感知流量调度（CATS）的需求文档，其指标文档到 12 月仍是草案。Inference on Demand（IoD）做出了可请求模型和切分点范围的原型，用模拟手机和小型图像分类模型测试。中国移动把按需推理卸载列为 6G 方向，但没有给出数据。",
+      "metrics": [
+        {
+          "id": "uplink_mb_round",
+          "label_en": "User-plane data per test round, ten devices",
+          "label_zh": "每轮测试的用户面数据量（十台设备）",
+          "unit": "MB",
+          "better": "lower"
+        },
+        {
+          "id": "device_ms",
+          "label_en": "Inference time on the device per frame",
+          "label_zh": "每帧在终端上的推理时间",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "uplink_mb_round",
+          "value": 56.97,
+          "value_text": "56.97 MB per round",
+          "conditions_en": "IoD adaptive split point; ResNet18-based fire classifier, 224x224 frames; ten container-emulated phones, software 5G user-plane function on the FABRIC testbed, injected delay of 5-90 ms; no radio",
+          "conditions_zh": "IoD 自适应切分点；基于 ResNet18 的火情分类模型，224x224 帧；十个容器模拟的手机，FABRIC 测试床上的软件 5G 用户面功能，注入 5-90 ms 时延；无无线链路",
+          "evidence": "emulated",
+          "who": "Inference on Demand (Moreira et al.)",
+          "date": "2026-10-10",
+          "entry": "2026-10-14_arxiv-inference-on-demand-split-inference-5g-user-plane",
+          "url": "https://arxiv.org/abs/2610.15062"
+        },
+        {
+          "metric": "uplink_mb_round",
+          "value": 171.84,
+          "value_text": "about 171.84 MB per round",
+          "conditions_en": "Fixed earliest split (k=1), same test",
+          "conditions_zh": "固定最早切分点（k=1），同一测试",
+          "evidence": "emulated",
+          "who": "Fixed-split baseline, measured by the IoD authors",
+          "date": "2026-10-10",
+          "entry": "2026-10-14_arxiv-inference-on-demand-split-inference-5g-user-plane",
+          "url": "https://arxiv.org/abs/2610.15062",
+          "baseline": true
+        },
+        {
+          "metric": "uplink_mb_round",
+          "value": 21.53,
+          "value_text": "21.53 MB per round",
+          "conditions_en": "Fixed late split (k=5), same test: least data, more work on the device",
+          "conditions_zh": "固定靠后切分点（k=5），同一测试：数据最少，终端计算更多",
+          "evidence": "emulated",
+          "who": "Fixed-split baseline, measured by the IoD authors",
+          "date": "2026-10-10",
+          "entry": "2026-10-14_arxiv-inference-on-demand-split-inference-5g-user-plane",
+          "url": "https://arxiv.org/abs/2610.15062",
+          "baseline": true
+        },
+        {
+          "metric": "device_ms",
+          "value": 4.0,
+          "value_text": "about 4.0 ms on the device, with 1,302 KB sent per frame",
+          "conditions_en": "IoD operating point, same model and testbed; the rule that protects a busy device was never triggered in this test",
+          "conditions_zh": "IoD 工作点，同一模型和测试床；该测试中从未触发保护繁忙终端的规则",
+          "evidence": "emulated",
+          "who": "Inference on Demand (Moreira et al.)",
+          "date": "2026-10-10",
+          "entry": "2026-10-14_arxiv-inference-on-demand-split-inference-5g-user-plane",
+          "url": "https://arxiv.org/abs/2610.15062"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Look up the edge site",
+          "name_zh": "查询边缘站点",
+          "idea_en": "An application asks the operator which edge zone suits a device: CAMARA's Simple Edge Discovery uses the shortest network path, and Optimal Edge Discovery also considers compute capacity.",
+          "idea_zh": "应用向运营商查询适合某终端的边缘区域：CAMARA 的 Simple Edge Discovery 只看最短网络路径，Optimal Edge Discovery 还考虑算力容量。",
+          "strength_en": "Uses the operator's knowledge of the real path, which may differ from geographic distance.",
+          "strength_zh": "利用运营商掌握的真实路径，它可能与地理距离不一致。",
+          "limit_en": "Returns a site, not a model; the application must be deployed there separately.",
+          "limit_zh": "返回的是站点而不是模型，应用需另行部署到该处。",
+          "refs": [
+            {
+              "label": "CAMARA Simple Edge Discovery",
+              "entry": null,
+              "url": "https://camaraproject.org/simple-edge-discovery"
+            },
+            {
+              "label": "CAMARA EdgeCloud repository",
+              "entry": null,
+              "url": "https://github.com/camaraproject/EdgeCloud"
+            }
+          ]
+        },
+        {
+          "name_en": "Steer traffic by network and compute metrics",
+          "name_zh": "按网络与算力指标调度流量",
+          "idea_en": "The network sends a request to a service instance chosen by path delay and load, without changing the application.",
+          "idea_zh": "网络按路径时延和负载为请求选择服务实例，无需改动应用。",
+          "strength_en": "The IETF metrics draft allows raw values, category values or one normalised score, trading detail for simplicity.",
+          "strength_zh": "IETF 指标草案允许使用原始值、分类值或单一归一化分数，在细节与简单之间取舍。",
+          "limit_en": "The scope is one network domain, and no LLM measurement was found.",
+          "limit_zh": "范围限于单一网络域，且未找到针对 LLM 的测量。",
+          "refs": [
+            {
+              "label": "IETF RFC 10054, 2026",
+              "entry": null,
+              "url": "https://www.rfc-editor.org/rfc/rfc10054.txt"
+            },
+            {
+              "label": "IETF CATS metrics draft, 2026",
+              "entry": null,
+              "url": "https://www.ietf.org/archive/id/draft-ietf-cats-metric-definition-16.txt"
+            }
+          ]
+        },
+        {
+          "name_en": "Negotiate an inference session",
+          "name_zh": "协商推理会话",
+          "idea_en": "The application requests a model, a range of split points and quantisation; the network grants a session, and packets carry the current split point.",
+          "idea_zh": "应用请求模型、切分点范围和量化方式；网络授予会话，数据包携带当前切分点。",
+          "strength_en": "The network can account for inference traffic, and the device can adapt within the granted range.",
+          "strength_zh": "网络可对推理流量计量，终端可在授予范围内自适应。",
+          "limit_en": "A prototype with emulated phones and one small vision model; it does not cover LLMs.",
+          "limit_zh": "原型只用模拟手机和一个小型视觉模型，未覆盖 LLM。",
+          "refs": [
+            {
+              "label": "Inference on Demand, 2026",
+              "entry": "2026-10-14_arxiv-inference-on-demand-split-inference-5g-user-plane",
+              "url": "https://arxiv.org/abs/2610.15062"
+            }
+          ]
+        },
+        {
+          "name_en": "Offer the finished AI application",
+          "name_zh": "提供成品 AI 应用",
+          "idea_en": "The operator exposes managed knowledge bases and question-answering assistants instead of raw compute.",
+          "idea_zh": "运营商开放托管的知识库和问答助手，而不是原始算力。",
+          "strength_en": "Simple for application developers.",
+          "strength_zh": "对应用开发者较简单。",
+          "limit_en": "CAMARA's current Model as a Service release contains only these functions; it does not report load or let a device choose a provider.",
+          "limit_zh": "CAMARA 当前的 Model as a Service 版本只含这些功能，不上报负载，也不能让终端选择提供方。",
+          "refs": [
+            {
+              "label": "CAMARA Model as a Service",
+              "entry": null,
+              "url": "https://github.com/camaraproject/ModelAsAService"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-11",
+          "event_en": "CAMARA starts its Model as a Service interface project.",
+          "event_zh": "CAMARA 启动 Model as a Service 接口项目。",
+          "entry": null,
+          "url": "https://github.com/camaraproject/ModelAsAService"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "CAMARA splits its edge cloud interfaces into six separate repositories.",
+          "event_zh": "CAMARA 把边缘云接口拆分为六个独立代码库。",
+          "entry": null,
+          "url": "https://github.com/camaraproject/EdgeCloud"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "The IETF publishes RFC 10054 with the problem statement, use cases and requirements for CATS.",
+          "event_zh": "IETF 发布 RFC 10054，给出 CATS 的问题陈述、用例和需求。",
+          "entry": null,
+          "url": "https://www.rfc-editor.org/rfc/rfc10054.txt"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Inference on Demand prototypes a network session for split inference.",
+          "event_zh": "Inference on Demand 实现了切分推理网络会话的原型。",
+          "entry": "2026-10-14_arxiv-inference-on-demand-split-inference-5g-user-plane",
+          "url": "https://arxiv.org/abs/2610.15062"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "China Mobile names on-demand offloading of device inference among its expected 6G capabilities.",
+          "event_zh": "中国移动把终端推理按需卸载列为其期望的 6G 能力之一。",
+          "entry": "2026-11-24_china-mobile-6g-intelligent-application-co-creation-compute-offload",
+          "url": "https://www.news.cn/info/20261106/5d61f2af45b44d139d60fa48ff2f94a5/c.html"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "The CATS metrics document reaches draft version 16.",
+          "event_zh": "CATS 指标文档更新至草案第 16 版。",
+          "entry": null,
+          "url": "https://www.ietf.org/archive/id/draft-ietf-cats-metric-definition-16.txt"
+        }
+      ],
+      "shipping_en": "CAMARA has public releases of a Model as a Service interface family at version 0.2.0 (knowledge bases and question-answering assistants) and maintains edge discovery interfaces. No commercial operator service that lets a device discover and select an inference provider by live compute load was found.",
+      "shipping_zh": "CAMARA 已公开发布 0.2.0 版 Model as a Service 接口族（知识库和问答助手），并维护边缘发现接口。未找到能让终端按实时算力负载发现并选择推理提供方的运营商商用服务。",
+      "shipping_refs": [
+        {
+          "label": "CAMARA Model as a Service",
+          "entry": null,
+          "url": "https://github.com/camaraproject/ModelAsAService"
+        },
+        {
+          "label": "CAMARA Simple Edge Discovery",
+          "entry": null,
+          "url": "https://camaraproject.org/simple-edge-discovery"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of an operator-exposed inference service with real phones on a live radio network.",
+          "zh": "没有在真实无线网络上用真实手机测量运营商开放的推理服务。"
+        },
+        {
+          "en": "No published test of CATS metrics with LLM serving was found, including how often load must be updated.",
+          "zh": "未找到用 LLM 服务检验 CATS 指标的公开测试，包括负载需多久更新一次。"
+        },
+        {
+          "en": "None of the sources shows a device comparing an operator's provider with one on the home Wi-Fi network.",
+          "zh": "没有来源展示终端在运营商提供方与家庭 Wi-Fi 内提供方之间进行比较选择。"
+        }
+      ]
+    }
+  ]
+}

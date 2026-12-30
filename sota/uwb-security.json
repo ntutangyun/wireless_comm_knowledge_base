@@ -1,0 +1,1098 @@
+{
+  "schema_version": 1,
+  "topic": "uwb-security",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the topic's 3 primary knowledge-base entries, its 9 secondary entries and related digital-key entries, plus about 16 outside papers, white papers and news reports found by web search. Blind spots: few public measurements exist for chips and cars released after 2024; UnSpoof and the 2021 WiSec study were read as abstracts only; an IEEE journal study on channel-based attack detection and the WIRED report on the 2024 Tesla relay could not be opened (the relay is cited from two other news reports); the FiRa, CCC and Aliro specifications and test plans, and Chinese-language sources, were not searched. Most figures come from the authors' own tests.",
+  "coverage_zh": "已读：本主题的 3 篇主条目、9 篇次级条目及相关数字钥匙条目，另有经网络搜索找到的约 16 篇外部论文、白皮书和新闻报道。已知盲区：2024 年以后上市的芯片和车辆很少有公开实测；UnSpoof 和 2021 年 WiSec 研究仅读到摘要；一篇基于信道特征检测攻击的 IEEE 期刊论文和 WIRED 关于 2024 年 Tesla 中继攻击的报道未能打开（该攻击转引自另外两篇新闻报道）；未检索 FiRa、CCC、Aliro 的规范与测试文档以及中文来源。多数数据来自作者自测。",
+  "threads": [
+    {
+      "id": "distance-shortening-attacks",
+      "question_en": "Can an attacker without the ranging key make a commercial UWB chip report a distance shorter than the real one?",
+      "question_zh": "攻击者在不掌握测距密钥的情况下，能否让商用 UWB 芯片报出比实际更短的距离？",
+      "summary_en": "Yes, on tested chips. Ghost Peak injects random pulses over the scrambled timestamp sequence (STS) and shortened distances on Apple U1 devices in about 2-4% of measurements, by up to 12 m. Mix-Down exploits clock-error correction and gives a stable reduction from 10 m to 0 m on Qorvo development kits, but only with single-sided two-way ranging; the phones and tags its authors looked at use the double-sided form by default. A 2026 test of Qorvo and NXP chips found very different acceptance rates for random sequences, depending on chip and settings.",
+      "summary_zh": "在已测试的芯片上可以。Ghost Peak 在加扰时间戳序列（STS）上叠加随机脉冲，在 Apple U1 设备上约 2-4% 的测量中成功缩短距离，最多缩短 12 m。Mix-Down 利用时钟误差校正机制，在 Qorvo 开发板上可把 10 m 稳定缩短到 0 m，但只对单边双向测距有效；作者查看过的手机和标签默认采用双边双向测距。2026 年对 Qorvo 和 NXP 芯片的测试发现，随机序列被接受的概率因芯片和配置不同而差别很大。",
+      "metrics": [
+        {
+          "id": "attack_success",
+          "label_en": "Measurements successfully shortened",
+          "label_zh": "成功缩短距离的测量占比",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "distance_cut",
+          "label_en": "Distance removed by the attack",
+          "label_zh": "攻击缩短的距离",
+          "unit": "m",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "attack_success",
+          "value": 4.08,
+          "value_text": "4.08% (maximum reduction 12.45 m)",
+          "conditions_en": "Ghost Peak; iPhone to iPhone (Apple U1), indoor line of sight, victims 5-15 m apart in the overall setup, no key knowledge",
+          "conditions_zh": "Ghost Peak；iPhone 对 iPhone（Apple U1），室内视距，实验整体中两台受害设备相距 5-15 m，不掌握密钥",
+          "evidence": "testbed",
+          "who": "Ghost Peak (Leu, Camurati et al.)",
+          "date": "2021-11-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.05313"
+        },
+        {
+          "metric": "attack_success",
+          "value": 4.25,
+          "value_text": "4.25% (maximum reduction 9.09 m)",
+          "conditions_en": "Ghost Peak; AirTag to iPhone (both Apple U1), indoor line of sight",
+          "conditions_zh": "Ghost Peak；AirTag 对 iPhone（均为 Apple U1），室内视距",
+          "evidence": "testbed",
+          "who": "Ghost Peak (Leu, Camurati et al.)",
+          "date": "2021-11-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.05313"
+        },
+        {
+          "metric": "attack_success",
+          "value": 2.15,
+          "value_text": "2.15%",
+          "conditions_en": "Ghost Peak; iPhone (Apple U1) with an NXP SR150, indoor line of sight",
+          "conditions_zh": "Ghost Peak；iPhone（Apple U1）与 NXP SR150 测距，室内视距",
+          "evidence": "testbed",
+          "who": "Ghost Peak (Leu, Camurati et al.)",
+          "date": "2021-11-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.05313"
+        },
+        {
+          "metric": "attack_success",
+          "value": 3.09,
+          "value_text": "3.09%",
+          "conditions_en": "Ghost Peak; iPhone (Apple U1) with a Qorvo DWM3000, indoor line of sight",
+          "conditions_zh": "Ghost Peak；iPhone（Apple U1）与 Qorvo DWM3000 测距，室内视距",
+          "evidence": "testbed",
+          "who": "Ghost Peak (Leu, Camurati et al.)",
+          "date": "2021-11-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.05313"
+        },
+        {
+          "metric": "attack_success",
+          "value": 60.67,
+          "value_text": "60.67% of 10,000 attacks",
+          "conditions_en": "Ghost Peak on Qorvo DW3110 without a defence, using the fixed SDC sequence mode, which the authors call more vulnerable; indoor line of sight, 10 m",
+          "conditions_zh": "对未加防护的 Qorvo DW3110 实施 Ghost Peak，采用固定的 SDC 序列模式（作者称其更脆弱）；室内视距 10 m",
+          "evidence": "testbed",
+          "who": "Undefended reference, measured by Gou et al.",
+          "date": "2025-05-14",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.06252",
+          "baseline": true
+        },
+        {
+          "metric": "attack_success",
+          "value": 0.3,
+          "value_text": "0.3% of 10,000 attacks",
+          "conditions_en": "Same setup on Qorvo DW3110 without a defence, STS Mode 1; indoor line of sight, 10 m",
+          "conditions_zh": "同一实验环境，未加防护的 Qorvo DW3110，STS Mode 1；室内视距 10 m",
+          "evidence": "testbed",
+          "who": "Undefended reference, measured by Gou et al.",
+          "date": "2025-05-14",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.06252",
+          "baseline": true
+        },
+        {
+          "metric": "distance_cut",
+          "value": 12.45,
+          "value_text": "12.45 m maximum",
+          "conditions_en": "Ghost Peak; iPhone to iPhone, indoor line of sight; largest single reduction, not the typical one",
+          "conditions_zh": "Ghost Peak；iPhone 对 iPhone，室内视距；为单次最大值，并非典型值",
+          "evidence": "testbed",
+          "who": "Ghost Peak (Leu, Camurati et al.)",
+          "date": "2021-11-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.05313"
+        },
+        {
+          "metric": "distance_cut",
+          "value": 10,
+          "value_text": "from 10 m to about 0 m, stable while the attack runs",
+          "conditions_en": "Mix-Down; Qorvo DWM3000EVB, single-sided two-way ranging, 5 ms reply time, line of sight, signals relayed by coaxial cable",
+          "conditions_zh": "Mix-Down；Qorvo DWM3000EVB，单边双向测距，回复时间 5 ms，视距，信号经同轴电缆中继",
+          "evidence": "testbed",
+          "who": "Mix-Down (Anliker et al.)",
+          "date": "2023-05-16",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2305.09433"
+        },
+        {
+          "metric": "distance_cut",
+          "value": 74,
+          "value_text": "up to about 74 m if all packets are attacked, about 20 m if one is (from an accepted advance of about 248 ns)",
+          "conditions_en": "Random STS added on top of the legitimate signal; both generated by a signal generator and fed over coaxial cable into a Qorvo DWM3000EVB",
+          "conditions_zh": "在合法信号上叠加随机 STS；两者均由信号发生器生成，经同轴电缆注入 Qorvo DWM3000EVB",
+          "evidence": "emulated",
+          "who": "FAST (Aad et al.)",
+          "date": "2026-01-16",
+          "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+          "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Random pulses over the STS (Ghost Peak)",
+          "name_zh": "在 STS 上叠加随机脉冲（Ghost Peak）",
+          "idea_en": "A reactive transmitter overlays random pulses on the protected field, creating a false early peak in the receiver correlation.",
+          "idea_zh": "反应式发射机在受保护字段上叠加随机脉冲，使接收机相关结果中出现虚假的早到峰值。",
+          "strength_en": "Needs no key; the authors used a USD 65 off-the-shelf device.",
+          "strength_zh": "无需密钥；作者使用 65 美元的现成设备。",
+          "limit_en": "Random outcome: most attempts fail and the size of the reduction varies from one measurement to the next.",
+          "limit_zh": "结果随机：多数尝试失败，且每次测量的缩短量不固定。",
+          "refs": [
+            {
+              "label": "Ghost Peak, 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2111.05313"
+            },
+            {
+              "label": "FAST, 2026",
+              "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+              "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+            }
+          ]
+        },
+        {
+          "name_en": "Clock manipulation (Mix-Down)",
+          "name_zh": "操纵时钟偏差（Mix-Down）",
+          "idea_en": "The attacker shifts the signal frequency so that the victim corrects for a clock error that does not exist.",
+          "idea_zh": "攻击者改变信号频率，使受害设备去校正一个并不存在的时钟误差。",
+          "strength_en": "Gives the attacker continuous control over the reported distance.",
+          "strength_zh": "攻击者可以连续控制报出的距离。",
+          "limit_en": "Works on single-sided two-way ranging with clock correction; shown on development kits with strong control of the channel.",
+          "limit_zh": "只对带时钟校正的单边双向测距有效；仅在开发板上、攻击者对信道有较强控制时得到验证。",
+          "refs": [
+            {
+              "label": "Mix-Down, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2305.09433"
+            }
+          ]
+        },
+        {
+          "name_en": "Importance-sampled security testing",
+          "name_zh": "基于重要性采样的安全测试",
+          "idea_en": "The tester knows the expected STS, injects partly correct sequences and re-weights the results to estimate very small success rates.",
+          "idea_zh": "测试者已知预期的 STS，注入部分正确的序列，再对结果重新加权，估计极低的成功率。",
+          "strength_en": "About 5,000-10,000 samples per setting, where plain testing saw no success at all.",
+          "strength_zh": "每种配置约需 5,000-10,000 个样本，而直接测试在同等样本量下一次成功也观察不到。",
+          "limit_en": "Measures one chosen attack, not a general security level.",
+          "limit_zh": "只衡量所选的一种攻击，不代表总体安全等级。",
+          "refs": [
+            {
+              "label": "FAST, 2026",
+              "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+              "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-06-28",
+          "event_en": "An open analysis of the HRP (high-rate pulse) mode reports shortening success of 7% to over 90% when missed detections are kept below 10%.",
+          "event_zh": "对 HRP（高速率脉冲）模式的公开分析给出：漏检率控制在 10% 以下时，距离缩短攻击的成功概率为 7% 至 90% 以上。",
+          "entry": null,
+          "url": "https://cispa.de/en/research/publications/74315-security-analysis-of-ieee-802.15.4z-hrp-uwb-time-of-flight-distance-measurement"
+        },
+        {
+          "date": "2021-11-09",
+          "event_en": "Ghost Peak shows the attack over the air on Apple U1 chips.",
+          "event_zh": "Ghost Peak 在 Apple U1 芯片上空口实现该攻击。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.05313"
+        },
+        {
+          "date": "2023-05-16",
+          "event_en": "Mix-Down adds clock-error correction as an attack surface.",
+          "event_zh": "Mix-Down 表明时钟误差校正也可被攻击。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2305.09433"
+        },
+        {
+          "date": "2026-01-16",
+          "event_en": "FAST publishes a test method and measured acceptance rates for three Qorvo and NXP chips.",
+          "event_zh": "FAST 公布测试方法，以及三款 Qorvo、NXP 芯片的实测接受概率。",
+          "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+          "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+        }
+      ],
+      "shipping_en": "The attacks were shown on shipping parts: Apple U1 in iPhone, AirTag and HomePod mini, NXP Trimension SR040 and SR150, and Qorvo DWM3000. FiRa Core 4.1 certification (October 2026) adds responder-specific sub-session keys and 256-bit key tests; its announcement does not mention tests against injected pulses.",
+      "shipping_zh": "这些攻击针对的都是已出货的器件：iPhone、AirTag、HomePod mini 中的 Apple U1，NXP Trimension SR040 与 SR150，以及 Qorvo DWM3000。FiRa Core 4.1 认证（2026 年 10 月）增加了响应方独立子会话密钥和 256 位密钥测试；公告未提及针对脉冲注入的测试。",
+      "shipping_refs": [
+        {
+          "label": "Ghost Peak, 2021",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.05313"
+        },
+        {
+          "label": "FAST, 2026",
+          "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+          "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+        },
+        {
+          "label": "FiRa Core 4.1, 2026",
+          "entry": "2026-10-22_fira-core-4-1-specifications-certification-program",
+          "url": "https://www.financialcontent.com/article/bizwire-2026-10-20-fira-consortium-launches-core-41-specifications-and-enhanced-certification-program"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The sources read contain no over-the-air Ghost Peak test on phone chips newer than Apple U1.",
+          "zh": "所读来源中没有在比 Apple U1 更新的手机芯片上进行的 Ghost Peak 空口测试。"
+        },
+        {
+          "en": "No source shows a Ghost Peak attack opening a production car or lock whose UWB distance check is enforced.",
+          "zh": "没有来源展示 Ghost Peak 打开了已强制执行 UWB 距离校验的量产车辆或门锁。"
+        }
+      ]
+    },
+    {
+      "id": "receiver-hardening",
+      "question_en": "How low can the success rate of distance-shortening attacks be pushed, and what does the stricter check cost in failed measurements?",
+      "question_zh": "距离缩短攻击的成功率能压到多低？更严格的校验会带来多少测量失败？",
+      "summary_en": "The standard defines how the STS is generated but not how a receiver must verify it, so protection depends on each chip and its thresholds. On one Qorvo chip, changing a single register moved the measured acceptance rate from about 2^-12.5 to below 2^-128. The payment prototype PURE bounds it at 2^-49 while wrongly rejecting 2% of readings in common payment positions. Apple researchers show in simulation a receiver designed for 2^-48. The FAST authors find that the cost of stricter thresholds becomes a problem in weak, obstructed channels, and the PURE authors state that their payment result does not automatically carry over to car keys.",
+      "summary_zh": "标准规定了 STS 如何生成，却没有规定接收机如何校验，因此防护效果取决于各家芯片及其阈值。在一款 Qorvo 芯片上，仅调整一个寄存器就使实测接受概率从约 2^-12.5 降到 2^-128 以下。支付原型 PURE 把上限压到 2^-49，在常见支付姿势下误拒 2% 的测量。Apple 研究人员通过仿真给出按 2^-48 设计的接收机。FAST 作者发现，在信号弱、有遮挡的信道下，收紧阈值的代价会成为问题；PURE 作者则说明其支付场景的结论不能直接套用到车钥匙。",
+      "metrics": [
+        {
+          "id": "acceptance_log2",
+          "label_en": "Attack acceptance rate, as a power of two (-20 means 2^-20)",
+          "label_zh": "攻击被接受的概率，以 2 的幂表示（-20 即 2^-20）",
+          "unit": "log2",
+          "better": "neutral"
+        },
+        {
+          "id": "false_rejection",
+          "label_en": "Genuine measurements wrongly rejected",
+          "label_zh": "合法测量被误拒的比例",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "attack_detection",
+          "label_en": "Attacks detected",
+          "label_zh": "攻击检出率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "residual_success",
+          "label_en": "Attack success left after the defence",
+          "label_zh": "加防护后剩余的攻击成功率",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "acceptance_log2",
+          "value": -12.5,
+          "value_text": "2^-12.5",
+          "conditions_en": "Qorvo DWM3000, register STS_MNTH at 0x10 (loose); reactive random-STS injection over coaxial cable",
+          "conditions_zh": "Qorvo DWM3000，寄存器 STS_MNTH 设为 0x10（宽松）；经同轴电缆反应式注入随机 STS",
+          "evidence": "emulated",
+          "who": "FAST (Aad et al.)",
+          "date": "2026-01-16",
+          "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+          "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+        },
+        {
+          "metric": "acceptance_log2",
+          "value": -128,
+          "value_text": "below 2^-128 (the floor used by the authors)",
+          "conditions_en": "Same chip and attack, STS_MNTH at 0x4C (strict)",
+          "conditions_zh": "同一芯片、同一攻击，STS_MNTH 设为 0x4C（严格）",
+          "evidence": "emulated",
+          "who": "FAST (Aad et al.)",
+          "date": "2026-01-16",
+          "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+          "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+        },
+        {
+          "metric": "acceptance_log2",
+          "value": -13,
+          "value_text": "about 2^-13 to 2^-17 (upper end listed)",
+          "conditions_en": "NXP SR150 in its default ranging demo, random STS sent over the air in an anechoic box",
+          "conditions_zh": "NXP SR150，默认测距演示程序，暗箱内空口发送随机 STS",
+          "evidence": "testbed",
+          "who": "FAST (Aad et al.)",
+          "date": "2026-01-16",
+          "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+          "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+        },
+        {
+          "metric": "acceptance_log2",
+          "value": -41,
+          "value_text": "about 2^-41 with a weakened preamble, about 2^-98 with a normal one",
+          "conditions_en": "NXP SR040, random STS sent over the air in an anechoic box",
+          "conditions_zh": "NXP SR040，暗箱内空口发送随机 STS",
+          "evidence": "testbed",
+          "who": "FAST (Aad et al.)",
+          "date": "2026-01-16",
+          "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+          "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+        },
+        {
+          "metric": "acceptance_log2",
+          "value": -35.4,
+          "value_text": "2^-35.4 at threshold 500 (2^-14.8 at 300)",
+          "conditions_en": "PURE receiver logic on a Qorvo DWM3000, tested by the FAST authors with signals fed over coaxial cable",
+          "conditions_zh": "在 Qorvo DWM3000 上实现的 PURE 接收机逻辑，由 FAST 作者经同轴电缆注入信号测试",
+          "evidence": "emulated",
+          "who": "PURE receiver, measured by the FAST authors",
+          "date": "2026-01-16",
+          "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+          "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+        },
+        {
+          "metric": "acceptance_log2",
+          "value": -49,
+          "value_text": "at most 2^-49 at threshold 702 (calculated by the authors from measured peak heights)",
+          "conditions_en": "PURE absolute peak threshold; a signal generator wired to a Qorvo DWM3000 sends sequences with a set number of correct pulses, and the probability of guessing that many is then calculated",
+          "conditions_zh": "PURE 绝对峰值阈值；信号发生器直连 Qorvo DWM3000，发送含指定数量正确脉冲的序列，再计算随机猜中该数量的概率",
+          "evidence": "emulated",
+          "who": "PURE (Coppola et al.)",
+          "date": "2024-08",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/coppola"
+        },
+        {
+          "metric": "acceptance_log2",
+          "value": -48,
+          "value_text": "2^-48 design target, with first-path detection above 99% when first-path SNR exceeds -20 dB",
+          "conditions_en": "Reference STS receiver, numerical simulation; the authors match this level to the high security level in FiRa certification",
+          "conditions_zh": "参考 STS 接收机，数值仿真；作者将该水平对应 FiRa 认证的高安全等级",
+          "evidence": "simulated",
+          "who": "Luo et al. (Apple)",
+          "date": "2023-12-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.03964"
+        },
+        {
+          "metric": "false_rejection",
+          "value": 2,
+          "value_text": "2% (16% with antennas deliberately covered)",
+          "conditions_en": "PURE, threshold 702, 46 cm relay limit; 300 channel recordings of a phone in front of a payment reader",
+          "conditions_zh": "PURE，阈值 702，中继距离上限 46 cm；手机置于支付终端前采集的 300 组信道数据",
+          "evidence": "testbed",
+          "who": "PURE (Coppola et al.)",
+          "date": "2024-08",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/coppola"
+        },
+        {
+          "metric": "attack_detection",
+          "value": 99,
+          "value_text": "nearly 99%, low false-alarm rate (over 99% in simulation)",
+          "conditions_en": "Autoencoder comparing the channel seen by both sides; Ghost Peak on Qorvo DW3110",
+          "conditions_zh": "用自编码器比较双方观测到的信道；Qorvo DW3110，Ghost Peak 攻击",
+          "evidence": "testbed",
+          "who": "Channel-reciprocity detector (Gou et al.)",
+          "date": "2024-05-28",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.18255"
+        },
+        {
+          "metric": "residual_success",
+          "value": 0,
+          "value_text": "0% of 10,000 attacks (the abstract states below 0.01%)",
+          "conditions_en": "Random reply-time hopping; Qorvo DW3110, SDC sequence mode, indoor line of sight, 10 m; 60.67% without the defence",
+          "conditions_zh": "随机跳变回复时间；Qorvo DW3110，SDC 序列模式，室内视距 10 m；无防护时为 60.67%",
+          "evidence": "testbed",
+          "who": "Time-hopping reply (Gou et al.)",
+          "date": "2025-05-14",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.06252"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Stricter peak checks in the receiver",
+          "name_zh": "接收机采用更严格的峰值校验",
+          "idea_en": "Accept an early path only if its correlation peak exceeds a fixed or statistically derived threshold.",
+          "idea_zh": "只有当早到路径的相关峰值超过固定阈值或由统计推导的阈值时才接受。",
+          "strength_en": "Works on existing HRP signals; the threshold sets the security level.",
+          "strength_zh": "沿用现有 HRP 信号；安全等级由阈值决定。",
+          "limit_en": "Weak direct paths are rejected too, so range and obstructed use suffer.",
+          "limit_zh": "较弱的直达径也会被拒绝，影响测距范围和遮挡场景。",
+          "refs": [
+            {
+              "label": "PURE, 2024",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/coppola"
+            },
+            {
+              "label": "Luo et al., 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2312.03964"
+            },
+            {
+              "label": "FAST, 2026",
+              "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+              "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+            }
+          ]
+        },
+        {
+          "name_en": "Compare the channel seen by both sides",
+          "name_zh": "比较双方观测到的信道",
+          "idea_en": "Without an attacker both devices should see nearly the same channel; a mismatch raises an alarm.",
+          "idea_zh": "没有攻击者时，双方观测到的信道应基本一致；不一致即告警。",
+          "strength_en": "No change to the radio signal.",
+          "strength_zh": "无需改动空口信号。",
+          "limit_en": "Needs an extra feature exchange, and was tested by its authors with one chip type and one attack.",
+          "limit_zh": "需要额外交换特征数据，且仅由作者用一种芯片、一种攻击测试过。",
+          "refs": [
+            {
+              "label": "Channel reciprocity, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2405.18255"
+            }
+          ]
+        },
+        {
+          "name_en": "Random reply times",
+          "name_zh": "随机化回复时间",
+          "idea_en": "Both sides vary the reply interval in a secret pattern so the attacker cannot time the injection.",
+          "idea_zh": "双方按保密规律改变回复间隔，使攻击者无法对准注入时刻。",
+          "strength_en": "No added messages, according to the authors.",
+          "strength_zh": "据作者称不增加信令开销。",
+          "limit_en": "Tested on hardware only in one 10 m indoor setup with one chip type.",
+          "limit_zh": "硬件测试仅限一个 10 m 室内环境和一种芯片。",
+          "refs": [
+            {
+              "label": "Time hopping, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2406.06252"
+            }
+          ]
+        },
+        {
+          "name_en": "Pulse reordering for low-rate UWB",
+          "name_zh": "低速率 UWB 的脉冲重排",
+          "idea_en": "Pulses of several bits are secretly interleaved, so an attacker cannot infer a bit early.",
+          "idea_zh": "把多个比特的脉冲按密钥交织，攻击者无法提前推断比特。",
+          "strength_en": "Security analysed in the paper; its system reached 93 m with 10 cm precision in line of sight.",
+          "strength_zh": "论文给出安全性分析；其系统在视距下达到 93 m、10 cm 精度。",
+          "limit_en": "Uses a different UWB mode from the HRP chips discussed here.",
+          "limit_zh": "采用的 UWB 模式与这里讨论的 HRP 芯片不同。",
+          "refs": [
+            {
+              "label": "UWB-PR, 2019",
+              "entry": null,
+              "url": "https://www.ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_06B-2_Singh_paper.pdf"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-02",
+          "event_en": "UWB-PR proposes keyed pulse reordering for low-rate UWB.",
+          "event_zh": "UWB-PR 提出对低速率 UWB 进行带密钥的脉冲重排。",
+          "entry": null,
+          "url": "https://www.ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_06B-2_Singh_paper.pdf"
+        },
+        {
+          "date": "2022-08",
+          "event_en": "FiRa publishes a white paper defining security as an effective false-acceptance rate.",
+          "event_zh": "FiRa 发布白皮书，用有效误接受率定义安全性。",
+          "entry": null,
+          "url": "https://www.firaconsortium.org/sites/default/files/2022-08/FIRA-Whitepaper-UWB-Secure-Ranging-August-2022.pdf"
+        },
+        {
+          "date": "2023-12-07",
+          "event_en": "Apple researchers simulate a receiver at a 2^-48 false-acceptance rate.",
+          "event_zh": "Apple 研究人员仿真了误接受率为 2^-48 的接收机。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.03964"
+        },
+        {
+          "date": "2024-08",
+          "event_en": "PURE reports a 2^-49 bound with 2% false rejection for payments.",
+          "event_zh": "PURE 报告支付场景下 2^-49 的上限和 2% 的误拒率。",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/coppola"
+        },
+        {
+          "date": "2026-01-16",
+          "event_en": "FAST measures how much register settings change acceptance on a shipping chip.",
+          "event_zh": "FAST 实测寄存器配置对在售芯片接受概率的影响。",
+          "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+          "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+        }
+      ],
+      "shipping_en": "Thresholds are already adjustable on the Qorvo DWM3000, and NXP parts have their own undisclosed checks. FiRa runs a certification programme that covers secure ranging. No product was found that states its measured attack-acceptance rate.",
+      "shipping_zh": "Qorvo DWM3000 的阈值已可调整，NXP 器件有各自未公开的校验。FiRa 的认证计划覆盖安全测距。未找到公布实测攻击接受概率的产品。",
+      "shipping_refs": [
+        {
+          "label": "FAST, 2026",
+          "entry": "2026-08-19_tches-fast-hrp-uwb-security-testing",
+          "url": "https://doi.org/10.46586/tches.v2026.i1.500-532"
+        },
+        {
+          "label": "FiRa white paper, 2022",
+          "entry": null,
+          "url": "https://www.firaconsortium.org/sites/default/files/2022-08/FIRA-Whitepaper-UWB-Secure-Ranging-August-2022.pdf"
+        },
+        {
+          "label": "FiRa Core 4.1, 2026",
+          "entry": "2026-10-22_fira-core-4-1-specifications-certification-program",
+          "url": "https://www.financialcontent.com/article/bizwire-2026-10-20-fira-consortium-launches-core-41-specifications-and-enhanced-certification-program"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured pair of attack-acceptance and false-rejection rates was found for car-key distances with a body or car in the path.",
+          "zh": "未找到在车钥匙使用距离、有人体或车身遮挡时，同时给出攻击接受概率和误拒率的实测数据。"
+        },
+        {
+          "en": "The 2^-48 receiver by Luo et al. is simulated; no chip measurement is given.",
+          "zh": "Luo 等人的 2^-48 接收机仅为仿真，未给出芯片实测。"
+        },
+        {
+          "en": "PURE states that a closed-form security level for HRP has not been found, and that stronger adaptive attacks may appear.",
+          "zh": "PURE 指出 HRP 的安全等级尚无闭式表达，且将来可能出现更强的自适应攻击。"
+        }
+      ]
+    },
+    {
+      "id": "relay-protection-in-products",
+      "question_en": "Does UWB ranging stop relay theft and fraud in real car keys, locks and payments?",
+      "question_zh": "在实际的车钥匙、门锁和支付中，UWB 测距能否阻止中继盗窃和欺诈？",
+      "summary_en": "Only if the product enforces the distance check and fails safely when ranging is missing. In 2024 researchers relayed a Tesla Model 3 that had UWB hardware; Tesla answered, as quoted in press reports, that UWB ranging would be enforced once reliability improved. UWBAD showed that jamming with off-the-shelf chips leaves tested cars open to relay for about 2 minutes, which its authors attribute to the cars keeping old distance data. For payments, the PURE prototype limits an undetected relay to about 46 cm and adds 41 ms. No source read confirms that Tesla has since enforced UWB ranging.",
+      "summary_zh": "前提是产品强制执行距离校验，并在测距缺失时按安全方式处理。2024 年，研究人员对一辆装有 UWB 硬件的 Tesla Model 3 成功实施中继攻击；据媒体报道引述，Tesla 回应称，待可靠性改进完成后会强制执行 UWB 测距。UWBAD 表明，用现成芯片干扰测距会使被测车辆在约 2 分钟内仍可被中继攻击，作者认为原因是车辆继续沿用旧的距离数据。支付方面，PURE 原型把无法察觉的中继距离限制在约 46 cm，增加 41 ms 耗时。所读来源均未证实 Tesla 此后已强制执行 UWB 测距。",
+      "metrics": [
+        {
+          "id": "relay_distance",
+          "label_en": "Longest relay that goes undetected",
+          "label_zh": "未被察觉的最长中继距离",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "added_time",
+          "label_en": "Time added to a transaction",
+          "label_zh": "交易增加的耗时",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "stale_window",
+          "label_en": "Time a car keeps using old distance data",
+          "label_zh": "车辆沿用旧距离数据的时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "jamming_success",
+          "label_en": "Ranging sessions blocked by jamming",
+          "label_zh": "被干扰阻断的测距会话",
+          "unit": "%",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "relay_distance",
+          "value": 0.46,
+          "value_text": "46 cm",
+          "conditions_en": "PURE, HRP UWB with a 702 peak threshold; phone-based card and terminal, 2% false rejection in common positions",
+          "conditions_zh": "PURE，HRP UWB，峰值阈值 702；手机充当卡片和终端，常见姿势下误拒率 2%",
+          "evidence": "testbed",
+          "who": "PURE (Coppola et al.)",
+          "date": "2024-08",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/coppola"
+        },
+        {
+          "metric": "added_time",
+          "value": 41,
+          "value_text": "41 ms",
+          "conditions_en": "PURE built into the Mastercard transaction flow (lowest-overhead version) on smartphones; a typical transaction takes about 630 ms",
+          "conditions_zh": "PURE 集成到 Mastercard 交易流程（开销最低的版本），在智能手机上运行；典型交易约 630 ms",
+          "evidence": "testbed",
+          "who": "PURE (Coppola et al.)",
+          "date": "2024-08",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/coppola"
+        },
+        {
+          "metric": "added_time",
+          "value": 78,
+          "value_text": "at most 78 ms",
+          "conditions_en": "PURE across the integration variants tested on smartphones",
+          "conditions_zh": "PURE，在智能手机上测试的各集成方案中的最大值",
+          "evidence": "testbed",
+          "who": "PURE (Coppola et al.)",
+          "date": "2024-08",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/coppola"
+        },
+        {
+          "metric": "stale_window",
+          "value": 120,
+          "value_text": "about 2 minutes (the authors' inference from how long relays kept succeeding)",
+          "conditions_en": "UWBAD jammer hidden near the car; several undisclosed brands with UWB passive entry; relay then succeeds after a manual lock",
+          "conditions_zh": "UWBAD 干扰器藏于车辆附近；多个未公开品牌的 UWB 无钥匙进入车型；手动锁车后中继攻击仍可成功",
+          "evidence": "testbed",
+          "who": "UWBAD (Yang et al.)",
+          "date": "2024-06-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.00682"
+        },
+        {
+          "metric": "jamming_success",
+          "value": 100,
+          "value_text": "100%",
+          "conditions_en": "UWBAD on the preamble with 8x power gain and accurate timing; Qorvo DW3210 kits about 1 m to 4 m apart, jammer 1 m from the initiator",
+          "conditions_zh": "UWBAD 攻击前导码，功率增益 8 倍，时刻对准；Qorvo DW3210 开发板，相距约 1 m 至 4 m，干扰器距发起方 1 m",
+          "evidence": "testbed",
+          "who": "UWBAD (Yang et al.)",
+          "date": "2024-06-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.00682"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "UWB check inside a digital key",
+          "name_zh": "数字钥匙内加入 UWB 距离校验",
+          "idea_en": "Bluetooth LE or NFC carries the credential; UWB confirms that the phone is close before unlocking.",
+          "idea_zh": "凭证经低功耗蓝牙或 NFC 传送，解锁前由 UWB 确认手机就在附近。",
+          "strength_en": "Hands-free use: the phone can stay in a pocket.",
+          "strength_zh": "免持使用：手机可以留在口袋里。",
+          "limit_en": "Protects only when the check is mandatory; fallback paths and old distance data can undo it.",
+          "limit_zh": "只有强制校验才有保护作用；回退路径和旧距离数据会使其失效。",
+          "refs": [
+            {
+              "label": "Aliro 1.0, 2026",
+              "entry": "2026-08-18_csa-aliro-1-0-uwb-hands-free-smart-lock",
+              "url": "https://csa-iot.org/newsroom/introducing-aliro-1-0-a-unified-standard-to-transform-the-access-control-ecosystem/"
+            },
+            {
+              "label": "Jalopnik on GoGoByte, 2024",
+              "entry": null,
+              "url": "https://jalopnik.com/teslas-are-still-just-as-easy-to-steal-despite-advanced-1851495963"
+            },
+            {
+              "label": "UWBAD, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2407.00682"
+            }
+          ]
+        },
+        {
+          "name_en": "UWB bound to a payment",
+          "name_zh": "将 UWB 测距绑定到支付交易",
+          "idea_en": "The card and terminal derive a ranging key during the transaction, range in parallel and sign the timings.",
+          "idea_zh": "卡片与终端在交易中协商测距密钥，并行测距，并对时间数据签名。",
+          "strength_en": "No change to bank back ends; the protocol was formally verified.",
+          "strength_zh": "无需改动银行后台；协议经过形式化验证。",
+          "limit_en": "Needs UWB in both terminal and phone, and does not cover a dishonest cardholder.",
+          "limit_zh": "终端和手机都需具备 UWB，且不防持卡人作弊。",
+          "refs": [
+            {
+              "label": "PURE, 2024",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/coppola"
+            }
+          ]
+        },
+        {
+          "name_en": "Extra non-radio checks",
+          "name_zh": "附加非无线校验",
+          "idea_en": "Ask for a PIN before driving, or refuse a phone that has been lying still.",
+          "idea_zh": "驾驶前要求输入 PIN，或拒绝长时间静止的手机。",
+          "strength_en": "Helps even when the radio check is bypassed.",
+          "strength_zh": "即使无线校验被绕过仍有作用。",
+          "limit_en": "PIN to Drive is off by default; the stationary-phone check is known only from user reports.",
+          "limit_zh": "PIN to Drive 默认关闭；手机静止检测目前仅见于用户反馈。",
+          "refs": [
+            {
+              "label": "Jalopnik on GoGoByte, 2024",
+              "entry": null,
+              "url": "https://jalopnik.com/teslas-are-still-just-as-easy-to-steal-despite-advanced-1851495963"
+            },
+            {
+              "label": "Not a Tesla App, 2026",
+              "entry": null,
+              "url": "https://www.notateslaapp.com/news/5171/tesla-quietly-rolls-out-new-feature-to-prevent-vehicle-theft"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-05-24",
+          "event_en": "Carscoops, following a WIRED report, describes GoGoByte researchers relaying a Tesla with UWB hardware; the researchers say two other car brands with UWB hardware are also vulnerable.",
+          "event_zh": "Carscoops 援引 WIRED 的报道称，GoGoByte 研究人员对配备 UWB 硬件的 Tesla 成功实施中继攻击；研究人员表示另有两个配备 UWB 硬件的汽车品牌也存在同样问题。",
+          "entry": null,
+          "url": "https://www.carscoops.com/2024/05/teslas-still-vulnerable-to-hacker-attacks-despite-improved-keyless-entry-tech/"
+        },
+        {
+          "date": "2024-06-30",
+          "event_en": "UWBAD demonstrates selective jamming of phones, tags, positioning systems and cars.",
+          "event_zh": "UWBAD 展示对手机、标签、定位系统和车辆的选择性干扰。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.00682"
+        },
+        {
+          "date": "2024-08",
+          "event_en": "PURE presents UWB relay protection inside a card-payment protocol.",
+          "event_zh": "PURE 提出在银行卡支付协议内加入 UWB 中继防护。",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/coppola"
+        },
+        {
+          "date": "2026-02-26",
+          "event_en": "Aliro 1.0 brings UWB hands-free unlocking to a cross-vendor lock standard.",
+          "event_zh": "Aliro 1.0 将 UWB 免持开锁纳入跨厂商门锁标准。",
+          "entry": "2026-08-18_csa-aliro-1-0-uwb-hands-free-smart-lock",
+          "url": "https://csa-iot.org/newsroom/introducing-aliro-1-0-a-unified-standard-to-transform-the-access-control-ecosystem/"
+        },
+        {
+          "date": "2026-11-11",
+          "event_en": "Google Wallet home keys are reported to offer unlock on approach with Aliro UWB locks.",
+          "event_zh": "据报道，Google Wallet 家门钥匙支持与 Aliro UWB 门锁配合的靠近开锁。",
+          "entry": "2026-12-25_google-wallet-aliro-home-keys-uwb-unlock-on-approach",
+          "url": "https://9to5google.com/2026/11/11/google-wallet-home-key/"
+        }
+      ],
+      "shipping_en": "UWB car keys ship in Samsung Wallet for Toyota, Volkswagen and Cadillac models, and NXP announced its NCJ29D6 for BMW vehicles. Aliro 1.0 covers locks, and Google Wallet supports UWB approach unlock on selected phones. Transit gates are at pilot or early roll-out stage, and JCB plans small-scale UWB payments by 2027. No measured relay-resistance figure was found in the knowledge-base entries on these products.",
+      "shipping_zh": "Samsung Wallet 的 UWB 车钥匙已支持 Toyota、Volkswagen 和 Cadillac 部分车型，NXP 宣布 NCJ29D6 用于 BMW 车辆。Aliro 1.0 面向门锁，Google Wallet 在部分手机上支持 UWB 靠近开锁。交通闸机处于试点或早期部署阶段，JCB 计划 2027 年前小规模商用 UWB 支付。在知识库中关于这些产品的条目里，未找到抗中继的实测数据。",
+      "shipping_refs": [
+        {
+          "label": "Samsung Wallet and Toyota",
+          "entry": "2026-08-28_samsung-wallet-uwb-digital-key-toyota-rav4",
+          "url": "https://www.samsungmobilepress.com/articles/samsung-wallet-digital-key-toyota-rav4-2026"
+        },
+        {
+          "label": "Samsung Wallet and Volkswagen",
+          "entry": "2026-08-31_samsung-vw-uwb-digital-key-europe",
+          "url": "https://www.samsungmobilepress.com/articles/samsung-wallet-partners-volkswagen-ev-digital-key-integration"
+        },
+        {
+          "label": "Samsung Wallet and Cadillac",
+          "entry": "2026-10-13_samsung-wallet-digital-key-gm-cadillac-evs-uwb-ble",
+          "url": "https://samsungmobilepress.com/articles/samsung-wallet-digital-key-gm-models"
+        },
+        {
+          "label": "NXP and BMW",
+          "entry": "2026-08-05_nxp-trimension-ncj29d6-bmw-digital-key",
+          "url": "https://www.globenewswire.com/news-release/2026/08/04/3338049/0/en/nxp-trimension-ultra-wideband-powers-bmw-group-s-digital-key-plus-and-presence-detection.html"
+        },
+        {
+          "label": "Aliro 1.0",
+          "entry": "2026-08-18_csa-aliro-1-0-uwb-hands-free-smart-lock",
+          "url": "https://csa-iot.org/newsroom/introducing-aliro-1-0-a-unified-standard-to-transform-the-access-control-ecosystem/"
+        },
+        {
+          "label": "Google Wallet home key",
+          "entry": "2026-12-25_google-wallet-aliro-home-keys-uwb-unlock-on-approach",
+          "url": "https://9to5google.com/2026/11/11/google-wallet-home-key/"
+        },
+        {
+          "label": "UWB transit gates",
+          "entry": "2026-08-29_eetasia-hands-free-transit-uwb-ticketing",
+          "url": "https://www.eetasia.com/hands-free-transit-ticketing-the-emerging-role-of-wireless-technologies/"
+        },
+        {
+          "label": "JCB UWB payments",
+          "entry": "2026-05-21_jcb-uwb-payments-japan",
+          "url": "https://asianbankingandfinance.net/cards-payments/news/jcb-explore-commercialisation-uwb-payments"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent relay test of a named production car with UWB ranging confirmed as enforced was found.",
+          "zh": "未找到对已确认强制执行 UWB 测距的具名量产车所做的独立中继测试。"
+        },
+        {
+          "en": "UWBAD does not name the tested cars, and no published fix or retest was found.",
+          "zh": "UWBAD 未公开被测车型，也未找到公开的修复方案或复测结果。"
+        },
+        {
+          "en": "No published relay or jamming test of an Aliro UWB lock was found.",
+          "zh": "未找到针对 Aliro UWB 门锁的公开中继或干扰测试。"
+        },
+        {
+          "en": "PURE was tested as a phone prototype, with a real card and a real terminal reached only through forwarding phones; the paper gives no test with UWB built into a card or a shop terminal.",
+          "zh": "PURE 仅以手机原型测试，真实卡片和真实终端只通过转发手机接入；论文没有把 UWB 集成到卡片或商户终端中的测试。"
+        }
+      ]
+    },
+    {
+      "id": "secure-positioning",
+      "question_en": "Can a UWB position be trusted when signals are delayed, or when devices only listen to anchors?",
+      "question_zh": "当信号被延迟，或设备只接收锚点广播时，UWB 定位结果还可信吗？",
+      "summary_en": "Protected two-way ranging limits how short a distance can appear, but not how long: a delayed copy can enlarge it. Recent work therefore checks several measurements against each other. SPL lets listen-only devices compare their result with distances signed by the anchors and detects a 10 ns delay with probability 0.99, in simulation only. CONSENSUS combines two-way ranging with broadcasts and reaches about 5 cm median error with four robots. The two papers report benign hardware accuracy, while their attack trials are simulated.",
+      "summary_zh": "受保护的双向测距能限制距离被缩短，却不能限制距离被拉长：延迟重放信号即可增大测得距离。因此近期工作让多个测量相互校验。SPL 让只接收的设备把自身结果与锚点签名的距离对比，10 ns 延迟的检出概率为 0.99，但仅为仿真。CONSENSUS 把双向测距与广播结合，在四台机器人上的中位误差约 5 cm。两篇论文给出的硬件精度都是无攻击时的结果，攻击试验则为仿真。",
+      "metrics": [
+        {
+          "id": "delay_detection",
+          "label_en": "Probability of detecting a delayed message",
+          "label_zh": "延迟消息的检出概率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "position_error",
+          "label_en": "Position error without attack (mean, median or percentile, as stated)",
+          "label_zh": "无攻击时的定位误差（均值、中位数或分位数，见各行）",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "enlargement_success",
+          "label_en": "Distance-enlargement attack success",
+          "label_zh": "距离增大攻击的成功率",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "delay_detection",
+          "value": 99,
+          "value_text": "0.99, false-alarm rate below 1%",
+          "conditions_en": "SPL; 10 ns delay on one message, observer at the centre of a 10 m anchor triangle, 1.2 ns timing noise",
+          "conditions_zh": "SPL；单条消息延迟 10 ns，观测者位于边长 10 m 锚点三角形中心，计时噪声 1.2 ns",
+          "evidence": "simulated",
+          "who": "SPL (Veara et al.)",
+          "date": "2026-12-13",
+          "entry": "2026-12-16_arxiv-spl-secure-passive-localization-uwb-dwm3000",
+          "url": "https://arxiv.org/abs/2612.20823"
+        },
+        {
+          "metric": "delay_detection",
+          "value": 36,
+          "value_text": "0.36",
+          "conditions_en": "SPL; same simulation with a 5 ns delay; 2 ns is described as nearly undetectable",
+          "conditions_zh": "SPL；同一仿真，延迟 5 ns；作者称 2 ns 几乎无法检出",
+          "evidence": "simulated",
+          "who": "SPL (Veara et al.)",
+          "date": "2026-12-13",
+          "entry": "2026-12-16_arxiv-spl-secure-passive-localization-uwb-dwm3000",
+          "url": "https://arxiv.org/abs/2612.20823"
+        },
+        {
+          "metric": "position_error",
+          "value": 0.272,
+          "value_text": "0.272 m mean",
+          "conditions_en": "SPL listen-only device at the centre of a 10 m anchor triangle; Qorvo DWM3000, line of sight, 10 runs, no STS",
+          "conditions_zh": "SPL，只接收设备位于边长 10 m 锚点三角形中心；Qorvo DWM3000，视距，10 次运行，未使用 STS",
+          "evidence": "testbed",
+          "who": "SPL (Veara et al.)",
+          "date": "2026-12-13",
+          "entry": "2026-12-16_arxiv-spl-secure-passive-localization-uwb-dwm3000",
+          "url": "https://arxiv.org/abs/2612.20823"
+        },
+        {
+          "metric": "position_error",
+          "value": 11.465,
+          "value_text": "11.465 m mean",
+          "conditions_en": "SPL listen-only device outside a 5 m anchor triangle; same hardware; attributed to geometry by the authors",
+          "conditions_zh": "SPL，只接收设备位于边长 5 m 的锚点三角形之外；硬件相同；作者归因于几何布局",
+          "evidence": "testbed",
+          "who": "SPL (Veara et al.)",
+          "date": "2026-12-13",
+          "entry": "2026-12-16_arxiv-spl-secure-passive-localization-uwb-dwm3000",
+          "url": "https://arxiv.org/abs/2612.20823"
+        },
+        {
+          "metric": "position_error",
+          "value": 0.05,
+          "value_text": "about 5 cm median, 90th percentile below 12 cm",
+          "conditions_en": "CONSENSUS; four robots with Qorvo DWM3001CDK radios and protected two-way ranging, video ground truth",
+          "conditions_zh": "CONSENSUS；四台机器人，Qorvo DWM3001CDK，受保护的双向测距，以视频作为真值",
+          "evidence": "testbed",
+          "who": "CONSENSUS (Mumtaz, Singh)",
+          "date": "2026-12-06",
+          "entry": "2026-12-09_arxiv-consensus-secure-cooperative-positioning-uwb-sidelink-broadcast",
+          "url": "https://arxiv.org/abs/2612.09281"
+        },
+        {
+          "metric": "position_error",
+          "value": 0.3,
+          "value_text": "30 cm at the 75th percentile",
+          "conditions_en": "UnSpoof, honest tag; one active anchor and several listening anchors; test site not given in the abstract",
+          "conditions_zh": "UnSpoof，诚实标签；一个主动锚点加多个监听锚点；摘要未给出测试场地",
+          "evidence": "testbed",
+          "who": "UnSpoof (Chen, Dhekne)",
+          "date": "2023-09-25",
+          "entry": null,
+          "url": "https://par.nsf.gov/biblio/10501494"
+        },
+        {
+          "metric": "enlargement_success",
+          "value": 0.016,
+          "value_text": "below 0.16 x 10^-3 (0.016%, converted)",
+          "conditions_en": "UWB-ED pulse code with suitable parameters; derived analytically, with the model checked by simulation",
+          "conditions_zh": "UWB-ED 脉冲编码，参数选择适当；由分析推导，模型经仿真验证",
+          "evidence": "simulated",
+          "who": "UWB-ED (Singh et al.)",
+          "date": "2019-11-25",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1911.11078"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Listen-only devices check signed anchor distances",
+          "name_zh": "只接收设备校验锚点签名的距离",
+          "idea_en": "Anchors range among themselves and sign the results; listeners compare these with what they overhear.",
+          "idea_zh": "锚点之间相互测距并对结果签名；监听设备将其与自身监听结果比对。",
+          "strength_en": "Any number of silent users, and no system-wide clock.",
+          "strength_zh": "支持任意数量的静默用户，无需全系统时钟同步。",
+          "limit_en": "A relay that delays all messages equally passes the check.",
+          "limit_zh": "对所有消息施加相同延迟的中继可通过校验。",
+          "refs": [
+            {
+              "label": "SPL, 2026",
+              "entry": "2026-12-16_arxiv-spl-secure-passive-localization-uwb-dwm3000",
+              "url": "https://arxiv.org/abs/2612.20823"
+            }
+          ]
+        },
+        {
+          "name_en": "Combine two-way ranging with broadcasts",
+          "name_zh": "双向测距与广播结合",
+          "idea_en": "One protected range per device is joined with cheaper broadcasts and links between neighbours.",
+          "idea_zh": "每台设备保留一次受保护测距，再结合开销更低的广播和相邻设备间链路。",
+          "strength_en": "Lowers the ranging load on anchors; main results were machine-checked.",
+          "strength_zh": "降低锚点测距负担；主要结论经机器验证。",
+          "limit_en": "Assumes that distance shortening is already prevented by the chip; three devices cannot rely on links between themselves alone.",
+          "limit_zh": "假定芯片已能防止距离缩短；三台设备不能只依靠彼此间的链路。",
+          "refs": [
+            {
+              "label": "CONSENSUS, 2026",
+              "entry": "2026-12-09_arxiv-consensus-secure-cooperative-positioning-uwb-sidelink-broadcast",
+              "url": "https://arxiv.org/abs/2612.09281"
+            }
+          ]
+        },
+        {
+          "name_en": "Detect the enlarged copy in the signal",
+          "name_zh": "在信号层检测被延迟的副本",
+          "idea_en": "The receiver looks back for traces of an earlier copy of a secret pulse code.",
+          "idea_zh": "接收机回溯查找带密钥脉冲编码的更早副本。",
+          "strength_en": "Works on a single link without extra anchors.",
+          "strength_zh": "单条链路即可工作，无需额外锚点。",
+          "limit_en": "Needs a dedicated pulse code; the evaluation has no attack on hardware.",
+          "limit_zh": "需要专用脉冲编码；评估中没有硬件攻击实验。",
+          "refs": [
+            {
+              "label": "UWB-ED, 2019",
+              "entry": null,
+              "url": "https://arxiv.org/abs/1911.11078"
+            }
+          ]
+        },
+        {
+          "name_en": "Listening anchors and authenticated broadcasts",
+          "name_zh": "监听锚点与广播认证",
+          "idea_en": "Extra anchors check a tag that lies about its timestamps; authenticated broadcasts stop a false anchor.",
+          "idea_zh": "额外锚点核查谎报时间戳的标签；带认证的广播可阻止假冒锚点。",
+          "strength_en": "Can locate the lying tag; UnSpoof reports sub-metre error.",
+          "strength_zh": "可定位说谎的标签；UnSpoof 报告误差小于 1 m。",
+          "limit_en": "UnSpoof degrades outside the anchor area; the listening anchors have to share their results.",
+          "limit_zh": "UnSpoof 在锚点围成的区域外性能下降；监听锚点之间需要共享结果。",
+          "refs": [
+            {
+              "label": "UnSpoof, 2023",
+              "entry": null,
+              "url": "https://par.nsf.gov/biblio/10501494"
+            },
+            {
+              "label": "Crazyswarm study, 2025",
+              "entry": null,
+              "url": "https://www.mdpi.com/2673-4591/88/1/43"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-11-25",
+          "event_en": "UWB-ED addresses distance enlargement at the signal level.",
+          "event_zh": "UWB-ED 在信号层应对距离增大攻击。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1911.11078"
+        },
+        {
+          "date": "2020",
+          "event_en": "Stocker et al. analyse attacks on scalable listen-only UWB positioning.",
+          "event_zh": "Stocker 等人分析针对可扩展的只接收式 UWB 定位的攻击。",
+          "entry": null,
+          "url": "https://bgwh.github.io/pubs/stocker2020secure.pdf"
+        },
+        {
+          "date": "2023-09-25",
+          "event_en": "UnSpoof detects and locates tags that falsify their timestamps.",
+          "event_zh": "UnSpoof 可检测并定位伪造时间戳的标签。",
+          "entry": null,
+          "url": "https://par.nsf.gov/biblio/10501494"
+        },
+        {
+          "date": "2025-05-07",
+          "event_en": "A drone-swarm study shows that UWB positioning can be spoofed and tests broadcast authentication.",
+          "event_zh": "一项无人机集群研究表明 UWB 定位可被欺骗，并测试了广播认证。",
+          "entry": null,
+          "url": "https://www.mdpi.com/2673-4591/88/1/43"
+        },
+        {
+          "date": "2026-12-06",
+          "event_en": "CONSENSUS reduces the protected ranging each device needs.",
+          "event_zh": "CONSENSUS 减少每台设备所需的受保护测距次数。",
+          "entry": "2026-12-09_arxiv-consensus-secure-cooperative-positioning-uwb-sidelink-broadcast",
+          "url": "https://arxiv.org/abs/2612.09281"
+        },
+        {
+          "date": "2026-12-13",
+          "event_en": "SPL implements listen-only secure positioning on Qorvo modules.",
+          "event_zh": "SPL 在 Qorvo 模块上实现只接收式安全定位。",
+          "entry": "2026-12-16_arxiv-spl-secure-passive-localization-uwb-dwm3000",
+          "url": "https://arxiv.org/abs/2612.20823"
+        }
+      ],
+      "shipping_en": "No product offering enlargement detection or verified listen-only positioning was found. FiRa Core 4.1 extends downlink time-difference positioning for navigation; its announcement places the new security tests under two-way ranging.",
+      "shipping_zh": "未找到提供距离增大检测或可验证的只接收定位的产品。FiRa Core 4.1 扩展了用于导航的下行到达时间差定位；公告中新增的安全测试属于双向测距部分。",
+      "shipping_refs": [
+        {
+          "label": "FiRa Core 4.1, 2026",
+          "entry": "2026-10-22_fira-core-4-1-specifications-certification-program",
+          "url": "https://www.financialcontent.com/article/bizwire-2026-10-20-fira-consortium-launches-core-41-specifications-and-enhanced-certification-program"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "SPL has no hardware test under attack; its detection figures are simulated.",
+          "zh": "SPL 没有受攻击状态下的硬件测试，检出率均为仿真结果。"
+        },
+        {
+          "en": "A relay that delays every message equally is not detected by SPL.",
+          "zh": "SPL 无法检出对所有消息施加相同延迟的中继。"
+        },
+        {
+          "en": "CONSENSUS was built with four robots; its results for 1,000 devices come from a 5G sidelink simulation, not UWB radios.",
+          "zh": "CONSENSUS 实物仅四台机器人；1,000 台设备的结果来自 5G 直连链路仿真，而非 UWB 设备。"
+        },
+        {
+          "en": "No measured enlargement attack on a named shipping phone or tag was found.",
+          "zh": "未找到针对具名在售手机或标签的距离增大攻击实测。"
+        }
+      ]
+    }
+  ]
+}

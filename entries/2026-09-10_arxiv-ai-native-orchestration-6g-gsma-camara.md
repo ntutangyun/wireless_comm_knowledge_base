@@ -9,7 +9,7 @@ title_zh: "6G 连续体中的 AI 原生编排：以智能体式 AI 演进运营�
 url: "https://arxiv.org/abs/2609.08441"
 source_quality: full
 topics: [GSMA-Operator-Platform, CAMARA, agentic-AI, network-digital-twin, URLLC, eMBB, East-Westbound-Interface, LLM, Kubernetes]
-topic_primary: 6g-vision
+topic_primary: cellular-ai
 topics_secondary: [network-slicing]
 novelty_score: 3
 ---

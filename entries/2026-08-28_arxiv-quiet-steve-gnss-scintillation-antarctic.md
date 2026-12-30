@@ -9,7 +9,7 @@ url: "https://arxiv.org/abs/2608.25764"
 technology: satellite
 source_quality: full
 topics: [GNSS, scintillation, ionosphere, space-weather, STEVE, GPS, Galileo, GLONASS, PNT-integrity]
-topic_primary: ngso-regulation
+topic_primary: sat-gnss-pnt
 topics_secondary: [sat-ai]
 novelty_score: 3
 ---

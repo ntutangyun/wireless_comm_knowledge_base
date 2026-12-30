@@ -9,7 +9,7 @@ title_zh: "在 OpenAirInterface 5G 基站中实现实时符号域 OFDM 雷达及
 url: "https://arxiv.org/abs/2608.16705"
 source_quality: full
 topics: [ISAC, OFDM-radar, OpenAirInterface, O-RAN, E2-service-model, xApp, USRP, micro-Doppler, CFAR, monostatic-sensing]
-topic_primary: 5g-nr
+topic_primary: 6g-vision
 topics_secondary: [open-ran]
 novelty_score: 3
 cover: "https://arxiv.org/html/2608.16705v2/lab_setup.jpg"

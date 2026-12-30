@@ -1,0 +1,1917 @@
+{
+  "schema_version": 1,
+  "topic": "ai-for-wifi",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the topic's 23 primary knowledge-base entries and seven related secondary entries, plus about 25 outside papers, slides, vendor pages and articles found by web search; for several papers only the abstract was read. Learned coordination between access points, AI for multi-link operation, Wi-Fi sensing and language-model agents that run a network have their own topics and are only touched on here. Blind spots: the full texts of LB-SciFi, DeepMux, SHRINK and EDRA could not be opened, so their own figures are not listed; vendor radio-management algorithms are unpublished; paywalled and Chinese-language sources were not searched systematically.",
+  "coverage_zh": "已读：本主题 23 篇主条目、7 篇相关次要条目，以及经网络搜索找到的约 25 篇外部论文、幻灯片、厂商页面和文章；其中若干论文只读了摘要。AP 间的学习型协同、多链路操作中的 AI、Wi-Fi 感知以及由语言模型智能体管理网络各有专门主题，这里只略为涉及。已知盲区：LB-SciFi、DeepMux、SHRINK 和 EDRA 的全文无法打开，因此未列出其自身数据；厂商的射频管理算法未公开；未系统检索付费论文和中文来源。",
+  "threads": [
+    {
+      "id": "contention-control",
+      "question_en": "How much do learned or adaptive contention settings improve throughput and tail latency on a crowded channel?",
+      "question_zh": "在拥挤信道上，用学习或自适应方法设置竞争参数，能把吞吐和尾时延改善多少？",
+      "summary_en": "Two studies on commodity access points (APs) report large gains from replacing the default contention window (CW). A load-based predictor from CableLabs raised average throughput by 53-55% in congested periods, and BLADE, a control rule rather than a trained model, kept 84.1% of mobile-game packets under 10 ms with three competing flows, against 2.3% with standard backoff. Reinforcement learning (RL) has mostly been shown in simulation; ReinWiFi is a testbed exception, reporting a QoS cost figure rather than a single throughput gain.",
+      "summary_zh": "两项在商用接入点（AP）上的研究表明，替换默认竞争窗口（CW）收益明显。CableLabs 的负载预测方法在拥塞时段把平均吞吐提高 53-55%；BLADE（属于控制规则，不是训练出来的模型）在三条竞争流下仍有 84.1% 的手游数据包时延低于 10 ms，标准退避仅为 2.3%。强化学习（RL）多数只有仿真结果；ReinWiFi 是有测试床结果的例外，但给出的是 QoS 代价值，而不是单一的吞吐增益。",
+      "metrics": [
+        {
+          "id": "throughput_gain_pct",
+          "label_en": "Throughput gain over default backoff",
+          "label_zh": "相对默认退避的吞吐增益",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "pkts_under_10ms_pct",
+          "label_en": "Game packets with round-trip time under 10 ms",
+          "label_zh": "往返时延低于 10 ms 的游戏数据包占比",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "p99_frame_delay_ms",
+          "label_en": "99th-percentile cloud-gaming frame delay",
+          "label_zh": "云游戏帧时延第 99 百分位",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "norm_throughput",
+          "label_en": "Normalised channel throughput",
+          "label_zh": "归一化信道吞吐",
+          "unit": "fraction",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "throughput_gain_pct",
+          "value": 53,
+          "value_text": "53-55% average (lower end listed)",
+          "conditions_en": "Online-learned contention window from predicted load; 802.11ac testbed with up to eight APs a few feet apart; replay of real traffic volumes, congested periods only; downlink TCP",
+          "conditions_zh": "按预测负载在线学习竞争窗口；802.11ac 测试床，最多 8 台 AP，相距数英尺；回放真实流量，仅统计拥塞时段；下行 TCP",
+          "evidence": "testbed",
+          "who": "Learning to Wait (CableLabs)",
+          "date": "2019-12-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1912.06747"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 155,
+          "value_text": "up to 155% (median throughput)",
+          "conditions_en": "Same testbed; window fixed at the value found to be optimal, eight APs transmitting at once; compared with the default window of 15 to 63",
+          "conditions_zh": "同一测试床；窗口固定为实测最优值，8 台 AP 同时发送；对照为默认窗口 15-63",
+          "evidence": "testbed",
+          "who": "Learning to Wait (CableLabs)",
+          "date": "2019-12-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1912.06747"
+        },
+        {
+          "metric": "pkts_under_10ms_pct",
+          "value": 84.1,
+          "value_text": "84.1%",
+          "conditions_en": "BLADE on commercial Wi-Fi 6 APs, four AP-station pairs on one 40 MHz channel at 5 GHz, mobile-game traffic with three competing flows",
+          "conditions_zh": "BLADE 运行在商用 Wi-Fi 6 AP 上，4 对 AP-STA 共用 5 GHz 40 MHz 信道，手游流量，三条竞争流",
+          "evidence": "testbed",
+          "who": "BLADE (Guo et al.)",
+          "date": "2026-03-17",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119"
+        },
+        {
+          "metric": "pkts_under_10ms_pct",
+          "value": 2.3,
+          "value_text": "2.3%",
+          "conditions_en": "Same setup with standard 802.11 contention control",
+          "conditions_zh": "同一配置，使用标准 802.11 竞争控制",
+          "evidence": "testbed",
+          "who": "Standard backoff, measured by the BLADE authors",
+          "date": "2026-03-17",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119",
+          "baseline": true
+        },
+        {
+          "metric": "p99_frame_delay_ms",
+          "value": 100,
+          "value_text": "below 100 ms (upper bound listed)",
+          "conditions_en": "BLADE, replayed cloud-gaming sessions on commercial Wi-Fi 6 APs under heavy contention (up to three injected iperf flows)",
+          "conditions_zh": "BLADE，在商用 Wi-Fi 6 AP 上回放云游戏会话，重度竞争（最多注入三条 iperf 流）",
+          "evidence": "testbed",
+          "who": "BLADE (Guo et al.)",
+          "date": "2026-03-17",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119"
+        },
+        {
+          "metric": "p99_frame_delay_ms",
+          "value": 200,
+          "value_text": "above 200 ms (lower bound listed)",
+          "conditions_en": "Same replay with standard 802.11 contention control",
+          "conditions_zh": "同样的回放，使用标准 802.11 竞争控制",
+          "evidence": "testbed",
+          "who": "Standard backoff, measured by the BLADE authors",
+          "date": "2026-03-17",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119",
+          "baseline": true
+        },
+        {
+          "metric": "norm_throughput",
+          "value": 0.4,
+          "value_text": "about 0.4 (the slotted-ALOHA limit is about 0.368)",
+          "conditions_en": "KISS: one independent deep RL agent per node, idealised slotted channel, 5 to 40 nodes, no hidden terminals; not an 802.11 model",
+          "conditions_zh": "KISS：每个节点一个独立的深度 RL 智能体，理想化时隙信道，5-40 个节点，无隐藏终端；不是 802.11 模型",
+          "evidence": "simulated",
+          "who": "KISS",
+          "date": "2026-05-29",
+          "entry": "2026-06-03_arxiv-kiss-slotted-distributed-rl-channel-access",
+          "url": "https://arxiv.org/abs/2606.00266"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Predict load, then set the window",
+          "name_zh": "先预测负载，再设定窗口",
+          "idea_en": "A controller learns which contention window suits each load level and pushes it to the APs.",
+          "idea_zh": "控制器学习各负载水平适用的竞争窗口，并下发给 AP。",
+          "strength_en": "No client change and no protocol change; needs little training data according to the authors.",
+          "strength_zh": "不改终端、不改协议；作者称所需训练数据很少。",
+          "limit_en": "Needs central control of the neighbouring APs; tested with stationary devices only.",
+          "limit_zh": "需要对相邻 AP 做集中控制；只测试了静止设备。",
+          "refs": [
+            {
+              "label": "Learning to Wait, 2019",
+              "entry": null,
+              "url": "https://arxiv.org/abs/1912.06747"
+            }
+          ]
+        },
+        {
+          "name_en": "Distributed rule driven by observed contention",
+          "name_zh": "由实测竞争程度驱动的分布式规则",
+          "idea_en": "Each transmitter raises or lowers its window to hold the channel at a target level of contention.",
+          "idea_zh": "各发送端调整窗口，使信道竞争程度保持在目标值。",
+          "strength_en": "No coordination or training; tested on commercial APs.",
+          "strength_zh": "无需协调和训练；在商用 AP 上测试过。",
+          "limit_en": "All transmitters in the reported real-world test shared one channel and could hear each other.",
+          "limit_zh": "所报告的实测中，所有发送端同处一个信道且能互相听到。",
+          "refs": [
+            {
+              "label": "BLADE, 2026",
+              "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+              "url": "https://arxiv.org/abs/2603.16119"
+            }
+          ]
+        },
+        {
+          "name_en": "Deep RL for window control",
+          "name_zh": "深度 RL 控制窗口",
+          "idea_en": "An agent maps channel observations, or application delay, to a contention window; ReinWiFi also caps the rate of file transfers.",
+          "idea_zh": "智能体把信道观测或应用时延映射为竞争窗口；ReinWiFi 还限制文件传输速率。",
+          "strength_en": "Handles unknown interference and vendor-specific adapters; ReinWiFi ran on commercial adapters.",
+          "strength_zh": "能应对未知干扰和厂商实现差异；ReinWiFi 在商用网卡上运行。",
+          "limit_en": "CCOD was shown in simulation only; ReinWiFi used one AP and three clients and publishes a cost value, not a percentage gain.",
+          "limit_zh": "CCOD 只有仿真；ReinWiFi 只有 1 台 AP 和 3 个终端，给出的是代价值而不是百分比增益。",
+          "refs": [
+            {
+              "label": "CCOD, 2020",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2003.01492"
+            },
+            {
+              "label": "ReinWiFi, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2405.03526"
+            }
+          ]
+        },
+        {
+          "name_en": "Bandits and fully distributed agents",
+          "name_zh": "多臂老虎机与全分布式智能体",
+          "idea_en": "Each network tries channel, width and window settings and keeps those that pay off, with no signalling.",
+          "idea_zh": "各网络自行尝试信道、带宽和窗口配置，保留有效的，不需要信令。",
+          "strength_en": "Light to run; contextual bandits adapted fastest under recurring conditions in one simulation study.",
+          "strength_zh": "计算量小；一项仿真研究中，带上下文的算法在重复出现的条件下适应最快。",
+          "limit_en": "Random exploration can disrupt neighbours when several networks learn together; evidence is simulation.",
+          "limit_zh": "多个网络同时学习时，随机探索会干扰邻居；证据为仿真。",
+          "refs": [
+            {
+              "label": "Bandit comparison, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.23352"
+            },
+            {
+              "label": "KISS, 2026",
+              "entry": "2026-06-03_arxiv-kiss-slotted-distributed-rl-channel-access",
+              "url": "https://arxiv.org/abs/2606.00266"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-12",
+          "event_en": "CableLabs reports load-based window control on an 802.11ac testbed.",
+          "event_zh": "CableLabs 发布 802.11ac 测试床上按负载控制窗口的结果。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1912.06747"
+        },
+        {
+          "date": "2020-03",
+          "event_en": "CCOD applies deep RL to the 802.11ax contention window in simulation.",
+          "event_zh": "CCOD 在仿真中用深度 RL 控制 802.11ax 竞争窗口。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2003.01492"
+        },
+        {
+          "date": "2024-05",
+          "event_en": "ReinWiFi runs RL-based scheduling on commercial adapters.",
+          "event_zh": "ReinWiFi 在商用网卡上运行基于 RL 的调度。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.03526"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "A simulation study compares bandit algorithms for channel, width and window selection.",
+          "event_zh": "一项仿真研究比较多臂老虎机算法在信道、带宽和窗口选择上的表现。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.23352"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "BLADE reports tail-latency results on commercial Wi-Fi 6 APs.",
+          "event_zh": "BLADE 发布在商用 Wi-Fi 6 AP 上的尾时延结果。",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "KISS shows independent agents approaching slotted-ALOHA behaviour without knowing the number of nodes.",
+          "event_zh": "KISS 显示独立智能体在不知道节点数的情况下接近时隙 ALOHA 的表现。",
+          "entry": "2026-06-03_arxiv-kiss-slotted-distributed-rl-channel-access",
+          "url": "https://arxiv.org/abs/2606.00266"
+        }
+      ],
+      "shipping_en": "No product was found that names a learned contention-window controller. BLADE was implemented on commercial APs for its evaluation; the ReinWiFi authors publish source code.",
+      "shipping_zh": "未发现明确宣称采用学习型竞争窗口控制的产品。BLADE 为评估而实现在商用 AP 上；ReinWiFi 作者公开了源代码。",
+      "shipping_refs": [
+        {
+          "label": "BLADE, 2026",
+          "entry": "2026-05-01_arxiv-blade-adaptive-contention",
+          "url": "https://arxiv.org/abs/2603.16119"
+        },
+        {
+          "label": "ReinWiFi, 2024",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.03526"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No hardware result shows how adaptive transmitters share the channel with many legacy devices from other vendors over a long period.",
+          "zh": "没有硬件结果说明自适应发送端与大量其他厂商的老设备长期共存时如何分享信道。"
+        },
+        {
+          "en": "Hidden terminals are not covered by the real-world tests read here; BLADE states that all its transmitters can hear each other.",
+          "zh": "这里读到的实测没有覆盖隐藏终端；BLADE 说明其所有发送端能互相听到。"
+        },
+        {
+          "en": "No study compares a trained controller with a simple adaptive rule such as BLADE on the same hardware.",
+          "zh": "没有研究在同一硬件上比较训练得到的控制器与 BLADE 这类简单自适应规则。"
+        }
+      ]
+    },
+    {
+      "id": "rate-and-scheduling",
+      "question_en": "Can machine learning choose data rates and schedule users better than the algorithms in today's drivers, and is it fast enough?",
+      "question_zh": "机器学习在速率选择和用户调度上能否优于现有驱动中的算法，速度是否够快？",
+      "summary_en": "On real devices the reported gains over the Linux default (Minstrel) are moderate for a predictor inside the driver (14-16% for NeuRA with stationary clients) and vary more when a language-model agent writes the algorithm offline (IteRate). Run time decides what can be deployed: ADR-X takes 381 microseconds per decision on a 250 MHz ARM processor, while the RL schemes its authors re-implemented take 17 to 31 ms. Scheduling with a language model in the loop has been shown only in simulation.",
+      "summary_zh": "在真实设备上，驱动内预测器相对 Linux 默认算法（Minstrel）的增益为中等水平（NeuRA 在终端静止时为 14-16%）；由语言模型智能体离线编写算法（IteRate）时，增益波动更大。能否部署取决于运行时间：ADR-X 在 250 MHz ARM 处理器上每次决策需 381 微秒，而其作者复现的 RL 方案需 17-31 ms。把语言模型放进调度环路目前只有仿真结果。",
+      "metrics": [
+        {
+          "id": "throughput_gain_pct",
+          "label_en": "Throughput gain over the stated reference",
+          "label_zh": "相对所述参照的吞吐增益",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "loss_rate_pct",
+          "label_en": "Packet loss after retries",
+          "label_zh": "重传后的丢包率",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "decision_time_us",
+          "label_en": "Run time per rate decision",
+          "label_zh": "每次速率决策的运行时间",
+          "unit": "µs",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "throughput_gain_pct",
+          "value": 16,
+          "value_text": "16% (a second stationary test gave 14%)",
+          "conditions_en": "NeuRA prototype in the ath9k driver, 802.11n, one stationary client close to the AP; compared with Minstrel HT. Mobile runs were inconclusive",
+          "conditions_zh": "NeuRA 原型，ath9k 驱动，802.11n，一个靠近 AP 的静止终端；对照 Minstrel HT。移动场景的结果没有统计意义上的结论",
+          "evidence": "testbed",
+          "who": "NeuRA (Khastoo et al.)",
+          "date": "2020-11",
+          "entry": null,
+          "url": "https://cs.uwaterloo.ca/~brecht/papers/neura-mswim-2020.pdf"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 16,
+          "value_text": "16% on average, up to 24%",
+          "conditions_en": "NeuRA in trace-based evaluation over a range of recorded 802.11n scenarios; compared with Minstrel HT",
+          "conditions_zh": "NeuRA，基于多种实录 802.11n 场景的踪迹评估；对照 Minstrel HT",
+          "evidence": "emulated",
+          "who": "NeuRA (Khastoo et al.)",
+          "date": "2020-11",
+          "entry": null,
+          "url": "https://cs.uwaterloo.ca/~brecht/papers/neura-mswim-2020.pdf"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 21,
+          "value_text": "21% higher peak throughput (abstract); the evaluation section gives medians of 9.1 against 2.7 Mbps for one policy",
+          "conditions_en": "IteRate policy synthesised by language-model agents; 58 OpenWrt devices, 802.11n, 20 MHz, one stream, several floors of a university building; single uncapped TCP flow; compared with Minstrel",
+          "conditions_zh": "由语言模型智能体生成的 IteRate 策略；58 台 OpenWrt 设备，802.11n，20 MHz，单流，大学楼内多个楼层；单条不限速 TCP 流；对照 Minstrel",
+          "evidence": "testbed",
+          "who": "IteRate (Lynch et al., MIT)",
+          "date": "2026-05-04",
+          "entry": "2026-05-05_arxiv-iterate-ebpf-rate-control",
+          "url": "https://arxiv.org/abs/2605.02542"
+        },
+        {
+          "metric": "loss_rate_pct",
+          "value": 0.25,
+          "value_text": "0.25% overall loss after two retries",
+          "conditions_en": "ADR-X with signal strength and channel state input, replayed Xbox controller traffic between two PCs with Atheros 9300 cards, 2.4 GHz band (the authors' high-interference condition); average over ten gamers at apartments, university labs and conference rooms",
+          "conditions_zh": "ADR-X，输入信号强度与信道状态，在两台装有 Atheros 9300 网卡的 PC 之间回放 Xbox 手柄流量，2.4 GHz 频段（作者定义的高干扰条件）；10 名玩家在公寓、大学实验室和会议室测试的平均值",
+          "evidence": "testbed",
+          "who": "ADR-X (Yin et al.)",
+          "date": "2024-04",
+          "entry": null,
+          "url": "https://www.usenix.org/system/files/nsdi24-yin.pdf"
+        },
+        {
+          "metric": "loss_rate_pct",
+          "value": 3.2,
+          "value_text": "3.2% overall loss",
+          "conditions_en": "Same conditions, Minstrel",
+          "conditions_zh": "同样条件，Minstrel",
+          "evidence": "testbed",
+          "who": "Minstrel, as run by the ADR-X authors",
+          "date": "2024-04",
+          "entry": null,
+          "url": "https://www.usenix.org/system/files/nsdi24-yin.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "decision_time_us",
+          "value": 381,
+          "value_text": "381 µs average total run time",
+          "conditions_en": "ADR-X (training and inference) on a 250 MHz ARM processor (Raspberry Pi 1 A+)",
+          "conditions_zh": "ADR-X（含训练和推理），250 MHz ARM 处理器（Raspberry Pi 1 A+）",
+          "evidence": "testbed",
+          "who": "ADR-X (Yin et al.)",
+          "date": "2024-04",
+          "entry": null,
+          "url": "https://www.usenix.org/system/files/nsdi24-yin.pdf"
+        },
+        {
+          "metric": "decision_time_us",
+          "value": 16645,
+          "value_text": "16,645 µs",
+          "conditions_en": "EDRA, a Q-learning rate controller, on the same 250 MHz processor",
+          "conditions_zh": "EDRA（基于 Q 学习的速率控制），同一 250 MHz 处理器",
+          "evidence": "testbed",
+          "who": "EDRA, as run by the ADR-X authors",
+          "date": "2024-04",
+          "entry": null,
+          "url": "https://www.usenix.org/system/files/nsdi24-yin.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "decision_time_us",
+          "value": 4.83,
+          "value_text": "4.83 µs",
+          "conditions_en": "Minstrel on the same 250 MHz processor",
+          "conditions_zh": "Minstrel，同一 250 MHz 处理器",
+          "evidence": "testbed",
+          "who": "Minstrel, as run by the ADR-X authors",
+          "date": "2024-04",
+          "entry": null,
+          "url": "https://www.usenix.org/system/files/nsdi24-yin.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 30,
+          "value_text": "30% uplink throughput gain",
+          "conditions_en": "MAxLM: a 12-billion-parameter language model assigns resource units to stations; multi-user MIMO plus OFDMA uplink, indoor channel model; compared with best-channel-quality scheduling",
+          "conditions_zh": "MAxLM：120 亿参数语言模型为终端分配资源单元；多用户 MIMO 加 OFDMA 上行，室内信道模型；对照最佳信道质量调度",
+          "evidence": "simulated",
+          "who": "MAxLM (Quadri, Li)",
+          "date": "2026-05-15",
+          "entry": "2026-05-18_arxiv-maxlm-wlan-scheduling",
+          "url": "https://arxiv.org/abs/2605.16144"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 15,
+          "value_text": "up to 15%",
+          "conditions_en": "DARA: deep RL that picks the rate from received signal-to-noise ratio, ns-3; compared with Minstrel HT",
+          "conditions_zh": "DARA：深度 RL 根据接收信噪比选择速率，ns-3；对照 Minstrel HT",
+          "evidence": "simulated",
+          "who": "DARA (Queiros et al.)",
+          "date": "2022-02-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2202.03997"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Small neural network plus link theory",
+          "name_zh": "小型神经网络结合链路理论",
+          "idea_en": "Predict success probability per rate from signal strength, channel state or neighbouring rates, and probe less.",
+          "idea_zh": "根据信号强度、信道状态或相邻速率预测各速率的成功概率，减少探测。",
+          "strength_en": "Runs on driver-class processors; NeuRA halves the gap to an offline optimum in its traces.",
+          "strength_zh": "可在驱动级处理器上运行；在其踪迹评估中，NeuRA 把与离线最优的差距缩小一半。",
+          "limit_en": "Hardware results read here use 802.11n cards.",
+          "limit_zh": "这里读到的硬件结果使用 802.11n 网卡。",
+          "refs": [
+            {
+              "label": "NeuRA, 2020",
+              "entry": null,
+              "url": "https://cs.uwaterloo.ca/~brecht/papers/neura-mswim-2020.pdf"
+            },
+            {
+              "label": "ADR-X, 2024",
+              "entry": null,
+              "url": "https://www.usenix.org/system/files/nsdi24-yin.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Reinforcement learning on the device",
+          "name_zh": "设备侧强化学习",
+          "idea_en": "A trained agent maps link observations to a rate and can keep learning online.",
+          "idea_zh": "训练好的智能体把链路观测映射为速率，可在线继续学习。",
+          "strength_en": "Needs no hand-tuned rules; a Freifunk prototype drove real 802.11ac hardware in a shielding box.",
+          "strength_zh": "不需人工调规则；Freifunk 原型在屏蔽箱内驱动了真实 802.11ac 硬件。",
+          "limit_en": "Slow on small processors, and computing delay is often left out of simulations.",
+          "limit_zh": "在小处理器上运行慢，仿真往往不计入计算时延。",
+          "refs": [
+            {
+              "label": "DARA, 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2202.03997"
+            },
+            {
+              "label": "RL computing delays, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2303.17477"
+            },
+            {
+              "label": "Freifunk DQN project, 2025",
+              "entry": null,
+              "url": "https://blog.freifunk.net/2025/08/27/gsoc-2025-final-insights-on-deep-q-network-based-rate-adaptation-for-ieee-802-11ac-networks/"
+            }
+          ]
+        },
+        {
+          "name_en": "Distance as the input",
+          "name_zh": "以距离作为输入",
+          "idea_en": "FTMRate measures range to the AP and derives the rate from it, so collisions are not mistaken for a weak link.",
+          "idea_zh": "FTMRate 测量到 AP 的距离并据此推导速率，避免把碰撞误判为链路变差。",
+          "strength_en": "Settles at once in a static hardware test where the Intel driver took about 5 s.",
+          "strength_zh": "静态硬件测试中立即收敛，Intel 驱动约需 5 s。",
+          "limit_en": "Performs poorly without line of sight, as the authors state; hardware test had one client.",
+          "limit_zh": "作者说明非视距下表现差；硬件测试只有一个终端。",
+          "refs": [
+            {
+              "label": "FTMRate, 2024",
+              "entry": null,
+              "url": "https://www.tkn.tu-berlin.de/bib/ciezobka2024using/ciezobka2024using.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Language model writes the algorithm",
+          "name_zh": "由语言模型编写算法",
+          "idea_en": "Agents propose, compile and test rate-control code on real devices; the result is ordinary kernel code.",
+          "idea_zh": "智能体提出、编译并在真实设备上测试速率控制代码，产物是普通内核代码。",
+          "strength_en": "No model runs at packet time; policies can be tuned per application.",
+          "strength_zh": "逐包运行时不需要模型；可按应用定制策略。",
+          "limit_en": "No single policy won on every workload; tested on 802.11n single-stream devices.",
+          "limit_zh": "没有一个策略在所有负载上都占优；测试设备为单流 802.11n。",
+          "refs": [
+            {
+              "label": "IteRate, 2026",
+              "entry": "2026-05-05_arxiv-iterate-ebpf-rate-control",
+              "url": "https://arxiv.org/abs/2605.02542"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned scheduling and association",
+          "name_zh": "学习型调度与关联",
+          "idea_en": "OUTTA learns link success rates online with fairness guarantees; MAxLM asks a language model for each allocation.",
+          "idea_zh": "OUTTA 在线学习链路成功率并保证公平；MAxLM 每次分配都询问语言模型。",
+          "strength_en": "OUTTA proves bounds on fairness violation and regret.",
+          "strength_zh": "OUTTA 证明了公平性违反和遗憾的上界。",
+          "limit_en": "OUTTA ran on recorded 60 GHz traces and MAxLM on a channel model; neither ran on an AP.",
+          "limit_zh": "OUTTA 基于 60 GHz 实录踪迹，MAxLM 基于信道模型；都没有在 AP 上运行。",
+          "refs": [
+            {
+              "label": "OUTTA, 2026",
+              "entry": "2026-09-10_arxiv-outta-user-association-scheduling-rate-adaptation",
+              "url": "https://arxiv.org/abs/2609.09387"
+            },
+            {
+              "label": "MAxLM, 2026",
+              "entry": "2026-05-18_arxiv-maxlm-wlan-scheduling",
+              "url": "https://arxiv.org/abs/2605.16144"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-11",
+          "event_en": "NeuRA reports driver and trace results, with an offline optimum as the yardstick.",
+          "event_zh": "NeuRA 发布驱动和踪迹结果，并以离线最优作为标尺。",
+          "entry": null,
+          "url": "https://cs.uwaterloo.ca/~brecht/papers/neura-mswim-2020.pdf"
+        },
+        {
+          "date": "2022-02",
+          "event_en": "DARA shows simple deep RL rate control in ns-3.",
+          "event_zh": "DARA 在 ns-3 中展示简单的深度 RL 速率控制。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2202.03997"
+        },
+        {
+          "date": "2024-04",
+          "event_en": "ADR-X brings learned rate control to controller- and headset-class processors.",
+          "event_zh": "ADR-X 把学习型速率控制带到手柄和头显级处理器。",
+          "entry": null,
+          "url": "https://www.usenix.org/system/files/nsdi24-yin.pdf"
+        },
+        {
+          "date": "2025-08",
+          "event_en": "A Freifunk summer project runs a deep Q-network against Minstrel on 802.11ac hardware.",
+          "event_zh": "Freifunk 暑期项目在 802.11ac 硬件上用深度 Q 网络与 Minstrel 对比。",
+          "entry": null,
+          "url": "https://blog.freifunk.net/2025/08/27/gsoc-2025-final-insights-on-deep-q-network-based-rate-adaptation-for-ieee-802-11ac-networks/"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "IteRate has language-model agents write and test kernel rate control on 58 devices.",
+          "event_zh": "IteRate 让语言模型智能体在 58 台设备上编写并测试内核速率控制。",
+          "entry": "2026-05-05_arxiv-iterate-ebpf-rate-control",
+          "url": "https://arxiv.org/abs/2605.02542"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "OUTTA joins association, scheduling and rate choice with proven bounds.",
+          "event_zh": "OUTTA 把关联、调度和速率选择合并处理，并给出理论界。",
+          "entry": "2026-09-10_arxiv-outta-user-association-scheduling-rate-adaptation",
+          "url": "https://arxiv.org/abs/2609.09387"
+        }
+      ],
+      "shipping_en": "The Linux default remains Minstrel, a sampling heuristic. No shipping driver with a learned rate controller was found.",
+      "shipping_zh": "Linux 默认仍是基于采样的启发式算法 Minstrel。未发现已出货、采用学习型速率控制的驱动。",
+      "shipping_refs": [
+        {
+          "label": "IteRate, 2026 (describes Minstrel as the kernel default)",
+          "entry": "2026-05-05_arxiv-iterate-ebpf-rate-control",
+          "url": "https://arxiv.org/abs/2605.02542"
+        },
+        {
+          "label": "ADR-X, 2024",
+          "entry": null,
+          "url": "https://www.usenix.org/system/files/nsdi24-yin.pdf"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured result was found for learned rate control on Wi-Fi 6E or Wi-Fi 7 hardware with 160 or 320 MHz channels.",
+          "zh": "未找到学习型速率控制在 Wi-Fi 6E 或 Wi-Fi 7 硬件（160 或 320 MHz 信道）上的实测结果。"
+        },
+        {
+          "en": "NeuRA's mobile hardware runs had overlapping confidence intervals, so its gain for moving clients is unproven on hardware.",
+          "zh": "NeuRA 的移动场景硬件测试置信区间重叠，因此对移动终端的增益尚未在硬件上得到证明。"
+        },
+        {
+          "en": "MAxLM does not show language-model inference finishing within a real scheduling interval on an AP.",
+          "zh": "MAxLM 没有证明语言模型推理能在 AP 的真实调度周期内完成。"
+        }
+      ]
+    },
+    {
+      "id": "radio-planning",
+      "question_en": "What do learned channel, power and placement decisions deliver in networks with many access points?",
+      "question_zh": "在多 AP 网络中，学习型的信道、功率和布点决策实际带来什么效果？",
+      "summary_en": "Network-wide radio planning is the part of this topic with field data and products. In live networks, Meraki's TurboCA planner (a heuristic) showed wireless TCP latency of 18.6 against 31.1 ms, and a deep RL planner on 34 access points (APs) cut the occasions when an AP exceeded 80% channel utilisation by at least half, as did the two heuristics run beside it. Its authors call the comparison preliminary. Vendor figures for AI radio resource management (RRM) are self-reported. For placement, WiScout predicts signal strength for untried AP positions with a median error of 3.99 dB from a phone walk-through.",
+      "summary_zh": "全网射频规划是本主题中既有现网数据又有产品的部分。在现网中，Meraki 的 TurboCA 规划算法（启发式）使无线 TCP 时延为 18.6 ms，对照为 31.1 ms；在 34 台接入点（AP）上部署的深度 RL 规划器把 AP 信道利用率超过 80% 的情况至少减少一半，同时运行的两种启发式算法也达到这一水平，作者称该对比只是初步结果。厂商关于 AI 射频资源管理（RRM）的数字均为自报。在布点方面，WiScout 通过手机走测预测未试过的 AP 位置的信号强度，中位误差 3.99 dB。",
+      "metrics": [
+        {
+          "id": "tcp_latency_ms",
+          "label_en": "Wireless TCP latency",
+          "label_zh": "无线 TCP 时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "high_util_cut_pct",
+          "label_en": "Reduction in AP observations above 80% utilisation",
+          "label_zh": "AP 利用率超过 80% 的情况减少比例",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "cochannel_cut_pct",
+          "label_en": "Reduction in co-channel interference",
+          "label_zh": "同频干扰减少比例",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "surveys_skipped_pct",
+          "label_en": "Reduction in site surveys",
+          "label_zh": "现场勘测减少比例",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "rssi_error_db",
+          "label_en": "Error of predicted signal strength",
+          "label_zh": "信号强度预测误差",
+          "unit": "dB",
+          "better": "lower"
+        },
+        {
+          "id": "plan_minutes",
+          "label_en": "Time to produce a placement plan",
+          "label_zh": "生成布点方案所需时间",
+          "unit": "min",
+          "better": "lower"
+        },
+        {
+          "id": "recovered_throughput_pct",
+          "label_en": "Throughput restored after interference appears",
+          "label_zh": "干扰出现后恢复的吞吐比例",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "tcp_latency_ms",
+          "value": 18.6,
+          "value_text": "18.6 ms (40% lower)",
+          "conditions_en": "TurboCA channel planning (heuristic, not machine learning) in live 802.11ac networks, March to May 2017; test sites were a museum (201 APs) and a university (735 APs); the slide does not say which site the figure is from",
+          "conditions_zh": "TurboCA 信道规划（启发式，不是机器学习），802.11ac 现网，2017 年 3 月至 5 月；测试点为一座博物馆（201 台 AP）和一所大学（735 台 AP）；幻灯片未说明该数字来自哪个地点",
+          "evidence": "field",
+          "who": "TurboCA (Cisco Meraki)",
+          "date": "2017-11",
+          "entry": null,
+          "url": "https://sambuz.com/doc/measurement-based-practical-techniques-to-improve-802-ppt-presentation-910133"
+        },
+        {
+          "metric": "tcp_latency_ms",
+          "value": 31.1,
+          "value_text": "31.1 ms",
+          "conditions_en": "Same networks with the planner that was the default before November 2016",
+          "conditions_zh": "同样的网络，使用 2016 年 11 月之前的默认规划算法",
+          "evidence": "field",
+          "who": "Earlier Meraki default, measured by the TurboCA authors",
+          "date": "2017-11",
+          "entry": null,
+          "url": "https://sambuz.com/doc/measurement-based-practical-techniques-to-improve-802-ppt-presentation-910133",
+          "baseline": true
+        },
+        {
+          "metric": "high_util_cut_pct",
+          "value": 50,
+          "value_text": "at least 50% (all three dynamic algorithms)",
+          "conditions_en": "Deep RL planner net2seq re-planning 5 GHz channels every 10 minutes on a 34-AP corporate network; net2seq and two heuristics each ran for five working days within one month; compared with static daily re-optimisation. The authors call it an empirical validation, not a full comparison",
+          "conditions_zh": "深度 RL 规划器 net2seq，在一个 34 台 AP 的企业网络上每 10 分钟重规划一次 5 GHz 信道；net2seq 和两种启发式算法在一个月内各运行五个工作日；对照为每天一次的静态优化。作者称这是经验性验证，不是完整对比",
+          "evidence": "field",
+          "who": "net2seq (Iacoboaiea et al., Huawei)",
+          "date": "2021-06",
+          "entry": null,
+          "url": "https://dl.ifip.org/db/conf/networking/networking2021/1570699428.pdf"
+        },
+        {
+          "metric": "cochannel_cut_pct",
+          "value": 40,
+          "value_text": "up to 40%",
+          "conditions_en": "Cisco AI RRM in Catalyst Center across Cisco's own offices during a Wi-Fi 7 refresh; period and method not stated",
+          "conditions_zh": "Cisco 自有办公室在 Wi-Fi 7 换代中使用 Catalyst Center 的 AI RRM；未说明统计时段和方法",
+          "evidence": "vendor-claim",
+          "who": "Cisco IT",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_cisco-ai-rrm-catalyst-center-splunk-wifi7-site-survey-reduction",
+          "url": "https://wballiance.com/how-cisco-uses-ai-rrm-to-take-wi-fi-7-global/"
+        },
+        {
+          "metric": "surveys_skipped_pct",
+          "value": 89,
+          "value_text": "89% (39 of 44 refresh sites in one quarter)",
+          "conditions_en": "Same Cisco programme; coverage tracked from AP data in Splunk instead of on-site surveys",
+          "conditions_zh": "同一 Cisco 项目；用 Splunk 中的 AP 数据跟踪覆盖，替代现场勘测",
+          "evidence": "vendor-claim",
+          "who": "Cisco IT",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_cisco-ai-rrm-catalyst-center-splunk-wifi7-site-survey-reduction",
+          "url": "https://wballiance.com/how-cisco-uses-ai-rrm-to-take-wi-fi-7-global/"
+        },
+        {
+          "metric": "rssi_error_db",
+          "value": 3.99,
+          "value_text": "3.99 dB median for AP positions not measured",
+          "conditions_en": "WiScout: smartphone camera, motion sensor and Wi-Fi readings; three indoor scenes up to 30 m x 50 m, 5 GHz; recorded data replayed in software",
+          "conditions_zh": "WiScout：手机摄像头、运动传感器和 Wi-Fi 读数；三个室内场景，最大 30 m x 50 m，5 GHz；在软件中回放实录数据",
+          "evidence": "emulated",
+          "who": "WiScout",
+          "date": "2026-12-17",
+          "entry": "2026-12-21_arxiv-wiscout-radio-visual-digital-twin-onsite-wifi-deployment-planning",
+          "url": "https://arxiv.org/abs/2612.28046"
+        },
+        {
+          "metric": "rssi_error_db",
+          "value": 1.51,
+          "value_text": "1.51 ± 0.2 dB error against measured values (map reconstruction, not new AP positions)",
+          "conditions_en": "FLaME: robot sampling in a 22 m x 11 m laboratory with nine rooms and three Wi-Fi sources; static field",
+          "conditions_zh": "FLaME：机器人在 22 m x 11 m、9 个房间、3 个 Wi-Fi 信号源的实验室中采样；静态信号场",
+          "evidence": "testbed",
+          "who": "FLaME (Ghanta, Parasuraman)",
+          "date": "2026-12-18",
+          "entry": "2026-12-24_arxiv-flame-llm-reasoning-indoor-wifi-fields",
+          "url": "https://arxiv.org/abs/2612.31692"
+        },
+        {
+          "metric": "plan_minutes",
+          "value": 12,
+          "value_text": "about 12 min for the whole workflow (planning step 4 min)",
+          "conditions_en": "WiScout, 10 m x 20 m scene with one AP; recorded data replayed in software",
+          "conditions_zh": "WiScout，10 m x 20 m 场景，1 台 AP；在软件中回放实录数据",
+          "evidence": "emulated",
+          "who": "WiScout",
+          "date": "2026-12-17",
+          "entry": "2026-12-21_arxiv-wiscout-radio-visual-digital-twin-onsite-wifi-deployment-planning",
+          "url": "https://arxiv.org/abs/2612.28046"
+        },
+        {
+          "metric": "plan_minutes",
+          "value": 32,
+          "value_text": "32 min for the planning step",
+          "conditions_en": "AutoBS, an RL planner, on the same scene",
+          "conditions_zh": "AutoBS（RL 规划器），同一场景",
+          "evidence": "emulated",
+          "who": "AutoBS, as run by the WiScout authors",
+          "date": "2026-12-17",
+          "entry": "2026-12-21_arxiv-wiscout-radio-visual-digital-twin-onsite-wifi-deployment-planning",
+          "url": "https://arxiv.org/abs/2612.28046",
+          "baseline": true
+        },
+        {
+          "metric": "recovered_throughput_pct",
+          "value": 93,
+          "value_text": "93% of initial throughput",
+          "conditions_en": "OpenWiRAN: interference-aware channel selection app on an open radio controller, one Wi-Fi 6 OpenWrt AP; a co-channel interferer is switched on, detected after 1.0 s",
+          "conditions_zh": "OpenWiRAN：开放无线控制器上的干扰感知选信道应用，1 台 Wi-Fi 6 OpenWrt AP；打开同频干扰源后 1.0 s 检测到",
+          "evidence": "testbed",
+          "who": "OpenWiRAN (Riggio)",
+          "date": "2026-12-25",
+          "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+          "url": "https://arxiv.org/abs/2612.41804"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Deep RL for network-wide channel plans",
+          "name_zh": "用深度 RL 做全网信道规划",
+          "idea_en": "A policy trained in simulation assigns channels AP by AP and is applied to the live network.",
+          "idea_zh": "策略在仿真中训练，逐个 AP 分配信道，再用于现网。",
+          "strength_en": "Decision time is bounded and, in simulation, quality held up as networks grew.",
+          "strength_zh": "决策时间有上界；仿真中网络变大时质量不下降。",
+          "limit_en": "Traffic differs from week to week, so live comparisons need long campaigns.",
+          "limit_zh": "每周流量不同，现网对比需要长期测试。",
+          "refs": [
+            {
+              "label": "net2seq, 2021",
+              "entry": null,
+              "url": "https://dl.ifip.org/db/conf/networking/networking2021/1570699428.pdf"
+            },
+            {
+              "label": "Design to deployment, 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2207.06172"
+            }
+          ]
+        },
+        {
+          "name_en": "Trend-based cloud RRM",
+          "name_zh": "基于趋势的云端 RRM",
+          "idea_en": "A vendor service learns daily patterns and applies channel, power and width changes in quiet hours.",
+          "idea_zh": "厂商服务学习每日规律，在空闲时段调整信道、功率和带宽。",
+          "strength_en": "Avoids changes at peak time; works with installed APs.",
+          "strength_zh": "避免高峰期变更；可用于已部署的 AP。",
+          "limit_en": "Algorithms are not published, and results come from the vendors.",
+          "limit_zh": "算法不公开，结果来自厂商。",
+          "refs": [
+            {
+              "label": "Cisco IT, 2026",
+              "entry": "2026-12-10_cisco-ai-rrm-catalyst-center-splunk-wifi7-site-survey-reduction",
+              "url": "https://wballiance.com/how-cisco-uses-ai-rrm-to-take-wi-fi-7-global/"
+            },
+            {
+              "label": "Cisco AI-RRM design, 2026",
+              "entry": null,
+              "url": "https://blogs.cisco.com/networking/how-cisco-built-an-ai-rrm-that-maximizes-your-wireless-solution"
+            },
+            {
+              "label": "Juniper Mist RRM",
+              "entry": null,
+              "url": "https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/topics/concept/wireless-rrm.html"
+            }
+          ]
+        },
+        {
+          "name_en": "Measured heuristics",
+          "name_zh": "以测量为依据的启发式算法",
+          "idea_en": "Score each plan from measured load and interference and search for a better one.",
+          "idea_zh": "用实测负载和干扰给方案打分，再搜索更优方案。",
+          "strength_en": "Large live evaluation; a demanding baseline for learned planners.",
+          "strength_zh": "有大规模现网评估；对学习型规划器是有力的基线。",
+          "limit_en": "In simulation, local search lost quality as the network grew.",
+          "limit_zh": "仿真中，局部搜索的质量随网络规模增大而下降。",
+          "refs": [
+            {
+              "label": "TurboCA, 2017",
+              "entry": null,
+              "url": "https://sambuz.com/doc/measurement-based-practical-techniques-to-improve-802-ppt-presentation-910133"
+            },
+            {
+              "label": "DRL versus heuristics, 2021",
+              "entry": null,
+              "url": "https://dl.ifip.org/db/conf/networking/networking2021/1570699428.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned signal maps for planning",
+          "name_zh": "用于规划的学习型信号地图",
+          "idea_en": "Build a model of the building from camera, floor plan or robot samples and predict coverage before moving an AP.",
+          "idea_zh": "由摄像头、平面图或机器人采样建立建筑模型，在移动 AP 之前预测覆盖。",
+          "strength_en": "Answers what-if questions without re-measuring.",
+          "strength_zh": "无需重测即可回答假设性问题。",
+          "limit_en": "WiScout has not been tested with a person following its directions; FLaME covers static fields in one laboratory.",
+          "limit_zh": "WiScout 尚未测试真人按其指引操作；FLaME 只覆盖一个实验室的静态信号场。",
+          "refs": [
+            {
+              "label": "WiScout, 2026",
+              "entry": "2026-12-21_arxiv-wiscout-radio-visual-digital-twin-onsite-wifi-deployment-planning",
+              "url": "https://arxiv.org/abs/2612.28046"
+            },
+            {
+              "label": "FLaME, 2026",
+              "entry": "2026-12-24_arxiv-flame-llm-reasoning-indoor-wifi-fields",
+              "url": "https://arxiv.org/abs/2612.31692"
+            },
+            {
+              "label": "Hamina interview, 2026",
+              "entry": "2026-12-14_wifinow-hamina-ai-enterprise-wifi-network-design-floor-plans",
+              "url": "https://wifinowglobal.com/resources/expert-insight-how-ai-is-transforming-enterprise-wi-fi-network-design/"
+            }
+          ]
+        },
+        {
+          "name_en": "Motorised antennas tuned by Bayesian search",
+          "name_zh": "贝叶斯搜索调节电动天线",
+          "idea_en": "Servo motors turn the AP antennas and a model per client learns which angles serve the active clients fairly.",
+          "idea_zh": "伺服电机转动 AP 天线，按终端建模，学习对当前活跃终端公平的角度。",
+          "strength_en": "Measured capacity differed by 28.7% between the worst and best angles in the test rooms.",
+          "strength_zh": "测试房间内最差与最好角度的实测容量相差 28.7%。",
+          "limit_en": "Capacity is computed from channel data, not end-to-end throughput; re-tuning took about two minutes.",
+          "limit_zh": "容量由信道数据计算，不是端到端吞吐；重新调优约需两分钟。",
+          "refs": [
+            {
+              "label": "Mechanical antenna, 2026",
+              "entry": "2026-09-16_arxiv-mechanical-antenna-capacity-fairness",
+              "url": "https://arxiv.org/abs/2609.16877"
+            },
+            {
+              "label": "Model sharing, 2026",
+              "entry": "2026-11-03_arxiv-model-sharing-bayesian-optimization-mechanical-wifi-antenna-control",
+              "url": "https://arxiv.org/abs/2610.41469"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2017-11",
+          "event_en": "Meraki publishes TurboCA with results from live networks.",
+          "event_zh": "Meraki 发布 TurboCA 及现网结果。",
+          "entry": null,
+          "url": "https://api.crossref.org/works/10.1145/3131365.3131398"
+        },
+        {
+          "date": "2021-06",
+          "event_en": "A deep RL channel planner is compared with heuristics on a live 34-AP network.",
+          "event_zh": "深度 RL 信道规划器在 34 台 AP 的现网中与启发式算法对比。",
+          "entry": null,
+          "url": "https://dl.ifip.org/db/conf/networking/networking2021/1570699428.pdf"
+        },
+        {
+          "date": "2022-07",
+          "event_en": "The same group publishes lessons from months of tests in operational networks.",
+          "event_zh": "同一团队发表在运营网络中数月测试的经验。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2207.06172"
+        },
+        {
+          "date": "2025-12",
+          "event_en": "Cisco states its AI-enhanced RRM covers more than 3.3 million APs.",
+          "event_zh": "Cisco 称其 AI 增强 RRM 覆盖超过 330 万台 AP。",
+          "entry": null,
+          "url": "https://blogs.cisco.com/networking/transforming-wi-fi-performance-with-agenticops-from-anxiety-to-autonomy"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Cisco IT reports skipping surveys at 39 of 44 sites.",
+          "event_zh": "Cisco IT 称 44 个站点中有 39 个省去勘测。",
+          "entry": "2026-12-10_cisco-ai-rrm-catalyst-center-splunk-wifi7-site-survey-reduction",
+          "url": "https://wballiance.com/how-cisco-uses-ai-rrm-to-take-wi-fi-7-global/"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "WiScout plans AP positions from a phone walk-through.",
+          "event_zh": "WiScout 通过手机走测规划 AP 位置。",
+          "entry": "2026-12-21_arxiv-wiscout-radio-visual-digital-twin-onsite-wifi-deployment-planning",
+          "url": "https://arxiv.org/abs/2612.28046"
+        }
+      ],
+      "shipping_en": "Cisco (Catalyst Center and Meraki), Juniper Mist and RUCKUS One offer AI-driven RRM; Juniper describes its version as based on reinforcement learning. Cisco stated in December 2025 that its service covers more than 3.3 million APs. Hamina sells design software that reads floor plans with AI models. The performance figures come from the vendors.",
+      "shipping_zh": "Cisco（Catalyst Center 与 Meraki）、Juniper Mist 和 RUCKUS One 均提供 AI 驱动的 RRM；Juniper 称其方案基于强化学习。Cisco 在 2025 年 12 月称其服务覆盖超过 330 万台 AP。Hamina 销售用 AI 模型识别平面图的设计软件。性能数字均来自厂商。",
+      "shipping_refs": [
+        {
+          "label": "Cisco AI-RRM, December 2025",
+          "entry": null,
+          "url": "https://blogs.cisco.com/networking/transforming-wi-fi-performance-with-agenticops-from-anxiety-to-autonomy"
+        },
+        {
+          "label": "Juniper Mist RRM documentation",
+          "entry": null,
+          "url": "https://www.juniper.net/documentation/us/en/software/mist/mist-wireless/topics/concept/wireless-rrm.html"
+        },
+        {
+          "label": "RUCKUS AI-Driven RRM guide",
+          "entry": null,
+          "url": "https://docs.cloud.ruckuswireless.com/ruckusone/userguide/GUID-0483BCF1-3219-481F-A89B-CCCB4567A9A9.html"
+        },
+        {
+          "label": "Hamina interview, 2026",
+          "entry": "2026-12-14_wifinow-hamina-ai-enterprise-wifi-network-design-floor-plans",
+          "url": "https://wifinowglobal.com/resources/expert-insight-how-ai-is-transforming-enterprise-wi-fi-network-design/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent before-and-after measurement of a commercial AI RRM service was found.",
+          "zh": "未找到对商用 AI RRM 服务的独立前后对比测量。"
+        },
+        {
+          "en": "The live deep RL trial does not separate the gain of learning from the gain of simply re-planning every 10 minutes.",
+          "zh": "深度 RL 现网试验没有把学习的增益与每 10 分钟重规划本身的增益区分开。"
+        },
+        {
+          "en": "No live result was found for learned planning of 6 GHz channels with 160 or 320 MHz width.",
+          "zh": "未找到学习型规划用于 6 GHz、160 或 320 MHz 信道的现网结果。"
+        },
+        {
+          "en": "WiScout's planned AP positions have not been checked by installing APs there and measuring user throughput.",
+          "zh": "WiScout 规划的 AP 位置尚未通过实际安装并测量用户吞吐来验证。"
+        }
+      ]
+    },
+    {
+      "id": "csi-feedback",
+      "question_en": "How much sounding and feedback overhead can learning remove without hurting beamforming?",
+      "question_zh": "学习方法能在不损害波束赋形的前提下减少多少信道探测与反馈开销？",
+      "summary_en": "Beamforming needs channel state information (CSI) from each station, and the report grows with antennas and bandwidth. With CSI collected on real Wi-Fi devices, two learned schemes, SplitBeam and EFNet, report feedback about 80% smaller than the 802.11 method, each against its own reference setting. For multi-AP coordinated beamforming and for predicting CSI between soundings, the results are simulation only. No live network running learned feedback was found.",
+      "summary_zh": "波束赋形需要每个终端上报信道状态信息（CSI），上报量随天线数和带宽增长。在用真实 Wi-Fi 设备采集的 CSI 上，SplitBeam 和 EFNet 两种学习方案报告的反馈量比 802.11 方法约小 80%，各自的参照配置不同。多 AP 协同波束赋形和探测间隔内的 CSI 预测目前只有仿真结果。未发现在现网中运行的学习型反馈。",
+      "metrics": [
+        {
+          "id": "feedback_cut_pct",
+          "label_en": "Reduction in feedback or sounding overhead",
+          "label_zh": "反馈或探测开销减少比例",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "goodput_gain_pct",
+          "label_en": "Throughput gain over the stated reference",
+          "label_zh": "相对所述参照的吞吐增益",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "report_delay_ms",
+          "label_en": "Delay to produce the beamforming report",
+          "label_zh": "生成波束赋形报告的时延",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "feedback_cut_pct",
+          "value": 81,
+          "value_text": "up to 81%",
+          "conditions_en": "SplitBeam: split neural network; CSI collected with off-the-shelf Wi-Fi devices in two environments and evaluated offline; bit error rate within about 0.001 of existing approaches",
+          "conditions_zh": "SplitBeam：切分神经网络；用商用 Wi-Fi 设备在两个环境中采集 CSI，离线评估；误码率与现有方法相差约 0.001 以内",
+          "evidence": "emulated",
+          "who": "SplitBeam (Bahadori et al.)",
+          "date": "2023-10-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2310.08656"
+        },
+        {
+          "metric": "feedback_cut_pct",
+          "value": 80.77,
+          "value_text": "80.77% (120 against 624 feedback bits)",
+          "conditions_en": "EFNet autoencoder evaluated offline on CSI captured with openwifi in an office; 20 MHz at 2.4 GHz, 52 subcarriers, two transmit and one receive antenna; compared with 802.11ac Type 0 feedback without subcarrier grouping",
+          "conditions_zh": "EFNet 自编码器，在办公室内用 openwifi 采集的 CSI 上离线评估；2.4 GHz 20 MHz，52 个子载波，2 发 1 收；对照为 802.11ac Type 0 反馈、不做子载波分组的配置",
+          "evidence": "emulated",
+          "who": "EFNet (Qi et al.)",
+          "date": "2024-07-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.05905"
+        },
+        {
+          "metric": "goodput_gain_pct",
+          "value": 30.72,
+          "value_text": "30.72% higher net throughput (9.49 against 7.26 Mb/s), calculated from the signal error of a simulated transmission over the captured CSI",
+          "conditions_en": "Same EFNet data and reference; no over-the-air transmission with the learned feedback",
+          "conditions_zh": "同一 EFNet 数据和参照；未用学习型反馈做空口传输",
+          "evidence": "emulated",
+          "who": "EFNet (Qi et al.)",
+          "date": "2024-07-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.05905"
+        },
+        {
+          "metric": "report_delay_ms",
+          "value": 10,
+          "value_text": "less than 10 ms (upper bound listed)",
+          "conditions_en": "SplitBeam networks on an FPGA, most complex multi-user configuration; end-to-end delay is an estimate",
+          "conditions_zh": "SplitBeam 网络运行在 FPGA 上，最复杂的多用户配置；端到端时延为估算",
+          "evidence": "emulated",
+          "who": "SplitBeam (Bahadori et al.)",
+          "date": "2023-10-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2310.08656"
+        },
+        {
+          "metric": "feedback_cut_pct",
+          "value": 50,
+          "value_text": "more than 50% lower sounding overhead (lower bound listed)",
+          "conditions_en": "Autoencoder for coordinated beamforming between APs, ray-traced channels; compression ratio of 1/4 gave the lowest data latency",
+          "conditions_zh": "用于 AP 间协同波束赋形的自编码器，射线追踪信道；压缩比 1/4 时数据时延最低",
+          "evidence": "simulated",
+          "who": "Aboushehada et al.",
+          "date": "2026-04-15",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.13500"
+        },
+        {
+          "metric": "goodput_gain_pct",
+          "value": 112.7,
+          "value_text": "112.7% (123.64 against 58.12 Mb/s); 67.3% and 119.1% on two other paths",
+          "conditions_en": "Transformer predicts CSI between soundings; circular path, one AP and one moving station in a simulated 10 m x 10 m room, 8 x 2 antennas, 20 MHz; compared with using outdated CSI",
+          "conditions_zh": "Transformer 预测两次探测之间的 CSI；圆形轨迹，仿真的 10 m x 10 m 房间内 1 台 AP、1 个移动终端，8 x 2 天线，20 MHz；对照为使用过期 CSI",
+          "evidence": "simulated",
+          "who": "Zhang et al.",
+          "date": "2026-11-04",
+          "entry": "2026-11-06_arxiv-ray-tracing-dynamic-channel-sounding-autoregressive-wifi-csi-prediction",
+          "url": "https://arxiv.org/abs/2611.05970"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Autoencoder feedback",
+          "name_zh": "自编码器反馈",
+          "idea_en": "The station compresses its CSI with a neural encoder and the AP decodes it.",
+          "idea_zh": "终端用神经网络编码器压缩 CSI，AP 解码。",
+          "strength_en": "Large reduction in report size; tested on CSI from real devices.",
+          "strength_zh": "上报量大幅减少；在真实设备采集的 CSI 上测试过。",
+          "limit_en": "Both ends need matching models, so model exchange and vendor interworking add cost.",
+          "limit_zh": "两端需要匹配的模型，模型交换和厂商互通会增加成本。",
+          "refs": [
+            {
+              "label": "EFNet, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2407.05905"
+            },
+            {
+              "label": "Overview by He, 2025",
+              "entry": "2026-05-01_arxiv-aiml-csi-feedback-compression",
+              "url": "https://arxiv.org/abs/2503.00412"
+            },
+            {
+              "label": "Coordinated beamforming, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2604.13500"
+            }
+          ]
+        },
+        {
+          "name_en": "Split network that outputs the beamforming matrix",
+          "name_zh": "直接输出波束赋形矩阵的切分网络",
+          "idea_en": "The first layers run on the station and the rest on the AP; the station skips the usual matrix decomposition.",
+          "idea_zh": "前几层在终端运行，其余在 AP 运行；终端省去常规矩阵分解。",
+          "strength_en": "Also cuts station computation, by up to 84% according to the authors.",
+          "strength_zh": "同时降低终端计算量，作者称最多降低 84%。",
+          "limit_en": "Trained for given antenna and bandwidth settings.",
+          "limit_zh": "针对特定天线和带宽配置训练。",
+          "refs": [
+            {
+              "label": "SplitBeam, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2310.08656"
+            }
+          ]
+        },
+        {
+          "name_en": "Clustering",
+          "name_zh": "聚类",
+          "idea_en": "Replace each CSI vector with the index of a learned codeword (K-means).",
+          "idea_zh": "用学习得到的码字索引代替 CSI 向量（K-means）。",
+          "strength_en": "Low complexity compared with an autoencoder.",
+          "strength_zh": "复杂度低于自编码器。",
+          "limit_en": "Less accurate than an autoencoder in the overview read here.",
+          "limit_zh": "在所读综述中，精度低于自编码器。",
+          "refs": [
+            {
+              "label": "Overview by He, 2025",
+              "entry": "2026-05-01_arxiv-aiml-csi-feedback-compression",
+              "url": "https://arxiv.org/abs/2503.00412"
+            }
+          ]
+        },
+        {
+          "name_en": "Use time correlation",
+          "name_zh": "利用时间相关性",
+          "idea_en": "Send only the change since the last report, or predict the channel and sound less often.",
+          "idea_zh": "只发送与上次报告的差值，或预测信道并减少探测次数。",
+          "strength_en": "Saves airtime when the channel changes slowly.",
+          "strength_zh": "信道变化慢时节省空口时间。",
+          "limit_en": "Prediction error grows with time; in one study predicted CSI was at times worse than outdated CSI.",
+          "limit_zh": "预测误差随时间增大；一项研究中，预测 CSI 有时比过期 CSI 更差。",
+          "refs": [
+            {
+              "label": "Temporal correlation, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2505.23198"
+            },
+            {
+              "label": "Ray-traced prediction, 2026",
+              "entry": "2026-11-06_arxiv-ray-tracing-dynamic-channel-sounding-autoregressive-wifi-csi-prediction",
+              "url": "https://arxiv.org/abs/2611.05970"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-10",
+          "event_en": "SplitBeam reports split-network feedback on CSI from off-the-shelf devices.",
+          "event_zh": "SplitBeam 在商用设备采集的 CSI 上报告切分网络反馈结果。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2310.08656"
+        },
+        {
+          "date": "2024-07",
+          "event_en": "EFNet reports an office experiment with standard Wi-Fi equipment.",
+          "event_zh": "EFNet 报告使用标准 Wi-Fi 设备的办公室实验。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.05905"
+        },
+        {
+          "date": "2025-03",
+          "event_en": "An overview compares K-means and autoencoder compression for Wi-Fi.",
+          "event_zh": "一篇综述比较用于 Wi-Fi 的 K-means 与自编码器压缩。",
+          "entry": "2026-05-01_arxiv-aiml-csi-feedback-compression",
+          "url": "https://arxiv.org/abs/2503.00412"
+        },
+        {
+          "date": "2025-05",
+          "event_en": "A feedback scheme adds temporal correlation and trainable quantisation in simulation.",
+          "event_zh": "一种反馈方案在仿真中加入时间相关性和可训练量化。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.23198"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "Autoencoder feedback is evaluated for beamforming coordinated between APs.",
+          "event_zh": "自编码器反馈被用于评估 AP 间协同波束赋形。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.13500"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "CSI prediction and sounding interval are optimised together in simulation.",
+          "event_zh": "CSI 预测与探测间隔在仿真中联合优化。",
+          "entry": "2026-11-06_arxiv-ray-tracing-dynamic-channel-sounding-autoregressive-wifi-csi-prediction",
+          "url": "https://arxiv.org/abs/2611.05970"
+        }
+      ],
+      "shipping_en": "No shipping Wi-Fi product with learned CSI compression was found.",
+      "shipping_zh": "未发现采用学习型 CSI 压缩的已出货 Wi-Fi 产品。",
+      "shipping_refs": [],
+      "open_problems": [
+        {
+          "en": "No over-the-air result shows an AP and a station from different vendors using a shared learned compressor.",
+          "zh": "没有空口结果显示不同厂商的 AP 与终端共用同一学习型压缩器。"
+        },
+        {
+          "en": "The hardware-based result with full link details (EFNet) uses 20 MHz and two transmit antennas; no measured result was found for 160 or 320 MHz.",
+          "zh": "链路条件交代完整的硬件结果（EFNet）只有 20 MHz、两根发射天线；未找到 160 或 320 MHz 的实测结果。"
+        },
+        {
+          "en": "CSI prediction has been shown in one simulated room with one station, not with several moving users.",
+          "zh": "CSI 预测只在一个仿真房间、一个终端上展示过，没有多个移动用户的结果。"
+        }
+      ]
+    },
+    {
+      "id": "learned-phy",
+      "question_en": "Can neural networks run inside a Wi-Fi radio in real time, and what do they gain?",
+      "question_zh": "神经网络能否在 Wi-Fi 射频与基带中实时运行，收益有多大？",
+      "summary_en": "Small networks now fit the timing of a Wi-Fi radio on programmable hardware. A mostly 1-bit channel estimator returns a result in 7.09 microseconds in hardware simulation, with its board output matching that simulation, and a 207-parameter predistorter corrects a 320 MHz Wi-Fi 7 signal at 1.28 billion samples per second. Gains depend on the setting: an online-learning receiver improved signal-to-noise ratio (SNR) by 6.33 dB with 64-QAM but by little with simple modulations, over a cable with an emulated channel. A modular neural receiver cut bit errors by 61% in simulation and 10% over the air.",
+      "summary_zh": "小型网络已能在可编程硬件上满足 Wi-Fi 射频的时序要求。一个以 1 比特卷积为主的信道估计器在硬件仿真中 7.09 微秒给出结果，板上输出与该仿真一致；一个 207 参数的预失真器以每秒 12.8 亿采样校正 320 MHz Wi-Fi 7 信号。收益取决于条件：在线学习接收机在 64-QAM 下信噪比（SNR）改善 6.33 dB，对低阶调制改善很小，测试经由电缆和模拟信道完成。一种模块化神经接收机的误比特率在仿真中降低 61%，在空口数据上降低 10%。",
+      "metrics": [
+        {
+          "id": "snr_gain_db",
+          "label_en": "SNR gain at 10% block error rate",
+          "label_zh": "10% 误块率下的 SNR 增益",
+          "unit": "dB",
+          "better": "higher"
+        },
+        {
+          "id": "ber_cut_pct",
+          "label_en": "Reduction in bit error rate",
+          "label_zh": "误比特率降低比例",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "per_cut_pct",
+          "label_en": "Share of packet errors removed",
+          "label_zh": "消除的误包占比",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "estimate_us",
+          "label_en": "Time for one channel estimate",
+          "label_zh": "单次信道估计耗时",
+          "unit": "µs",
+          "better": "lower"
+        },
+        {
+          "id": "acpr_dbc",
+          "label_en": "Adjacent-channel leakage",
+          "label_zh": "邻道泄漏",
+          "unit": "dBc",
+          "better": "lower"
+        },
+        {
+          "id": "chip_power_mw",
+          "label_en": "Power of the predistortion core",
+          "label_zh": "预失真核功耗",
+          "unit": "mW",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "snr_gain_db",
+          "value": 6.33,
+          "value_text": "6.33 dB over a conventional LS-MMSE receiver",
+          "conditions_en": "Neural equaliser updated every symbol; 802.11g, 64-QAM, Pluto+ radio plus host computer, cable loop at 2.412 GHz with emulated fading",
+          "conditions_zh": "神经均衡器逐符号更新；802.11g，64-QAM，Pluto+ 电台加主机，2.412 GHz 电缆环回并模拟衰落",
+          "evidence": "emulated",
+          "who": "CNN-BONG receiver",
+          "date": "2026-12-16",
+          "entry": "2026-12-18_arxiv-wifi-bayesian-online-sdr-receiver",
+          "url": "https://arxiv.org/abs/2612.26500"
+        },
+        {
+          "metric": "snr_gain_db",
+          "value": 1.5,
+          "value_text": "1.50 dB over the same network updated by one gradient step",
+          "conditions_en": "Same setup, 64-QAM; the step size of the gradient baseline was not re-tuned",
+          "conditions_zh": "同一配置，64-QAM；梯度基线的步长未重新调优",
+          "evidence": "emulated",
+          "who": "CNN-BONG receiver",
+          "date": "2026-12-16",
+          "entry": "2026-12-18_arxiv-wifi-bayesian-online-sdr-receiver",
+          "url": "https://arxiv.org/abs/2612.26500"
+        },
+        {
+          "metric": "ber_cut_pct",
+          "value": 10,
+          "value_text": "10% on average",
+          "conditions_en": "Neural channel estimator, demapper and decoder in place of the usual blocks of an OFDM receiver; over-the-air data; compared with a conventional MATLAB receiver",
+          "conditions_zh": "用神经信道估计、解映射和译码替换 OFDM 接收机的常规模块；空口采集数据；对照为常规 MATLAB 接收机",
+          "evidence": "testbed",
+          "who": "Soltani et al.",
+          "date": "2022-05-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2205.06159"
+        },
+        {
+          "metric": "ber_cut_pct",
+          "value": 61,
+          "value_text": "61% on average",
+          "conditions_en": "Same receiver on simulated data",
+          "conditions_zh": "同一接收机，仿真数据",
+          "evidence": "simulated",
+          "who": "Soltani et al.",
+          "date": "2022-05-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2205.06159"
+        },
+        {
+          "metric": "per_cut_pct",
+          "value": 20.2,
+          "value_text": "removes 20.2% of the packet errors of the openwifi estimator (387 against 485 errors in 1,000 packets)",
+          "conditions_en": "RG-BRN channel estimator, 802.11n channel models, at points where the openwifi estimator loses 10 to 90% of packets",
+          "conditions_zh": "RG-BRN 信道估计器，802.11n 信道模型，取 openwifi 估计器误包率 10-90% 的工作点",
+          "evidence": "simulated",
+          "who": "RG-BRN (Zhou, Huang)",
+          "date": "2026-11-28",
+          "entry": "2026-12-02_arxiv-rg-brn-fpga-wifi-channel-estimation-reliability-gated-binary-residual-network",
+          "url": "https://arxiv.org/abs/2611.38734"
+        },
+        {
+          "metric": "estimate_us",
+          "value": 7.09,
+          "value_text": "7.09 µs (1,417 cycles at 200 MHz) in register-level hardware simulation",
+          "conditions_en": "RG-BRN engine for a ZCU102 FPGA board; board read-back of replayed signals matched the hardware simulation",
+          "conditions_zh": "面向 ZCU102 FPGA 板的 RG-BRN 引擎；回放信号的板上读回结果与硬件仿真一致",
+          "evidence": "simulated",
+          "who": "RG-BRN (Zhou, Huang)",
+          "date": "2026-11-28",
+          "entry": "2026-12-02_arxiv-rg-brn-fpga-wifi-channel-estimation-reliability-gated-binary-residual-network",
+          "url": "https://arxiv.org/abs/2611.38734"
+        },
+        {
+          "metric": "acpr_dbc",
+          "value": -45.82,
+          "value_text": "-45.82 dBc",
+          "conditions_en": "StreamingDPD on a four-lane FPGA with the amplifier in the loop, 320 MHz Wi-Fi 7 waveform with 4096-QAM, 6.11 GHz front-end module, 1.28 GSa/s",
+          "conditions_zh": "StreamingDPD，四通道 FPGA 加功放在环，320 MHz Wi-Fi 7 波形，4096-QAM，6.11 GHz 前端模块，1.28 GSa/s",
+          "evidence": "testbed",
+          "who": "StreamingDPD (Wu et al.)",
+          "date": "2026-11-17",
+          "entry": "2026-11-19_arxiv-streamingdpd-320mhz-wifi7-gsa-neural-dpd-accelerator",
+          "url": "https://arxiv.org/abs/2611.23101"
+        },
+        {
+          "metric": "chip_power_mw",
+          "value": 142.21,
+          "value_text": "142.21 mW (post-layout estimate)",
+          "conditions_en": "StreamingDPD, one lane in 12 nm, not fabricated",
+          "conditions_zh": "StreamingDPD，12 nm 单通道，未流片",
+          "evidence": "simulated",
+          "who": "StreamingDPD (Wu et al.)",
+          "date": "2026-11-17",
+          "entry": "2026-11-19_arxiv-streamingdpd-320mhz-wifi7-gsa-neural-dpd-accelerator",
+          "url": "https://arxiv.org/abs/2611.23101"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Correct the conventional estimate",
+          "name_zh": "修正常规估计结果",
+          "idea_en": "Keep the standard estimator and add a small learned correction, weighted by how reliable the signal is.",
+          "idea_zh": "保留常规估计器，叠加一个小型学习修正项，并按信号可靠度加权。",
+          "strength_en": "Falls back to the conventional result at high SNR; compact in hardware.",
+          "strength_zh": "高 SNR 时回到常规结果；硬件规模小。",
+          "limit_en": "Shown on 802.11n channel models and replayed signals, not over the air.",
+          "limit_zh": "只在 802.11n 信道模型和回放信号上展示，没有空口结果。",
+          "refs": [
+            {
+              "label": "RG-BRN, 2026",
+              "entry": "2026-12-02_arxiv-rg-brn-fpga-wifi-channel-estimation-reliability-gated-binary-residual-network",
+              "url": "https://arxiv.org/abs/2611.38734"
+            }
+          ]
+        },
+        {
+          "name_en": "Learn while receiving",
+          "name_zh": "边接收边学习",
+          "idea_en": "Update the network from the pilot tones of each symbol with a single Bayesian step.",
+          "idea_zh": "利用每个符号的导频，以单步贝叶斯更新网络。",
+          "strength_en": "Adapts to a changing channel without separate training rounds.",
+          "strength_zh": "无需单独训练轮次即可适应信道变化。",
+          "limit_en": "Per-packet processing averaged 55 ms with 64-QAM on the host computer, about twice the conventional receiver.",
+          "limit_zh": "64-QAM 下在主机上每包处理平均 55 ms，约为常规接收机的两倍。",
+          "refs": [
+            {
+              "label": "Online receiver, 2026",
+              "entry": "2026-12-18_arxiv-wifi-bayesian-online-sdr-receiver",
+              "url": "https://arxiv.org/abs/2612.26500"
+            }
+          ]
+        },
+        {
+          "name_en": "Replace receiver blocks",
+          "name_zh": "替换接收机模块",
+          "idea_en": "Train networks to take over estimation, equalisation, demapping or decoding.",
+          "idea_zh": "训练网络接管估计、均衡、解映射或译码。",
+          "strength_en": "DeepWiPHY was trained on 14 million real 802.11ax symbols; a transformer with several APs can drop pilots in simulation.",
+          "strength_zh": "DeepWiPHY 使用 1400 万个真实 802.11ax 符号；多 AP 的 Transformer 在仿真中可省去导频。",
+          "limit_en": "Networks trained only on synthetic data did slightly worse than a conventional receiver on real 64-QAM data.",
+          "limit_zh": "只用合成数据训练的网络在真实 64-QAM 数据上略差于常规接收机。",
+          "refs": [
+            {
+              "label": "DeepWiPHY, 2020",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2010.09268"
+            },
+            {
+              "label": "Modular receiver, 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2205.06159"
+            },
+            {
+              "label": "Pilotless multi-AP receiver, 2026",
+              "entry": "2026-08-27_arxiv-pilotless-multi-ap-transformer-wifi-rx",
+              "url": "https://arxiv.org/abs/2608.24584"
+            }
+          ]
+        },
+        {
+          "name_en": "Neural predistortion in the transmitter",
+          "name_zh": "发射机神经预失真",
+          "idea_en": "A tiny network pre-corrects the signal so the power amplifier stays linear.",
+          "idea_zh": "用极小的网络预先校正信号，使功放保持线性。",
+          "strength_en": "Streams at the sampling rate of a 320 MHz channel.",
+          "strength_zh": "可按 320 MHz 信道的采样率流式处理。",
+          "limit_en": "Each network is trained for one amplifier; background adaptation is future work.",
+          "limit_zh": "每个网络针对一个功放训练；后台自适应属于后续工作。",
+          "refs": [
+            {
+              "label": "StreamingDPD, 2026",
+              "entry": "2026-11-19_arxiv-streamingdpd-320mhz-wifi7-gsa-neural-dpd-accelerator",
+              "url": "https://arxiv.org/abs/2611.23101"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-10",
+          "event_en": "DeepWiPHY trains an 802.11ax receiver on synthetic and captured signals.",
+          "event_zh": "DeepWiPHY 用合成信号和实采信号训练 802.11ax 接收机。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2010.09268"
+        },
+        {
+          "date": "2022-05",
+          "event_en": "A modular neural receiver is compressed for FPGA use and tested on over-the-air data.",
+          "event_zh": "一种模块化神经接收机为 FPGA 做压缩，并在空口数据上测试。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2205.06159"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "A transformer decodes jointly from several APs without pilots in simulation.",
+          "event_zh": "Transformer 在仿真中无需导频即可联合多台 AP 译码。",
+          "entry": "2026-08-27_arxiv-pilotless-multi-ap-transformer-wifi-rx",
+          "url": "https://arxiv.org/abs/2608.24584"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Neural predistortion reaches the rate needed for a 320 MHz Wi-Fi 7 signal on an FPGA.",
+          "event_zh": "神经预失真在 FPGA 上达到 320 MHz Wi-Fi 7 信号所需速率。",
+          "entry": "2026-11-19_arxiv-streamingdpd-320mhz-wifi7-gsa-neural-dpd-accelerator",
+          "url": "https://arxiv.org/abs/2611.23101"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "RG-BRN fits a learned channel estimate into a Wi-Fi receiver's time budget.",
+          "event_zh": "RG-BRN 让学习型信道估计满足 Wi-Fi 接收机的时间预算。",
+          "entry": "2026-12-02_arxiv-rg-brn-fpga-wifi-channel-estimation-reliability-gated-binary-residual-network",
+          "url": "https://arxiv.org/abs/2611.38734"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A receiver that learns online is demonstrated on a low-cost software radio.",
+          "event_zh": "低成本软件无线电上演示在线学习的接收机。",
+          "entry": "2026-12-18_arxiv-wifi-bayesian-online-sdr-receiver",
+          "url": "https://arxiv.org/abs/2612.26500"
+        }
+      ],
+      "shipping_en": "No shipping Wi-Fi chip whose vendor documents a neural receiver or neural predistorter was found in the sources read. RG-BRN is available on GitHub according to its paper.",
+      "shipping_zh": "在所读来源中，未发现厂商公开说明采用神经接收机或神经预失真的已出货 Wi-Fi 芯片。论文称 RG-BRN 已在 GitHub 上提供。",
+      "shipping_refs": [
+        {
+          "label": "RG-BRN, 2026",
+          "entry": "2026-12-02_arxiv-rg-brn-fpga-wifi-channel-estimation-reliability-gated-binary-residual-network",
+          "url": "https://arxiv.org/abs/2611.38734"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "None of the 2026 receiver results read here was measured over the air.",
+          "zh": "这里读到的 2026 年接收机结果均不是空口实测。"
+        },
+        {
+          "en": "No learned channel estimator or equaliser was shown in real time for Wi-Fi 6 or Wi-Fi 7 multi-antenna signals.",
+          "zh": "没有学习型信道估计或均衡在 Wi-Fi 6 或 Wi-Fi 7 多天线信号上的实时展示。"
+        },
+        {
+          "en": "No result compares the energy of a learned receiver with a conventional one on the same chip.",
+          "zh": "没有结果在同一芯片上比较学习型接收机与常规接收机的能耗。"
+        }
+      ]
+    },
+    {
+      "id": "gateway-operations",
+      "question_en": "What does AI in the access point, gateway or controller achieve for application quality, traffic forecasting and fault diagnosis?",
+      "question_zh": "AP、网关或控制器中的 AI 在应用质量、流量预测和故障诊断方面做到了什么程度？",
+      "summary_en": "Diagnosis now has a public benchmark of more than 10,000 injected faults: classic machine learning reached an F1 score of 0.81 for fault type from warning events, the strongest language model tested 0.70, and a separate paper, PropLLM, reports 91.2% fault-type accuracy with added network knowledge on about 600 cases from the benchmark, which is a different metric and sample set. For application quality, BRAVR shows on a testbed that giving a headset the access point's airtime data helps it hold its latency and reliability targets. Gateway vendors claim large latency cuts and operators show self-healing trials, but they publish no test method.",
+      "summary_zh": "故障诊断已有公开基准，含一万多个注入故障样本：基于告警事件判断故障类型，传统机器学习的 F1 为 0.81，所测最强语言模型为 0.70；另一篇论文 PropLLM 加入网络知识后，在取自该基准的约 600 个案例上报告故障类型准确率 91.2%，指标和样本集均不同。在应用质量方面，BRAVR 在测试床上证明，把 AP 的空口占用数据提供给头显有助于守住时延和可靠性目标。网关厂商宣称时延大幅下降，运营商展示自愈试验，但都没有公布测试方法。",
+      "metrics": [
+        {
+          "id": "fault_type_f1",
+          "label_en": "Fault-type F1 score",
+          "label_zh": "故障类型 F1 值",
+          "unit": "score (0-1)",
+          "better": "higher"
+        },
+        {
+          "id": "fault_type_acc_pct",
+          "label_en": "Fault-type accuracy",
+          "label_zh": "故障类型准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "forecast_error_cut_pct",
+          "label_en": "Reduction in traffic forecast error",
+          "label_zh": "流量预测误差降低比例",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "qos_gain_pct",
+          "label_en": "Gain in share of samples meeting quality targets",
+          "label_zh": "达到质量目标的样本占比增幅",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "app_class_acc_pct",
+          "label_en": "Application classification accuracy",
+          "label_zh": "应用分类准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "latency_cut_factor",
+          "label_en": "Claimed latency reduction factor",
+          "label_zh": "宣称的时延降低倍数",
+          "unit": "x",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "fault_type_f1",
+          "value": 0.81,
+          "value_text": "0.81",
+          "conditions_en": "Multilayer perceptron on warning events; campus Wi-Fi testbed with automated fault injection, 11 fault conditions",
+          "conditions_zh": "多层感知机，输入为告警事件；校园 Wi-Fi 测试床，自动注入故障，11 种故障",
+          "evidence": "testbed",
+          "who": "Wi-Fi fault benchmark (Zhang et al.)",
+          "date": "2026-11-25",
+          "entry": "2026-05-22_arxiv-wifi-fault-diagnosis-benchmark",
+          "url": "https://arxiv.org/abs/2605.22008"
+        },
+        {
+          "metric": "fault_type_f1",
+          "value": 0.7,
+          "value_text": "0.70",
+          "conditions_en": "Gemini, the strongest of four language models on the same task and data",
+          "conditions_zh": "Gemini，同一任务和数据上四个语言模型中最高",
+          "evidence": "testbed",
+          "who": "Wi-Fi fault benchmark (Zhang et al.)",
+          "date": "2026-11-25",
+          "entry": "2026-05-22_arxiv-wifi-fault-diagnosis-benchmark",
+          "url": "https://arxiv.org/abs/2605.22008"
+        },
+        {
+          "metric": "fault_type_acc_pct",
+          "value": 91.2,
+          "value_text": "91.2 ± 0.4%; root cause named correctly at first guess in 74.8%",
+          "conditions_en": "PropLLM: fine-tuned language model that traces the fault hop by hop with a knowledge graph; about 600 fault cases with 11 fault types from the Wi-Fi multimodal fault benchmark (21-node testbed), offline; mean of three runs",
+          "conditions_zh": "PropLLM：微调语言模型结合知识图谱逐跳追溯故障；取自 Wi-Fi 多模态故障基准的约 600 个故障案例、11 类故障（21 节点测试床），离线评估；三次运行的平均值",
+          "evidence": "testbed",
+          "who": "PropLLM (Wu et al.)",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.00582"
+        },
+        {
+          "metric": "fault_type_acc_pct",
+          "value": 65.3,
+          "value_text": "65.3%",
+          "conditions_en": "XGBoost on the same dataset",
+          "conditions_zh": "XGBoost，同一数据集",
+          "evidence": "testbed",
+          "who": "XGBoost, as run by the PropLLM authors",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.00582",
+          "baseline": true
+        },
+        {
+          "metric": "forecast_error_cut_pct",
+          "value": 51,
+          "value_text": "up to 51% lower error than plain federated averaging",
+          "conditions_en": "Per-AP load forecast 10 minutes to 1 hour ahead without sending raw traffic to the cloud; offline on campus data from 7,404 APs over 49 days, up to 100 APs taking part",
+          "conditions_zh": "每台 AP 提前 10 分钟至 1 小时预测负载，不把原始流量上传云端；基于 7,404 台 AP、49 天校园数据离线评估，最多 100 台 AP 参与",
+          "evidence": "simulated",
+          "who": "CFL-2S (Barbieri et al., Nokia)",
+          "date": "2026-07-29",
+          "entry": "2026-08-18_arxiv-nokia-clustered-fl-wifi-traffic-forecast",
+          "url": "https://arxiv.org/abs/2607.26682"
+        },
+        {
+          "metric": "qos_gain_pct",
+          "value": 13.2,
+          "value_text": "+13.2% against NeSt-VR (+19.7% against the version without AP data), at 7.8% lower bitrate",
+          "conditions_en": "BRAVR: two Meta Quest 2 headsets, both near one OpenWrt AP set to Wi-Fi 5 (40 MHz, 5 GHz); gain in the share of samples meeting both targets, 22 ms round trip and 99% frame delivery",
+          "conditions_zh": "BRAVR：两台 Meta Quest 2 均靠近一台设为 Wi-Fi 5（40 MHz，5 GHz）的 OpenWrt AP；增益指同时满足两项目标（往返 22 ms、帧送达率 99%）的样本占比",
+          "evidence": "testbed",
+          "who": "BRAVR (Casasnovas et al.)",
+          "date": "2026-06-23",
+          "entry": "2026-06-25_arxiv-bravr-ap-assisted-vr-bitrate-wifi",
+          "url": "https://arxiv.org/abs/2606.24389"
+        },
+        {
+          "metric": "app_class_acc_pct",
+          "value": 99.92,
+          "value_text": "99.92 ± 0.18%",
+          "conditions_en": "Seven chosen flow features, classifier trained on Ethernet only and tested on Wi-Fi 7 traffic in ns-3; eight application classes",
+          "conditions_zh": "选定 7 个流特征，分类器只用以太网数据训练，在 ns-3 的 Wi-Fi 7 流量上测试；8 类应用",
+          "evidence": "simulated",
+          "who": "Ethernet-to-Wi-Fi feature selection",
+          "date": "2026-10-27",
+          "entry": "2026-10-29_arxiv-ethernet-to-wifi-flow-feature-selection-traffic-classification",
+          "url": "https://arxiv.org/abs/2610.37007"
+        },
+        {
+          "metric": "app_class_acc_pct",
+          "value": 88.44,
+          "value_text": "88.44 ± 0.27%",
+          "conditions_en": "Same classifier with all 29 candidate features",
+          "conditions_zh": "同一分类器，使用全部 29 个候选特征",
+          "evidence": "simulated",
+          "who": "All-feature reference, by the same authors",
+          "date": "2026-10-27",
+          "entry": "2026-10-29_arxiv-ethernet-to-wifi-flow-feature-selection-traffic-classification",
+          "url": "https://arxiv.org/abs/2610.37007",
+          "baseline": true
+        },
+        {
+          "metric": "latency_cut_factor",
+          "value": 10,
+          "value_text": "up to 10x lower network latency",
+          "conditions_en": "AI queue management in gateways built on the MediaTek T930, NVIDIA GeForce NOW cloud gaming; test conditions not given",
+          "conditions_zh": "基于 MediaTek T930 的网关中的 AI 队列管理，NVIDIA GeForce NOW 云游戏；未给出测试条件",
+          "evidence": "vendor-claim",
+          "who": "MediaTek",
+          "date": "2026-06-03",
+          "entry": "2026-07-11_mediatek-ai-aqm-cpe-latency",
+          "url": "https://www.mediatek.com/press-room/mediatek-ai-powered-aqm-unveiled-for-cpe-boosting-cloud-gaming-experiences-to-improve-network-latency-for-nvidia-geforce-now"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "AI queue management at the gateway",
+          "name_zh": "网关侧 AI 队列管理",
+          "idea_en": "Classify flows from their metadata and adjust queues and scheduling before delay builds up.",
+          "idea_zh": "根据流的元数据分类，在时延累积前调整队列和调度。",
+          "strength_en": "No change to applications or the operator core; can arrive as firmware.",
+          "strength_zh": "不需改动应用或运营商核心网；可通过固件提供。",
+          "limit_en": "Results are vendor statements; classifiers trained on wired traffic can lose accuracy on Wi-Fi.",
+          "limit_zh": "结果为厂商说法；用有线流量训练的分类器在 Wi-Fi 上可能掉精度。",
+          "refs": [
+            {
+              "label": "MediaTek, 2026",
+              "entry": "2026-07-11_mediatek-ai-aqm-cpe-latency",
+              "url": "https://www.mediatek.com/press-room/mediatek-ai-powered-aqm-unveiled-for-cpe-boosting-cloud-gaming-experiences-to-improve-network-latency-for-nvidia-geforce-now"
+            },
+            {
+              "label": "Netduma, 2026",
+              "entry": "2026-10-27_netduma-cpe-realtime-qoe-hardware-fast-path-wifi-scheduling",
+              "url": "https://wifinowglobal.com/news-blog/netduma-real-time-home-broadband-and-wi-fi-experience-optimisation-belongs-on-the-cpe-not-in-the-cloud/"
+            },
+            {
+              "label": "Flow features, 2026",
+              "entry": "2026-10-29_arxiv-ethernet-to-wifi-flow-feature-selection-traffic-classification",
+              "url": "https://arxiv.org/abs/2610.37007"
+            }
+          ]
+        },
+        {
+          "name_en": "AP informs the application",
+          "name_zh": "AP 向应用提供信息",
+          "idea_en": "The AP reports airtime use and the client's learning agent picks its bitrate.",
+          "idea_zh": "AP 上报空口占用，终端的学习智能体据此选择码率。",
+          "strength_en": "Avoids one user holding the channel; learned directly on the real network.",
+          "strength_zh": "避免单个用户占满信道；直接在真实网络上学习。",
+          "limit_en": "Switches bitrate more often than the heuristic; tested with at most two headsets.",
+          "limit_zh": "码率切换比启发式算法频繁；最多测试两台头显。",
+          "refs": [
+            {
+              "label": "BRAVR, 2026",
+              "entry": "2026-06-25_arxiv-bravr-ap-assisted-vr-bitrate-wifi",
+              "url": "https://arxiv.org/abs/2606.24389"
+            }
+          ]
+        },
+        {
+          "name_en": "Federated forecasting",
+          "name_zh": "联邦预测",
+          "idea_en": "APs train locally and similar APs share a model through the controller.",
+          "idea_zh": "AP 本地训练，相似的 AP 通过控制器共享模型。",
+          "strength_en": "Raw traffic stays on the AP; less communication than other clustered schemes.",
+          "strength_zh": "原始流量留在 AP；通信量少于其他聚类方案。",
+          "limit_en": "The authors find plain federated learning more efficient at longer horizons and larger networks.",
+          "limit_zh": "作者发现预测更远或网络更大时，普通联邦学习效率更高。",
+          "refs": [
+            {
+              "label": "CFL-2S, 2026",
+              "entry": "2026-08-18_arxiv-nokia-clustered-fl-wifi-traffic-forecast",
+              "url": "https://arxiv.org/abs/2607.26682"
+            }
+          ]
+        },
+        {
+          "name_en": "Fault diagnosis by classifiers or language models",
+          "name_zh": "用分类器或语言模型诊断故障",
+          "idea_en": "Map metrics, traffic traces and warnings to a fault type and location.",
+          "idea_zh": "把指标、流量踪迹和告警映射为故障类型和位置。",
+          "strength_en": "Language models explain their reasoning; added network knowledge raised accuracy in PropLLM.",
+          "strength_zh": "语言模型能给出推理说明；PropLLM 中加入网络知识提高了准确率。",
+          "limit_en": "General language models handle fine numerical changes poorly.",
+          "limit_zh": "通用语言模型难以把握细微的数值变化。",
+          "refs": [
+            {
+              "label": "Fault benchmark, 2026",
+              "entry": "2026-05-22_arxiv-wifi-fault-diagnosis-benchmark",
+              "url": "https://arxiv.org/abs/2605.22008"
+            },
+            {
+              "label": "PropLLM, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2606.00582"
+            }
+          ]
+        },
+        {
+          "name_en": "Self-healing router",
+          "name_zh": "自愈路由器",
+          "idea_en": "A model on the router watches link quality and changes settings before a failure.",
+          "idea_zh": "路由器上的模型监测链路质量，在故障前调整配置。",
+          "strength_en": "Works without a cloud connection.",
+          "strength_zh": "不依赖云端。",
+          "limit_en": "The trials publish no detection rate or false-alarm rate.",
+          "limit_zh": "试验没有公布检出率或误报率。",
+          "refs": [
+            {
+              "label": "LG Uplus and Broadcom, 2026",
+              "entry": "2026-09-11_lg-uplus-broadcom-wifi8-ai-self-healing-trial",
+              "url": "https://www.telecompaper.com/news/lg-uplus-tests-ai-self-healing-network-with-broadcom-wi-fi-8-router--1579455"
+            },
+            {
+              "label": "Gateway hardware guide, 2026",
+              "entry": "2026-12-14_wifinow-intelligent-residential-gateway-part2-npu-heterogeneous-compute",
+              "url": "https://wifinowglobal.com/resources/the-intelligent-residential-gateway-part-two-gateway-silicon-npus-and-heterogeneous-computing/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-01",
+          "event_en": "ASUS announces a router with a neural processing unit and adaptive traffic priorities.",
+          "event_zh": "ASUS 发布带神经处理单元和自适应流量优先级的路由器。",
+          "entry": null,
+          "url": "https://rog.asus.com/articles/networking/meet-the-first-ai-gaming-router-the-rog-rapture-gt-be19000ai/"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "A public Wi-Fi fault dataset and benchmark appears.",
+          "event_zh": "公开的 Wi-Fi 故障数据集与基准发布。",
+          "entry": "2026-05-22_arxiv-wifi-fault-diagnosis-benchmark",
+          "url": "https://arxiv.org/abs/2605.22008"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "MediaTek announces AI queue management for home gateways.",
+          "event_zh": "MediaTek 发布面向家庭网关的 AI 队列管理。",
+          "entry": "2026-07-11_mediatek-ai-aqm-cpe-latency",
+          "url": "https://www.mediatek.com/press-room/mediatek-ai-powered-aqm-unveiled-for-cpe-boosting-cloud-gaming-experiences-to-improve-network-latency-for-nvidia-geforce-now"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "BRAVR trains VR bitrate control online with AP data.",
+          "event_zh": "BRAVR 利用 AP 数据在线训练 VR 码率控制。",
+          "entry": "2026-06-25_arxiv-bravr-ap-assisted-vr-bitrate-wifi",
+          "url": "https://arxiv.org/abs/2606.24389"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "LG Uplus and Broadcom announce a self-healing trial on a Wi-Fi 8 router.",
+          "event_zh": "LG Uplus 与 Broadcom 宣布在 Wi-Fi 8 路由器上完成自愈试验。",
+          "entry": "2026-09-11_lg-uplus-broadcom-wifi8-ai-self-healing-trial",
+          "url": "https://www.telecompaper.com/news/lg-uplus-tests-ai-self-healing-network-with-broadcom-wi-fi-8-router--1579455"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "MediaTek says on-chip AI can halve gateway Wi-Fi power at light load.",
+          "event_zh": "MediaTek 称片上 AI 可在轻载时把网关 Wi-Fi 功耗减半。",
+          "entry": "2026-10-14_mediatek-on-chip-ai-gateway-wifi-power-networkx",
+          "url": "https://wifinowglobal.com/news-blog/mediatek-at-networkx-on-chip-ai-can-reduce-home-gateway-wi-fi-energy-consumption-by-50-without-impacting-connectivity-performance/"
+        }
+      ],
+      "shipping_en": "MediaTek offers AI queue management as firmware for T930 gateways. Netduma says its on-gateway optimisation, which includes traffic classification, is in over 10 million homes. ASUS announced the ROG Rapture GT-BE19000AI router with a neural processing unit; a Japanese report of April 2026 gave no price or sale date for Japan. LG Uplus has shown self-healing as a trial. All figures are company statements.",
+      "shipping_zh": "MediaTek 以固件形式为 T930 网关提供 AI 队列管理。Netduma 称其网关侧优化（含流量分类）已进入一千多万户家庭。ASUS 发布了带神经处理单元的 ROG Rapture GT-BE19000AI 路由器；2026 年 4 月的日本报道未给出日本市场的价格和发售日期。LG Uplus 的自愈功能仍处于试验阶段。以上数字均为公司说法。",
+      "shipping_refs": [
+        {
+          "label": "MediaTek, June 2026",
+          "entry": "2026-07-11_mediatek-ai-aqm-cpe-latency",
+          "url": "https://www.mediatek.com/press-room/mediatek-ai-powered-aqm-unveiled-for-cpe-boosting-cloud-gaming-experiences-to-improve-network-latency-for-nvidia-geforce-now"
+        },
+        {
+          "label": "Netduma, October 2026",
+          "entry": "2026-10-27_netduma-cpe-realtime-qoe-hardware-fast-path-wifi-scheduling",
+          "url": "https://wifinowglobal.com/news-blog/netduma-real-time-home-broadband-and-wi-fi-experience-optimisation-belongs-on-the-cpe-not-in-the-cloud/"
+        },
+        {
+          "label": "ASUS, January 2025",
+          "entry": null,
+          "url": "https://rog.asus.com/articles/networking/meet-the-first-ai-gaming-router-the-rog-rapture-gt-be19000ai/"
+        },
+        {
+          "label": "ITmedia, April 2026",
+          "entry": null,
+          "url": "https://www.itmedia.co.jp/mobile/articles/2604/22/news135.html"
+        },
+        {
+          "label": "LG Uplus at Network X, October 2026",
+          "entry": "2026-10-21_lg-uplus-network-x-2026-wifi7-ai-quality-wifi8-edge-ai-poc",
+          "url": "https://wballiance.com/lg-uplus-unveils-ai-powered-wi-fi-technology-at-network-x-2026/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent latency test of AI queue management against ordinary queue management on the same gateway was found.",
+          "zh": "未找到在同一网关上对比 AI 队列管理与普通队列管理的独立时延测试。"
+        },
+        {
+          "en": "The diagnosis results use injected faults on one campus testbed; accuracy on naturally occurring home faults is not shown.",
+          "zh": "诊断结果使用单个校园测试床上的注入故障；没有给出家庭中自然故障的准确率。"
+        },
+        {
+          "en": "No self-healing trial reports how often the automatic change made service worse.",
+          "zh": "没有自愈试验报告自动调整使业务变差的频率。"
+        },
+        {
+          "en": "The Ethernet-trained classifier has not been tested on real Wi-Fi captures.",
+          "zh": "用以太网数据训练的分类器尚未在真实 Wi-Fi 抓包上测试。"
+        }
+      ]
+    }
+  ]
+}

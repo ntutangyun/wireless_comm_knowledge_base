@@ -9,7 +9,7 @@ title_zh: "TP-Link 在 IFA 2026 发布首个 Wi-Fi 8 产品线：Archer 8 Ultra 
 url: "https://www.tp-link.com/us/press/news/22486/"
 source_quality: full
 topics: [802.11bn, Wi-Fi-8, UHR, products, TP-Link, ELR, DRU, NPCA]
-topic_primary: wifi7-deployment
+topic_primary: wifi8-uhr
 topics_secondary: [wifi8-uhr]
 novelty_score: 1
 ---

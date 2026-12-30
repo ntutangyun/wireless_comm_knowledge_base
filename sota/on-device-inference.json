@@ -1,0 +1,1416 @@
+{
+  "schema_version": 1,
+  "topic": "on-device-inference",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "The knowledge base has only two primary entries here, so the page is built mainly from a seed survey. Read: 2 primary entries and 8 of 13 secondary ones, plus about 20 outside sources (arXiv papers, one OSDI paper, project benchmark pages, vendor documentation and two blogs). Blind spots: phone results are mostly on Qualcomm chips; several figures come from a system's own authors; Windows laptops and discrete-GPU PCs are barely covered; Chinese-language sources and paywalled papers were not searched; memory-mapped 70B models on home devices are covered under distributed inference.",
+  "coverage_zh": "知识库在本主题下只有 2 条主要条目，因此本页主要基于外部调研。已读：2 条主要条目、13 条次要条目中的 8 条，以及约 20 个外部来源（arXiv 论文、一篇 OSDI 论文、项目基准页面、厂商文档和两篇博客）。盲区：手机结果多为高通芯片；部分数据来自系统作者自测；Windows 笔记本与独立显卡 PC 几乎未覆盖；未检索中文来源与付费论文；家用设备上以内存映射运行 70B 模型的内容见“多设备分布式推理”主题。",
+  "threads": [
+    {
+      "id": "phone-speed-by-processor",
+      "question_en": "How fast can one phone read a prompt and generate text, and on which processor: CPU, GPU or neural processing unit (NPU)?",
+      "question_zh": "单部手机读取提示和生成文本能有多快，分别用 CPU、GPU 还是神经网络处理器（NPU）？",
+      "summary_en": "Prompt reading and generation favour different processors. In one study of four Snapdragon phones, an NPU read prompts at over 1,400 tokens/s for a 1.5B model on a OnePlus 15, while the CPU generated faster than the NPU at the same precision (55.7 against 23.0 tokens/s). The 7B-8B results listed here are about 14 to 17 tokens/s. The software matters as much as the chip: on the same phone and NPU, prompt speed differed by more than ten times between two frameworks.",
+      "summary_zh": "提示读取与文本生成适合不同的处理器。一项覆盖四部骁龙手机的研究中，OnePlus 15 的 NPU 读取 1.5B 模型提示超过 1,400 token/s，而在相同精度下 CPU 生成比 NPU 更快（55.7 对 23.0 token/s）。此处所列 7B-8B 模型的结果约为 14 到 17 token/s。软件与芯片同样重要：同一手机、同一 NPU，两个框架的提示读取速度相差十倍以上。",
+      "metrics": [
+        {
+          "id": "prompt_speed",
+          "label_en": "Prompt processing speed",
+          "label_zh": "提示处理速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        {
+          "id": "gen_speed",
+          "label_en": "Generation speed, one request",
+          "label_zh": "单请求生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "prompt_speed",
+          "value": 1463.7,
+          "value_text": "1463.7 tokens/s",
+          "conditions_en": "Qwen2.5-1.5B, 4-bit weights; OnePlus 15 (Snapdragon SM8850, 16 GB); NPU with GENIE; 256-token prompt; no thermal throttling",
+          "conditions_zh": "Qwen2.5-1.5B，4 比特权重；OnePlus 15（骁龙 SM8850，16 GB）；NPU，GENIE 框架；256 token 提示；未发生热降频",
+          "evidence": "testbed",
+          "who": "Is Your NPU Ready for LLMs? authors (Cai et al.)",
+          "date": "2026-07-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        },
+        {
+          "metric": "prompt_speed",
+          "value": 115.1,
+          "value_text": "115.1 tokens/s",
+          "conditions_en": "Comparison: same phone, model and NPU, with llama.cpp instead of GENIE",
+          "conditions_zh": "对照：同一手机、模型与 NPU，框架改为 llama.cpp",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Is Your NPU Ready for LLMs? authors (Cai et al.)",
+          "date": "2026-07-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        },
+        {
+          "metric": "prompt_speed",
+          "value": 1411.1,
+          "value_text": "1411.1 tokens/s",
+          "conditions_en": "Qwen2.5-7B, 4-bit weights and 16-bit integer activations; OnePlus 15; NPU with GENIE; 256-token prompt",
+          "conditions_zh": "Qwen2.5-7B，4 比特权重、16 位整数激活；OnePlus 15；NPU，GENIE；256 token 提示",
+          "evidence": "testbed",
+          "who": "Is Your NPU Ready for LLMs? authors (Cai et al.)",
+          "date": "2026-07-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        },
+        {
+          "metric": "prompt_speed",
+          "value": 3808,
+          "value_text": "3808 tokens/s",
+          "conditions_en": "Gemma 4 E2B (2.58 GB); Galaxy S26 Ultra; GPU with LiteRT-LM; vendor table, test method not given on the page",
+          "conditions_zh": "Gemma 4 E2B（2.58 GB）；Galaxy S26 Ultra；GPU，LiteRT-LM；厂商表格，页面未说明测试方法",
+          "evidence": "vendor-claim",
+          "who": "Google (LiteRT-LM)",
+          "date": "2026-11-24",
+          "entry": null,
+          "url": "https://developers.google.com/edge/litert-lm/models/gemma-4"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 55.7,
+          "value_text": "55.7 tokens/s",
+          "conditions_en": "Qwen2.5-1.5B, 4-bit; OnePlus 15; CPU with llama.cpp; 256 tokens",
+          "conditions_zh": "Qwen2.5-1.5B，4 比特；OnePlus 15；CPU，llama.cpp；256 token",
+          "evidence": "testbed",
+          "who": "Is Your NPU Ready for LLMs? authors (Cai et al.)",
+          "date": "2026-07-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 23.0,
+          "value_text": "23.0 tokens/s",
+          "conditions_en": "Comparison: same phone and model on the NPU with GENIE",
+          "conditions_zh": "对照：同一手机与模型，改用 NPU，GENIE",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Is Your NPU Ready for LLMs? authors (Cai et al.)",
+          "date": "2026-07-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 14.3,
+          "value_text": "14.3 tokens/s",
+          "conditions_en": "Qwen2.5-7B, 4-bit; OnePlus 15; CPU with llama.cpp",
+          "conditions_zh": "Qwen2.5-7B，4 比特；OnePlus 15；CPU，llama.cpp",
+          "evidence": "testbed",
+          "who": "Is Your NPU Ready for LLMs? authors (Cai et al.)",
+          "date": "2026-07-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 16.8,
+          "value_text": "16.8 tokens/s",
+          "conditions_en": "Qwen2.5-7B, 4-bit weights and 16-bit integer activations; OnePlus 15; NPU with GENIE",
+          "conditions_zh": "Qwen2.5-7B，4 比特权重、16 位整数激活；OnePlus 15；NPU，GENIE",
+          "evidence": "testbed",
+          "who": "Is Your NPU Ready for LLMs? authors (Cai et al.)",
+          "date": "2026-07-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 14.01,
+          "value_text": "14.01 tokens/s",
+          "conditions_en": "Llama 8B; GPU and NPU working together (HeteroInfer); Snapdragon 8 Gen 3, the paper's default test platform; reported as the highest generation speed reached",
+          "conditions_zh": "Llama 8B；GPU 与 NPU 协同（HeteroInfer）；骁龙 8 Gen 3（论文的默认测试平台）；为文中报告的生成速度上限",
+          "evidence": "testbed",
+          "who": "HeteroInfer authors (Feng et al.)",
+          "date": "2025-01-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.14794"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 55.4,
+          "value_text": "55.4 tokens/s",
+          "conditions_en": "Gemma 4 E2B, about 4-bit; iPhone 17 Pro; GPU with LiteRT-LM; short chat, median of 3 cold runs, read from the runtime's own counter",
+          "conditions_zh": "Gemma 4 E2B，约 4 比特；iPhone 17 Pro；GPU，LiteRT-LM；短对话，3 次冷启动中位数，取自运行时自带计数器",
+          "evidence": "testbed",
+          "who": "Daisuke Majima (blog)",
+          "date": "2026-06-02",
+          "entry": null,
+          "url": "https://dev.to/john-rocky/on-device-llm-on-iphone-which-runtime-is-fastest-mlx-vs-llamacpp-vs-litert-lm-vs-coreml-1b42"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 37.8,
+          "value_text": "37.8 tokens/s",
+          "conditions_en": "Comparison: same iPhone and model with llama.cpp",
+          "conditions_zh": "对照：同一 iPhone 与模型，改用 llama.cpp",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Daisuke Majima (blog)",
+          "date": "2026-06-02",
+          "entry": null,
+          "url": "https://dev.to/john-rocky/on-device-llm-on-iphone-which-runtime-is-fastest-mlx-vs-llamacpp-vs-litert-lm-vs-coreml-1b42"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "NPU for the prompt, CPU or GPU for generation",
+          "name_zh": "提示用 NPU，生成用 CPU 或 GPU",
+          "idea_en": "Send large fixed-size prompt work to the NPU and the small token-by-token steps to the CPU or GPU.",
+          "idea_zh": "把大块、固定形状的提示计算交给 NPU，把逐 token 的小步计算交给 CPU 或 GPU。",
+          "strength_en": "Follows the phase split that the four-phone study measured across frameworks.",
+          "strength_zh": "符合四机研究在多个框架上测得的阶段差异。",
+          "limit_en": "Not universal: a study of llama.cpp on a Snapdragon 8 Gen 3 phone found the CPU up to 1.6x faster than the NPU at prompts and the NPU 1.05-1.2x faster at generation.",
+          "limit_zh": "并非普遍成立：另一项在骁龙 8 Gen 3 手机上对 llama.cpp 的研究发现，提示阶段 CPU 比 NPU 快至多 1.6 倍，生成阶段 NPU 快 1.05-1.2 倍。",
+          "refs": [
+            {
+              "label": "Mobile NPU study, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.05475"
+            },
+            {
+              "label": "Stage-level NPU analysis, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2605.27435"
+            }
+          ]
+        },
+        {
+          "name_en": "GPU and NPU in parallel",
+          "name_zh": "GPU 与 NPU 并行",
+          "idea_en": "Split each tensor operation between GPU and NPU and synchronise through shared memory.",
+          "idea_zh": "把每个张量运算分到 GPU 与 NPU，并经共享内存同步。",
+          "strength_en": "Uses more of the memory bandwidth; the authors report 1.34-6.02x end-to-end speedup over engines using one accelerator.",
+          "strength_zh": "更充分利用内存带宽；作者报告端到端比单加速器引擎快 1.34-6.02 倍。",
+          "limit_en": "Needs very fast synchronisation: without it, generation on Llama 8B was about four times slower.",
+          "limit_zh": "依赖极快的同步：没有快速同步时，Llama 8B 的生成速度约慢四倍。",
+          "refs": [
+            {
+              "label": "HeteroInfer, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2501.14794"
+            }
+          ]
+        },
+        {
+          "name_en": "One runtime for many phones",
+          "name_zh": "跨机型统一运行时",
+          "idea_en": "Ship one engine with CPU and GPU back ends for Android and iOS, with optional draft tokens predicted by the model itself (multi-token prediction).",
+          "idea_zh": "用一个引擎提供 Android 与 iOS 的 CPU 和 GPU 后端，并可选由模型自身预测草稿 token（多 token 预测）。",
+          "strength_en": "Similar generation speed on two flagship phones in the vendor table (52 and 56 tokens/s on GPU for Gemma 4 E2B).",
+          "strength_zh": "厂商表格中两部旗舰手机生成速度接近（Gemma 4 E2B 用 GPU 分别为 52 与 56 token/s）。",
+          "limit_en": "Vendor figures; no sustained speed or power is listed.",
+          "limit_zh": "为厂商数据；未列出持续速度或功耗。",
+          "refs": [
+            {
+              "label": "LiteRT-LM Gemma 4 page",
+              "entry": null,
+              "url": "https://developers.google.com/edge/litert-lm/models/gemma-4"
+            },
+            {
+              "label": "iPhone runtime test, 2026",
+              "entry": null,
+              "url": "https://dev.to/john-rocky/on-device-llm-on-iphone-which-runtime-is-fastest-mlx-vs-llamacpp-vs-litert-lm-vs-coreml-1b42"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-01",
+          "event_en": "HeteroLLM (later renamed HeteroInfer) describes GPU and NPU working together for LLMs on a Snapdragon 8 Gen 3 phone.",
+          "event_zh": "HeteroLLM（后更名 HeteroInfer）提出在骁龙 8 Gen 3 手机上让 GPU 与 NPU 协同运行 LLM。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.14794"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "A stage-level study reports that NPU offload in llama.cpp slows prompts and gives little gain in generation.",
+          "event_zh": "一项分阶段研究报告：在 llama.cpp 中卸载到 NPU 会拖慢提示处理，生成阶段收益很小。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2605.27435"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "A same-phone test on an iPhone 17 Pro compares four runtimes on two small models.",
+          "event_zh": "在一部 iPhone 17 Pro 上，用两个小模型对比四种运行时。",
+          "entry": null,
+          "url": "https://dev.to/john-rocky/on-device-llm-on-iphone-which-runtime-is-fastest-mlx-vs-llamacpp-vs-litert-lm-vs-coreml-1b42"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "A cross-framework study on four phones reports that NPUs lead at prompts and CPUs at generation; version 2 follows in October.",
+          "event_zh": "一项覆盖四部手机的跨框架研究报告：NPU 在提示阶段领先，CPU 在生成阶段领先；10 月发布第 2 版。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        }
+      ],
+      "shipping_en": "LiteRT-LM (v0.21.0, December 2026) runs on Android, iOS, macOS, Windows and Linux. llama.cpp, MNN, MLC-LLM and Qualcomm GENIE are the other runtimes measured in the sources. On Android, Gemini Nano is offered to apps through the AICore system service and the ML Kit GenAI interfaces.",
+      "shipping_zh": "LiteRT-LM（v0.21.0，2026 年 12 月）可在 Android、iOS、macOS、Windows 与 Linux 上运行。来源中测量的其他运行时有 llama.cpp、MNN、MLC-LLM 与高通 GENIE。在 Android 上，Gemini Nano 经系统服务 AICore 与 ML Kit GenAI 接口提供给应用。",
+      "shipping_refs": [
+        {
+          "label": "LiteRT-LM Gemma 4 page",
+          "entry": null,
+          "url": "https://developers.google.com/edge/litert-lm/models/gemma-4"
+        },
+        {
+          "label": "ML Kit GenAI overview",
+          "entry": null,
+          "url": "https://developers.google.com/ml-kit/genai"
+        },
+        {
+          "label": "Mobile NPU study, 2026",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The cross-framework NPU results cover Qualcomm chips only; no comparable measurement on Kirin, Dimensity or Exynos phones was read.",
+          "zh": "跨框架 NPU 结果只覆盖高通芯片；未读到麒麟、天玑或 Exynos 手机的同类测量。"
+        },
+        {
+          "en": "None of these speeds was measured while the phone served a request arriving over Wi-Fi; radio and inference sharing one power and heat budget is not shown.",
+          "zh": "这些速度都不是在手机处理经 Wi-Fi 到达的请求时测得；射频与推理共享功耗和散热预算的情形尚无数据。"
+        },
+        {
+          "en": "The two NPU studies disagree on which processor is faster in each phase; they use different frameworks and phones, and no source reconciles them.",
+          "zh": "两项 NPU 研究对各阶段哪种处理器更快结论不同；所用框架与手机不同，没有来源加以统一解释。"
+        }
+      ]
+    },
+    {
+      "id": "models-larger-than-memory",
+      "question_en": "How fast can a phone or laptop run a model that does not fit in its memory, by reading weights from storage?",
+      "question_zh": "手机或笔记本从存储读取权重、运行内存装不下的模型，能跑多快？",
+      "summary_en": "Mixture-of-experts (MoE) models make this usable because each token needs only a few experts. An open-source engine reports about 4 tokens/s for a 30B MoE model on a 12 GB Android phone, and 1.3 to 2.2 tokens/s for a 58 GB model, the higher figure with fewer experts per token than the model's default. On Macs with 16 to 64 GB, a 125B MoE model runs at 1.4 to about 24 tokens/s depending on memory and storage. The memory left for caching experts is a main lever in these sources, so the speed a device can offer falls when other apps take memory.",
+      "summary_zh": "混合专家（MoE）模型每个 token 只需少数专家，因此这种方式变得可用。一个开源引擎报告：12 GB 安卓手机运行 30B MoE 模型约 4 token/s；运行 58 GB 的模型为 1.3 到 2.2 token/s，其中较高值减少了每 token 激活的专家数。在 16 到 64 GB 内存的 Mac 上，125B MoE 模型为 1.4 到约 24 token/s，取决于内存与存储。在这些来源中，可用于缓存专家的内存是主要因素之一，因此其他应用占用内存时，设备能提供的速度会下降。",
+      "metrics": [
+        {
+          "id": "gen_speed_phone",
+          "label_en": "Generation speed on a phone",
+          "label_zh": "手机上的生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        {
+          "id": "gen_speed_computer",
+          "label_en": "Generation speed on a computer or edge board",
+          "label_zh": "电脑或边缘开发板上的生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "gen_speed_phone",
+          "value": 11.68,
+          "value_text": "11.68 tokens/s",
+          "conditions_en": "TurboSparse-Mixtral-47B, a specially sparsified MoE model; OnePlus 12 (24 GB); 19 GB of memory used",
+          "conditions_zh": "TurboSparse-Mixtral-47B，经专门稀疏化的 MoE 模型；OnePlus 12（24 GB）；使用 19 GB 内存",
+          "evidence": "testbed",
+          "who": "PowerInfer-2 authors",
+          "date": "2024-06-10",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.06282"
+        },
+        {
+          "metric": "gen_speed_phone",
+          "value": 2.13,
+          "value_text": "2.13 tokens/s",
+          "conditions_en": "Same phone and model with only 7 GB of memory available",
+          "conditions_zh": "同一手机与模型，仅有 7 GB 可用内存",
+          "evidence": "testbed",
+          "who": "PowerInfer-2 authors",
+          "date": "2024-06-10",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.06282"
+        },
+        {
+          "metric": "gen_speed_phone",
+          "value": 3.98,
+          "value_text": "3.98 tokens/s mean over 256 tokens (slowest single token 1.26 tokens/s)",
+          "conditions_en": "Qwen3-30B-A3B MoE, 4-bit, 18.5 GB; 12 GB Android phone, CPU; 4,000 MiB expert cache, reads overlapped with compute",
+          "conditions_zh": "Qwen3-30B-A3B MoE，4 比特，18.5 GB；12 GB 安卓手机，CPU；4,000 MiB 专家缓存，读取与计算重叠",
+          "evidence": "testbed",
+          "who": "BigMoeOnEdge project",
+          "date": "2026-07-12",
+          "entry": null,
+          "url": "https://github.com/Helldez/BigMoeOnEdge/blob/main/docs/benchmarks.md"
+        },
+        {
+          "metric": "gen_speed_phone",
+          "value": 2.0,
+          "value_text": "2.00 tokens/s mean (slowest single token 0.15 tokens/s)",
+          "conditions_en": "Comparison: same phone and model, plain memory mapping, no expert streaming",
+          "conditions_zh": "对照：同一手机与模型，仅用普通内存映射，不做专家流式读取",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "BigMoeOnEdge project",
+          "date": "2026-07-12",
+          "entry": null,
+          "url": "https://github.com/Helldez/BigMoeOnEdge/blob/main/docs/benchmarks.md"
+        },
+        {
+          "metric": "gen_speed_phone",
+          "value": 1.3,
+          "value_text": "1.300 tokens/s (2.191 with two experts per token instead of the default four)",
+          "conditions_en": "gpt-oss-120b MoE, 58.46 GB, about 5.2 times the phone's 11.3 GB of memory; same 12 GB phone; 2,000 MiB expert cache, eight read lanes",
+          "conditions_zh": "gpt-oss-120b MoE，58.46 GB，约为手机 11.3 GB 内存的 5.2 倍；同一 12 GB 手机；2,000 MiB 专家缓存，八路读取",
+          "evidence": "testbed",
+          "who": "BigMoeOnEdge project",
+          "date": "2026-07-17",
+          "entry": null,
+          "url": "https://github.com/Helldez/BigMoeOnEdge/blob/main/docs/benchmarks-gpt-oss.md"
+        },
+        {
+          "metric": "gen_speed_phone",
+          "value": 0.6,
+          "value_text": "0.6 tokens/s",
+          "conditions_en": "Qwen3.5-397B-A17B MoE on an iPhone; relayed in a blog, phone model and method not given there",
+          "conditions_zh": "Qwen3.5-397B-A17B MoE，iPhone；由博客转述，未注明机型与方法",
+          "evidence": "vendor-claim",
+          "who": "anemll, relayed by Simon Willison",
+          "date": "2026-03-24",
+          "entry": null,
+          "url": "https://simonwillison.net/2026/mar/24/streaming-experts"
+        },
+        {
+          "metric": "gen_speed_computer",
+          "value": 1.41,
+          "value_text": "1.41 tokens/s",
+          "conditions_en": "Qwen3.8-Flash-Next 125B MoE, 4-bit, 105 GB; Mac mini M2, 16 GB, base storage; community report",
+          "conditions_zh": "Qwen3.8-Flash-Next 125B MoE，4 比特，105 GB；Mac mini M2，16 GB，基础存储；社区报告",
+          "evidence": "testbed",
+          "who": "Slotstream user report",
+          "date": "2026-09-02",
+          "entry": null,
+          "url": "https://github.com/carloslfu/slotstream/blob/main/docs/HARDWARE.md"
+        },
+        {
+          "metric": "gen_speed_computer",
+          "value": 23.69,
+          "value_text": "20.91 to 23.69 tokens/s (medians over three workloads)",
+          "conditions_en": "Same 125B model; MacBook Pro M5 Pro, 48 GB, 33 GB budget; short tests, sustained speed not measured",
+          "conditions_zh": "同一 125B 模型；MacBook Pro M5 Pro，48 GB，预算 33 GB；短时测试，未测持续速度",
+          "evidence": "testbed",
+          "who": "Slotstream author",
+          "date": "2026-10-05",
+          "entry": null,
+          "url": "https://github.com/carloslfu/slotstream/blob/main/docs/HARDWARE.md"
+        },
+        {
+          "metric": "gen_speed_computer",
+          "value": 2.98,
+          "value_text": "2.98 tokens/s (15.93 on the same Mac from its internal drive)",
+          "conditions_en": "Same 125B model; MacBook Pro M4 Max, 64 GB; model on a 10 Gb/s external SSD",
+          "conditions_zh": "同一 125B 模型；MacBook Pro M4 Max，64 GB；模型放在 10 Gb/s 外接 SSD 上",
+          "evidence": "testbed",
+          "who": "Slotstream user report",
+          "date": "2026-09-19",
+          "entry": null,
+          "url": "https://github.com/carloslfu/slotstream/blob/main/docs/HARDWARE.md"
+        },
+        {
+          "metric": "gen_speed_computer",
+          "value": 5.3,
+          "value_text": "5.30 tokens/s (1.60 for the baseline)",
+          "conditions_en": "DeepSeekV2-Lite 16B MoE without lossy compression; batch of 16 requests, 10 GB memory footprint; ablation on a Jetson AGX Orin board with a 3.5 GB/s SSD",
+          "conditions_zh": "DeepSeekV2-Lite 16B MoE，无有损压缩；批大小 16，内存占用 10 GB；在配 3.5 GB/s SSD 的 Jetson AGX Orin 开发板上的消融实验",
+          "evidence": "testbed",
+          "who": "ZipMoE authors",
+          "date": "2026-05-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.21198"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Plain memory mapping",
+          "name_zh": "普通内存映射",
+          "idea_en": "Map the model file and let the operating system load and drop pages.",
+          "idea_zh": "映射模型文件，由操作系统按需载入和丢弃页面。",
+          "strength_en": "No special engine needed.",
+          "strength_zh": "无需专门引擎。",
+          "limit_en": "Long stalls: single tokens took several seconds on the phone tested, and PowerInfer-2 reports llama.cpp 21 times slower than its own engine for a 47B model.",
+          "limit_zh": "停顿长：在所测手机上个别 token 需数秒；PowerInfer-2 报告 47B 模型上 llama.cpp 比其引擎慢 21 倍。",
+          "refs": [
+            {
+              "label": "BigMoeOnEdge benchmarks",
+              "entry": null,
+              "url": "https://github.com/Helldez/BigMoeOnEdge/blob/main/docs/benchmarks.md"
+            },
+            {
+              "label": "PowerInfer-2, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2406.06282"
+            }
+          ]
+        },
+        {
+          "name_en": "Expert streaming with a cache",
+          "name_zh": "专家流式读取加缓存",
+          "idea_en": "Keep shared weights in memory, read the needed experts from storage and keep the frequently used ones.",
+          "idea_zh": "共享权重常驻内存，按需从存储读取专家并保留常用专家。",
+          "strength_en": "Exact model output; on the test phone a 4,000 MiB cache cut reads from 1,051 to 225 MiB per token.",
+          "strength_zh": "输出与原模型一致；在测试手机上，4,000 MiB 缓存把每 token 读取量从 1,051 降到 225 MiB。",
+          "limit_en": "A cache that is too large gets the app killed: in the main test run the 26B model was killed for lack of memory at 4,000 MiB, and the project calls that setting not dependable on this phone.",
+          "limit_zh": "缓存过大会导致应用被杀：主测试中 26B 模型在 4,000 MiB 缓存下因内存不足被终止，项目方称该设置在这部手机上不可靠。",
+          "refs": [
+            {
+              "label": "BigMoeOnEdge benchmarks",
+              "entry": null,
+              "url": "https://github.com/Helldez/BigMoeOnEdge/blob/main/docs/benchmarks.md"
+            },
+            {
+              "label": "Slotstream",
+              "entry": null,
+              "url": "https://github.com/carloslfu/slotstream/blob/main/docs/HARDWARE.md"
+            },
+            {
+              "label": "FlashMoE, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2601.17063"
+            }
+          ]
+        },
+        {
+          "name_en": "Exploit sparse activations",
+          "name_zh": "利用激活稀疏性",
+          "idea_en": "Load only the neurons likely to fire, and run dense groups on the NPU and sparse groups on the CPU.",
+          "idea_zh": "只加载可能激活的神经元，密集部分在 NPU 运行，稀疏部分在 CPU 运行。",
+          "strength_en": "Works for dense models too: 11.1 tokens/s for Bamboo-7B with half of its feed-forward weights in flash.",
+          "strength_zh": "对稠密模型同样有效：Bamboo-7B 一半前馈权重放在闪存时仍有 11.1 token/s。",
+          "limit_en": "Depends on models trained for sparsity; ordinary Mistral 7B reached 5.3 tokens/s in the same test.",
+          "limit_zh": "依赖为稀疏性训练的模型；同一测试中普通 Mistral 7B 为 5.3 token/s。",
+          "refs": [
+            {
+              "label": "PowerInfer-2, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2406.06282"
+            }
+          ]
+        },
+        {
+          "name_en": "Compress experts without loss",
+          "name_zh": "无损压缩专家",
+          "idea_en": "Store experts compressed and use idle CPU cores to unpack them, trading storage reads for compute.",
+          "idea_zh": "专家以压缩形式存储，用空闲 CPU 核解压，以计算换取存储读取。",
+          "strength_en": "Keeps model behaviour unchanged; the authors report up to 6.76x throughput over the systems compared.",
+          "strength_zh": "模型行为不变；作者报告吞吐最高为所比较系统的 6.76 倍。",
+          "limit_en": "Tested on Jetson boards, not on phones or laptops.",
+          "limit_zh": "仅在 Jetson 开发板上测试，未在手机或笔记本上测试。",
+          "refs": [
+            {
+              "label": "ZipMoE, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2601.21198"
+            }
+          ]
+        },
+        {
+          "name_en": "Move the growing context to storage",
+          "name_zh": "把增长的上下文放到存储",
+          "idea_en": "Keep the full key/value (KV) cache on disk and preload only the entries predicted to matter.",
+          "idea_zh": "完整的键/值（KV）缓存放在磁盘，只预载预测会用到的条目。",
+          "strength_en": "For Llama 3 8B at 32K context on a Jetson, 6.85 tokens/s from an NVMe drive with a small memory budget.",
+          "strength_zh": "Llama 3 8B、32K 上下文，在 Jetson 上以小内存预算配合 NVMe 达 6.85 token/s。",
+          "limit_en": "Approximate: average accuracy loss of up to 4.4% on one long-context test set.",
+          "limit_zh": "为近似方法：在一个长上下文测试集上平均精度损失最高 4.4%。",
+          "refs": [
+            {
+              "label": "KVSwap, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.11907"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-06",
+          "event_en": "PowerInfer-2 is posted, targeting models larger than phone memory by pipelining flash reads with NPU and CPU work.",
+          "event_zh": "PowerInfer-2 发布，通过让闪存读取与 NPU、CPU 计算流水并行，运行超出手机内存的模型。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.06282"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "KVSwap applies storage offload to the KV cache on boards with shared CPU-GPU memory.",
+          "event_zh": "KVSwap 在 CPU 与 GPU 共享内存的开发板上把 KV cache 卸载到存储。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.11907"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "FlashMoE and ZipMoE target MoE models on machines whose memory cannot hold all experts.",
+          "event_zh": "FlashMoE 与 ZipMoE 面向内存装不下全部专家的机器运行 MoE 模型。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.21198"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "A 397B MoE model is shown generating on an iPhone at 0.6 tokens/s.",
+          "event_zh": "有人展示 397B MoE 模型在 iPhone 上以 0.6 token/s 生成。",
+          "entry": null,
+          "url": "https://simonwillison.net/2026/mar/24/streaming-experts"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "BigMoeOnEdge publishes a full test matrix on a 12 GB Android phone, including a 58 GB model.",
+          "event_zh": "BigMoeOnEdge 公布 12 GB 安卓手机的完整测试矩阵，包括 58 GB 模型。",
+          "entry": null,
+          "url": "https://github.com/Helldez/BigMoeOnEdge/blob/main/docs/benchmarks.md"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Slotstream reports 20.91-23.69 tokens/s for a 125B MoE model on a 48 GB laptop.",
+          "event_zh": "Slotstream 报告 48 GB 笔记本运行 125B MoE 模型达 20.91-23.69 token/s。",
+          "entry": null,
+          "url": "https://github.com/carloslfu/slotstream/blob/main/docs/HARDWARE.md"
+        }
+      ],
+      "shipping_en": "Open-source software: BigMoeOnEdge (v0.60.0, December 2026; Android and iOS apps, desktop apps and a server with an OpenAI-style interface) and Slotstream (Apple silicon Macs, 16 GB and up, one generation at a time). Both offer a local server interface, so another program can use the device as a provider. No phone maker feature that streams a larger-than-memory model was found.",
+      "shipping_zh": "开源软件：BigMoeOnEdge（v0.60.0，2026 年 12 月；提供 Android 与 iOS 应用、桌面应用以及 OpenAI 风格接口的服务器）和 Slotstream（Apple 芯片 Mac，16 GB 起，一次只处理一个生成任务）。两者都提供本地服务接口，其他程序可把该设备当作提供方。未发现手机厂商推出流式运行超内存模型的功能。",
+      "shipping_refs": [
+        {
+          "label": "BigMoeOnEdge",
+          "entry": null,
+          "url": "https://github.com/Helldez/BigMoeOnEdge"
+        },
+        {
+          "label": "Slotstream hardware page",
+          "entry": null,
+          "url": "https://github.com/carloslfu/slotstream/blob/main/docs/HARDWARE.md"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Phone results are short runs from the projects themselves; no independent test of an hour-long session or of battery use was found.",
+          "zh": "手机结果为项目方自测的短时运行；未找到对一小时级会话或耗电的独立测试。"
+        },
+        {
+          "en": "Prompt speed is weakly covered: one 16 GB Mac needed 12.1 minutes to read 8,192 tokens, and the phone tables read here list generation only.",
+          "zh": "提示处理速度数据很少：一台 16 GB Mac 读取 8,192 token 用了 12.1 分钟，而所读手机表格只列生成速度。"
+        },
+        {
+          "en": "No source measures a streaming provider while a second app or a second client competes for memory or storage.",
+          "zh": "没有来源测量流式运行的提供方在另一应用或另一客户端争用内存或存储时的表现。"
+        }
+      ]
+    },
+    {
+      "id": "sustained-load-and-energy",
+      "question_en": "How much of its peak speed does a phone keep under continuous inference, and what does each token cost in energy?",
+      "question_zh": "手机在连续推理下能保持多少峰值速度，每个 token 耗能多少？",
+      "summary_en": "Peak figures overstate what a phone can offer for long. With a 1.5B model, an iPhone 16 Pro fell from 40.5 to about 23.7 tokens/s over 20 back-to-back runs, and a Galaxy S24 Ultra settled near 10.4 tokens/s after a 12.2 peak. Reported generation energy on phones ranges from about 0.08 to 0.43 J per token for a 1.5B model and about 0.3 to 0.9 J for a 7B model, depending on phone, processor and framework; methods also differ (on-chip counters or battery readings). The NPU is not automatically the frugal choice for generation.",
+      "summary_zh": "峰值数据高估了手机能长期提供的能力。运行 1.5B 模型时，iPhone 16 Pro 在 20 次连续运行中从 40.5 降到约 23.7 token/s；Galaxy S24 Ultra 峰值 12.2，之后稳定在约 10.4 token/s。已报告的手机生成能耗为：1.5B 模型每 token 约 0.08 到 0.43 J，7B 模型约 0.3 到 0.9 J，取决于手机、处理器与框架；测量方法也不同（片上计数器或电池读数）。生成阶段用 NPU 并不必然更省电。",
+      "metrics": [
+        {
+          "id": "gen_speed",
+          "label_en": "Generation speed over repeated runs",
+          "label_zh": "连续运行下的生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        {
+          "id": "energy_per_token",
+          "label_en": "Energy per generated token",
+          "label_zh": "每生成 token 能耗",
+          "unit": "mJ/token",
+          "better": "lower"
+        },
+        {
+          "id": "throughput_loss",
+          "label_en": "Speed lost from peak",
+          "label_zh": "相对峰值的速度损失",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "gen_speed",
+          "value": 23.67,
+          "value_text": "23.67 tokens/s in the hot state (peak 40.49)",
+          "conditions_en": "Qwen 2.5 1.5B, 4-bit; iPhone 16 Pro; 20 runs of 819 tokens with 1 s pauses; mean of runs 17-20",
+          "conditions_zh": "Qwen 2.5 1.5B，4 比特；iPhone 16 Pro；20 次运行、每次 819 token、间隔 1 s；第 17-20 次均值",
+          "evidence": "testbed",
+          "who": "LLM Inference at the Edge authors",
+          "date": "2026-06-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.23640"
+        },
+        {
+          "metric": "throughput_loss",
+          "value": 41.5,
+          "value_text": "41.5% below peak",
+          "conditions_en": "Same iPhone 16 Pro test, hot state against the peak run",
+          "conditions_zh": "同一 iPhone 16 Pro 测试，过热状态相对峰值",
+          "evidence": "testbed",
+          "who": "LLM Inference at the Edge authors",
+          "date": "2026-06-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.23640"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 10.38,
+          "value_text": "10.38 tokens/s on the plateau (peak 12.21)",
+          "conditions_en": "Qwen 2.5 1.5B, 4-bit; Galaxy S24 Ultra; GPU with MLC-LLM; 20 runs, screen off; from run 8 onward",
+          "conditions_zh": "Qwen 2.5 1.5B，4 比特；Galaxy S24 Ultra；GPU，MLC-LLM；20 次运行，熄屏；第 8 次之后",
+          "evidence": "testbed",
+          "who": "LLM Inference at the Edge authors",
+          "date": "2026-06-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.23640"
+        },
+        {
+          "metric": "throughput_loss",
+          "value": 22,
+          "value_text": "22% below peak at run 20",
+          "conditions_en": "Same Galaxy S24 Ultra test, last run against the peak run",
+          "conditions_zh": "同一 Galaxy S24 Ultra 测试，末次运行相对峰值",
+          "evidence": "testbed",
+          "who": "LLM Inference at the Edge authors",
+          "date": "2026-06-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.23640"
+        },
+        {
+          "metric": "energy_per_token",
+          "value": 146.4,
+          "value_text": "146.4 mJ per token (average 1.59 W)",
+          "conditions_en": "Same Galaxy S24 Ultra test; battery current and voltage readings, less accurate than instruments",
+          "conditions_zh": "同一 Galaxy S24 Ultra 测试；由电池电流与电压读数得出，精度低于仪器测量",
+          "evidence": "testbed",
+          "who": "LLM Inference at the Edge authors",
+          "date": "2026-06-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.23640"
+        },
+        {
+          "metric": "energy_per_token",
+          "value": 97,
+          "value_text": "9.7e4 uJ per token (97 mJ)",
+          "conditions_en": "Qwen2.5-1.5B, 4-bit; OnePlus 15; CPU with llama.cpp; whole-chip energy counters",
+          "conditions_zh": "Qwen2.5-1.5B，4 比特；OnePlus 15；CPU，llama.cpp；全芯片能量计数器",
+          "evidence": "testbed",
+          "who": "Is Your NPU Ready for LLMs? authors (Cai et al.)",
+          "date": "2026-07-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        },
+        {
+          "metric": "energy_per_token",
+          "value": 320,
+          "value_text": "3.2e5 uJ per token (320 mJ)",
+          "conditions_en": "Same phone, model and method, on the NPU with GENIE",
+          "conditions_zh": "相同手机、模型与方法，改用 NPU，GENIE",
+          "evidence": "testbed",
+          "who": "Is Your NPU Ready for LLMs? authors (Cai et al.)",
+          "date": "2026-07-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        },
+        {
+          "metric": "energy_per_token",
+          "value": 87,
+          "value_text": "8.7e4 uJ per token (87 mJ)",
+          "conditions_en": "Same phone and model, on the NPU with MLLM and 16-bit integer activations, which raised perplexity",
+          "conditions_zh": "相同手机与模型，NPU，MLLM，16 位整数激活（困惑度有所上升）",
+          "evidence": "testbed",
+          "who": "Is Your NPU Ready for LLMs? authors (Cai et al.)",
+          "date": "2026-07-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        },
+        {
+          "metric": "energy_per_token",
+          "value": 440,
+          "value_text": "4.4e5 uJ per token (440 mJ)",
+          "conditions_en": "Qwen2.5-7B, 4-bit; OnePlus 15; CPU with llama.cpp; whole-chip energy counters",
+          "conditions_zh": "Qwen2.5-7B，4 比特；OnePlus 15；CPU，llama.cpp；全芯片能量计数器",
+          "evidence": "testbed",
+          "who": "Is Your NPU Ready for LLMs? authors (Cai et al.)",
+          "date": "2026-07-06",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Plan on the plateau, not the peak",
+          "name_zh": "按稳态而非峰值规划",
+          "idea_en": "Measure repeated runs until temperature settles and advertise that speed.",
+          "idea_zh": "重复运行直到温度稳定，以该速度作为可提供能力。",
+          "strength_en": "Variation within the hot plateau was small (1.2% on the iPhone).",
+          "strength_zh": "过热稳态内波动很小（iPhone 上为 1.2%）。",
+          "limit_en": "The plateau depends on case, room temperature and screen state, which the study does not vary.",
+          "limit_zh": "稳态取决于外壳、室温与屏幕状态，该研究未改变这些条件。",
+          "refs": [
+            {
+              "label": "Sustained-load study, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2603.23640"
+            }
+          ]
+        },
+        {
+          "name_en": "Tune clocks, polling and sleep",
+          "name_zh": "调节频率、轮询与休眠",
+          "idea_en": "Lower the CPU clock and change polling and NPU sleep settings while the NPU works.",
+          "idea_zh": "NPU 工作时降低 CPU 频率，并调整轮询与 NPU 休眠设置。",
+          "strength_en": "The authors report 53.2% less generation energy for a 13.6% speed loss.",
+          "strength_zh": "作者报告生成能耗降低 53.2%，速度损失 13.6%。",
+          "limit_en": "Used rooted phones with fixed clocks; an ordinary app cannot set these.",
+          "limit_zh": "使用已 root 且固定频率的手机；普通应用无法设置。",
+          "refs": [
+            {
+              "label": "Mobile NPU study, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.05475"
+            }
+          ]
+        },
+        {
+          "name_en": "Offload more layers to the NPU",
+          "name_zh": "更多层卸载到 NPU",
+          "idea_en": "Raise the number of layers that run on the NPU.",
+          "idea_zh": "增加在 NPU 上运行的层数。",
+          "strength_en": "Frees the CPU and GPU, and can lower prompt energy: 5.6 mJ per prompt token against 15 mJ on the CPU in the four-phone study.",
+          "strength_zh": "释放 CPU 与 GPU，并可降低提示能耗：四机研究中每个提示 token 5.6 mJ，CPU 为 15 mJ。",
+          "limit_en": "Framework dependent: with llama.cpp on a Snapdragon 8 Gen 3 phone, full offload raised battery drain by 22-51%.",
+          "limit_zh": "取决于框架：在骁龙 8 Gen 3 手机上用 llama.cpp 时，全部卸载使耗电增加 22-51%。",
+          "refs": [
+            {
+              "label": "Stage-level NPU analysis, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2605.27435"
+            },
+            {
+              "label": "Mobile NPU study, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.05475"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-03",
+          "event_en": "A sustained-load study shows an iPhone 16 Pro losing over 40% of peak speed within 20 runs.",
+          "event_zh": "一项持续负载研究显示 iPhone 16 Pro 在 20 次运行内损失超过 40% 的峰值速度。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.23640"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "A battery test finds that moving a 3B model fully to the NPU raises drain by up to 51% in llama.cpp.",
+          "event_zh": "一项电池测试发现，在 llama.cpp 中把 3B 模型全部移到 NPU 使耗电最多增加 51%。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2605.27435"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "The sustained-load study is revised with a complete 20-run Galaxy S24 Ultra series, its energy per token, and updated iPhone 16 Pro figures.",
+          "event_zh": "持续负载研究修订，补充 Galaxy S24 Ultra 完整 20 次运行及每 token 能耗，并更新 iPhone 16 Pro 数据。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.23640"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "A four-phone study reads per-processor energy counters to separate CPU, GPU and NPU cost per token on phones.",
+          "event_zh": "一项四机研究读取各处理器能量计数器，区分出手机上 CPU、GPU 与 NPU 的每 token 能耗。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.05475"
+        }
+      ],
+      "shipping_en": "No runtime read here reports a sustained speed or an energy figure to other devices. Google's AICore enforces a per-app inference quota, which its documentation says protects battery life and device health.",
+      "shipping_zh": "所读运行时均未向其他设备报告持续速度或能耗数据。Google 的 AICore 对每个应用设推理配额，其文档称目的是保护电池续航与设备健康。",
+      "shipping_refs": [
+        {
+          "label": "ML Kit GenAI overview",
+          "entry": null,
+          "url": "https://developers.google.com/ml-kit/genai"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Sustained speed was measured with a 1.5B model only; no hour-long run of a 7B-class model on a phone was read.",
+          "zh": "持续速度仅用 1.5B 模型测得；未读到手机上 7B 级模型一小时级运行的数据。"
+        },
+        {
+          "en": "The abstract of the sustained-load paper says the S24 Ultra run ended at an operating-system frequency floor, while its revised results section says all 20 runs completed; the reason for the change is not explained in the parts read.",
+          "zh": "持续负载论文的摘要称 S24 Ultra 因系统频率下限而终止运行，而修订后的结果章节称 20 次全部完成；所读部分未说明变化原因。"
+        },
+        {
+          "en": "No source separates the energy of the Wi-Fi radio from inference energy on a phone that serves another device.",
+          "zh": "没有来源在手机为其他设备服务时区分 Wi-Fi 射频能耗与推理能耗。"
+        }
+      ]
+    },
+    {
+      "id": "sharing-the-phone-with-its-user",
+      "question_en": "What happens to the model, and to the user's own apps, when a phone hosts inference in the background?",
+      "question_zh": "手机在后台承载推理时，模型本身和用户自己的应用会受到什么影响？",
+      "summary_en": "A model does not simply stay loaded. When Android reclaims memory, time to first token (TTFT) can grow 18 to 20 times, and the process may be killed. mzCache reduces the restore time by evicting and restoring in parts. In the other direction, NPU inference hurts foreground apps: with an 8B model running, stutter in social apps rose from 6.2% to 22.1% of frames, while the LLM itself slowed by under 2%. Platform rules also limit background work: iOS blocks new GPU work from background apps, and Android's AICore may refuse generative calls from the background.",
+      "summary_zh": "模型并不会一直驻留。Android 回收内存后，首 token 时间（TTFT）可增至 18 到 20 倍，进程还可能被终止。mzCache 通过分块回收与恢复缩短恢复时间。反过来，NPU 推理也影响前台应用：运行 8B 模型时，社交应用的卡顿帧比例从 6.2% 升到 22.1%，而 LLM 自身仅变慢不到 2%。平台规则同样限制后台工作：iOS 阻止后台应用提交新的 GPU 任务，Android 的 AICore 可能拒绝来自后台的生成调用。",
+      "metrics": [
+        {
+          "id": "ttft_ratio",
+          "label_en": "Time to first token relative to a model held in memory",
+          "label_zh": "相对模型常驻内存的首 token 时间倍数",
+          "unit": "x",
+          "better": "lower"
+        },
+        {
+          "id": "ttft_speedup",
+          "label_en": "Restore speedup over the comparison named in the conditions",
+          "label_zh": "相对条件中所述对照的恢复加速比",
+          "unit": "x",
+          "better": "higher"
+        },
+        {
+          "id": "rounds_survived",
+          "label_en": "App-switching rounds without being killed, out of ten",
+          "label_zh": "十轮应用切换中未被终止的轮数",
+          "unit": "rounds",
+          "better": "higher"
+        },
+        {
+          "id": "jank_rate",
+          "label_en": "Share of stuttering frames in the foreground app",
+          "label_zh": "前台应用卡顿帧比例",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "gen_speed",
+          "label_en": "Background generation speed",
+          "label_zh": "后台生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "ttft_ratio",
+          "value": 20,
+          "value_text": "18 to 20 times",
+          "conditions_en": "Everything evicted to flash; Qwen3-0.6B, 8 new tokens; Galaxy S25+; default Android paging",
+          "conditions_zh": "全部回收到闪存；Qwen3-0.6B，新增 8 token；Galaxy S25+；Android 默认换页",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "mzCache authors",
+          "date": "2026-09-01",
+          "entry": "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones",
+          "url": "https://arxiv.org/abs/2609.01338"
+        },
+        {
+          "metric": "ttft_ratio",
+          "value": 6,
+          "value_text": "5 to 6 times",
+          "conditions_en": "Same test with compressed in-memory swap (zRAM), which frees little memory",
+          "conditions_zh": "同一测试，使用内存压缩交换（zRAM），其释放的内存很少",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "mzCache authors",
+          "date": "2026-09-01",
+          "entry": "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones",
+          "url": "https://arxiv.org/abs/2609.01338"
+        },
+        {
+          "metric": "ttft_speedup",
+          "value": 5.5,
+          "value_text": "2.1 to 5.5 times",
+          "conditions_en": "mzCache against reloading evicted layers from storage; Qwen3-0.6B and EXAONE-4.0-1.2B, 8k-32k context; Galaxy S25+ and OnePlus 12",
+          "conditions_zh": "mzCache 对照从存储重新加载被回收的层；Qwen3-0.6B 与 EXAONE-4.0-1.2B，8k-32k 上下文；Galaxy S25+ 与 OnePlus 12",
+          "evidence": "testbed",
+          "who": "mzCache authors",
+          "date": "2026-09-01",
+          "entry": "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones",
+          "url": "https://arxiv.org/abs/2609.01338"
+        },
+        {
+          "metric": "rounds_survived",
+          "value": 10,
+          "value_text": "survived all ten rounds",
+          "conditions_en": "mzCache releasing 25 points of model memory per pressure warning; Qwen3-0.6B, 32k context; Galaxy S25+; about 45 min of everyday apps",
+          "conditions_zh": "mzCache 每次内存告警释放 25 个百分点；Qwen3-0.6B，32k 上下文；Galaxy S25+；约 45 分钟日常应用",
+          "evidence": "testbed",
+          "who": "mzCache authors",
+          "date": "2026-09-01",
+          "entry": "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones",
+          "url": "https://arxiv.org/abs/2609.01338"
+        },
+        {
+          "metric": "rounds_survived",
+          "value": 6,
+          "value_text": "killed in four of ten rounds (six survived, derived)",
+          "conditions_en": "Same session, releasing only 15 points per warning",
+          "conditions_zh": "同一会话，每次告警仅释放 15 个百分点",
+          "evidence": "testbed",
+          "who": "mzCache authors",
+          "date": "2026-09-01",
+          "entry": "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones",
+          "url": "https://arxiv.org/abs/2609.01338"
+        },
+        {
+          "metric": "rounds_survived",
+          "value": 0,
+          "value_text": "killed in every round",
+          "conditions_en": "Comparison: same session with default Android paging",
+          "conditions_zh": "对照：同一会话，使用 Android 默认换页",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "mzCache authors",
+          "date": "2026-09-01",
+          "entry": "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones",
+          "url": "https://arxiv.org/abs/2609.01338"
+        },
+        {
+          "metric": "jank_rate",
+          "value": 22.12,
+          "value_text": "22.12% (6.18% with no LLM running)",
+          "conditions_en": "Llama 3.1 8B on the NPU without control (PowerServe); social apps in front; OnePlus 13",
+          "conditions_zh": "Llama 3.1 8B 在 NPU 上无控制运行（PowerServe）；前台为社交应用；OnePlus 13",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "SERENO authors",
+          "date": "2026-07-13",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/osdi26/presentation/xin"
+        },
+        {
+          "metric": "jank_rate",
+          "value": 8.14,
+          "value_text": "8.14%",
+          "conditions_en": "Same workload with SERENO, which yields memory bandwidth to the foreground app",
+          "conditions_zh": "同一负载，使用 SERENO，向前台应用让出内存带宽",
+          "evidence": "testbed",
+          "who": "SERENO authors",
+          "date": "2026-07-13",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/osdi26/presentation/xin"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 16.0,
+          "value_text": "16.00 tokens/s",
+          "conditions_en": "Llama 3.1 8B with a 1B draft model under SERENO, during the same social-app test",
+          "conditions_zh": "Llama 3.1 8B 配 1B 草稿模型，SERENO，同一社交应用测试",
+          "evidence": "testbed",
+          "who": "SERENO authors",
+          "date": "2026-07-13",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/osdi26/presentation/xin"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Evict and restore in parts",
+          "name_zh": "分块回收与恢复",
+          "idea_en": "Release model weights and KV cache in small blocks under pressure, and start the GPU while the CPU restores the rest.",
+          "idea_zh": "内存紧张时按小块释放权重与 KV cache，并在 CPU 恢复其余部分时就启动 GPU。",
+          "strength_en": "Works as an ordinary app; less total energy than plain reloading despite a higher peak power.",
+          "strength_zh": "可作为普通应用运行；虽然峰值功率更高，但总能耗低于直接重新加载。",
+          "limit_en": "Cannot prevent termination: releasing too little per warning still led to kills. Tested with models up to 1.2B.",
+          "limit_zh": "无法杜绝被终止：每次释放过少仍会被杀。测试模型最大 1.2B。",
+          "refs": [
+            {
+              "label": "mzCache, 2026",
+              "entry": "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones",
+              "url": "https://arxiv.org/abs/2609.01338"
+            }
+          ]
+        },
+        {
+          "name_en": "One model as a system service",
+          "name_zh": "模型作为系统服务",
+          "idea_en": "The operating system keeps one model for all apps and swaps each app's context.",
+          "idea_zh": "操作系统为所有应用保留一个模型，并切换各应用的上下文。",
+          "strength_en": "Weights stay ready; LLMS reports context switching up to two orders of magnitude faster than the baselines it compares.",
+          "strength_zh": "权重随时可用；LLMS 报告上下文切换比其对照快至多两个数量级。",
+          "limit_en": "Locked weights take memory even when idle, and apps are subject to the service's quota and background rules.",
+          "limit_zh": "锁定的权重在空闲时也占内存，且应用受该服务的配额与后台规则约束。",
+          "refs": [
+            {
+              "label": "LLMS, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2403.11805"
+            },
+            {
+              "label": "mzCache, 2026",
+              "entry": "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones",
+              "url": "https://arxiv.org/abs/2609.01338"
+            },
+            {
+              "label": "ML Kit GenAI overview",
+              "entry": null,
+              "url": "https://developers.google.com/ml-kit/genai"
+            }
+          ]
+        },
+        {
+          "name_en": "Yield memory bandwidth to the foreground",
+          "name_zh": "向前台让出内存带宽",
+          "idea_en": "Detect contention from the timing of small draft-model steps and pause or batch work.",
+          "idea_zh": "由小草稿模型各步的耗时判断争用，并暂停或合并计算。",
+          "strength_en": "Software only; the authors report 58.5% less stutter on average with higher LLM speed than an uncontrolled NPU engine.",
+          "strength_zh": "纯软件实现；作者报告卡顿平均减少 58.5%，且 LLM 速度高于无控制的 NPU 引擎。",
+          "limit_en": "Shown on Snapdragon phones with one 8B and 1B model pair; needs memory for the extra draft model.",
+          "limit_zh": "仅在骁龙手机上以一组 8B 加 1B 模型展示；草稿模型额外占用内存。",
+          "refs": [
+            {
+              "label": "SERENO, OSDI 2026",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/osdi26/presentation/xin"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-03",
+          "event_en": "LLMS proposes the LLM as a mobile system service and manages app contexts by compressing and swapping KV cache.",
+          "event_zh": "LLMS 提出把 LLM 作为移动系统服务，并通过压缩与交换 KV cache 管理各应用上下文。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.11805"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "SERENO measures how NPU inference slows foreground apps and offers a software control.",
+          "event_zh": "SERENO 测量 NPU 推理对前台应用的拖慢，并给出软件控制方法。",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/osdi26/presentation/xin"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "mzCache measures restore delay and process kills during everyday app use and shortens the restore.",
+          "event_zh": "mzCache 测量日常使用中的恢复时延与进程终止情况，并缩短恢复时间。",
+          "entry": "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones",
+          "url": "https://arxiv.org/abs/2609.01338"
+        }
+      ],
+      "shipping_en": "Android's AICore hosts Gemini Nano as a system service. Its documentation (December 2026) says generative calls are for foreground use and may be blocked in the background, applies a per-app quota, and supports background work for embeddings. Apple's documentation says command buffers that a background app submits to the GPU are not executed. SERENO and mzCache were read as papers; no product using them was found.",
+      "shipping_zh": "Android 的 AICore 以系统服务形式承载 Gemini Nano。其文档（2026 年 12 月）称生成类调用面向前台使用，在后台可能被阻止；对每个应用设配额；向量嵌入支持后台执行。Apple 文档称后台应用提交给 GPU 的命令缓冲不会被执行。SERENO 与 mzCache 仅读到论文，未发现采用它们的产品。",
+      "shipping_refs": [
+        {
+          "label": "ML Kit GenAI overview",
+          "entry": null,
+          "url": "https://developers.google.com/ml-kit/genai"
+        },
+        {
+          "label": "Apple Metal background guide",
+          "entry": null,
+          "url": "https://developer.apple.com/documentation/metal/preparing-your-metal-app-to-run-in-the-background"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source tests a phone that serves requests from other devices for hours with its screen off; the survival test covers one app returning to the front.",
+          "zh": "没有来源测试手机熄屏数小时为其他设备提供服务；存活测试只覆盖应用重新回到前台的情形。"
+        },
+        {
+          "en": "Restore delay is measured on models up to 1.2B; the cost for the 7B-class models that would make a phone useful to others is not shown.",
+          "zh": "恢复时延只在最大 1.2B 的模型上测得；对他人更有用的 7B 级模型代价未见数据。"
+        },
+        {
+          "en": "No measurement on HarmonyOS or iOS of how long a loaded model survives in the background was read.",
+          "zh": "未读到 HarmonyOS 或 iOS 上已加载模型在后台存活时间的测量。"
+        }
+      ]
+    },
+    {
+      "id": "serving-several-requests",
+      "question_en": "How many requests can one laptop or desktop serve at once, and what sets the limit?",
+      "question_zh": "一台笔记本或台式机能同时服务多少请求，瓶颈在哪里？",
+      "summary_en": "Software that batches requests makes a personal computer a usable shared provider. On a 64 GB M5 Pro Mac, total speed for a 4B-class model rose from 24 to 152 tokens/s between 1 and 16 simultaneous chats, but only from 21 to 64 tokens/s for agent sessions with prompts of about 4,300 tokens. The engine decides how long people wait: at 16 chats the median TTFT was 0.27 s with one engine and 9.7 s with another. In one calculation, memory for each session's KV cache sets the ceiling on sessions, and it depends on model design more than on model size.",
+      "summary_zh": "支持请求批处理的软件使个人电脑可以成为共享的提供方。在 64 GB 的 M5 Pro Mac 上，4B 级模型从 1 路增加到 16 路同时聊天时总速度由 24 升到 152 token/s；而提示约 4,300 token 的智能体会话只从 21 升到 64 token/s。引擎决定等待时间：16 路聊天时，一个引擎的首 token 时间中位数为 0.27 s，另一个为 9.7 s。一项计算表明，每个会话的 KV cache 内存决定会话数上限，且更取决于模型结构而非模型大小。",
+      "metrics": [
+        {
+          "id": "total_speed",
+          "label_en": "Total generation speed, all requests",
+          "label_zh": "所有请求的总生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        {
+          "id": "ttft",
+          "label_en": "Median time to first token",
+          "label_zh": "首 token 时间中位数",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "sessions",
+          "label_en": "Agent-team sessions that fit in memory",
+          "label_zh": "内存可容纳的智能体团队会话数",
+          "unit": "sessions",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "total_speed",
+          "value": 151.8,
+          "value_text": "151.8 tokens/s at 16 requests (24.3 at one)",
+          "conditions_en": "Gemma 4 E4B, 16-bit weights; Apple M5 Pro Mac, 64 GB; short chat prompts; vllm-metal",
+          "conditions_zh": "Gemma 4 E4B，16 位权重；M5 Pro、64 GB 的 Mac；短聊天提示；vllm-metal",
+          "evidence": "testbed",
+          "who": "SiliconBench authors",
+          "date": "2026-09-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.19169"
+        },
+        {
+          "metric": "total_speed",
+          "value": 81.5,
+          "value_text": "81.5 tokens/s at 16 requests (22.4 at one)",
+          "conditions_en": "Same Mac, model and chat prompts; llama.cpp with four server slots",
+          "conditions_zh": "同一 Mac、模型与聊天提示；llama.cpp，四个服务槽位",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "SiliconBench authors",
+          "date": "2026-09-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.19169"
+        },
+        {
+          "metric": "total_speed",
+          "value": 63.6,
+          "value_text": "63.6 tokens/s at 16 requests (21.1 at one); 93 of 100 requests counted as complete",
+          "conditions_en": "Same Mac and model; agent prompts averaging about 4,300 tokens; vllm-metal",
+          "conditions_zh": "同一 Mac 与模型；智能体提示平均约 4,300 token；vllm-metal；100 个请求中 93 个计为完成",
+          "evidence": "testbed",
+          "who": "SiliconBench authors",
+          "date": "2026-09-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.19169"
+        },
+        {
+          "metric": "total_speed",
+          "value": 1642,
+          "value_text": "1642 tokens/s at 16 requests (441 at one)",
+          "conditions_en": "Qwen3-0.6B; Mac with M4 Max, 128 GB; vllm-mlx; author's own engine",
+          "conditions_zh": "Qwen3-0.6B；M4 Max、128 GB 的 Mac；vllm-mlx；作者自己的引擎",
+          "evidence": "testbed",
+          "who": "vllm-mlx author (Barrios)",
+          "date": "2026-01-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.19139"
+        },
+        {
+          "metric": "ttft",
+          "value": 265,
+          "value_text": "265 ms at 16 requests",
+          "conditions_en": "Gemma 4 E4B, 16-bit weights; Apple M5 Pro Mac, 64 GB; short chat prompts; vllm-metal",
+          "conditions_zh": "Gemma 4 E4B，16 位权重；M5 Pro、64 GB 的 Mac；短聊天提示；vllm-metal",
+          "evidence": "testbed",
+          "who": "SiliconBench authors",
+          "date": "2026-09-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.19169"
+        },
+        {
+          "metric": "ttft",
+          "value": 9718,
+          "value_text": "9718 ms at 16 requests",
+          "conditions_en": "Same Mac, model and chat prompts; llama.cpp with four server slots, further requests wait",
+          "conditions_zh": "同一 Mac、模型与聊天提示；llama.cpp，四个服务槽位，其余请求排队",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "SiliconBench authors",
+          "date": "2026-09-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.19169"
+        },
+        {
+          "metric": "ttft",
+          "value": 1491,
+          "value_text": "1491 ms at 16 requests",
+          "conditions_en": "Same Mac and model; agent prompts of about 4,300 tokens; vllm-metal",
+          "conditions_zh": "同一 Mac 与模型；约 4,300 token 的智能体提示；vllm-metal",
+          "evidence": "testbed",
+          "who": "SiliconBench authors",
+          "date": "2026-09-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.19169"
+        },
+        {
+          "metric": "sessions",
+          "value": 87,
+          "value_text": "87 sessions of a ten-agent team (computed)",
+          "conditions_en": "Qwen2.5-7B, 56 kB of KV cache per token; computed from accelerator memory, not run; accelerator not named beside the figure",
+          "conditions_zh": "Qwen2.5-7B，每 token KV cache 56 kB；由加速器内存计算得出，未实际运行；该数字旁未注明加速器型号",
+          "evidence": "simulated",
+          "who": "Agentic-eCAL authors (Fortuna et al.)",
+          "date": "2026-09-16",
+          "entry": "2026-09-17_arxiv-agentic-ecal-where-agents-live",
+          "url": "https://arxiv.org/abs/2609.18283"
+        },
+        {
+          "metric": "sessions",
+          "value": 7,
+          "value_text": "7 sessions of a ten-agent team (computed)",
+          "conditions_en": "OLMo-2-7B, 512 kB of KV cache per token; same calculation",
+          "conditions_zh": "OLMo-2-7B，每 token KV cache 512 kB；同一计算方法",
+          "evidence": "simulated",
+          "who": "Agentic-eCAL authors (Fortuna et al.)",
+          "date": "2026-09-16",
+          "entry": "2026-09-17_arxiv-agentic-ecal-where-agents-live",
+          "url": "https://arxiv.org/abs/2609.18283"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Continuous batching with paged cache",
+          "name_zh": "连续批处理加分页缓存",
+          "idea_en": "Let requests join and leave a running batch, and store each session's KV cache in fixed-size pages.",
+          "idea_zh": "请求可随时加入或离开运行中的批次，各会话的 KV cache 以固定大小的页存储。",
+          "strength_en": "Total speed grows with load while first tokens stay quick; memory use is set by a budget.",
+          "strength_zh": "总速度随负载增长，首 token 仍然较快；内存占用由预算决定。",
+          "limit_en": "Each person's stream slows: for Gemma 4 E4B chats the median time between tokens went from 38 to 85 ms between 1 and 16 requests.",
+          "limit_zh": "每个用户的输出会变慢：Gemma 4 E4B 聊天从 1 路到 16 路，token 间隔中位数由 38 ms 升到 85 ms。",
+          "refs": [
+            {
+              "label": "SiliconBench, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2609.19169"
+            },
+            {
+              "label": "vllm-metal blog, 2026",
+              "entry": null,
+              "url": "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+            },
+            {
+              "label": "vllm-mlx, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2601.19139"
+            }
+          ]
+        },
+        {
+          "name_en": "Fixed slots and a queue",
+          "name_zh": "固定槽位加排队",
+          "idea_en": "Serve a set number of requests together and make the rest wait.",
+          "idea_zh": "同时服务固定数量的请求，其余排队。",
+          "strength_en": "Steady memory use and a steady speed for each accepted request.",
+          "strength_zh": "内存占用平稳，已接纳请求的速度稳定。",
+          "limit_en": "Waiting time grows quickly past the slot count.",
+          "limit_zh": "请求数超过槽位后等待时间迅速增加。",
+          "refs": [
+            {
+              "label": "SiliconBench, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2609.19169"
+            }
+          ]
+        },
+        {
+          "name_en": "Choose models with a narrow KV cache",
+          "name_zh": "选用 KV cache 较窄的模型",
+          "idea_en": "Pick models whose attention design stores less per token.",
+          "idea_zh": "选择注意力结构每 token 存储更少的模型。",
+          "strength_en": "In one calculation, models in the same 8-16 GB weight class differ 16 times in sessions held.",
+          "strength_zh": "在一项计算中，同属 8-16 GB 权重级别的模型可容纳会话数相差 16 倍。",
+          "limit_en": "Counts memory only; compute and waiting time are not included.",
+          "limit_zh": "只计算内存，未计入算力与等待时间。",
+          "refs": [
+            {
+              "label": "Agentic-eCAL, 2026",
+              "entry": "2026-09-17_arxiv-agentic-ecal-where-agents-live",
+              "url": "https://arxiv.org/abs/2609.18283"
+            }
+          ]
+        },
+        {
+          "name_en": "Spread whole requests over several machines",
+          "name_zh": "把完整请求分散到多台机器",
+          "idea_en": "A router sends each request to one available machine at home.",
+          "idea_zh": "由路由软件把每个请求发给家中一台可用机器。",
+          "strength_en": "No splitting of the model, so little traffic between machines.",
+          "strength_zh": "不切分模型，机器间流量很小。",
+          "limit_en": "Beta software; the vendor gives one informal demonstration and no delay figures.",
+          "limit_zh": "测试版软件；厂商仅给出一次非正式演示，没有时延数据。",
+          "refs": [
+            {
+              "label": "NVIDIA PAIR, 2026",
+              "entry": "2026-10-13_nvidia-personal-ai-router-pair-home-inference-cluster",
+              "url": "https://www.sdxcentral.com/news/nvidia-brings-ai-data-center-networking-to-the-home-with-personal-ai-router/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-01",
+          "event_en": "vllm-mlx reports continuous batching on Apple silicon with 3.7x total speed at 16 requests for a 0.6B model.",
+          "event_zh": "vllm-mlx 报告在 Apple 芯片上实现连续批处理，0.6B 模型 16 路请求时总速度为 3.7 倍。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.19139"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "SiliconBench compares nine engines on one Mac for speed, memory and output fidelity under load.",
+          "event_zh": "SiliconBench 在同一台 Mac 上比较九个引擎在负载下的速度、内存与输出保真度。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.19169"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "NVIDIA releases PAIR in beta, routing whole requests among home computers.",
+          "event_zh": "NVIDIA 发布 PAIR 测试版，在家用电脑之间路由完整请求。",
+          "entry": "2026-10-13_nvidia-personal-ai-router-pair-home-inference-cluster",
+          "url": "https://www.sdxcentral.com/news/nvidia-brings-ai-data-center-networking-to-the-home-with-personal-ai-router/"
+        }
+      ],
+      "shipping_en": "vllm-metal, llama.cpp and oMLX are the three engines that passed all checks in SiliconBench; vllm-metal and llama.cpp provide a local server that other programs can call. NVIDIA PAIR (beta) sits above Ollama or LM Studio. No phone runtime with published multi-client throughput was found.",
+      "shipping_zh": "vllm-metal、llama.cpp 与 oMLX 是 SiliconBench 中通过全部检查的三个引擎；vllm-metal 与 llama.cpp 提供可供其他程序调用的本地服务器。NVIDIA PAIR（测试版）构建在 Ollama 或 LM Studio 之上。未发现公布多客户端吞吐数据的手机运行时。",
+      "shipping_refs": [
+        {
+          "label": "vllm-metal blog",
+          "entry": null,
+          "url": "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+        },
+        {
+          "label": "SiliconBench, 2026",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2609.19169"
+        },
+        {
+          "label": "NVIDIA PAIR",
+          "entry": "2026-10-13_nvidia-personal-ai-router-pair-home-inference-cluster",
+          "url": "https://www.sdxcentral.com/news/nvidia-brings-ai-data-center-networking-to-the-home-with-personal-ai-router/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source measures one phone serving several clients at once.",
+          "zh": "没有来源测量一部手机同时服务多个客户端。"
+        },
+        {
+          "en": "The concurrency tests read here do not describe clients on separate devices over Wi-Fi, so the share of radio delay in TTFT under load is unknown.",
+          "zh": "所读并发测试未描述经 Wi-Fi 连接的独立客户端设备，因此负载下 TTFT 中无线时延的占比未知。"
+        },
+        {
+          "en": "Fairness between a long agent prompt and short chats on the same machine is not reported per client.",
+          "zh": "同一台机器上长智能体提示与短聊天之间的公平性没有按客户端给出数据。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1600 @@
+{
+  "schema_version": 1,
+  "topic": "mapc-cosr",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the 17 primary knowledge-base entries, about 10 related entries filed under other topics, and about 15 outside papers and vendor documents found by web search (Co-SR models and testbeds, coordinated beamforming, distributed MIMO, time sharing, NPCA, joint reception). For the multi-AP coordination tutorial, numbers come from its December 2026 revision, which differ from those in the older entry. Blind spots: distributed resource units have no thread because no measured or system-level figure was found; hardware evidence for Wi-Fi 8 coordination comes almost only from vendors; paywalled papers and Chinese-language sources were not searched systematically; two router reviews could not be opened; none of the figures has been independently confirmed.",
+  "coverage_zh": "已读：本主题的 17 篇主条目、归在其他主题下的约 10 篇相关条目，以及经网络搜索找到的约 15 篇外部论文和厂商文档（Co-SR 模型与测试床、协调波束成形、分布式 MIMO、时间共享、NPCA、联合接收）。多 AP 协调教程的数据取自其 2026 年 12 月修订版，与较早条目中的数字不同。已知盲区：分布式资源单元（DRU）未单列问题，因为没有找到实测或系统级数据；Wi-Fi 8 协调的硬件证据几乎都来自厂商；未系统检索付费论文和中文来源；两篇路由器评测无法打开；所有数据均未经独立验证。",
+  "threads": [
+    {
+      "id": "co-sr-gain",
+      "question_en": "How much throughput or delay does coordinated spatial reuse gain over ordinary channel access, and when does it lose?",
+      "question_zh": "与普通信道接入相比，协调空间复用能带来多少吞吐或时延收益，什么情况下反而变差？",
+      "summary_en": "Coordinated spatial reuse (Co-SR) lets neighbouring access points (APs) transmit at the same time with adjusted power. On an openwifi software-radio testbed with three APs, Ghent University measured 20-50% more UDP goodput than uncoordinated simultaneous transmission; MediaTek states 15-25% for a two-AP mesh without publishing a method. Simulated gains over the distributed coordination function (DCF, ordinary contention) range from 16% to 284% depending on geometry, group size and idealisations. In 100 random two-AP placements, a tutorial found significant throughput gains in only about 30% of them, and in one layout with stations near the other AP, throughput fell below DCF.",
+      "summary_zh": "协调空间复用（Co-SR）让相邻接入点（AP）调整功率后同时发送。在三台 AP 的 openwifi 软件无线电测试床上，根特大学测得 UDP 有效吞吐比不协调的同时发送高 20-50%；联发科称两台 AP 的 mesh 组网可提升 15-25%，但未公布测试方法。相对分布式协调功能（DCF，即普通竞争接入）的仿真增益为 16% 到 284%，取决于几何位置、分组大小和理想化假设。一篇教程在 100 个随机双 AP 布置中发现只有约 30% 有明显吞吐增益；在终端靠近对方 AP 的一种布局中，吞吐低于 DCF。",
+      "metrics": [
+        {
+          "id": "throughput_gain_pct",
+          "label_en": "Throughput change against the stated reference",
+          "label_zh": "相对所述参照的吞吐变化",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "delay_cut_pct",
+          "label_en": "Delay reduction against DCF",
+          "label_zh": "相对 DCF 的时延降幅",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "throughput_gain_pct",
+          "value": 50,
+          "value_text": "50% more UDP goodput, against both fixed highest MCS and dynamic MCS",
+          "conditions_en": "Three APs on the openwifi software-radio platform; concurrent receivers placed in the outer zone; reference is the same flows sent in the same time slots without coordination, not DCF",
+          "conditions_zh": "openwifi 软件无线电平台，三台 AP；并发接收端位于外圈；参照为相同业务流在相同时隙内不加协调地发送，而非 DCF",
+          "evidence": "testbed",
+          "who": "Ghent University (Haxhibeqiri et al.)",
+          "date": "2024-08",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01J6S0JHY9V2V824RK9YFH3P8D/file/01J6S0P0EFD7XD8V7YP0YTG1MG.pdf"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 20,
+          "value_text": "20% more UDP goodput against fixed highest MCS (33% against dynamic MCS)",
+          "conditions_en": "Same testbed with the concurrent receivers in the inner zone between the APs; TCP gains of 800-960% are also reported and are attributed to congestion control collapsing in the reference case",
+          "conditions_zh": "同一测试床，并发接收端位于各 AP 之间的内圈；论文还报告 TCP 增益 800-960%，并归因于参照情形下拥塞控制大幅降速",
+          "evidence": "testbed",
+          "who": "Ghent University (Haxhibeqiri et al.)",
+          "date": "2024-08",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01J6S0JHY9V2V824RK9YFH3P8D/file/01J6S0P0EFD7XD8V7YP0YTG1MG.pdf"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 25,
+          "value_text": "15% to 25% overall system throughput (upper end listed)",
+          "conditions_en": "MediaTek Filogic mesh, one control AP and one agent AP, \"preliminary trials\"; band, distances and reference not given",
+          "conditions_zh": "联发科 Filogic mesh，一台主控 AP 加一台代理 AP，“初步试验”；未说明频段、距离和参照",
+          "evidence": "vendor-claim",
+          "who": "MediaTek white paper",
+          "date": "2024-10",
+          "entry": null,
+          "url": "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/White_Papers/MDT3011_Pioneering_the_Future_with_WiFi8.pdf"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 284,
+          "value_text": "over 284% at the 95th percentile of station throughput with APs 20 m apart; 188% at 10 m; 73% at 5 m",
+          "conditions_en": "Analytical model extending Bianchi; four APs, groups of up to four transmitting together, over-the-air coordination using DCF",
+          "conditions_zh": "扩展 Bianchi 的解析模型；四台 AP，最多四台同时发送，用 DCF 做空口协调",
+          "evidence": "simulated",
+          "who": "Nunez et al. (UPF)",
+          "date": "2024-12-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.16390"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 80,
+          "value_text": "80% on average in random scenarios",
+          "conditions_en": "Learned scheduling with hierarchical multi-armed bandits; 2-5 APs with 3-5 stations each, 20 MHz, single stream, downlink; reference is DCF",
+          "conditions_zh": "用分层多臂老虎机学习调度；2-5 台 AP，每台 3-5 个终端，20 MHz，单流，下行；参照为 DCF",
+          "evidence": "simulated",
+          "who": "Wojnar et al. (AGH and others)",
+          "date": "2025-05-12",
+          "entry": "2026-05-01_arxiv-ml-co-sr-scheduling",
+          "url": "https://arxiv.org/abs/2505.07278"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 16,
+          "value_text": "656 Mbit/s, 16% above DCF",
+          "conditions_en": "Offline-trained scorer picks among 1,024 random configurations; 2x2 residential grid, 5 GHz, 80 MHz, full-buffer downlink, signalling overhead modelled",
+          "conditions_zh": "离线训练的打分模型从 1,024 个随机配置中挑选；2x2 住宅网格，5 GHz，80 MHz，下行满缓冲，计入信令开销",
+          "evidence": "simulated",
+          "who": "Sample-and-Score (Wojnar)",
+          "date": "2026-10-27",
+          "entry": "2026-10-28_arxiv-sample-and-score-surrogate-guided-co-sr-80211bn",
+          "url": "https://arxiv.org/abs/2610.36868"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 15,
+          "value_text": "mean throughput +15%, minimum throughput +210%, maximum access delay below 3 ms",
+          "conditions_en": "APs jointly learn packet-detect threshold and transmit power with shared rewards; Komondor simulator; reference is current Wi-Fi operation",
+          "conditions_zh": "各 AP 用共享奖励联合学习包检测门限和发射功率；Komondor 仿真器；参照为现行 Wi-Fi 工作方式",
+          "evidence": "simulated",
+          "who": "Wilhelmi et al.",
+          "date": "2024-12-04",
+          "entry": "2026-05-01_arxiv-ma-mab-spatial-reuse",
+          "url": "https://arxiv.org/abs/2412.03076"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": -36,
+          "value_text": "about 35 Mb/s against about 55 Mb/s for DCF (-36% derived)",
+          "conditions_en": "Unfavourable case: two APs 2 m apart, each station placed next to the other AP, 20 MHz, 5,000 packets/s; losses at the coordinated AP",
+          "conditions_zh": "不利情形：两台 AP 相距 2 m，终端都靠近对方 AP，20 MHz，5,000 包/秒；被协调 AP 出现丢包",
+          "evidence": "simulated",
+          "who": "Wilhelmi et al. (UPF, Nokia and others)",
+          "date": "2026-12-17",
+          "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+          "url": "https://arxiv.org/abs/2606.13759"
+        },
+        {
+          "metric": "delay_cut_pct",
+          "value": 95,
+          "value_text": "95% lower 99th-percentile delay (Poisson traffic); 50% with bursty traffic",
+          "conditions_en": "Four APs on a 15 m square, one fixed deployment whose eight stations fit into two groups of four; unlimited group size",
+          "conditions_zh": "四台 AP 位于边长 15 m 的正方形，单一固定布置，八个终端恰好可分成两个四元组；不限制分组大小",
+          "evidence": "simulated",
+          "who": "Nunez et al. (UPF, Nokia)",
+          "date": "2025-07-24",
+          "entry": "2026-05-01_arxiv-wifi8-latency-co-sr",
+          "url": "https://arxiv.org/abs/2507.18480"
+        },
+        {
+          "metric": "delay_cut_pct",
+          "value": 50,
+          "value_text": "about 50% lower 99th-percentile delay (69.16 ms against 137.66 ms), Poisson; about 31% with bursty traffic",
+          "conditions_en": "Groups limited to two APs; 100 random deployments, APs 10 m apart, load at 90% of the lowest-rate station capacity",
+          "conditions_zh": "分组限为两台 AP；100 次随机布置，AP 相距 10 m，负载为最低速率终端容量的 90%",
+          "evidence": "simulated",
+          "who": "Nunez et al. (UPF, Nokia)",
+          "date": "2025-07-24",
+          "entry": "2026-05-01_arxiv-wifi8-latency-co-sr",
+          "url": "https://arxiv.org/abs/2507.18480"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Pairwise power-limited sharing",
+          "name_zh": "成对限功率共享",
+          "idea_en": "The AP that wins the channel invites one neighbour to transmit in the same transmission opportunity and caps its power.",
+          "idea_zh": "赢得信道的 AP 邀请一台邻居在同一发送机会内发送，并限制其功率。",
+          "strength_en": "Needs no channel state feedback; in a favourable two-apartment layout the simulated channel access delay fell by about 95%.",
+          "strength_zh": "无需信道状态反馈；在有利的两户布局中，仿真的信道接入时延下降约 95%。",
+          "limit_en": "A power cap ignores the coordinated AP's own link: in the unfavourable layout that AP lost packets.",
+          "limit_zh": "只设功率上限，没有考虑被协调 AP 自身的链路：不利布局下该 AP 出现丢包。",
+          "refs": [
+            {
+              "label": "MAPC tutorial, 2026",
+              "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+              "url": "https://arxiv.org/abs/2606.13759"
+            },
+            {
+              "label": "MediaTek white paper, 2024",
+              "entry": null,
+              "url": "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/White_Papers/MDT3011_Pioneering_the_Future_with_WiFi8.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Groups larger than two",
+          "name_zh": "两台以上的分组",
+          "idea_en": "Precompute sets of AP-station pairs that tolerate each other and let a whole set transmit.",
+          "idea_zh": "预先算出彼此可容忍干扰的 AP-终端组合，整组同时发送。",
+          "strength_en": "In simulation with APs 20 m apart, unlimited groups kept 99th-percentile delay below 6.24 ms against 12.23 ms for pairs.",
+          "strength_zh": "AP 相距 20 m 的仿真中，不限分组时 99 分位时延低于 6.24 ms，而成对方式为 12.23 ms。",
+          "limit_en": "Papers describe 802.11bn as limited to AP pairs, so this goes beyond it.",
+          "limit_zh": "论文指出 802.11bn 只支持成对 AP，因此该做法超出其范围。",
+          "refs": [
+            {
+              "label": "Nunez et al., 2025",
+              "entry": "2026-05-01_arxiv-wifi8-latency-co-sr",
+              "url": "https://arxiv.org/abs/2507.18480"
+            },
+            {
+              "label": "Bianchi-based model, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2407.16390"
+            }
+          ]
+        },
+        {
+          "name_en": "Per-opportunity fair power allocation",
+          "name_zh": "逐次发送机会的公平功率分配",
+          "idea_en": "Choose both powers for proportional fairness; an efficient pair always has at least one AP at full power, so the search becomes one-dimensional.",
+          "idea_zh": "按比例公平选择两台 AP 的功率；有效的功率组合总有至少一台满功率，因此搜索降为一维。",
+          "strength_en": "At 2 m AP spacing in simulation the two links reach 85.0 and 127.6 Mbps, against 60.6 and 125.1 Mbps for the policy that only caps the coordinated AP's power.",
+          "strength_zh": "AP 相距 2 m 的仿真中，两条链路分别达到 85.0 和 127.6 Mbps；只限制被协调 AP 功率的策略为 60.6 和 125.1 Mbps。",
+          "limit_en": "Needs channel quality exchanged between APs for every opportunity, which the authors say current signalling does not carry.",
+          "limit_zh": "每次发送机会都需要 AP 间交换信道质量，作者称现有信令不支持。",
+          "refs": [
+            {
+              "label": "Wilhelmi and Bellalta, 2026",
+              "entry": "2026-08-13_arxiv-cosr-txop-power-allocation",
+              "url": "https://arxiv.org/abs/2608.11971"
+            }
+          ]
+        },
+        {
+          "name_en": "Learn sensing threshold and power",
+          "name_zh": "学习侦听门限与功率",
+          "idea_en": "Each AP tunes its packet-detect threshold and power, sharing rewards with its neighbours.",
+          "idea_zh": "每台 AP 调整自己的包检测门限和功率，并与邻居共享奖励。",
+          "strength_en": "Raises the worst-served network: minimum throughput +210% in simulation.",
+          "strength_zh": "能改善最差的网络：仿真中最低吞吐提高 210%。",
+          "limit_en": "Mean gain is modest (15%) and only simulated.",
+          "limit_zh": "平均增益有限（15%），且只有仿真结果。",
+          "refs": [
+            {
+              "label": "Coordinated bandits, 2024",
+              "entry": "2026-05-01_arxiv-ma-mab-spatial-reuse",
+              "url": "https://arxiv.org/abs/2412.03076"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-12",
+          "event_en": "A simulation study finds that time sharing alone adds little throughput, while adding spatial reuse to it adds much more.",
+          "event_zh": "一项仿真研究发现，仅做时间共享几乎不增加吞吐，叠加空间复用后增益大得多。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2112.00515"
+        },
+        {
+          "date": "2023-09",
+          "event_en": "A Markov-chain model gives up to 59% average gain over DCF and up to 42% over 802.11ax spatial reuse.",
+          "event_zh": "马尔可夫链模型给出相对 DCF 最高 59%、相对 802.11ax 空间复用最高 42% 的平均增益。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2309.09169"
+        },
+        {
+          "date": "2024-08",
+          "event_en": "Ghent University publishes over-the-air Co-SR measurements on openwifi.",
+          "event_zh": "根特大学发表基于 openwifi 的 Co-SR 空口实测。",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01J6S0JHY9V2V824RK9YFH3P8D/file/01J6S0P0EFD7XD8V7YP0YTG1MG.pdf"
+        },
+        {
+          "date": "2024-10",
+          "event_en": "MediaTek states 15-25% from preliminary two-AP mesh trials.",
+          "event_zh": "联发科称双 AP mesh 初步试验提升 15-25%。",
+          "entry": null,
+          "url": "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/White_Papers/MDT3011_Pioneering_the_Future_with_WiFi8.pdf"
+        },
+        {
+          "date": "2025-07",
+          "event_en": "Delay becomes the target: 31-95% lower delay in a four-AP simulation.",
+          "event_zh": "研究目标转向时延：四 AP 仿真中时延降低 31-95%。",
+          "entry": "2026-05-01_arxiv-wifi8-latency-co-sr",
+          "url": "https://arxiv.org/abs/2507.18480"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Power allocation is reduced to a one-dimensional search with a closed form for discrete rates.",
+          "event_zh": "功率分配被化为一维搜索，并对离散速率给出闭式解。",
+          "entry": "2026-08-13_arxiv-cosr-txop-power-allocation",
+          "url": "https://arxiv.org/abs/2608.11971"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "The revised tutorial adds 100 random placements; about 30% allow useful simultaneous transmission.",
+          "event_zh": "修订版教程加入 100 个随机布置，约 30% 可有效同时发送。",
+          "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+          "url": "https://arxiv.org/abs/2606.13759"
+        }
+      ],
+      "shipping_en": "ASUS lists multi-AP coordination among the Wi-Fi 8 features of the ZenWiFi BN12 mesh system it says is shipping, without naming which schemes are active. MediaTek says it has implemented Co-SR on Filogic. No product measurement of Co-SR was found. The Komondor-based Kom8ndor simulator is open source.",
+      "shipping_zh": "华硕在其称已出货的 ZenWiFi BN12 mesh 系统的 Wi-Fi 8 特性中列出多 AP 协调，但未说明启用了哪些方案。联发科称已在 Filogic 上实现 Co-SR。未找到产品上的 Co-SR 实测。基于 Komondor 的 Kom8ndor 仿真器已开源。",
+      "shipping_refs": [
+        {
+          "label": "ASUS ZenWiFi BN12, 2026",
+          "entry": "2026-10-23_asus-zenwifi-bn12-wifi8-mesh-system-shipping",
+          "url": "https://press.asus.com/news/press-releases/asus-zenwifi-bn12-wifi-8-mesh-router-shipping/"
+        },
+        {
+          "label": "MediaTek white paper, 2024",
+          "entry": null,
+          "url": "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/White_Papers/MDT3011_Pioneering_the_Future_with_WiFi8.pdf"
+        },
+        {
+          "label": "Kom8ndor simulator, 2026",
+          "entry": "2026-06-26_arxiv-kom8ndor-wifi8-simulator",
+          "url": "https://arxiv.org/abs/2606.25435"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of Co-SR on a commercial Wi-Fi 8 AP with method, distances and reference stated.",
+          "zh": "没有在商用 Wi-Fi 8 AP 上给出方法、距离和参照的 Co-SR 实测。"
+        },
+        {
+          "en": "The testbed gain is against uncoordinated simultaneous sending; no measured comparison with ordinary contention was found.",
+          "zh": "测试床增益是相对不协调的同时发送；未找到与普通竞争接入的实测对比。"
+        },
+        {
+          "en": "Uplink Co-SR is not covered: the results read are for downlink traffic.",
+          "zh": "未覆盖上行 Co-SR：所读结果均为下行业务。"
+        },
+        {
+          "en": "No source measures the effect of station movement on a power setting negotiated earlier.",
+          "zh": "没有来源实测终端移动对先前协商的功率设置有何影响。"
+        }
+      ]
+    },
+    {
+      "id": "co-sr-scheduling-speed",
+      "question_en": "How quickly can a network choose which APs transmit together, and up to how many APs?",
+      "question_zh": "网络能多快选出哪些 AP 同时发送，最多可扩展到多少台 AP？",
+      "summary_en": "The choice covers transmitting APs, stations, power and rate, and grows combinatorially. For 16 simulated APs, FM4WiFi reports 0.62 s on a data-centre processor, against 29.7 s for a throughput-optimal solver; the bandit learner did not converge at that size but needed only 3.78 s with four APs. On a six-AP office testbed the picture differs: FM4WiFi beat simple schedulers without retraining, and the bandit gave higher throughput once converged. All times are the authors' own, on an NVIDIA GH200 where hardware is stated, not on an AP.",
+      "summary_zh": "需要选择的包括发送 AP、终端、功率和速率，组合数量急剧增长。在 16 台 AP 的仿真中，FM4WiFi 报告在数据中心处理器上用时 0.62 秒，吞吐最优求解器为 29.7 秒；老虎机学习方法在该规模下不收敛，但四台 AP 时只需 3.78 秒。在六台 AP 的办公室测试床上情况不同：FM4WiFi 无需重新训练即优于简单调度器，而老虎机方法收敛后吞吐更高。所有时间均为作者自报；说明了硬件的均在 NVIDIA GH200 上测得，而非在 AP 上。",
+      "metrics": [
+        {
+          "id": "schedule_time_s",
+          "label_en": "Time to produce a schedule",
+          "label_zh": "生成调度所需时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "parallel_tx",
+          "label_en": "Mean simultaneous transmissions",
+          "label_zh": "平均同时发送数",
+          "unit": "APs",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "schedule_time_s",
+          "value": 0.13,
+          "value_text": "0.13 s for 4 APs (0.24 s for 9 APs)",
+          "conditions_en": "FM4WiFi, one-shot generation of a schedule; simulated residential 2x2 layout, 10 m rooms; NVIDIA GH200 server",
+          "conditions_zh": "FM4WiFi，一次推理生成调度；仿真住宅 2x2 布局，房间 10 m；NVIDIA GH200 服务器",
+          "evidence": "simulated",
+          "who": "FM4WiFi (Wojnar et al., AGH)",
+          "date": "2026-08-04",
+          "entry": "2026-08-06_arxiv-fm4wifi-flow-matching-cosr",
+          "url": "https://arxiv.org/abs/2608.04050"
+        },
+        {
+          "metric": "schedule_time_s",
+          "value": 0.62,
+          "value_text": "0.62 s for 16 APs, 128 candidates",
+          "conditions_en": "FM4WiFi; simulated residential 4x4 layout; NVIDIA GH200 server",
+          "conditions_zh": "FM4WiFi；仿真住宅 4x4 布局，128 个候选；NVIDIA GH200 服务器",
+          "evidence": "simulated",
+          "who": "FM4WiFi (Wojnar et al., AGH)",
+          "date": "2026-08-04",
+          "entry": "2026-08-06_arxiv-fm4wifi-flow-matching-cosr",
+          "url": "https://arxiv.org/abs/2608.04050"
+        },
+        {
+          "metric": "schedule_time_s",
+          "value": 0.121,
+          "value_text": "about 121 ms for 1,024 candidates (small network)",
+          "conditions_en": "Sample-and-score: random candidates scored by an offline-trained model, small network model; NVIDIA GH200",
+          "conditions_zh": "Sample-and-score：用离线训练的模型给随机候选打分，小型网络；NVIDIA GH200",
+          "evidence": "simulated",
+          "who": "Sample-and-Score (Wojnar)",
+          "date": "2026-10-27",
+          "entry": "2026-10-28_arxiv-sample-and-score-surrogate-guided-co-sr-80211bn",
+          "url": "https://arxiv.org/abs/2610.36868"
+        },
+        {
+          "metric": "schedule_time_s",
+          "value": 0.381,
+          "value_text": "381 ms for 1,024 candidates (16 APs, split batches)",
+          "conditions_en": "Sample-and-score, large network model; NVIDIA GH200",
+          "conditions_zh": "Sample-and-score，大型网络（16 台 AP，分批推理）；NVIDIA GH200",
+          "evidence": "simulated",
+          "who": "Sample-and-Score (Wojnar)",
+          "date": "2026-10-27",
+          "entry": "2026-10-28_arxiv-sample-and-score-surrogate-guided-co-sr-80211bn",
+          "url": "https://arxiv.org/abs/2610.36868"
+        },
+        {
+          "metric": "schedule_time_s",
+          "value": 3.78,
+          "value_text": "3.78 s to converge with 4 APs; 78.97 s with 9 APs; did not converge with 16 APs",
+          "conditions_en": "Hierarchical bandit learning online, as run by the FM4WiFi authors; same residential layouts",
+          "conditions_zh": "分层老虎机在线学习，由 FM4WiFi 作者运行；相同住宅布局",
+          "evidence": "simulated",
+          "who": "Hierarchical bandit, measured by the FM4WiFi authors",
+          "date": "2026-08-04",
+          "entry": "2026-08-06_arxiv-fm4wifi-flow-matching-cosr",
+          "url": "https://arxiv.org/abs/2608.04050",
+          "baseline": true
+        },
+        {
+          "metric": "schedule_time_s",
+          "value": 29.7,
+          "value_text": "29.7 s for 16 APs (0.34 s for 4 APs)",
+          "conditions_en": "Throughput-optimal mixed-integer solver, 4x4 residential layout",
+          "conditions_zh": "吞吐最优的混合整数求解器，4x4 住宅布局",
+          "evidence": "simulated",
+          "who": "Throughput-optimal solver, measured by the FM4WiFi authors",
+          "date": "2026-08-04",
+          "entry": "2026-08-06_arxiv-fm4wifi-flow-matching-cosr",
+          "url": "https://arxiv.org/abs/2608.04050",
+          "baseline": true
+        },
+        {
+          "metric": "schedule_time_s",
+          "value": 2956,
+          "value_text": "2,956 s for 16 APs (1.24 s for 4 APs)",
+          "conditions_en": "Fairness-optimal mixed-integer solver, 4x4 residential layout",
+          "conditions_zh": "公平最优的混合整数求解器，4x4 住宅布局",
+          "evidence": "simulated",
+          "who": "Fairness-optimal solver, measured by the FM4WiFi authors",
+          "date": "2026-08-04",
+          "entry": "2026-08-06_arxiv-fm4wifi-flow-matching-cosr",
+          "url": "https://arxiv.org/abs/2608.04050",
+          "baseline": true
+        },
+        {
+          "metric": "parallel_tx",
+          "value": 3.17,
+          "value_text": "3.17 (standard deviation 0.69)",
+          "conditions_en": "FM4WiFi without retraining; indoor office, six APs (laptops with Atheros AR9271 cards), eight Raspberry Pi stations, 20 MHz, fixed MCS 6, carrier sensing disabled",
+          "conditions_zh": "FM4WiFi，未重新训练；室内办公室，六台 AP（配 Atheros AR9271 网卡的笔记本），八个 Raspberry Pi 终端，20 MHz，固定 MCS 6，关闭载波侦听",
+          "evidence": "testbed",
+          "who": "FM4WiFi (Wojnar et al., AGH)",
+          "date": "2026-08-04",
+          "entry": "2026-08-06_arxiv-fm4wifi-flow-matching-cosr",
+          "url": "https://arxiv.org/abs/2608.04050"
+        },
+        {
+          "metric": "parallel_tx",
+          "value": 4.08,
+          "value_text": "4.08 (standard deviation 0.75); higher throughput than FM4WiFi, but only after convergence",
+          "conditions_en": "Hierarchical bandit on the same six-AP office testbed",
+          "conditions_zh": "分层老虎机，同一六 AP 办公室测试床；收敛后吞吐高于 FM4WiFi",
+          "evidence": "testbed",
+          "who": "Hierarchical bandit, measured by the FM4WiFi authors",
+          "date": "2026-08-04",
+          "entry": "2026-08-06_arxiv-fm4wifi-flow-matching-cosr",
+          "url": "https://arxiv.org/abs/2608.04050",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Online bandits in a hierarchy",
+          "name_zh": "分层在线老虎机",
+          "idea_en": "Learn by trial which APs, then which stations, then which power levels work together.",
+          "idea_zh": "通过试探依次学习哪些 AP、哪些终端、哪些功率等级可以配合。",
+          "strength_en": "Needs no channel model and adapts to the site; worked on a three-AP openwifi testbed, where over 80% of late actions used three parallel transmissions.",
+          "strength_zh": "无需信道模型并能适应现场；在三 AP 的 openwifi 测试床上有效，后期超过 80% 的动作为三路并发。",
+          "limit_en": "Convergence time grows quickly with the number of APs.",
+          "limit_zh": "收敛时间随 AP 数量迅速增长。",
+          "refs": [
+            {
+              "label": "Hierarchical bandit letter, 2025",
+              "entry": "2026-05-01_arxiv-hmab-co-sr",
+              "url": "https://arxiv.org/abs/2501.03680"
+            },
+            {
+              "label": "Simulation and testbed study, 2025",
+              "entry": "2026-05-01_arxiv-ml-co-sr-scheduling",
+              "url": "https://arxiv.org/abs/2505.07278"
+            },
+            {
+              "label": "Overview of both methods, 2026",
+              "entry": "2026-11-16_arxiv-ml-scalable-multi-ap-coordination-80211bn-hmab-fm4wifi",
+              "url": "https://arxiv.org/abs/2611.16634"
+            }
+          ]
+        },
+        {
+          "name_en": "Generate a schedule in one step",
+          "name_zh": "一步生成调度",
+          "idea_en": "A generative model trained offline proposes schedules and a learned predictor ranks them.",
+          "idea_zh": "离线训练的生成模型给出候选调度，由学习得到的预测器排序。",
+          "strength_en": "Sub-second for 30 and more APs in the authors' tests, and includes rate selection.",
+          "strength_zh": "作者测试中 30 台以上 AP 仍在一秒内完成，并包含速率选择。",
+          "limit_en": "Requires a wired central controller and an accelerator; no fine-tuning to one site yet.",
+          "limit_zh": "需要有线集中控制器和加速器；尚不能针对单一现场微调。",
+          "refs": [
+            {
+              "label": "FM4WiFi, 2026",
+              "entry": "2026-08-06_arxiv-fm4wifi-flow-matching-cosr",
+              "url": "https://arxiv.org/abs/2608.04050"
+            }
+          ]
+        },
+        {
+          "name_en": "Random candidates plus a learned scorer",
+          "name_zh": "随机候选加学习打分",
+          "idea_en": "Draw many random configurations and keep those a graph model scores highest.",
+          "idea_zh": "随机抽取大量配置，保留图模型打分最高的。",
+          "strength_en": "Simple; needs only AP-AP and AP-station signal strength.",
+          "strength_zh": "简单；只需 AP 间和 AP 与终端间的信号强度。",
+          "limit_en": "The learned scorer recovers 52-77% of what a perfect scorer would reach in open-space simulations.",
+          "limit_zh": "在开放空间仿真中，学习打分只能达到理想打分的 52-77%。",
+          "refs": [
+            {
+              "label": "Sample-and-Score, 2026",
+              "entry": "2026-10-28_arxiv-sample-and-score-surrogate-guided-co-sr-80211bn",
+              "url": "https://arxiv.org/abs/2610.36868"
+            }
+          ]
+        },
+        {
+          "name_en": "Optimal solver as a yardstick",
+          "name_zh": "以最优求解器作标尺",
+          "idea_en": "Solve the schedule as a mixed-integer program for throughput or fairness.",
+          "idea_zh": "把调度写成以吞吐或公平为目标的混合整数规划。",
+          "strength_en": "Gives a bound against which practical methods can be judged.",
+          "strength_zh": "给出衡量实用方法的上界。",
+          "limit_en": "Assumes full knowledge; the fair version takes nearly 50 minutes at 16 APs in the FM4WiFi authors' runs.",
+          "limit_zh": "假设信息完备；在 FM4WiFi 作者的运行中，公平版本在 16 台 AP 时需近 50 分钟。",
+          "refs": [
+            {
+              "label": "Simulation and testbed study, 2025",
+              "entry": "2026-05-01_arxiv-ml-co-sr-scheduling",
+              "url": "https://arxiv.org/abs/2505.07278"
+            },
+            {
+              "label": "FM4WiFi, 2026",
+              "entry": "2026-08-06_arxiv-fm4wifi-flow-matching-cosr",
+              "url": "https://arxiv.org/abs/2608.04050"
+            }
+          ]
+        },
+        {
+          "name_en": "Language-model agents that negotiate",
+          "name_zh": "由语言模型智能体协商",
+          "idea_en": "Each AP runs an agent that discusses coordination with its neighbours and keeps a memory of outcomes.",
+          "idea_zh": "每台 AP 运行一个智能体，与邻居讨论协调策略并记忆结果。",
+          "strength_en": "Changes strategy with interference and topology; the authors report outperforming a spatial-reuse baseline in simulation.",
+          "strength_zh": "能随干扰和拓扑改变策略；作者报告仿真中优于空间复用基线。",
+          "limit_en": "Simulation only; the abstract gives no decision time.",
+          "limit_zh": "仅有仿真；摘要未给出决策时间。",
+          "refs": [
+            {
+              "label": "LLM agents for MAPC, 2025",
+              "entry": "2026-05-01_arxiv-mapc-llm-agents",
+              "url": "https://arxiv.org/abs/2511.20719"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-01",
+          "event_en": "Hierarchical bandits are applied to Co-SR group selection, converging within a few seconds in simulation.",
+          "event_zh": "分层老虎机用于 Co-SR 分组选择，仿真中数秒内收敛。",
+          "entry": "2026-05-01_arxiv-hmab-co-sr",
+          "url": "https://arxiv.org/abs/2501.03680"
+        },
+        {
+          "date": "2025-05",
+          "event_en": "The method gains power selection, an optimal bound and a three-AP openwifi test.",
+          "event_zh": "该方法加入功率选择、最优上界和三 AP 的 openwifi 测试。",
+          "entry": "2026-05-01_arxiv-ml-co-sr-scheduling",
+          "url": "https://arxiv.org/abs/2505.07278"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "Language-model agents are proposed for the same decision.",
+          "event_zh": "有人提出用语言模型智能体做同一决策。",
+          "entry": "2026-05-01_arxiv-mapc-llm-agents",
+          "url": "https://arxiv.org/abs/2511.20719"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "FM4WiFi replaces search by generation and is tried on six APs built from off-the-shelf parts.",
+          "event_zh": "FM4WiFi 以生成代替搜索，并在用现成器件搭建的六台 AP 上试验。",
+          "entry": "2026-08-06_arxiv-fm4wifi-flow-matching-cosr",
+          "url": "https://arxiv.org/abs/2608.04050"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Sample-and-score drops the generator and keeps only the scorer.",
+          "event_zh": "Sample-and-score 去掉生成器，只保留打分模型。",
+          "entry": "2026-10-28_arxiv-sample-and-score-surrogate-guided-co-sr-80211bn",
+          "url": "https://arxiv.org/abs/2610.36868"
+        }
+      ],
+      "shipping_en": "No product documenting its Co-SR scheduler was found. The authors publish FM4WiFi and the six-AP testbed code as open source.",
+      "shipping_zh": "未找到公开说明 Co-SR 调度器的产品。作者已开源 FM4WiFi 和六 AP 测试床代码。",
+      "shipping_refs": [
+        {
+          "label": "FM4WiFi, 2026",
+          "entry": "2026-08-06_arxiv-fm4wifi-flow-matching-cosr",
+          "url": "https://arxiv.org/abs/2608.04050"
+        },
+        {
+          "label": "mapc-testbed repository (link given in the FM4WiFi paper)",
+          "entry": null,
+          "url": "https://github.com/ml4wifi-devs/mapc-testbed"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "In the sources read, no schedule time was reported on the processor of an actual AP or home gateway.",
+          "zh": "所读来源没有在真实 AP 或家庭网关处理器上报告调度时间。"
+        },
+        {
+          "en": "Testbeds stop at six APs; results for 16 to 30 APs are simulated.",
+          "zh": "测试床最多六台 AP；16 至 30 台的结果均为仿真。"
+        },
+        {
+          "en": "The six-AP test disabled carrier sensing, so behaviour next to uncoordinated Wi-Fi networks is not shown.",
+          "zh": "六 AP 测试关闭了载波侦听，因此未展示与不协调的 Wi-Fi 网络相邻时的表现。"
+        },
+        {
+          "en": "The published evaluations mostly use full-buffer downlink traffic; sub-second schedules under bursty traffic are not measured.",
+          "zh": "已发表评估多用下行满缓冲业务；突发业务下的亚秒级调度未见实测。"
+        }
+      ]
+    },
+    {
+      "id": "nulling-and-joint-transmission",
+      "question_en": "What do APs gain by steering nulls at each other's stations, or by transmitting jointly as one array?",
+      "question_zh": "AP 向对方终端方向形成零陷，或像同一阵列那样联合发送，能获得多少收益？",
+      "summary_en": "Two levels exist. With coordinated beamforming (Co-BF) each AP serves its own station and places a null on its neighbour's; commodity Intel 802.11n cards reached 1.7 times the TCP throughput of standard 802.11 in 2013, and MediaTek states 1.2 to 1.5 times for a two-AP mesh. With joint transmission the APs act as one phase-aligned array; a 10-AP software-radio testbed reported 8.1 to 9.4 times in 2012, and 1.8 times with unmodified 802.11n cards and two APs. Recent 802.11bn work is simulated and shows two limits: nulling fails when both stations lie in the same direction, and channel feedback can consume the gain.",
+      "summary_zh": "分为两个层次。协调波束成形（Co-BF）中，每台 AP 服务自己的终端，并在邻居终端方向形成零陷；2013 年用商用 Intel 802.11n 网卡实现的 TCP 吞吐为标准 802.11 的 1.7 倍，联发科称双 AP mesh 为 1.2 至 1.5 倍。联合发送中，多台 AP 像一个相位对齐的阵列；2012 年的 10 AP 软件无线电测试床报告 8.1 至 9.4 倍，使用未改动的 802.11n 网卡、两台 AP 时为 1.8 倍。近期 802.11bn 相关工作均为仿真，显示出两个限制：两个终端位于同一方向时零陷失效；信道反馈开销可能吃掉增益。",
+      "metrics": [
+        {
+          "id": "throughput_ratio",
+          "label_en": "Throughput relative to the stated reference",
+          "label_zh": "相对所述参照的吞吐倍数",
+          "unit": "x",
+          "better": "higher"
+        },
+        {
+          "id": "interference_cut_db",
+          "label_en": "Interference reduction at the neighbour's station",
+          "label_zh": "邻居终端处的干扰降幅",
+          "unit": "dB",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "throughput_ratio",
+          "value": 9.4,
+          "value_text": "median gain of 8.1 to 9.4 times (upper end listed)",
+          "conditions_en": "Joint transmission from 10 phase-aligned APs; USRP2 software radios and software-radio clients in a dense room, 10 MHz channel at 2.4 GHz; reference is 802.11",
+          "conditions_zh": "10 台相位对齐的 AP 联合发送；USRP2 软件无线电及软件无线电终端，密集房间，2.4 GHz 10 MHz 信道；参照为 802.11",
+          "evidence": "testbed",
+          "who": "JMB / MegaMIMO (Rahul, Kumar, Katabi, MIT)",
+          "date": "2012-08",
+          "entry": null,
+          "url": "https://www.cl.cam.ac.uk/teaching/1314/R02/papers/megamimo-sigcomm2012.pdf"
+        },
+        {
+          "metric": "throughput_ratio",
+          "value": 1.8,
+          "value_text": "median 1.8 times (1.65 to 2 times)",
+          "conditions_en": "Joint transmission from two 2-antenna APs to two unmodified 2-antenna 802.11n clients; reference is 802.11n",
+          "conditions_zh": "两台双天线 AP 向两个未改动的双天线 802.11n 终端联合发送；参照为 802.11n",
+          "evidence": "testbed",
+          "who": "JMB / MegaMIMO (Rahul, Kumar, Katabi, MIT)",
+          "date": "2012-08",
+          "entry": null,
+          "url": "https://www.cl.cam.ac.uk/teaching/1314/R02/papers/megamimo-sigcomm2012.pdf"
+        },
+        {
+          "metric": "throughput_ratio",
+          "value": 1.7,
+          "value_text": "1.7 times total TCP throughput per client",
+          "conditions_en": "Interference nulling between two APs, single-antenna clients; Intel 5300 802.11n cards with a driver patch, in a 20-node network; reference is standard 802.11",
+          "conditions_zh": "两台 AP 之间做干扰零陷，单天线终端；Intel 5300 802.11n 网卡加驱动补丁，20 节点网络；参照为标准 802.11",
+          "evidence": "testbed",
+          "who": "OpenRF (Kumar et al., MIT, UW)",
+          "date": "2013-08",
+          "entry": null,
+          "url": "https://homes.cs.washington.edu/~gshyam/Papers/openrf.pdf"
+        },
+        {
+          "metric": "throughput_ratio",
+          "value": 1.5,
+          "value_text": "20% to 50% more throughput (upper end listed, as a ratio)",
+          "conditions_en": "Stated for next-generation MediaTek Filogic in a mesh of one control AP and one agent AP; method, band and reference not given",
+          "conditions_zh": "针对下一代联发科 Filogic，一台主控 AP 加一台代理 AP 的 mesh；未说明方法、频段和参照",
+          "evidence": "vendor-claim",
+          "who": "MediaTek white paper",
+          "date": "2024-10",
+          "entry": null,
+          "url": "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/White_Papers/MDT3011_Pioneering_the_Future_with_WiFi8.pdf"
+        },
+        {
+          "metric": "throughput_ratio",
+          "value": 1.6,
+          "value_text": "about 350 Mb/s per network, about 60% more than DCF",
+          "conditions_en": "Co-BF with two 8-antenna APs 3 m apart, 80 MHz, stations well separated in angle, line of sight; perfect channel knowledge, feedback overhead not counted",
+          "conditions_zh": "两台 8 天线 AP 相距 3 m 做 Co-BF，80 MHz，两终端角度间隔大，视距；假设信道完全已知，不计反馈开销",
+          "evidence": "simulated",
+          "who": "Wilhelmi et al. (UPF, Nokia and others)",
+          "date": "2026-12-17",
+          "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+          "url": "https://arxiv.org/abs/2606.13759"
+        },
+        {
+          "metric": "throughput_ratio",
+          "value": 0,
+          "value_text": "0 Mb/s for one network; the other keeps about 220 Mb/s",
+          "conditions_en": "Same setup when the neighbour's station lies in line with the AP's own station",
+          "conditions_zh": "同一设置，当邻居终端与本 AP 的终端处于同一方向时",
+          "evidence": "simulated",
+          "who": "Wilhelmi et al. (UPF, Nokia and others)",
+          "date": "2026-12-17",
+          "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+          "url": "https://arxiv.org/abs/2606.13759"
+        },
+        {
+          "metric": "throughput_ratio",
+          "value": 1.399,
+          "value_text": "39.9% more throughput, with lower 99th-percentile latency (median latency slightly higher)",
+          "conditions_en": "Co-BF with learned compression of channel feedback; 6 stations per AP, 80 MHz at 5.3 GHz, ray-traced rooms; reference is two APs on separate 40 MHz channels",
+          "conditions_zh": "采用学习式信道反馈压缩的 Co-BF；每 AP 6 个终端，5.3 GHz 80 MHz，射线追踪房间；参照为两台 AP 各用 40 MHz 信道",
+          "evidence": "simulated",
+          "who": "Aboushehada et al. (UPF, Nokia)",
+          "date": "2026-04-15",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.13500"
+        },
+        {
+          "metric": "interference_cut_db",
+          "value": 12,
+          "value_text": "12 dB lower interference-to-noise ratio on average",
+          "conditions_en": "Interference nulling with Intel 5300 802.11n cards; the authors attribute the limit to coarse channel feedback (30 sub-carriers, 24 bits per matrix)",
+          "conditions_zh": "Intel 5300 802.11n 网卡做干扰零陷；作者把上限归因于粗粒度信道反馈（30 个子载波，每矩阵 24 比特）",
+          "evidence": "testbed",
+          "who": "OpenRF (Kumar et al., MIT, UW)",
+          "date": "2013-08",
+          "entry": null,
+          "url": "https://homes.cs.washington.edu/~gshyam/Papers/openrf.pdf"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Null towards the neighbour's station",
+          "name_zh": "向邻居终端形成零陷",
+          "idea_en": "Each AP learns the channel to the other AP's station and shapes its beam to cancel there.",
+          "idea_zh": "每台 AP 获知到对方终端的信道，并调整波束使该处信号抵消。",
+          "strength_en": "No phase alignment or data sharing between APs; shown on commodity cards.",
+          "strength_zh": "AP 之间无需相位对齐或共享数据；已在商用网卡上验证。",
+          "limit_en": "Uses up antennas and fails when stations line up; needs feedback from the other network's stations.",
+          "limit_zh": "占用天线自由度，终端同方向时失效；需要对方网络的终端反馈信道。",
+          "refs": [
+            {
+              "label": "OpenRF, 2013",
+              "entry": null,
+              "url": "https://homes.cs.washington.edu/~gshyam/Papers/openrf.pdf"
+            },
+            {
+              "label": "MAPC tutorial, 2026",
+              "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+              "url": "https://arxiv.org/abs/2606.13759"
+            }
+          ]
+        },
+        {
+          "name_en": "Compress the channel feedback",
+          "name_zh": "压缩信道反馈",
+          "idea_en": "Stations send a learned compact code of the channel in place of the standard angles.",
+          "idea_zh": "终端用学习得到的紧凑编码代替标准角度反馈信道。",
+          "strength_en": "Cuts sounding overhead by more than 50% in simulation; with standard feedback Co-BF had higher latency than separate channels at 6 stations per AP.",
+          "strength_zh": "仿真中探测开销减少 50% 以上；用标准反馈时，每 AP 6 个终端下 Co-BF 时延高于分信道方案。",
+          "limit_en": "Model trained on the same simulated site; transfer to other rooms untested.",
+          "limit_zh": "模型在同一仿真场景上训练；未测试迁移到其他房间。",
+          "refs": [
+            {
+              "label": "Autoencoder feedback for Co-BF, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2604.13500"
+            }
+          ]
+        },
+        {
+          "name_en": "Joint transmission with over-the-air phase alignment",
+          "name_zh": "空口相位对齐的联合发送",
+          "idea_en": "A lead AP provides a reference signal and the others correct their phase before every joint packet.",
+          "idea_zh": "由主 AP 提供参考信号，其他 AP 在每个联合数据包之前校正相位。",
+          "strength_en": "Throughput grows with the number of APs; phase error below 0.05 rad at the 95th percentile.",
+          "strength_zh": "吞吐随 AP 数增长；95 分位相位误差低于 0.05 弧度。",
+          "limit_en": "All APs need all data and tight alignment; beyond what papers describe for 802.11bn.",
+          "limit_zh": "所有 AP 都需持有全部数据并严格对齐；论文将其列为 802.11bn 之后的方向。",
+          "refs": [
+            {
+              "label": "JMB, 2012",
+              "entry": null,
+              "url": "https://www.cl.cam.ac.uk/teaching/1314/R02/papers/megamimo-sigcomm2012.pdf"
+            },
+            {
+              "label": "MegaMIMO 2.0, 2016",
+              "entry": null,
+              "url": "https://people.csail.mit.edu/rahul/papers/rtmegamimo-sigcomm2016.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Synchronise APs over fibre",
+          "name_zh": "经光纤同步 AP",
+          "idea_en": "Distribute clock and time over the wired backhaul so APs can share one frame.",
+          "idea_zh": "经有线回传分发时钟和时间，使多台 AP 合成同一帧。",
+          "strength_en": "On openwifi, the carrier frequency difference between two APs stayed within ±100 Hz and the largest timing deviation is ±48 ns.",
+          "strength_zh": "在 openwifi 上，两台 AP 的载波频率差保持在 ±100 Hz 以内，最大定时偏差为 ±48 ns。",
+          "limit_en": "Demonstrated for shared-frequency frames (Co-OFDMA), not yet for beamforming or joint transmission.",
+          "limit_zh": "演示的是共享频率资源的帧（Co-OFDMA），尚未用于波束成形或联合发送。",
+          "refs": [
+            {
+              "label": "Co-OFDMA over fibre, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2507.10210"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2012-08",
+          "event_en": "JMB shows phase-aligned joint transmission from separate APs, with software-radio and 802.11n clients.",
+          "event_zh": "JMB 展示分离 AP 的相位对齐联合发送，终端包括软件无线电和 802.11n 网卡。",
+          "entry": null,
+          "url": "https://www.cl.cam.ac.uk/teaching/1314/R02/papers/megamimo-sigcomm2012.pdf"
+        },
+        {
+          "date": "2013-08",
+          "event_en": "OpenRF performs cross-AP nulling on commodity 802.11n cards under real TCP traffic.",
+          "event_zh": "OpenRF 在商用 802.11n 网卡上、真实 TCP 业务下实现跨 AP 零陷。",
+          "entry": null,
+          "url": "https://homes.cs.washington.edu/~gshyam/Papers/openrf.pdf"
+        },
+        {
+          "date": "2016-08",
+          "event_en": "MegaMIMO 2.0 runs joint transmission in real time: median 120 Mb/s to four moving clients from four APs.",
+          "event_zh": "MegaMIMO 2.0 实时运行联合发送：四台 AP 向四个移动终端发送，中位吞吐 120 Mb/s。",
+          "entry": null,
+          "url": "https://people.csail.mit.edu/rahul/papers/rtmegamimo-sigcomm2016.pdf"
+        },
+        {
+          "date": "2024-10",
+          "event_en": "MediaTek states 20-50% for Co-BF on a two-AP mesh with its next-generation Filogic.",
+          "event_zh": "联发科称其下一代 Filogic 的双 AP mesh 上 Co-BF 提升 20-50%。",
+          "entry": null,
+          "url": "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/White_Papers/MDT3011_Pioneering_the_Future_with_WiFi8.pdf"
+        },
+        {
+          "date": "2025-07",
+          "event_en": "Two openwifi APs build one shared frame using fibre synchronisation.",
+          "event_zh": "两台 openwifi AP 借助光纤同步合成一个共享帧。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.10210"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "A simulation with feedback overhead shows Co-BF with standard feedback having higher latency than plain channel splitting at 6 stations per AP.",
+          "event_zh": "计入反馈开销的仿真显示，每 AP 6 个终端时，采用标准反馈的 Co-BF 时延高于简单分信道。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.13500"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "The revised tutorial reports nearly doubled throughput in random two-AP placements, as an upper bound with perfect channel knowledge.",
+          "event_zh": "修订版教程报告随机双 AP 布置中吞吐接近翻倍，属信道完全已知时的上界。",
+          "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+          "url": "https://arxiv.org/abs/2606.13759"
+        }
+      ],
+      "shipping_en": "No shipping product with documented Co-BF or joint transmission across APs was found. MediaTek gives Co-BF throughput figures for its next-generation Filogic in a white paper, without naming a product. OpenRF was released as a driver patch for Intel 5300 cards.",
+      "shipping_zh": "未找到有文档说明跨 AP Co-BF 或联合发送的在售产品。联发科在白皮书中给出其下一代 Filogic 的 Co-BF 吞吐数据，但未指明产品。OpenRF 以 Intel 5300 网卡驱动补丁形式发布。",
+      "shipping_refs": [
+        {
+          "label": "MediaTek white paper, 2024",
+          "entry": null,
+          "url": "https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/White_Papers/MDT3011_Pioneering_the_Future_with_WiFi8.pdf"
+        },
+        {
+          "label": "OpenRF, 2013",
+          "entry": null,
+          "url": "https://homes.cs.washington.edu/~gshyam/Papers/openrf.pdf"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No over-the-air Co-BF measurement on 802.11be or 802.11bn hardware with a published method was found.",
+          "zh": "未找到在 802.11be 或 802.11bn 硬件上、方法公开的 Co-BF 空口实测。"
+        },
+        {
+          "en": "How long a null lasts while people or stations move is not measured in the Co-BF sources read.",
+          "zh": "所读 Co-BF 来源没有实测人员或终端移动时零陷能维持多久。"
+        },
+        {
+          "en": "Joint transmission results use 10 or 20 MHz channels; phase alignment at 160 or 320 MHz is not shown.",
+          "zh": "联合发送结果使用 10 或 20 MHz 信道；未展示 160 或 320 MHz 下的相位对齐。"
+        },
+        {
+          "en": "Learned feedback compression has not been tested on a site it was not trained on.",
+          "zh": "学习式反馈压缩尚未在训练场景之外测试。"
+        }
+      ]
+    },
+    {
+      "id": "co-tdma-latency",
+      "question_en": "How much latency does sharing a transmission opportunity between APs remove, and who pays for it?",
+      "question_zh": "AP 之间共享发送机会能减少多少时延，代价由谁承担？",
+      "summary_en": "In coordinated time division (Co-TDMA) the AP that wins the channel hands part of its time to a neighbour. The published numbers are all simulated. For real-time game traffic, 95th-percentile latency fell by about 12-24%; mean channel access delay fell by 30-76% in the tutorial's scenarios. Throughput does not rise, and an AP outside the group can suffer: its delay grew by 28% in one layout and its throughput fell by 46% in another. A 2026 learning scheduler is reported to improve the neighbours as well, though its gains appear only in figures.",
+      "summary_zh": "在协调时分（Co-TDMA）中，赢得信道的 AP 把部分时间让给邻居。已发表数据均为仿真。对实时游戏业务，95 分位时延下降约 12-24%；教程各场景中平均信道接入时延下降 30-76%。吞吐并不提高，组外 AP 还可能受损：一种布局下其时延增加 28%，另一种布局下其吞吐下降 46%。2026 年的一种学习型调度器据报告也能改善邻居网络，但其增益只以曲线图给出。",
+      "metrics": [
+        {
+          "id": "latency_cut_pct",
+          "label_en": "Latency or access-delay reduction inside the group",
+          "label_zh": "组内时延或接入时延降幅",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "outsider_delay_pct",
+          "label_en": "Delay change at an AP outside the group",
+          "label_zh": "组外 AP 的时延变化",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "latency_cut_pct",
+          "value": 24,
+          "value_text": "about 12-24%; 8.59 ms to 6.55 ms at the most congested point",
+          "conditions_en": "95th-percentile end-to-end latency of real-time mobile game traffic; two coordinated APs in an enterprise layout, 5 GHz, 80 MHz, MCS 7, five video-call stations per network",
+          "conditions_zh": "实时手游业务 95 分位端到端时延；企业布局中两台协调 AP，5 GHz，80 MHz，MCS 7，每网络五个视频通话终端",
+          "evidence": "simulated",
+          "who": "Lee et al.",
+          "date": "2025-08-26",
+          "entry": "2026-05-01_arxiv-co-tdma-802-11bn",
+          "url": "https://arxiv.org/abs/2508.18755"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 10,
+          "value_text": "39.08 ms to 35.19 ms (10% derived)",
+          "conditions_en": "Same setup with virtual-reality traffic, five video-call stations per network",
+          "conditions_zh": "同一设置，虚拟现实业务，每网络五个视频通话终端",
+          "evidence": "simulated",
+          "who": "Lee et al.",
+          "date": "2025-08-26",
+          "entry": "2026-05-01_arxiv-co-tdma-802-11bn",
+          "url": "https://arxiv.org/abs/2508.18755"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 30,
+          "value_text": "about 30%, from about 5.8 ms to about 4.0 ms",
+          "conditions_en": "Mean channel access delay of the two coordinated APs; three APs in a row that all hear each other, 60 Mb/s each; aggregate throughput 3% lower",
+          "conditions_zh": "两台协调 AP 的平均信道接入时延；三台 AP 成一排且互相可听，各 60 Mb/s；总吞吐低 3%",
+          "evidence": "simulated",
+          "who": "Wilhelmi et al. (UPF, Nokia and others)",
+          "date": "2026-12-17",
+          "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+          "url": "https://arxiv.org/abs/2606.13759"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 68,
+          "value_text": "68% averaged over three networks (59% with one group only)",
+          "conditions_en": "Channel access delay; three APs in a row, the outer two cannot hear each other, middle AP belongs to two groups; outer networks lose 25% throughput",
+          "conditions_zh": "信道接入时延；三台 AP 成一排，两端互相听不到，中间 AP 同属两个组；两端网络吞吐下降 25%",
+          "evidence": "simulated",
+          "who": "Wilhelmi et al. (UPF, Nokia and others)",
+          "date": "2026-12-17",
+          "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+          "url": "https://arxiv.org/abs/2606.13759"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 76,
+          "value_text": "76% lower channel access delay, throughput similar to DCF",
+          "conditions_en": "100 random placements of two APs with one station each, 20 MHz, full buffer, equal split of time",
+          "conditions_zh": "两台 AP 各带一个终端的 100 次随机布置，20 MHz，满缓冲，时间平分",
+          "evidence": "simulated",
+          "who": "Wilhelmi et al. (UPF, Nokia and others)",
+          "date": "2026-12-17",
+          "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+          "url": "https://arxiv.org/abs/2606.13759"
+        },
+        {
+          "metric": "outsider_delay_pct",
+          "value": 28,
+          "value_text": "+28% delay, throughput preserved",
+          "conditions_en": "Third AP left out of the group, all three hear each other",
+          "conditions_zh": "第三台 AP 不在组内，三台互相可听",
+          "evidence": "simulated",
+          "who": "Wilhelmi et al. (UPF, Nokia and others)",
+          "date": "2026-12-17",
+          "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+          "url": "https://arxiv.org/abs/2606.13759"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Rule-based time sharing",
+          "name_zh": "基于规则的时间共享",
+          "idea_en": "Poll the neighbour, then give it part of the transmission opportunity for urgent traffic.",
+          "idea_zh": "先询问邻居，再把发送机会的一部分让给它发送紧急业务。",
+          "strength_en": "Works in any geometry, since only one AP transmits at a time.",
+          "strength_zh": "每次只有一台 AP 发送，因此不受几何位置限制。",
+          "limit_en": "Polling frames cost airtime, and frames overheard by outsiders make them defer.",
+          "limit_zh": "询问帧占用空口时间，组外 AP 听到这些帧后会退避。",
+          "refs": [
+            {
+              "label": "Lee et al., 2025",
+              "entry": "2026-05-01_arxiv-co-tdma-802-11bn",
+              "url": "https://arxiv.org/abs/2508.18755"
+            },
+            {
+              "label": "MAPC tutorial, 2026",
+              "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+              "url": "https://arxiv.org/abs/2606.13759"
+            }
+          ]
+        },
+        {
+          "name_en": "Learn the schedule on the AP",
+          "name_zh": "在 AP 上学习调度",
+          "idea_en": "A reinforcement learner picks downlink, uplink or sharing at each step, with a reward that trades latency against throughput.",
+          "idea_zh": "强化学习体在每一步选择下行、上行或共享，奖励函数在时延与吞吐间折中。",
+          "strength_en": "Halves memory against a standard deep Q-learner (about 399 KB against 793 KB); reported to lower latency and loss in neighbouring legacy networks too.",
+          "strength_zh": "内存约为标准深度 Q 学习的一半（约 399 KB 对 793 KB）；据报告也能降低相邻传统网络的时延和丢包。",
+          "limit_en": "Gives up some throughput; run time was estimated for a Cortex-A53, not measured.",
+          "limit_zh": "牺牲部分吞吐；运行时间是按 Cortex-A53 估算而非实测。",
+          "refs": [
+            {
+              "label": "On-device learning for Co-TDMA, 2026",
+              "entry": "2026-12-17_arxiv-drl-coordinated-tdma-80211bn-on-device-deep-mc-scheduling",
+              "url": "https://arxiv.org/abs/2612.23046"
+            }
+          ]
+        },
+        {
+          "name_en": "Time sharing plus spatial reuse",
+          "name_zh": "时间共享叠加空间复用",
+          "idea_en": "Share the opportunity, and transmit together whenever geometry permits.",
+          "idea_zh": "共享发送机会，几何条件允许时同时发送。",
+          "strength_en": "Adds the throughput that plain time sharing lacks: over 140% more than time sharing alone in 90% of simulated scenarios with four overlapping APs.",
+          "strength_zh": "补上单纯时间共享缺少的吞吐增益：四台 AP 重叠时，90% 的仿真场景中比单纯时间共享高 140% 以上。",
+          "limit_en": "Depends on geometry in the same way as Co-SR.",
+          "limit_zh": "与 Co-SR 一样依赖几何位置。",
+          "refs": [
+            {
+              "label": "Co-TDMA with spatial reuse, 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2112.00515"
+            },
+            {
+              "label": "MAPC tutorial, 2026",
+              "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+              "url": "https://arxiv.org/abs/2606.13759"
+            }
+          ]
+        },
+        {
+          "name_en": "Aligned protected periods across APs",
+          "name_zh": "跨 AP 对齐的保护时段",
+          "idea_en": "Neighbouring APs announce and respect each other's reserved service periods (coordinated restricted target wake time, Co-RTWT).",
+          "idea_zh": "相邻 AP 公布并遵守彼此预留的服务时段（协调受限目标唤醒时间，Co-RTWT）。",
+          "strength_en": "Targets periodic traffic; protection is scheduled in advance.",
+          "strength_zh": "面向周期性业务；保护时段可预先安排。",
+          "limit_en": "A 2026 paper states that it has not yet been thoroughly investigated and only outlines planned tests.",
+          "limit_zh": "2026 年一篇论文指出其尚未得到充分研究，文中只给出测试计划。",
+          "refs": [
+            {
+              "label": "Co-RTWT research outline, 2026",
+              "entry": null,
+              "url": "https://dl.ifip.org/db/conf/networking/networking2026/1571279029.pdf"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-12",
+          "event_en": "A simulation study finds no significant throughput gain from time sharing alone.",
+          "event_zh": "仿真研究发现仅靠时间共享没有明显吞吐增益。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2112.00515"
+        },
+        {
+          "date": "2025-08",
+          "event_en": "Evaluation shifts to 95th-percentile latency and jitter of game and virtual-reality traffic.",
+          "event_zh": "评估转向游戏和虚拟现实业务的 95 分位时延与抖动。",
+          "entry": "2026-05-01_arxiv-co-tdma-802-11bn",
+          "url": "https://arxiv.org/abs/2508.18755"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A learning scheduler small enough for an AP processor is proposed, by the authors' estimate.",
+          "event_zh": "有人提出按作者估算可在 AP 处理器上运行的学习型调度器。",
+          "entry": "2026-12-17_arxiv-drl-coordinated-tdma-80211bn-on-device-deep-mc-scheduling",
+          "url": "https://arxiv.org/abs/2612.23046"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "The revised tutorial quantifies harm to networks outside the group and tests 100 random placements.",
+          "event_zh": "修订版教程量化了对组外网络的影响，并测试 100 个随机布置。",
+          "entry": "2026-06-15_arxiv-11bn-mapc-tutorial-d14",
+          "url": "https://arxiv.org/abs/2606.13759"
+        }
+      ],
+      "shipping_en": "No product documenting Co-TDMA or Co-RTWT was found, and no hardware prototype of Co-TDMA. The Kom8ndor simulator, which models Co-TDMA, is open source.",
+      "shipping_zh": "未找到有文档说明 Co-TDMA 或 Co-RTWT 的产品，也未找到 Co-TDMA 的硬件原型。支持 Co-TDMA 的 Kom8ndor 仿真器已开源。",
+      "shipping_refs": [
+        {
+          "label": "Kom8ndor simulator, 2026",
+          "entry": "2026-06-26_arxiv-kom8ndor-wifi8-simulator",
+          "url": "https://arxiv.org/abs/2606.25435"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No over-the-air measurement of Co-TDMA was found.",
+          "zh": "未找到 Co-TDMA 的空口实测。"
+        },
+        {
+          "en": "No Co-RTWT evaluation with numbers was found among the sources read.",
+          "zh": "所读来源中没有给出数据的 Co-RTWT 评估。"
+        },
+        {
+          "en": "The learning scheduler was tested with one real-time application (voice) and two coordinated APs.",
+          "zh": "学习型调度器只测试了一种实时应用（语音）和两台协调 AP。"
+        },
+        {
+          "en": "Harm to uncoordinated neighbours is shown for three APs only; dense apartment blocks are not covered.",
+          "zh": "对未协调邻居的损害只在三台 AP 上展示，未覆盖密集公寓楼。"
+        }
+      ]
+    },
+    {
+      "id": "npca-gain",
+      "question_en": "What does moving to a non-primary channel gain when a neighbour occupies the primary one?",
+      "question_zh": "邻居占用主信道时，转到非主信道发送能带来多少收益？",
+      "summary_en": "Non-primary channel access (NPCA) lets a network use the idle part of a wide channel while a neighbour holds the primary part; it needs no agreement between APs. ASUS measured on its own GT-BN98 Pro routers 71% more download throughput under interference and latency back from 12 ms to 2 ms, between two routers one metre apart. Intel and Broadcom report about 30% more aggregate throughput in a cross-vendor demonstration. Simulations agree on the pattern: gains need load on the neighbour and an idle secondary channel, and turn slightly negative when both halves are full.",
+      "summary_zh": "非主信道接入（NPCA）让网络在邻居占用主信道时使用宽信道中空闲的部分，不需要 AP 之间达成协议。华硕在自家 GT-BN98 Pro 路由器上实测，干扰下的下载吞吐提高 71%，时延从 12 ms 回到 2 ms，测试链路为相距 1 米的两台路由器。英特尔与博通在跨厂商演示中报告总吞吐提高约 30%。各仿真的规律一致：只有邻居有负载且辅信道空闲时才有增益，两半信道都占满时略为负增益。",
+      "metrics": [
+        {
+          "id": "throughput_gain_pct",
+          "label_en": "Throughput change with NPCA on",
+          "label_zh": "开启 NPCA 后的吞吐变化",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "latency_cut_pct",
+          "label_en": "Latency reduction with NPCA on",
+          "label_zh": "开启 NPCA 后的时延降幅",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "throughput_gain_pct",
+          "value": 71,
+          "value_text": "download +71%, upload +75%, against the interfered case without NPCA",
+          "conditions_en": "Two ROG Rapture GT-BN98 Pro routers 1 m apart linked over multi-link operation, a third router 10 m away interfering; interference duty cycle, band and channel width not stated",
+          "conditions_zh": "两台 ROG Rapture GT-BN98 Pro 相距 1 m，经多链路操作互连，第三台路由器在约 10 m 外施加干扰；未说明干扰占空比、频段和信道宽度",
+          "evidence": "testbed",
+          "who": "ASUS, testing its own product",
+          "date": "2026-12-14",
+          "entry": "2026-12-29_asus-gt-bn98-pro-npca-interference-test",
+          "url": "https://edgeup.asus.com/2026/we-tested-npca-in-wifi-8-heres-what-we-found/"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 30,
+          "value_text": "roughly 30% higher aggregate throughput",
+          "conditions_en": "Broadcom-based Wi-Fi 8 AP with an Intel Wi-Fi 8 client, live demonstration with a second AP on the same channel; no test method or absolute values published",
+          "conditions_zh": "博通方案 Wi-Fi 8 AP 与英特尔 Wi-Fi 8 终端的现场演示，同信道另有一台 AP；未公布测试方法和绝对值",
+          "evidence": "vendor-claim",
+          "who": "Intel, as reported by Wi-Fi NOW",
+          "date": "2026-10-27",
+          "entry": "2026-11-19_wifinow-intel-broadcom-wifi8-interop-npca-demo-london",
+          "url": "https://wifinowglobal.com/news-blog/intel-broadcom-conduct-worlds-first-cross-vendor-public-wi-fi-8-interop-npca-spectrum-efficiency-gain-demo/"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 80,
+          "value_text": "up to about 80%",
+          "conditions_en": "MediaTek Filogic 8800 with an enhanced variant called NPCA+, congested overlapping networks; method not given",
+          "conditions_zh": "联发科 Filogic 8800，增强版本 NPCA+，拥塞的重叠网络；未说明方法",
+          "evidence": "vendor-claim",
+          "who": "MediaTek / Airoha",
+          "date": "2026-10-06",
+          "entry": "2026-10-12_mediatek-filogic-8800-dso-npca-networkx",
+          "url": "https://www.airoha.com/news/p/nCG3ovL6jpqzGZsB"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 80,
+          "value_text": "882 against 490 Mbps (1.8 times)",
+          "conditions_en": "Model of two networks sharing the primary 80 MHz channel, both at MCS 11; the network with NPCA has an idle second 80 MHz channel",
+          "conditions_zh": "两个网络共用 80 MHz 主信道的模型，均为 MCS 11；支持 NPCA 的网络另有空闲的 80 MHz 辅信道",
+          "evidence": "simulated",
+          "who": "Bellalta et al. (UPF, Nokia)",
+          "date": "2025-08-07",
+          "entry": "2026-05-04_arxiv-npca-802-11bn-modeling",
+          "url": "https://arxiv.org/abs/2504.15774"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 36,
+          "value_text": "16.1% to 36.0% (upper end listed); negative when the neighbour offers more than 500 Mbps",
+          "conditions_en": "Network with NPCA can reach 160 MHz, its reference without NPCA is limited to 80 MHz; neighbour on the overlapping part; 50 microsecond switching delay",
+          "conditions_zh": "支持 NPCA 的网络可用到 160 MHz，无 NPCA 的参照限于 80 MHz；邻居占用重叠部分；切换时延 50 微秒",
+          "evidence": "simulated",
+          "who": "CUHK, Huawei, Tsinghua SIGS",
+          "date": "2026-07-22",
+          "entry": "2026-07-24_arxiv-wifi8-uhr-mechanisms-verification",
+          "url": "https://arxiv.org/abs/2607.19931"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": 40,
+          "value_text": "can exceed 40% (lower bound listed)",
+          "conditions_en": "160 MHz network with NPCA overlapping an 80 MHz neighbour on the primary channel, traffic rate 500 Mbps so that the neighbour densely occupies the primary channel; no gain at low load",
+          "conditions_zh": "支持 NPCA 的 160 MHz 网络与 80 MHz 邻居在主信道重叠，速率达 500 Mbps 时主信道被邻居密集占用；低负载时无增益",
+          "evidence": "simulated",
+          "who": "CUHK, Huawei, Tsinghua SIGS",
+          "date": "2026-07-22",
+          "entry": "2026-07-24_arxiv-wifi8-uhr-mechanisms-verification",
+          "url": "https://arxiv.org/abs/2607.19931"
+        },
+        {
+          "metric": "throughput_gain_pct",
+          "value": -3.7,
+          "value_text": "626 against 650 Mbps aggregate (-3.7% derived)",
+          "conditions_en": "Three networks, with a fully active one already on the secondary channel; sum over all networks",
+          "conditions_zh": "三个网络，其中一个始终活跃的网络已占用辅信道；为所有网络之和",
+          "evidence": "simulated",
+          "who": "Bellalta et al. (UPF, Nokia)",
+          "date": "2025-08-07",
+          "entry": "2026-05-04_arxiv-npca-802-11bn-modeling",
+          "url": "https://arxiv.org/abs/2504.15774"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 83,
+          "value_text": "up to 83%: 12 ms to 2 ms, the level without interference",
+          "conditions_en": "Same ASUS router-to-router test",
+          "conditions_zh": "同一华硕路由器对路由器测试",
+          "evidence": "testbed",
+          "who": "ASUS, testing its own product",
+          "date": "2026-12-14",
+          "entry": "2026-12-29_asus-gt-bn98-pro-npca-interference-test",
+          "url": "https://edgeup.asus.com/2026/we-tested-npca-in-wifi-8-heres-what-we-found/"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 50,
+          "value_text": "up to 50% lower latency",
+          "conditions_en": "Same Intel and Broadcom demonstration; no absolute values",
+          "conditions_zh": "同一英特尔与博通演示；无绝对值",
+          "evidence": "vendor-claim",
+          "who": "Intel, as reported by Wi-Fi NOW",
+          "date": "2026-10-27",
+          "entry": "2026-11-19_wifinow-intel-broadcom-wifi8-interop-npca-demo-london",
+          "url": "https://wifinowglobal.com/news-blog/intel-broadcom-conduct-worlds-first-cross-vendor-public-wi-fi-8-interop-npca-spectrum-efficiency-gain-demo/"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 71.9,
+          "value_text": "49.2% to 71.9% at 150-500 Mbps per network (upper end listed); 27.4% at 1,000 Mbps",
+          "conditions_en": "Two overlapping networks with equal rising load; little change at 100 Mbps and below",
+          "conditions_zh": "两个重叠网络，负载同步上升；100 Mbps 及以下变化很小",
+          "evidence": "simulated",
+          "who": "CUHK, Huawei, Tsinghua SIGS",
+          "date": "2026-07-22",
+          "entry": "2026-07-24_arxiv-wifi8-uhr-mechanisms-verification",
+          "url": "https://arxiv.org/abs/2607.19931"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Switch on detecting a neighbour's frame",
+          "name_zh": "检测到邻居帧后切换",
+          "idea_en": "On hearing a neighbour's transmission on the primary channel, AP and station move to an agreed second channel and return before it ends.",
+          "idea_zh": "在主信道上听到邻居发送时，AP 与终端转到约定的第二信道，并在其结束前返回。",
+          "strength_en": "Also removes the slowdown caused by a slow neighbour: 3.9 times the throughput in the model when the neighbour uses a low rate (MCS 1).",
+          "strength_zh": "还能消除慢速邻居造成的拖累：模型中邻居用低速率（MCS 1）时吞吐为 3.9 倍。",
+          "limit_en": "Switching and polling cost time; no gain at low load.",
+          "limit_zh": "切换和询问耗时；低负载下无增益。",
+          "refs": [
+            {
+              "label": "NPCA model, 2025",
+              "entry": "2026-05-04_arxiv-npca-802-11bn-modeling",
+              "url": "https://arxiv.org/abs/2504.15774"
+            },
+            {
+              "label": "Wi-Fi 8 verification study, 2026",
+              "entry": "2026-07-24_arxiv-wifi8-uhr-mechanisms-verification",
+              "url": "https://arxiv.org/abs/2607.19931"
+            }
+          ]
+        },
+        {
+          "name_en": "Use it on a router-to-router link",
+          "name_zh": "用于路由器间链路",
+          "idea_en": "Run NPCA on the wireless link between mesh nodes, where both ends belong to the same vendor.",
+          "idea_zh": "在 mesh 节点之间的无线链路上使用 NPCA，两端同属一个厂商。",
+          "strength_en": "Usable before Wi-Fi 8 phones and laptops arrive.",
+          "strength_zh": "在 Wi-Fi 8 手机和笔记本上市之前即可使用。",
+          "limit_en": "ASUS states that its NPCA works only together with multi-link operation.",
+          "limit_zh": "华硕说明其 NPCA 目前只能与多链路操作一起使用。",
+          "refs": [
+            {
+              "label": "ASUS NPCA test, 2026",
+              "entry": "2026-12-29_asus-gt-bn98-pro-npca-interference-test",
+              "url": "https://edgeup.asus.com/2026/we-tested-npca-in-wifi-8-heres-what-we-found/"
+            }
+          ]
+        },
+        {
+          "name_en": "Plan channels with NPCA in mind",
+          "name_zh": "结合 NPCA 规划信道",
+          "idea_en": "Choose primary channels so that networks do not all fall back to the same secondary channel.",
+          "idea_zh": "选择主信道时避免各网络都退到同一辅信道。",
+          "strength_en": "Avoids moving the contention elsewhere.",
+          "strength_zh": "避免把竞争转移到别处。",
+          "limit_en": "The model shows the need; no planning algorithm was tested in the sources read.",
+          "limit_zh": "模型显示有此需要，但所读来源未测试规划算法。",
+          "refs": [
+            {
+              "label": "NPCA model, 2025",
+              "entry": "2026-05-04_arxiv-npca-802-11bn-modeling",
+              "url": "https://arxiv.org/abs/2504.15774"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-03",
+          "event_en": "An early analytical model with simulation reports at least 50% more throughput and 40% less delay.",
+          "event_zh": "较早的解析模型与仿真报告吞吐至少提高 50%、时延至少降低 40%。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.11300"
+        },
+        {
+          "date": "2025-04",
+          "event_en": "A Markov-chain model shows both the gain and the harm to networks on the secondary channel.",
+          "event_zh": "马尔可夫链模型同时展示增益和对辅信道上网络的损害。",
+          "entry": "2026-05-04_arxiv-npca-802-11bn-modeling",
+          "url": "https://arxiv.org/abs/2504.15774"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "A simulation with switching overhead locates the load at which the gain turns negative.",
+          "event_zh": "计入切换开销的仿真找出增益转负的负载点。",
+          "entry": "2026-07-24_arxiv-wifi8-uhr-mechanisms-verification",
+          "url": "https://arxiv.org/abs/2607.19931"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Intel and Broadcom demonstrate NPCA between products of two vendors.",
+          "event_zh": "英特尔与博通演示两家厂商产品之间的 NPCA。",
+          "entry": "2026-11-19_wifinow-intel-broadcom-wifi8-interop-npca-demo-london",
+          "url": "https://wifinowglobal.com/news-blog/intel-broadcom-conduct-worlds-first-cross-vendor-public-wi-fi-8-interop-npca-spectrum-efficiency-gain-demo/"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "ASUS publishes on/off measurements on a pair of its own routers.",
+          "event_zh": "华硕发布用两台自家路由器做的开关对比实测。",
+          "entry": "2026-12-29_asus-gt-bn98-pro-npca-interference-test",
+          "url": "https://edgeup.asus.com/2026/we-tested-npca-in-wifi-8-heres-what-we-found/"
+        }
+      ],
+      "shipping_en": "ASUS says NPCA is enabled by default on the ROG Rapture GT-BN98 Pro and lists it for the ZenWiFi BN12 mesh system. TP-Link names NPCA among the features of the Archer 8 Ultra. According to the October 2026 report, Intel's Wi-Fi 8 client products were not yet on sale.",
+      "shipping_zh": "华硕称 ROG Rapture GT-BN98 Pro 默认开启 NPCA，并在 ZenWiFi BN12 mesh 系统中列出该功能。TP-Link 将 NPCA 列为 Archer 8 Ultra 的特性之一。据 2026 年 10 月的报道，英特尔的 Wi-Fi 8 终端产品当时尚未上市。",
+      "shipping_refs": [
+        {
+          "label": "ASUS NPCA test, 2026",
+          "entry": "2026-12-29_asus-gt-bn98-pro-npca-interference-test",
+          "url": "https://edgeup.asus.com/2026/we-tested-npca-in-wifi-8-heres-what-we-found/"
+        },
+        {
+          "label": "ASUS ZenWiFi BN12, 2026",
+          "entry": "2026-10-23_asus-zenwifi-bn12-wifi8-mesh-system-shipping",
+          "url": "https://press.asus.com/news/press-releases/asus-zenwifi-bn12-wifi-8-mesh-router-shipping/"
+        },
+        {
+          "label": "TP-Link Archer 8 Ultra, 2026",
+          "entry": "2026-09-02_tplink-archer-8-ultra-wifi8-ifa-launch",
+          "url": "https://www.tp-link.com/us/press/news/22486/"
+        },
+        {
+          "label": "Intel and Broadcom demonstration, 2026",
+          "entry": "2026-11-19_wifinow-intel-broadcom-wifi8-interop-npca-demo-london",
+          "url": "https://wifinowglobal.com/news-blog/intel-broadcom-conduct-worlds-first-cross-vendor-public-wi-fi-8-interop-npca-spectrum-efficiency-gain-demo/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent measurement of NPCA was found; every hardware figure comes from a vendor.",
+          "zh": "未找到 NPCA 的独立实测；所有硬件数据均来自厂商。"
+        },
+        {
+          "en": "No hardware test reports what happens to the network already using the secondary channel.",
+          "zh": "没有硬件测试报告已在使用辅信道的网络会受到什么影响。"
+        },
+        {
+          "en": "The ASUS test does not state band, channel width or interference duty cycle, so it cannot be compared with the models.",
+          "zh": "华硕测试未说明频段、信道宽度和干扰占空比，因此无法与模型对照。"
+        },
+        {
+          "en": "No result combines NPCA with coordination between APs.",
+          "zh": "没有把 NPCA 与 AP 间协调结合的结果。"
+        }
+      ]
+    },
+    {
+      "id": "joint-uplink-reception",
+      "question_en": "What is gained when several APs decode the same uplink signal together?",
+      "question_zh": "多台 AP 共同解码同一上行信号能带来什么收益？",
+      "summary_en": "APs can pool what they receive over a wired link. A conference-room testbed with 8 APs reported 3.4 times the uplink throughput of ordinary contention in 2021, without tight synchronisation of the stations. Newer work uses neural receivers in simulation: with ray-traced indoor channels, a transformer without any pilot symbols reaches a bit error rate of 0.001 at about 8 dB with two APs, and fails with one. These receivers assume ideal synchronisation and have not been run on radios.",
+      "summary_zh": "多台 AP 可以经有线链路汇集各自收到的信号。2021 年一个 8 台 AP 的会议室测试床报告上行吞吐为普通竞争接入的 3.4 倍，且无需终端严格同步。较新的工作在仿真中使用神经网络接收机：在射线追踪的室内信道下，完全不用导频的 Transformer 用两台 AP 在约 8 dB 时误比特率达到 0.001，只有一台 AP 时失效。这些接收机假设理想同步，尚未在真实无线设备上运行。",
+      "metrics": [
+        {
+          "id": "uplink_ratio",
+          "label_en": "Uplink throughput relative to contention access",
+          "label_zh": "相对竞争接入的上行吞吐倍数",
+          "unit": "x",
+          "better": "higher"
+        },
+        {
+          "id": "ebn0_db",
+          "label_en": "Signal quality needed at the stated error rate (Eb/N0)",
+          "label_zh": "达到所述误码率所需信噪比（Eb/N0）",
+          "unit": "dB",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "uplink_ratio",
+          "value": 3.4,
+          "value_text": "3.4 times",
+          "conditions_en": "UD-MIMO, 8 single-antenna APs in a conference room joined by wired links; software-radio APs and stations at 5 Msps sampling; reference is CSMA interference avoidance",
+          "conditions_zh": "UD-MIMO，会议室内 8 台单天线 AP 经有线互连；AP 与终端均为软件无线电，采样率 5 Msps；参照为 CSMA 干扰规避",
+          "evidence": "testbed",
+          "who": "UD-MIMO (Pirayesh et al., Michigan State)",
+          "date": "2021-07-06",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10290284"
+        },
+        {
+          "metric": "ebn0_db",
+          "value": 8,
+          "value_text": "about 8 dB for a coded bit error rate of 0.001",
+          "conditions_en": "Two APs, no pilots; 16-QAM, 72 subcarriers, rate-2/3 LDPC, single user, ideal synchronisation, ray-traced indoor scene",
+          "conditions_zh": "两台 AP，无导频；16-QAM，72 个子载波，2/3 码率 LDPC，单用户，理想同步，射线追踪室内场景",
+          "evidence": "simulated",
+          "who": "Tardy et al. (Orange Research, CentraleSupélec)",
+          "date": "2026-08-25",
+          "entry": "2026-08-27_arxiv-pilotless-multi-ap-transformer-wifi-rx",
+          "url": "https://arxiv.org/abs/2608.24584"
+        },
+        {
+          "metric": "ebn0_db",
+          "value": 6.5,
+          "value_text": "6-7 dB for a coded bit error rate of 0.001 (midpoint listed)",
+          "conditions_en": "Three APs, same setup",
+          "conditions_zh": "三台 AP，同一设置",
+          "evidence": "simulated",
+          "who": "Tardy et al. (Orange Research, CentraleSupélec)",
+          "date": "2026-08-25",
+          "entry": "2026-08-27_arxiv-pilotless-multi-ap-transformer-wifi-rx",
+          "url": "https://arxiv.org/abs/2608.24584"
+        },
+        {
+          "metric": "ebn0_db",
+          "value": 4,
+          "value_text": "about 4 dB for a coded bit error rate of 0.00001",
+          "conditions_en": "Five APs, same setup; a stricter error rate than the rows above",
+          "conditions_zh": "五台 AP，同一设置；误码率要求比前两行更严",
+          "evidence": "simulated",
+          "who": "Tardy et al. (Orange Research, CentraleSupélec)",
+          "date": "2026-08-25",
+          "entry": "2026-08-27_arxiv-pilotless-multi-ap-transformer-wifi-rx",
+          "url": "https://arxiv.org/abs/2608.24584"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Central decoding of asynchronous users",
+          "name_zh": "集中解码异步用户",
+          "idea_en": "APs forward received samples over Ethernet to one processor that separates overlapping users.",
+          "idea_zh": "各 AP 经以太网把接收样本送到一个处理器，由其分离重叠的用户。",
+          "strength_en": "Works with modified drivers on off-the-shelf Atheros clients; over 82% of the throughput of a perfectly clocked system.",
+          "strength_zh": "修改驱动后可用于现成的 Atheros 终端；达到完全同步系统吞吐的 82% 以上。",
+          "limit_en": "Raw samples need a fast wired link between all APs.",
+          "limit_zh": "原始样本需要所有 AP 之间有高速有线链路。",
+          "refs": [
+            {
+              "label": "UD-MIMO, 2021",
+              "entry": null,
+              "url": "https://par.nsf.gov/servlets/purl/10290284"
+            }
+          ]
+        },
+        {
+          "name_en": "Neural fusion with sparse pilots",
+          "name_zh": "少导频的神经网络融合",
+          "idea_en": "A shared encoder processes each AP's signal and cross-attention combines them.",
+          "idea_zh": "共享编码器处理每台 AP 的信号，再用交叉注意力融合。",
+          "strength_en": "Within about 0.5 dB of a perfect-channel-knowledge bound in simulation with ten APs, with 0.15 million parameters.",
+          "strength_zh": "十台 AP 的仿真中距信道完全已知的上界约 0.5 dB，参数量 15 万。",
+          "limit_en": "Inference takes about 0.2 s with one AP and 2.1 s with ten APs per run on a CPU in the authors' table.",
+          "limit_zh": "按作者的表格，CPU 上单次推理在一台 AP 时约 0.2 秒，十台 AP 时约 2.1 秒。",
+          "refs": [
+            {
+              "label": "Cross-attention receiver, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.04728"
+            }
+          ]
+        },
+        {
+          "name_en": "Drop pilots entirely",
+          "name_zh": "完全去掉导频",
+          "idea_en": "One transformer reads all AP and subcarrier samples and outputs soft bits without channel estimates.",
+          "idea_zh": "一个 Transformer 读取所有 AP 和子载波的样本，不做信道估计，直接输出软比特。",
+          "strength_en": "Frees the two pilot columns in every 14 symbols for data.",
+          "strength_zh": "每 14 个符号中的两列导频可改传数据。",
+          "limit_en": "Needs at least two APs; cost grows with the square of APs times subcarriers.",
+          "limit_zh": "至少需要两台 AP；计算量随 AP 数与子载波数乘积的平方增长。",
+          "refs": [
+            {
+              "label": "Pilotless multi-AP receiver, 2026",
+              "entry": "2026-08-27_arxiv-pilotless-multi-ap-transformer-wifi-rx",
+              "url": "https://arxiv.org/abs/2608.24584"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-07",
+          "event_en": "UD-MIMO demonstrates distributed uplink reception without fine synchronisation.",
+          "event_zh": "UD-MIMO 展示无需精细同步的分布式上行接收。",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10290284"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "A cross-attention receiver fuses several APs without explicit channel estimates.",
+          "event_zh": "交叉注意力接收机在不做显式信道估计的情况下融合多台 AP。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.04728"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "The same group removes pilots and finds that at least two APs are needed.",
+          "event_zh": "同一团队去掉导频，并发现至少需要两台 AP。",
+          "entry": "2026-08-27_arxiv-pilotless-multi-ap-transformer-wifi-rx",
+          "url": "https://arxiv.org/abs/2608.24584"
+        }
+      ],
+      "shipping_en": "No product or open-source release of joint multi-AP uplink reception was found.",
+      "shipping_zh": "未找到多 AP 联合上行接收的产品或开源发布。",
+      "shipping_refs": [],
+      "open_problems": [
+        {
+          "en": "The neural receivers have not been run on radio hardware or recorded over-the-air signals.",
+          "zh": "神经网络接收机尚未在无线硬件或空口录制信号上运行。"
+        },
+        {
+          "en": "The pilotless result covers one user and ideal synchronisation; several users at once are not shown.",
+          "zh": "无导频结果只覆盖单用户和理想同步，未展示多用户同时发送。"
+        },
+        {
+          "en": "The pilotless paper compares with a single-AP reference, not with a conventional joint receiver using the same APs.",
+          "zh": "无导频论文的参照是单 AP 接收机，而不是使用相同 AP 的传统联合接收机。"
+        },
+        {
+          "en": "Backhaul traffic for pooling samples is not quantified in the neural-receiver papers.",
+          "zh": "神经网络接收机论文未量化汇集样本所需的回传流量。"
+        }
+      ]
+    }
+  ]
+}

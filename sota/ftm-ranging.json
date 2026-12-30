@@ -1,0 +1,1224 @@
+{
+  "schema_version": 1,
+  "topic": "ftm-ranging",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: all 12 primary knowledge-base entries, the one secondary entry (an antenna-array visualizer, not used) and the related HYMN benchmark entry, plus about a dozen outside sources: measurement papers from 2018 on, two security papers, the 2025 survey, Android documentation and a vendor page. Most numbers are the authors’ own and have not been independently repeated. Blind spots: paywalled journals and one 2023 study of range fingerprints that could not be opened; commercial positioning services; Chinese-language products; 60 GHz ranging. Positioning from measured channel state information is covered in the Wi-Fi sensing topic.",
+  "coverage_zh": "已阅读：全部 12 篇主条目、唯一的次要条目（天线阵列可视化工具，未采用）以及相关的 HYMN 基准条目；另有十余个外部来源，包括 2018 年以来的测量论文、两篇安全论文、2025 年综述、Android 文档和一个厂商页面。多数数值为作者自述，未经独立复现。盲区：付费期刊，以及一篇未能打开的 2023 年测距指纹研究；商用定位服务；中文市场产品；60 GHz 测距。基于实测信道状态信息的定位见 Wi-Fi 感知主题。",
+  "threads": [
+    {
+      "id": "link-distance-error",
+      "question_en": "How accurate is one Wi-Fi distance measurement between two devices, and what makes it fail?",
+      "question_zh": "两台设备之间的单次 Wi-Fi 测距有多准？哪些因素会让它失效？",
+      "summary_en": "Fine timing measurement (FTM), which times packets on a round trip, reports errors of about 1 m or less in line of sight on 80 MHz channels once a fixed hardware offset is removed. Obstruction, reflections, 20 MHz channels and uncalibrated hardware push the error to several metres, and the tails are long: one industrial hall shows an indoor median of +1.10 m but a 95th percentile of 11.00 m. In a congested, obstructed test, 37 to 65% of 802.11az ranging packets failed. Carrier phase follows changes in distance to about a millimetre in strong line of sight, but it does not give the distance itself.",
+      "summary_zh": "精细时间测量（FTM）通过数据包往返时间测距。在视距、80 MHz 信道且扣除固定硬件偏差后，报告的误差约为 1 m 或更小。遮挡、反射、20 MHz 信道和未校准的硬件会把误差推到数米，而且长尾明显：某工业厂房室内误差中位数为 +1.10 m，95 分位却达 11.00 m。在拥塞且有遮挡的测试中，802.11az 测距包有 37%–65% 失败。载波相位在强视距下可跟踪约 1 mm 级的距离变化，但不能直接给出距离本身。",
+      "metrics": [
+        {
+          "id": "range_error",
+          "label_en": "Distance error (mean, median or bound, as stated in each row)",
+          "label_zh": "测距误差（均值、中位数或上界，见各行说明）",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "packet_failure",
+          "label_en": "Failed ranging packets",
+          "label_zh": "测距包失败率",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "distance_change_error",
+          "label_en": "Error in tracked change of distance",
+          "label_zh": "距离变化量的跟踪误差",
+          "unit": "mm",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "range_error",
+          "value": 1,
+          "value_text": "within 1 m of the true distance after a fixed offset (5.7 m on average for this card) is removed, except between 27 and 37 m, where it reads short; the authors attribute this to the site",
+          "conditions_en": "Outdoor open space, line of sight; two PCs with Intel 8260 / 8265 cards, 2.4 GHz",
+          "conditions_zh": "室外开阔地，视距；两台装有 Intel 8260 / 8265 网卡的 PC，2.4 GHz",
+          "evidence": "testbed",
+          "who": "Ibrahim et al. (Rutgers, General Motors)",
+          "date": "2018-10",
+          "entry": null,
+          "url": "https://winlab.rutgers.edu/~vietnh/docs/p417-ibrahim.pdf"
+        },
+        {
+          "metric": "range_error",
+          "value": 2.6,
+          "value_text": "median 2.6 m, 90th percentile 6.5 m; 2.5 m and 4.78 m after a movement-based correction",
+          "conditions_en": "Moving station across a 10 m x 20 m cubicle office, one access point (AP) in the middle; card and band for this run not stated in the passage",
+          "conditions_zh": "终端在 10 m × 20 m 隔间办公区内移动，AP 位于中央；该段文字未说明此次使用的网卡与频段",
+          "evidence": "testbed",
+          "who": "Ibrahim et al. (Rutgers, General Motors)",
+          "date": "2018-10",
+          "entry": null,
+          "url": "https://winlab.rutgers.edu/~vietnh/docs/p417-ibrahim.pdf"
+        },
+        {
+          "metric": "range_error",
+          "value": 1,
+          "value_text": "below 1 m at all six distances (exact values only plotted)",
+          "conditions_en": "Line of sight, 0.5 to 1.5 m indoors and 3 to 10 m outdoors; Google Pixel 4a to Google Wi-Fi AP, 5 GHz / 80 MHz",
+          "conditions_zh": "视距，室内 0.5–1.5 m、室外 3–10 m；Google Pixel 4a 对 Google Wi-Fi AP，5 GHz / 80 MHz",
+          "evidence": "testbed",
+          "who": "Singh et al.",
+          "date": "2023-03-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.03766"
+        },
+        {
+          "metric": "range_error",
+          "value": 3,
+          "value_text": "2 to 3 m error at true distances of 1.0 and 1.5 m (upper end plotted)",
+          "conditions_en": "Same indoor setup with two ESP32-S2 boards, 2.4 GHz / 20 MHz",
+          "conditions_zh": "同一室内设置，两块 ESP32-S2，2.4 GHz / 20 MHz",
+          "evidence": "testbed",
+          "who": "Singh et al.",
+          "date": "2023-03-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.03766"
+        },
+        {
+          "metric": "range_error",
+          "value": 1,
+          "value_text": "close to 1 m for 80% of the validation data, after a correction model",
+          "conditions_en": "Reference distances 0.5 to 50 m, ten validation distances; Google Pixel 3a XL and Compulab WILD APs, 2.4 GHz; line of sight and blocked by the user’s body; similar for 20, 40 and 80 MHz; most-probable value per point, so spread is not shown",
+          "conditions_zh": "参考距离 0.5–50 m，10 个验证距离；Google Pixel 3a XL 与 Compulab WILD AP，2.4 GHz；含视距与人体遮挡；20、40、80 MHz 结果相近；每点取最可能值，未体现离散程度",
+          "evidence": "testbed",
+          "who": "Orfanos et al.",
+          "date": "2023-03-05",
+          "entry": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10007519/"
+        },
+        {
+          "metric": "range_error",
+          "value": 5,
+          "value_text": "about 5 m without line of sight; “meter-level” in line of sight on 80 and 160 MHz",
+          "conditions_en": "Enterprise APs as both ends, 5 GHz; up to about 10 m; 802.11mc and 802.11az; values by distance are only plotted",
+          "conditions_zh": "两端均为企业级 AP，5 GHz；最远约 10 m；802.11mc 与 802.11az；各距离数值仅见于图",
+          "evidence": "testbed",
+          "who": "Rajendran et al. (Arista and others)",
+          "date": "2025-11-22",
+          "entry": "2026-05-01_arxiv-mc-az-performance-comparison",
+          "url": "https://arxiv.org/abs/2511.17935"
+        },
+        {
+          "metric": "range_error",
+          "value": 1.1,
+          "value_text": "signed median +1.10 m, mean +2.62 m, 95th percentile of the absolute error 11.00 m",
+          "conditions_en": "Indoor zone of a 44 m x 18 m industrial hall; HPE Aruba 630 APs, 20 to 80 MHz; a positive offset that varies by zone remains in the data",
+          "conditions_zh": "44 m × 18 m 工业厂房的室内区域；HPE Aruba 630 AP，20–80 MHz；数据中仍含随区域变化的正偏差",
+          "evidence": "testbed",
+          "who": "HYMN dataset (Schwarzbach)",
+          "date": "2026-04-28",
+          "entry": "2026-05-03_arxiv-cross-tech-ranging-robot-nav",
+          "url": "https://arxiv.org/abs/2604.25541"
+        },
+        {
+          "metric": "range_error",
+          "value": 4.47,
+          "value_text": "signed median +4.47 m, mean +5.94 m, 95th percentile of the absolute error 16.87 m",
+          "conditions_en": "Outdoor zone of the same site, outside the hall’s driveway gate",
+          "conditions_zh": "同一场地的室外区域，位于厂房车道大门之外",
+          "evidence": "testbed",
+          "who": "HYMN dataset (Schwarzbach)",
+          "date": "2026-04-28",
+          "entry": "2026-05-03_arxiv-cross-tech-ranging-robot-nav",
+          "url": "https://arxiv.org/abs/2604.25541"
+        },
+        {
+          "metric": "range_error",
+          "value": 1.52,
+          "value_text": "mean absolute error 1.52 m (standard deviation 3.17 m, maximum 300.84 m)",
+          "conditions_en": "Laboratory, corridor, meeting room and auditorium; three Android phones, Google Nest WiFi Pro APs; distance as Android reports it, no correction",
+          "conditions_zh": "实验室、走廊、会议室与报告厅；三款 Android 手机，Google Nest WiFi Pro AP；直接采用 Android 上报距离，未修正",
+          "evidence": "testbed",
+          "who": "UVIndoorLoc (Matey-Sanz et al.)",
+          "date": "2026-11-30",
+          "entry": "2026-12-07_arxiv-uvindoorloc-rtt-rssi-wifi-ftm-multi-scenario-multi-device-dataset",
+          "url": "https://arxiv.org/abs/2612.00110"
+        },
+        {
+          "metric": "packet_failure",
+          "value": 65,
+          "value_text": "50, 37, 55, 50 and 65% at 2, 4, 6, 8 and 10 m (highest shown)",
+          "conditions_en": "802.11az, no line of sight, heavily congested 5 GHz channel with reflecting surfaces; no figure given for 802.11mc",
+          "conditions_zh": "802.11az，非视距，5 GHz 信道严重拥塞且多反射面；未给出 802.11mc 的数值",
+          "evidence": "testbed",
+          "who": "Rajendran et al. (Arista and others)",
+          "date": "2025-11-22",
+          "entry": "2026-05-01_arxiv-mc-az-performance-comparison",
+          "url": "https://arxiv.org/abs/2511.17935"
+        },
+        {
+          "metric": "distance_change_error",
+          "value": 0.7,
+          "value_text": "0.7 mm RMSE",
+          "conditions_en": "Change of distance only; strong line of sight at about 3 m, cart at 100 mm/s; Intel AX210, 6 GHz / 80 MHz, office",
+          "conditions_zh": "仅为距离变化量；约 3 m 强视距，小车速度 100 mm/s；Intel AX210，6 GHz / 80 MHz，办公室",
+          "evidence": "testbed",
+          "who": "WiDRa (Ratnam et al., Samsung)",
+          "date": "2024-05-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.12168"
+        },
+        {
+          "metric": "distance_change_error",
+          "value": 2.2,
+          "value_text": "2.2 mm RMSE; error in accumulated range 269.4 mm after 5 s",
+          "conditions_en": "Same setup, 350 mm/s, 6 GHz / 20 MHz",
+          "conditions_zh": "同一设置，350 mm/s，6 GHz / 20 MHz",
+          "evidence": "testbed",
+          "who": "WiDRa (Ratnam et al., Samsung)",
+          "date": "2024-05-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.12168"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Round-trip timing with offset calibration",
+          "name_zh": "往返计时加偏差校准",
+          "idea_en": "Exchange timestamped frames, average a burst, and subtract a fixed delay measured for the device pair.",
+          "idea_zh": "交换带时间戳的帧，对一组测量取平均，再减去该设备组合的固定时延。",
+          "strength_en": "Runs on installed APs and phones; no clock synchronization needed.",
+          "strength_zh": "可在现有 AP 和手机上运行，无需时钟同步。",
+          "limit_en": "The offset can be tens of metres when uncalibrated and differs by chipset; blocked paths still add error.",
+          "limit_zh": "未校准时偏差可达数十米，且随芯片而异；路径受阻仍会带来误差。",
+          "refs": [
+            {
+              "label": "Ibrahim et al., 2018",
+              "entry": null,
+              "url": "https://winlab.rutgers.edu/~vietnh/docs/p417-ibrahim.pdf"
+            },
+            {
+              "label": "802.11mc / 802.11az comparison, 2025",
+              "entry": "2026-05-01_arxiv-mc-az-performance-comparison",
+              "url": "https://arxiv.org/abs/2511.17935"
+            },
+            {
+              "label": "Orfanos et al., 2023",
+              "entry": null,
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10007519/"
+            }
+          ]
+        },
+        {
+          "name_en": "Wider channels and several antennas",
+          "name_zh": "更宽信道与多天线",
+          "idea_en": "Use 80 or 160 MHz and the multi-antenna sounding of 802.11az to separate the direct path from reflections.",
+          "idea_zh": "使用 80 或 160 MHz 以及 802.11az 的多天线探测，把直射径与反射径分开。",
+          "strength_en": "The 802.11az test reports closer estimates than 802.11mc in congested multipath.",
+          "strength_zh": "802.11az 测试报告，在拥塞多径环境中其估计比 802.11mc 更接近真实距离。",
+          "limit_en": "Wide channels are scarce in dense networks, and packets still fail under congestion.",
+          "limit_zh": "密集网络中宽信道稀缺，拥塞时测距包仍会失败。",
+          "refs": [
+            {
+              "label": "802.11mc / 802.11az comparison, 2025",
+              "entry": "2026-05-01_arxiv-mc-az-performance-comparison",
+              "url": "https://arxiv.org/abs/2511.17935"
+            },
+            {
+              "label": "Singh et al., 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2303.03766"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned correction of raw ranges",
+          "name_zh": "对原始测距值做学习型修正",
+          "idea_en": "Train a small network on burst statistics to output a corrected distance; one method uses phone motion instead of measured ground truth.",
+          "idea_zh": "用小型网络根据一组测量的统计量输出修正距离；有方法用手机运动数据代替实测真值。",
+          "strength_en": "The sensor-aided method reports 47 to 50% lower error than raw ranges.",
+          "strength_zh": "传感器辅助方法报告误差比原始测距低 47%–50%。",
+          "limit_en": "Learns the patterns of the sites and devices it saw.",
+          "limit_zh": "学到的是所见场地和设备的规律。",
+          "refs": [
+            {
+              "label": "Sensor-aided learning, 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2112.14138"
+            },
+            {
+              "label": "ESP32 FTM study, 2024 (arXiv)",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2401.16517"
+            }
+          ]
+        },
+        {
+          "name_en": "Carrier-phase tracking",
+          "name_zh": "载波相位跟踪",
+          "idea_en": "Follow the phase of successive frames to measure how the distance changes.",
+          "idea_zh": "跟踪连续帧的载波相位，测量距离如何变化。",
+          "strength_en": "Millimetre-level change even on 20 MHz.",
+          "strength_zh": "20 MHz 下也能达到毫米级变化量。",
+          "limit_en": "No absolute distance; needs strong line of sight, frequent frames and slow motion.",
+          "limit_zh": "不给出绝对距离；需要强视距、频繁发帧和低速运动。",
+          "refs": [
+            {
+              "label": "WiDRa, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2405.12168"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018-10",
+          "event_en": "An open Linux tool for Intel cards confirms metre-level ranging outdoors and shows it degrading to about 5 m in multipath-rich rooms at low bandwidth.",
+          "event_zh": "面向 Intel 网卡的开源 Linux 工具证实室外可达米级测距，同时显示低带宽下在多径丰富的室内退化到约 5 m。",
+          "entry": null,
+          "url": "https://winlab.rutgers.edu/~vietnh/docs/p417-ibrahim.pdf"
+        },
+        {
+          "date": "2023-03",
+          "event_en": "A chipset benchmark shows 80 MHz phones holding sub-metre error at close range where 20 MHz boards miss by 2 to 3 m.",
+          "event_zh": "一项芯片对比测试显示，近距离下 80 MHz 手机误差小于 1 m，而 20 MHz 开发板偏差 2–3 m。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.03766"
+        },
+        {
+          "date": "2024-05",
+          "event_en": "WiDRa tracks distance changes to about a millimetre with carrier phase on Intel AX210 cards.",
+          "event_zh": "WiDRa 在 Intel AX210 上用载波相位把距离变化跟踪到约 1 mm。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.12168"
+        },
+        {
+          "date": "2025-09",
+          "event_en": "A survey of more than 180 papers maps FTM accuracy, corrections, applications and security.",
+          "event_zh": "一篇覆盖 180 多篇论文的综述梳理了 FTM 的精度、修正方法、应用与安全。",
+          "entry": "2026-05-01_arxiv-ftm-survey-2025",
+          "url": "https://arxiv.org/abs/2509.03901"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "A measured 802.11mc / 802.11az comparison reports better accuracy for 802.11az and packet failures of 37 to 65% under congestion.",
+          "event_zh": "802.11mc 与 802.11az 的实测对比报告后者精度更好，但拥塞时测距包失败率为 37%–65%。",
+          "entry": "2026-05-01_arxiv-mc-az-performance-comparison",
+          "url": "https://arxiv.org/abs/2511.17935"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "HYMN measures Wi-Fi ranging next to UWB, Bluetooth and satellite positioning at the same points.",
+          "event_zh": "HYMN 在相同测点上同时测量 Wi-Fi、UWB、蓝牙测距与卫星定位。",
+          "entry": "2026-05-03_arxiv-cross-tech-ranging-robot-nav",
+          "url": "https://arxiv.org/abs/2604.25541"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "UVIndoorLoc publishes 244,748 samples from three phones, with obstruction labels.",
+          "event_zh": "UVIndoorLoc 公开三款手机采集的 244,748 个样本，并带遮挡标注。",
+          "entry": "2026-12-07_arxiv-uvindoorloc-rtt-rssi-wifi-ftm-multi-scenario-multi-device-dataset",
+          "url": "https://arxiv.org/abs/2612.00110"
+        }
+      ],
+      "shipping_en": "Android’s developer page lists phones from Google, Samsung, Xiaomi and others with Wi-Fi round-trip-time (RTT) support, and Android 15 added 802.11az ranging where the hardware has it. The same page lists many 802.11mc APs and, for both protocols, Cisco CW9172, CW9176 and CW9178 and Aruba AP-734, 735, 754 and 755. HPE states “sub-1 meter accuracy” for the Aruba 730 series; no test method is given. Espressif’s ESP32 library also offers FTM.",
+      "shipping_zh": "Android 开发者页面列出了 Google、三星、小米等支持 Wi-Fi 往返时间（RTT）的手机；Android 15 在硬件支持的前提下增加了 802.11az 测距。同一页面列出许多 802.11mc AP，同时支持两种协议的有 Cisco CW9172、CW9176、CW9178 和 Aruba AP-734、735、754、755。HPE 称 Aruba 730 系列精度优于 1 m，但未给出测试方法。Espressif 的 ESP32 库也提供 FTM。",
+      "shipping_refs": [
+        {
+          "label": "Android Wi-Fi RTT device list",
+          "entry": null,
+          "url": "https://developer.android.com/develop/connectivity/wifi/wifi-rtt"
+        },
+        {
+          "label": "HPE Aruba 730 series page",
+          "entry": null,
+          "url": "https://buy.hpe.com/sa/en/networking/wireless-devices/wlan-access-points/hpe-aruba-networking-730-series-campus-access-points/p/1014835100"
+        },
+        {
+          "label": "ESP32 FTM study, 2024 (arXiv)",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.16517"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source read gives 802.11az error by distance as numbers; the comparison paper only plots them, and both ends were APs, not phones.",
+          "zh": "所读资料均未以数值给出 802.11az 随距离变化的误差；对比论文仅以图展示，且两端都是 AP 而非手机。"
+        },
+        {
+          "en": "No measurement on a 320 MHz channel was found; the figure of under 0.1 m in the survey is an expected value.",
+          "zh": "没有找到 320 MHz 信道上的实测；综述中小于 0.1 m 的数字是预期值。"
+        },
+        {
+          "en": "No source read reports how ranging error and failure change as many clients range at the same time.",
+          "zh": "所读资料没有报告大量终端同时测距时误差和失败率如何变化。"
+        },
+        {
+          "en": "UVIndoorLoc’s 300.84 m maximum error is not explained, and no source read says how often such outliers reach an application.",
+          "zh": "UVIndoorLoc 中 300.84 m 的最大误差未作解释，所读资料也没有说明此类异常值多久会出现在应用中。"
+        }
+      ]
+    },
+    {
+      "id": "phone-position-from-ranging",
+      "question_en": "How accurately can a phone find its indoor position from Wi-Fi distances to several access points?",
+      "question_zh": "手机利用到多个 AP 的 Wi-Fi 测距，室内定位能有多准？",
+      "summary_en": "Studies from 2025 and 2026 mostly report errors between about 0.6 and 1.5 m; a 2018 office test gave 3.8 m. A live campus network that was never planned for positioning gives a 1.21 m median at ten surveyed points, against 3.17 m from signal strength on the same network. Filters that reject suspicious ranges report 0.57 m standing still and 1.31 m walking, with AP positions and offsets known. Recent work also recovers the AP positions from ordinary walks, with a 0.87 m median error on one floor.",
+      "summary_zh": "2025–2026 年的研究报告的误差大多在约 0.6–1.5 m 之间，2018 年的一次办公区测试为 3.8 m。一个从未为定位规划的在用校园网，在十个测点上误差中位数为 1.21 m，同一网络用信号强度则为 3.17 m。在已知 AP 位置和偏差的条件下，能剔除可疑测距值的滤波方法报告静止时 0.57 m、行走时 1.31 m。近期工作还能从日常行走数据中反推 AP 位置，在一个楼层上误差中位数为 0.87 m。",
+      "metrics": [
+        {
+          "id": "position_error",
+          "label_en": "Phone position error (mean, median or RMSE, as stated in each row)",
+          "label_zh": "手机定位误差（均值、中位数或均方根误差，见各行说明）",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "ap_position_error",
+          "label_en": "Error of recovered access-point positions",
+          "label_zh": "反推的 AP 位置误差",
+          "unit": "m",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "position_error",
+          "value": 1.21,
+          "value_text": "median 1.21 m, 90th percentile 2.68 m",
+          "conditions_en": "Live campus network (Aruba AP-635), 50 m x 30 m office wing; five Android phones on tripods at 10 points; AP positions surveyed by hand, no ranging calibration",
+          "conditions_zh": "在用校园网（Aruba AP-635），50 m × 30 m 办公区；五部 Android 手机置于三脚架，10 个测点；AP 位置人工测量，未做测距校准",
+          "evidence": "testbed",
+          "who": "Fan et al. (UIUC)",
+          "date": "2026-09-12",
+          "entry": "2026-09-15_arxiv-wifi-rtt-localization-production-wlan",
+          "url": "https://arxiv.org/abs/2609.13795"
+        },
+        {
+          "metric": "position_error",
+          "value": 3.17,
+          "value_text": "median 3.17 m, 90th percentile 5.60 m",
+          "conditions_en": "Same points and network, signal strength instead of ranging; run by the paper’s authors",
+          "conditions_zh": "相同测点与网络，用信号强度代替测距；由论文作者测试",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Signal-strength multilateration (measured by Fan et al.)",
+          "date": "2026-09-12",
+          "entry": "2026-09-15_arxiv-wifi-rtt-localization-production-wlan",
+          "url": "https://arxiv.org/abs/2609.13795"
+        },
+        {
+          "metric": "position_error",
+          "value": 3.8,
+          "value_text": "median 3.8 m, 90th percentile 6.2 m; 3.5 m and 4.7 m after range correction",
+          "conditions_en": "10 m x 20 m cubicle office, three APs with 5 GHz / 80 MHz ranging, Intel card as client",
+          "conditions_zh": "10 m × 20 m 隔间办公区，三台 AP，5 GHz / 80 MHz 测距，终端为 Intel 网卡",
+          "evidence": "testbed",
+          "who": "Ibrahim et al. (Rutgers, General Motors)",
+          "date": "2018-10",
+          "entry": null,
+          "url": "https://winlab.rutgers.edu/~vietnh/docs/p417-ibrahim.pdf"
+        },
+        {
+          "metric": "position_error",
+          "value": 0.57,
+          "value_text": "average RMSE 0.57 m (1.23 m for least squares)",
+          "conditions_en": "Standing still; six environments, three with obstructed APs; genetic filter with outlier rejection; AP offsets calibrated",
+          "conditions_zh": "静止；六个环境，其中三个有 AP 受遮挡；遗传滤波加异常值剔除；AP 偏差已校准",
+          "evidence": "testbed",
+          "who": "Raja and Groves (UCL)",
+          "date": "2025-12-04",
+          "entry": null,
+          "url": "https://doi.org/10.1017/S0373463325101379"
+        },
+        {
+          "metric": "position_error",
+          "value": 1.31,
+          "value_text": "average RMSE 1.31 m",
+          "conditions_en": "Walking three routes in both directions, obstructed areas; particle filter with step counting and outlier rejection",
+          "conditions_zh": "三条路线往返行走，含遮挡区域；粒子滤波结合步行推算与异常值剔除",
+          "evidence": "testbed",
+          "who": "Raja and Groves (UCL)",
+          "date": "2025-12-04",
+          "entry": null,
+          "url": "https://doi.org/10.1017/S0373463325101379"
+        },
+        {
+          "metric": "position_error",
+          "value": 2.79,
+          "value_text": "average RMSE 2.79 m",
+          "conditions_en": "Same walks, least squares without filtering",
+          "conditions_zh": "相同行走路线，最小二乘，不做滤波",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Least squares (measured by Raja and Groves)",
+          "date": "2025-12-04",
+          "entry": null,
+          "url": "https://doi.org/10.1017/S0373463325101379"
+        },
+        {
+          "metric": "position_error",
+          "value": 1.29,
+          "value_text": "mean 1.29 m (standard deviation 1.30 m, maximum 54.31 m)",
+          "conditions_en": "Three scenarios, three Android phones, 6 to 8 Google Nest WiFi Pro APs per scenario; nearest-neighbour fingerprint of ranges, 3D",
+          "conditions_zh": "三个场景、三款 Android 手机，每个场景 6–8 台 Google Nest WiFi Pro AP；测距指纹最近邻匹配，三维",
+          "evidence": "testbed",
+          "who": "UVIndoorLoc (Matey-Sanz et al.)",
+          "date": "2026-11-30",
+          "entry": "2026-12-07_arxiv-uvindoorloc-rtt-rssi-wifi-ftm-multi-scenario-multi-device-dataset",
+          "url": "https://arxiv.org/abs/2612.00110"
+        },
+        {
+          "metric": "position_error",
+          "value": 0.89,
+          "value_text": "median 0.89 m, 90th percentile 1.59 m",
+          "conditions_en": "Walked paths on one office floor with 30 APs; 11 routes, 2.12 km; no floor plan or AP positions given; computed offline",
+          "conditions_zh": "一个办公楼层的行走轨迹，30 台 AP；11 条路线共 2.12 km；不提供平面图或 AP 位置；离线计算",
+          "evidence": "testbed",
+          "who": "Walks2Maps (Fan et al., UIUC)",
+          "date": "2026-11-21",
+          "entry": "2026-11-25_arxiv-walks2maps-wifi-rtt-motion-crowdsourced-indoor-geometry",
+          "url": "https://arxiv.org/abs/2611.28532"
+        },
+        {
+          "metric": "position_error",
+          "value": 0.86,
+          "value_text": "0.86 m",
+          "conditions_en": "Same walks, particle filter that is given the surveyed AP positions",
+          "conditions_zh": "相同行走数据，粒子滤波，已知实测 AP 位置",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Particle filter (measured by Fan et al.)",
+          "date": "2026-11-21",
+          "entry": "2026-11-25_arxiv-walks2maps-wifi-rtt-motion-crowdsourced-indoor-geometry",
+          "url": "https://arxiv.org/abs/2611.28532"
+        },
+        {
+          "metric": "ap_position_error",
+          "value": 0.87,
+          "value_text": "median 0.87 m, 90th percentile 1.75 m; 3.24 m from a single route",
+          "conditions_en": "30 APs on one office floor, recovered from 11 walked routes",
+          "conditions_zh": "一个办公楼层的 30 台 AP，由 11 条行走路线反推",
+          "evidence": "testbed",
+          "who": "Walks2Maps (Fan et al., UIUC)",
+          "date": "2026-11-21",
+          "entry": "2026-11-25_arxiv-walks2maps-wifi-rtt-motion-crowdsourced-indoor-geometry",
+          "url": "https://arxiv.org/abs/2611.28532"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Weighted least squares on ranges",
+          "name_zh": "对测距做加权最小二乘",
+          "idea_en": "Find the point that fits the distances to known APs, trusting stronger signals more.",
+          "idea_zh": "求与到各已知 AP 距离最吻合的点，并给强信号更高权重。",
+          "strength_en": "No site survey of signals; works on an unmodified network.",
+          "strength_zh": "无需采集现场信号指纹；可用于未改造的网络。",
+          "limit_en": "AP positions must be known; one blocked AP shifts the answer.",
+          "limit_zh": "必须已知 AP 位置；一个 AP 受遮挡就会带偏结果。",
+          "refs": [
+            {
+              "label": "Production WLAN, 2026",
+              "entry": "2026-09-15_arxiv-wifi-rtt-localization-production-wlan",
+              "url": "https://arxiv.org/abs/2609.13795"
+            },
+            {
+              "label": "Ibrahim et al., 2018",
+              "entry": null,
+              "url": "https://winlab.rutgers.edu/~vietnh/docs/p417-ibrahim.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Filtering with motion and outlier rejection",
+          "name_zh": "结合运动信息与异常值剔除的滤波",
+          "idea_en": "Combine ranges with step and heading estimates, and drop ranges that disagree with signal strength.",
+          "idea_zh": "把测距与步数、航向估计结合，剔除与信号强度不符的测距值。",
+          "strength_en": "UCL reports 53% lower error than least squares while walking.",
+          "strength_zh": "UCL 报告行走时误差比最小二乘低 53%。",
+          "limit_en": "Sensitive to a poor starting point and heading errors.",
+          "limit_zh": "对初始位置不准和航向误差敏感。",
+          "refs": [
+            {
+              "label": "Raja and Groves, 2025",
+              "entry": null,
+              "url": "https://doi.org/10.1017/S0373463325101379"
+            }
+          ]
+        },
+        {
+          "name_en": "Fingerprints of ranges",
+          "name_zh": "测距指纹",
+          "idea_en": "Record ranges on a grid and match new measurements, or train a model on them.",
+          "idea_zh": "在网格点上记录测距值，再匹配新测量或训练模型。",
+          "strength_en": "Absorbs constant offsets and wall effects; one study needs only one FTM-capable AP per room when signal strength is added.",
+          "strength_zh": "能吸收固定偏差和墙体影响；有研究表明，加入信号强度后每个房间只需一台支持 FTM 的 AP。",
+          "limit_en": "Needs a survey per site.",
+          "limit_zh": "每个场地都要现场采集。",
+          "refs": [
+            {
+              "label": "UVIndoorLoc, 2026",
+              "entry": "2026-12-07_arxiv-uvindoorloc-rtt-rssi-wifi-ftm-multi-scenario-multi-device-dataset",
+              "url": "https://arxiv.org/abs/2612.00110"
+            },
+            {
+              "label": "MERL experiment, 2025",
+              "entry": null,
+              "url": "https://merl.com/publications/docs/TR2025-144.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Joint recovery of paths and AP positions",
+          "name_zh": "联合恢复轨迹与 AP 位置",
+          "idea_en": "Solve for walking paths, stride length and AP positions together from many people’s walks.",
+          "idea_zh": "利用多人行走数据，同时求解轨迹、步长和 AP 位置。",
+          "strength_en": "Removes the manual AP survey.",
+          "strength_zh": "免去人工测量 AP 位置。",
+          "limit_en": "Single routes often fail (6 of 11); offline, one floor, one phone model.",
+          "limit_zh": "单条路线常失败（11 条中 6 条）；离线、单一楼层、单一手机型号。",
+          "refs": [
+            {
+              "label": "Walks2Maps, 2026",
+              "entry": "2026-11-25_arxiv-walks2maps-wifi-rtt-motion-crowdsourced-indoor-geometry",
+              "url": "https://arxiv.org/abs/2611.28532"
+            }
+          ]
+        },
+        {
+          "name_en": "Fusion with UWB and Bluetooth ranging",
+          "name_zh": "与 UWB、蓝牙测距融合",
+          "idea_en": "Feed all ranges into one probabilistic grid with a noise model per technology.",
+          "idea_zh": "把各类测距送入同一概率网格，并为每种技术设置噪声模型。",
+          "strength_en": "A Bayesian grid filter reports a 0.444 m median on HYMN using all three.",
+          "strength_zh": "贝叶斯网格滤波在 HYMN 上融合三种技术，报告误差中位数 0.444 m。",
+          "limit_en": "Needs extra anchors; the result is not a Wi-Fi-only figure.",
+          "limit_zh": "需要额外锚点；该结果并非仅用 Wi-Fi。",
+          "refs": [
+            {
+              "label": "HYMN benchmark, 2026",
+              "entry": "2026-09-23_arxiv-hymn-benchmark-uwb-ble-wifi-positioning",
+              "url": "https://arxiv.org/abs/2609.25835"
+            },
+            {
+              "label": "HYMN dataset, 2026",
+              "entry": "2026-05-03_arxiv-cross-tech-ranging-robot-nav",
+              "url": "https://arxiv.org/abs/2604.25541"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018-10",
+          "event_en": "Trilateration with three 80 MHz APs in a cubicle office gives a 3.8 m median.",
+          "event_zh": "在隔间办公区用三台 80 MHz AP 做三边定位，误差中位数为 3.8 m。",
+          "entry": null,
+          "url": "https://winlab.rutgers.edu/~vietnh/docs/p417-ibrahim.pdf"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "A Mitsubishi Electric Research Laboratories report on eight Aruba 535 APs finds learned positioning more accurate than geometric calculation on its data, and one ranging AP per room sufficient when signal strength from other APs is added.",
+          "event_zh": "三菱电机研究所（MERL）用八台 Aruba 535 AP 的实验报告称，在其数据上学习方法比几何计算更准确，且在加入其他 AP 的信号强度后，每房间一台可测距 AP 即可。",
+          "entry": null,
+          "url": "https://merl.com/publications/docs/TR2025-144.pdf"
+        },
+        {
+          "date": "2025-12",
+          "event_en": "UCL reports 0.57 m static and 1.31 m walking with filters that reject outliers.",
+          "event_zh": "UCL 报告带异常值剔除的滤波方法静止时 0.57 m、行走时 1.31 m。",
+          "entry": null,
+          "url": "https://doi.org/10.1017/S0373463325101379"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A production campus network gives 1.21 m without any change to its APs.",
+          "event_zh": "在用校园网在不改动 AP 的情况下达到 1.21 m。",
+          "entry": "2026-09-15_arxiv-wifi-rtt-localization-production-wlan",
+          "url": "https://arxiv.org/abs/2609.13795"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Walks2Maps recovers AP positions and corridors from 2.12 km of walks.",
+          "event_zh": "Walks2Maps 从 2.12 km 的行走数据中恢复 AP 位置和走廊布局。",
+          "entry": "2026-11-25_arxiv-walks2maps-wifi-rtt-motion-crowdsourced-indoor-geometry",
+          "url": "https://arxiv.org/abs/2611.28532"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "UVIndoorLoc adds a public multi-phone dataset with a repeat visit after one or more days.",
+          "event_zh": "UVIndoorLoc 提供公开的多手机数据集，并在一天或数天后重复采集。",
+          "entry": "2026-12-07_arxiv-uvindoorloc-rtt-rssi-wifi-ftm-multi-scenario-multi-device-dataset",
+          "url": "https://arxiv.org/abs/2612.00110"
+        }
+      ],
+      "shipping_en": "Android exposes ranging to apps and states that positions from three or more APs are typically accurate within 1 to 2 m; since Android 10 an AP can also send its own coordinates. Aruba 730 series APs have a satellite receiver so that they can locate themselves. No measured accuracy from a commercial Wi-Fi ranging positioning service was found.",
+      "shipping_zh": "Android 向应用开放测距接口，并称用三个或更多 AP 定位通常可精确到 1–2 m；自 Android 10 起，AP 还可以下发自身坐标。Aruba 730 系列 AP 内置卫星定位接收机，可自行确定位置。没有找到商用 Wi-Fi 测距定位服务的实测精度。",
+      "shipping_refs": [
+        {
+          "label": "Android Wi-Fi RTT guide",
+          "entry": null,
+          "url": "https://developer.android.com/develop/connectivity/wifi/wifi-rtt"
+        },
+        {
+          "label": "HPE Aruba 730 series page",
+          "entry": null,
+          "url": "https://buy.hpe.com/sa/en/networking/wireless-devices/wlan-access-points/hpe-aruba-networking-730-series-campus-access-points/p/1014835100"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No positioning result measured with 802.11az between phones and APs was found.",
+          "zh": "没有找到手机与 AP 之间使用 802.11az 的定位实测结果。"
+        },
+        {
+          "en": "The production-network test covers ten static points; no walking test on that unmodified network with automatically found AP positions is reported.",
+          "zh": "在用网络测试只有十个静态点；未报告在该未改造网络上、AP 位置自动获取条件下的行走测试。"
+        },
+        {
+          "en": "Some APs support ranging but do not announce it (the campus network’s AP-635), so standard Android discovery misses them; no source read counts how common this is.",
+          "zh": "部分 AP 支持测距却不对外通告（如该校园网的 AP-635），Android 标准发现流程会漏掉它们；所读资料没有统计这种情况有多普遍。"
+        },
+        {
+          "en": "No source read reports floor detection or multi-storey positioning from ranging.",
+          "zh": "所读资料没有报告利用测距判断楼层或跨楼层定位的结果。"
+        }
+      ]
+    },
+    {
+      "id": "ranging-under-attack",
+      "question_en": "Can a measured Wi-Fi distance be trusted when someone tries to falsify it, and is protected ranging available?",
+      "question_zh": "有人试图伪造时，Wi-Fi 测得的距离还可信吗？受保护的测距是否已经可用？",
+      "summary_en": "Ordinary 802.11mc ranging can be falsified with a commodity Wi-Fi adapter: a 2021 study shifted distances by a chosen amount on the phones, cards and APs it tested, with over 98% success. 802.11az adds protected frames and a randomized training signal, but a 2026 analysis found few devices that offer them and showed that common password-based or unauthenticated set-ups still allow impersonation or a fall-back to unprotected ranging. No measured attack result against a complete 802.11az secure mode was found, because the authors could not obtain hardware that implements it.",
+      "summary_zh": "普通 802.11mc 测距可被商用 Wi-Fi 网卡伪造：2021 年的一项研究在所测手机、网卡和 AP 上按指定数值改变距离，成功率超过 98%。802.11az 增加了受保护的帧和随机化训练信号，但 2026 年的一项分析发现提供这些功能的设备很少，并指出常见的共享密码或无认证配置仍可能被冒充，或被降级到无保护测距。没有找到针对完整 802.11az 安全模式的实测攻击结果，因为作者未能获得实现该模式的硬件。",
+      "metrics": [
+        {
+          "id": "distance_shift",
+          "label_en": "Distance change forced by an attacker",
+          "label_zh": "攻击者造成的距离改变",
+          "unit": "m",
+          "better": "neutral"
+        },
+        {
+          "id": "attack_success",
+          "label_en": "Attack success rate",
+          "label_zh": "攻击成功率",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "spoof_deviation",
+          "label_en": "Average gap between the spoofed and the intended distance",
+          "label_zh": "伪造距离与目标距离的平均偏差",
+          "unit": "m",
+          "better": "neutral"
+        },
+        {
+          "id": "decision_margin",
+          "label_en": "Uncertain zone on each side of a near / far threshold",
+          "label_zh": "近 / 远判定阈值两侧的不确定区",
+          "unit": "m",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "distance_shift",
+          "value": 15.26,
+          "value_text": "14.20 to 15.26 m shorter (15 m intended; upper end plotted)",
+          "conditions_en": "802.11mc, stations 20 m apart, line of sight, office, 5 GHz / 80 MHz; Google, ASUS and Compulab APs with Pixel 4 XL or Intel client; 1,000 sessions per set-up",
+          "conditions_zh": "802.11mc，两端相距 20 m，视距，办公室，5 GHz / 80 MHz；Google、ASUS、Compulab AP 与 Pixel 4 XL 或 Intel 终端；每种组合 1,000 次会话",
+          "evidence": "testbed",
+          "who": "Schepers et al.",
+          "date": "2021-06",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10314803"
+        },
+        {
+          "metric": "distance_shift",
+          "value": 17.84,
+          "value_text": "from 20.24 m on average to 2.40 m (derived: 17.84 m shorter)",
+          "conditions_en": "802.11mc, Pixel 4 XL and Google Wi-Fi 20 m apart; response frame replayed with changed physical-layer settings (short guard interval, 20 MHz, 16-QAM)",
+          "conditions_zh": "802.11mc，Pixel 4 XL 与 Google Wi-Fi 相距 20 m；以改动后的物理层参数（短保护间隔、20 MHz、16-QAM）重放响应帧",
+          "evidence": "testbed",
+          "who": "Schepers et al.",
+          "date": "2021-06",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10314803"
+        },
+        {
+          "metric": "distance_shift",
+          "value": 1201.58,
+          "value_text": "1,201.58 m shorter (598.62 m with an ASUS AP)",
+          "conditions_en": "802.11mc, Compulab WILD at both ends (Intel cards); replayed response frame, 1,000 sessions; the Pixel 4 XL rejects such large negative results",
+          "conditions_zh": "802.11mc，两端均为 Compulab WILD（Intel 网卡）；重放响应帧，1,000 次会话；Pixel 4 XL 会拒绝这种很大的负值",
+          "evidence": "testbed",
+          "who": "Schepers et al.",
+          "date": "2021-06",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10314803"
+        },
+        {
+          "metric": "attack_success",
+          "value": 98,
+          "value_text": "over 98%",
+          "conditions_en": "Protocol-level attacks on 802.11mc with a commodity USB adapter; needs a gap of 1.80 ms, present in all devices tested",
+          "conditions_zh": "用商用 USB 网卡对 802.11mc 做协议层攻击；需要 1.80 ms 的时间间隔，所测设备均满足",
+          "evidence": "testbed",
+          "who": "Schepers et al.",
+          "date": "2021-06",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10314803"
+        },
+        {
+          "metric": "spoof_deviation",
+          "value": 0.75,
+          "value_text": "averages off by no more than 0.75 m",
+          "conditions_en": "Spoofed distances of 2 to 20 m; Pixel 4 XL with Compulab WILD, and WILD with Google Nest",
+          "conditions_zh": "伪造 2–20 m 的距离；Pixel 4 XL 对 Compulab WILD，以及 WILD 对 Google Nest",
+          "evidence": "testbed",
+          "who": "Schepers et al.",
+          "date": "2021-06",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10314803"
+        },
+        {
+          "metric": "decision_margin",
+          "value": 0.5,
+          "value_text": "all accepted below 9.5 m, all rejected above 10.5 m; authors advise a 2 m safety margin",
+          "conditions_en": "10 m threshold, tests at 9 to 11 m, no attacker; two XIAO ESP32-C3 boards with encrypted timestamps; line of sight, courtyard; not calibrated",
+          "conditions_zh": "阈值 10 m，在 9–11 m 测试，无攻击者；两块 XIAO ESP32-C3，时间戳加密；视距，庭院；未校准",
+          "evidence": "testbed",
+          "who": "Timestamps Unchained (von Tschirschnitz et al.)",
+          "date": "2026-06",
+          "entry": "2026-12-29_40c3-esp32-c3-wifi-packet-timestamping-ranging",
+          "url": "https://www.sec.in.tum.de/i20/publications/timestamps-unchained-toward-secure-distance-bounding-on-commodity-wi-fi-hardware/@@download/file/preprint_timestamping_unchained.pdf"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "802.11az protected ranging",
+          "name_zh": "802.11az 受保护测距",
+          "idea_en": "Encrypt ranging frames and replace the predictable training signal with a one-time random sequence.",
+          "idea_zh": "加密测距帧，并用一次性随机序列替换可预测的训练信号。",
+          "strength_en": "Addresses both forged reports and early-signal attacks in design.",
+          "strength_zh": "在设计上同时应对伪造报告和提前信号攻击。",
+          "limit_en": "Sensitive to configuration; the development board tested protected frames only, not the signal.",
+          "limit_zh": "对配置敏感；所测开发板只保护帧，不保护训练信号。",
+          "refs": [
+            {
+              "label": "802.11az/bk security analysis, 2026",
+              "entry": "2026-05-01_arxiv-secure-wifi-ranging-az-bk",
+              "url": "https://arxiv.org/abs/2603.18687"
+            },
+            {
+              "label": "Android ranging characteristics",
+              "entry": null,
+              "url": "https://developer.android.com/reference/android/net/wifi/rtt/WifiRttManager"
+            }
+          ]
+        },
+        {
+          "name_en": "Network set-up that proves who the AP is",
+          "name_zh": "能证明 AP 身份的网络配置",
+          "idea_en": "Use enterprise login with mutual authentication, and refuse unprotected or older ranging modes.",
+          "idea_zh": "采用双向认证的企业级登录，并拒绝无保护或旧的测距模式。",
+          "strength_en": "Closes impersonation by anyone who knows a shared password.",
+          "strength_zh": "可防止知道共享密码的人冒充。",
+          "limit_en": "Strict refusal makes denial of service easy; does not suit public venues.",
+          "limit_zh": "严格拒绝会使拒绝服务攻击变得容易；不适合公共场所。",
+          "refs": [
+            {
+              "label": "802.11az/bk security analysis, 2026",
+              "entry": "2026-05-01_arxiv-secure-wifi-ranging-az-bk",
+              "url": "https://arxiv.org/abs/2603.18687"
+            }
+          ]
+        },
+        {
+          "name_en": "Own protocol on exposed timestamps",
+          "name_zh": "基于开放时间戳的自定义协议",
+          "idea_en": "Read hardware timestamps of normal frames and run an authenticated two-way exchange in software.",
+          "idea_zh": "读取普通帧的硬件时间戳，在软件中运行带认证的双向交换。",
+          "strength_en": "Works on a low-cost ESP32-C3 and can be inspected; code is public.",
+          "strength_zh": "可在低成本 ESP32-C3 上运行且可审查；代码已公开。",
+          "limit_en": "Does not resist attacks on the signal itself; both devices must be trusted; one chip only.",
+          "limit_zh": "不能抵御针对信号本身的攻击；两端设备必须可信；仅支持一种芯片。",
+          "refs": [
+            {
+              "label": "ESP32-C3 timestamping, 2026",
+              "entry": "2026-12-29_40c3-esp32-c3-wifi-packet-timestamping-ranging",
+              "url": "https://media.ccc.de/v/40c3-2680-how-we-liberated-wifi-based-distance-measurement-on-proprietary-hardware-esp32-c3"
+            },
+            {
+              "label": "Timestamps Unchained paper, 2026",
+              "entry": null,
+              "url": "https://www.sec.in.tum.de/i20/publications/timestamps-unchained-toward-secure-distance-bounding-on-commodity-wi-fi-hardware/@@download/file/preprint_timestamping_unchained.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Plausibility checks in the client",
+          "name_zh": "终端侧合理性检查",
+          "idea_en": "Discard impossible distances, check frame timing windows and randomize addresses.",
+          "idea_zh": "丢弃不可能的距离，检查帧时间窗，并随机化地址。",
+          "strength_en": "Can be added in firmware or an app.",
+          "strength_zh": "可在固件或应用中加入。",
+          "limit_en": "The 2021 study found that attacks still succeed when bounds are applied.",
+          "limit_zh": "2021 年的研究发现，加上取值范围限制后攻击仍可成功。",
+          "refs": [
+            {
+              "label": "Schepers et al., 2021",
+              "entry": null,
+              "url": "https://par.nsf.gov/servlets/purl/10314803"
+            },
+            {
+              "label": "FTM survey, 2025",
+              "entry": "2026-05-01_arxiv-ftm-survey-2025",
+              "url": "https://arxiv.org/abs/2509.03901"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-06",
+          "event_en": "Schepers et al. falsify FTM distances on phones, cards and APs with commodity hardware.",
+          "event_zh": "Schepers 等人用商用硬件在手机、网卡和 AP 上伪造 FTM 距离。",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10314803"
+        },
+        {
+          "date": "2023-03",
+          "event_en": "An on-air capture shows FTM messages from commercial radios sent without protection.",
+          "event_zh": "空口抓包显示商用设备的 FTM 消息未加保护。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.03766"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "An analysis of 802.11az/bk finds downgrade, impersonation and denial-of-service paths and scarce device support.",
+          "event_zh": "对 802.11az/bk 的分析指出降级、冒充和拒绝服务途径，且设备支持稀少。",
+          "entry": "2026-05-01_arxiv-secure-wifi-ranging-az-bk",
+          "url": "https://arxiv.org/abs/2603.18687"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "Timestamps Unchained runs an authenticated near / far check on ESP32-C3 boards.",
+          "event_zh": "Timestamps Unchained 在 ESP32-C3 上实现带认证的远近判定。",
+          "entry": null,
+          "url": "https://www.sec.in.tum.de/i20/publications/timestamps-unchained-toward-secure-distance-bounding-on-commodity-wi-fi-hardware/@@download/file/preprint_timestamping_unchained.pdf"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "The authors present the open library at the 40C3 congress.",
+          "event_zh": "作者在 40C3 大会上介绍该开源库。",
+          "entry": "2026-12-29_40c3-esp32-c3-wifi-packet-timestamping-ranging",
+          "url": "https://media.ccc.de/v/40c3-2680-how-we-liberated-wifi-based-distance-measurement-on-proprietary-hardware-esp32-c3"
+        }
+      ],
+      "shipping_en": "Android’s API (level 36) lets an app ask whether a device supports protected ranging frames and the secure training signal, but the 2026 analysis reports that Google’s Nest Wifi Pro APs and Pixel phones do not yet expose 802.11az in practice, found no secure ranging function in its own test of a Pixel 9a, and names the Aruba AP-734 as an example of the few enterprise APs that advertise secure ranging. The ESP32-C3 library is a public research release.",
+      "shipping_zh": "Android API（级别 36）允许应用查询设备是否支持受保护测距帧和安全训练信号；但 2026 年的分析称 Google 的 Nest Wifi Pro AP 和 Pixel 手机在实际中尚未开放 802.11az，其自行测试的 Pixel 9a 上未发现安全测距功能，并以 Aruba AP-734 为例，指出宣称支持安全测距的企业级 AP 为数很少。ESP32-C3 库为公开的研究版本。",
+      "shipping_refs": [
+        {
+          "label": "Android WifiRttManager reference",
+          "entry": null,
+          "url": "https://developer.android.com/reference/android/net/wifi/rtt/WifiRttManager"
+        },
+        {
+          "label": "802.11az/bk security analysis, 2026",
+          "entry": "2026-05-01_arxiv-secure-wifi-ranging-az-bk",
+          "url": "https://arxiv.org/abs/2603.18687"
+        },
+        {
+          "label": "ESP32-C3 timestamping, 2026",
+          "entry": "2026-12-29_40c3-esp32-c3-wifi-packet-timestamping-ranging",
+          "url": "https://media.ccc.de/v/40c3-2680-how-we-liberated-wifi-based-distance-measurement-on-proprietary-hardware-esp32-c3"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No attack test on a commercial device running the full 802.11az secure mode was found; the 2026 signal-level results are simulations.",
+          "zh": "没有找到在运行完整 802.11az 安全模式的商用设备上的攻击测试；2026 年的信号层结果来自仿真。"
+        },
+        {
+          "en": "For overshadowing and earlier-path injection against 802.11mc, the 2021 study gives simulation results only; its over-the-air signal-level test covers spoofed acknowledgments, where the reported distance followed the attacker to within 1.47 m but with a standard deviation of up to 11.58 m.",
+          "zh": "对 802.11mc 的遮蔽和提前路径注入攻击，2021 年的研究只给出仿真结果；其空口信号层测试针对伪造确认帧，上报距离随攻击者位置变化，偏差不超过 1.47 m，但标准差最高达 11.58 m。"
+        },
+        {
+          "en": "The ESP32-C3 near / far check was tested without an attacker and only in line of sight.",
+          "zh": "ESP32-C3 远近判定仅在视距且没有攻击者的条件下测试。"
+        },
+        {
+          "en": "No source read measures how secure ranging affects accuracy or airtime compared with unprotected ranging.",
+          "zh": "所读资料没有测量安全测距相比无保护测距对精度或空口时间的影响。"
+        }
+      ]
+    },
+    {
+      "id": "positioning-without-ranging",
+      "question_en": "How well can Wi-Fi devices be located when no ranging frames are available, using signal strength or channel data?",
+      "question_zh": "没有测距帧可用时，仅凭信号强度或信道数据能把 Wi-Fi 设备定位到什么程度？",
+      "summary_en": "Signal strength works with any AP, and the results listed here run from about 3 m to about 11 m: 3.05 m in one ten-AP building level with fingerprints generated by ray tracing, 8.69 m on one public dataset, and 10.90 m on another with phone motion sensors added and tested on days not seen in training. Outdoors, a drone with a lens antenna uses signal strength to find the direction of a phone and ended 5 m from it in one blind forest trial. Models that use the room’s 3D geometry report about 0.14 m, but in simulation. Results based on measured channel state information (CSI) are listed under the Wi-Fi sensing topic.",
+      "summary_zh": "信号强度适用于任何 AP，此处所列结果的误差约在 3 m 到 11 m 之间：在一个有 10 台 AP 的建筑楼层中，用射线追踪生成指纹的方法为 3.05 m；在一个公开数据集上为 8.69 m；在另一个公开数据集上加入手机惯性传感器后为 10.90 m，其测试日期未参与训练。在室外，配备透镜天线的无人机利用信号强度判断手机方向，在一次盲测森林试验中最终偏差 5 m。利用房间三维几何的模型报告约 0.14 m，但来自仿真。基于实测信道状态信息（CSI）的结果见 Wi-Fi 感知主题。",
+      "metrics": [
+        {
+          "id": "position_error",
+          "label_en": "Position error (mean unless stated)",
+          "label_zh": "定位误差（除注明外为均值）",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "direction_error",
+          "label_en": "Direction error (median)",
+          "label_zh": "方向误差（中位数）",
+          "unit": "degrees",
+          "better": "lower"
+        },
+        {
+          "id": "contact_range",
+          "label_en": "Distance at which a device could still be received",
+          "label_zh": "仍可接收到设备信号的距离",
+          "unit": "m",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "position_error",
+          "value": 3.05,
+          "value_text": "3.05 ± 1.52 m",
+          "conditions_en": "Semi-basement university level, 10 APs, 2.4 and 5 GHz; Galaxy A15 at 34 points; model trained only on ray-traced signal strength, calibrated at the 34 points",
+          "conditions_zh": "大学半地下楼层，10 台 AP，2.4 与 5 GHz；Galaxy A15，34 个测点；模型仅用射线追踪信号强度训练，并在 34 个点上校准",
+          "evidence": "testbed",
+          "who": "Og et al. (Alberta, Waterloo)",
+          "date": "2026-08-24",
+          "entry": "2026-08-26_arxiv-ray-traced-rss-fingerprint-localization",
+          "url": "https://arxiv.org/abs/2608.23901"
+        },
+        {
+          "metric": "position_error",
+          "value": 4.59,
+          "value_text": "4.59 m",
+          "conditions_en": "Same test, fingerprints from a generative network",
+          "conditions_zh": "相同测试，指纹由生成网络产生",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "extendGAN+ (measured by Og et al.)",
+          "date": "2026-08-24",
+          "entry": "2026-08-26_arxiv-ray-traced-rss-fingerprint-localization",
+          "url": "https://arxiv.org/abs/2608.23901"
+        },
+        {
+          "metric": "position_error",
+          "value": 8.69,
+          "value_text": "8.69 m mean absolute error",
+          "conditions_en": "UJIIndoorLoc dataset, validation scans; signal strength only",
+          "conditions_zh": "UJIIndoorLoc 数据集验证扫描；仅用信号强度",
+          "evidence": "testbed",
+          "who": "Bachar et al. (CESI)",
+          "date": "2026-11-09",
+          "entry": "2026-11-24_arxiv-continuous-time-set-transformer-asynchronous-wifi-imu-localization",
+          "url": "https://arxiv.org/abs/2611.13057"
+        },
+        {
+          "metric": "position_error",
+          "value": 10.9,
+          "value_text": "10.90 m mean absolute error",
+          "conditions_en": "MSILN dataset, one site and floor, days not seen in training; signal strength plus phone motion sensors; one path holds about 28% of the test data",
+          "conditions_zh": "MSILN 数据集，单一场地与楼层，测试日期未参与训练；信号强度加手机惯性传感器；单条路径约占测试数据 28%",
+          "evidence": "testbed",
+          "who": "Bachar et al. (CESI)",
+          "date": "2026-11-09",
+          "entry": "2026-11-24_arxiv-continuous-time-set-transformer-asynchronous-wifi-imu-localization",
+          "url": "https://arxiv.org/abs/2611.13057"
+        },
+        {
+          "metric": "position_error",
+          "value": 12.49,
+          "value_text": "12.49 m mean absolute error",
+          "conditions_en": "Same test, motion sensors alone from a known start",
+          "conditions_zh": "相同测试，仅用惯性传感器，从已知起点推算",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Dead reckoning (measured by Bachar et al.)",
+          "date": "2026-11-09",
+          "entry": "2026-11-24_arxiv-continuous-time-set-transformer-asynchronous-wifi-imu-localization",
+          "url": "https://arxiv.org/abs/2611.13057"
+        },
+        {
+          "metric": "position_error",
+          "value": 5,
+          "value_text": "5 m horizontal, 224 s after the search began (single trial)",
+          "conditions_en": "Drone over 40,000 m² of dense forest, one phone at a place unknown to the pilot; signal strength through a 15 cm lens antenna",
+          "conditions_zh": "无人机搜索 40,000 m² 密林，飞手不知手机位置；通过 15 cm 透镜天线测信号强度",
+          "evidence": "testbed",
+          "who": "Wi2SAR (Hou et al., HKU)",
+          "date": "2026-04-10",
+          "entry": "2026-11-05_arxiv-wi2sar-drone-wifi-wilderness-search-rescue-luneburg-lens",
+          "url": "https://arxiv.org/abs/2604.09115"
+        },
+        {
+          "metric": "position_error",
+          "value": 0.1429,
+          "value_text": "0.1429 m (82.2% within 0.2 m)",
+          "conditions_en": "Simulated indoor scenes, 3.5 GHz / 80 MHz, four receivers with 16 antennas each, 3D model of the room given",
+          "conditions_zh": "仿真室内场景，3.5 GHz / 80 MHz，四个 16 天线接收机，已知房间三维模型",
+          "evidence": "simulated",
+          "who": "GLocFM (Bian et al., HKUST)",
+          "date": "2026-08-10",
+          "entry": "2026-08-20_arxiv-glocfm-geometry-aware-wifi-localization",
+          "url": "https://arxiv.org/abs/2608.09285"
+        },
+        {
+          "metric": "direction_error",
+          "value": 18.4,
+          "value_text": "median 18.4°, 80th percentile 34.6°",
+          "conditions_en": "Drone flights in four outdoor scenes, 13,671 samples from phones, a tablet and a watch",
+          "conditions_zh": "四种室外场景的无人机飞行，来自手机、平板和手表的 13,671 个样本",
+          "evidence": "testbed",
+          "who": "Wi2SAR (Hou et al., HKU)",
+          "date": "2026-04-10",
+          "entry": "2026-11-05_arxiv-wi2sar-drone-wifi-wilderness-search-rescue-luneburg-lens",
+          "url": "https://arxiv.org/abs/2604.09115"
+        },
+        {
+          "metric": "contact_range",
+          "value": 429,
+          "value_text": "429 m for smartphones (tablet 152 m, smartwatch 197 m)",
+          "conditions_en": "Line of sight outdoors, drone with lens antenna",
+          "conditions_zh": "室外视距，无人机配透镜天线",
+          "evidence": "testbed",
+          "who": "Wi2SAR (Hou et al., HKU)",
+          "date": "2026-04-10",
+          "entry": "2026-11-05_arxiv-wi2sar-drone-wifi-wilderness-search-rescue-luneburg-lens",
+          "url": "https://arxiv.org/abs/2604.09115"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Synthetic fingerprints from a building model",
+          "name_zh": "由建筑模型生成指纹",
+          "idea_en": "Simulate signal strength over the floor by ray tracing and correct it with a few measurements.",
+          "idea_zh": "用射线追踪仿真整层信号强度，再用少量测量修正。",
+          "strength_en": "34 measured points replace a dense survey.",
+          "strength_zh": "34 个测点即可代替密集采集。",
+          "limit_en": "Needs a building model; shown on one level.",
+          "limit_zh": "需要建筑模型；只在一个楼层验证。",
+          "refs": [
+            {
+              "label": "Ray-traced fingerprints, 2026",
+              "entry": "2026-08-26_arxiv-ray-traced-rss-fingerprint-localization",
+              "url": "https://arxiv.org/abs/2608.23901"
+            }
+          ]
+        },
+        {
+          "name_en": "Fusing scans with motion sensors",
+          "name_zh": "扫描结果与惯性传感器融合",
+          "idea_en": "Treat Wi-Fi scans and motion samples as time-stamped items in one Transformer, so late or missing data are tolerated.",
+          "idea_zh": "把 Wi-Fi 扫描和惯性样本作为带时间戳的元素送入同一 Transformer，可容忍数据延迟或缺失。",
+          "strength_en": "No resampling; works when one sensor drops out.",
+          "strength_zh": "无需重采样；某一传感器缺失时仍可工作。",
+          "limit_en": "Errors near 11 m across sessions on real data; the 0.61 m result is from a simulator.",
+          "limit_zh": "真实数据跨会话误差约 11 m；0.61 m 的结果来自仿真器。",
+          "refs": [
+            {
+              "label": "Set-Transformer fusion, 2026",
+              "entry": "2026-11-24_arxiv-continuous-time-set-transformer-asynchronous-wifi-imu-localization",
+              "url": "https://arxiv.org/abs/2611.13057"
+            }
+          ]
+        },
+        {
+          "name_en": "Geometry-aware models",
+          "name_zh": "几何感知模型",
+          "idea_en": "Compare received signals with those predicted from a 3D model of the room for each candidate position.",
+          "idea_zh": "把接收信号与由房间三维模型对各候选位置预测的信号相比较。",
+          "strength_en": "Aims at new rooms without a new survey; uses reflections instead of rejecting them.",
+          "strength_zh": "面向新房间且无需重新采集；利用反射而非剔除反射。",
+          "limit_en": "Trained in simulation at 3.5 GHz; its real-data test (the NeRF2 dataset, after fine-tuning) used a single receiver.",
+          "limit_zh": "在 3.5 GHz 仿真中训练；其真实数据测试（NeRF2 数据集，经微调）只用了一个接收机。",
+          "refs": [
+            {
+              "label": "GLocFM, 2026",
+              "entry": "2026-08-20_arxiv-glocfm-geometry-aware-wifi-localization",
+              "url": "https://arxiv.org/abs/2608.09285"
+            }
+          ]
+        },
+        {
+          "name_en": "Direction finding on a moving platform",
+          "name_zh": "移动平台测向",
+          "idea_en": "Make the phone reconnect to a network name it knows, then follow the direction of its signal.",
+          "idea_zh": "让手机自动重连其已知的网络名称，再沿信号方向搜索。",
+          "strength_en": "No infrastructure and no app on the phone.",
+          "strength_zh": "无需基础设施，手机无需安装应用。",
+          "limit_en": "Needs the network name and password, and a powered phone; slowed by the phone’s scan interval.",
+          "limit_zh": "需要网络名称和密码，手机须开机；速度受手机扫描间隔限制。",
+          "refs": [
+            {
+              "label": "Wi2SAR, 2026",
+              "entry": "2026-11-05_arxiv-wi2sar-drone-wifi-wilderness-search-rescue-luneburg-lens",
+              "url": "https://arxiv.org/abs/2604.09115"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-04",
+          "event_en": "Wi2SAR reports finding five of five phones in 160,000 m² within 13.5 minutes.",
+          "event_zh": "Wi2SAR 报告在 13.5 分钟内于 160,000 m² 范围找到全部五部手机。",
+          "entry": "2026-11-05_arxiv-wi2sar-drone-wifi-wilderness-search-rescue-luneburg-lens",
+          "url": "https://arxiv.org/abs/2604.09115"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "GLocFM adds 3D room geometry to a localization model trained in simulation.",
+          "event_zh": "GLocFM 把房间三维几何加入在仿真中训练的定位模型。",
+          "entry": "2026-08-20_arxiv-glocfm-geometry-aware-wifi-localization",
+          "url": "https://arxiv.org/abs/2608.09285"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Ray-traced fingerprints reach 3.05 m on real tests without measured fingerprints in training.",
+          "event_zh": "射线追踪指纹在训练不含实测指纹的情况下，真实测试误差为 3.05 m。",
+          "entry": "2026-08-26_arxiv-ray-traced-rss-fingerprint-localization",
+          "url": "https://arxiv.org/abs/2608.23901"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A Set-Transformer study separates simulator results (0.61 m) from cross-session real data (10.90 m).",
+          "event_zh": "一项 Set-Transformer 研究分别给出仿真结果（0.61 m）与跨会话真实数据结果（10.90 m）。",
+          "entry": "2026-11-24_arxiv-continuous-time-set-transformer-asynchronous-wifi-imu-localization",
+          "url": "https://arxiv.org/abs/2611.13057"
+        }
+      ],
+      "shipping_en": "No product tied to the methods in this thread was found in the sources read; commercial signal-strength positioning services were not searched. The Wi2SAR authors state that their code is open source.",
+      "shipping_zh": "所读资料中没有找到采用本线索方法的产品；未检索商用信号强度定位服务。Wi2SAR 作者称其代码已开源。",
+      "shipping_refs": [
+        {
+          "label": "Wi2SAR, 2026",
+          "entry": "2026-11-05_arxiv-wi2sar-drone-wifi-wilderness-search-rescue-luneburg-lens",
+          "url": "https://arxiv.org/abs/2604.09115"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "GLocFM has not been tested with commodity Wi-Fi hardware in a Wi-Fi band.",
+          "zh": "GLocFM 尚未在 Wi-Fi 频段用商用 Wi-Fi 硬件测试。"
+        },
+        {
+          "en": "The ray-traced method is shown on one building level with one phone model; no result after furniture or APs change is given.",
+          "zh": "射线追踪方法只在一个楼层、一款手机上验证；未给出家具或 AP 变动后的结果。"
+        },
+        {
+          "en": "Wi2SAR’s end-to-end blind search is a single trial, and no result is given for a phone whose known network is not available to the searchers.",
+          "zh": "Wi2SAR 的端到端盲搜只有一次试验，也没有给出搜救方不掌握手机已知网络时的结果。"
+        }
+      ]
+    }
+  ]
+}

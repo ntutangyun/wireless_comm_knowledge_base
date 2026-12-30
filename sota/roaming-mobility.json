@@ -1,0 +1,1567 @@
+{
+  "schema_version": 1,
+  "topic": "roaming-mobility",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: all 10 primary knowledge-base entries, the related entries on hostapd, OpenWrt, Wi-Fi 8 and per-resident passwords, and about 15 outside sources (papers, a thesis, vendor documentation, industry releases). Blind spots: few measurements of commercial phones exist; one Aalborg University test series supplies most of the handover timing; an imec paper was read as an abstract only; an Intel zero-delay roaming paper and a Synaptics robot test could not be opened; public Wi-Fi figures come from the companies involved. Work inside IEEE 802 is not covered.",
+  "coverage_zh": "已读：本主题全部 10 篇主条目，关于 hostapd、OpenWrt、Wi-Fi 8 和逐户密码的相关条目，以及约 15 个外部来源（论文、一篇学位论文、厂商文档、行业新闻稿）。已知盲区：对商用手机的实测很少；切换时间数据大多来自 Aalborg University 的一组测试；imec 论文只读到摘要；Intel 的零时延漫游论文和 Synaptics 的机器人测试无法打开；公共 Wi-Fi 数据来自相关企业。不涵盖 IEEE 802 内部的标准化工作。",
+  "threads": [
+    {
+      "id": "roam-gap",
+      "question_en": "How long is traffic disturbed when a device moves from one access point (AP) to the next?",
+      "question_zh": "设备从一个接入点（AP）移动到下一个时，业务会受多长时间影响？",
+      "summary_en": "Most of the gap comes from searching for the next AP, not from joining it. Aalborg University estimated about 520 ms for an unoptimised handover on Wi-Fi 6, scan included. In its loaded-network test, scanning fewer channels together with fast transition (802.11r) lowered 99.9th-percentile round-trip time from 297 to 143 ms, and a client with two coordinated radios measured 77 to 81 ms. A separate Ghent University-imec study reports handover delay below 20 ms with location-assisted selection. No measured roam between Wi-Fi 7 or Wi-Fi 8 multi-link APs was found.",
+      "summary_zh": "中断主要来自寻找下一个 AP，而不是接入过程。Aalborg University 估计，Wi-Fi 6 上未经优化的切换约需 520 ms（含扫描）。在其有负载的测试中，减少扫描信道并启用快速切换（802.11r）后，往返时延的 99.9 分位从 297 ms 降到 143 ms；使用两块协同射频的客户端测得 77 至 81 ms。Ghent University-imec 的另一项研究报告，借助位置信息选择 AP 时切换时延低于 20 ms。未找到 Wi-Fi 7 或 Wi-Fi 8 多链路 AP 之间漫游的实测。",
+      "metrics": [
+        {
+          "id": "handover_ms",
+          "label_en": "Handover duration",
+          "label_zh": "切换时长",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "rtt_p999_ms",
+          "label_en": "Round-trip time while moving, 99.9th percentile",
+          "label_zh": "移动中往返时延 99.9 分位",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "handover_ms",
+          "value": 520,
+          "value_text": "about 520 ms including the scanning period (authors' estimate from their measurements)",
+          "conditions_en": "mobile robot at up to 1.5 m/s passing three Cisco Meraki MR36 Wi-Fi 6 APs in an industrial lab; Intel AX200 client, 64-byte pings every 50 ms, no scan or 802.11r optimisation",
+          "conditions_zh": "移动机器人以最高 1.5 m/s 经过工业实验室内三个 Cisco Meraki MR36 Wi-Fi 6 AP；Intel AX200 客户端，每 50 ms 一个 64 字节 ping，未做扫描优化，未启用 802.11r",
+          "evidence": "testbed",
+          "who": "Fink et al., Aalborg University",
+          "date": "2021-06-02",
+          "entry": null,
+          "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "handover_ms",
+          "value": 20,
+          "value_text": "less than 20 ms (upper bound listed)",
+          "conditions_en": "Wi-Fi-based wireless time-sensitive network; signal strength plus online location-based choice of handover point; the abstract speaks of real-world testing but does not give devices, band, traffic or method",
+          "conditions_zh": "基于 Wi-Fi 的无线时间敏感网络；信号强度结合在线位置信息选择切换点；摘要称做了真实环境测试，但未给出设备、频段、业务和测试方法",
+          "evidence": "vendor-claim",
+          "who": "Avila-Campos et al., Ghent University-imec (abstract only)",
+          "date": "2024-02",
+          "entry": null,
+          "url": "https://doaj.org/article/337ae73fbb754433a86a8ff9c05addb2"
+        },
+        {
+          "metric": "rtt_p999_ms",
+          "value": 297,
+          "value_text": "297.0 ms (average 7.8 ms)",
+          "conditions_en": "mobile robot at up to 1.5 m/s passing three Cisco Meraki MR36 Wi-Fi 6 APs in an industrial lab; Intel AX200 client, 64-byte pings every 50 ms, separate channels, two static stations loading each AP with 10 Mbit/s each way; default scan of 38 channels, no 802.11r",
+          "conditions_zh": "移动机器人以最高 1.5 m/s 经过工业实验室内三个 Cisco Meraki MR36 Wi-Fi 6 AP；Intel AX200 客户端，每 50 ms 一个 64 字节 ping，各 AP 使用不同信道，两台静止 STA 给每个 AP 加上下行各 10 Mbit/s 负载；默认扫描 38 个信道，未启用 802.11r",
+          "evidence": "testbed",
+          "who": "Fink et al., Aalborg University",
+          "date": "2021-06-02",
+          "entry": null,
+          "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf",
+          "baseline": true
+        },
+        {
+          "metric": "rtt_p999_ms",
+          "value": 215,
+          "value_text": "215.0 ms",
+          "conditions_en": "Same loaded test with 802.11r only; WPA2 with a pre-shared key",
+          "conditions_zh": "同一有负载测试，仅启用 802.11r；WPA2 预共享密钥",
+          "evidence": "testbed",
+          "who": "Fink et al., Aalborg University",
+          "date": "2021-06-02",
+          "entry": null,
+          "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf"
+        },
+        {
+          "metric": "rtt_p999_ms",
+          "value": 174,
+          "value_text": "174.0 ms",
+          "conditions_en": "Same loaded test with scanning cut from 38 to 3 channels, no 802.11r",
+          "conditions_zh": "同一有负载测试，扫描信道从 38 个减到 3 个，未启用 802.11r",
+          "evidence": "testbed",
+          "who": "Fink et al., Aalborg University",
+          "date": "2021-06-02",
+          "entry": null,
+          "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf"
+        },
+        {
+          "metric": "rtt_p999_ms",
+          "value": 143,
+          "value_text": "143.0 ms (idle network: 57.6 ms)",
+          "conditions_en": "Same loaded test with 3-channel scanning and 802.11r",
+          "conditions_zh": "同一有负载测试，扫描 3 个信道并启用 802.11r",
+          "evidence": "testbed",
+          "who": "Fink et al., Aalborg University",
+          "date": "2021-06-02",
+          "entry": null,
+          "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf"
+        },
+        {
+          "metric": "rtt_p999_ms",
+          "value": 1704,
+          "value_text": "1,704 ms (1,062 ms with the default configuration)",
+          "conditions_en": "Same optimised client, but all APs share one channel, with background traffic; interference dominates",
+          "conditions_zh": "同一优化后的客户端，但所有 AP 共用一个信道且有背景业务；干扰占主导",
+          "evidence": "testbed",
+          "who": "Fink et al., Aalborg University",
+          "date": "2021-06-02",
+          "entry": null,
+          "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf"
+        },
+        {
+          "metric": "rtt_p999_ms",
+          "value": 80.7,
+          "value_text": "80.70 ms (idle network: 55.60 ms)",
+          "conditions_en": "Same lab and load; two AX200 radios kept on different APs, traffic sent on the stronger one",
+          "conditions_zh": "同一实验室和负载；两块 AX200 射频保持连接不同 AP，业务走信号较强的一块",
+          "evidence": "testbed",
+          "who": "Fink et al., Aalborg University",
+          "date": "2021-06-02",
+          "entry": null,
+          "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf"
+        },
+        {
+          "metric": "rtt_p999_ms",
+          "value": 77.1,
+          "value_text": "77.10 ms (idle network: 30.80 ms, no packet loss)",
+          "conditions_en": "Same lab and load; two coordinated radios, every packet duplicated",
+          "conditions_zh": "同一实验室和负载；两块协同射频，每个数据包都复制发送",
+          "evidence": "testbed",
+          "who": "Fink et al., Aalborg University",
+          "date": "2021-06-02",
+          "entry": null,
+          "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf"
+        },
+        {
+          "metric": "rtt_p999_ms",
+          "value": 62.7,
+          "value_text": "62.7 ms",
+          "conditions_en": "Reference without any handover: robot moving inside one AP's coverage, with background traffic",
+          "conditions_zh": "无切换的参考值：机器人在单个 AP 覆盖内移动，有背景业务",
+          "evidence": "testbed",
+          "who": "Fink et al., Aalborg University",
+          "date": "2021-06-02",
+          "entry": null,
+          "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Shorten the scan",
+          "name_zh": "缩短扫描",
+          "idea_en": "Tell the client which few channels hold neighbouring APs, so it does not search the whole band.",
+          "idea_zh": "告诉客户端相邻 AP 所在的少数信道，避免搜索整个频段。",
+          "strength_en": "Largest single gain on a loaded network in the Aalborg test: 297 to 174 ms at the 99.9th percentile, with no new hardware.",
+          "strength_zh": "Aalborg 测试中有负载时单项收益最大：99.9 分位从 297 ms 降到 174 ms，且无需新硬件。",
+          "limit_en": "The channel list must match the site; it was set by hand in the test.",
+          "limit_zh": "信道列表必须与现场一致；测试中为手工设置。",
+          "refs": [
+            {
+              "label": "Fink et al., 2021",
+              "entry": null,
+              "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Fast BSS transition (802.11r)",
+          "name_zh": "快速 BSS 切换（802.11r）",
+          "idea_en": "Derive the keys for the next AP in advance, so the four-message key handshake is skipped.",
+          "idea_zh": "提前为下一个 AP 派生密钥，从而省去四次握手。",
+          "strength_en": "Removes a stage of about 6 ms with a pre-shared key; the authors expect more with enterprise login, where a server is involved.",
+          "strength_zh": "使用预共享密钥时省去约 6 ms 的一步；作者预计在需要访问认证服务器的企业级登录中收益更大。",
+          "limit_en": "Does not shorten the scan: with 802.11r alone the idle-network result did not improve (118 against 116 ms).",
+          "limit_zh": "不缩短扫描：空闲网络中仅启用 802.11r 没有改善（118 ms 对 116 ms）。",
+          "refs": [
+            {
+              "label": "Fink et al., 2021",
+              "entry": null,
+              "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Two radios on different APs",
+          "name_zh": "两块射频连接不同 AP",
+          "idea_en": "The device keeps two connections, prevents both from roaming at once, and either duplicates packets or uses the stronger path.",
+          "idea_zh": "设备保持两条连接，避免两者同时漫游，并复制数据包或选用较强的路径。",
+          "strength_en": "Works with off-the-shelf APs; no packet was lost on an idle network with duplication.",
+          "strength_zh": "可用现成 AP；空闲网络下复制发送时没有丢包。",
+          "limit_en": "Needs a second radio and a gateway on the network side; duplication doubles the traffic on air.",
+          "limit_zh": "需要第二块射频和网络侧网关；复制发送使空口流量翻倍。",
+          "refs": [
+            {
+              "label": "Fink et al., WCNC 2022",
+              "entry": null,
+              "url": "https://vbn.aau.dk/ws/files/468545429/WiFi_multiconn_wcnc22.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Use several APs at the transport layer",
+          "name_zh": "在传输层同时使用多个 AP",
+          "idea_en": "The client associates with every AP it sees and lets Multipath TCP (MPTCP) move traffic between them.",
+          "idea_zh": "客户端与所见的全部 AP 关联，由多路径 TCP（MPTCP）在其间调度流量。",
+          "strength_en": "In a 2015 indoor walk, throughput followed that of the better-performing AP at each point, while a break-before-make client dropped to nearly zero for 5 to 10 s.",
+          "strength_zh": "2015 年的室内步行测试中，吞吐接近在各位置单独使用较优 AP 时的水平；先断后连的客户端则有 5 至 10 秒接近零。",
+          "limit_en": "Tested on 802.11a/b/g/n; the authors found poor results for some combinations (for example 802.11n with g) until they added their own load-balancing fix. Needs MPTCP at both ends.",
+          "limit_zh": "在 802.11a/b/g/n 上测试；作者发现某些组合（例如 802.11n 与 g 混用）效果差，需加入他们自己的负载均衡修正。两端都要支持 MPTCP。",
+          "refs": [
+            {
+              "label": "Croitoru et al., NSDI 2015",
+              "entry": null,
+              "url": "https://wi-fi.cs.pub.ro/~dniculescu/cercetare/upb/multiwifi.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Make-before-break with multi-link devices",
+          "name_zh": "多链路设备先连后断",
+          "idea_en": "The next AP receives the client's context first and the old AP keeps sending buffered data during the switch; Wi-Fi 8 material calls the AP group a Seamless Mobility Domain (SMD).",
+          "idea_zh": "目标 AP 先获得客户端上下文，原 AP 在切换期间继续发送缓存数据；Wi-Fi 8 资料把这样的 AP 组称为无缝移动域（SMD）。",
+          "strength_en": "Designed to avoid a new authentication and to keep data flowing.",
+          "strength_zh": "设计目标是免去重新认证并保持数据不断。",
+          "limit_en": "The sources read describe the procedure or propose an architecture; none gives a measured gap.",
+          "limit_zh": "所读来源只描述流程或提出架构，都没有给出实测中断时间。",
+          "refs": [
+            {
+              "label": "Liu et al., 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.19931"
+            },
+            {
+              "label": "WiTwin, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2404.18313"
+            },
+            {
+              "label": "Cisco Wireless CTO interview, 2026",
+              "entry": "2026-11-18_wifinow-cisco-wireless-cto-wifi8-predictability-mapc-smd-certification",
+              "url": "https://wifinowglobal.com/news-blog/interview-wi%e2%80%91fi-8-isnt-about-speed-but-thats-exactly-the-point-says-cisco-wireless-cto-matt-macpherson/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2015-05",
+          "event_en": "A Bucharest group argues for connecting to all visible APs instead of making the handover faster.",
+          "event_zh": "布加勒斯特的研究者主张同时连接所有可见 AP，而不是加快切换。",
+          "entry": null,
+          "url": "https://wi-fi.cs.pub.ro/~dniculescu/cercetare/upb/multiwifi.pdf"
+        },
+        {
+          "date": "2021-06",
+          "event_en": "Aalborg University separates the effect of scanning, 802.11r and interference on a moving robot.",
+          "event_zh": "Aalborg University 在移动机器人上分别测出扫描、802.11r 和干扰的影响。",
+          "entry": null,
+          "url": "https://projekter.aau.dk/projekter/files/415039384/MasterThesis.pdf"
+        },
+        {
+          "date": "2022-04",
+          "event_en": "The same group publishes the two-radio design with a mobility coordinator.",
+          "event_zh": "同一团队发表带移动性协调器的双射频方案。",
+          "entry": null,
+          "url": "https://vbn.aau.dk/ws/files/468545429/WiFi_multiconn_wcnc22.pdf"
+        },
+        {
+          "date": "2024-02",
+          "event_en": "A Ghent University-imec study reports handover delay under 20 ms in a time-sensitive Wi-Fi network.",
+          "event_zh": "Ghent University-imec 的研究报告在时间敏感 Wi-Fi 网络中切换时延低于 20 ms。",
+          "entry": null,
+          "url": "https://doaj.org/article/337ae73fbb754433a86a8ff9c05addb2"
+        },
+        {
+          "date": "2024-04",
+          "event_en": "WiTwin proposes a central digital twin that helps multi-link clients roam while at least one link stays in service (architecture only).",
+          "event_zh": "WiTwin 提出用中央数字孪生协助多链路客户端漫游，并始终保持至少一条链路可用（仅为架构）。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.18313"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "A Wi-Fi 8 overview paper describes the make-before-break roaming procedure within one mobility domain.",
+          "event_zh": "一篇 Wi-Fi 8 综述论文描述了同一移动域内先连后断的漫游流程。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.19931"
+        }
+      ],
+      "shipping_en": "802.11r, 802.11k (neighbour lists) and 802.11v (steering) are in phones and enterprise APs: Apple lists all three for iPhone, iPad and Macs with Apple silicon, not for Intel-based Macs. Huawei's Router X2 home routers also list 802.11k/v/r. No product with a published measured Seamless Mobility Domain roam was found.",
+      "shipping_zh": "802.11r、802.11k（邻居列表）和 802.11v（引导）已用于手机和企业 AP：Apple 列出 iPhone、iPad 和 Apple 芯片 Mac 支持这三项，Intel 芯片 Mac 不支持。Huawei Router X2 家用路由器也列出 802.11k/v/r。未找到公布了无缝移动域漫游实测数据的产品。",
+      "shipping_refs": [
+        {
+          "label": "Apple: Wi-Fi roaming support",
+          "entry": null,
+          "url": "https://support.apple.com/102002"
+        },
+        {
+          "label": "Huawei Router X2, 2026",
+          "entry": "2026-10-26_huawei-router-x2-series-presale-wifi7-plus-nearlink-gateway",
+          "url": "https://tech.ifeng.com/c/8xN9YExO0LZ"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured roaming gap for a Wi-Fi 7 multi-link client moving between two physically separate APs.",
+          "zh": "没有 Wi-Fi 7 多链路客户端在两个物理分离的 AP 之间移动时的中断实测。"
+        },
+        {
+          "en": "Vendors describe Wi-Fi 8 seamless roaming only in words; no interruption or loss figure was found.",
+          "zh": "厂商对 Wi-Fi 8 无缝漫游只有文字描述，未找到中断时间或丢包数据。"
+        },
+        {
+          "en": "The Aalborg gain from 802.11r was measured with a pre-shared key; the enterprise-login case, where the authors expect more, was not measured.",
+          "zh": "Aalborg 的 802.11r 收益是在预共享密钥下测得；作者预计收益更大的企业级登录场景没有实测。"
+        },
+        {
+          "en": "The detailed measurements use one moving client; many clients roaming at the same time are not covered.",
+          "zh": "详细测量只有一个移动客户端，未覆盖大量客户端同时漫游。"
+        }
+      ]
+    },
+    {
+      "id": "roam-decision",
+      "question_en": "How should a device decide when to roam and which AP to choose?",
+      "question_zh": "设备应如何决定何时漫游、选择哪个 AP？",
+      "summary_en": "Apple documents fixed signal thresholds for its devices, and no shipping client documented as using a learned model was found. Research replaces them with prediction from maps, learned models or a language model, and the results show a trade: roaming more often keeps the signal or latency better, but each roam costs packets. On recorded traces, an on-device large language model (LLM) made 93 handovers against 100 for the usual rule at nearly the same signal level. In a simulated factory, a map-based method lowered tail latency but lost more packets than a late-roaming threshold rule.",
+      "summary_zh": "Apple 对其设备公布的是固定信号门限，未找到文档说明使用学习模型的在售客户端。研究工作改用地图预测、学习模型或语言模型，结果显示存在取舍：漫游越频繁，信号或时延越好，但每次漫游都会丢包。在录制的轨迹上，端侧大语言模型（LLM）触发 93 次切换，常规规则为 100 次，信号水平几乎相同。在仿真工厂中，基于地图的方法降低了尾部时延，但丢包多于较晚漫游的门限规则。",
+      "metrics": [
+        {
+          "id": "handovers",
+          "label_en": "Number of handovers on the test trace",
+          "label_zh": "测试轨迹上的切换次数",
+          "unit": "count",
+          "better": "lower"
+        },
+        {
+          "id": "avg_rssi_dbm",
+          "label_en": "Average received signal strength",
+          "label_zh": "平均接收信号强度",
+          "unit": "dBm",
+          "better": "higher"
+        },
+        {
+          "id": "packet_loss_pct",
+          "label_en": "Packet loss ratio",
+          "label_zh": "丢包率",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "latency_p999_us",
+          "label_en": "Packet latency, 99.9th percentile",
+          "label_zh": "数据包时延 99.9 分位",
+          "unit": "µs",
+          "better": "lower"
+        },
+        {
+          "id": "unneeded_cut_pct",
+          "label_en": "Reduction in unnecessary handovers",
+          "label_zh": "不必要切换的减少比例",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "handovers",
+          "value": 93,
+          "value_text": "93 handovers",
+          "conditions_en": "Fine-tuned Llama-3.1-8B choosing the AP; offline test on scan logs recorded by a MacBook Pro indoors and outdoors, one sample per second",
+          "conditions_zh": "微调后的 Llama-3.1-8B 选择 AP；用 MacBook Pro 在室内外录制的扫描日志离线测试，每秒一个样本",
+          "evidence": "emulated",
+          "who": "Lee, Lu and Doppler",
+          "date": "2025-05-07",
+          "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+          "url": "https://arxiv.org/html/2505.04174v1"
+        },
+        {
+          "metric": "handovers",
+          "value": 100,
+          "value_text": "100 handovers",
+          "conditions_en": "Usual threshold rule on the same recorded logs",
+          "conditions_zh": "同一录制日志上的常规门限规则",
+          "evidence": "emulated",
+          "who": "Legacy rule, run by Lee, Lu and Doppler",
+          "date": "2025-05-07",
+          "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+          "url": "https://arxiv.org/html/2505.04174v1",
+          "baseline": true
+        },
+        {
+          "metric": "handovers",
+          "value": 107,
+          "value_text": "107 handovers",
+          "conditions_en": "Offline reinforcement learning (PPO) on the same recorded logs",
+          "conditions_zh": "同一录制日志上的离线强化学习（PPO）",
+          "evidence": "emulated",
+          "who": "PPO, run by Lee, Lu and Doppler",
+          "date": "2025-05-07",
+          "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+          "url": "https://arxiv.org/html/2505.04174v1",
+          "baseline": true
+        },
+        {
+          "metric": "avg_rssi_dbm",
+          "value": -58.58,
+          "value_text": "-58.58 dBm",
+          "conditions_en": "LLM, same test as the 93-handover row",
+          "conditions_zh": "LLM，与 93 次切换为同一测试",
+          "evidence": "emulated",
+          "who": "Lee, Lu and Doppler",
+          "date": "2025-05-07",
+          "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+          "url": "https://arxiv.org/html/2505.04174v1"
+        },
+        {
+          "metric": "avg_rssi_dbm",
+          "value": -58.28,
+          "value_text": "-58.28 dBm (PPO: -59.67 dBm)",
+          "conditions_en": "Usual threshold rule, same recorded logs",
+          "conditions_zh": "常规门限规则，同一录制日志",
+          "evidence": "emulated",
+          "who": "Legacy rule, run by Lee, Lu and Doppler",
+          "date": "2025-05-07",
+          "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+          "url": "https://arxiv.org/html/2505.04174v1",
+          "baseline": true
+        },
+        {
+          "metric": "packet_loss_pct",
+          "value": 0.32,
+          "value_text": "0.32% (0.24% with at least 10 s between roams)",
+          "conditions_en": "Map-based choice, at least 0.2 s between roams; WifiRoam, five APs, 72.5 km path at 0.5 m/s, 802.11a at 5 GHz modelled in ns-3, each handover fixed at 200 ms",
+          "conditions_zh": "基于地图选择，两次漫游至少间隔 0.2 秒；WifiRoam，五个 AP，72.5 km 路径，速度 0.5 m/s，ns-3 中的 5 GHz 802.11a，每次切换固定 200 ms",
+          "evidence": "simulated",
+          "who": "WifiRoam (CNR-IEIIT and UPF)",
+          "date": "2026-12-22",
+          "entry": "2026-12-24_arxiv-wifiroam-industrial-handover-simulator",
+          "url": "https://arxiv.org/abs/2612.36973"
+        },
+        {
+          "metric": "packet_loss_pct",
+          "value": 0.18,
+          "value_text": "0.18%",
+          "conditions_en": "Signal threshold at -80 dBm, same simulation",
+          "conditions_zh": "信号门限 -80 dBm，同一仿真",
+          "evidence": "simulated",
+          "who": "Threshold rule, run by the WifiRoam authors",
+          "date": "2026-12-22",
+          "entry": "2026-12-24_arxiv-wifiroam-industrial-handover-simulator",
+          "url": "https://arxiv.org/abs/2612.36973",
+          "baseline": true
+        },
+        {
+          "metric": "latency_p999_us",
+          "value": 16319.1,
+          "value_text": "16,319.1 µs",
+          "conditions_en": "Map-based choice, at least 0.2 s between roams, same simulation; lost packets not counted",
+          "conditions_zh": "基于地图选择，至少间隔 0.2 秒，同一仿真；不计丢失的数据包",
+          "evidence": "simulated",
+          "who": "WifiRoam (CNR-IEIIT and UPF)",
+          "date": "2026-12-22",
+          "entry": "2026-12-24_arxiv-wifiroam-industrial-handover-simulator",
+          "url": "https://arxiv.org/abs/2612.36973"
+        },
+        {
+          "metric": "latency_p999_us",
+          "value": 23342.3,
+          "value_text": "23,342.3 µs",
+          "conditions_en": "Signal threshold at -80 dBm, same simulation; lost packets not counted",
+          "conditions_zh": "信号门限 -80 dBm，同一仿真；不计丢失的数据包",
+          "evidence": "simulated",
+          "who": "Threshold rule, run by the WifiRoam authors",
+          "date": "2026-12-22",
+          "entry": "2026-12-24_arxiv-wifiroam-industrial-handover-simulator",
+          "url": "https://arxiv.org/abs/2612.36973",
+          "baseline": true
+        },
+        {
+          "metric": "unneeded_cut_pct",
+          "value": 60,
+          "value_text": "about 60% fewer than a signal-forecast method (about 50% fewer than a travelling-distance method)",
+          "conditions_en": "Random Forest predictor in a central controller; ns-3 data replayed in the Mininet emulator",
+          "conditions_zh": "中央控制器中的随机森林预测器；ns-3 数据在 Mininet 仿真器中使用",
+          "evidence": "simulated",
+          "who": "Khan et al., Qatar University",
+          "date": "2021-11-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.13879"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Fixed signal threshold",
+          "name_zh": "固定信号门限",
+          "idea_en": "Search for another AP below a set level and move only if it is stronger by a margin.",
+          "idea_zh": "信号低于设定值时搜索其他 AP，且仅在对方强出一定幅度时才切换。",
+          "strength_en": "Simple and predictable; what Apple documents for its devices.",
+          "strength_zh": "简单、可预期；Apple 对其设备的公开说明即为此法。",
+          "limit_en": "One value does not fit all places: in the LLM paper's tests each fixed threshold did well only under some conditions.",
+          "limit_zh": "单一数值无法适应所有场所：LLM 论文的测试中，每个固定门限只在部分条件下表现好。",
+          "refs": [
+            {
+              "label": "Apple roaming support",
+              "entry": null,
+              "url": "https://support.apple.com/102002"
+            },
+            {
+              "label": "Lee et al., 2025",
+              "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+              "url": "https://arxiv.org/html/2505.04174v1"
+            }
+          ]
+        },
+        {
+          "name_en": "Radio map or digital twin",
+          "name_zh": "无线地图或数字孪生",
+          "idea_en": "Keep a map of link quality per AP and position, and pick the AP for the next stretch of the path.",
+          "idea_zh": "维护各 AP 在各位置的链路质量地图，为下一段路径选好 AP。",
+          "strength_en": "Sees problems that signal strength hides, such as hidden interferers.",
+          "strength_zh": "能发现信号强度掩盖的问题，例如隐藏的干扰源。",
+          "limit_en": "Needs position and an up-to-date map; tested in simulation or described as an architecture.",
+          "limit_zh": "需要位置信息和及时更新的地图；目前只有仿真或架构描述。",
+          "refs": [
+            {
+              "label": "WifiRoam, 2026",
+              "entry": "2026-12-24_arxiv-wifiroam-industrial-handover-simulator",
+              "url": "https://arxiv.org/abs/2612.36973"
+            },
+            {
+              "label": "WiTwin, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2404.18313"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned prediction in a controller",
+          "name_zh": "控制器内的学习预测",
+          "idea_en": "A controller learns from past signal traces whether a handover is needed and which AP will give more throughput.",
+          "idea_zh": "控制器从历史信号轨迹中学习是否需要切换，以及哪个 AP 吞吐更高。",
+          "strength_en": "Uses load as well as signal: the authors report 9.2% more throughput on average than choosing the strongest AP, in simulation.",
+          "strength_zh": "同时考虑负载与信号：作者报告在仿真中吞吐比选最强 AP 平均高 9.2%。",
+          "limit_en": "Trained and tested on simulated data.",
+          "limit_zh": "训练和测试都基于仿真数据。",
+          "refs": [
+            {
+              "label": "Khan et al., 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2111.13879"
+            }
+          ]
+        },
+        {
+          "name_en": "Language model on the device",
+          "name_zh": "端侧语言模型",
+          "idea_en": "An LLM reads scan results, place and time, then names an AP or adjusts the threshold.",
+          "idea_zh": "LLM 读取扫描结果、地点和时间，然后指定 AP 或调整门限。",
+          "strength_en": "Accepts mixed context without hand-made features; the 8B model shrinks to 3.2 GB.",
+          "strength_zh": "无需人工特征即可接受混合上下文；8B 模型可压缩到 3.2 GB。",
+          "limit_en": "Inference takes seconds while the authors want 10 to 100 ms, so they see threshold adjustment as the practical use for now.",
+          "limit_zh": "推理需数秒，而作者期望 10 至 100 ms，因此目前认为较实际的用途是调整门限。",
+          "refs": [
+            {
+              "label": "Lee et al., 2025",
+              "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+              "url": "https://arxiv.org/html/2505.04174v1"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-11",
+          "event_en": "A Qatar University group predicts handovers from simulated signal traces.",
+          "event_zh": "Qatar University 团队用仿真信号轨迹预测切换。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.13879"
+        },
+        {
+          "date": "2024-04",
+          "event_en": "WiTwin proposes a central digital twin that helps stations choose which AP to associate with.",
+          "event_zh": "WiTwin 提出由中央数字孪生协助站点选择要关联的 AP。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.18313"
+        },
+        {
+          "date": "2025-05",
+          "event_en": "An LLM running on a laptop is used for AP choice and threshold adjustment.",
+          "event_zh": "在笔记本上运行的 LLM 被用于选择 AP 和调整门限。",
+          "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+          "url": "https://arxiv.org/html/2505.04174v1"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "WifiRoam is released as open source for comparing roaming rules.",
+          "event_zh": "WifiRoam 开源发布，用于比较漫游规则。",
+          "entry": "2026-12-24_arxiv-wifiroam-industrial-handover-simulator",
+          "url": "https://arxiv.org/abs/2612.36973"
+        }
+      ],
+      "shipping_en": "Apple documents fixed rules: iPhone and iPad look for another AP at -70 dBm and Macs at -75 dBm; the new AP must be 12 dB stronger, or 8 dB when an iPhone or iPad is sending data. WifiRoam and the LLM roaming code are on GitHub. No shipping client documented as using a learned roaming model was found.",
+      "shipping_zh": "Apple 公布的是固定规则：iPhone 和 iPad 在 -70 dBm、Mac 在 -75 dBm 时开始寻找其他 AP；新 AP 须强 12 dB，iPhone 或 iPad 正在发送数据时为 8 dB。WifiRoam 和 LLM 漫游代码已在 GitHub 公开。未找到文档说明使用学习型漫游模型的在售客户端。",
+      "shipping_refs": [
+        {
+          "label": "Apple: Wi-Fi roaming support",
+          "entry": null,
+          "url": "https://support.apple.com/102002"
+        },
+        {
+          "label": "WifiRoam code",
+          "entry": null,
+          "url": "https://github.com/ptrchv/WifiRoam"
+        },
+        {
+          "label": "LLM roaming code",
+          "entry": null,
+          "url": "https://github.com/abman23/on-device-llm-wifi-roaming"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No learned or map-based rule was compared with a phone's built-in roaming on live traffic.",
+          "zh": "没有把学习型或基于地图的规则与手机自带漫游在真实业务上比较。"
+        },
+        {
+          "en": "The LLM study reports handover count and signal level, not throughput, latency or battery use.",
+          "zh": "LLM 研究只报告切换次数和信号强度，未报告吞吐、时延或耗电。"
+        },
+        {
+          "en": "WifiRoam assumes a 200 ms handover and one moving station; results with measured gaps and many stations are missing.",
+          "zh": "WifiRoam 假定切换 200 ms 且只有一个移动站点；缺少采用实测中断和多站点的结果。"
+        }
+      ]
+    },
+    {
+      "id": "network-steering",
+      "question_en": "How well can the network move a client to a better AP or band when the client makes the final decision?",
+      "question_zh": "最终由客户端决定时，网络能在多大程度上把它引导到更好的 AP 或频段？",
+      "summary_en": "The network can ask, using an 802.11v transition request, and the client may refuse. In OpenWiRAN's lab test all 200 requests were eventually accepted and took a median 174 ms to take effect, most of it client time. Balancing load between two bands of that AP raised the worst-served laptop from 6.9 to 24.5 Mb/s. That test used one AP and laptops only; the Wi-Fi Alliance reports that clients still respond to steering inconsistently.",
+      "summary_zh": "网络可用 802.11v 切换请求提出建议，但客户端可以拒绝。在 OpenWiRAN 的实验室测试中，200 次请求最终全部被接受，生效时间中位数为 174 ms，其中大部分耗在客户端。在该 AP 的两个频段之间均衡负载后，速率最低的笔记本从 6.9 Mb/s 升到 24.5 Mb/s。该测试只有一个 AP 和若干笔记本；Wi-Fi Alliance 则报告客户端对引导的响应仍不一致。",
+      "metrics": [
+        {
+          "id": "steer_effect_ms",
+          "label_en": "Time from steering request to new association",
+          "label_zh": "从引导请求到重新关联的时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "worst_client_mbps",
+          "label_en": "Throughput of the worst-served client",
+          "label_zh": "最差客户端的吞吐",
+          "unit": "Mb/s",
+          "better": "higher"
+        },
+        {
+          "id": "fairness",
+          "label_en": "Jain's fairness index (1 is equal)",
+          "label_zh": "Jain 公平性指数（1 为完全均等）",
+          "unit": "index",
+          "better": "higher"
+        },
+        {
+          "id": "latency_cut_pct",
+          "label_en": "Reduction in radio latency",
+          "label_zh": "空口时延降幅",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "steer_effect_ms",
+          "value": 174,
+          "value_text": "174 ms median",
+          "conditions_en": "802.11v request to change band; one OpenWrt One Wi-Fi 6 AP, up to five Ubuntu laptops, 200 requests, open O-RAN controller",
+          "conditions_zh": "用 802.11v 请求更换频段；一台 OpenWrt One Wi-Fi 6 AP，最多五台 Ubuntu 笔记本，200 次请求，开源 O-RAN 控制器",
+          "evidence": "testbed",
+          "who": "OpenWiRAN (Riggio)",
+          "date": "2026-12-25",
+          "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+          "url": "https://arxiv.org/abs/2612.41804"
+        },
+        {
+          "metric": "steer_effect_ms",
+          "value": 409,
+          "value_text": "409 ms, 99th percentile",
+          "conditions_en": "Same test, slowest cases",
+          "conditions_zh": "同一测试中的最慢情况",
+          "evidence": "testbed",
+          "who": "OpenWiRAN (Riggio)",
+          "date": "2026-12-25",
+          "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+          "url": "https://arxiv.org/abs/2612.41804"
+        },
+        {
+          "metric": "worst_client_mbps",
+          "value": 24.5,
+          "value_text": "24.5 Mb/s",
+          "conditions_en": "Load-aware band steering; one Wi-Fi 6 AP, five laptops",
+          "conditions_zh": "按负载引导频段；一台 Wi-Fi 6 AP，五台笔记本",
+          "evidence": "testbed",
+          "who": "OpenWiRAN (Riggio)",
+          "date": "2026-12-25",
+          "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+          "url": "https://arxiv.org/abs/2612.41804"
+        },
+        {
+          "metric": "worst_client_mbps",
+          "value": 15.3,
+          "value_text": "15.3 Mb/s",
+          "conditions_en": "Signal-threshold band steering, same set-up",
+          "conditions_zh": "按信号门限引导频段，同一环境",
+          "evidence": "testbed",
+          "who": "Threshold rule, run by the OpenWiRAN author",
+          "date": "2026-12-25",
+          "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+          "url": "https://arxiv.org/abs/2612.41804",
+          "baseline": true
+        },
+        {
+          "metric": "worst_client_mbps",
+          "value": 6.9,
+          "value_text": "6.9 Mb/s",
+          "conditions_en": "Default association, no steering, same set-up",
+          "conditions_zh": "默认关联、不引导，同一环境",
+          "evidence": "testbed",
+          "who": "Default behaviour, measured by the OpenWiRAN author",
+          "date": "2026-12-25",
+          "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+          "url": "https://arxiv.org/abs/2612.41804",
+          "baseline": true
+        },
+        {
+          "metric": "fairness",
+          "value": 0.97,
+          "value_text": "0.97 (default association: 0.77)",
+          "conditions_en": "Load-aware band steering, same set-up",
+          "conditions_zh": "按负载引导频段，同一环境",
+          "evidence": "testbed",
+          "who": "OpenWiRAN (Riggio)",
+          "date": "2026-12-25",
+          "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+          "url": "https://arxiv.org/abs/2612.41804"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 90,
+          "value_text": "nearly 90% lower frame latency than staying connected to the old AP at 15 m",
+          "conditions_en": "Network-ordered handover between Wi-Fi 7 room APs fed by fibre; 10 x 10 m rooms, 16K extended-reality video, OMNeT++; compared with no handover at all",
+          "conditions_zh": "由网络发起、在光纤连接的各房间 Wi-Fi 7 AP 之间切换；10 x 10 m 房间，16K XR 视频，OMNeT++；对比对象是完全不切换（与原 AP 相距 15 m 仍保持连接）",
+          "evidence": "simulated",
+          "who": "Mondal and Wong",
+          "date": "2026-10-11",
+          "entry": "2026-10-16_arxiv-fttr-wifi7-xr-predictive-resource-allocation-roaming",
+          "url": "https://arxiv.org/abs/2610.15581"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Ask the client (802.11v)",
+          "name_zh": "请求客户端（802.11v）",
+          "idea_en": "The AP sends a transition request with better candidates and the client decides.",
+          "idea_zh": "AP 发送带候选列表的切换请求，由客户端决定。",
+          "strength_en": "Keeps the connection if the client refuses.",
+          "strength_zh": "客户端拒绝时连接仍保持。",
+          "limit_en": "Depends on client support, which varies; Meraki stops after two failed attempts.",
+          "limit_zh": "取决于客户端支持，而支持程度不一；Meraki 在两次失败后停止尝试。",
+          "refs": [
+            {
+              "label": "OpenWiRAN, 2026",
+              "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+              "url": "https://arxiv.org/abs/2612.41804"
+            },
+            {
+              "label": "Meraki client balancing",
+              "entry": null,
+              "url": "https://documentation.meraki.com/Wireless/Operate_and_Maintain/How_Tos/Features_and_Integrations/Client_Balancing"
+            }
+          ]
+        },
+        {
+          "name_en": "Refuse or disconnect",
+          "name_zh": "拒绝关联或断开",
+          "idea_en": "The AP rejects association or removes a client so that it looks elsewhere.",
+          "idea_zh": "AP 拒绝关联或移除客户端，迫使其另找 AP。",
+          "strength_en": "Also works for clients without 802.11v.",
+          "strength_zh": "对不支持 802.11v 的客户端也有效。",
+          "limit_en": "Can break the connection; Meraki does not disconnect associated clients for this reason.",
+          "limit_zh": "可能中断连接；Meraki 因此不会断开已关联的客户端。",
+          "refs": [
+            {
+              "label": "Meraki client balancing",
+              "entry": null,
+              "url": "https://documentation.meraki.com/Wireless/Operate_and_Maintain/How_Tos/Features_and_Integrations/Client_Balancing"
+            },
+            {
+              "label": "OpenWiRAN, 2026",
+              "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+              "url": "https://arxiv.org/abs/2612.41804"
+            }
+          ]
+        },
+        {
+          "name_en": "Open controller across vendors",
+          "name_zh": "跨厂商的开放控制器",
+          "idea_en": "An agent on each AP reports state to a standard O-RAN controller, where steering runs as an application.",
+          "idea_zh": "每个 AP 上的代理向标准 O-RAN 控制器上报状态，引导以应用形式运行。",
+          "strength_en": "One control platform for Wi-Fi and cellular; the agent used at most 7.0% of the AP's processor.",
+          "strength_zh": "Wi-Fi 与蜂窝共用一个控制平台；代理最多占用 AP 处理器的 7.0%。",
+          "limit_en": "Shown on one AP; roaming between APs is future work.",
+          "limit_zh": "只在一个 AP 上演示；AP 间漫游留待后续。",
+          "refs": [
+            {
+              "label": "OpenWiRAN, 2026",
+              "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+              "url": "https://arxiv.org/abs/2612.41804"
+            }
+          ]
+        },
+        {
+          "name_en": "Central unit in a fibre-to-the-room home",
+          "name_zh": "光纤到房间家庭中的中央单元",
+          "idea_en": "The main fibre unit sees all room APs, forecasts traffic and orders the handover.",
+          "idea_zh": "主光纤单元掌握所有房间 AP，预测业务并发起切换。",
+          "strength_en": "Combines radio and fibre scheduling. The paper cites others' field trial with handovers of 35 ms or less between APs 6 m apart.",
+          "strength_zh": "无线与光纤联合调度。论文引用他人的现场试验：相距 6 m 的 AP 之间切换不超过 35 ms。",
+          "limit_en": "Its own roaming result is simulated and compared with not roaming.",
+          "limit_zh": "其自身的漫游结果为仿真，且对比对象是不漫游。",
+          "refs": [
+            {
+              "label": "Mondal and Wong, 2026",
+              "entry": "2026-10-16_arxiv-fttr-wifi7-xr-predictive-resource-allocation-roaming",
+              "url": "https://arxiv.org/abs/2610.15581"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-04",
+          "event_en": "WiTwin proposes a central entity on the network side that supports stations in choosing the next AP.",
+          "event_zh": "WiTwin 提出由网络侧的中央实体协助站点选择下一个 AP。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.18313"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A fibre-to-the-room study simulates network-ordered roaming for extended reality.",
+          "event_zh": "一项光纤到房间研究对面向 XR 的网络发起漫游做了仿真。",
+          "entry": "2026-10-16_arxiv-fttr-wifi7-xr-predictive-resource-allocation-roaming",
+          "url": "https://arxiv.org/abs/2610.15581"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "The Wi-Fi Alliance reports inconsistent steering behaviour among clients at its interoperability event.",
+          "event_zh": "Wi-Fi Alliance 在互操作活动后报告客户端的引导行为不一致。",
+          "entry": "2026-12-28_wfa-first-wifi8-interop-event-27-members",
+          "url": "https://www.wi-fi.org/beacon/the-beacon/wi-fi-8-interoperability-testing-gets-early-start"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "OpenWiRAN measures the delay between a steering request and its effect.",
+          "event_zh": "OpenWiRAN 实测引导请求与生效之间的时延。",
+          "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+          "url": "https://arxiv.org/abs/2612.41804"
+        }
+      ],
+      "shipping_en": "Cisco Meraki APs steer connected clients with 802.11v from firmware MR 29.1. The OpenWiRAN paper states an Apache 2.0 release. HFCL advertises band steering in its operator Wi-Fi.",
+      "shipping_zh": "Cisco Meraki AP 自固件 MR 29.1 起用 802.11v 引导已连接的客户端。OpenWiRAN 论文称以 Apache 2.0 发布。HFCL 在其运营商 Wi-Fi 中宣传频段引导。",
+      "shipping_refs": [
+        {
+          "label": "Meraki client balancing",
+          "entry": null,
+          "url": "https://documentation.meraki.com/Wireless/Operate_and_Maintain/How_Tos/Features_and_Integrations/Client_Balancing"
+        },
+        {
+          "label": "OpenWiRAN, 2026",
+          "entry": "2026-12-29_arxiv-openwiran-wifi-ap-o-ran-near-rt-ric",
+          "url": "https://arxiv.org/abs/2612.41804"
+        },
+        {
+          "label": "HFCL, 2026",
+          "entry": "2026-10-28_hfcl-wba-right-loading-wifi-offload-mahakumbh-india-operator",
+          "url": "https://wballiance.com/hfcl-mobile-data-offload-right-loading-half-a-billion-subscribers/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No published acceptance rate of steering requests across phone models was found.",
+          "zh": "未找到各手机型号对引导请求接受率的公开数据。"
+        },
+        {
+          "en": "OpenWiRAN steers between two bands of one AP; steering between APs through that controller is not measured.",
+          "zh": "OpenWiRAN 只在一个 AP 的两个频段间引导；未测量经该控制器在 AP 之间的引导。"
+        },
+        {
+          "en": "The time a steered client is without data was not separated from the time it takes to act.",
+          "zh": "没有把被引导客户端的断流时间与其执行时间分开。"
+        }
+      ]
+    },
+    {
+      "id": "wifi-cellular-switch",
+      "question_en": "What does the user notice when a device moves between Wi-Fi and cellular?",
+      "question_zh": "设备在 Wi-Fi 与蜂窝之间切换时，用户会感受到什么？",
+      "summary_en": "The delay comes mainly from devices holding on to weak Wi-Fi. In Celona's walk tests, a video call paused for 1 to 16 s when leaving Wi-Fi for a private cellular network, depending on the device; with one tunnel over both links the worst case was 1 to 2 s. Keeping both links open removed video stalls in a 2019 test but used more cellular data. Recent carrier products promise real-time steering without publishing switch times.",
+      "summary_zh": "延迟主要来自设备死守信号已弱的 Wi-Fi。Celona 的步行测试中，离开 Wi-Fi 转入专用蜂窝网时，视频通话停顿 1 至 16 秒，因设备而异；在两条链路上使用同一隧道后，最差为 1 至 2 秒。2019 年的一项测试中，同时保持两条链路消除了视频卡顿，但消耗更多蜂窝流量。近期的运营商产品宣称可实时调度，却未公布切换时间。",
+      "metrics": [
+        {
+          "id": "switch_s",
+          "label_en": "Service interruption when leaving Wi-Fi",
+          "label_zh": "离开 Wi-Fi 时的业务中断",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "stalls",
+          "label_en": "Video stalls during one test route",
+          "label_zh": "一条测试路线上的视频卡顿次数",
+          "unit": "count",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "switch_s",
+          "value": 16,
+          "value_text": "1 to 16 s across devices (upper end listed)",
+          "conditions_en": "Live Zoom call, Wi-Fi 6 to private cellular (CBRS band); seven phone and tablet models walked through a company car park where Wi-Fi is weak; ordinary device behaviour",
+          "conditions_zh": "Zoom 实时通话，Wi-Fi 6 切到专用蜂窝网（CBRS 频段）；七款手机和平板在 Wi-Fi 较弱的公司停车场步行测试；设备默认行为",
+          "evidence": "testbed",
+          "who": "Sathya et al., Celona",
+          "date": "2023-12-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.15108",
+          "baseline": true
+        },
+        {
+          "metric": "switch_s",
+          "value": 2,
+          "value_text": "1 to 2 s in the worst case (below 1 s in the best case)",
+          "conditions_en": "Same Zoom test with a single VPN tunnel over Wi-Fi and cellular that prefers cellular; one device model could not run it",
+          "conditions_zh": "同一 Zoom 测试，Wi-Fi 与蜂窝共用一条 VPN 隧道并优先蜂窝；有一款设备无法运行",
+          "evidence": "testbed",
+          "who": "Sathya et al., Celona",
+          "date": "2023-12-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.15108"
+        },
+        {
+          "metric": "switch_s",
+          "value": 3,
+          "value_text": "3 s on the slowest device, 1 s on five devices, not noticeable on one",
+          "conditions_en": "Shopping application, Wi-Fi to private cellular, same site and seven devices, ordinary device behaviour",
+          "conditions_zh": "购物应用，Wi-Fi 切到专用蜂窝网，同一地点和七款设备，设备默认行为",
+          "evidence": "testbed",
+          "who": "Sathya et al., Celona",
+          "date": "2023-12-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.15108",
+          "baseline": true
+        },
+        {
+          "metric": "stalls",
+          "value": 3,
+          "value_text": "3 stalls, about 1.5 s each on average",
+          "conditions_en": "Android's default handover behaviour on a Nexus 5 (no Multipath TCP), streaming video while walking from an office out of the building",
+          "conditions_zh": "Nexus 5 上 Android 的默认切换行为（不用多路径 TCP），从办公室走出建筑时播放流媒体视频",
+          "evidence": "testbed",
+          "who": "Stock Android, measured by Höchst et al.",
+          "date": "2019-07-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1907.10493",
+          "baseline": true
+        },
+        {
+          "metric": "stalls",
+          "value": 0,
+          "value_text": "no stalls",
+          "conditions_en": "Same route; loss of Wi-Fi predicted on the phone 15 s ahead, then cellular added through Multipath TCP; always-on Multipath TCP also had none",
+          "conditions_zh": "同一路线；手机提前 15 秒预测 Wi-Fi 断开，再通过多路径 TCP 加入蜂窝；始终开启的多路径 TCP 同样无卡顿",
+          "evidence": "testbed",
+          "who": "Höchst et al., TU Darmstadt and Marburg",
+          "date": "2019-07-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1907.10493"
+        },
+        {
+          "metric": "stalls",
+          "value": 15,
+          "value_text": "15 stalls, 5.5 s each on average (stock Android: 18 stalls, about 15 s; always-on Multipath TCP: none)",
+          "conditions_en": "Harder route: walking to the other end of the building past several APs of the university network and back, same prediction method and phone",
+          "conditions_zh": "更难的路线：走到建筑另一端再返回，途中经过校园网的多个 AP，同一预测方法和手机",
+          "evidence": "testbed",
+          "who": "Höchst et al., TU Darmstadt and Marburg",
+          "date": "2019-07-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1907.10493"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Leave it to the device",
+          "name_zh": "由设备自行决定",
+          "idea_en": "The phone stays on Wi-Fi until it is nearly unusable, then changes to cellular.",
+          "idea_zh": "手机一直停留在 Wi-Fi，直到几乎不可用才换到蜂窝。",
+          "strength_en": "No set-up; buffered video hides the gap.",
+          "strength_zh": "无需配置；有缓冲的视频可掩盖中断。",
+          "limit_en": "Live calls suffer, and behaviour differs widely between models.",
+          "limit_zh": "实时通话受影响，且不同型号差异很大。",
+          "refs": [
+            {
+              "label": "Sathya et al., 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2312.15108"
+            }
+          ]
+        },
+        {
+          "name_en": "One tunnel over both networks",
+          "name_zh": "跨两张网络的单一隧道",
+          "idea_en": "A client application gives programs one address and sends packets over the preferred link.",
+          "idea_zh": "客户端应用为程序提供一个固定地址，并经优选链路发送数据包。",
+          "strength_en": "Applications need no change; the shopping application showed no visible gap.",
+          "strength_zh": "应用无需改动；购物应用未见明显中断。",
+          "limit_en": "Needs a server at the edge and support in the device's operating system.",
+          "limit_zh": "需要边缘侧服务器和设备操作系统支持。",
+          "refs": [
+            {
+              "label": "Sathya et al., 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2312.15108"
+            }
+          ]
+        },
+        {
+          "name_en": "Keep or add a second path",
+          "name_zh": "保持或新增第二条路径",
+          "idea_en": "Multipath TCP uses cellular beside Wi-Fi, either always or only when a loss is predicted.",
+          "idea_zh": "多路径 TCP 在 Wi-Fi 之外使用蜂窝，可始终开启，也可仅在预测到断开时启用。",
+          "strength_en": "Prediction saved up to 50% of cellular data against always-on, with precision up to 0.97.",
+          "strength_zh": "与始终开启相比，预测方式最多节省 50% 蜂窝流量，精确率最高 0.97。",
+          "limit_en": "Failed to prevent stalls on the campus route; precision fell for users not in the training data.",
+          "limit_zh": "在校园路线上未能避免卡顿；对训练数据之外的用户精确率下降。",
+          "refs": [
+            {
+              "label": "Höchst et al., 2019",
+              "entry": null,
+              "url": "https://arxiv.org/abs/1907.10493"
+            }
+          ]
+        },
+        {
+          "name_en": "Steering by the operator",
+          "name_zh": "由运营商调度",
+          "idea_en": "A platform watches live quality and decides per session whether a subscriber belongs on Wi-Fi or cellular.",
+          "idea_zh": "平台监测实时质量，按会话决定用户应在 Wi-Fi 还是蜂窝上。",
+          "strength_en": "Can pull a phone off poor Wi-Fi, the case devices handle badly.",
+          "strength_zh": "可把手机从较差的 Wi-Fi 上移走，而这正是设备自身处理不好的情况。",
+          "limit_en": "Company descriptions only; the protocol and the switch time are not stated.",
+          "limit_zh": "仅有公司描述；未说明协议和切换时间。",
+          "refs": [
+            {
+              "label": "HeliumOS, 2026",
+              "entry": "2026-09-03_heliumos-carrier-wifi-offload-platform",
+              "url": "https://wifinowglobal.com/news-blog/redefining-indoor-mobile-helium-launches-next-generation-quality-assured-wi-fi-offload-solution-with-heliumos/"
+            },
+            {
+              "label": "HFCL, 2026",
+              "entry": "2026-10-28_hfcl-wba-right-loading-wifi-offload-mahakumbh-india-operator",
+              "url": "https://wballiance.com/hfcl-mobile-data-offload-right-loading-half-a-billion-subscribers/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-07",
+          "event_en": "Researchers predict Wi-Fi loss on the phone and open a cellular path in advance.",
+          "event_zh": "研究者在手机上预测 Wi-Fi 断开并提前建立蜂窝路径。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1907.10493"
+        },
+        {
+          "date": "2023-12",
+          "event_en": "Celona measures the switch between Wi-Fi and private cellular on seven devices.",
+          "event_zh": "Celona 在七款设备上实测 Wi-Fi 与专用蜂窝网之间的切换。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.15108"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "Helium launches HeliumOS with per-session steering for carriers.",
+          "event_zh": "Helium 发布 HeliumOS，为运营商提供按会话调度。",
+          "entry": "2026-09-03_heliumos-carrier-wifi-offload-platform",
+          "url": "https://wifinowglobal.com/news-blog/redefining-indoor-mobile-helium-launches-next-generation-quality-assured-wi-fi-offload-solution-with-heliumos/"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "The Wireless Broadband Alliance (WBA) publishes requirements for 6G and Wi-Fi to work together, without numeric targets in the release.",
+          "event_zh": "Wireless Broadband Alliance（WBA）发布 6G 与 Wi-Fi 协同需求，新闻稿未给出数值目标。",
+          "entry": "2026-10-27_wba-6g-wifi-requirements-report-convergence",
+          "url": "https://wballiance.com/wireless-broadband-alliance-sets-out-requirements-to-shape-wi-fi-and-6g-convergence/"
+        }
+      ],
+      "shipping_en": "HeliumOS is offered to carriers and virtual operators; Light Reading names Affinity Ventures as its first customer. HFCL says its platform runs for India's largest mobile operator. Neither publishes interruption times.",
+      "shipping_zh": "HeliumOS 面向运营商和虚拟运营商；Light Reading 称首个客户为 Affinity Ventures。HFCL 称其平台服务于印度最大的移动运营商。两者都未公布中断时间。",
+      "shipping_refs": [
+        {
+          "label": "HeliumOS, 2026",
+          "entry": "2026-09-03_heliumos-carrier-wifi-offload-platform",
+          "url": "https://wifinowglobal.com/news-blog/redefining-indoor-mobile-helium-launches-next-generation-quality-assured-wi-fi-offload-solution-with-heliumos/"
+        },
+        {
+          "label": "Light Reading on HeliumOS",
+          "entry": null,
+          "url": "https://www.lightreading.com/wifi/helium-seeks-new-heights-for-wi-fi-offload-model"
+        },
+        {
+          "label": "HFCL, 2026",
+          "entry": "2026-10-28_hfcl-wba-right-loading-wifi-offload-mahakumbh-india-operator",
+          "url": "https://wballiance.com/hfcl-mobile-data-offload-right-loading-half-a-billion-subscribers/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured switch time for the carrier steering platforms announced in 2026.",
+          "zh": "2026 年发布的运营商调度平台没有切换时间实测。"
+        },
+        {
+          "en": "The 2023 tests hide device names and use a private network in one car park; public 5G was not tested.",
+          "zh": "2023 年的测试隐去了设备名称，且仅在一个停车场使用专用网络；未测试公共 5G。"
+        },
+        {
+          "en": "The prediction method was not tested on a recent phone or with a live call.",
+          "zh": "预测方法没有在较新的手机或实时通话上测试。"
+        }
+      ]
+    },
+    {
+      "id": "automatic-sign-on",
+      "question_en": "How widely is automatic sign-on to public Wi-Fi deployed, and what do operators report?",
+      "question_zh": "公共 Wi-Fi 自动登录的部署规模有多大，运营方报告了什么结果？",
+      "summary_en": "Passpoint lets a device join a trusted hotspot without a login page, and OpenRoaming links many identity providers and networks behind it. The latest federation size found is 3 million APs, from February 2023. Reports from 2026 give large counts of devices and roaming events at fairs, match days and carrier networks. All figures come from the companies involved, and none of the sources gives join time or success rate.",
+      "summary_zh": "Passpoint 让设备无需登录页即可接入受信任的热点，OpenRoaming 则在其背后连接众多身份提供方和网络。找到的最新联盟规模是 2023 年 2 月的 300 万个 AP。2026 年的报告给出了集市、比赛日和运营商网络中大量设备数和漫游事件数。所有数据均来自相关企业，且没有来源给出接入时间或成功率。",
+      "metrics": [
+        {
+          "id": "federation_aps_m",
+          "label_en": "OpenRoaming access points",
+          "label_zh": "OpenRoaming 接入点数",
+          "unit": "million",
+          "better": "higher"
+        },
+        {
+          "id": "devices",
+          "label_en": "Devices or client connections in one deployment",
+          "label_zh": "单个部署的设备数或客户端连接数",
+          "unit": "count",
+          "better": "higher"
+        },
+        {
+          "id": "roam_events",
+          "label_en": "Roaming events in one deployment",
+          "label_zh": "单个部署的漫游事件数",
+          "unit": "count",
+          "better": "neutral"
+        },
+        {
+          "id": "offload_pct",
+          "label_en": "Share of mobile traffic carried by Wi-Fi",
+          "label_zh": "由 Wi-Fi 承载的移动流量占比",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "federation_aps_m",
+          "value": 1,
+          "value_text": "more than 1 million hotspots",
+          "conditions_en": "OpenRoaming federation, worldwide",
+          "conditions_zh": "OpenRoaming 联盟，全球",
+          "evidence": "vendor-claim",
+          "who": "Wireless Broadband Alliance",
+          "date": "2022-05-25",
+          "entry": null,
+          "url": "https://wballiance.com/openroaming-surpasses-1-million-global-hotspots-as-wba-launches-openroaming-release-3/"
+        },
+        {
+          "metric": "federation_aps_m",
+          "value": 3,
+          "value_text": "3 million access points",
+          "conditions_en": "OpenRoaming federation, worldwide; counting method not given",
+          "conditions_zh": "OpenRoaming 联盟，全球；未说明统计方法",
+          "evidence": "vendor-claim",
+          "who": "Wireless Broadband Alliance, in Wi-Fi NOW",
+          "date": "2023-02-23",
+          "entry": null,
+          "url": "https://wifinowglobal.com/news-and-blog/guest-blog-wbas-openroaming-federation-rolls-out-to-3-million-access-points-globally-with-secure-and-automatic-wi-fi/"
+        },
+        {
+          "metric": "devices",
+          "value": 27000,
+          "value_text": "nearly 27,000 unique devices",
+          "conditions_en": "Tennessee State Fair, more than 300 acres, 10 days, over 600,000 visitors; Passpoint on Calix equipment",
+          "conditions_zh": "田纳西州博览会，超过 300 英亩，10 天，访客超过 60 万；Calix 设备上的 Passpoint",
+          "evidence": "vendor-claim",
+          "who": "Calix and DTC Communications",
+          "date": "2026-12-10",
+          "entry": "2026-12-15_calix-smarttown-dtc-tennessee-state-fair-passpoint-public-wifi",
+          "url": "https://wballiance.com/dtc-communications-uses-calix-smarttown-to-securely-connect-300-acre-tennessee-state-fair-attended-by-600000/"
+        },
+        {
+          "metric": "devices",
+          "value": 400000,
+          "value_text": "more than 400,000 unique client connections",
+          "conditions_en": "Venues in Houston's East Downtown, 11 June to 19 July 2026, Passpoint network; OpenRoaming was added part-way and its share is not given",
+          "conditions_zh": "休斯敦 East Downtown 多个场所，2026 年 6 月 11 日至 7 月 19 日，Passpoint 网络；OpenRoaming 中途加入，未给出其占比",
+          "evidence": "vendor-claim",
+          "who": "LongFi Solutions and Cambium Networks",
+          "date": "2026-07-24",
+          "entry": null,
+          "url": "https://wballiance.com/longfi-cambium-networks-advances-openroaming-world-cup/"
+        },
+        {
+          "metric": "devices",
+          "value": 250000,
+          "value_text": "more than 250,000 simultaneous users at peak",
+          "conditions_en": "MahaKumbh 2025 gathering, India, 45 days; carrier Wi-Fi with Passpoint",
+          "conditions_zh": "印度 2025 年 MahaKumbh 集会，45 天；采用 Passpoint 的运营商 Wi-Fi",
+          "evidence": "vendor-claim",
+          "who": "HFCL",
+          "date": "2026-10-27",
+          "entry": "2026-10-28_hfcl-wba-right-loading-wifi-offload-mahakumbh-india-operator",
+          "url": "https://wballiance.com/hfcl-mobile-data-offload-right-loading-half-a-billion-subscribers/"
+        },
+        {
+          "metric": "roam_events",
+          "value": 176000,
+          "value_text": "over 176,000 roaming events",
+          "conditions_en": "Same Tennessee State Fair deployment; what counts as an event is not defined",
+          "conditions_zh": "同一田纳西州博览会部署；未定义何为一次事件",
+          "evidence": "vendor-claim",
+          "who": "Calix and DTC Communications",
+          "date": "2026-12-10",
+          "entry": "2026-12-15_calix-smarttown-dtc-tennessee-state-fair-passpoint-public-wifi",
+          "url": "https://wballiance.com/dtc-communications-uses-calix-smarttown-to-securely-connect-300-acre-tennessee-state-fair-attended-by-600000/"
+        },
+        {
+          "metric": "offload_pct",
+          "value": 65,
+          "value_text": "around 65% of traffic in active zones",
+          "conditions_en": "Indian mobile operator, more than 50,000 APs, 5 to 6 million users a day; measurement method not given",
+          "conditions_zh": "印度移动运营商，超过 5 万个 AP，每天 500 万至 600 万用户；未说明测量方法",
+          "evidence": "vendor-claim",
+          "who": "HFCL",
+          "date": "2026-10-27",
+          "entry": "2026-10-28_hfcl-wba-right-loading-wifi-offload-mahakumbh-india-operator",
+          "url": "https://wballiance.com/hfcl-mobile-data-offload-right-loading-half-a-billion-subscribers/"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Passpoint with the operator's own accounts",
+          "name_zh": "使用运营商自有账户的 Passpoint",
+          "idea_en": "The device checks which networks accept its stored credential and signs on with encryption.",
+          "idea_zh": "设备查询哪些网络接受其已存凭据，并以加密方式登录。",
+          "strength_en": "No login page or text-message code; subscribers move from cellular on arrival.",
+          "strength_zh": "无需登录页或短信验证码；用户到场后即从蜂窝转入。",
+          "limit_en": "Works only where the operator has an agreement and the device has a profile.",
+          "limit_zh": "只在运营商有协议且设备装有配置文件的地方可用。",
+          "refs": [
+            {
+              "label": "Calix and DTC, 2026",
+              "entry": "2026-12-15_calix-smarttown-dtc-tennessee-state-fair-passpoint-public-wifi",
+              "url": "https://wballiance.com/dtc-communications-uses-calix-smarttown-to-securely-connect-300-acre-tennessee-state-fair-attended-by-600000/"
+            },
+            {
+              "label": "HFCL, 2026",
+              "entry": "2026-10-28_hfcl-wba-right-loading-wifi-offload-mahakumbh-india-operator",
+              "url": "https://wballiance.com/hfcl-mobile-data-offload-right-loading-half-a-billion-subscribers/"
+            }
+          ]
+        },
+        {
+          "name_en": "Federation (OpenRoaming)",
+          "name_zh": "联盟（OpenRoaming）",
+          "idea_en": "Networks announce a shared identifier and find the user's identity provider automatically.",
+          "idea_zh": "网络广播共享标识，并自动找到用户的身份提供方。",
+          "strength_en": "Works across countries: a Tokyo city Wi-Fi identity was accepted in Houston; LongFi says adding it to a Passpoint network takes under five minutes.",
+          "strength_zh": "可跨国使用：东京都公共 Wi-Fi 的身份在休斯敦被接受；LongFi 称在 Passpoint 网络上添加只需不到五分钟。",
+          "limit_en": "The published bronze tier asks for 90% monthly availability and 256 kb/s per user at busy hour, a low floor for demanding use.",
+          "limit_zh": "公开的铜级服务只要求 90% 的月可用性和忙时每用户 256 kb/s，对高要求业务而言下限较低。",
+          "refs": [
+            {
+              "label": "LongFi and Cambium, 2026",
+              "entry": null,
+              "url": "https://wballiance.com/longfi-cambium-networks-advances-openroaming-world-cup/"
+            },
+            {
+              "label": "OpenRoaming Internet-Draft, June 2026",
+              "entry": null,
+              "url": "https://www.ietf.org/archive/id/draft-tomas-openroaming-08.html"
+            }
+          ]
+        },
+        {
+          "name_en": "Roadside use by vehicles",
+          "name_zh": "车辆的路侧使用",
+          "idea_en": "A car signs on to street hotspots by itself, mainly to fetch software updates when parked.",
+          "idea_zh": "汽车自动登录街边热点，主要用于停车时下载软件更新。",
+          "strength_en": "No action by the driver.",
+          "strength_zh": "驾驶员无需操作。",
+          "limit_en": "Trial stage; no throughput, sign-on time or range was published.",
+          "limit_zh": "处于试验阶段；未公布吞吐、登录时间或覆盖距离。",
+          "refs": [
+            {
+              "label": "Honda, BT and WBA, 2026",
+              "entry": "2026-10-26_wba-honda-bt-openroaming-vehicle-roadside-wifi-trial",
+              "url": "https://wballiance.com/honda-rd-europe-uk-and-bt-join-forces-to-trial-seamless-wi-fi-connectivity/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-05",
+          "event_en": "The WBA says OpenRoaming has passed 1 million hotspots.",
+          "event_zh": "WBA 称 OpenRoaming 热点超过 100 万个。",
+          "entry": null,
+          "url": "https://wballiance.com/openroaming-surpasses-1-million-global-hotspots-as-wba-launches-openroaming-release-3/"
+        },
+        {
+          "date": "2023-02",
+          "event_en": "The WBA puts the federation at 3 million APs.",
+          "event_zh": "WBA 称联盟达到 300 万个 AP。",
+          "entry": null,
+          "url": "https://wifinowglobal.com/news-and-blog/guest-blog-wbas-openroaming-federation-rolls-out-to-3-million-access-points-globally-with-secure-and-automatic-wi-fi/"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "OpenRoaming runs in Houston venues during the World Cup.",
+          "event_zh": "OpenRoaming 在世界杯期间用于休斯敦多个场所。",
+          "entry": null,
+          "url": "https://wballiance.com/longfi-cambium-networks-advances-openroaming-world-cup/"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Honda and BT describe a roadside OpenRoaming trial in the UK.",
+          "event_zh": "Honda 与 BT 介绍英国路侧 OpenRoaming 试验。",
+          "entry": "2026-10-26_wba-honda-bt-openroaming-vehicle-roadside-wifi-trial",
+          "url": "https://wballiance.com/honda-rd-europe-uk-and-bt-join-forces-to-trial-seamless-wi-fi-connectivity/"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "HFCL reports the share of traffic moved to Wi-Fi in an Indian operator's network.",
+          "event_zh": "HFCL 报告印度某运营商网络转移到 Wi-Fi 的流量占比。",
+          "entry": "2026-10-28_hfcl-wba-right-loading-wifi-offload-mahakumbh-india-operator",
+          "url": "https://wballiance.com/hfcl-mobile-data-offload-right-loading-half-a-billion-subscribers/"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Calix reports device and roaming counts from a state fair.",
+          "event_zh": "Calix 报告某州博览会的设备数和漫游次数。",
+          "entry": "2026-12-15_calix-smarttown-dtc-tennessee-state-fair-passpoint-public-wifi",
+          "url": "https://wballiance.com/dtc-communications-uses-calix-smarttown-to-securely-connect-300-acre-tennessee-state-fair-attended-by-600000/"
+        }
+      ],
+      "shipping_en": "Passpoint is on sale in operator and venue equipment, for example Calix SmartTown and Cambium's OpenRoaming-certified APs. Light Reading puts the Helium network at 141,000 Wi-Fi APs, 40,000 of them carrying traffic, with AT&T among its customers.",
+      "shipping_zh": "Passpoint 已用于在售的运营商和场馆设备，例如 Calix SmartTown 和 Cambium 通过 OpenRoaming 认证的 AP。Light Reading 称 Helium 网络有 141,000 个 Wi-Fi AP，其中 40,000 个承载流量，AT&T 是其客户之一。",
+      "shipping_refs": [
+        {
+          "label": "Calix and DTC, 2026",
+          "entry": "2026-12-15_calix-smarttown-dtc-tennessee-state-fair-passpoint-public-wifi",
+          "url": "https://wballiance.com/dtc-communications-uses-calix-smarttown-to-securely-connect-300-acre-tennessee-state-fair-attended-by-600000/"
+        },
+        {
+          "label": "LongFi and Cambium, 2026",
+          "entry": null,
+          "url": "https://wballiance.com/longfi-cambium-networks-advances-openroaming-world-cup/"
+        },
+        {
+          "label": "Light Reading on Helium",
+          "entry": null,
+          "url": "https://www.lightreading.com/wifi/helium-seeks-new-heights-for-wi-fi-offload-model"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent measurement of sign-on time or failure rate was found for Passpoint or OpenRoaming.",
+          "zh": "未找到对 Passpoint 或 OpenRoaming 登录时间或失败率的独立测量。"
+        },
+        {
+          "en": "Deployment reports do not separate moves between APs from moves between networks or from cellular.",
+          "zh": "部署报告没有区分 AP 之间、网络之间以及从蜂窝转入的切换。"
+        },
+        {
+          "en": "No federation size later than February 2023 was found.",
+          "zh": "未找到 2023 年 2 月之后的联盟规模数据。"
+        },
+        {
+          "en": "The vehicle trial does not say whether sign-on completes while the car is moving.",
+          "zh": "车辆试验没有说明行驶中能否完成登录。"
+        }
+      ]
+    },
+    {
+      "id": "fast-roaming-security",
+      "question_en": "Does fast roaming still work with WPA3 and with a separate password per resident?",
+      "question_zh": "启用 WPA3 或为每个住户设置独立密码时，快速漫游还能正常工作吗？",
+      "summary_en": "Not reliably on every device. OpenWrt users traced a Pixel 8 Pro failure to WPA3 combined with 802.11r, and OpenWrt changed its defaults after about 15% of client devices proved incompatible with newer security options. A design for per-resident passwords makes 802.11r work with WPA2 only, and its timing results are still pending. December 2026 advisories also list flaws in the fast-transition code of hostapd, the open-source AP software. The only comparable number found is the incompatibility share.",
+      "summary_zh": "并非在所有设备上都可靠。OpenWrt 用户把 Pixel 8 Pro 的连接失败定位到 WPA3 与 802.11r 的组合；在约 15% 的终端被证实与较新的安全选项不兼容后，OpenWrt 更改了默认设置。一项面向逐户密码的设计只在 WPA2 下支持 802.11r，且时延结果尚未给出。2026 年 12 月的安全公告还列出开源 AP 软件 hostapd 快速切换代码中的缺陷。目前唯一可比较的数字是不兼容比例。",
+      "metrics": [
+        {
+          "id": "incompatible_pct",
+          "label_en": "Client devices that failed with the setting",
+          "label_zh": "启用该设置后出现故障的终端占比",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "incompatible_pct",
+          "value": 15,
+          "value_text": "about 15% of client devices in use",
+          "conditions_en": "OpenWrt development branch with the Wi-Fi Alliance-recommended WPA3 options (GCMP-256 and SAE-EXT-KEY); not limited to roaming; sample and method not given",
+          "conditions_zh": "OpenWrt 开发分支启用 Wi-Fi Alliance 推荐的 WPA3 选项（GCMP-256 与 SAE-EXT-KEY）；不限于漫游场景；未说明样本和方法",
+          "evidence": "vendor-claim",
+          "who": "OpenWrt project",
+          "date": "2026-10-18",
+          "entry": "2026-10-19_openwrt-25-12-6-release-gcmp256-sae-ext-key-default-off-hostapd-mlo-fixes",
+          "url": "https://forum.openwrt.org/t/openwrt-25-12-6-service-release/254604"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Conservative defaults with a compatibility mode",
+          "name_zh": "保守默认值加兼容模式",
+          "idea_en": "Offer the older cipher and key method by default and place newer ones where old clients ignore them.",
+          "idea_zh": "默认提供较旧的加密套件和密钥方式，把较新的选项放在旧终端会忽略的位置。",
+          "strength_en": "Avoids known failures, such as a tablet that could not join and a phone that rebooted with 802.11r on.",
+          "strength_zh": "避开已知故障，例如启用 802.11r 时有平板无法接入、有手机重启。",
+          "limit_en": "Newer protection must be switched on by hand in the plain WPA3 modes.",
+          "limit_zh": "在普通 WPA3 模式下，较新的保护需手动开启。",
+          "refs": [
+            {
+              "label": "OpenWrt 25.12.6, 2026",
+              "entry": "2026-10-19_openwrt-25-12-6-release-gcmp256-sae-ext-key-default-off-hostapd-mlo-fixes",
+              "url": "https://forum.openwrt.org/t/openwrt-25-12-6-service-release/254604"
+            },
+            {
+              "label": "OpenWrt forum thread, 2026",
+              "entry": "2026-09-17_openwrt-wpa3-sae-ft-pixel-interop-thread",
+              "url": "https://forum.openwrt.org/t/google-pixel-phones-wi-fi-encryption-wpa3-sae-problems/251780"
+            }
+          ]
+        },
+        {
+          "name_en": "Server-derived roaming keys per resident",
+          "name_zh": "由服务器派生逐户漫游密钥",
+          "idea_en": "The key server finds which password was used and derives the keys the next AP needs (FT-mPSK).",
+          "idea_zh": "密钥服务器识别所用密码，并派生下一个 AP 所需的密钥（FT-mPSK）。",
+          "strength_en": "Network separation follows the resident across APs, and keys are removed at move-out; four fast-transition clients passed the protocol tests.",
+          "strength_zh": "网络隔离随住户跨 AP 保持，搬离时删除密钥；四款支持快速切换的终端通过协议测试。",
+          "limit_en": "WPA2 on 2.4 and 5 GHz only, so not usable on 6 GHz; roam times are marked as still to be added.",
+          "limit_zh": "仅支持 2.4 和 5 GHz 上的 WPA2，因此无法用于 6 GHz；漫游时间标注为待补充。",
+          "refs": [
+            {
+              "label": "FT-mPSK, 2026",
+              "entry": "2026-10-19_arxiv-ft-mpsk-fast-bss-transition-multi-psk-mdu",
+              "url": "https://arxiv.org/abs/2610.23116"
+            }
+          ]
+        },
+        {
+          "name_en": "Find the password first, then use WPA3",
+          "name_zh": "先识别密码，再使用 WPA3",
+          "idea_en": "A WPA2-only network learns which resident's password is in use, then the client moves to a WPA3 network (RA-CAPD).",
+          "idea_zh": "仅 WPA2 的网络先识别所用的住户密码，再把终端转到 WPA3 网络（RA-CAPD）。",
+          "strength_en": "Brings WPA3 to properties whose keys sit in an external server.",
+          "strength_zh": "让密钥存于外部服务器的物业也能使用 WPA3。",
+          "limit_en": "About first joining, not fast roaming; the first handshake still uses WPA2.",
+          "limit_zh": "解决的是首次接入而非快速漫游；首次握手仍使用 WPA2。",
+          "refs": [
+            {
+              "label": "RA-CAPD, 2026",
+              "entry": "2026-10-15_arxiv-ra-capd-radius-companion-psk-wpa3-multi-psk",
+              "url": "https://arxiv.org/abs/2610.14410"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-09",
+          "event_en": "OpenWrt users isolate a Pixel 8 Pro failure to WPA3 combined with 802.11r.",
+          "event_zh": "OpenWrt 用户把 Pixel 8 Pro 故障定位到 WPA3 与 802.11r 的组合。",
+          "entry": "2026-09-17_openwrt-wpa3-sae-ft-pixel-interop-thread",
+          "url": "https://forum.openwrt.org/t/google-pixel-phones-wi-fi-encryption-wpa3-sae-problems/251780"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "FT-mPSK describes 802.11r for shared networks with one password per resident.",
+          "event_zh": "FT-mPSK 描述了在逐户密码的共享网络上使用 802.11r 的方法。",
+          "entry": "2026-10-19_arxiv-ft-mpsk-fast-bss-transition-multi-psk-mdu",
+          "url": "https://arxiv.org/abs/2610.23116"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "OpenWrt 25.12.6 stops offering two newer WPA3 options by default.",
+          "event_zh": "OpenWrt 25.12.6 默认不再提供两个较新的 WPA3 选项。",
+          "entry": "2026-10-19_openwrt-25-12-6-release-gcmp256-sae-ext-key-default-off-hostapd-mlo-fixes",
+          "url": "https://forum.openwrt.org/t/openwrt-25-12-6-service-release/254604"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Advisories for hostapd include a replayed fast-transition frame that disconnects a client despite management-frame protection.",
+          "event_zh": "hostapd 安全公告包括：重放快速切换帧可在启用管理帧保护时使终端断开。",
+          "entry": "2026-12-24_hostapd-2-12-cve-batch-mlo-ft-owe-proofnet",
+          "url": "https://www.vulncheck.com/advisories/hostapd-2.12-through-2.12.2-missing-authorization-via-ap-mld-link-reconfiguration-request"
+        }
+      ],
+      "shipping_en": "OpenWrt 25.12.6 ships the changed defaults and a compatibility mode. The hostapd advisory read named no fixed release as of 24 December 2026. No product implementing FT-mPSK was found.",
+      "shipping_zh": "OpenWrt 25.12.6 已包含新的默认设置和兼容模式。所读的 hostapd 公告截至 2026 年 12 月 24 日未注明修复版本。未找到实现 FT-mPSK 的产品。",
+      "shipping_refs": [
+        {
+          "label": "OpenWrt 25.12.6, 2026",
+          "entry": "2026-10-19_openwrt-25-12-6-release-gcmp256-sae-ext-key-default-off-hostapd-mlo-fixes",
+          "url": "https://forum.openwrt.org/t/openwrt-25-12-6-service-release/254604"
+        },
+        {
+          "label": "hostapd advisories, 2026",
+          "entry": "2026-12-24_hostapd-2-12-cve-batch-mlo-ft-owe-proofnet",
+          "url": "https://www.vulncheck.com/advisories/hostapd-2.12-through-2.12.2-missing-authorization-via-ap-mld-link-reconfiguration-request"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No table of which phones roam correctly with WPA3 and 802.11r together was found; evidence is single user reports.",
+          "zh": "未找到各手机在 WPA3 与 802.11r 同时启用时能否正常漫游的对照表；证据仅为个别用户报告。"
+        },
+        {
+          "en": "Roam time with per-resident passwords has not been published.",
+          "zh": "逐户密码场景下的漫游时间尚未公布。"
+        },
+        {
+          "en": "No design read here gives fast roaming with per-resident passwords on 6 GHz, where WPA3 is required.",
+          "zh": "在要求 WPA3 的 6 GHz 上，所读资料中没有支持逐户密码快速漫游的设计。"
+        },
+        {
+          "en": "The hostapd flaws are described by one advisory source and were not independently reproduced.",
+          "zh": "hostapd 缺陷仅由一个公告来源描述，未经独立复现。"
+        }
+      ]
+    }
+  ]
+}

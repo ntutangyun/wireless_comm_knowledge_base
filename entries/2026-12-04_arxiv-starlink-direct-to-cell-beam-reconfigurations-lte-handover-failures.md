@@ -9,7 +9,7 @@ title_zh: "深入剖析卫星波束重配置：来自 Starlink 直连手机的�
 url: "https://arxiv.org/abs/2612.00709"
 source_quality: full
 topics: [Starlink, direct-to-cell, beam reconfiguration, LTE handover, radio link failure, measurement study, T-Satellite]
-topic_primary: starlink
+topic_primary: sat-direct-device
 topics_secondary: [sat-direct-device, leo-constellations]
 novelty_score: 4
 cover: "https://arxiv.org/html/2612.00709v1/ue-inter-satellite-beam-switch-no-time-legend.png"

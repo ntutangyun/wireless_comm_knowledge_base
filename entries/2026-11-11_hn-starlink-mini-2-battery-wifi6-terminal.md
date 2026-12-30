@@ -9,7 +9,7 @@ title_zh: "Starlink Mini 2 产品页上线：可换 71 Wh 电池、内置 Wi-Fi 
 url: "https://news.ycombinator.com/item?id=50444129"
 source_quality: primary
 topics: [Starlink, user terminal, portable terminal, battery-powered terminal, Wi-Fi 6, Starlink Mini]
-topic_primary: leo-constellations
+topic_primary: starlink
 topics_secondary: []
 novelty_score: 3
 ---

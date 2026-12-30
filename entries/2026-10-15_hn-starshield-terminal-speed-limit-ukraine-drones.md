@@ -9,7 +9,7 @@ title_zh: "乌克兰部队报告无人机所用 Starshield 终端出现与速度
 url: "https://news.ycombinator.com/item?id=50084622"
 source_quality: full
 topics: [Starlink, Starshield, terminal speed limit, in-motion terminals, UAV data link, remote terminal configuration]
-topic_primary: leo-constellations
+topic_primary: starlink
 topics_secondary: []
 novelty_score: 2
 ---

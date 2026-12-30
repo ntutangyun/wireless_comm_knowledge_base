@@ -9,7 +9,7 @@ title_zh: "室内工厂环境中的 5G NR 机械臂运动感知"
 url: "https://arxiv.org/abs/2611.28053"
 source_quality: full
 topics: [5G-NR, ISAC, PRS, 3GPP-InF, TR-38.901, robotic-arm, monostatic-sensing, quasi-deterministic-channel]
-topic_primary: 5g-nr
+topic_primary: 6g-vision
 topics_secondary: [6g-vision]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.28053v1/figures/roboticArmFigure.png"

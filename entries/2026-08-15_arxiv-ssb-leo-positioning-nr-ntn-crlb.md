@@ -9,7 +9,7 @@ title_zh: "基于 SSB 的 NR NTN 低轨定位可达精度与 Cramér-Rao 界—�
 url: "https://arxiv.org/abs/2608.10270"
 source_quality: full
 topics: [NR-NTN, SSB, positioning, CRLB, Doppler, pseudorange, Starlink-MSS, PNT, opportunistic-positioning]
-topic_primary: sat-direct-device
+topic_primary: sat-gnss-pnt
 topics_secondary: [starlink, leo-constellations]
 novelty_score: 3
 ---

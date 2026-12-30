@@ -9,7 +9,7 @@ title_zh: "MDA Space 与 Globalstar：首批八颗 Globalstar 2-R 补网卫星�
 url: "https://mda-en.investorroom.com/2026-11-10-MDA-SPACE-AND-GLOBALSTAR-COMPLETE-INITIAL-ON-ORBIT-FUNCTIONAL-TESTS-FOR-GLOBALSTAR-2-R-MISSION"
 source_quality: full
 topics: [Globalstar, Globalstar-2-R, MDA-Space, HIBLEO, electric-orbit-raising, direct-to-device]
-topic_primary: leo-constellations
+topic_primary: sat-direct-device
 topics_secondary: [sat-direct-device]
 novelty_score: 2
 cover: "https://mmx.prnewswire.com/media/MS1549657/MDA-Space-MDA-SPACE-AND-GLOBALSTAR-COMPLETE-INITIAL-ON-ORBIT-FUN.jpg?id=OA3067503&p=facebook"

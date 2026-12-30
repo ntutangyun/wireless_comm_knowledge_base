@@ -1,0 +1,1158 @@
+{
+  "schema_version": 1,
+  "topic": "bt-mesh",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the topic's 5 primary and 2 secondary knowledge-base entries, plus about 20 outside sources found by web search (testbed and simulation papers, vendor test reports, Bluetooth SIG pages, vulnerability records). Blind spots: most latency measurements predate Mesh Protocol 1.1; several vendor results exist only as charts and could not be listed; building case studies come from suppliers; paywalled papers and Chinese-language sources were not searched systematically; some papers were read in extracts rather than in full. Two papers hosted on PubMed Central (the 6BLEMesh evaluation and a 2017 survey of BLE mesh research) could not be opened for checking, so no figures from them are listed.",
+  "coverage_zh": "已读：本主题的 5 篇主条目和 2 篇次要条目，另有经网络搜索找到的约 20 个外部来源（测试床与仿真论文、厂商测试报告、Bluetooth SIG 页面、漏洞记录）。已知盲区：多数时延实测早于 Mesh Protocol 1.1；部分厂商结果只有图，无法列出；建筑案例来自供应商；未系统检索付费论文和中文来源；部分论文只读了节选而非全文。 两篇托管在 PubMed Central 的论文（6BLEMesh 评估和 2017 年的 BLE Mesh 研究综述）在核查时无法打开，因此未列出其中的数据。",
+  "threads": [
+    {
+      "id": "flooding-latency-delivery",
+      "question_en": "How quickly and how reliably does a standard Bluetooth Mesh deliver a control message over several hops?",
+      "question_zh": "标准蓝牙 Mesh 经多跳传送一条控制消息，时延和送达率如何？",
+      "summary_en": "On a 20-node office testbed with up to 4 hops, acknowledged short messages all arrived, with a mean one-way latency of 25 ms with 3 concurrent senders and 38 ms with 7. Group messages were quicker but, sent only twice, reached 89.6% of targets. A vendor test with 99 ceiling nodes and one message in flight at a time lost at most 2% per node. Messages longer than 11 bytes are segmented, which tripled latency in the office test; extended advertising removed most of that cost, but through a vendor-specific feature.",
+      "summary_zh": "在 20 个节点、最多 4 跳的办公室测试床上，带确认的短消息全部送达，3 个并发发送者时单向平均时延为 25 ms，7 个时为 38 ms。组播消息更快，但只发送两次，平均送达率为 89.6%。某厂商在 99 个天花板节点上的测试中，网络中同一时刻只有一条消息，单节点丢失率最高 2%。超过 11 字节的消息需要分段，在办公室测试中时延增至约三倍；扩展广播可消除其中大部分代价，但用的是厂商私有功能。",
+      "metrics": [
+        {
+          "id": "one_way_ms",
+          "label_en": "One-way latency",
+          "label_zh": "单向时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "round_trip_ms",
+          "label_en": "Round-trip latency",
+          "label_zh": "往返时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "delivery_pct",
+          "label_en": "Messages delivered",
+          "label_zh": "消息送达率",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "one_way_ms",
+          "value": 24.94,
+          "value_text": "24.94 ms mean; 50.41 ms 90th percentile",
+          "conditions_en": "20 nRF52840 boards over two office floors (about 600 m2), up to 4 hops, all nodes relaying; 3 concurrent senders, 11-byte acknowledged unicast, default timing (20 ms advertising interval)",
+          "conditions_zh": "20 块 nRF52840 开发板分布在两层办公楼（约 600 平方米），最多 4 跳，全部节点中继；3 个并发发送者，11 字节带确认单播，默认时序（广播间隔 20 ms）",
+          "evidence": "testbed",
+          "who": "Aijaz et al. (Toshiba)",
+          "date": "2021-06-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.04230"
+        },
+        {
+          "metric": "one_way_ms",
+          "value": 37.89,
+          "value_text": "37.89 ms mean; 79.59 ms 90th percentile (28.37 ms mean with only half of the nodes relaying)",
+          "conditions_en": "Same testbed and settings with 7 concurrent senders",
+          "conditions_zh": "同一测试床与设置，7 个并发发送者",
+          "evidence": "testbed",
+          "who": "Aijaz et al. (Toshiba)",
+          "date": "2021-06-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.04230"
+        },
+        {
+          "metric": "one_way_ms",
+          "value": 76.32,
+          "value_text": "76.32 ms mean; 101.67 ms 90th percentile",
+          "conditions_en": "Same testbed, 3 concurrent senders, 19-byte messages that must be segmented",
+          "conditions_zh": "同一测试床，3 个并发发送者，19 字节消息（需分段）",
+          "evidence": "testbed",
+          "who": "Aijaz et al. (Toshiba)",
+          "date": "2021-06-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.04230"
+        },
+        {
+          "metric": "one_way_ms",
+          "value": 27.28,
+          "value_text": "27.28 ms mean; 45.67 ms 90th percentile",
+          "conditions_en": "Same testbed, 3 concurrent senders, 50-byte messages over Nordic's proprietary extended-advertising mode (Instaburst, 2 Mbit/s)",
+          "conditions_zh": "同一测试床，3 个并发发送者，50 字节消息，使用 Nordic 私有扩展广播模式（Instaburst，2 Mbit/s）",
+          "evidence": "testbed",
+          "who": "Aijaz et al. (Toshiba)",
+          "date": "2021-06-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.04230"
+        },
+        {
+          "metric": "one_way_ms",
+          "value": 120.8,
+          "value_text": "120.8 ms mean; 135.72 ms 90th percentile",
+          "conditions_en": "The same 50-byte test over legacy advertising",
+          "conditions_zh": "同样的 50 字节测试，使用传统广播",
+          "evidence": "testbed",
+          "who": "Legacy-advertising reference, measured by Aijaz et al.",
+          "date": "2021-06-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.04230",
+          "baseline": true
+        },
+        {
+          "metric": "one_way_ms",
+          "value": 63.44,
+          "value_text": "63.44 ms median, 70.57 ms average, 282.16 ms maximum over 9 hops (4.54 ms median for 1 hop)",
+          "conditions_en": "10 nRF52840-based nodes in a chain joined by coaxial cables and attenuators, so no radio interference; 1-byte broadcast messages; Zephyr stack",
+          "conditions_zh": "10 个基于 nRF52840 的节点用同轴电缆和衰减器串成链路，因此没有空口干扰；1 字节广播消息；Zephyr 协议栈",
+          "evidence": "testbed",
+          "who": "Cortesi et al. (ETH Zurich)",
+          "date": "2023-10-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2310.14681"
+        },
+        {
+          "metric": "round_trip_ms",
+          "value": 152.27,
+          "value_text": "152.27 ms mean; 253.62 ms maximum; 100% delivered",
+          "conditions_en": "One controller polling 14 nodes one by one over several hops, repeated until acknowledged; same office testbed",
+          "conditions_zh": "一个控制器经多跳逐一访问 14 个节点，重发直至收到确认；同一办公室测试床",
+          "evidence": "testbed",
+          "who": "Aijaz et al. (Toshiba)",
+          "date": "2021-06-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.04230"
+        },
+        {
+          "metric": "round_trip_ms",
+          "value": 51.62,
+          "value_text": "51.62 ms mean; 94.37 ms maximum",
+          "conditions_en": "One group message to the same 14 nodes, sent twice, with acknowledgements",
+          "conditions_zh": "向同样 14 个节点发送一条组播消息，发送两次，带确认",
+          "evidence": "testbed",
+          "who": "Aijaz et al. (Toshiba)",
+          "date": "2021-06-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.04230"
+        },
+        {
+          "metric": "delivery_pct",
+          "value": 89.6,
+          "value_text": "89.6% mean (99.07% in the single-hop group of 7 nodes)",
+          "conditions_en": "The multi-hop group message above, sent twice and not repeated on loss",
+          "conditions_zh": "上述多跳组播消息，只发送两次，丢失后不再重发",
+          "evidence": "testbed",
+          "who": "Aijaz et al. (Toshiba)",
+          "date": "2021-06-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.04230"
+        },
+        {
+          "metric": "delivery_pct",
+          "value": 98,
+          "value_text": "98% at the 2 worst nodes, 99% at 17 nodes, 100% at the others",
+          "conditions_en": "99 nRF52840 ceiling nodes on an office floor, only corridor nodes relaying, no retransmissions, unacknowledged unicast, 100 messages per node, one at a time; almost no interfering traffic (January 2024 run)",
+          "conditions_zh": "办公楼层天花板上的 99 个 nRF52840 节点，仅走廊节点中继，无重传，无确认单播，每节点 100 条、逐条发送；几乎没有干扰业务（2024 年 1 月测试）",
+          "evidence": "testbed",
+          "who": "Nordic Semiconductor",
+          "date": "2024-01",
+          "entry": null,
+          "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/large-scale-bluetooth-mesh-testing"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Managed flooding",
+          "name_zh": "受控泛洪",
+          "idea_en": "Every relay repeats each new message once, limited by a hop count and a cache of messages already seen.",
+          "idea_zh": "每个中继把新消息转发一次，由跳数上限和已见消息缓存加以限制。",
+          "strength_en": "No routes to set up or repair; several paths carry each message.",
+          "strength_zh": "无需建立或修复路由；每条消息经多条路径传送。",
+          "limit_en": "Prone to broadcast storms: simulations by Rondón et al. show reliability falling in denser networks with side traffic.",
+          "limit_zh": "容易出现广播风暴：Rondón 等人的仿真显示，在有背景业务的更密集网络中可靠性下降。",
+          "refs": [
+            {
+              "label": "Rondón et al., 2019",
+              "entry": null,
+              "url": "https://arxiv.org/abs/1910.03345"
+            },
+            {
+              "label": "Aijaz et al., 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2106.04230"
+            }
+          ]
+        },
+        {
+          "name_en": "Fewer relays and tuned timing",
+          "name_zh": "减少中继并调整时序",
+          "idea_en": "Let only part of the nodes relay, and shorten the advertising and scanning intervals together.",
+          "idea_zh": "只让部分节点中继，并同时缩短广播与扫描间隔。",
+          "strength_en": "Relaying with half of the nodes cut mean latency by 25%; 1000 ms scanning with 10 ms advertising cut it by 31.5-38.4% in the office testbed.",
+          "strength_zh": "办公室测试床上，半数节点中继使平均时延降低 25%；扫描 1000 ms 配合广播 10 ms 使其降低 31.5-38.4%。",
+          "limit_en": "The right share depends on density: a quarter of the nodes relaying was slightly slower than half. In Nordic's acknowledged-message test with only some nodes relaying, nodes farther from the relays had poor reliability.",
+          "limit_zh": "合适的比例取决于密度：四分之一节点中继比半数略慢。在 Nordic 仅部分节点中继的带确认消息测试中，离中继较远的节点可靠性较差。",
+          "refs": [
+            {
+              "label": "Aijaz et al., 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2106.04230"
+            },
+            {
+              "label": "Nordic large-scale test",
+              "entry": null,
+              "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/large-scale-bluetooth-mesh-testing"
+            }
+          ]
+        },
+        {
+          "name_en": "Directed forwarding",
+          "name_zh": "定向转发",
+          "idea_en": "Mesh Protocol 1.1 lets nodes discover a path so that only relays on it repeat the message; extra lanes add redundancy.",
+          "idea_zh": "Mesh Protocol 1.1 允许节点发现路径，只有路径上的中继转发消息；可增加多条并行通道（lane）作冗余。",
+          "strength_en": "Keeps traffic out of parts of the building where it is not needed.",
+          "strength_zh": "避免消息扩散到建筑中不需要它的区域。",
+          "limit_en": "Path discovery is itself broadcast to all directed relays, and no measured comparison with flooding was found.",
+          "limit_zh": "路径发现本身要向所有定向中继广播；未找到与泛洪的实测对比。",
+          "refs": [
+            {
+              "label": "Bluetooth SIG technical overview",
+              "entry": null,
+              "url": "https://www.bluetooth.com/mesh-directed-forwarding/"
+            }
+          ]
+        },
+        {
+          "name_en": "Larger packets by extended advertising",
+          "name_zh": "用扩展广播承载更大的包",
+          "idea_en": "Send the payload on a data channel at up to 2 Mbit/s, so that longer messages need fewer segments.",
+          "idea_zh": "在数据信道上以最高 2 Mbit/s 发送载荷，使较长消息减少分段。",
+          "strength_en": "Cut mean latency of 50-byte messages from 120.8 to 27.28 ms in the office testbed.",
+          "strength_zh": "在办公室测试床上，50 字节消息的平均时延从 120.8 ms 降到 27.28 ms。",
+          "limit_en": "The implementation tested (Nordic Instaburst) is proprietary; the authors used it because extended advertising was not yet part of the mesh specification. Silicon Labs documents its own advertising-extension option.",
+          "limit_zh": "所测试的实现（Nordic Instaburst）是私有功能；作者使用它是因为当时扩展广播尚未纳入 Mesh 规范。Silicon Labs 文档中也有其自己的广播扩展选项。",
+          "refs": [
+            {
+              "label": "Aijaz et al., 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2106.04230"
+            },
+            {
+              "label": "Silicon Labs mesh tests",
+              "entry": null,
+              "url": "https://docs.silabs.com/btmesh/11.0.1/btmesh-11-network-performance/04-testing-and-results"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-10",
+          "event_en": "Rondón et al. show by simulation how advertising and scanning timing must match, and where flooding stops scaling.",
+          "event_zh": "Rondón 等人用仿真说明广播与扫描时序必须匹配，以及泛洪在何处难以扩展。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1910.03345"
+        },
+        {
+          "date": "2021-06",
+          "event_en": "Aijaz et al. publish latency and delivery on a 20-node office testbed, including extended advertising.",
+          "event_zh": "Aijaz 等人发布 20 节点办公室测试床上的时延与送达率，并包含扩展广播。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2106.04230"
+        },
+        {
+          "date": "2023-04",
+          "event_en": "Nordic publishes one-way and round-trip tests on 99 ceiling-mounted nodes.",
+          "event_zh": "Nordic 发布 99 个天花板节点的单向与往返测试。",
+          "entry": null,
+          "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/large-scale-bluetooth-mesh-testing"
+        },
+        {
+          "date": "2023-10",
+          "event_en": "ETH Zurich measures per-hop forwarding delay on a cabled ten-node chain, next to Wirepas.",
+          "event_zh": "ETH Zurich 在线缆连接的十节点链路上测量逐跳转发时延，并与 Wirepas 对比。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2310.14681"
+        }
+      ],
+      "shipping_en": "Mesh stacks ship from Nordic (nRF Connect SDK), Silicon Labs and Espressif. Espressif's documentation lists example code for directed forwarding, the path-based option of Mesh Protocol 1.1.",
+      "shipping_zh": "Nordic（nRF Connect SDK）、Silicon Labs 和 Espressif 均提供 Mesh 协议栈。Espressif 文档列出了定向转发（Mesh Protocol 1.1 中基于路径的转发方式）的示例代码。",
+      "shipping_refs": [
+        {
+          "label": "nRF Connect SDK mesh sample",
+          "entry": null,
+          "url": "https://github.com/nrfconnect/sdk-nrf/blob/main/samples/bluetooth/mesh/light_ctrl/README.rst"
+        },
+        {
+          "label": "Silicon Labs mesh documentation 11.0.1",
+          "entry": null,
+          "url": "https://docs.silabs.com/btmesh/11.0.1/btmesh-11-network-performance/04-testing-and-results"
+        },
+        {
+          "label": "ESP-BLE-MESH documentation",
+          "entry": null,
+          "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/esp-ble-mesh/ble-mesh-index.rst"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured comparison of directed forwarding with managed flooding on the same network was found.",
+          "zh": "未找到在同一网络上对比定向转发与受控泛洪的实测。"
+        },
+        {
+          "en": "The 99-node test sends one message at a time; delivery with many simultaneous senders at that size is not reported.",
+          "zh": "99 节点测试逐条发送消息；该规模下多个发送者同时发送时的送达率没有报告。"
+        },
+        {
+          "en": "Latency by node count in the vendor reports is given as charts, so tail latency above 20 nodes could not be listed as numbers.",
+          "zh": "厂商报告中随节点数变化的时延只以图给出，因此 20 节点以上的尾部时延无法列为数值。"
+        }
+      ]
+    },
+    {
+      "id": "connections-and-battery",
+      "question_en": "What changes in delivery and battery life when a multi-hop network runs over BLE connections instead of flooding?",
+      "question_zh": "多跳网络改用 BLE 连接而不是泛洪时，送达率和电池寿命有何变化？",
+      "summary_en": "Networks built on BLE connections let relays sleep between scheduled events, while flooding relays must listen all the time. The battery figures here are calculated from measured or datasheet currents: about 1.4 days for a flooding relay on a coin cell, 69 days for a connection-based forwarder with three links, and 15.6 months for a leaf node that polls a neighbour. Connection-based networks deliver nearly everything at moderate load, but clock drift makes the schedules of separate links collide; randomised intervals removed the losses in a 24-hour test, and a 2026 model says the effect cannot be fully eliminated in most multi-hop networks.",
+      "summary_zh": "基于 BLE 连接的网络允许中继在预定事件之间休眠，而泛洪中继必须一直监听。这里的电池数据由实测或数据手册电流推算：纽扣电池供电的泛洪中继约 1.4 天，带三条连接的转发节点 69 天，向邻居轮询的叶子节点 15.6 个月。中等负载下，基于连接的网络几乎全部送达，但时钟漂移会使不同链路的调度相互碰撞；随机化连接间隔在 24 小时测试中消除了丢失，而 2026 年的一个模型指出，多数多跳网络中这一影响无法彻底消除。",
+      "metrics": [
+        {
+          "id": "delivery_pct",
+          "label_en": "Messages delivered",
+          "label_zh": "消息送达率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "battery_days",
+          "label_en": "Calculated battery life",
+          "label_zh": "推算电池寿命",
+          "unit": "days",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "delivery_pct",
+          "value": 100,
+          "value_text": "no loss in over 1,200,000 requests (both topologies together)",
+          "conditions_en": "IPv6 over BLE connections, 15 nRF52 nodes at the FIT IoT-LAB Saclay site, connection intervals randomised between 65 and 85 ms, one request per second per node, 24 h",
+          "conditions_zh": "基于 BLE 连接的 IPv6，FIT IoT-LAB Saclay 站点 15 个 nRF52 节点，连接间隔在 65 至 85 ms 间随机，每节点每秒一个请求，24 小时",
+          "evidence": "testbed",
+          "who": "Petersen et al., CoNEXT 2021",
+          "date": "2021-12",
+          "entry": null,
+          "url": "https://ilab-pub.imp.fu-berlin.de/papers/psw-mgmio-21.pdf"
+        },
+        {
+          "metric": "delivery_pct",
+          "value": 99.949,
+          "value_text": "99.949% (26 of 50,527 packets lost); 99.960% in a line topology",
+          "conditions_en": "Same testbed, tree with 2.1 hops on average, fixed 75 ms connection interval, 1 h; a 24 h run with fixed intervals saw 95 connection losses",
+          "conditions_zh": "同一测试床，平均 2.1 跳的树形拓扑，固定 75 ms 连接间隔，1 小时；固定间隔的 24 小时测试出现 95 次断连",
+          "evidence": "testbed",
+          "who": "Petersen et al., CoNEXT 2021",
+          "date": "2021-12",
+          "entry": null,
+          "url": "https://ilab-pub.imp.fu-berlin.de/papers/psw-mgmio-21.pdf"
+        },
+        {
+          "metric": "delivery_pct",
+          "value": 75,
+          "value_text": "about 75% average",
+          "conditions_en": "Same tree under high load: one request every 100 ms from each of 14 nodes, 75 ms connection interval; losses from full buffers",
+          "conditions_zh": "同一树形拓扑的高负载情形：14 个节点各每 100 ms 一个请求，连接间隔 75 ms；丢失源于缓冲区溢出",
+          "evidence": "testbed",
+          "who": "Petersen et al., CoNEXT 2021",
+          "date": "2021-12",
+          "entry": null,
+          "url": "https://ilab-pub.imp.fu-berlin.de/papers/psw-mgmio-21.pdf"
+        },
+        {
+          "metric": "delivery_pct",
+          "value": 94.5,
+          "value_text": "94.5% (73.2% at one packet per second)",
+          "conditions_en": "IPv6 over BLE advertising without connections, same site, tree topology, one packet every 5 s, 50 ms advertising interval, 2 retransmissions",
+          "conditions_zh": "不建立连接、经 BLE 广播承载 IPv6，同一站点，树形拓扑，每 5 秒一个包，广播间隔 50 ms，重传 2 次",
+          "evidence": "testbed",
+          "who": "Petersen et al.",
+          "date": "2022-10-12",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2210.06236"
+        },
+        {
+          "metric": "battery_days",
+          "value": 474,
+          "value_text": "15.6 months (about 474 days, derived at 30.4 days per month); 21.4 months asymptotic limit",
+          "conditions_en": "Bluetooth Mesh low-power node, 235 mAh battery, one data message every 10 s; model derived from current measured on real hardware (figures as given in the paper's abstract)",
+          "conditions_zh": "蓝牙 Mesh 低功耗节点，235 mAh 电池，每 10 秒一条数据消息；模型由真实硬件上实测的电流得出（数据取自论文摘要）",
+          "evidence": "simulated",
+          "who": "Darroudi, Caldera-Sànchez, Gomez",
+          "date": "2019-03",
+          "entry": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6427208/"
+        },
+        {
+          "metric": "battery_days",
+          "value": 1.4,
+          "value_text": "about 1.4 days",
+          "conditions_en": "Bluetooth Mesh relay with the radio always on, 220 mAh coin cell; estimated from 20.43 mW measured on nRF52840",
+          "conditions_zh": "射频常开的蓝牙 Mesh 中继，220 mAh 纽扣电池；由 nRF52840 上实测的 20.43 mW 估算",
+          "evidence": "simulated",
+          "who": "Cortesi et al. (ETH Zurich)",
+          "date": "2023-10-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2310.14681"
+        },
+        {
+          "metric": "battery_days",
+          "value": 69,
+          "value_text": "69 days (a little over 2 years on a 2,500 mAh cell)",
+          "conditions_en": "Forwarder with three BLE connections, 75 ms interval, one packet per second per source, 230 mAh coin cell; estimated from measured current on an nRF52 board",
+          "conditions_zh": "带三条 BLE 连接的转发节点，75 ms 间隔，每个源每秒一个包，230 mAh 纽扣电池；由 nRF52 开发板实测电流估算",
+          "evidence": "simulated",
+          "who": "Petersen et al., CoNEXT 2021",
+          "date": "2021-12",
+          "entry": null,
+          "url": "https://ilab-pub.imp.fu-berlin.de/papers/psw-mgmio-21.pdf"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Friend and low-power nodes",
+          "name_zh": "friend 节点与低功耗节点",
+          "idea_en": "A mains-powered friend stores messages, and the battery node wakes to poll for them.",
+          "idea_zh": "由市电供电的 friend 节点代存消息，电池节点定时醒来取回。",
+          "strength_en": "Part of the mesh standard; long life for sensors and switches.",
+          "strength_zh": "属于 Mesh 标准；传感器和开关可长时间工作。",
+          "limit_en": "Only leaf nodes save power. A friend with the maximum 255 ms receive window can raise the leaf's consumption up to 25 times if no reply arrives in time, according to Silicon Labs.",
+          "limit_zh": "只有叶子节点省电。据 Silicon Labs，若 friend 使用最大 255 ms 接收窗口且回复未及时到达，叶子节点功耗最多可增至 25 倍。",
+          "refs": [
+            {
+              "label": "Darroudi et al., 2019",
+              "entry": null,
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6427208/"
+            },
+            {
+              "label": "Silicon Labs power guide",
+              "entry": null,
+              "url": "https://docs.silabs.com/btmesh/11.0.1/btmesh-power-consumption-measurements/01-bluetooth-mesh-node-power-consumption"
+            }
+          ]
+        },
+        {
+          "name_en": "IPv6 over BLE connections",
+          "name_zh": "基于 BLE 连接的 IPv6",
+          "idea_en": "Nodes keep scheduled links to neighbours and route IP packets hop by hop.",
+          "idea_zh": "节点与邻居保持定时链路，逐跳路由 IP 包。",
+          "strength_en": "Link-layer retransmission and sleeping routers.",
+          "strength_zh": "有链路层重传，路由节点可以休眠。",
+          "limit_en": "Delay follows the connection interval: most round trips in a 3-hop tree took between one and four intervals, and under high load about a quarter of the requests were lost to full buffers.",
+          "limit_zh": "时延随连接间隔而定：3 跳树形拓扑中多数往返耗时为一到四个连接间隔；高负载下约四分之一的请求因缓冲区溢出而丢失。",
+          "refs": [
+            {
+              "label": "Petersen et al., 2021",
+              "entry": null,
+              "url": "https://ilab-pub.imp.fu-berlin.de/papers/psw-mgmio-21.pdf"
+            },
+            {
+              "label": "6BLEMesh, 2020",
+              "entry": null,
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7472237/"
+            }
+          ]
+        },
+        {
+          "name_en": "Keep link schedules from colliding",
+          "name_zh": "避免链路调度碰撞",
+          "idea_en": "Randomise or separate connection intervals, limit each node to one peripheral link, or let every role move its own schedule.",
+          "idea_zh": "随机化或拉开连接间隔，限制每个节点只在一条链路上作外设，或让各角色自行调整调度时刻。",
+          "strength_en": "Randomising prevented connection losses in the 24 h test; a 2026 model predicts collision probability within about 1% of measurement.",
+          "strength_zh": "随机化在 24 小时测试中避免了断连；2026 年的模型预测碰撞概率与实测相差约 1% 以内。",
+          "limit_en": "The model's authors call interval tuning helpful in the short term but insufficient.",
+          "limit_zh": "模型作者认为调整间隔短期有用，但并不充分。",
+          "refs": [
+            {
+              "label": "Petersen et al., 2021",
+              "entry": null,
+              "url": "https://ilab-pub.imp.fu-berlin.de/papers/psw-mgmio-21.pdf"
+            },
+            {
+              "label": "Pang et al., 2026",
+              "entry": "2026-10-12_arxiv-ble-multihop-clock-drift-collision-model",
+              "url": "https://arxiv.org/abs/2609.34483"
+            }
+          ]
+        },
+        {
+          "name_en": "IPv6 over advertising",
+          "name_zh": "经广播承载 IPv6",
+          "idea_en": "Send IP packets as advertisements without setting up links.",
+          "idea_zh": "把 IP 包作为广播发送，不建立链路。",
+          "strength_en": "Average latency 1.5 to 5 times lower than connections in comparable settings.",
+          "strength_zh": "在可比设置下，平均时延为基于连接方式的 1/1.5 至 1/5。",
+          "limit_en": "Loss of 1% to 80%, and the radio must always listen; the authors estimate at most 50 h on a 230 mAh cell.",
+          "limit_zh": "丢包率 1% 至 80%，且射频必须一直监听；作者估计 230 mAh 电池最多维持 50 小时。",
+          "refs": [
+            {
+              "label": "Petersen et al., 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2210.06236"
+            }
+          ]
+        },
+        {
+          "name_en": "Routing with all nodes on batteries",
+          "name_zh": "全部节点用电池的路由方案",
+          "idea_en": "Store several separate paths and switch when a node fails, instead of flooding.",
+          "idea_zh": "预存多条不相交路径，节点失效时切换，而不是泛洪。",
+          "strength_en": "In simulation of a node failure, flooding used about ten times the power.",
+          "strength_zh": "在节点失效的仿真中，泛洪的功耗约为其十倍。",
+          "limit_en": "Simulation of 31 nodes only; latency on the first packet after a failure was much higher than with flooding.",
+          "limit_zh": "仅有 31 个节点的仿真；故障后首个包的时延明显高于泛洪。",
+          "refs": [
+            {
+              "label": "Villa et al., 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2208.04050"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-03",
+          "event_en": "A measured-current model puts a standard low-power mesh node at 15.6 months on a small battery.",
+          "event_zh": "基于实测电流的模型给出标准低功耗 Mesh 节点在小电池上可用 15.6 个月。",
+          "entry": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6427208/"
+        },
+        {
+          "date": "2020-08",
+          "event_en": "6BLEMesh, an IPv6 mesh over BLE connections, is evaluated on a real implementation for latency, round-trip time and energy, including whether battery-powered routers are feasible.",
+          "event_zh": "6BLEMesh（基于 BLE 连接的 IPv6 Mesh）在真实实现上评估了时延、往返时间和能耗，并考察电池供电的路由节点是否可行。",
+          "entry": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7472237/"
+        },
+        {
+          "date": "2021-12",
+          "event_en": "Petersen et al. trace random link breaks to overlapping connection events and test randomised intervals.",
+          "event_zh": "Petersen 等人把随机断连归因于连接事件重叠，并测试随机化间隔。",
+          "entry": null,
+          "url": "https://ilab-pub.imp.fu-berlin.de/papers/psw-mgmio-21.pdf"
+        },
+        {
+          "date": "2022-10",
+          "event_en": "The same group tests IPv6 over advertising: quicker, but with more loss and an always-on radio.",
+          "event_zh": "同一团队测试经广播承载 IPv6：更快，但丢包更多且射频常开。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2210.06236"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "Pang et al. give a mathematical model of clock-drift collisions, checked on nRF52840 boards.",
+          "event_zh": "Pang 等人给出时钟漂移碰撞的数学模型，并在 nRF52840 开发板上验证。",
+          "entry": "2026-10-12_arxiv-ble-multihop-clock-drift-collision-model",
+          "url": "https://arxiv.org/abs/2609.34483"
+        }
+      ],
+      "shipping_en": "The friend and low-power roles ship in vendor mesh stacks; Silicon Labs documents their settings and states that other mesh nodes are always on and typically mains powered. The IPv6-over-BLE platform of Petersen et al. is open-source research software; no product built on it was found.",
+      "shipping_zh": "friend 与低功耗角色已在厂商 Mesh 协议栈中提供；Silicon Labs 记录了相关设置，并说明其他 Mesh 节点始终开启，通常由市电供电。Petersen 等人的 IPv6-over-BLE 平台是开源研究软件；未找到基于它的产品。",
+      "shipping_refs": [
+        {
+          "label": "Silicon Labs power guide 11.0.1",
+          "entry": null,
+          "url": "https://docs.silabs.com/btmesh/11.0.1/btmesh-power-consumption-measurements/01-bluetooth-mesh-node-power-consumption"
+        },
+        {
+          "label": "Petersen et al., 2021",
+          "entry": null,
+          "url": "https://ilab-pub.imp.fu-berlin.de/papers/psw-mgmio-21.pdf"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Every battery figure is a calculation; no multi-month run of a battery-powered mesh was found.",
+          "zh": "所有电池寿命都是推算值；未找到电池供电 Mesh 持续数月的实测。"
+        },
+        {
+          "en": "Connection-based results come from 15 or fewer nodes, all within radio range of each other in the CoNEXT test.",
+          "zh": "基于连接的结果来自不超过 15 个节点，其中 CoNEXT 测试的节点都在彼此射频范围内。"
+        },
+        {
+          "en": "The clock-drift model leaves out the case of equal connection intervals and assumes links are set up independently.",
+          "zh": "时钟漂移模型不包含连接间隔相等的情形，并假设各链路独立建立。"
+        },
+        {
+          "en": "No test runs flooding and connection-based networking on the same nodes with the same traffic and reports both delivery and energy.",
+          "zh": "没有测试在相同节点、相同业务下同时运行泛洪与基于连接的组网，并一并报告送达率和能耗。"
+        }
+      ]
+    },
+    {
+      "id": "building-scale-operation",
+      "question_en": "What has been shown about running Bluetooth Mesh in whole buildings: size, energy saved, set-up and update time?",
+      "question_zh": "在整栋建筑中运行蓝牙 Mesh 已有哪些结果：规模、节能、开通与升级时间？",
+      "summary_en": "Lighting control is the main commercial use documented. The Bluetooth SIG cites a building with close to 4,000 nodes and two projects where controls cut lighting energy by a further 69% and 74% after an LED retrofit; none of these case figures comes with a method. Maintenance is slow by comparison: a vendor test needed 203 minutes to send a 350 kB firmware image to 60 nodes, or 158 minutes with larger packets.",
+      "summary_zh": "有文献记录的主要商业用途是照明控制。蓝牙技术联盟（Bluetooth SIG）给出了一栋接近 4,000 个节点的建筑，以及两个在 LED 改造之后控制系统再降 69% 和 74% 照明能耗的项目；这些案例数据均未说明方法。维护则较慢：某厂商测试向 60 个节点分发 350 kB 固件需 203 分钟，使用更大数据包时为 158 分钟。",
+      "metrics": [
+        {
+          "id": "nodes",
+          "label_en": "Nodes in one installation",
+          "label_zh": "单个项目的节点数",
+          "unit": "nodes",
+          "better": "neutral"
+        },
+        {
+          "id": "lighting_saving_pct",
+          "label_en": "Further lighting energy saved after an LED retrofit",
+          "label_zh": "LED 改造后进一步节省的照明能耗",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "firmware_min",
+          "label_en": "Time to distribute firmware",
+          "label_zh": "固件分发时间",
+          "unit": "min",
+          "better": "lower"
+        },
+        {
+          "id": "provision_s",
+          "label_en": "Time to add and configure one node",
+          "label_zh": "单个节点入网并配置的时间",
+          "unit": "s",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "nodes",
+          "value": 4000,
+          "value_text": "close to 4,000 nodes",
+          "conditions_en": "Lighting control in a 470,000 square foot property; how the nodes are split into networks is not given",
+          "conditions_zh": "470,000 平方英尺建筑的照明控制；未说明节点如何划分为网络",
+          "evidence": "vendor-claim",
+          "who": "Bluetooth SIG case study",
+          "date": "2021-03-03",
+          "entry": null,
+          "url": "https://www.bluetooth.com/bluetooth-resources/the-largest-bluetooth-mesh-lighting-control-installation-in-the-world/"
+        },
+        {
+          "metric": "lighting_saving_pct",
+          "value": 69,
+          "value_text": "a further 69% beyond the LED retrofit; 84% in total",
+          "conditions_en": "Sylvania Group case study; building type, baseline and measuring period not given",
+          "conditions_zh": "Sylvania Group 案例；未给出建筑类型、基线和测量时段",
+          "evidence": "vendor-claim",
+          "who": "Sylvania Group, quoted by Bluetooth SIG",
+          "date": "2026-08-27",
+          "entry": "2026-08-28_bluetooth-nlc-hvac-integration-mesh-energy-savings",
+          "url": "https://www.bluetooth.com/blog/bluetooth-networked-lighting-control-and-hvac-integration-are-advancing-sustainability-in-commercial-spaces/"
+        },
+        {
+          "metric": "lighting_saving_pct",
+          "value": 74,
+          "value_text": "a further 74% beyond the LED fixtures; 83% in total",
+          "conditions_en": "Woluwe Shopping Centre, Brussels; baseline and measuring period not given",
+          "conditions_zh": "布鲁塞尔 Woluwe 购物中心；未给出基线和测量时段",
+          "evidence": "vendor-claim",
+          "who": "Sylvania Group, quoted by Bluetooth SIG",
+          "date": "2026-08-27",
+          "entry": "2026-08-28_bluetooth-nlc-hvac-integration-mesh-energy-savings",
+          "url": "https://www.bluetooth.com/blog/bluetooth-networked-lighting-control-and-hvac-integration-are-advancing-sustainability-in-commercial-spaces/"
+        },
+        {
+          "metric": "firmware_min",
+          "value": 203.2,
+          "value_text": "203.2 min, no failed nodes",
+          "conditions_en": "350,076-byte image to a 60-node office network without relays, multicast push from one distributor, standard packet size",
+          "conditions_zh": "向 60 节点、无中继的办公室网络分发 350,076 字节镜像，由一个分发节点组播推送，标准包长",
+          "evidence": "testbed",
+          "who": "Silicon Labs",
+          "date": "2026-12-21",
+          "entry": null,
+          "url": "https://docs.silabs.com/btmesh/11.0.1/btmesh-11-network-performance/04-testing-and-results"
+        },
+        {
+          "metric": "firmware_min",
+          "value": 158.2,
+          "value_text": "158.2 min, no failed nodes",
+          "conditions_en": "Same image and network with the vendor's advertising-extension feature (227-byte packets)",
+          "conditions_zh": "同一镜像与网络，启用厂商的广播扩展功能（227 字节包）",
+          "evidence": "testbed",
+          "who": "Silicon Labs",
+          "date": "2026-12-21",
+          "entry": null,
+          "url": "https://docs.silabs.com/btmesh/11.0.1/btmesh-11-network-performance/04-testing-and-results"
+        },
+        {
+          "metric": "firmware_min",
+          "value": 16,
+          "value_text": "16.0 min, 1 failed node (12.5 min and no failures with the advertising extension)",
+          "conditions_en": "21,160-byte test image, same 60-node network, standard packet size",
+          "conditions_zh": "21,160 字节测试镜像，同一 60 节点网络，标准包长",
+          "evidence": "testbed",
+          "who": "Silicon Labs",
+          "date": "2026-12-21",
+          "entry": null,
+          "url": "https://docs.silabs.com/btmesh/11.0.1/btmesh-11-network-performance/04-testing-and-results"
+        },
+        {
+          "metric": "provision_s",
+          "value": 5.9,
+          "value_text": "5.9 s on average per node; 23.7 s for four nodes",
+          "conditions_en": "Student demo gateway: nRF54L15 board provisions and configures lighting nodes, commands arriving from a cloud service over LTE",
+          "conditions_zh": "学生演示网关：nRF54L15 开发板为照明节点配网并配置，命令经 LTE 从云端下发",
+          "evidence": "testbed",
+          "who": "NTNU students, Nordic DevZone",
+          "date": "2026-11-09",
+          "entry": "2026-11-24_nordic-diy-bluetooth-mesh-nrf-cloud-lte-gateway-demo",
+          "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/diy-gateway-bluetooth-mesh-to-nrf-cloud-via-cellular-bridge-demo"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Standard lighting profiles",
+          "name_zh": "标准照明 profile",
+          "idea_en": "Networked Lighting Control (NLC) profiles fix the device behaviour of sensors, switches and luminaires on top of the mesh.",
+          "idea_zh": "网络化照明控制（NLC）profile 在 Mesh 之上规定传感器、开关和灯具的设备行为。",
+          "strength_en": "Aims at interworking between brands; a further profile lets thermostats use the lighting network's occupancy sensors.",
+          "strength_zh": "目标是不同品牌互通；另有 profile 让温控器使用照明网络的占用传感器。",
+          "limit_en": "Published savings are case-study figures without a stated method.",
+          "limit_zh": "公布的节能数据来自案例，未说明方法。",
+          "refs": [
+            {
+              "label": "Bluetooth SIG, 2023",
+              "entry": null,
+              "url": "https://www.bluetooth.com/press/bluetooth-sig-completes-full-stack-standard-for-networked-lighting-control/"
+            },
+            {
+              "label": "SIG article on lighting and HVAC, 2026",
+              "entry": "2026-08-28_bluetooth-nlc-hvac-integration-mesh-energy-savings",
+              "url": "https://www.bluetooth.com/blog/bluetooth-networked-lighting-control-and-hvac-integration-are-advancing-sustainability-in-commercial-spaces/"
+            }
+          ]
+        },
+        {
+          "name_en": "Update firmware over the mesh",
+          "name_zh": "经 Mesh 升级固件",
+          "idea_en": "A distributor node multicasts the image in blocks and asks targets which parts are missing.",
+          "idea_zh": "分发节点按块组播镜像，并询问目标节点缺少哪些部分。",
+          "strength_en": "The network keeps working, and many nodes are updated at once.",
+          "strength_zh": "网络保持运行，可同时升级多个节点。",
+          "limit_en": "Takes hours for a full image, and Silicon Labs warns that latency and loss may rise meanwhile.",
+          "limit_zh": "完整镜像需数小时；Silicon Labs 提醒期间时延和丢包可能上升。",
+          "refs": [
+            {
+              "label": "Silicon Labs mesh tests",
+              "entry": null,
+              "url": "https://docs.silabs.com/btmesh/11.0.1/btmesh-11-network-performance/04-testing-and-results"
+            }
+          ]
+        },
+        {
+          "name_en": "Remote provisioning and gateways",
+          "name_zh": "远程配网与网关",
+          "idea_en": "Nodes already in the mesh relay the joining procedure for devices out of the installer's range; a gateway exposes this to a cloud service.",
+          "idea_zh": "已入网节点为安装者射频范围外的设备转发入网流程；网关把这一能力开放给云端。",
+          "strength_en": "New devices can join without the installer standing next to them.",
+          "strength_zh": "新设备入网时安装者无需在旁边。",
+          "limit_en": "The published gateway is a demo: keys appear in plain text in the web front end, and it has no firmware update.",
+          "limit_zh": "已发布的网关只是演示：密钥以明文出现在网页前端，且不支持固件升级。",
+          "refs": [
+            {
+              "label": "Nordic DevZone gateway demo, 2026",
+              "entry": "2026-11-24_nordic-diy-bluetooth-mesh-nrf-cloud-lte-gateway-demo",
+              "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/diy-gateway-bluetooth-mesh-to-nrf-cloud-via-cellular-bridge-demo"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-03",
+          "event_en": "Bluetooth SIG publishes a case study of a lighting installation with close to 4,000 nodes.",
+          "event_zh": "Bluetooth SIG 发布接近 4,000 个节点的照明项目案例。",
+          "entry": null,
+          "url": "https://www.bluetooth.com/bluetooth-resources/the-largest-bluetooth-mesh-lighting-control-installation-in-the-world/"
+        },
+        {
+          "date": "2023-09",
+          "event_en": "Bluetooth SIG completes the NLC profiles for lighting devices.",
+          "event_zh": "Bluetooth SIG 完成面向照明设备的 NLC profile。",
+          "entry": null,
+          "url": "https://www.bluetooth.com/press/bluetooth-sig-completes-full-stack-standard-for-networked-lighting-control/"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "A Bluetooth SIG article gives lighting-energy savings for two Sylvania Group projects and describes sharing occupancy data with heating and cooling.",
+          "event_zh": "Bluetooth SIG 文章给出 Sylvania Group 两个项目的照明节能数据，并介绍与暖通共享占用数据。",
+          "entry": "2026-08-28_bluetooth-nlc-hvac-integration-mesh-energy-savings",
+          "url": "https://www.bluetooth.com/blog/bluetooth-networked-lighting-control-and-hvac-integration-are-advancing-sustainability-in-commercial-spaces/"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A student demo with published code links a mesh to a cloud service over LTE.",
+          "event_zh": "一个公开代码的学生演示经 LTE 把 Mesh 接入云端。",
+          "entry": "2026-11-24_nordic-diy-bluetooth-mesh-nrf-cloud-lte-gateway-demo",
+          "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/diy-gateway-bluetooth-mesh-to-nrf-cloud-via-cellular-bridge-demo"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Silicon Labs' documentation for its 11.0.1 mesh release reports firmware distribution to 60 nodes in 158 to 203 minutes.",
+          "event_zh": "Silicon Labs 的 11.0.1 版 Mesh 文档报告向 60 个节点分发固件需 158 至 203 分钟。",
+          "entry": null,
+          "url": "https://docs.silabs.com/btmesh/11.0.1/btmesh-11-network-performance/04-testing-and-results"
+        }
+      ],
+      "shipping_en": "Lighting control systems based on Bluetooth Mesh are in commercial use; Silvair is named by the Bluetooth SIG as a controls supplier. Nordic's SDK includes sample code for NLC lightness-controller and energy-monitor profiles.",
+      "shipping_zh": "基于蓝牙 Mesh 的照明控制系统已经商用；Bluetooth SIG 点名的控制方案供应商包括 Silvair。Nordic SDK 提供 NLC 亮度控制器和能耗监测 profile 的示例代码。",
+      "shipping_refs": [
+        {
+          "label": "Bluetooth SIG article, 2026",
+          "entry": "2026-08-28_bluetooth-nlc-hvac-integration-mesh-energy-savings",
+          "url": "https://www.bluetooth.com/blog/bluetooth-networked-lighting-control-and-hvac-integration-are-advancing-sustainability-in-commercial-spaces/"
+        },
+        {
+          "label": "nRF Connect SDK NLC sample",
+          "entry": null,
+          "url": "https://github.com/nrfconnect/sdk-nrf/blob/main/samples/bluetooth/mesh/light_ctrl/README.rst"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No published latency or delivery figures from an occupied building with thousands of nodes.",
+          "zh": "没有来自数千节点、已投入使用建筑的时延或送达率数据。"
+        },
+        {
+          "en": "Energy-saving cases give no baseline method, occupancy pattern or measuring period.",
+          "zh": "节能案例未给出基线方法、占用规律和测量时段。"
+        },
+        {
+          "en": "The 60-node firmware test had no relays; update time over several hops is not given.",
+          "zh": "60 节点固件测试没有中继；未给出多跳情况下的升级时间。"
+        },
+        {
+          "en": "No measurement of brand-to-brand interworking under the NLC profiles was found.",
+          "zh": "未找到 NLC profile 下不同品牌互通的实测。"
+        }
+      ]
+    },
+    {
+      "id": "phone-and-emergency-mesh",
+      "question_en": "How well do phone-based and infrastructure-free BLE meshes carry messages when there is no network?",
+      "question_zh": "没有网络时，基于手机和无基础设施的 BLE Mesh 传送消息的效果如何？",
+      "summary_en": "These networks use BLE but mostly not the Bluetooth Mesh standard. In a 12-day trial with 16 Android phones, messages relayed during a network split had a median round trip of 11.6 s, and packets dropped amounted to 22.6% of packets sent. A BLE and LoRa design claims a range beyond 10 km, but its figures are calculated and the LoRa radio was not yet switched on in the prototype. The bitchat app has no published delivery measurements among the sources read.",
+      "summary_zh": "这类网络使用 BLE，但大多不采用蓝牙 Mesh 标准。在 16 部 Android 手机、为期 12 天的试验中，网络分裂期间中继消息的往返时间中位数为 11.6 秒，丢弃的包相当于已发送包的 22.6%。一种 BLE 加 LoRa 设计声称覆盖超过 10 km，但数据为计算所得，原型中的 LoRa 射频尚未启用。bitchat 应用在所读来源中没有公布送达率实测。",
+      "metrics": [
+        {
+          "id": "message_delay_s",
+          "label_en": "Message delay over the mesh",
+          "label_zh": "经 Mesh 的消息时延",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "drop_ratio_pct",
+          "label_en": "Packets dropped relative to packets sent",
+          "label_zh": "丢弃包占已发送包的比例",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "lora_energy_cut_pct",
+          "label_en": "LoRa energy saved against a LoRa-only mesh",
+          "label_zh": "相对纯 LoRa Mesh 节省的 LoRa 能耗",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "message_delay_s",
+          "value": 11.6,
+          "value_text": "11.6 s median round trip; 33.8 s 90th percentile; 45.9 s maximum (580 samples)",
+          "conditions_en": "Samizdat app on 16 Android phones of six brands over Google Nearby Connections (BLE and Wi-Fi peer-to-peer, split not reported); all samples from one two-day burst that included a network split",
+          "conditions_zh": "Samizdat 应用，16 部六个品牌的 Android 手机，经 Google Nearby Connections（BLE 与 Wi-Fi 点对点，未区分占比）；样本均来自包含网络分裂的两天突发期",
+          "evidence": "field",
+          "who": "Samizdat (Anwar et al.)",
+          "date": "2026-12-05",
+          "entry": "2026-12-09_arxiv-samizdat-guard-stack-ble-wifi-p2p-smartphone-mesh-field-evaluation",
+          "url": "https://arxiv.org/abs/2612.09031"
+        },
+        {
+          "metric": "drop_ratio_pct",
+          "value": 22.6,
+          "value_text": "22.6% (16,133 dropped against 71,326 sent)",
+          "conditions_en": "Same 12-day deployment; seven days had no traffic and 96.9% of packets fell in the two-day burst",
+          "conditions_zh": "同一 12 天部署；其中 7 天没有业务，96.9% 的包集中在两天突发期",
+          "evidence": "field",
+          "who": "Samizdat (Anwar et al.)",
+          "date": "2026-12-05",
+          "entry": "2026-12-09_arxiv-samizdat-guard-stack-ble-wifi-p2p-smartphone-mesh-field-evaluation",
+          "url": "https://arxiv.org/abs/2612.09031"
+        },
+        {
+          "metric": "lora_energy_cut_pct",
+          "value": 79,
+          "value_text": "79% less LoRa energy",
+          "conditions_en": "Calculated from datasheet values for nRF52840 plus SX1262 nodes, assuming 82-90% of traffic stays inside a BLE cluster; LoRa not active in the six-node prototype",
+          "conditions_zh": "由 nRF52840 加 SX1262 节点的数据手册参数计算，假设 82-90% 的业务留在 BLE 簇内；六节点原型中 LoRa 未启用",
+          "evidence": "simulated",
+          "who": "Vakhnovskyi",
+          "date": "2026-04-16",
+          "entry": "2026-05-30_arxiv-dual-radio-ble-lora-hierarchical-mesh",
+          "url": "https://arxiv.org/abs/2604.15532"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Flooding with guards on each phone",
+          "name_zh": "每部手机带防护的泛洪",
+          "idea_en": "Before forwarding, a phone checks duplicates, sender rate, trust and signatures, and stores messages when peers are missing.",
+          "idea_zh": "手机转发前检查重复、发送速率、信任度和校验，并在对端不在时暂存消息。",
+          "strength_en": "Each failure type seen in the trial was handled by an identified guard, and forwarded traffic has a proven upper bound.",
+          "strength_zh": "试验中出现的每类故障都由对应的防护处理，且转发量有可证明的上界。",
+          "limit_en": "An uncontrolled trial cannot separate the effect of one guard, and duplicate removal was not exercised in the incident records.",
+          "limit_zh": "非受控试验无法区分单个防护的作用，且事件记录中没有触发去重。",
+          "refs": [
+            {
+              "label": "Samizdat, 2026",
+              "entry": "2026-12-09_arxiv-samizdat-guard-stack-ble-wifi-p2p-smartphone-mesh-field-evaluation",
+              "url": "https://arxiv.org/abs/2612.09031"
+            }
+          ]
+        },
+        {
+          "name_en": "Gossip between phones with stored messages",
+          "name_zh": "手机间 gossip 并缓存消息",
+          "idea_en": "Phones relay over BLE and synchronise a cache of public messages with every new neighbour; bitchat adds internet relays when available.",
+          "idea_zh": "手机经 BLE 中继，并与每个新邻居同步公共消息缓存；bitchat 在有网时还使用互联网中继。",
+          "strength_en": "Works with ordinary iOS and Android phones and tolerates broken paths.",
+          "strength_zh": "可用普通 iOS 和 Android 手机，能容忍路径中断。",
+          "limit_en": "The cache must accept only verified messages; a January 2026 audit found a way to insert unauthenticated ones in the iOS app, patched the same month.",
+          "limit_zh": "缓存只能接纳已验证的消息；2026 年 1 月的一次审计发现 iOS 版可被插入未认证消息，当月已修复。",
+          "refs": [
+            {
+              "label": "bitchat repository",
+              "entry": null,
+              "url": "https://github.com/permissionlesstech/bitchat"
+            },
+            {
+              "label": "BARGHEST audit, 2026",
+              "entry": null,
+              "url": "https://mintaka-2n6.pages.dev/blog/bitchat-cache-poisoning"
+            }
+          ]
+        },
+        {
+          "name_en": "BLE clusters joined by LoRa",
+          "name_zh": "用 LoRa 连接 BLE 簇",
+          "idea_en": "Short-range BLE carries local traffic, and elected nodes pass the rest over LoRa.",
+          "idea_zh": "短距 BLE 承载本地业务，选出的节点经 LoRa 传送其余部分。",
+          "strength_en": "Calculated size of 250 to 562 nodes with a network diameter above 10 km.",
+          "strength_zh": "计算得到 250 至 562 个节点、网络直径超过 10 km。",
+          "limit_en": "No field data, security is not addressed (BLE advertising is unencrypted), and by the author's account LoRa becomes the bottleneck when over 30% of traffic leaves the cluster.",
+          "limit_zh": "无现场数据，未涉及安全（BLE 广播未加密）；据作者所述，超过 30% 的业务离开本簇时 LoRa 成为瓶颈。",
+          "refs": [
+            {
+              "label": "Vakhnovskyi, 2026",
+              "entry": "2026-05-30_arxiv-dual-radio-ble-lora-hierarchical-mesh",
+              "url": "https://arxiv.org/abs/2604.15532"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-07",
+          "event_en": "bitchat is released as a BLE mesh messenger; reviewers show that contacts can be impersonated, and its author moves to the Noise protocol.",
+          "event_zh": "bitchat 作为 BLE Mesh 通信应用发布；审查者证明可冒充联系人，作者随后改用 Noise 协议。",
+          "entry": null,
+          "url": "https://blog.trailofbits.com/2025/07/18/building-secure-messaging-is-hard-a-nuanced-take-on-the-bitchat-security-debate/"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "A BLE and LoRa two-level mesh is proposed with calculated range and energy.",
+          "event_zh": "提出 BLE 加 LoRa 两级 Mesh，给出计算所得的覆盖与能耗。",
+          "entry": "2026-05-30_arxiv-dual-radio-ble-lora-hierarchical-mesh",
+          "url": "https://arxiv.org/abs/2604.15532"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Samizdat reports telemetry from 16 phones of several brands over 12 days.",
+          "event_zh": "Samizdat 报告 16 部多品牌手机 12 天的遥测数据。",
+          "entry": "2026-12-09_arxiv-samizdat-guard-stack-ble-wifi-p2p-smartphone-mesh-field-evaluation",
+          "url": "https://arxiv.org/abs/2612.09031"
+        }
+      ],
+      "shipping_en": "bitchat is available in the App Store and on Google Play with public source code; its README describes multi-hop relay over Bluetooth LE. A 2026 platform study notes that Android and iOS do not expose newer BLE functions such as Periodic Advertising with Responses to apps.",
+      "shipping_zh": "bitchat 已在 App Store 和 Google Play 上架，源代码公开；其 README 描述了基于 Bluetooth LE 的多跳中继。2026 年的一项平台研究指出，Android 和 iOS 没有向应用开放带响应的周期广播（PAwR）等较新的 BLE 功能。",
+      "shipping_refs": [
+        {
+          "label": "bitchat repository",
+          "entry": null,
+          "url": "https://github.com/permissionlesstech/bitchat"
+        },
+        {
+          "label": "Makarov and Namiot, 2026",
+          "entry": "2026-11-16_arxiv-connectionless-interaction-model-ble-wifi-aware-proximity",
+          "url": "https://arxiv.org/abs/2611.16737"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of delivery against crowd size or walking speed was found for phone meshes.",
+          "zh": "未找到手机 Mesh 送达率随人群规模或步行速度变化的实测。"
+        },
+        {
+          "en": "Samizdat does not say how much traffic went over BLE and how much over Wi-Fi.",
+          "zh": "Samizdat 没有说明 BLE 与 Wi-Fi 各承载多少业务。"
+        },
+        {
+          "en": "Phone battery drain while relaying in the background is not reported by the 2026 sources read.",
+          "zh": "所读的 2026 年来源没有报告手机在后台中继时的耗电。"
+        },
+        {
+          "en": "The BLE and LoRa design has not been run with both radios active.",
+          "zh": "BLE 加 LoRa 设计尚未在两种射频同时启用的情况下运行。"
+        }
+      ]
+    },
+    {
+      "id": "mesh-joining-security",
+      "question_en": "How secure is joining and running a Bluetooth Mesh, and where do attacks still succeed?",
+      "question_zh": "蓝牙 Mesh 的入网与运行有多安全，哪些环节仍会被攻破？",
+      "summary_en": "The known design flaws sit in provisioning, the step where a new device receives network keys. A 2024 formal model covering provisioning, key refresh, IV update and friendship reproduced the known attacks and found that all the properties it checks hold once the Bluetooth SIG's fixes are applied. Recent problems are coding errors: advisories in 2025 and 2026 describe memory corruption in the provisioning code of Zephyr and Apache NimBLE. The sources give findings, not a comparable number, so no records are listed.",
+      "summary_zh": "已知的设计缺陷集中在配网，即新设备获取网络密钥的步骤。2024 年一个覆盖配网、密钥刷新、IV 更新和 friendship 的形式化模型复现了已知攻击，并表明应用 Bluetooth SIG 的修复后，其检查的全部性质均成立。近期问题是编码错误：2025 和 2026 年的公告描述了 Zephyr 与 Apache NimBLE 配网代码中的内存破坏。这些来源给出的是发现而非可比较的数值，因此未列记录。",
+      "metrics": [],
+      "records": [],
+      "approaches": [
+        {
+          "name_en": "Formal models of the protocol",
+          "name_zh": "协议形式化建模",
+          "idea_en": "Describe the message exchange in a prover and search for runs that leak keys or break authentication.",
+          "idea_zh": "用证明工具描述消息交互，搜索会泄露密钥或破坏认证的执行过程。",
+          "strength_en": "Found the provisioning flaw CVE-2020-26560 independently of another team, and later confirmed the fixes.",
+          "strength_zh": "独立于另一团队发现了配网缺陷 CVE-2020-26560，后来又确认了修复有效。",
+          "limit_en": "Covers the design, not the code that parses packets.",
+          "limit_zh": "覆盖的是设计，而不是解析数据包的代码。",
+          "refs": [
+            {
+              "label": "Wu et al., 2022",
+              "entry": null,
+              "url": "https://www.cs.purdue.edu/homes/dxu/pubs/SP22_BT_formal.pdf"
+            },
+            {
+              "label": "Wu et al., 2024",
+              "entry": null,
+              "url": "https://par.nsf.gov/servlets/purl/10559370"
+            }
+          ]
+        },
+        {
+          "name_en": "Stack advisories and patches",
+          "name_zh": "协议栈公告与补丁",
+          "idea_en": "Projects publish and fix parsing errors in open-source mesh code.",
+          "idea_zh": "各项目公布并修复开源 Mesh 代码中的解析错误。",
+          "strength_en": "NimBLE's advisory states which operating state is exposed: unprovisioned devices with provisioning enabled.",
+          "strength_zh": "NimBLE 公告说明了受影响的状态：启用配网且尚未入网的设备。",
+          "limit_en": "Installed products are protected only after a firmware update.",
+          "limit_zh": "已安装的产品只有升级固件后才受保护。",
+          "refs": [
+            {
+              "label": "Apache NimBLE advisories, 2026",
+              "entry": "2026-12-28_apache-nimble-1-11-bluetooth-cve-batch",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/22/11"
+            },
+            {
+              "label": "CVE-2025-9558 (Zephyr)",
+              "entry": null,
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-9558"
+            }
+          ]
+        },
+        {
+          "name_en": "Key refresh and removal of nodes",
+          "name_zh": "密钥刷新与移除节点",
+          "idea_en": "Replace network and application keys in three phases so that a removed device can no longer take part.",
+          "idea_zh": "分三个阶段更换网络密钥和应用密钥，使被移除的设备无法继续参与。",
+          "strength_en": "Built into the standard; shown working from a cloud front end in a 2026 demo.",
+          "strength_zh": "标准自带；2026 年的演示展示了从云端前端触发。",
+          "limit_en": "Only as safe as the place where keys are kept: that demo can expose them in plain text.",
+          "limit_zh": "安全性取决于密钥存放处：该演示可能以明文暴露密钥。",
+          "refs": [
+            {
+              "label": "Nordic DevZone gateway demo, 2026",
+              "entry": "2026-11-24_nordic-diy-bluetooth-mesh-nrf-cloud-lte-gateway-demo",
+              "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/diy-gateway-bluetooth-mesh-to-nrf-cloud-via-cellular-bridge-demo"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-05",
+          "event_en": "CVE-2020-26560 is published: a nearby device can reflect the provisioner's evidence and complete authentication without the secret.",
+          "event_zh": "CVE-2020-26560 公布：附近设备可反射配网方的认证信息，在不知道秘密值的情况下完成认证。",
+          "entry": null,
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-26560"
+        },
+        {
+          "date": "2022-05",
+          "event_en": "A formal model of all three Bluetooth protocols reports the same mesh flaw as an independent finding.",
+          "event_zh": "一个覆盖三种蓝牙协议的形式化模型独立报告了同一 Mesh 缺陷。",
+          "entry": null,
+          "url": "https://www.cs.purdue.edu/homes/dxu/pubs/SP22_BT_formal.pdf"
+        },
+        {
+          "date": "2024-05",
+          "event_en": "A follow-up model covers key refresh, IV update and friendship as well, and reproduces known attacks on provisioning (BlueMAN, BlueMirror and a man-in-the-middle attack on unauthenticated provisioning).",
+          "event_zh": "后续模型还覆盖密钥刷新、IV 更新和 friendship，并复现了针对配网的已知攻击（BlueMAN、BlueMirror 以及对无认证配网的中间人攻击）。",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10559370"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "CVE-2025-9558 describes an out-of-bounds write in Zephyr's provisioning code.",
+          "event_zh": "CVE-2025-9558 描述了 Zephyr 配网代码中的越界写入。",
+          "entry": null,
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-9558"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Apache NimBLE 1.11.0 fixes a mesh provisioning flaw rated important, among ten advisories.",
+          "event_zh": "Apache NimBLE 1.11.0 修复了被评为 important 的 Mesh 配网缺陷，同批共 10 项公告。",
+          "entry": "2026-12-28_apache-nimble-1-11-bluetooth-cve-batch",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/22/11"
+        }
+      ],
+      "shipping_en": "Fixes are available for the open-source stacks: the NimBLE advisories recommend 1.11.0. Mesh Protocol 1.1.1 is listed among the Bluetooth SIG's adopted specifications. Which installed products have been updated is not public in the sources read.",
+      "shipping_zh": "开源协议栈已有修复：NimBLE 公告建议升级到 1.11.0。Mesh Protocol 1.1.1 已列入 Bluetooth SIG 的已采纳规范。所读来源没有公开哪些已安装产品完成了更新。",
+      "shipping_refs": [
+        {
+          "label": "Apache NimBLE advisories, 2026",
+          "entry": "2026-12-28_apache-nimble-1-11-bluetooth-cve-batch",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/22/11"
+        },
+        {
+          "label": "Bluetooth SIG specifications list",
+          "entry": null,
+          "url": "https://www.bluetooth.com/specifications/specs/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No survey was found of how many installed lighting networks still accept the older provisioning method.",
+          "zh": "未找到关于多少已安装照明网络仍接受旧配网方式的调查。"
+        },
+        {
+          "en": "The formal models read do not mention directed forwarding or remote provisioning, both added in version 1.1, as covered procedures.",
+          "zh": "所读形式化模型未提到把 1.1 版新增的定向转发或远程配网纳入覆盖范围。"
+        },
+        {
+          "en": "The NimBLE advisory gives the vendor's own severity rating; no independent confirmation was checked.",
+          "zh": "NimBLE 公告给出的是项目方自己的严重性评级；未核查独立确认。"
+        }
+      ]
+    }
+  ]
+}

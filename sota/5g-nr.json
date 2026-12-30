@@ -1,0 +1,2054 @@
+{
+  "schema_version": 1,
+  "topic": "5g-nr",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Summaries of all 87 primary knowledge-base entries were skimmed and about 60 entries, some of them filed under related topics, were read in more detail; the 143 related entries were scanned by title. About 25 outside sources were opened: measurement papers, testbed papers, operator and vendor announcements, and trade press. Blind spots: several sources were read as abstracts or trade-press reports only; commercial-network measurements are mostly from 2023; peak data rates are vendor figures; Chinese-language sources were barely searched. Massive MIMO, AI in the RAN, slicing, spectrum and security have their own topics; NR backhaul, drone coverage and packet-core entries are not given a thread here.",
+  "coverage_zh": "浏览了全部 87 篇主条目的摘要，并较详细阅读了约 60 篇（含部分归在相关主题下的条目）；143 篇相关条目按标题筛查。另打开约 25 个外部来源：测量论文、测试床论文、运营商与厂商公告以及行业媒体。已知盲区：部分来源只读到摘要或行业媒体报道；商用网络实测多为 2023 年数据；峰值速率均为厂商数据；中文来源检索很少。大规模 MIMO、RAN 中的 AI、切片、频谱和安全另有主题；NR 回传、无人机覆盖和核心网条目未在此单列问题。",
+  "threads": [
+    {
+      "id": "air-interface-latency",
+      "question_en": "How low does latency get on real 5G NR networks, and what sets the floor?",
+      "question_zh": "真实 5G NR 网络的时延能降到多低，下限由什么决定？",
+      "summary_en": "Measurements of commercial networks published in 2023 showed ping round trips of about 60 ms end to end, while the physical layer alone took about 2 to 7 ms at mid-band and 1.8 ms on average at mmWave. On an open-source testbed, predicting uplink arrivals cut the median round trip from about 20 ms to about 10 ms. Ericsson states 1.5 ms round trip at 99.999% on mmWave equipment, without publishing the method. The ChronoRAN model finds no feasible sub-6 GHz configuration that meets 0.5 ms one way at 99.99%, and about 1% of configurations that meet 1 ms, using grant-free access.",
+      "summary_zh": "2023 年发表的商用网络实测中，端到端 ping 往返约 60 ms；仅物理层时延在中频段约 2 至 7 ms，在毫米波平均 1.8 ms。在开源测试床上，预测上行到达把往返中位数从约 20 ms 降到约 10 ms。爱立信称其毫米波设备在 99.999% 可靠性下往返 1.5 ms，但未公布测试方法。ChronoRAN 模型认为 sub-6 GHz 没有可行配置能以 99.99% 可靠性达到单向 0.5 ms，约 1% 的配置在免授权接入下可达到 1 ms。",
+      "metrics": [
+        {
+          "id": "rtt_ms",
+          "label_en": "Round-trip time",
+          "label_zh": "往返时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "one_way_ms",
+          "label_en": "One-way delay",
+          "label_zh": "单向时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "phy_ms",
+          "label_en": "Physical-layer latency",
+          "label_zh": "物理层时延",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "rtt_ms",
+          "value": 10,
+          "value_text": "about 10 ms median",
+          "conditions_en": "Predictive uplink grants, 7-10% resource overhead; OpenAirInterface (OAI) testbed; three traffic patterns; band not given in the abstract",
+          "conditions_zh": "预测式上行授权，资源开销 7-10%；OpenAirInterface（OAI）测试床；三类流量；摘要未说明频段",
+          "evidence": "testbed",
+          "who": "AUGUSTE",
+          "date": "2026-06-02",
+          "entry": "2026-06-03_arxiv-auguste-predictive-urllc-ul-scheduling",
+          "url": "https://arxiv.org/abs/2606.03664"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 20,
+          "value_text": "about 20 ms median",
+          "conditions_en": "Normal scheduling-request procedure on the same testbed",
+          "conditions_zh": "同一测试床，常规调度请求流程",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Scheduling-request baseline, measured by the AUGUSTE authors",
+          "date": "2026-06-02",
+          "entry": "2026-06-03_arxiv-auguste-predictive-urllc-ul-scheduling",
+          "url": "https://arxiv.org/abs/2606.03664"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 1.5,
+          "value_text": "1.5 ms two-way end to end at 99.999% reliability",
+          "conditions_en": "mmWave equipment with Release 15 and 16 low-latency features, IMT-2020 test in China; packet size, load and distance not given",
+          "conditions_zh": "毫米波设备，采用 R15 与 R16 低时延特性，中国 IMT-2020 测试；未说明包长、负载和距离",
+          "evidence": "vendor-claim",
+          "who": "Ericsson",
+          "date": "2021-11-18",
+          "entry": null,
+          "url": "https://www.ericsson.com/zh-cn/press-releases/2/2021/11/ericsson-finish-imt-20205g-test"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 58.8,
+          "value_text": "58.8 ms average (n71); 63.3 ms on n41",
+          "conditions_en": "Commercial T-Mobile US standalone network, April 2023, ping under good channel conditions (CQI above 12); driving and other mobility tests in two cities",
+          "conditions_zh": "T-Mobile US 商用独立组网，2023 年 4 月，信道良好（CQI 大于 12）时 ping；两座城市的驾车等移动测试",
+          "evidence": "field",
+          "who": "T-Mobile SA-5G measurement study (MeditCom 2023)",
+          "date": "2023-09",
+          "entry": null,
+          "url": "https://rostandakfezeu.github.io/assets/pdf/sa_ue.pdf"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 67.5,
+          "value_text": "67.5 ms mean, 73 ms at the 95th percentile",
+          "conditions_en": "Drone control traffic over a private OAI standalone network, one UE; the same stack over a commercial non-standalone network with a VPN gave 98 ms mean, but the authors say the two are not a controlled comparison",
+          "conditions_zh": "无人机控制流量经 OAI 专用独立组网，单终端；同一套软件经带 VPN 的商用非独立组网平均 98 ms，作者说明两者并非受控对比",
+          "evidence": "testbed",
+          "who": "ReDrone5G (Mehmood et al.)",
+          "date": "2026-11-04",
+          "entry": "2026-11-06_arxiv-redrone5g-uav-field-trial-public-nsa-private-oai-sa",
+          "url": "https://arxiv.org/abs/2611.07068"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 2.15,
+          "value_text": "2.15 ms average cycle time, failure probability 4.7e-6",
+          "conditions_en": "Command, response and acknowledgement scheduled as one cycle; 3.8 GHz, 40 MHz, 30 kHz subcarrier spacing, 64-byte payloads, 4 ms deadline; Monte Carlo and closed-form analysis",
+          "conditions_zh": "下行指令、上行响应与确认作为一个周期调度；3.8 GHz、40 MHz、30 kHz 子载波间隔、64 字节载荷、4 ms 截止；蒙特卡洛与解析计算",
+          "evidence": "simulated",
+          "who": "Det-5G (Aijaz, Toshiba Europe)",
+          "date": "2026-09-07",
+          "entry": "2026-09-09_arxiv-det-5g-deterministic-industrial-control-cycles",
+          "url": "https://arxiv.org/abs/2609.07386"
+        },
+        {
+          "metric": "one_way_ms",
+          "value": 6.5,
+          "value_text": "6.5 ms average (standard deviation 2 ms); 8.5 ms for a second flow",
+          "conditions_en": "Downlink sending rate held to a radio-resource target; OAI standalone, n78, 40 MHz, three UEs, one of them running TCP Cubic; 16% and 27% less goodput than the Cubic flow",
+          "conditions_zh": "下行发送速率按无线资源目标控制；OAI 独立组网，n78、40 MHz、三台终端，其中一台运行 TCP Cubic；有效吞吐比 Cubic 流低 16% 和 27%",
+          "evidence": "testbed",
+          "who": "RAPID (Hassani et al., TU Eindhoven)",
+          "date": "2026-10-09",
+          "entry": "2026-10-13_arxiv-rapid-proactive-rate-control-5g-edge-prb",
+          "url": "https://arxiv.org/abs/2610.13749"
+        },
+        {
+          "metric": "one_way_ms",
+          "value": 464.9,
+          "value_text": "464.9 ms average",
+          "conditions_en": "TCP Cubic flow in the same three-UE test; shows the queue at the base station",
+          "conditions_zh": "同一三终端测试中的 TCP Cubic 流；反映基站侧排队",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "TCP Cubic, measured by the RAPID authors",
+          "date": "2026-10-09",
+          "entry": "2026-10-13_arxiv-rapid-proactive-rate-control-5g-edge-prb",
+          "url": "https://arxiv.org/abs/2610.13749"
+        },
+        {
+          "metric": "one_way_ms",
+          "value": 2.25,
+          "value_text": "2.25 ms mean and 99th percentile, 3.0 ms maximum",
+          "conditions_en": "One endpoint, no contention, dynamic grants, 3.5 GHz, 30 kHz subcarrier spacing; Simu5G simulation of a 5G bridge in a time-sensitive network (TSN)",
+          "conditions_zh": "单端点、无竞争、动态授权、3.5 GHz、30 kHz 子载波间隔；Simu5G 仿真的时间敏感网络（TSN）5G 网桥",
+          "evidence": "simulated",
+          "who": "Seliem et al. (University College Cork)",
+          "date": "2026-08-14",
+          "entry": "2026-08-17_arxiv-scaling-5g-tsn-bridges-industrial",
+          "url": "https://arxiv.org/abs/2608.14386"
+        },
+        {
+          "metric": "phy_ms",
+          "value": 1.79,
+          "value_text": "1.79 ms average, 0.85 ms minimum, at most 1 ms in 4.43% of samples",
+          "conditions_en": "Commercial mmWave networks of AT&T and Verizon, best-case conditions (good channel, no retransmission)",
+          "conditions_zh": "AT&T 与 Verizon 商用毫米波网络，最佳条件（信道良好、无重传）",
+          "evidence": "field",
+          "who": "Fezeu et al. (University of Minnesota)",
+          "date": "2023-03",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10424504"
+        },
+        {
+          "metric": "phy_ms",
+          "value": 2.13,
+          "value_text": "2.13 ms",
+          "conditions_en": "Vodafone Germany, mid-band, 80 MHz, no retransmissions; short DDDSU time-division (TDD) pattern",
+          "conditions_zh": "Vodafone 德国，中频段 80 MHz，无重传；较短的 DDDSU 时分双工（TDD）帧结构",
+          "evidence": "field",
+          "who": "Mid-band 5G measurement study",
+          "date": "2023-10",
+          "entry": null,
+          "url": "https://ar5iv.labs.arxiv.org/html/2310.11000"
+        },
+        {
+          "metric": "phy_ms",
+          "value": 6.93,
+          "value_text": "6.93 ms",
+          "conditions_en": "Vodafone Italy, mid-band, 80 MHz, no retransmissions; DDDDDDDSUU pattern",
+          "conditions_zh": "Vodafone 意大利，中频段 80 MHz，无重传；DDDDDDDSUU 帧结构",
+          "evidence": "field",
+          "who": "Mid-band 5G measurement study",
+          "date": "2023-10",
+          "entry": null,
+          "url": "https://ar5iv.labs.arxiv.org/html/2310.11000"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Pre-allocated uplink (configured grant)",
+          "name_zh": "预分配上行（配置授权）",
+          "idea_en": "Reserve periodic uplink resources so the device skips the scheduling request; predictive variants resize the reservation from traffic forecasts.",
+          "idea_zh": "预留周期性上行资源，终端省去调度请求；预测式变体按流量预测调整预留量。",
+          "strength_en": "Removes the request round trip, and uses standard NR features.",
+          "strength_zh": "省去请求往返，并使用标准 NR 特性。",
+          "limit_en": "Wastes resources or misses bursts when traffic is not periodic; the results read here are simulations.",
+          "limit_zh": "流量非周期时会浪费资源或错过突发；所读结果均为仿真。",
+          "refs": [
+            {
+              "label": "5G-LENA configured grant, 2026",
+              "entry": "2026-06-18_arxiv-5g-nr-configured-grant-ns3-lena",
+              "url": "https://arxiv.org/abs/2606.18763"
+            },
+            {
+              "label": "Predictive configured grant, 2026",
+              "entry": "2026-06-17_arxiv-predictive-scheduling-deterministic-b5g",
+              "url": "https://arxiv.org/abs/2606.17653"
+            }
+          ]
+        },
+        {
+          "name_en": "Predict arrivals and grant ahead of the request",
+          "name_zh": "预测到达并在请求之前授权",
+          "idea_en": "The scheduler learns when each flow sends and issues a grant before the device asks.",
+          "idea_zh": "调度器学习每条流的发送时刻，在终端请求前发出授权。",
+          "strength_en": "AUGUSTE reports the latency of always-on grants at 7-10% overhead instead of about 100%.",
+          "strength_zh": "AUGUSTE 报告以 7-10% 的开销达到常开授权的时延，后者开销约 100%。",
+          "limit_en": "Depends on learnable traffic; shown at about 10 ms median, with no reliability tail at 99.99% in the abstract.",
+          "limit_zh": "依赖可学习的流量规律；只给出约 10 ms 的中位数，摘要未给出 99.99% 的尾部时延。",
+          "refs": [
+            {
+              "label": "AUGUSTE, 2026",
+              "entry": "2026-06-03_arxiv-auguste-predictive-urllc-ul-scheduling",
+              "url": "https://arxiv.org/abs/2606.03664"
+            }
+          ]
+        },
+        {
+          "name_en": "Schedule the control cycle, with repetitions set in advance",
+          "name_zh": "以控制周期为单位调度，并预先设定重复次数",
+          "idea_en": "Treat command, response and acknowledgement as one unit, and choose the repetition count from signal strength rather than wait for retransmission feedback.",
+          "idea_zh": "把指令、响应和确认作为一个整体，按信号强度预先选定重复次数，而不等待重传反馈。",
+          "strength_en": "Bounds the whole exchange; Det-5G reports 28-35% shorter 99th-percentile cycles with 16 devices.",
+          "strength_zh": "限定整个交互的时间；Det-5G 报告 16 台设备时 99 分位周期缩短 28-35%。",
+          "limit_en": "Simulation and analysis only.",
+          "limit_zh": "只有仿真与解析结果。",
+          "refs": [
+            {
+              "label": "Det-5G, 2026",
+              "entry": "2026-09-09_arxiv-det-5g-deterministic-industrial-control-cycles",
+              "url": "https://arxiv.org/abs/2609.07386"
+            }
+          ]
+        },
+        {
+          "name_en": "QoS-aware scheduling under overload",
+          "name_zh": "过载下的 QoS 感知调度",
+          "idea_en": "Rank traffic by delay budget or by the age of the oldest packet, so critical flows survive when the cell is full.",
+          "idea_zh": "按时延预算或队首分组等待时间排序，使关键流在小区满载时仍可送达。",
+          "strength_en": "In a Simu5G study at 23% overload, critical-flow 99th-percentile latency was 96 ms with QoS weighting and 2,889 ms with proportional fair.",
+          "strength_zh": "在一项过载 23% 的 Simu5G 研究中，关键流 99 分位时延在 QoS 加权下为 96 ms，比例公平下为 2,889 ms。",
+          "limit_en": "Does not lower the uplink access floor; other traffic pays. A separate study found learned control behind native QoS ranking except in a constructed case.",
+          "limit_zh": "无法降低上行接入的时延下限，代价由其他流量承担。另一项研究发现，除特意构造的场景外，学习型控制不如原生 QoS 排序。",
+          "refs": [
+            {
+              "label": "Seliem et al., 2026",
+              "entry": "2026-08-17_arxiv-scaling-5g-tsn-bridges-industrial",
+              "url": "https://arxiv.org/abs/2608.14386"
+            },
+            {
+              "label": "HoL-enhanced Lyapunov scheduler, 2026",
+              "entry": "2026-09-24_arxiv-5g-tsn-hol-lyapunov-indoor-factory",
+              "url": "https://arxiv.org/abs/2609.26011"
+            },
+            {
+              "label": "Restricted RAN control study, 2026",
+              "entry": "2026-12-30_arxiv-restricted-ran-control-learning-vs-native-qos",
+              "url": "https://arxiv.org/abs/2612.46626"
+            }
+          ]
+        },
+        {
+          "name_en": "Keep the base-station queue short",
+          "name_zh": "保持基站队列较短",
+          "idea_en": "Control the sending rate at the edge server from the share of radio resources in use.",
+          "idea_zh": "边缘服务器依据无线资源占用比例控制发送速率。",
+          "strength_en": "Works above the radio with no change to the base station.",
+          "strength_zh": "工作在无线层之上，无需改动基站。",
+          "limit_en": "Assumes equal-share scheduling and a known number of flows; downlink only.",
+          "limit_zh": "假设调度均分且流数已知；仅限下行。",
+          "refs": [
+            {
+              "label": "RAPID, 2026",
+              "entry": "2026-10-13_arxiv-rapid-proactive-rate-control-5g-edge-prb",
+              "url": "https://arxiv.org/abs/2610.13749"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-11",
+          "event_en": "Ericsson states 1.5 ms two-way latency at 99.999% on mmWave equipment in the Chinese IMT-2020 tests.",
+          "event_zh": "爱立信称在中国 IMT-2020 测试中毫米波设备双向时延 1.5 ms、可靠性 99.999%。",
+          "entry": null,
+          "url": "https://www.ericsson.com/zh-cn/press-releases/2/2021/11/ericsson-finish-imt-20205g-test"
+        },
+        {
+          "date": "2023-03",
+          "event_en": "A study of commercial mmWave finds physical-layer latency at or below 1 ms in under 5% of samples.",
+          "event_zh": "一项商用毫米波研究发现物理层时延不超过 1 ms 的样本不足 5%。",
+          "entry": null,
+          "url": "https://par.nsf.gov/servlets/purl/10424504"
+        },
+        {
+          "date": "2023-10",
+          "event_en": "A multi-country mid-band study ties latency to the TDD pattern rather than bandwidth.",
+          "event_zh": "一项多国中频段研究表明时延取决于 TDD 帧结构而非带宽。",
+          "entry": null,
+          "url": "https://ar5iv.labs.arxiv.org/html/2310.11000"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "ChronoRAN (version 2 of a paper later retitled LatencyScope) searches sub-6 GHz settings and finds none that meet 0.5 ms one way at 99.99%.",
+          "event_zh": "ChronoRAN（该论文第 2 版，后更名为 LatencyScope）搜索 sub-6 GHz 配置，未找到能以 99.99% 可靠性达到单向 0.5 ms 的方案。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.21277v2"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "AUGUSTE demonstrates learned proactive uplink grants on an OAI testbed.",
+          "event_zh": "AUGUSTE 在 OAI 测试床上演示学习式主动上行授权。",
+          "entry": "2026-06-03_arxiv-auguste-predictive-urllc-ul-scheduling",
+          "url": "https://arxiv.org/abs/2606.03664"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "RAPID holds one-way delay below 10 ms next to a competing TCP flow on an OAI testbed.",
+          "event_zh": "RAPID 在 OAI 测试床上与 TCP 流竞争时把单向时延保持在 10 ms 以内。",
+          "entry": "2026-10-13_arxiv-rapid-proactive-rate-control-5g-edge-prb",
+          "url": "https://arxiv.org/abs/2610.13749"
+        }
+      ],
+      "shipping_en": "Commercial networks deliver tens of milliseconds end to end in the measurements read here. Configured grant is a standard NR feature and is available in the open-source 5G-LENA simulator. No product page with a measured latency at a stated reliability and load was found.",
+      "shipping_zh": "所读实测中，商用网络端到端时延为数十毫秒。配置授权是 NR 标准特性，开源仿真器 5G-LENA 已支持。未找到给出特定可靠性与负载下实测时延的产品资料。",
+      "shipping_refs": [
+        {
+          "label": "T-Mobile SA-5G measurement study, 2023",
+          "entry": null,
+          "url": "https://rostandakfezeu.github.io/assets/pdf/sa_ue.pdf"
+        },
+        {
+          "label": "5G-LENA configured grant, 2026",
+          "entry": "2026-06-18_arxiv-5g-nr-configured-grant-ns3-lena",
+          "url": "https://arxiv.org/abs/2606.18763"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No over-the-air measurement read here reports sub-6 GHz one-way latency at 99.99% or higher with the method described.",
+          "zh": "所读空口实测中，没有一项在说明方法的前提下给出 sub-6 GHz 在 99.99% 及以上可靠性的单向时延。"
+        },
+        {
+          "en": "The commercial-network measurements date from 2023 or earlier; no newer drive test of standalone networks was opened.",
+          "zh": "商用网络实测均为 2023 年或更早；未读到更新的独立组网路测。"
+        },
+        {
+          "en": "Factory results for 5G as a TSN bridge are simulations with one cell; none measures several cells or a handover.",
+          "zh": "5G 作为 TSN 网桥的工厂场景结果都是单小区仿真，没有多小区或切换时的实测。"
+        },
+        {
+          "en": "The sources read show no hardware comparison of predicted grants (AUGUSTE) or cycle scheduling (Det-5G) with configured grant.",
+          "zh": "所读来源没有给出预测授权（AUGUSTE）或周期调度（Det-5G）与配置授权的硬件对比。"
+        }
+      ]
+    },
+    {
+      "id": "single-user-throughput",
+      "question_en": "What data rate can one 5G device reach, downlink and uplink, and what does it take?",
+      "question_zh": "单台 5G 终端的下行与上行速率能达到多少，需要什么条件？",
+      "summary_en": "The announced sub-6 GHz downlink peaks listed here lie between 4.3 and 7.5 Gbps and use four to six aggregated carriers, with 300 to 400 MHz of spectrum where the source states it. The uplink peaks listed lie between 480 and 682 Mbps in sub-6 GHz, and at 2.2 Gbps when mmWave is added with most of its time given to the uplink. All of these are operator or vendor figures for one device, and several used test hardware. An independent study of commercial mid-band networks saw 1.4 Gbps at the physical layer in its best cases.",
+      "summary_zh": "此处列出的已公布 sub-6 GHz 下行峰值在 4.3 至 7.5 Gbps 之间，使用四至六个聚合载波，来源注明带宽的为 300 至 400 MHz。所列 sub-6 GHz 上行峰值在 480 至 682 Mbps 之间；加入毫米波并把其大部分时间分给上行时为 2.2 Gbps。这些都是运营商或厂商给出的单终端数据，其中数项使用测试设备。一项对商用中频段网络的独立研究在较好情形下测得物理层 1.4 Gbps。",
+      "metrics": [
+        {
+          "id": "dl_gbps",
+          "label_en": "Peak downlink rate, one device",
+          "label_zh": "单终端下行峰值速率",
+          "unit": "Gbps",
+          "better": "higher"
+        },
+        {
+          "id": "ul_mbps",
+          "label_en": "Peak uplink rate, one device",
+          "label_zh": "单终端上行峰值速率",
+          "unit": "Mbps",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "dl_gbps",
+          "value": 7.5,
+          "value_text": "7.5 Gb/s",
+          "conditions_en": "Four TDD carriers, 300 MHz in sub-6 GHz, 1024-QAM; Snapdragon X75 modem; article does not say lab or live",
+          "conditions_zh": "四个 TDD 载波，sub-6 GHz 共 300 MHz，1024-QAM；Snapdragon X75 调制解调器；报道未说明实验室或现网",
+          "evidence": "vendor-claim",
+          "who": "Qualcomm (reported by RCR Wireless)",
+          "date": "2023-08-10",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20230810/5g/qualcomm-claims-5g-sa-download-record"
+        },
+        {
+          "metric": "dl_gbps",
+          "value": 6.3,
+          "value_text": "6.3 Gbps peak",
+          "conditions_en": "Six carriers across 2.5 GHz, PCS, AWS and 600 MHz; Snapdragon X85 test device, Nokia network; field testing",
+          "conditions_zh": "六载波，2.5 GHz、PCS、AWS 与 600 MHz；Snapdragon X85 测试终端，诺基亚网络；外场测试",
+          "evidence": "vendor-claim",
+          "who": "T-Mobile US, Nokia, Qualcomm (reported by RCR Wireless)",
+          "date": "2025-03-18",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20250318/carriers/t-mobile-us-6-ca-in-the-field"
+        },
+        {
+          "metric": "dl_gbps",
+          "value": 4.3,
+          "value_text": "4.3 Gbps",
+          "conditions_en": "Same six-carrier set-up on the production network; Samsung Galaxy S25 with test software",
+          "conditions_zh": "同一六载波配置，生产网络；三星 Galaxy S25，装有测试软件",
+          "evidence": "vendor-claim",
+          "who": "T-Mobile US, Nokia, Qualcomm (reported by RCR Wireless)",
+          "date": "2025-03-18",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20250318/carriers/t-mobile-us-6-ca-in-the-field"
+        },
+        {
+          "metric": "dl_gbps",
+          "value": 6.3,
+          "value_text": "6.3 Gbps peak",
+          "conditions_en": "Four TDD carriers, 400 MHz at 3.5 and 2.6 GHz; MediaTek M90 platform, Nokia radios, live network in the UAE",
+          "conditions_zh": "四个 TDD 载波，3.5 与 2.6 GHz 共 400 MHz；联发科 M90 平台，诺基亚射频，阿联酋现网",
+          "evidence": "vendor-claim",
+          "who": "du, Nokia, MediaTek (reported by RCR Wireless)",
+          "date": "2025-11-10",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20251110/5g/du-nokia-5g-trial"
+        },
+        {
+          "metric": "dl_gbps",
+          "value": 5.8,
+          "value_text": "5.8 Gbps",
+          "conditions_en": "Six carriers, 400 MHz at 3.5, 2.6, 2.1 and 1.8 GHz; prototype smartphone with a MediaTek chipset; standalone network",
+          "conditions_zh": "六载波，3.5、2.6、2.1 与 1.8 GHz 共 400 MHz；联发科芯片原型手机；独立组网",
+          "evidence": "vendor-claim",
+          "who": "e& UAE (reported by RCR Wireless)",
+          "date": "2025-06-25",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20250625/5g/e-nokia-6cc"
+        },
+        {
+          "metric": "dl_gbps",
+          "value": 5.5,
+          "value_text": "5.5 Gbps peak",
+          "conditions_en": "Six sub-6 GHz carriers, 350 MHz; Samsung network and MediaTek platform; lab proof of concept",
+          "conditions_zh": "六个 sub-6 GHz 载波，350 MHz；三星网络与联发科平台；实验室概念验证",
+          "evidence": "vendor-claim",
+          "who": "Verizon, Samsung, MediaTek",
+          "date": "2025-01-07",
+          "entry": null,
+          "url": "https://www.verizon.com/about/news/verizon-shatters-speed-barriers-55-gbps-breakthrough"
+        },
+        {
+          "metric": "dl_gbps",
+          "value": 1.4,
+          "value_text": "1.4 Gbps physical-layer throughput in best cases (close to 1 Gbps without carrier aggregation)",
+          "conditions_en": "Commercial mid-band networks in four European countries and the US, multi-antenna transmission plus carrier aggregation",
+          "conditions_zh": "欧洲四国与美国的商用中频段网络，多天线传输加载波聚合",
+          "evidence": "field",
+          "who": "Mid-band 5G measurement study",
+          "date": "2023-10",
+          "entry": null,
+          "url": "https://ar5iv.labs.arxiv.org/html/2310.11000"
+        },
+        {
+          "metric": "ul_mbps",
+          "value": 2200,
+          "value_text": "2.2 Gbps peak",
+          "conditions_en": "Dual connectivity of 2.5 GHz and mmWave, 60% of mmWave resources given to uplink; Snapdragon X80 test phone; production network in a stadium",
+          "conditions_zh": "2.5 GHz 与毫米波双连接，毫米波 60% 资源用于上行；Snapdragon X80 测试手机；体育场内生产网络",
+          "evidence": "vendor-claim",
+          "who": "T-Mobile US, Ericsson, Qualcomm (reported by RCR Wireless)",
+          "date": "2024-11-07",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20241107/featured/tmobile-record-5g-dc"
+        },
+        {
+          "metric": "ul_mbps",
+          "value": 682,
+          "value_text": "682 Mbps",
+          "conditions_en": "50 MHz at 2.6 GHz plus 100 MHz at 3.6 GHz, FDD and TDD single-user MIMO, Release 17; Snapdragon X85 test platform; live network in Queensland",
+          "conditions_zh": "2.6 GHz 50 MHz 加 3.6 GHz 100 MHz，FDD 与 TDD 单用户 MIMO，R17；Snapdragon X85 测试平台；昆士兰现网",
+          "evidence": "vendor-claim",
+          "who": "Telstra, Ericsson, Qualcomm (reported by RCR Wireless)",
+          "date": "2026-02-25",
+          "entry": null,
+          "url": "https://rcrwireless.com/20260225/5g/telstra-5g-a-ericsson"
+        },
+        {
+          "metric": "ul_mbps",
+          "value": 670,
+          "value_text": "670 Mbps",
+          "conditions_en": "Three transmit antennas, five layers; 30 MHz of n66 plus two n77 carriers (200 MHz combined); MediaTek M90, Samsung virtualized RAN",
+          "conditions_zh": "三发射天线、五层；n66 30 MHz 加两个 n77 载波（合计 200 MHz）；联发科 M90，三星虚拟化 RAN",
+          "evidence": "vendor-claim",
+          "who": "MediaTek and Samsung",
+          "date": "2026-06-03",
+          "entry": "2026-08-17_mediatek-samsung-3tx-5layer-uplink-670mbps",
+          "url": "https://www.mediatek.com/press-room/mediatek-and-samsung-achieve-3tx-5-layer-uplink-breakthrough-setting-new-benchmark-for-5g-uplink-speed"
+        },
+        {
+          "metric": "ul_mbps",
+          "value": 600,
+          "value_text": "600 Mbps",
+          "conditions_en": "2.1 GHz plus C-band, three transmit antennas, Release 17; commercial home gateway at a live site",
+          "conditions_zh": "2.1 GHz 加 C 频段，三发射天线，R17；现网站点上的商用 CPE",
+          "evidence": "vendor-claim",
+          "who": "e& UAE (reported by RCR Wireless)",
+          "date": "2025-06-25",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20250625/5g/e-nokia-6cc"
+        },
+        {
+          "metric": "ul_mbps",
+          "value": 480,
+          "value_text": "480 Mbps",
+          "conditions_en": "Two 100 MHz C-band TDD carriers with 2x2 MIMO each; Ericsson equipment, Qualcomm as partner",
+          "conditions_zh": "两个 100 MHz C 频段 TDD 载波，各 2x2 MIMO；爱立信设备，高通为合作方",
+          "evidence": "vendor-claim",
+          "who": "Verizon, Ericsson, Qualcomm",
+          "date": "2025-02-26",
+          "entry": null,
+          "url": "https://www.verizon.com/about/news/new-5g-upload-speed-record"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Aggregate more sub-6 GHz carriers",
+          "name_zh": "聚合更多 sub-6 GHz 载波",
+          "idea_en": "Combine four to six low- and mid-band channels into one downlink.",
+          "idea_zh": "把四至六个低、中频段信道合并为一条下行。",
+          "strength_en": "Reached 4.3 Gbps on a Galaxy S25 on a production network, by the companies' account.",
+          "strength_zh": "据相关公司称，在生产网络的 Galaxy S25 上达到 4.3 Gbps。",
+          "limit_en": "Needs 300 to 400 MHz of spectrum held by one operator; the announcements give single-device peaks and do not state the cell load.",
+          "limit_zh": "需要单一运营商拥有 300 至 400 MHz 频谱；这些公告给出的是单终端峰值，未说明小区负载。",
+          "refs": [
+            {
+              "label": "T-Mobile US, Nokia, Qualcomm, 2025",
+              "entry": null,
+              "url": "https://www.rcrwireless.com/20250318/carriers/t-mobile-us-6-ca-in-the-field"
+            },
+            {
+              "label": "Verizon, Samsung, MediaTek, 2025",
+              "entry": null,
+              "url": "https://www.verizon.com/about/news/verizon-shatters-speed-barriers-55-gbps-breakthrough"
+            },
+            {
+              "label": "du, Nokia, MediaTek, 2025",
+              "entry": null,
+              "url": "https://www.rcrwireless.com/20251110/5g/du-nokia-5g-trial"
+            }
+          ]
+        },
+        {
+          "name_en": "More transmit antennas and layers in the device",
+          "name_zh": "终端增加发射天线与层数",
+          "idea_en": "Go from two to three transmit chains, splitting layers between an FDD and a TDD band.",
+          "idea_zh": "从双发增加到三发，在 FDD 与 TDD 频段之间分配层数。",
+          "strength_en": "Raises uplink rate without mmWave: 600 to 670 Mbps announced.",
+          "strength_zh": "不依赖毫米波即可提高上行速率：已公布 600 至 670 Mbps。",
+          "limit_en": "Needs a third transmit chain in the device; MediaTek and Samsung gave no commercial date.",
+          "limit_zh": "终端需要第三条发射通道；联发科与三星未给出商用时间。",
+          "refs": [
+            {
+              "label": "MediaTek and Samsung, 2026",
+              "entry": "2026-08-17_mediatek-samsung-3tx-5layer-uplink-670mbps",
+              "url": "https://www.mediatek.com/press-room/mediatek-and-samsung-achieve-3tx-5-layer-uplink-breakthrough-setting-new-benchmark-for-5g-uplink-speed"
+            },
+            {
+              "label": "e& UAE, 2025",
+              "entry": null,
+              "url": "https://www.rcrwireless.com/20250625/5g/e-nokia-6cc"
+            }
+          ]
+        },
+        {
+          "name_en": "Give mmWave to the uplink",
+          "name_zh": "把毫米波用于上行",
+          "idea_en": "Pair a mid-band anchor with mmWave and shift the mmWave time split toward uplink.",
+          "idea_zh": "以中频段为锚点搭配毫米波，并把毫米波时隙更多分给上行。",
+          "strength_en": "2.2 Gbps announced in a stadium.",
+          "strength_zh": "在体育场内公布 2.2 Gbps。",
+          "limit_en": "Announced for one stadium only; resources given to the uplink are taken from the downlink.",
+          "limit_zh": "仅公布了一座体育场内的结果；分给上行的资源取自下行。",
+          "refs": [
+            {
+              "label": "T-Mobile US, Ericsson, Qualcomm, 2024",
+              "entry": null,
+              "url": "https://www.rcrwireless.com/20241107/featured/tmobile-record-5g-dc"
+            }
+          ]
+        },
+        {
+          "name_en": "Higher transmit power for fixed terminals",
+          "name_zh": "固定终端提高发射功率",
+          "idea_en": "Use the highest NR device power class (Power Class 1) in a home terminal.",
+          "idea_zh": "在家庭终端中使用 NR 最高功率等级（Power Class 1）。",
+          "strength_en": "Samsung and Qualcomm state up to 10 times cell-edge uplink rate and 1.4 times coverage against Power Class 1.5.",
+          "strength_zh": "三星与高通称小区边缘上行速率最高提升 10 倍，覆盖为 Power Class 1.5 的 1.4 倍。",
+          "limit_en": "Not for handsets; devices are expected in 2027.",
+          "limit_zh": "不适用于手机；设备预计 2027 年上市。",
+          "refs": [
+            {
+              "label": "Samsung and Qualcomm, 2026",
+              "entry": "2026-08-20_samsung-qualcomm-pc1-fwa-vran-validation",
+              "url": "https://news.samsung.com/global/samsung-and-qualcomm-achieve-industry-first-power-class-1-validation-for-5g-fixed-wireless-access-on-virtualized-ran"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-08",
+          "event_en": "Qualcomm announces 7.5 Gb/s downlink in sub-6 GHz with four carriers.",
+          "event_zh": "高通公布 sub-6 GHz 四载波下行 7.5 Gb/s。",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20230810/5g/qualcomm-claims-5g-sa-download-record"
+        },
+        {
+          "date": "2023-10",
+          "event_en": "A measurement study reports 1.4 Gbps in good cases on commercial mid-band networks.",
+          "event_zh": "一项测量研究报告商用中频段网络在较好情形下达到 1.4 Gbps。",
+          "entry": null,
+          "url": "https://ar5iv.labs.arxiv.org/html/2310.11000"
+        },
+        {
+          "date": "2024-11",
+          "event_en": "T-Mobile US announces 2.2 Gbps uplink with mmWave dual connectivity.",
+          "event_zh": "T-Mobile US 公布毫米波双连接上行 2.2 Gbps。",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20241107/featured/tmobile-record-5g-dc"
+        },
+        {
+          "date": "2025-03",
+          "event_en": "Six-carrier aggregation is shown on a commercial phone model on a production network.",
+          "event_zh": "六载波聚合在生产网络的商用机型上演示。",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20250318/carriers/t-mobile-us-6-ca-in-the-field"
+        },
+        {
+          "date": "2025-06",
+          "event_en": "e& UAE reports 600 Mbps uplink with three transmit antennas on a commercial gateway.",
+          "event_zh": "e& UAE 报告商用 CPE 以三发射天线达到上行 600 Mbps。",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20250625/5g/e-nokia-6cc"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "Telstra reports 682 Mbps uplink with 150 MHz of mid-band.",
+          "event_zh": "Telstra 报告以 150 MHz 中频段达到上行 682 Mbps。",
+          "entry": null,
+          "url": "https://rcrwireless.com/20260225/5g/telstra-5g-a-ericsson"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "MediaTek and Samsung report 670 Mbps with three transmit antennas and five layers.",
+          "event_zh": "联发科与三星报告三发射天线、五层上行 670 Mbps。",
+          "entry": "2026-08-17_mediatek-samsung-3tx-5layer-uplink-670mbps",
+          "url": "https://www.mediatek.com/press-room/mediatek-and-samsung-achieve-3tx-5-layer-uplink-breakthrough-setting-new-benchmark-for-5g-uplink-speed"
+        }
+      ],
+      "shipping_en": "Four- to six-carrier downlink has been shown on commercial or near-commercial devices, including the Galaxy S25 with test software. The e& uplink trial used a commercial gateway with three transmit antennas. Power Class 1 home terminals are expected in 2027.",
+      "shipping_zh": "四至六载波下行已在商用或接近商用的设备上演示，包括装有测试软件的 Galaxy S25。e& 的上行试验使用三发射天线的商用 CPE。Power Class 1 家庭终端预计 2027 年上市。",
+      "shipping_refs": [
+        {
+          "label": "T-Mobile US, Nokia, Qualcomm, 2025",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20250318/carriers/t-mobile-us-6-ca-in-the-field"
+        },
+        {
+          "label": "e& UAE, 2025",
+          "entry": null,
+          "url": "https://www.rcrwireless.com/20250625/5g/e-nokia-6cc"
+        },
+        {
+          "label": "Samsung and Qualcomm, 2026",
+          "entry": "2026-08-20_samsung-qualcomm-pc1-fwa-vran-validation",
+          "url": "https://news.samsung.com/global/samsung-and-qualcomm-achieve-industry-first-power-class-1-validation-for-5g-fixed-wireless-access-on-virtualized-ran"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source gives these peak rates with other users in the cell or away from the site.",
+          "zh": "没有来源给出小区内有其他用户或远离站点时的峰值速率。"
+        },
+        {
+          "en": "None of the 2024-2026 peak figures was repeated by an independent party in the sources read.",
+          "zh": "所读来源中，2024 至 2026 年的峰值数据均未经独立方复现。"
+        },
+        {
+          "en": "Device power draw and heat at three transmit antennas or six carriers are not reported.",
+          "zh": "未报告三发射天线或六载波时终端的功耗与发热。"
+        },
+        {
+          "en": "The mid-band field study predates six-carrier devices; no independent measurement of them was found.",
+          "zh": "中频段实测早于六载波终端，未找到针对后者的独立测量。"
+        }
+      ]
+    },
+    {
+      "id": "mmwave-beam-management",
+      "question_en": "How well can a mmWave link find and keep the right beam without constant sweeping?",
+      "question_zh": "毫米波链路如何在不频繁扫描的情况下找到并保持正确波束？",
+      "summary_en": "Three systems report throughput gains of about 1.3 to 2.5 times over their own baselines on 28 GHz testbeds, using waveform tracking, radar or a predicted radio map. Radar or echo sensing replaces most of the sweep when the user is in line of sight. In one simulation, when the direct path is blocked, the echo is seldom detected and accuracy falls back to that of signal-strength history. The simulated results below use different channels and beam counts, so they do not compare directly with the testbed ones.",
+      "summary_zh": "三套系统在 28 GHz 测试床上分别利用波形跟踪、雷达或预测的无线地图，报告吞吐为各自基线的约 1.3 至 2.5 倍。用户处于视距时，雷达或回波感知可替代大部分扫描。一项仿真显示，直射路径被遮挡时回波很少被检测到，准确率退回到仅用信号强度历史的水平。下列仿真结果的信道与波束数量各不相同，不能与测试床结果直接比较。",
+      "metrics": [
+        {
+          "id": "tput_gain_x",
+          "label_en": "Throughput relative to the authors' baseline",
+          "label_zh": "相对作者基线的吞吐倍数",
+          "unit": "x",
+          "better": "higher"
+        },
+        {
+          "id": "top1_pct",
+          "label_en": "Top-1 beam prediction accuracy",
+          "label_zh": "Top-1 波束预测准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "top5_pct",
+          "label_en": "Top-5 beam prediction accuracy",
+          "label_zh": "Top-5 波束预测准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "acq_ms",
+          "label_en": "Beam acquisition time",
+          "label_zh": "波束捕获时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "recovery_loss_db",
+          "label_en": "Power loss after beam recovery",
+          "label_zh": "波束恢复后的功率损失",
+          "unit": "dB",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "tput_gain_x",
+          "value": 2.5,
+          "value_text": "2.5x median throughput",
+          "conditions_en": "28 GHz testbed with a radar at the base station, indoor and outdoor, blockages included; baseline without radar-radio collaboration",
+          "conditions_zh": "28 GHz 测试床，基站侧配雷达，室内外，含遮挡；基线为雷达与无线不协作",
+          "evidence": "testbed",
+          "who": "CommRad (Jain et al., UC San Diego)",
+          "date": "2024-07-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.08817"
+        },
+        {
+          "metric": "tput_gain_x",
+          "value": 2,
+          "value_text": "2x median throughput",
+          "conditions_en": "28 GHz commercial arrays; beams for each scheduling window chosen in the preceding one from a predicted radio field; baseline is reactive beam management; distances not given in the abstract",
+          "conditions_zh": "28 GHz 商用阵列；用预测的无线场在前一调度窗口选定波束；基线为反应式波束管理；摘要未给出距离",
+          "evidence": "testbed",
+          "who": "RadioSight (Zhang et al.)",
+          "date": "2026-08-30",
+          "entry": "2026-09-02_arxiv-radiosight-predictive-mmwave-xr-beamforming",
+          "url": "https://arxiv.org/abs/2608.29504"
+        },
+        {
+          "metric": "tput_gain_x",
+          "value": 1.6,
+          "value_text": "1.6x outdoors, over 1.3x indoors (abstract: almost twice the average throughput)",
+          "conditions_en": "28 GHz, 64-antenna array, NR-compliant waveform, links up to 30 m; baseline relies on frequent beam acquisition",
+          "conditions_zh": "28 GHz，64 天线阵列，符合 NR 的波形，链路最长 30 m；基线依赖频繁的波束捕获",
+          "evidence": "testbed",
+          "who": "mMobile (Jain et al., UC San Diego)",
+          "date": "2020-09-25",
+          "entry": null,
+          "url": "https://wcsng.ucsd.edu/files/mmobile.pdf"
+        },
+        {
+          "metric": "tput_gain_x",
+          "value": 1.33,
+          "value_text": "about 1.05 to 1.40 Gbps effective (ratio derived)",
+          "conditions_en": "60 GHz, NR data waveform used for sensing, 1 m link, five beams, 25 fixed positions; the gain rests on an assumed 25% sweep overhead in the baseline",
+          "conditions_zh": "60 GHz，用 NR 数据波形感知，1 m 链路，五个波束，25 个固定位置；增益基于基线 25% 扫描开销的假设",
+          "evidence": "testbed",
+          "who": "Payload-based sensing (Li et al., KU Leuven)",
+          "date": "2026-11-26",
+          "entry": "2026-12-01_arxiv-payload-based-sensing-beam-management-60ghz-testbed-nr-waveform",
+          "url": "https://arxiv.org/abs/2611.35817"
+        },
+        {
+          "metric": "top5_pct",
+          "value": 93.5,
+          "value_text": "93.5% top-5, 79.7% top-3",
+          "conditions_en": "Radar range-angle images and a neural network on the DeepSense 6G road-side dataset of real measurements (6,319 samples); abstract states about 90% top-5 with 93% less beam-training overhead",
+          "conditions_zh": "用雷达距离-角度图与神经网络，DeepSense 6G 路侧实测数据集（6,319 个样本）；摘要称 Top-5 约 90%，波束训练开销减少 93%",
+          "evidence": "testbed",
+          "who": "Demirhan and Alkhateeb",
+          "date": "2021-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.09676"
+        },
+        {
+          "metric": "top5_pct",
+          "value": 63,
+          "value_text": "63% top-5",
+          "conditions_en": "Radar look-up baseline without learning, same dataset",
+          "conditions_zh": "不使用学习的雷达查表基线，同一数据集",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Look-up baseline, measured by Demirhan and Alkhateeb",
+          "date": "2021-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.09676"
+        },
+        {
+          "metric": "top1_pct",
+          "value": 87.4,
+          "value_text": "87.4%, 0.31 dB mean power loss",
+          "conditions_en": "Echo of the synchronization beams plus Kalman filter, 640 ms ahead; 30 GHz, 10 beams, 30 to 120 km/h, line of sight only; ideal self-interference suppression assumed",
+          "conditions_zh": "同步波束回波加卡尔曼滤波，提前 640 ms 预测；30 GHz，10 个波束，30 至 120 km/h，仅视距；假设理想自干扰抑制",
+          "evidence": "simulated",
+          "who": "SSB-echo sensing (Kose)",
+          "date": "2026-12-04",
+          "entry": "2026-12-08_arxiv-ssb-echo-sensing-temporal-beam-prediction-6g-isac-rel19-channel",
+          "url": "https://arxiv.org/abs/2612.07581"
+        },
+        {
+          "metric": "top1_pct",
+          "value": 67.8,
+          "value_text": "67.8%, 2.50 dB mean power loss",
+          "conditions_en": "Echo fused with signal-strength history, 640 ms ahead; mixed set with 42.5% blocked line of sight",
+          "conditions_zh": "回波与信号强度历史融合，提前 640 ms；42.5% 为非视距的混合数据集",
+          "evidence": "simulated",
+          "who": "SSB-echo sensing (Kose)",
+          "date": "2026-12-04",
+          "entry": "2026-12-08_arxiv-ssb-echo-sensing-temporal-beam-prediction-6g-isac-rel19-channel",
+          "url": "https://arxiv.org/abs/2612.07581"
+        },
+        {
+          "metric": "top1_pct",
+          "value": 54.6,
+          "value_text": "54.6%, 3.35 dB mean power loss",
+          "conditions_en": "Keep the last best beam, 640 ms ahead, line-of-sight set",
+          "conditions_zh": "保持上一最佳波束，提前 640 ms，视距数据集",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "No-prediction baseline, computed by Kose",
+          "date": "2026-12-04",
+          "entry": "2026-12-08_arxiv-ssb-echo-sensing-temporal-beam-prediction-6g-isac-rel19-channel",
+          "url": "https://arxiv.org/abs/2612.07581"
+        },
+        {
+          "metric": "acq_ms",
+          "value": 0.0089,
+          "value_text": "8.9 microseconds",
+          "conditions_en": "One pilot symbol sweeps all beams; fully digital array, 120 kHz subcarrier spacing, link budget not limiting",
+          "conditions_zh": "一个导频符号扫完全部波束；全数字阵列，120 kHz 子载波间隔，链路预算不受限",
+          "evidence": "simulated",
+          "who": "Angle-coded temporal focusing",
+          "date": "2026-12-16",
+          "entry": "2026-12-21_arxiv-angle-coded-temporal-focusing-zadoff-chu-zak-transform-nr-beam-acquisition",
+          "url": "https://arxiv.org/abs/2612.26454"
+        },
+        {
+          "metric": "acq_ms",
+          "value": 0.96,
+          "value_text": "0.96 ms",
+          "conditions_en": "Standard synchronization-block sweep in the same assumed configuration",
+          "conditions_zh": "同一假设配置下的标准同步块扫描",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "SSB sweep, computed by the same authors",
+          "date": "2026-12-16",
+          "entry": "2026-12-21_arxiv-angle-coded-temporal-focusing-zadoff-chu-zak-transform-nr-beam-acquisition",
+          "url": "https://arxiv.org/abs/2612.26454"
+        },
+        {
+          "metric": "recovery_loss_db",
+          "value": 1.6,
+          "value_text": "below 1.6 dB on average",
+          "conditions_en": "26 GHz network in a working factory, measured from mobile robots; loss when switching to an alternative beam",
+          "conditions_zh": "在运营工厂内的 26 GHz 网络，由移动机器人测量；切换到备选波束时的损失",
+          "evidence": "testbed",
+          "who": "FR2 industrial characterization",
+          "date": "2023-08-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2308.08946"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Track on the NR waveform",
+          "name_zh": "利用 NR 波形跟踪",
+          "idea_en": "Use reference signals between sweeps to estimate how far the user has drifted off the beam.",
+          "idea_zh": "在两次扫描之间用参考信号估计用户偏离波束的程度。",
+          "strength_en": "No added sensor; tested over the air at 28 GHz.",
+          "strength_zh": "无需额外传感器；已在 28 GHz 空口测试。",
+          "limit_en": "Shown with one user on links up to 30 m.",
+          "limit_zh": "只在单用户、最长 30 m 的链路上验证。",
+          "refs": [
+            {
+              "label": "mMobile, 2020",
+              "entry": null,
+              "url": "https://wcsng.ucsd.edu/files/mmobile.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Sense the user with radar or with NR echoes",
+          "name_zh": "用雷达或 NR 回波感知用户",
+          "idea_en": "Locate the user from reflections and point the beam there.",
+          "idea_zh": "由反射信号定位用户并指向波束。",
+          "strength_en": "Little or no sweeping in line of sight; CommRad combines radar with radio context to hold links under blockage.",
+          "strength_zh": "视距下几乎无需扫描；CommRad 结合雷达与无线上下文，在遮挡下维持链路。",
+          "limit_en": "In simulation the echo was detected in only 13.4% of blocked bursts; full-duplex reception is assumed.",
+          "limit_zh": "仿真中非视距下只有 13.4% 的突发检测到回波；且假设可同时收发。",
+          "refs": [
+            {
+              "label": "CommRad, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2407.08817"
+            },
+            {
+              "label": "Demirhan and Alkhateeb, 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2111.09676"
+            },
+            {
+              "label": "SSB-echo sensing, 2026",
+              "entry": "2026-12-08_arxiv-ssb-echo-sensing-temporal-beam-prediction-6g-isac-rel19-channel",
+              "url": "https://arxiv.org/abs/2612.07581"
+            },
+            {
+              "label": "Payload-based sensing, 2026",
+              "entry": "2026-12-01_arxiv-payload-based-sensing-beam-management-60ghz-testbed-nr-waveform",
+              "url": "https://arxiv.org/abs/2611.35817"
+            }
+          ]
+        },
+        {
+          "name_en": "Predict from a radio map",
+          "name_zh": "用无线地图预测",
+          "idea_en": "Model the scene and compute the next beam before the user or an obstacle moves.",
+          "idea_zh": "对场景建模，在用户或障碍物移动前算出下一波束。",
+          "strength_en": "Acts before the link fails; RadioSight reports about half the beam-search error.",
+          "strength_zh": "在链路中断前动作；RadioSight 报告波束搜索误差约减半。",
+          "limit_en": "Needs an up-to-date scene model and computing at the edge.",
+          "limit_zh": "需要实时更新的场景模型与边缘算力。",
+          "refs": [
+            {
+              "label": "RadioSight, 2026",
+              "entry": "2026-09-02_arxiv-radiosight-predictive-mmwave-xr-beamforming",
+              "url": "https://arxiv.org/abs/2608.29504"
+            }
+          ]
+        },
+        {
+          "name_en": "Learn a few probing beams for the site",
+          "name_zh": "为站点学习少量探测波束",
+          "idea_en": "Train a small set of wide probing beams and a classifier from ordinary beam-power reports.",
+          "idea_zh": "利用普通的波束功率上报训练少量探测波束和分类器。",
+          "strength_en": "Close to an exhaustive 64-beam search with 8 probes plus the top 3 candidates in one ray-traced scene.",
+          "strength_zh": "在一个射线追踪场景中，用 8 个探测波束加前 3 个候选即接近 64 波束穷举搜索。",
+          "limit_en": "Simulated only; must be retrained for each site.",
+          "limit_zh": "仅有仿真；每个站点需重新训练。",
+          "refs": [
+            {
+              "label": "Site-specific probing beams, 2026",
+              "entry": "2026-12-18_arxiv-site-specific-beam-alignment-without-explicit-csi-learned-probing-beams",
+              "url": "https://arxiv.org/abs/2612.23551"
+            }
+          ]
+        },
+        {
+          "name_en": "Sweep all beams inside one symbol",
+          "name_zh": "在一个符号内扫完全部波束",
+          "idea_en": "Shift the same sequence across antennas so each sample points in a different direction.",
+          "idea_zh": "各天线发送同一序列的不同移位，使每个采样指向不同方向。",
+          "strength_en": "Acquisition time no longer grows with the sweep, in simulation.",
+          "strength_zh": "仿真中捕获时间不再随扫描增长。",
+          "limit_en": "Needs a digital array and gains nothing when the signal is too weak.",
+          "limit_zh": "需要数字阵列；信号过弱时没有收益。",
+          "refs": [
+            {
+              "label": "Angle-coded temporal focusing, 2026",
+              "entry": "2026-12-21_arxiv-angle-coded-temporal-focusing-zadoff-chu-zak-transform-nr-beam-acquisition",
+              "url": "https://arxiv.org/abs/2612.26454"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-09",
+          "event_en": "mMobile builds an NR-compliant 28 GHz testbed and releases an outdoor mobility dataset.",
+          "event_zh": "mMobile 搭建符合 NR 的 28 GHz 测试床并发布室外移动数据集。",
+          "entry": null,
+          "url": "https://wcsng.ucsd.edu/files/mmobile.pdf"
+        },
+        {
+          "date": "2021-11",
+          "event_en": "Radar-aided beam prediction is evaluated on a real road-side dataset.",
+          "event_zh": "雷达辅助波束预测在真实路侧数据集上得到评估。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2111.09676"
+        },
+        {
+          "date": "2023-08",
+          "event_en": "Beam recovery and sweeping are measured in a working factory at 26 GHz.",
+          "event_zh": "在运营工厂内实测 26 GHz 的波束恢复与扫描。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2308.08946"
+        },
+        {
+          "date": "2024-07",
+          "event_en": "CommRad combines a radar with the radio to hold beams under blockage.",
+          "event_zh": "CommRad 将雷达与无线结合，在遮挡下保持波束。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2407.08817"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "RadioSight chooses beams one scheduling window ahead on commercial arrays.",
+          "event_zh": "RadioSight 在商用阵列上提前一个调度窗口选定波束。",
+          "entry": "2026-09-02_arxiv-radiosight-predictive-mmwave-xr-beamforming",
+          "url": "https://arxiv.org/abs/2608.29504"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "The NR payload itself is used for sensing on a 60 GHz testbed.",
+          "event_zh": "在 60 GHz 测试床上直接用 NR 载荷进行感知。",
+          "entry": "2026-12-01_arxiv-payload-based-sensing-beam-management-60ghz-testbed-nr-waveform",
+          "url": "https://arxiv.org/abs/2611.35817"
+        }
+      ],
+      "shipping_en": "The NR mmWave networks in the sources read use the standard sweep of synchronization beams with refinement on reference signals. No shipping product that replaces the sweep with radar or a radio map was found.",
+      "shipping_zh": "所读来源中的 NR 毫米波网络采用标准的同步波束扫描，并用参考信号细化。未找到以雷达或无线地图取代扫描的上市产品。",
+      "shipping_refs": [
+        {
+          "label": "FR2 industrial characterization, 2023",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2308.08946"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No test with several moving users sharing one sensing-assisted base station on NR hardware reports accuracy per user.",
+          "zh": "没有在 NR 硬件上由多名移动用户共享同一感知辅助基站并按用户给出准确率的测试。"
+        },
+        {
+          "en": "Time to recover after a beam failure on a commercial network was not found in the sources read.",
+          "zh": "所读来源中未找到商用网络波束失败后的恢复时间。"
+        },
+        {
+          "en": "Echo-based prediction assumes ideal self-interference suppression; no NR base station measurement confirms it.",
+          "zh": "基于回波的预测假设理想自干扰抑制，尚无 NR 基站实测证实。"
+        },
+        {
+          "en": "Learned probing beams have no over-the-air result.",
+          "zh": "学习式探测波束没有空口结果。"
+        }
+      ]
+    },
+    {
+      "id": "nr-positioning-accuracy",
+      "question_en": "How accurately can a 5G NR network locate a device in practice?",
+      "question_zh": "5G NR 网络在实际环境中能以多高精度定位终端？",
+      "summary_en": "In good geometry, time-difference methods on open-source networks reach about 2 m for 90% of fixes, both outdoors and in a factory. In halls full of metal the same class of method degrades to 6 to 7 m on average, while models trained on labelled channel data reach about 0.5 m in the same halls. That accuracy holds where the model was trained: in one lab, moving to unseen areas raised the mean error from 0.12 to 1.78 m. Ericsson states sub-metre accuracy at 90% in lightly cluttered rooms.",
+      "summary_zh": "几何条件良好时，开源网络上的到达时间差方法在 90% 情况下误差约 2 m，室外和工厂均如此。在金属密集的厂房内，同类方法平均误差升至 6 至 7 m，而用带标注信道数据训练的模型在同一厂房内约为 0.5 m。这一精度只在训练过的区域成立：某实验室中，换到未见过的区域后平均误差从 0.12 m 升到 1.78 m。爱立信称在杂物较少的室内 90% 情况下可达亚米级。",
+      "metrics": [
+        {
+          "id": "mae_m",
+          "label_en": "Mean absolute error",
+          "label_zh": "平均绝对误差",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "p90_m",
+          "label_en": "90th-percentile error",
+          "label_zh": "90 分位误差",
+          "unit": "m",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "p90_m",
+          "value": 1.96,
+          "value_text": "1.96 m (mean 1.20 m)",
+          "conditions_en": "Outdoor GEO-5G testbed, uplink time difference of arrival (UL-TDoA), 2 radio units with 8 non-collinear antennas; 6.67 m with 4 collinear antennas",
+          "conditions_zh": "室外 GEO-5G 测试床，上行到达时间差（UL-TDoA），2 个射频单元、8 根不共线天线；4 根共线天线时为 6.67 m",
+          "evidence": "testbed",
+          "who": "OAI positioning testbeds (Ahadi et al., EURECOM and Firecell)",
+          "date": "2025-08-27",
+          "entry": null,
+          "url": "https://arxiv.org/html/2508.19736v1"
+        },
+        {
+          "metric": "p90_m",
+          "value": 2.36,
+          "value_text": "2.36 m (mean 1.32 m)",
+          "conditions_en": "Same outdoor testbed, UE carried by a walking person, satellite RTK as reference",
+          "conditions_zh": "同一室外测试床，行人手持终端，以卫星 RTK 为参考",
+          "evidence": "testbed",
+          "who": "OAI positioning testbeds (Ahadi et al., EURECOM and Firecell)",
+          "date": "2025-08-27",
+          "entry": null,
+          "url": "https://arxiv.org/html/2508.19736v1"
+        },
+        {
+          "metric": "p90_m",
+          "value": 1.99,
+          "value_text": "1.99 m (mean 1.22 m); 8.74 m without filtering",
+          "conditions_en": "Stellantis indoor factory site, UL-TDoA with outlier filtering",
+          "conditions_zh": "Stellantis 室内工厂，UL-TDoA 加离群值过滤",
+          "evidence": "testbed",
+          "who": "OAI positioning testbeds (Ahadi et al., EURECOM and Firecell)",
+          "date": "2025-08-27",
+          "entry": null,
+          "url": "https://arxiv.org/html/2508.19736v1"
+        },
+        {
+          "metric": "p90_m",
+          "value": 0.74,
+          "value_text": "0.74 m (mean 0.54 m)",
+          "conditions_en": "Airbus factory hall, 16 antennas, model trained on labelled channel responses (fingerprinting)",
+          "conditions_zh": "空客厂房，16 根天线，用带标注信道响应训练的模型（指纹法）",
+          "evidence": "testbed",
+          "who": "OAI positioning testbeds (Ahadi et al., EURECOM and Firecell)",
+          "date": "2025-08-27",
+          "entry": null,
+          "url": "https://arxiv.org/html/2508.19736v1"
+        },
+        {
+          "metric": "p90_m",
+          "value": 8.94,
+          "value_text": "8.94 m (mean 5.78 m)",
+          "conditions_en": "Same Airbus hall and antennas, UL-TDoA",
+          "conditions_zh": "同一空客厂房与天线，UL-TDoA",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "UL-TDoA reference, measured by the same authors",
+          "date": "2025-08-27",
+          "entry": null,
+          "url": "https://arxiv.org/html/2508.19736v1"
+        },
+        {
+          "metric": "p90_m",
+          "value": 1,
+          "value_text": "sub-metre at 90% (upper bound listed)",
+          "conditions_en": "Vendor's own indoor tests in lightly cluttered rooms; the paper expects below 3 m at 90% in cluttered ones",
+          "conditions_zh": "厂商自测，杂物较少的室内；该文预计杂物较多时 90% 误差低于 3 m",
+          "evidence": "vendor-claim",
+          "who": "Ericsson white paper",
+          "date": "2026-01-29",
+          "entry": null,
+          "url": "https://www.ericsson.com/en/reports-and-papers/white-papers/5g-positioning"
+        },
+        {
+          "metric": "mae_m",
+          "value": 0.52,
+          "value_text": "0.52 m",
+          "conditions_en": "Railway maintenance hall, 811 square metres, 8 radio units, 3.95 GHz, 100 MHz; robot-mounted modem; supervised fingerprinting",
+          "conditions_zh": "铁路检修厂房，811 平方米，8 个射频单元，3.95 GHz、100 MHz；机器人搭载模组；有监督指纹法",
+          "evidence": "testbed",
+          "who": "RAIL-5G (Pirkl et al.)",
+          "date": "2026-10-18",
+          "entry": "2026-10-21_arxiv-rail-5g-nr-cir-indoor-localization-benchmark",
+          "url": "https://arxiv.org/abs/2610.25201"
+        },
+        {
+          "metric": "mae_m",
+          "value": 2.46,
+          "value_text": "2.46 m (conclusion gives 2.44 m)",
+          "conditions_en": "Same hall, no position labels (channel charting)",
+          "conditions_zh": "同一厂房，不使用位置标注（信道制图）",
+          "evidence": "testbed",
+          "who": "RAIL-5G (Pirkl et al.)",
+          "date": "2026-10-18",
+          "entry": "2026-10-21_arxiv-rail-5g-nr-cir-indoor-localization-benchmark",
+          "url": "https://arxiv.org/abs/2610.25201"
+        },
+        {
+          "metric": "mae_m",
+          "value": 7.02,
+          "value_text": "7.02 m",
+          "conditions_en": "Same hall, geometric time difference of arrival",
+          "conditions_zh": "同一厂房，几何到达时间差",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "TDoA baseline, measured by the RAIL-5G authors",
+          "date": "2026-10-18",
+          "entry": "2026-10-21_arxiv-rail-5g-nr-cir-indoor-localization-benchmark",
+          "url": "https://arxiv.org/abs/2610.25201"
+        },
+        {
+          "metric": "mae_m",
+          "value": 0.12,
+          "value_text": "0.12 m, 85% of fixes within 0.5 m",
+          "conditions_en": "6 x 6 m lab, uplink sounding signals, random forest; training and test points mixed over the same area",
+          "conditions_zh": "6 x 6 m 实验室，上行探测信号，随机森林；训练与测试点混在同一区域",
+          "evidence": "testbed",
+          "who": "SRS positioning xApp (NTUST and EURECOM)",
+          "date": "2026-07-20",
+          "entry": "2026-07-24_arxiv-srs-xapp-indoor-localization-oai",
+          "url": "https://arxiv.org/abs/2607.18549"
+        },
+        {
+          "metric": "mae_m",
+          "value": 1.78,
+          "value_text": "1.78 m",
+          "conditions_en": "Same lab and model, test area kept separate from the training area",
+          "conditions_zh": "同一实验室与模型，测试区域与训练区域分开",
+          "evidence": "testbed",
+          "who": "SRS positioning xApp (NTUST and EURECOM)",
+          "date": "2026-07-20",
+          "entry": "2026-07-24_arxiv-srs-xapp-indoor-localization-oai",
+          "url": "https://arxiv.org/abs/2607.18549"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Uplink time difference of arrival",
+          "name_zh": "上行到达时间差",
+          "idea_en": "Several synchronized antennas time the device's sounding signal; the network solves for position.",
+          "idea_zh": "多个同步天线对终端探测信号计时，由网络解算位置。",
+          "strength_en": "No training data and no change in the device; standard procedures.",
+          "strength_zh": "无需训练数据，也不改终端；使用标准流程。",
+          "limit_en": "Sensitive to antenna layout, clock offsets and reflections; standard timing is reported in steps of about 1 ns, or 0.3 m.",
+          "limit_zh": "对天线布局、时钟偏差和反射敏感；标准时间上报粒度约 1 ns，即 0.3 m。",
+          "refs": [
+            {
+              "label": "OAI positioning testbeds, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/html/2508.19736v1"
+            },
+            {
+              "label": "UL-TDoA digital twin, 2026",
+              "entry": "2026-10-23_arxiv-ray-traced-digital-twin-5g-nr-ul-tdoa-openairinterface",
+              "url": "https://arxiv.org/abs/2610.13138"
+            }
+          ]
+        },
+        {
+          "name_en": "Fingerprinting on channel responses",
+          "name_zh": "信道响应指纹",
+          "idea_en": "Learn the map from measured channel to position with labelled samples.",
+          "idea_zh": "用带标注样本学习信道到位置的映射。",
+          "strength_en": "Works where reflections defeat timing methods.",
+          "strength_zh": "在反射使计时方法失效的场所仍可用。",
+          "limit_en": "Needs a survey with a reference system, and degrades in unseen areas or as the site changes.",
+          "limit_zh": "需要用参考系统做现场标定，在未见区域或环境变化后会退化。",
+          "refs": [
+            {
+              "label": "RAIL-5G, 2026",
+              "entry": "2026-10-21_arxiv-rail-5g-nr-cir-indoor-localization-benchmark",
+              "url": "https://arxiv.org/abs/2610.25201"
+            },
+            {
+              "label": "SRS positioning xApp, 2026",
+              "entry": "2026-07-24_arxiv-srs-xapp-indoor-localization-oai",
+              "url": "https://arxiv.org/abs/2607.18549"
+            },
+            {
+              "label": "OAI positioning testbeds, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/html/2508.19736v1"
+            }
+          ]
+        },
+        {
+          "name_en": "Learn without labels, or with few",
+          "name_zh": "无标注或少标注学习",
+          "idea_en": "Order channel samples by similarity, or pretrain on unlabelled data and fine-tune.",
+          "idea_zh": "按相似度排列信道样本，或先用无标注数据预训练再微调。",
+          "strength_en": "RAIL-5G reports up to ten times less labelling effort with pretraining.",
+          "strength_zh": "RAIL-5G 报告预训练可把标注工作量最多减少到十分之一。",
+          "limit_en": "A gap to supervised training remains.",
+          "limit_zh": "与有监督训练仍有差距。",
+          "refs": [
+            {
+              "label": "RAIL-5G, 2026",
+              "entry": "2026-10-21_arxiv-rail-5g-nr-cir-indoor-localization-benchmark",
+              "url": "https://arxiv.org/abs/2610.25201"
+            }
+          ]
+        },
+        {
+          "name_en": "Angle of arrival at one radio unit",
+          "name_zh": "单射频单元到达角",
+          "idea_en": "Estimate direction from the phase across receive antennas.",
+          "idea_zh": "由接收天线间相位估计方向。",
+          "strength_en": "No synchronization between sites; wider sparse layouts halve the median angle error in simulation.",
+          "strength_zh": "无需站间同步；仿真中更宽的稀疏布局使角度误差中位数减半。",
+          "limit_en": "Needs phase calibration: on a commercial radio unit the mean error within 30 degrees of boresight was 39 degrees before and 11 degrees after.",
+          "limit_zh": "需要相位校准：在商用射频单元上，正负 30 度范围内的平均误差校准前为 39 度，校准后为 11 度。",
+          "refs": [
+            {
+              "label": "Four-element sparse arrays, 2026",
+              "entry": "2026-12-17_arxiv-four-element-sparse-arrays-indoor-5g-nr-aoa-estimation",
+              "url": "https://arxiv.org/abs/2612.24547"
+            },
+            {
+              "label": "AoA/ToF from SRS on an O-RU, 2026",
+              "entry": "2026-12-24_arxiv-aoa-tof-5g-srs-cots-smartphone-o-ru-testbed",
+              "url": "https://arxiv.org/abs/2612.36860"
+            }
+          ]
+        },
+        {
+          "name_en": "Single-cell beam timing",
+          "name_zh": "单小区波束定时",
+          "idea_en": "Use timing differences between the beams of one commercial cell as a signature.",
+          "idea_zh": "用单个商用小区各波束间的定时差作为特征。",
+          "strength_en": "Works from one cell; 95.63% correct over six days.",
+          "strength_zh": "只需一个小区；六天内正确率 95.63%。",
+          "limit_en": "Recognizes four known spots, not coordinates; needs regular retraining.",
+          "limit_zh": "只能识别四个已知位置而非坐标；需定期重新训练。",
+          "refs": [
+            {
+              "label": "SC-DeepLoc, 2026",
+              "entry": "2026-12-23_arxiv-sc-deeploc-single-cell-5g-ssb-beam-timing-localization",
+              "url": "https://arxiv.org/abs/2612.36157"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-08",
+          "event_en": "Three open-source testbeds report 1-2 m at 90% under favourable conditions and release data.",
+          "event_zh": "三个开源测试床报告有利条件下 90% 误差为 1-2 m，并公开数据。",
+          "entry": null,
+          "url": "https://arxiv.org/html/2508.19736v1"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "Ericsson announces location services with stated sub-metre indoor accuracy, available from the first quarter of 2026.",
+          "event_zh": "爱立信发布定位服务，称室内可达亚米级，2026 年第一季度起商用。",
+          "entry": null,
+          "url": "https://www.ericsson.com/en/press-releases/2026/1/5g-advanced-location-services"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "A positioning application on an O-RAN controller locates devices from uplink sounding signals in real time.",
+          "event_zh": "O-RAN 控制器上的定位应用利用上行探测信号实时定位。",
+          "entry": "2026-07-24_arxiv-srs-xapp-indoor-localization-oai",
+          "url": "https://arxiv.org/abs/2607.18549"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "RAIL-5G publishes 415,354 labelled points from a metal-filled hall.",
+          "event_zh": "RAIL-5G 发布金属密集厂房内 415,354 个带标注数据点。",
+          "entry": "2026-10-21_arxiv-rail-5g-nr-cir-indoor-localization-benchmark",
+          "url": "https://arxiv.org/abs/2610.25201"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A ray-traced twin of the EURECOM site runs the OAI positioning chain unchanged.",
+          "event_zh": "EURECOM 站点的射线追踪孪生运行未经改动的 OAI 定位链路。",
+          "entry": "2026-10-23_arxiv-ray-traced-digital-twin-5g-nr-ul-tdoa-openairinterface",
+          "url": "https://arxiv.org/abs/2610.13138"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "SC-DeepLoc recognizes known spots from one commercial cell.",
+          "event_zh": "SC-DeepLoc 仅凭一个商用小区识别已知位置。",
+          "entry": "2026-12-23_arxiv-sc-deeploc-single-cell-5g-ssb-beam-timing-localization",
+          "url": "https://arxiv.org/abs/2612.36157"
+        }
+      ],
+      "shipping_en": "Ericsson announced 5G Advanced location services for the first quarter of 2026, stating sub-1 m indoors and below 10 cm outdoors, the latter with satellite RTK corrections. OAI includes an uplink time-difference pipeline with a location server.",
+      "shipping_zh": "爱立信宣布 2026 年第一季度推出 5G Advanced 定位服务，称室内优于 1 m、室外优于 10 cm，后者依靠卫星 RTK 修正。OAI 提供带定位服务器的上行时间差定位流程。",
+      "shipping_refs": [
+        {
+          "label": "Ericsson, 2026",
+          "entry": null,
+          "url": "https://www.ericsson.com/en/press-releases/2026/1/5g-advanced-location-services"
+        },
+        {
+          "label": "OAI positioning testbeds, 2025",
+          "entry": null,
+          "url": "https://arxiv.org/html/2508.19736v1"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured result for carrier-phase positioning on NR equipment was found; the papers located are simulations.",
+          "zh": "未找到 NR 设备上载波相位定位的实测结果，检索到的论文均为仿真。"
+        },
+        {
+          "en": "Fingerprinting accuracy months after training, with the hall rearranged, is not reported in the factory studies.",
+          "zh": "工厂研究没有报告训练数月后或厂房布局变动后的指纹定位精度。"
+        },
+        {
+          "en": "Ericsson's indoor figure has no published test set-up or independent check.",
+          "zh": "爱立信的室内数据没有公开测试配置，也未经独立验证。"
+        },
+        {
+          "en": "No factory test reports accuracy while the network also carries heavy data traffic.",
+          "zh": "没有工厂测试报告网络同时承载大量数据业务时的精度。"
+        }
+      ]
+    },
+    {
+      "id": "v2x-sidelink-reliability",
+      "question_en": "How reliable is direct vehicle-to-vehicle communication over the cellular sidelink, and what happens when it gets crowded?",
+      "question_zh": "经蜂窝侧行链路的车车直连有多可靠，车辆拥挤时会怎样？",
+      "summary_en": "Measured range data come from the older LTE sidelink: the 5G Automotive Association (5GAA) reports 1,175 m at 90% reliability on a test track, at reduced power. For NR, the density results read here are simulations, and they show delivery dropping steeply as cars are added, to 18.8% at full penetration in one urban study and about 50% at 75 vehicles in another. Commercial LTE radios show the same problem with sensor sharing, with packet loss above 90% for three published systems. Several 2026 papers respond by choosing what to send rather than changing the radio.",
+      "summary_zh": "实测通信距离数据来自较早的 LTE 侧行链路：5G 汽车联盟（5GAA）报告在试车场降低功率时，90% 可靠性下为 1,175 m。NR 方面，所读的密度结果都是仿真，显示随车辆增加送达率急剧下降：一项城区研究在全渗透时为 18.8%，另一项在 75 辆车时约 50%。商用 LTE 射频在共享传感数据时也有同样问题，三个已发表系统丢包率超过 90%。2026 年的多篇论文转而筛选发送内容，而不是改动射频。",
+      "metrics": [
+        {
+          "id": "range90_m",
+          "label_en": "Range at 90% reliability",
+          "label_zh": "90% 可靠性下的距离",
+          "unit": "m",
+          "better": "higher"
+        },
+        {
+          "id": "prr_pct",
+          "label_en": "Packet reception",
+          "label_zh": "分组接收率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "e2e_ms",
+          "label_en": "End-to-end latency",
+          "label_zh": "端到端时延",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "range90_m",
+          "value": 1175,
+          "value_text": "1,175 m",
+          "conditions_en": "LTE sidelink (C-V2X), line of sight, test track, transmit power reduced to 11 dBm, one car at 20 mph",
+          "conditions_zh": "LTE 侧行链路（C-V2X），视距，试车场，发射功率降至 11 dBm，一车时速 20 英里",
+          "evidence": "testbed",
+          "who": "5GAA test slides",
+          "date": "2018-10",
+          "entry": null,
+          "url": "https://5gaa.org/content/uploads/2018/10/FCC-USDOT-CV2X-v2.14_wo_Video-c1_Final.pdf"
+        },
+        {
+          "metric": "range90_m",
+          "value": 425,
+          "value_text": "425 m",
+          "conditions_en": "LTE sidelink, non-line-of-sight \"blocker\" test, same campaign",
+          "conditions_zh": "LTE 侧行链路，非视距遮挡（blocker）测试，同一批测试",
+          "evidence": "testbed",
+          "who": "5GAA test slides",
+          "date": "2018-10",
+          "entry": null,
+          "url": "https://5gaa.org/content/uploads/2018/10/FCC-USDOT-CV2X-v2.14_wo_Video-c1_Final.pdf"
+        },
+        {
+          "metric": "range90_m",
+          "value": 675,
+          "value_text": "675 m",
+          "conditions_en": "DSRC (802.11p-based) radio, line of sight, same track and power",
+          "conditions_zh": "DSRC（基于 802.11p）射频，视距，同一试车场与功率",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "DSRC, measured in the 5GAA tests",
+          "date": "2018-10",
+          "entry": null,
+          "url": "https://5gaa.org/content/uploads/2018/10/FCC-USDOT-CV2X-v2.14_wo_Video-c1_Final.pdf"
+        },
+        {
+          "metric": "prr_pct",
+          "value": 95.2,
+          "value_text": "0.952 delivery",
+          "conditions_en": "NR sidelink with autonomous resource choice (Mode 2), 1% of vehicles equipped, urban network, ns-3 5G-LENA",
+          "conditions_zh": "NR 侧行链路自主选择资源（Mode 2），1% 车辆装备，城区路网，ns-3 5G-LENA",
+          "evidence": "simulated",
+          "who": "ns-3 5G-LENA reference in the NS3Learn study",
+          "date": "2026-09-17",
+          "entry": "2026-09-18_arxiv-ns3learn-5g-sidelink-simulation-fidelity",
+          "url": "https://arxiv.org/abs/2609.20578"
+        },
+        {
+          "metric": "prr_pct",
+          "value": 18.8,
+          "value_text": "0.188 delivery",
+          "conditions_en": "Same model, 100% of vehicles equipped",
+          "conditions_zh": "同一模型，100% 车辆装备",
+          "evidence": "simulated",
+          "who": "ns-3 5G-LENA reference in the NS3Learn study",
+          "date": "2026-09-17",
+          "entry": "2026-09-18_arxiv-ns3learn-5g-sidelink-simulation-fidelity",
+          "url": "https://arxiv.org/abs/2609.20578"
+        },
+        {
+          "metric": "prr_pct",
+          "value": 49.96,
+          "value_text": "49.956%",
+          "conditions_en": "NR sidelink, 75 vehicles, safety messages at 10 Hz, ECDSA signatures",
+          "conditions_zh": "NR 侧行链路，75 辆车，安全消息 10 Hz，ECDSA 签名",
+          "evidence": "simulated",
+          "who": "Post-quantum signature study",
+          "date": "2026-12-20",
+          "entry": "2026-12-25_arxiv-pqc-signature-overhead-nr-v2x-sidelink",
+          "url": "https://arxiv.org/abs/2612.33376"
+        },
+        {
+          "metric": "prr_pct",
+          "value": 14.0,
+          "value_text": "14.014%",
+          "conditions_en": "Same set-up with post-quantum ML-DSA-44 signatures of 2,420 bytes",
+          "conditions_zh": "同一配置，改用 2,420 字节的后量子签名 ML-DSA-44",
+          "evidence": "simulated",
+          "who": "Post-quantum signature study",
+          "date": "2026-12-20",
+          "entry": "2026-12-25_arxiv-pqc-signature-overhead-nr-v2x-sidelink",
+          "url": "https://arxiv.org/abs/2612.33376"
+        },
+        {
+          "metric": "e2e_ms",
+          "value": 58.4,
+          "value_text": "58.4 ms",
+          "conditions_en": "LTE sidelink, commercial radios, 20 MHz; three vehicles and one road-side unit at an outdoor intersection, driving; sharing selected perception features",
+          "conditions_zh": "LTE 侧行链路，商用射频，20 MHz；室外路口三辆车加一个路侧单元，行驶中；共享筛选后的感知特征",
+          "evidence": "testbed",
+          "who": "CooperCast (UC Riverside)",
+          "date": "2026-12-12",
+          "entry": "2026-12-16_arxiv-coopercast-c-v2x-pc5-cooperative-perception-scheduler",
+          "url": "https://arxiv.org/abs/2612.20277"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Send only what the receiver needs",
+          "name_zh": "只发送接收方需要的内容",
+          "idea_en": "Rank objects or features by their value to nearby vehicles and drop the rest.",
+          "idea_zh": "按对周围车辆的价值给目标或特征排序，其余不发。",
+          "strength_en": "CooperCast reports 115 to 462 times less bandwidth than earlier systems on commercial radios; a separate model gives up to 4.1 times more vehicles served.",
+          "strength_zh": "CooperCast 在商用射频上报告带宽比已有系统低 115 至 462 倍；另一项模型研究给出最多 4.1 倍的可支持车辆数。",
+          "limit_en": "Needs an agreed measure of value; CooperCast was tested with four radios in one region.",
+          "limit_zh": "需要统一的价值度量；CooperCast 只在一个区域内用四台射频测试。",
+          "refs": [
+            {
+              "label": "CooperCast, 2026",
+              "entry": "2026-12-16_arxiv-coopercast-c-v2x-pc5-cooperative-perception-scheduler",
+              "url": "https://arxiv.org/abs/2612.20277"
+            },
+            {
+              "label": "Semantic V2X, 2026",
+              "entry": "2026-06-10_arxiv-semantic-task-oriented-v2x-scalability",
+              "url": "https://arxiv.org/abs/2606.09126"
+            },
+            {
+              "label": "Collective perception over NR-V2X, 2026",
+              "entry": "2026-09-03_arxiv-collective-perception-nrv2x-sidelink",
+              "url": "https://arxiv.org/abs/2609.01478"
+            }
+          ]
+        },
+        {
+          "name_en": "Better distributed resource choice",
+          "name_zh": "改进分布式资源选择",
+          "idea_en": "Replace long reservations with repeated contention rounds that use feedback.",
+          "idea_zh": "用带反馈的多轮竞争代替长期预留。",
+          "strength_en": "Avoids stale reservations; checked on software radios as well as in simulation.",
+          "strength_zh": "避免失效预留；除仿真外还在软件无线电上验证。",
+          "limit_en": "The abstract gives no figures, and mixing with standard radios is not described.",
+          "limit_zh": "摘要未给出数字，也未说明与标准射频混用的情况。",
+          "refs": [
+            {
+              "label": "Repeated Contention Scheduling, 2026",
+              "entry": "2026-07-08_arxiv-rcs-nrv2x-sidelink",
+              "url": "https://arxiv.org/abs/2607.06103"
+            }
+          ]
+        },
+        {
+          "name_en": "Road-side units and relays",
+          "name_zh": "路侧单元与中继",
+          "idea_en": "Let infrastructure coordinate slots, or pass messages through other cars.",
+          "idea_zh": "由基础设施协调时隙，或经其他车辆转发。",
+          "strength_en": "A learned relay choice gave 11.3% more connected cars, near the 12.3% optimum, in simulated Rome districts.",
+          "strength_zh": "在罗马城区仿真中，学习式中继选择使接入车辆增加 11.3%，接近 12.3% 的最优值。",
+          "limit_en": "Needs roadside equipment or willing relays; simulation only.",
+          "limit_zh": "需要路侧设备或愿意转发的车辆；仅有仿真。",
+          "refs": [
+            {
+              "label": "Mode 0, 2026",
+              "entry": "2026-05-26_arxiv-v2x-mode0-rcu-safety",
+              "url": "https://arxiv.org/abs/2605.25431"
+            },
+            {
+              "label": "GINE relay selection, 2026",
+              "entry": "2026-07-26_arxiv-nrv2x-gine-relay-selection",
+              "url": "https://arxiv.org/abs/2607.20554"
+            }
+          ]
+        },
+        {
+          "name_en": "Model packet collisions in safety studies",
+          "name_zh": "在安全研究中纳入碰撞模型",
+          "idea_en": "Fit a compact reception model to detailed simulation and use it in traffic simulators.",
+          "idea_zh": "用详细仿真拟合紧凑的接收模型，供交通仿真器使用。",
+          "strength_en": "Changes conclusions: predicted mean speed went from +8.4% to -11.3% with realistic losses.",
+          "strength_zh": "会改变结论：计入真实损失后，预测平均车速由 +8.4% 变为 -11.3%。",
+          "limit_en": "Fitted to a simulator, not to road measurements.",
+          "limit_zh": "拟合对象是仿真器而非道路实测。",
+          "refs": [
+            {
+              "label": "NS3Learn, 2026",
+              "entry": "2026-09-18_arxiv-ns3learn-5g-sidelink-simulation-fidelity",
+              "url": "https://arxiv.org/abs/2609.20578"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018-10",
+          "event_en": "5GAA publishes the key findings of track tests of the LTE sidelink against DSRC.",
+          "event_zh": "5GAA 公布 LTE 侧行链路与 DSRC 试车场对比测试的主要结论。",
+          "entry": null,
+          "url": "https://5gaa.org/content/uploads/2018/10/FCC-USDOT-CV2X-v2.14_wo_Video-c1_Final.pdf"
+        },
+        {
+          "date": "2021-09",
+          "event_en": "A Japanese team reports field tests of an NR sidelink prototype between trucks on a public expressway.",
+          "event_zh": "日本团队报告在公共高速公路上货车间 NR 侧行链路原型的外场测试。",
+          "entry": null,
+          "url": "https://www.jstage.jst.go.jp/article/transcom/E104.B/9/E104.B_2020FGP0007/_article"
+        },
+        {
+          "date": "2023-06",
+          "event_en": "An open-source NR sidelink prototype runs over the air on software radios.",
+          "event_zh": "开源 NR 侧行链路原型在软件无线电上空口运行。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2306.09286"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "Relevance-based message selection is modelled for dense sidelink traffic.",
+          "event_zh": "针对密集侧行链路流量，对基于相关性的消息选择进行建模。",
+          "entry": "2026-06-10_arxiv-semantic-task-oriented-v2x-scalability",
+          "url": "https://arxiv.org/abs/2606.09126"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "NS3Learn carries NR sidelink collision losses into traffic simulation.",
+          "event_zh": "NS3Learn 把 NR 侧行链路碰撞损失引入交通仿真。",
+          "entry": "2026-09-18_arxiv-ns3learn-5g-sidelink-simulation-fidelity",
+          "url": "https://arxiv.org/abs/2609.20578"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "SL-RFSIM runs the open-source sidelink stack with up to 7 emulated UEs.",
+          "event_zh": "SL-RFSIM 使开源侧行链路协议栈支持最多 7 台仿真终端。",
+          "entry": "2026-10-12_arxiv-sl-rfsim-5g-sidelink-mesh-oai",
+          "url": "https://arxiv.org/abs/2610.01632"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "CooperCast tests selective perception sharing on commercial radios in moving cars.",
+          "event_zh": "CooperCast 在行驶车辆的商用射频上测试选择性感知共享。",
+          "entry": "2026-12-16_arxiv-coopercast-c-v2x-pc5-cooperative-perception-scheduler",
+          "url": "https://arxiv.org/abs/2612.20277"
+        }
+      ],
+      "shipping_en": "TechInsights puts C-V2X at about 4% of vehicles in China in 2025, with fewer than 30 production models; the page does not separate LTE from NR. The field radios in the 2026 tests read here are LTE sidelink units. No production car using the NR sidelink was confirmed.",
+      "shipping_zh": "TechInsights 估计 2025 年中国 C-V2X 车辆渗透率约 4%，量产车型不足 30 款；该页面未区分 LTE 与 NR。所读 2026 年测试使用的外场射频均为 LTE 侧行链路设备。未能确认有使用 NR 侧行链路的量产车。",
+      "shipping_refs": [
+        {
+          "label": "TechInsights, 2026",
+          "entry": null,
+          "url": "https://www.techinsights.com/blog/analysis-china-c-v2x-policy-ambition-meets-commercial-reality"
+        },
+        {
+          "label": "CooperCast, 2026",
+          "entry": "2026-12-16_arxiv-coopercast-c-v2x-pc5-cooperative-perception-scheduler",
+          "url": "https://arxiv.org/abs/2612.20277"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No field measurement of NR sidelink reception against distance or vehicle count with commercial radios was found.",
+          "zh": "未找到用商用射频实测 NR 侧行链路接收率随距离或车辆数变化的数据。"
+        },
+        {
+          "en": "Message selection was tested on the road with three cars and one road-side unit; dense traffic was only modelled.",
+          "zh": "消息选择只在三辆车和一个路侧单元的道路测试中验证，密集车流仅有建模。"
+        },
+        {
+          "en": "No source shows LTE and NR sidelink sharing the band under load on real radios.",
+          "zh": "没有来源在真实射频上展示 LTE 与 NR 侧行链路在有负载时共用频段。"
+        },
+        {
+          "en": "The cost of post-quantum signatures is simulated; the suggested countermeasures were not evaluated.",
+          "zh": "后量子签名的代价来自仿真，所建议的对策未经评估。"
+        }
+      ]
+    },
+    {
+      "id": "open-source-nr-performance",
+      "question_en": "How close do open-source 5G NR stacks come to commercial equipment?",
+      "question_zh": "开源 5G NR 协议栈的性能与商用设备相差多少？",
+      "summary_en": "With a GPU physical layer and four layers, the X5G testbed reaches 1.05 Gbps to one phone over the air. An open-source radio unit reached 670.7 Mbps with two layers at 100 MHz. Stacks on ordinary processors with software radios run at 20 to 40 MHz and about 90 to 140 Mbps. Uplink is the shared weak point: one comparison measured 5 to 49% of the theoretical rate for both OpenAirInterface (OAI) and srsRAN.",
+      "summary_zh": "采用 GPU 物理层和四层传输时，X5G 测试床对单部手机的空口下行达到 1.05 Gbps。一款开源射频单元在 100 MHz、两层下达到 670.7 Mbps。运行在普通处理器和软件无线电上的协议栈使用 20 至 40 MHz，速率约 90 至 140 Mbps。上行是共同短板：一项对比测得 OpenAirInterface（OAI）与 srsRAN 的上行仅为理论速率的 5% 至 49%。",
+      "metrics": [
+        {
+          "id": "dl_mbps",
+          "label_en": "Downlink throughput",
+          "label_zh": "下行吞吐",
+          "unit": "Mbps",
+          "better": "higher"
+        },
+        {
+          "id": "ul_mbps",
+          "label_en": "Uplink throughput",
+          "label_zh": "上行吞吐",
+          "unit": "Mbps",
+          "better": "higher"
+        },
+        {
+          "id": "rtt_ms",
+          "label_en": "Idle round-trip time",
+          "label_zh": "空载往返时延",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "dl_mbps",
+          "value": 1050,
+          "value_text": "1.05 Gbps",
+          "conditions_en": "One UE over the air, 4 layers, OAI with NVIDIA Aerial on an A100 GPU, Foxconn radio unit, n78, fixed position",
+          "conditions_zh": "单终端空口，4 层，OAI 加 A100 GPU 上的 NVIDIA Aerial，富士康射频单元，n78，固定位置",
+          "evidence": "testbed",
+          "who": "X5G (Villa et al., Northeastern University and NVIDIA)",
+          "date": "2025-06-16",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.15935v4"
+        },
+        {
+          "metric": "dl_mbps",
+          "value": 1680,
+          "value_text": "1.68 Gbps aggregate",
+          "conditions_en": "Two emulated UEs with a Keysight radio-unit emulator, ideal channel, fewer guard symbols",
+          "conditions_zh": "两台仿真终端，Keysight 射频单元仿真器，理想信道，减少保护符号",
+          "evidence": "emulated",
+          "who": "X5G (Villa et al., Northeastern University and NVIDIA)",
+          "date": "2025-06-16",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.15935v4"
+        },
+        {
+          "metric": "dl_mbps",
+          "value": 670.7,
+          "value_text": "670.7 Mb/s TCP; 236.9 Mb/s without line of sight in another antenna set-up",
+          "conditions_en": "Open-source radio unit with OCUDU on a Jetson AGX Orin; 100 MHz, 2 layers, line of sight, commercial smartphone",
+          "conditions_zh": "开源射频单元，配 Jetson AGX Orin 上的 OCUDU；100 MHz，2 层，视距，商用智能手机",
+          "evidence": "testbed",
+          "who": "SORU",
+          "date": "2026-12-06",
+          "entry": "2026-12-09_arxiv-soru-open-source-5g-o-ru-rfsoc-rust-siderix-conformance-670mbps",
+          "url": "https://arxiv.org/abs/2612.09502"
+        },
+        {
+          "metric": "dl_mbps",
+          "value": 184.3,
+          "value_text": "184.3 Mbit/s TCP; a commercial phone got 260.3",
+          "conditions_en": "Open-source UE on one RFSoC board, 100 MHz, 1 layer, Benetel radio unit, Faraday cage; the phone received about 19 dB more power",
+          "conditions_zh": "单块 RFSoC 板上的开源终端，100 MHz，1 层，Benetel 射频单元，屏蔽笼内；对比手机接收功率高约 19 dB",
+          "evidence": "testbed",
+          "who": "RFSoC-UE",
+          "date": "2026-12-20",
+          "entry": "2026-12-23_arxiv-rfsoc-ue-open-source-self-contained-5g-ue",
+          "url": "https://arxiv.org/abs/2612.33688"
+        },
+        {
+          "metric": "dl_mbps",
+          "value": 137.0,
+          "value_text": "137.0 Mbps (78% of theory)",
+          "conditions_en": "OAI on a Xeon server with USRP N310; 40 MHz, 1 layer, Motorola Edge 20 phones",
+          "conditions_zh": "OAI 运行于 Xeon 服务器，USRP N310；40 MHz，1 层，Motorola Edge 20 手机",
+          "evidence": "testbed",
+          "who": "OAI, measured by the UFPE group",
+          "date": "2026-08",
+          "entry": "2026-08-29_arxiv-oai-vs-srsran-platform-comparison",
+          "url": "https://arxiv.org/abs/2608.25820"
+        },
+        {
+          "metric": "dl_mbps",
+          "value": 122.8,
+          "value_text": "122.8 Mbps",
+          "conditions_en": "srsRAN, same server, radio and 40 MHz configuration; srsRAN led in the 2-layer 20 MHz case",
+          "conditions_zh": "srsRAN，同一服务器、射频与 40 MHz 配置；在 20 MHz 双层配置下 srsRAN 领先",
+          "evidence": "testbed",
+          "who": "srsRAN, measured by the UFPE group",
+          "date": "2026-08",
+          "entry": "2026-08-29_arxiv-oai-vs-srsran-platform-comparison",
+          "url": "https://arxiv.org/abs/2608.25820"
+        },
+        {
+          "metric": "dl_mbps",
+          "value": 87.9,
+          "value_text": "87.9 Mb/s; 99.4 on x86",
+          "conditions_en": "OAI distributed unit on a Jetson Orin Nano for drone use, USRP B210, 40 MHz, Ethernet to the ground unit, Faraday cage",
+          "conditions_zh": "面向无人机的 OAI 分布单元，Jetson Orin Nano，USRP B210，40 MHz，以太网连接地面单元，屏蔽笼内",
+          "evidence": "testbed",
+          "who": "Aerial gNB testbed (KAUST)",
+          "date": "2026-10-04",
+          "entry": "2026-10-12_arxiv-aerial-5g-gnb-oai-arm-testbed",
+          "url": "https://arxiv.org/abs/2610.05007"
+        },
+        {
+          "metric": "ul_mbps",
+          "value": 100,
+          "value_text": "100 Mbps",
+          "conditions_en": "Same over-the-air X5G set-up, one UE, 1 layer",
+          "conditions_zh": "同一 X5G 空口配置，单终端，1 层",
+          "evidence": "testbed",
+          "who": "X5G (Villa et al., Northeastern University and NVIDIA)",
+          "date": "2025-06-16",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.15935v4"
+        },
+        {
+          "metric": "ul_mbps",
+          "value": 56.4,
+          "value_text": "56.4 Mbit/s; a commercial phone got 66.2",
+          "conditions_en": "RFSoC-UE at 100 MHz, 1 layer",
+          "conditions_zh": "RFSoC-UE，100 MHz，1 层",
+          "evidence": "testbed",
+          "who": "RFSoC-UE",
+          "date": "2026-12-20",
+          "entry": "2026-12-23_arxiv-rfsoc-ue-open-source-self-contained-5g-ue",
+          "url": "https://arxiv.org/abs/2612.33688"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 14.8,
+          "value_text": "14.8-20.3 ms mean across modes (lower end listed)",
+          "conditions_en": "SORU with OCUDU, 20 to 100 MHz",
+          "conditions_zh": "SORU 配 OCUDU，20 至 100 MHz",
+          "evidence": "testbed",
+          "who": "SORU",
+          "date": "2026-12-06",
+          "entry": "2026-12-09_arxiv-soru-open-source-5g-o-ru-rfsoc-rust-siderix-conformance-670mbps",
+          "url": "https://arxiv.org/abs/2612.09502"
+        },
+        {
+          "metric": "rtt_ms",
+          "value": 21.7,
+          "value_text": "21.7 ms; a commercial phone got 20.9",
+          "conditions_en": "RFSoC-UE at 40 MHz on an OAI network",
+          "conditions_zh": "RFSoC-UE，40 MHz，OAI 网络",
+          "evidence": "testbed",
+          "who": "RFSoC-UE",
+          "date": "2026-12-20",
+          "entry": "2026-12-23_arxiv-rfsoc-ue-open-source-self-contained-5g-ue",
+          "url": "https://arxiv.org/abs/2612.33688"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Move the physical layer to a GPU",
+          "name_zh": "把物理层移到 GPU",
+          "idea_en": "Run channel estimation, decoding and precoding on a GPU under an open-source upper stack.",
+          "idea_zh": "在开源上层协议栈之下，用 GPU 完成信道估计、译码和预编码。",
+          "strength_en": "Allows 100 MHz with four layers; the OCUDU port reports 10.3 times faster uplink data processing on a DGX Spark.",
+          "strength_zh": "支持 100 MHz 四层；OCUDU 移植版报告在 DGX Spark 上行数据处理快 10.3 倍。",
+          "limit_en": "Costly hardware, and the X5G physical layer is the vendor's own software.",
+          "limit_zh": "硬件昂贵，且 X5G 物理层是厂商自有软件。",
+          "refs": [
+            {
+              "label": "X5G, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2406.15935v4"
+            },
+            {
+              "label": "OCUDU GPU PHY, 2026",
+              "entry": "2026-08-07_arxiv-ocudu-gpu-cuda-5g-phy",
+              "url": "https://arxiv.org/abs/2608.04338"
+            }
+          ]
+        },
+        {
+          "name_en": "Put time-critical functions in FPGA fabric",
+          "name_zh": "把时间敏感功能放进 FPGA",
+          "idea_en": "Build the radio unit or the whole device on one RFSoC board.",
+          "idea_zh": "在单块 RFSoC 板上实现射频单元或整个终端。",
+          "strength_en": "Removes the host computer; SORU passes the applicable O-RAN conformance tests, by its authors' report.",
+          "strength_zh": "无需主机；据作者报告，SORU 通过了适用的 O-RAN 一致性测试。",
+          "limit_en": "One or two layers so far, and FPGA skills are needed to change it.",
+          "limit_zh": "目前只有一至两层，且修改需要 FPGA 开发能力。",
+          "refs": [
+            {
+              "label": "SORU, 2026",
+              "entry": "2026-12-09_arxiv-soru-open-source-5g-o-ru-rfsoc-rust-siderix-conformance-670mbps",
+              "url": "https://arxiv.org/abs/2612.09502"
+            },
+            {
+              "label": "RFSoC-UE, 2026",
+              "entry": "2026-12-23_arxiv-rfsoc-ue-open-source-self-contained-5g-ue",
+              "url": "https://arxiv.org/abs/2612.33688"
+            }
+          ]
+        },
+        {
+          "name_en": "Software radio on ordinary processors",
+          "name_zh": "普通处理器加软件无线电",
+          "idea_en": "Run the full base station in software with a USRP.",
+          "idea_zh": "用 USRP 在软件中运行完整基站。",
+          "strength_en": "Cheap and fully open; runs even on small ARM boards.",
+          "strength_zh": "成本低且完全开放；小型 ARM 板也能运行。",
+          "limit_en": "Bandwidth and antenna count are limited by the radio, and 2-layer operation was unstable in OAI in one comparison.",
+          "limit_zh": "带宽和天线数受射频限制；一项对比中 OAI 双层运行不稳定。",
+          "refs": [
+            {
+              "label": "OAI and srsRAN comparison, 2026",
+              "entry": "2026-08-29_arxiv-oai-vs-srsran-platform-comparison",
+              "url": "https://arxiv.org/abs/2608.25820"
+            },
+            {
+              "label": "Aerial gNB testbed, 2026",
+              "entry": "2026-10-12_arxiv-aerial-5g-gnb-oai-arm-testbed",
+              "url": "https://arxiv.org/abs/2610.05007"
+            }
+          ]
+        },
+        {
+          "name_en": "Tune link adaptation to the hardware",
+          "name_zh": "按硬件调整链路自适应",
+          "idea_en": "Run a separate rate-control loop for each slot type, because the software radio used as radio unit impaired one downlink slot.",
+          "idea_zh": "为每类时隙设独立的速率控制环，因为用作射频单元的软件无线电使其中一个下行时隙受损。",
+          "strength_en": "2.0 to 2.4 times the goodput of the stock OAI loop at the same error rate.",
+          "strength_zh": "相近误块率下，有效吞吐为 OAI 原有环路的 2.0 至 2.4 倍。",
+          "limit_en": "Shown on one single-antenna indoor cell.",
+          "limit_zh": "只在一个单天线室内小区上验证。",
+          "refs": [
+            {
+              "label": "PGTN, 2026",
+              "entry": "2026-12-09_arxiv-link-model-measurements-open-source-o-ran-sa-private-network-per-slot-type-outer-loop",
+              "url": "https://arxiv.org/abs/2612.09094"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-06",
+          "event_en": "X5G (version 4) reports over 1 Gbps to one phone with open upper layers and a GPU physical layer.",
+          "event_zh": "X5G（第 4 版）报告以开源上层和 GPU 物理层对单部手机达到 1 Gbps 以上。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.15935v4"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "OAI and srsRAN are compared on the same server, radios and phones.",
+          "event_zh": "OAI 与 srsRAN 在同一服务器、射频和手机上对比。",
+          "entry": "2026-08-29_arxiv-oai-vs-srsran-platform-comparison",
+          "url": "https://arxiv.org/abs/2608.25820"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "A GPU port of the OCUDU stack reports full-rate multi-sector operation on one desktop machine.",
+          "event_zh": "OCUDU 协议栈的 GPU 移植版报告在一台桌面机上多扇区满速运行。",
+          "entry": "2026-08-07_arxiv-ocudu-gpu-cuda-5g-phy",
+          "url": "https://arxiv.org/abs/2608.04338"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "An OAI base station payload of 657 g is validated on ARM boards.",
+          "event_zh": "基于 ARM 板的 657 g OAI 基站载荷完成验证。",
+          "entry": "2026-10-12_arxiv-aerial-5g-gnb-oai-arm-testbed",
+          "url": "https://arxiv.org/abs/2610.05007"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A slot-specific rate loop more than doubles OAI downlink goodput on a USRP B200 radio.",
+          "event_zh": "按时隙类型的速率环使 USRP B200 射频上的 OAI 下行有效吞吐增加一倍以上。",
+          "entry": "2026-12-09_arxiv-link-model-measurements-open-source-o-ran-sa-private-network-per-slot-type-outer-loop",
+          "url": "https://arxiv.org/abs/2612.09094"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "SORU releases an open-source radio unit tested with a commercial phone.",
+          "event_zh": "SORU 发布经商用手机测试的开源射频单元。",
+          "entry": "2026-12-09_arxiv-soru-open-source-5g-o-ru-rfsoc-rust-siderix-conformance-670mbps",
+          "url": "https://arxiv.org/abs/2612.09502"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "RFSoC-UE releases an open-source device on one board.",
+          "event_zh": "RFSoC-UE 发布单板开源终端。",
+          "entry": "2026-12-23_arxiv-rfsoc-ue-open-source-self-contained-5g-ue",
+          "url": "https://arxiv.org/abs/2612.33688"
+        }
+      ],
+      "shipping_en": "OAI, srsRAN and OCUDU are available as source code. SORU and RFSoC-UE have public repositories. X5G combines OAI with NVIDIA's Aerial software. All are used for research and private networks in the sources read.",
+      "shipping_zh": "OAI、srsRAN 与 OCUDU 均提供源代码。SORU 与 RFSoC-UE 有公开仓库。X5G 把 OAI 与 NVIDIA Aerial 软件结合。所读来源中它们都用于研究与专网。",
+      "shipping_refs": [
+        {
+          "label": "X5G, 2025",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.15935v4"
+        },
+        {
+          "label": "OAI and srsRAN comparison, 2026",
+          "entry": "2026-08-29_arxiv-oai-vs-srsran-platform-comparison",
+          "url": "https://arxiv.org/abs/2608.25820"
+        },
+        {
+          "label": "SORU, 2026",
+          "entry": "2026-12-09_arxiv-soru-open-source-5g-o-ru-rfsoc-rust-siderix-conformance-670mbps",
+          "url": "https://arxiv.org/abs/2612.09502"
+        },
+        {
+          "label": "RFSoC-UE, 2026",
+          "entry": "2026-12-23_arxiv-rfsoc-ue-open-source-self-contained-5g-ue",
+          "url": "https://arxiv.org/abs/2612.33688"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No side-by-side test of an open-source and a commercial base station at the same site and bandwidth was found.",
+          "zh": "未找到开源基站与商用基站在同一站点、同一带宽下的并排测试。"
+        },
+        {
+          "en": "Most tests use one to four UEs at fixed positions; the 25-UE X5G result is emulated.",
+          "zh": "多数测试只有一至四台固定位置的终端；X5G 的 25 终端结果来自仿真终端。"
+        },
+        {
+          "en": "The cause of the weak uplink is not isolated in the OAI and srsRAN comparison.",
+          "zh": "OAI 与 srsRAN 的对比没有查明上行偏弱的原因。"
+        },
+        {
+          "en": "Interoperability of SORU with OAI, and of RFSoC-UE with other base stations, is untested.",
+          "zh": "SORU 与 OAI、RFSoC-UE 与其他基站的互通均未测试。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1413 @@
+{
+  "schema_version": 1,
+  "topic": "agentic-wifi",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: all 13 primary knowledge-base entries and the 21 secondary ones (summaries only for eight of these), one entry from a neighbouring topic, and about 15 outside sources: arXiv papers, vendor documentation and announcements, and one open-source project. Blind spots: LLM agents tested on live Wi-Fi are rare, so several threads rely on emulated wired networks, cellular tasks or simulation; product figures are vendor statements. Two HPE press releases could not be opened and are not used; three papers (SADE, WirelessAgent, NetConfArena) were read as abstracts only.",
+  "coverage_zh": "已读：本主题全部 13 条主要条目和 21 条次要条目（其中 8 条只读摘要部分）、相邻主题的 1 条条目，以及约 15 个外部来源：arXiv 论文、厂商文档与公告、一个开源项目。盲区：在真实 Wi-Fi 上测试的 LLM 智能体很少，因此多条线索依赖仿真有线网络、蜂窝任务或仿真；产品数字均为厂商说法。两份 HPE 新闻稿无法打开，未采用；三篇论文（SADE、WirelessAgent、NetConfArena）只读了摘要。",
+  "threads": [
+    {
+      "id": "fault-diagnosis",
+      "question_en": "How accurately can LLM-based systems find the type and root cause of a Wi-Fi network fault?",
+      "question_zh": "基于 LLM 的系统能多准确地判断 Wi-Fi 网络故障的类型和根因？",
+      "summary_en": "On a campus Wi-Fi dataset with injected faults, prompted general LLMs reach a fault-type F1 of up to 0.70 from warning events, while simple classifiers on the same data reach 0.81; the authors report that LLMs miss fine numerical changes and cross-layer links. A separate study fine-tunes an 8B model with topology knowledge and reports 91.2% fault-type accuracy and 74.8% top-1 root-cause accuracy on about 600 cases that it takes from the same benchmark's 21-node testbed. Agents that query the network step by step have been measured mainly on emulated wired networks (the NIKA benchmark), where detection is easier than root-cause analysis. The three studies use different case sets, tasks and metrics, so their numbers cannot be compared with each other.",
+      "summary_zh": "在注入故障的校园 Wi-Fi 数据集上，仅靠提示的通用 LLM 根据告警事件判断故障类型，F1 最高为 0.70，同一数据上的简单分类器可达 0.81；作者称 LLM 难以识别细微数值变化和跨层关系。另一项研究用拓扑知识微调 8B 模型，在取自同一基准 21 节点测试床的约 600 个案例上报告故障类型准确率 91.2%、根因首选命中率 74.8%。逐步查询网络的智能体主要在仿真有线网络（NIKA 基准）上测量，检测比根因分析容易。三项研究的案例集、任务和指标各不相同，数字之间不能互相比较。",
+      "metrics": [
+        {
+          "id": "type_f1",
+          "label_en": "Fault-type F1",
+          "label_zh": "故障类型 F1",
+          "unit": "F1 (0-1)",
+          "better": "higher"
+        },
+        {
+          "id": "type_acc",
+          "label_en": "Fault-type accuracy",
+          "label_zh": "故障类型准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "rc1",
+          "label_en": "Root cause ranked first (RC@1)",
+          "label_zh": "根因首选命中率（RC@1）",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "rca_f1",
+          "label_en": "Root-cause analysis F1, wired emulation",
+          "label_zh": "根因分析 F1（有线仿真）",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "latency",
+          "label_en": "Inference time per case",
+          "label_zh": "每个案例的推理时间",
+          "unit": "s",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "type_f1",
+          "value": 0.7,
+          "value_text": "0.70 (classification, warning events)",
+          "conditions_en": "11 injected fault types on a 21-node campus Wi-Fi testbed; warning events as input; fault type judged on faulty samples only; Gemini, prompting only",
+          "conditions_zh": "21 节点校园 Wi-Fi 测试床，11 类注入故障；输入为告警事件；仅在有故障的样本上判断故障类型；Gemini，仅用提示",
+          "evidence": "testbed",
+          "who": "Wi-Fi fault benchmark authors, Gemini",
+          "date": "2026-05-21",
+          "entry": "2026-05-22_arxiv-wifi-fault-diagnosis-benchmark",
+          "url": "https://arxiv.org/abs/2605.22008"
+        },
+        {
+          "metric": "type_f1",
+          "value": 0.64,
+          "value_text": "0.64 (classification, warning events)",
+          "conditions_en": "11 injected fault types on a 21-node campus Wi-Fi testbed; warning events as input; fault type judged on faulty samples only; GPT, prompting only",
+          "conditions_zh": "21 节点校园 Wi-Fi 测试床，11 类注入故障；输入为告警事件；仅在有故障的样本上判断故障类型；GPT，仅用提示",
+          "evidence": "testbed",
+          "who": "Wi-Fi fault benchmark authors, GPT",
+          "date": "2026-05-21",
+          "entry": "2026-05-22_arxiv-wifi-fault-diagnosis-benchmark",
+          "url": "https://arxiv.org/abs/2605.22008"
+        },
+        {
+          "metric": "type_f1",
+          "value": 0.81,
+          "value_text": "0.81 (classification, warning events; revised paper of 2026-11-25, the first version gave 0.82)",
+          "conditions_en": "11 injected fault types on a 21-node campus Wi-Fi testbed; warning events as input; fault type judged on faulty samples only; small neural network (MLP), trained on the data",
+          "conditions_zh": "21 节点校园 Wi-Fi 测试床，11 类注入故障；输入为告警事件；仅在有故障的样本上判断故障类型；小型神经网络（MLP），用该数据训练",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Wi-Fi fault benchmark authors, MLP baseline",
+          "date": "2026-11-25",
+          "entry": "2026-05-22_arxiv-wifi-fault-diagnosis-benchmark",
+          "url": "https://arxiv.org/abs/2605.22008"
+        },
+        {
+          "metric": "type_acc",
+          "value": 91.2,
+          "value_text": "91.2% ± 0.4",
+          "conditions_en": "Cases from the Wi-Fi fault benchmark above, as described by the PropLLM authors: testbed with 3 basic service sets and 21 nodes, about 600 cases, 11 fault types plus normal; Qwen3-8B backbone; 4 A100 GPUs",
+          "conditions_zh": "案例取自上述 Wi-Fi 故障基准（按 PropLLM 作者的描述）：测试床含 3 个 BSS、21 个节点，约 600 个案例，11 类故障加正常；骨干模型 Qwen3-8B；4 块 A100 GPU",
+          "evidence": "testbed",
+          "who": "PropLLM",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.00582"
+        },
+        {
+          "metric": "type_acc",
+          "value": 57.6,
+          "value_text": "57.6% ± 1.2",
+          "conditions_en": "Cases from the Wi-Fi fault benchmark above, as described by the PropLLM authors: testbed with 3 basic service sets and 21 nodes, about 600 cases, 11 fault types plus normal; Qwen3-8B backbone; 4 A100 GPUs; same model prompted directly, no fine-tuning or retrieval",
+          "conditions_zh": "案例取自上述 Wi-Fi 故障基准（按 PropLLM 作者的描述）：测试床含 3 个 BSS、21 个节点，约 600 个案例，11 类故障加正常；骨干模型 Qwen3-8B；4 块 A100 GPU；同一模型直接提示，无微调或检索",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "LLM-Direct baseline, run by the PropLLM authors",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.00582"
+        },
+        {
+          "metric": "rc1",
+          "value": 74.8,
+          "value_text": "74.8% ± 0.5",
+          "conditions_en": "Cases from the Wi-Fi fault benchmark above, as described by the PropLLM authors: testbed with 3 basic service sets and 21 nodes, about 600 cases, 11 fault types plus normal; Qwen3-8B backbone; 4 A100 GPUs",
+          "conditions_zh": "案例取自上述 Wi-Fi 故障基准（按 PropLLM 作者的描述）：测试床含 3 个 BSS、21 个节点，约 600 个案例，11 类故障加正常；骨干模型 Qwen3-8B；4 块 A100 GPU",
+          "evidence": "testbed",
+          "who": "PropLLM",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.00582"
+        },
+        {
+          "metric": "rc1",
+          "value": 70.1,
+          "value_text": "70.1% ± 0.7",
+          "conditions_en": "Cases from the Wi-Fi fault benchmark above, as described by the PropLLM authors: testbed with 3 basic service sets and 21 nodes, about 600 cases, 11 fault types plus normal; Qwen3-8B backbone; 4 A100 GPUs; BiAn method rebuilt on the same model",
+          "conditions_zh": "案例取自上述 Wi-Fi 故障基准（按 PropLLM 作者的描述）：测试床含 3 个 BSS、21 个节点，约 600 个案例，11 类故障加正常；骨干模型 Qwen3-8B；4 块 A100 GPU；在同一模型上重新实现的 BiAn 方法",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "BiAn baseline, re-run by the PropLLM authors",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.00582"
+        },
+        {
+          "metric": "latency",
+          "value": 1.23,
+          "value_text": "1.23 s ± 0.15 per diagnostic case",
+          "conditions_en": "Cases from the Wi-Fi fault benchmark above, as described by the PropLLM authors: testbed with 3 basic service sets and 21 nodes, about 600 cases, 11 fault types plus normal; Qwen3-8B backbone; 4 A100 GPUs, batch size 1",
+          "conditions_zh": "案例取自上述 Wi-Fi 故障基准（按 PropLLM 作者的描述）：测试床含 3 个 BSS、21 个节点，约 600 个案例，11 类故障加正常；骨干模型 Qwen3-8B；4 块 A100 GPU，批大小 1",
+          "evidence": "testbed",
+          "who": "PropLLM",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.00582"
+        },
+        {
+          "metric": "rca_f1",
+          "value": 83.9,
+          "value_text": "83.9% ± 6.8 (95% confidence interval)",
+          "conditions_en": "Emulated wired and data-centre networks, not Wi-Fi; 85 tasks (76 faults, 9 healthy), three trials each; five router platforms; Claude Opus 5.5 in an industry harness",
+          "conditions_zh": "仿真的有线与数据中心网络，不含 Wi-Fi；85 项任务（76 项故障、9 项正常），各三次；五种路由器平台；Claude Opus 5.5，配商用智能体框架",
+          "evidence": "emulated",
+          "who": "NIKA authors",
+          "date": "2026-12-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2512.16381"
+        },
+        {
+          "metric": "rca_f1",
+          "value": 59.2,
+          "value_text": "59.2% ± 8.8 (95% confidence interval)",
+          "conditions_en": "Emulated wired and data-centre networks, not Wi-Fi; 85 tasks (76 faults, 9 healthy), three trials each; five router platforms; Qwen3.8-27B (open weights) in the same industry harness",
+          "conditions_zh": "仿真的有线与数据中心网络，不含 Wi-Fi；85 项任务（76 项故障、9 项正常），各三次；五种路由器平台；Qwen3.8-27B（开放权重），配同一商用智能体框架",
+          "evidence": "emulated",
+          "who": "NIKA authors",
+          "date": "2026-12-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2512.16381"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Prompt a general LLM with telemetry",
+          "name_zh": "用遥测数据直接提示通用 LLM",
+          "idea_en": "Metrics, packet features, events or logs are put into the prompt and the model names the fault.",
+          "idea_zh": "把指标、报文特征、事件或日志写入提示，由模型给出故障名称。",
+          "strength_en": "No training data needed; gives a readable explanation.",
+          "strength_zh": "无需训练数据；可给出可读的解释。",
+          "limit_en": "Weak on raw numbers; the explanation may not match the real network state.",
+          "limit_zh": "对原始数值不敏感；解释可能与真实网络状态不符。",
+          "refs": [
+            {
+              "label": "Wi-Fi fault benchmark, 2026",
+              "entry": "2026-05-22_arxiv-wifi-fault-diagnosis-benchmark",
+              "url": "https://arxiv.org/abs/2605.22008"
+            }
+          ]
+        },
+        {
+          "name_en": "Fine-tuned model with topology and fault knowledge",
+          "name_zh": "结合拓扑与故障知识的微调模型",
+          "idea_en": "The model traces the fault hop by hop along the network topology and checks each step against a knowledge graph.",
+          "idea_zh": "模型沿网络拓扑逐跳追溯故障，并用知识图谱核对每一步。",
+          "strength_en": "The authors report fewer invented causes than their baselines.",
+          "strength_zh": "作者报告其虚构原因的情况少于各基线。",
+          "limit_en": "Needs labelled cases and a topology map; its Wi-Fi test uses one 21-node testbed (a 5G log set is the other test).",
+          "limit_zh": "需要标注案例和拓扑信息；Wi-Fi 测试只用一个 21 节点测试床（另一项测试用 5G 日志集）。",
+          "refs": [
+            {
+              "label": "PropLLM, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2606.00582"
+            }
+          ]
+        },
+        {
+          "name_en": "Interactive agent with a fixed diagnostic procedure",
+          "name_zh": "按固定诊断流程工作的交互式智能体",
+          "idea_en": "The agent runs commands, collects evidence layer by layer, and only then commits to a cause.",
+          "idea_zh": "智能体执行命令，逐层收集证据，之后才确定原因。",
+          "strength_en": "SADE reports a 37-point gain in root-cause F1 over a ReAct agent with GPT-5 on NIKA, and attributes 22 of those points to the procedure itself (same model with and without it).",
+          "strength_zh": "SADE 报告在 NIKA 上根因 F1 比使用 GPT-5 的 ReAct 智能体高 37 个百分点，并把其中 22 个归因于流程本身（同一模型有无该流程的对比）。",
+          "limit_en": "The evidence is from emulated wired networks, with no radio faults.",
+          "limit_zh": "证据来自仿真有线网络，不含无线侧故障。",
+          "refs": [
+            {
+              "label": "SADE, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2605.04530"
+            },
+            {
+              "label": "NIKA, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2512.16381"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-12",
+          "event_en": "NIKA is released: a public benchmark in which agents troubleshoot emulated networks interactively.",
+          "event_zh": "NIKA 发布：智能体以交互方式排查仿真网络故障的公开基准。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2512.16381"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "SADE reports that a phase-by-phase diagnostic policy raises root-cause F1 on NIKA with the same model.",
+          "event_zh": "SADE 报告在模型不变时，分阶段诊断策略可提高 NIKA 上的根因 F1。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2605.04530"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "A multi-modal Wi-Fi fault dataset with more than 10,000 samples is published with LLM and classical baselines.",
+          "event_zh": "发布含一万多个样本的多模态 Wi-Fi 故障数据集，并给出 LLM 与传统方法基线。",
+          "entry": "2026-05-22_arxiv-wifi-fault-diagnosis-benchmark",
+          "url": "https://arxiv.org/abs/2605.22008"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "PropLLM reports hop-by-hop root-cause tracing on a 21-node Wi-Fi testbed dataset.",
+          "event_zh": "PropLLM 在 21 节点 Wi-Fi 测试床数据集上报告逐跳根因追溯结果。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.00582"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "The revised NIKA paper repairs benchmark defects and re-tests 33 model and harness combinations.",
+          "event_zh": "NIKA 论文修订版修复基准缺陷，并重新测试 33 种模型与框架组合。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2512.16381"
+        }
+      ],
+      "shipping_en": "Vendor assistants that diagnose Wi-Fi problems are on sale, including Extreme Agent ONE and HPE Marvis. None of the vendor sources read gives a diagnosis accuracy measured on a public Wi-Fi fault set. The NIKA benchmark is open source.",
+      "shipping_zh": "可诊断 Wi-Fi 问题的厂商助手已上市，包括 Extreme Agent ONE 和 HPE Marvis。所读厂商资料均未给出在公开 Wi-Fi 故障集上测得的诊断准确率。NIKA 基准已开源。",
+      "shipping_refs": [
+        {
+          "label": "Extreme Agent ONE, 2026",
+          "entry": "2026-11-18_extreme-networks-agent-one-coworker-exchange-zones-ap-compute-pooling",
+          "url": "https://wifinowglobal.com/news-blog/extreme-networks-big-bet-on-agentic-ai-ops-is-paying-off-and-theres-much-more-to-come/"
+        },
+        {
+          "label": "HPE Marvis self-driving actions",
+          "entry": null,
+          "url": "https://www.juniper.net/documentation/us/en/software/mist/mist-aiops/topics/concept/self-driving-marvis-actions.html"
+        },
+        {
+          "label": "NIKA",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2512.16381"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No result was found for an interactive agent that sends its own probes on a live Wi-Fi network with injected radio faults.",
+          "zh": "未找到交互式智能体在真实 Wi-Fi 网络上针对注入的无线故障主动探测的结果。"
+        },
+        {
+          "en": "Both Wi-Fi studies draw on one 21-node campus testbed; transfer to another site or vendor is not shown.",
+          "zh": "两项 Wi-Fi 研究都取材于同一个 21 节点校园测试床，未证明可迁移到其他场地或厂商设备。"
+        },
+        {
+          "en": "No source measures how much repair time a correct LLM diagnosis saves on Wi-Fi faults.",
+          "zh": "没有来源测量正确的 LLM 诊断能为 Wi-Fi 故障节省多少修复时间。"
+        }
+      ]
+    },
+    {
+      "id": "radio-control",
+      "question_en": "What gains have LLM agents shown when they control Wi-Fi radio behaviour such as rate, roaming and AP coordination?",
+      "question_zh": "LLM 智能体控制速率、漫游、AP 协调等 Wi-Fi 无线行为时，已显示出哪些收益？",
+      "summary_en": "The over-the-air result found is IteRate, whose agents write and test rate-control code on 58 802.11n devices; the code, not the LLM, then acts on each frame. Its text gives median web completion of 1.7 s against 2.7 s for Minstrel, while its headline states 21% faster page loads; the paper text read does not reconcile the two. Coordination between APs and uplink scheduling by LLMs have been shown only in simulation. In the roaming study, inference takes seconds against a target of 10 to 100 ms, so the authors suggest using the LLM to adjust thresholds at longer intervals.",
+      "summary_zh": "找到的空口实测结果是 IteRate：智能体在 58 台 802.11n 设备上编写并测试速率控制代码，逐帧动作由代码而非 LLM 完成。论文正文给出网页完成时间中位数 1.7 秒，Minstrel 为 2.7 秒，而其主要结论写的是网页加载快 21%；所读正文未解释两者差异。由 LLM 进行的 AP 间协调和上行调度只有仿真结果。漫游研究中推理需数秒，而目标是 10 至 100 ms，因此作者建议用 LLM 以较长间隔调整门限。",
+      "metrics": [
+        {
+          "id": "web_fct",
+          "label_en": "Web page completion time",
+          "label_zh": "网页完成时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "peak_tput",
+          "label_en": "Peak throughput",
+          "label_zh": "峰值吞吐",
+          "unit": "Mbps",
+          "better": "higher"
+        },
+        {
+          "id": "handovers",
+          "label_en": "Handovers in the test logs",
+          "label_zh": "测试日志中的切换次数",
+          "unit": "count",
+          "better": "lower"
+        },
+        {
+          "id": "norm_tput",
+          "label_en": "Normalised network throughput",
+          "label_zh": "归一化网络吞吐",
+          "unit": "ratio",
+          "better": "higher"
+        },
+        {
+          "id": "ul_gain",
+          "label_en": "Uplink throughput gain over channel-quality scheduling",
+          "label_zh": "相对信道质量调度的上行吞吐增益",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "web_fct",
+          "value": 1.7,
+          "value_text": "1.7 s median flow completion time",
+          "conditions_en": "58-node indoor testbed of Wi-Fi Pineapple devices, 802.11n, 20 MHz, single stream, OpenWrt; iperf-based synthetic web traffic (TCP bursts of 1,246 KB); median",
+          "conditions_zh": "58 节点室内测试床（Wi-Fi Pineapple），802.11n、20 MHz、单流、OpenWrt；基于 iperf 的合成网页流量（1,246 KB 的 TCP 突发）；中位数",
+          "evidence": "testbed",
+          "who": "IteRate (Lynch et al., MIT)",
+          "date": "2026-05-04",
+          "entry": "2026-05-05_arxiv-iterate-ebpf-rate-control",
+          "url": "https://arxiv.org/abs/2605.02542"
+        },
+        {
+          "metric": "web_fct",
+          "value": 2.7,
+          "value_text": "2.7 s median flow completion time",
+          "conditions_en": "58-node indoor testbed of Wi-Fi Pineapple devices, 802.11n, 20 MHz, single stream, OpenWrt; iperf-based synthetic web traffic (TCP bursts of 1,246 KB); median; Linux default rate control",
+          "conditions_zh": "58 节点室内测试床（Wi-Fi Pineapple），802.11n、20 MHz、单流、OpenWrt；基于 iperf 的合成网页流量（1,246 KB 的 TCP 突发）；中位数；Linux 默认速率控制",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Minstrel baseline, run by the IteRate authors",
+          "date": "2026-05-04",
+          "entry": "2026-05-05_arxiv-iterate-ebpf-rate-control",
+          "url": "https://arxiv.org/abs/2605.02542"
+        },
+        {
+          "metric": "peak_tput",
+          "value": 9.1,
+          "value_text": "9.1 Mbps median (IteRate 3)",
+          "conditions_en": "58-node indoor testbed of Wi-Fi Pineapple devices, 802.11n, 20 MHz, single stream, OpenWrt; iperf-based synthetic traffic; median, saturated traffic",
+          "conditions_zh": "58 节点室内测试床（Wi-Fi Pineapple），802.11n、20 MHz、单流、OpenWrt；基于 iperf 的合成流量；中位数，饱和流量",
+          "evidence": "testbed",
+          "who": "IteRate (Lynch et al., MIT)",
+          "date": "2026-05-04",
+          "entry": "2026-05-05_arxiv-iterate-ebpf-rate-control",
+          "url": "https://arxiv.org/abs/2605.02542"
+        },
+        {
+          "metric": "peak_tput",
+          "value": 2.7,
+          "value_text": "2.7 Mbps median",
+          "conditions_en": "58-node indoor testbed of Wi-Fi Pineapple devices, 802.11n, 20 MHz, single stream, OpenWrt; iperf-based synthetic traffic; median, saturated traffic; Linux default rate control",
+          "conditions_zh": "58 节点室内测试床（Wi-Fi Pineapple），802.11n、20 MHz、单流、OpenWrt；基于 iperf 的合成流量；中位数，饱和流量；Linux 默认速率控制",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Minstrel baseline, run by the IteRate authors",
+          "date": "2026-05-04",
+          "entry": "2026-05-05_arxiv-iterate-ebpf-rate-control",
+          "url": "https://arxiv.org/abs/2605.02542"
+        },
+        {
+          "metric": "handovers",
+          "value": 93,
+          "value_text": "93 handovers, average signal -58.58 dBm",
+          "conditions_en": "Replay of Wi-Fi 6E logs recorded indoors and outdoors on a MacBook Pro (M3, 16 GB), 1 s sampling; Llama-3.1-8B based model; task is the choice of target AP; the hardware that ran this comparison is not stated",
+          "conditions_zh": "回放在 MacBook Pro（M3，16 GB）上采集的室内外 Wi-Fi 6E 日志，1 秒采样；模型基于 Llama-3.1-8B；任务为选择目标 AP；论文未说明该对比在何种硬件上运行",
+          "evidence": "emulated",
+          "who": "Lee and Lu (Nokia, USC)",
+          "date": "2025-05-07",
+          "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+          "url": "https://arxiv.org/html/2505.04174v1"
+        },
+        {
+          "metric": "handovers",
+          "value": 100,
+          "value_text": "100 handovers, average signal -58.28 dBm",
+          "conditions_en": "Replay of Wi-Fi 6E logs recorded indoors and outdoors on a MacBook Pro (M3, 16 GB), 1 s sampling; Llama-3.1-8B based model; task is the choice of target AP; the hardware that ran this comparison is not stated; legacy threshold method",
+          "conditions_zh": "回放在 MacBook Pro（M3，16 GB）上采集的室内外 Wi-Fi 6E 日志，1 秒采样；模型基于 Llama-3.1-8B；任务为选择目标 AP；论文未说明该对比在何种硬件上运行；传统门限方法",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "Legacy baseline, run by Lee and Lu",
+          "date": "2025-05-07",
+          "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+          "url": "https://arxiv.org/html/2505.04174v1"
+        },
+        {
+          "metric": "norm_tput",
+          "value": 1.85,
+          "value_text": "1.85 (GPT-4o; DeepSeek-R1 1.87)",
+          "conditions_en": "Simulated overlapping networks, one STA per AP, saturated downlink; normalised throughput sums successful airtime over all APs and can exceed 1; two APs far apart",
+          "conditions_zh": "仿真的重叠网络，每个 AP 一个 STA，下行饱和；归一化吞吐为各 AP 成功传输时间占比之和，可大于 1；两个相距较远的 AP",
+          "evidence": "simulated",
+          "who": "Fan et al.",
+          "date": "2025-11-26",
+          "entry": "2026-05-01_arxiv-mapc-llm-agents",
+          "url": "https://arxiv.org/abs/2511.20719"
+        },
+        {
+          "metric": "norm_tput",
+          "value": 1.05,
+          "value_text": "1.05",
+          "conditions_en": "Simulated overlapping networks, one STA per AP, saturated downlink; normalised throughput sums successful airtime over all APs and can exceed 1; two APs far apart; Wi-Fi 6 spatial reuse with searched settings",
+          "conditions_zh": "仿真的重叠网络，每个 AP 一个 STA，下行饱和；归一化吞吐为各 AP 成功传输时间占比之和，可大于 1；两个相距较远的 AP；参数经搜索的 Wi-Fi 6 空间复用",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Wi-Fi 6 spatial reuse baseline, run by Fan et al.",
+          "date": "2025-11-26",
+          "entry": "2026-05-01_arxiv-mapc-llm-agents",
+          "url": "https://arxiv.org/abs/2511.20719"
+        },
+        {
+          "metric": "norm_tput",
+          "value": 0.91,
+          "value_text": "0.91 (GPT-4o; DeepSeek-R1 0.90; baseline 0.86)",
+          "conditions_en": "Simulated overlapping networks, one STA per AP, saturated downlink; normalised throughput sums successful airtime over all APs and can exceed 1; three APs close together",
+          "conditions_zh": "仿真的重叠网络，每个 AP 一个 STA，下行饱和；归一化吞吐为各 AP 成功传输时间占比之和，可大于 1；三个相距较近的 AP",
+          "evidence": "simulated",
+          "who": "Fan et al.",
+          "date": "2025-11-26",
+          "entry": "2026-05-01_arxiv-mapc-llm-agents",
+          "url": "https://arxiv.org/abs/2511.20719"
+        },
+        {
+          "metric": "ul_gain",
+          "value": 30,
+          "value_text": "30% uplink throughput gain",
+          "conditions_en": "Simulated 802.11ax indoor channel, multi-user uplink; Mistral-NeMo 12B assigns resource units; compared with best-channel-quality scheduling",
+          "conditions_zh": "仿真 802.11ax 室内信道，多用户上行；Mistral-NeMo 12B 分配资源单元；对比最佳信道质量调度",
+          "evidence": "simulated",
+          "who": "MAxLM (Quadri and Li)",
+          "date": "2026-05-15",
+          "entry": "2026-05-18_arxiv-maxlm-wlan-scheduling",
+          "url": "https://arxiv.org/abs/2605.16144"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Agent writes the algorithm, code runs it",
+          "name_zh": "智能体编写算法，由代码执行",
+          "idea_en": "Agents propose, compile, deploy and test control code; the radio runs only the finished code.",
+          "idea_zh": "智能体提出、编译、部署并测试控制代码；无线侧只运行成品代码。",
+          "strength_en": "No LLM delay on the frame path; checked on real links.",
+          "strength_zh": "逐帧路径上没有 LLM 时延；在真实链路上验证。",
+          "limit_en": "Needs a testbed and programmable drivers; shown on 802.11n only.",
+          "limit_zh": "需要测试床和可编程驱动；只在 802.11n 上展示。",
+          "refs": [
+            {
+              "label": "IteRate, 2026",
+              "entry": "2026-05-05_arxiv-iterate-ebpf-rate-control",
+              "url": "https://arxiv.org/abs/2605.02542"
+            }
+          ]
+        },
+        {
+          "name_en": "LLM decides directly",
+          "name_zh": "LLM 直接决策",
+          "idea_en": "The model picks the target AP, transmit slots or resource units from the current state.",
+          "idea_zh": "模型根据当前状态选择目标 AP、发送时隙或资源单元。",
+          "strength_en": "Can use context such as location, and needs little or no retraining.",
+          "strength_zh": "可利用位置等上下文，几乎不需重新训练。",
+          "limit_en": "Inference time is far above the radio time scale; most results are simulated.",
+          "limit_zh": "推理时间远大于无线时间尺度；结果多为仿真。",
+          "refs": [
+            {
+              "label": "On-device roaming, 2025",
+              "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+              "url": "https://arxiv.org/html/2505.04174v1"
+            },
+            {
+              "label": "Multi-AP agents, 2025",
+              "entry": "2026-05-01_arxiv-mapc-llm-agents",
+              "url": "https://arxiv.org/abs/2511.20719"
+            },
+            {
+              "label": "MAxLM, 2026",
+              "entry": "2026-05-18_arxiv-maxlm-wlan-scheduling",
+              "url": "https://arxiv.org/abs/2605.16144"
+            }
+          ]
+        },
+        {
+          "name_en": "LLM sets policy or guides a conventional optimiser",
+          "name_zh": "LLM 设定策略或引导传统优化器",
+          "idea_en": "The LLM proposes weights, limits or a starting point, and a deterministic algorithm makes the final choice.",
+          "idea_zh": "LLM 给出权重、上限或起点，由确定性算法作最终选择。",
+          "strength_en": "The LLM stays out of the time-critical and constraint-checking path.",
+          "strength_zh": "LLM 不进入对时延敏感和约束检查的路径。",
+          "limit_en": "The results read come from simulation; the gain depends on the optimiser too.",
+          "limit_zh": "所读结果来自仿真；收益也取决于优化器。",
+          "refs": [
+            {
+              "label": "6 GHz coexistence, 2025",
+              "entry": "2026-05-01_arxiv-llm-6ghz-wifi-nru-coexistence",
+              "url": "https://arxiv.org/abs/2510.17814"
+            },
+            {
+              "label": "LLM-guided channel allocation, 2025",
+              "entry": "2026-05-02_arxiv-mab-llm-mlo-channel-allocation",
+              "url": "https://arxiv.org/abs/2506.04594"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-05",
+          "event_en": "An on-device LLM is evaluated for Wi-Fi roaming on a laptop; inference takes seconds.",
+          "event_zh": "在笔记本上评估端侧 LLM 用于 Wi-Fi 漫游，推理需数秒。",
+          "entry": "2026-05-01_arxiv-on-device-llm-roaming",
+          "url": "https://arxiv.org/html/2505.04174v1"
+        },
+        {
+          "date": "2025-06",
+          "event_en": "An LLM is used to seed a bandit search for multi-link channel allocation.",
+          "event_zh": "用 LLM 为多链路信道分配的多臂老虎机搜索提供起点。",
+          "entry": "2026-05-02_arxiv-mab-llm-mlo-channel-allocation",
+          "url": "https://arxiv.org/abs/2506.04594"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "Access points modelled as LLM agents negotiate transmit slots in simulation.",
+          "event_zh": "仿真中把 AP 建模为 LLM 智能体，相互协商发送时隙。",
+          "entry": "2026-05-01_arxiv-mapc-llm-agents",
+          "url": "https://arxiv.org/abs/2511.20719"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "IteRate closes the loop on real devices, with agents writing in-kernel rate-control code.",
+          "event_zh": "IteRate 在真实设备上形成闭环，由智能体编写内核速率控制代码。",
+          "entry": "2026-05-05_arxiv-iterate-ebpf-rate-control",
+          "url": "https://arxiv.org/abs/2605.02542"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "MAxLM uses a 12B model as the uplink scheduler in simulation and releases its platform.",
+          "event_zh": "MAxLM 在仿真中用 12B 模型充当上行调度器，并公开其平台。",
+          "entry": "2026-05-18_arxiv-maxlm-wlan-scheduling",
+          "url": "https://arxiv.org/abs/2605.16144"
+        }
+      ],
+      "shipping_en": "No product was found in which an LLM controls rate, roaming or AP coordination directly. Vendor radio automation exists (for example HPE capacity and channel actions), but the sources read do not say that an LLM makes the radio decision. MAxLM releases its WiSER platform as open source.",
+      "shipping_zh": "未找到由 LLM 直接控制速率、漫游或 AP 协调的产品。厂商有无线自动调优功能（如 HPE 的容量与信道动作），但所读资料未说明无线决策由 LLM 作出。MAxLM 的 WiSER 平台已开源。",
+      "shipping_refs": [
+        {
+          "label": "HPE Marvis self-driving actions",
+          "entry": null,
+          "url": "https://www.juniper.net/documentation/us/en/software/mist/mist-aiops/topics/concept/self-driving-marvis-actions.html"
+        },
+        {
+          "label": "MAxLM / WiSER, 2026",
+          "entry": "2026-05-18_arxiv-maxlm-wlan-scheduling",
+          "url": "https://arxiv.org/abs/2605.16144"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The multi-AP agent study does not measure whether LLM negotiation fits inside its simulated 400 microsecond rounds.",
+          "zh": "多 AP 智能体研究未测量 LLM 协商能否放进其仿真的 400 微秒轮次。"
+        },
+        {
+          "en": "No over-the-air test of LLM-made radio control on Wi-Fi 6, 7 or 8 access points was found.",
+          "zh": "未找到在 Wi-Fi 6、7 或 8 AP 上对 LLM 生成的无线控制做空口测试的结果。"
+        },
+        {
+          "en": "IteRate tuned and tested on the same testbed; performance of its code at another site is not shown.",
+          "zh": "IteRate 的调优与测试在同一测试床进行，未展示其代码在其他场地的表现。"
+        },
+        {
+          "en": "The roaming study does not report the energy cost of running the model on a phone.",
+          "zh": "漫游研究未报告在手机上运行模型的能耗。"
+        }
+      ]
+    },
+    {
+      "id": "wireless-engineering-skill",
+      "question_en": "How reliably do LLM agents solve wireless engineering and optimisation tasks, and what raises their success rate?",
+      "question_zh": "LLM 智能体完成无线工程与优化任务的可靠性如何，哪些做法能提高成功率？",
+      "summary_en": "In the studies read, giving the model tools and checking its output raises scores over a single prompt. On WirelessBench, GPT-4o prompted directly averages 68.00% and a tool-using reference pipeline 84.64%; the authors note that part of the gap comes from tools that supply channel data the prompt-only model cannot see. ComAgent, which runs and checks its own code, solves 72% of its design problems against 24% for one LLM. These benchmarks use cellular or generic radio tasks, so they say little about Wi-Fi specifically.",
+      "summary_zh": "在所读研究中，为模型提供工具并检查其输出，得分高于单次提示。在 WirelessBench 上，直接提示的 GPT-4o 平均为 68.00%，使用工具的参考流程为 84.64%；作者指出，部分差距来自工具提供了仅靠提示的模型看不到的信道数据。ComAgent 会运行并检查自己的代码，解决了 72% 的设计问题，单个 LLM 为 24%。这些基准采用蜂窝或通用无线任务，难以说明 Wi-Fi 场景的表现。",
+      "metrics": [
+        {
+          "id": "bench_avg",
+          "label_en": "WirelessBench average score",
+          "label_zh": "WirelessBench 平均得分",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "solved",
+          "label_en": "Design problems solved",
+          "label_zh": "设计问题解决率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "slicing_gap",
+          "label_en": "Bandwidth utilisation below the rule-based optimum",
+          "label_zh": "带宽利用率低于规则最优值的幅度",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "bench_avg",
+          "value": 84.64,
+          "value_text": "84.64%",
+          "conditions_en": "WirelessBench test set: average of three task groups (textbook problems, slice allocation, service under mobility); cellular channel data from one campus model, not Wi-Fi; pipeline with calculator, retrieval and ray-tracing tools",
+          "conditions_zh": "WirelessBench 测试集：三类任务（教科书题、切片分配、移动业务保障）平均；信道数据来自一个校园的蜂窝模型，不含 Wi-Fi；流程带计算器、检索和射线追踪工具",
+          "evidence": "simulated",
+          "who": "WirelessBench reference pipeline (Tong et al.)",
+          "date": "2026-03-22",
+          "entry": "2026-05-01_arxiv-wirelessbench-llm-agent",
+          "url": "https://arxiv.org/abs/2603.21251"
+        },
+        {
+          "metric": "bench_avg",
+          "value": 73.29,
+          "value_text": "73.29%",
+          "conditions_en": "WirelessBench test set: average of three task groups (textbook problems, slice allocation, service under mobility); cellular channel data from one campus model, not Wi-Fi; workflow found by the general optimiser AFlow, given the wireless tools",
+          "conditions_zh": "WirelessBench 测试集：三类任务（教科书题、切片分配、移动业务保障）平均；信道数据来自一个校园的蜂窝模型，不含 Wi-Fi；由通用优化器 AFlow 搜索出的工作流，配无线工具",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "AFlow, run by the WirelessBench authors",
+          "date": "2026-03-22",
+          "entry": "2026-05-01_arxiv-wirelessbench-llm-agent",
+          "url": "https://arxiv.org/abs/2603.21251"
+        },
+        {
+          "metric": "bench_avg",
+          "value": 68.0,
+          "value_text": "68.00%",
+          "conditions_en": "WirelessBench test set: average of three task groups (textbook problems, slice allocation, service under mobility); cellular channel data from one campus model, not Wi-Fi; GPT-4o, direct prompt, no tools",
+          "conditions_zh": "WirelessBench 测试集：三类任务（教科书题、切片分配、移动业务保障）平均；信道数据来自一个校园的蜂窝模型，不含 Wi-Fi；GPT-4o，直接提示，无工具",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "GPT-4o, run by the WirelessBench authors",
+          "date": "2026-03-22",
+          "entry": "2026-05-01_arxiv-wirelessbench-llm-agent",
+          "url": "https://arxiv.org/abs/2603.21251"
+        },
+        {
+          "metric": "solved",
+          "value": 72,
+          "value_text": "72% solved; 32% on the first try",
+          "conditions_en": "Beamforming and joint power-transfer design problems; code run in simulation; four cooperating agents",
+          "conditions_zh": "波束赋形与携能传输设计问题；代码在仿真中运行；四个协作智能体",
+          "evidence": "simulated",
+          "who": "ComAgent (Li et al.)",
+          "date": "2026-01-27",
+          "entry": "2026-05-04_arxiv-comagent-multi-llm-wireless",
+          "url": "https://arxiv.org/abs/2601.19607"
+        },
+        {
+          "metric": "solved",
+          "value": 24,
+          "value_text": "24% solved; 4% on the first try",
+          "conditions_en": "Beamforming and joint power-transfer design problems; code run in simulation; one LLM",
+          "conditions_zh": "波束赋形与携能传输设计问题；代码在仿真中运行；单个 LLM",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Single-LLM baseline, run by the ComAgent authors",
+          "date": "2026-01-27",
+          "entry": "2026-05-04_arxiv-comagent-multi-llm-wireless",
+          "url": "https://arxiv.org/abs/2601.19607"
+        },
+        {
+          "metric": "slicing_gap",
+          "value": 4.3,
+          "value_text": "4.3% below the rule-based optimality",
+          "conditions_en": "Network slicing case study; numerical results; model and network size not given in the abstract",
+          "conditions_zh": "网络切片案例；数值结果；摘要未给出模型与网络规模",
+          "evidence": "simulated",
+          "who": "WirelessAgent (Tong et al.)",
+          "date": "2025-05-02",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.01074"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Hand-designed agent with domain tools",
+          "name_zh": "人工设计、配领域工具的智能体",
+          "idea_en": "A fixed loop of perception, memory, planning and action calls calculators, retrieval and channel models.",
+          "idea_zh": "由感知、记忆、规划、行动构成固定循环，调用计算器、检索和信道模型。",
+          "strength_en": "Tools remove many unit and arithmetic errors.",
+          "strength_zh": "工具可消除大量单位与计算错误。",
+          "limit_en": "The workflow must be designed again for each task.",
+          "limit_zh": "每类任务都要重新设计工作流。",
+          "refs": [
+            {
+              "label": "WirelessAgent, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2505.01074"
+            },
+            {
+              "label": "WirelessBench, 2026",
+              "entry": "2026-05-01_arxiv-wirelessbench-llm-agent",
+              "url": "https://arxiv.org/abs/2603.21251"
+            }
+          ]
+        },
+        {
+          "name_en": "Automatic search for the workflow",
+          "name_zh": "自动搜索工作流",
+          "idea_en": "The workflow is treated as a program, and tree search tries variants against a benchmark.",
+          "idea_zh": "把工作流视为程序，用树搜索在基准上尝试不同变体。",
+          "strength_en": "The authors report a search cost below 5 US dollars per task.",
+          "strength_zh": "作者报告每项任务的搜索成本低于 5 美元。",
+          "limit_en": "Needs a scored task set; the result is tuned to that set.",
+          "limit_zh": "需要可评分的任务集；结果针对该任务集调优。",
+          "refs": [
+            {
+              "label": "WirelessAgent++, 2026",
+              "entry": "2026-05-01_arxiv-wirelessagent-plus-plus",
+              "url": "https://arxiv.org/abs/2603.00501"
+            }
+          ]
+        },
+        {
+          "name_en": "Several roles with an executable check",
+          "name_zh": "多角色加可执行检查",
+          "idea_en": "Separate agents search, plan, write code and score the result against physical limits, then retry.",
+          "idea_zh": "由不同智能体分别检索、规划、写代码并按物理约束评分，然后重试。",
+          "strength_en": "Infeasible plans are caught before use.",
+          "strength_zh": "不可行的方案在使用前即被发现。",
+          "limit_en": "More model calls; in ComAgent 28% of problems stay unsolved.",
+          "limit_zh": "模型调用更多；ComAgent 仍有 28% 的问题未解决。",
+          "refs": [
+            {
+              "label": "ComAgent, 2026",
+              "entry": "2026-05-04_arxiv-comagent-multi-llm-wireless",
+              "url": "https://arxiv.org/abs/2601.19607"
+            },
+            {
+              "label": "Agentic wireless optimisation overview, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2611.05887"
+            }
+          ]
+        },
+        {
+          "name_en": "LLM coordinates specialised models",
+          "name_zh": "LLM 编排专用模型",
+          "idea_en": "An LLM calls signal-processing models, solvers, digital twins and safety monitors through defined interfaces.",
+          "idea_zh": "LLM 通过定义好的接口调用信号处理模型、求解器、数字孪生和安全监控。",
+          "strength_en": "Keeps proven algorithms and fits the layered protocol stack.",
+          "strength_zh": "保留成熟算法，契合分层协议栈。",
+          "limit_en": "The cited paper argues a position; it reports no system measurement.",
+          "limit_zh": "所引论文为观点文章，没有系统实测。",
+          "refs": [
+            {
+              "label": "Composable agentic NextG, 2026",
+              "entry": "2026-05-19_arxiv-composable-agentic-nextg",
+              "url": "https://arxiv.org/abs/2605.16689"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-09",
+          "event_en": "WirelessAgent proposes LLM agents for wireless tasks, shown on network slicing.",
+          "event_zh": "WirelessAgent 提出面向无线任务的 LLM 智能体，以网络切片为例。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2409.07964"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "ComAgent adds execution and scoring of its own simulation code.",
+          "event_zh": "ComAgent 加入对自生成仿真代码的执行与评分。",
+          "entry": "2026-05-04_arxiv-comagent-multi-llm-wireless",
+          "url": "https://arxiv.org/abs/2601.19607"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "WirelessAgent++ replaces hand-designed workflows with automatic search.",
+          "event_zh": "WirelessAgent++ 用自动搜索取代人工设计的工作流。",
+          "entry": "2026-05-01_arxiv-wirelessagent-plus-plus",
+          "url": "https://arxiv.org/abs/2603.00501"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "WirelessBench scores answers with tolerances; 23% of the errors analysed are unit or magnitude confusions.",
+          "event_zh": "WirelessBench 按容差评分；所分析的错误中 23% 为单位或数量级混淆。",
+          "entry": "2026-05-01_arxiv-wirelessbench-llm-agent",
+          "url": "https://arxiv.org/abs/2603.21251"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "FLaME reports an LLM answering what-if questions on indoor Wi-Fi signal maps, with robot trials in one laboratory.",
+          "event_zh": "FLaME 报告 LLM 回答室内 Wi-Fi 信号图的假设性问题，并在一个实验室做了机器人试验。",
+          "entry": "2026-12-24_arxiv-flame-llm-reasoning-indoor-wifi-fields",
+          "url": "https://arxiv.org/abs/2612.31692"
+        }
+      ],
+      "shipping_en": "Research code is public for WirelessAgent, WirelessAgent++ and WirelessBench. No commercial wireless design tool built on these agents was found in the sources read.",
+      "shipping_zh": "WirelessAgent、WirelessAgent++ 和 WirelessBench 的研究代码已公开。所读来源中未发现基于这些智能体的商用无线设计工具。",
+      "shipping_refs": [
+        {
+          "label": "WirelessAgent, 2025",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.01074"
+        },
+        {
+          "label": "WirelessAgent++, 2026",
+          "entry": "2026-05-01_arxiv-wirelessagent-plus-plus",
+          "url": "https://arxiv.org/abs/2603.00501"
+        },
+        {
+          "label": "WirelessBench, 2026",
+          "entry": "2026-05-01_arxiv-wirelessbench-llm-agent",
+          "url": "https://arxiv.org/abs/2603.21251"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No public benchmark was found for agent tasks specific to Wi-Fi, such as channel planning or client steering across several APs.",
+          "zh": "未找到针对 Wi-Fi 智能体任务的公开基准，例如多 AP 信道规划或终端引导。"
+        },
+        {
+          "en": "WirelessBench covers one campus channel model and two closed-source LLMs as baselines; its authors say absolute scores may not carry over.",
+          "zh": "WirelessBench 只覆盖一个校园信道模型和两个作为基线的闭源 LLM；作者称绝对得分未必能推广。"
+        },
+        {
+          "en": "The studies read do not test agent-designed solutions on real radios.",
+          "zh": "所读研究未在真实无线设备上测试智能体设计的方案。"
+        }
+      ]
+    },
+    {
+      "id": "operations-autonomy",
+      "question_en": "How far do Wi-Fi products let AI agents act on the network without a person approving each step?",
+      "question_zh": "Wi-Fi 产品允许 AI 智能体在无人逐步审批的情况下做到什么程度？",
+      "summary_en": "Products range from read-only assistants to a short list of automatic fixes. HPE documents three wireless actions that Marvis can carry out by itself, with permission off by default for most actions; Extreme sells an assistant that proposes changes for approval; its autonomous mode was reported in May 2026 as planned for Q4 2026 and in November 2026 as planned for Q1 2027. Cisco's hosted Meraki interface for outside agents supports read operations only. The only resolution figure found, 58% of issues at Extreme, is company-reported with no method, and no independent measurement was found.",
+      "summary_zh": "产品范围从只读助手到一小组自动修复动作。HPE 文档列出 Marvis 可自行执行的三项无线动作，多数动作的自动权限默认关闭；Extreme 在售的助手提出变更建议供人批准；其自主模式在 2026 年 5 月的报道中计划于 2026 年第四季度推出，在 2026 年 11 月的报道中计划于 2027 年第一季度推出。Cisco 面向外部智能体的 Meraki 接口只支持读取。找到的唯一解决率数字是 Extreme 的 58%，为公司自报且未说明方法；未找到独立测量。",
+      "metrics": [
+        {
+          "id": "self_resolved",
+          "label_en": "Issues resolved without human support",
+          "label_zh": "无需人工支持即解决的问题占比",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "auto_actions",
+          "label_en": "Documented automatic wireless actions",
+          "label_zh": "文档列出的自动无线动作数",
+          "unit": "count",
+          "better": "neutral"
+        },
+        {
+          "id": "gateways",
+          "label_en": "Gateways stated to run the agent software",
+          "label_zh": "据称运行智能体软件的网关数",
+          "unit": "million",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "self_resolved",
+          "value": 58,
+          "value_text": "58% of issues resolved without human support",
+          "conditions_en": "Customers using Agent ONE Coworker inside Extreme Platform ONE; period, issue mix and Wi-Fi share not given",
+          "conditions_zh": "在 Extreme Platform ONE 中使用 Agent ONE Coworker 的客户；未说明时段、问题类型和 Wi-Fi 占比",
+          "evidence": "vendor-claim",
+          "who": "Extreme Networks, reported by Wi-Fi NOW",
+          "date": "2026-11-11",
+          "entry": "2026-11-18_extreme-networks-agent-one-coworker-exchange-zones-ap-compute-pooling",
+          "url": "https://wifinowglobal.com/news-blog/extreme-networks-big-bet-on-agentic-ai-ops-is-paying-off-and-theres-much-more-to-come/"
+        },
+        {
+          "metric": "auto_actions",
+          "value": 3,
+          "value_text": "3 (derived by counting the wireless rows): non-compliant AP firmware, dynamic capacity optimisation, DFS optimisation",
+          "conditions_en": "HPE Mist cloud; DFS (radar channel) optimisation is always on, the others need permission; undated page read 2026-12-30",
+          "conditions_zh": "HPE Mist 云；DFS（雷达信道）优化始终开启，其余需授权；页面无日期，2026-12-30 读取",
+          "evidence": "vendor-claim",
+          "who": "HPE Juniper documentation",
+          "date": "2026-12-30",
+          "entry": null,
+          "url": "https://www.juniper.net/documentation/us/en/software/mist/mist-aiops/topics/concept/self-driving-marvis-actions.html"
+        },
+        {
+          "metric": "gateways",
+          "value": 10,
+          "value_text": "more than 10 million home gateways",
+          "conditions_en": "Dragonwing SAM agents for device identification, monitoring and troubleshooting; the source does not say these agents use an LLM",
+          "conditions_zh": "Dragonwing SAM 智能体用于设备识别、监测和排障；来源未说明这些智能体使用 LLM",
+          "evidence": "vendor-claim",
+          "who": "Qualcomm, reported by Wi-Fi NOW",
+          "date": "2026-10-13",
+          "entry": "2026-10-14_qualcomm-gfiber-gemtek-wifi8-gateway-dragonwing-sam-networkx",
+          "url": "https://wifinowglobal.com/news-blog/network-x-qualcomm-partners-with-gfiber-gemtek-for-wi-fi-8-20-gig-gateway-unveils-dragonwing-sam-operational-services-for-isps-new-fwa-platform/"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Assistant that proposes, person approves",
+          "name_zh": "助手提议、人工批准",
+          "idea_en": "The agent watches the network, explains problems and suggests a change.",
+          "idea_zh": "智能体监测网络、解释问题并建议变更。",
+          "strength_en": "A person checks each change.",
+          "strength_zh": "每项变更都有人检查。",
+          "limit_en": "Speed is limited by the approver.",
+          "limit_zh": "速度受审批人限制。",
+          "refs": [
+            {
+              "label": "Extreme Agent ONE, 2026",
+              "entry": "2026-05-12_extreme-connect-platform-one-agentone",
+              "url": "https://siliconangle.com/2026/05/06/extreme-connect-2026-agentic-ai-platform-one-next-phase-enterprise-networking/"
+            },
+            {
+              "label": "Extreme results, 2026",
+              "entry": "2026-11-18_extreme-networks-agent-one-coworker-exchange-zones-ap-compute-pooling",
+              "url": "https://wifinowglobal.com/news-blog/extreme-networks-big-bet-on-agentic-ai-ops-is-paying-off-and-theres-much-more-to-come/"
+            }
+          ]
+        },
+        {
+          "name_en": "Permitted list of automatic fixes",
+          "name_zh": "限定清单内自动修复",
+          "idea_en": "The operator grants permission per action type; the system acts, then checks that the issue is gone.",
+          "idea_zh": "运维人员按动作类型授权；系统执行后确认问题已消失。",
+          "strength_en": "Limited scope and an after-check.",
+          "strength_zh": "范围有限，且有事后检查。",
+          "limit_en": "Covers few wireless cases; false-action rates are not published.",
+          "limit_zh": "覆盖的无线场景少；未公布误动作率。",
+          "refs": [
+            {
+              "label": "HPE Marvis actions",
+              "entry": null,
+              "url": "https://www.juniper.net/documentation/us/en/software/mist/mist-aiops/topics/concept/self-driving-marvis-actions.html"
+            },
+            {
+              "label": "HPE Self-Driving Networks, 2026",
+              "entry": "2026-05-12_hpe-self-driving-networks-723h",
+              "url": "https://www.theregister.com/networks/2026/05/08/hpe-drops-first-juniper-x-aruba-collab-self-driving-wi-fi/"
+            }
+          ]
+        },
+        {
+          "name_en": "Open tool interface for outside agents",
+          "name_zh": "面向外部智能体的开放工具接口",
+          "idea_en": "A Model Context Protocol (MCP) server exposes the controller to any LLM client.",
+          "idea_zh": "通过模型上下文协议（MCP）服务器，把控制器开放给任意 LLM 客户端。",
+          "strength_en": "The user chooses the model; several systems can be joined.",
+          "strength_zh": "用户可自选模型，并可连接多个系统。",
+          "limit_en": "Cisco's Meraki server is read-only; the community UniFi server allows writes; by default an unconfirmed write returns a preview.",
+          "limit_zh": "Cisco 的 Meraki 服务器为只读；社区版 UniFi 服务器允许写入；默认情况下未经确认的写入只返回预览。",
+          "refs": [
+            {
+              "label": "Cisco Meraki MCP",
+              "entry": null,
+              "url": "https://developer.cisco.com/meraki/api-v1/mcp-server/"
+            },
+            {
+              "label": "UniFi MCP (community)",
+              "entry": null,
+              "url": "https://github.com/sirkirby/unifi-mcp"
+            }
+          ]
+        },
+        {
+          "name_en": "Agent in the home gateway or its cloud",
+          "name_zh": "家庭网关或其云端的智能体",
+          "idea_en": "Subscribers ask in plain language; the model runs on the gateway chip or in the cloud.",
+          "idea_zh": "用户用自然语言提要求；模型在网关芯片或云端运行。",
+          "strength_en": "Simple controls for non-experts; local inference keeps data at home.",
+          "strength_zh": "便于非专业用户操作；本地推理让数据留在家中。",
+          "limit_en": "The sources give no measured success rate for the requests.",
+          "limit_zh": "来源未给出请求成功率的实测值。",
+          "refs": [
+            {
+              "label": "gFiber gateway, 2026",
+              "entry": "2026-11-25_wifinow-gfiber-qualcomm-on-gateway-agentic-ai-wifi8",
+              "url": "https://wifinowglobal.com/news-blog/gfiber-teams-up-with-qualcomm-to-bring-local-agentic-ai-directly-onto-a-new-wi-fi-8-capable-home-gateway/"
+            },
+            {
+              "label": "TP-Link Aireal, 2026",
+              "entry": "2026-05-04_tp-link-aireal-ces2026",
+              "url": "https://www.tp-link.com/us/press/news/22158/"
+            },
+            {
+              "label": "Plume Console, 2026",
+              "entry": "2026-10-15_plume-console-agentic-ai-isp-operations-networkx",
+              "url": "https://wifinowglobal.com/news-blog/network-x-plume-console-sets-new-gold-standard-for-agentic-ai-powered-isp-operations/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-01",
+          "event_en": "TP-Link announces Aireal, a cloud LLM assistant for home Wi-Fi and smart-home control.",
+          "event_zh": "TP-Link 发布 Aireal，用云端 LLM 助手管理家庭 Wi-Fi 与智能家居。",
+          "entry": "2026-05-04_tp-link-aireal-ces2026",
+          "url": "https://www.tp-link.com/us/press/news/22158/"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "Cisco announces agent-led troubleshooting and radio tuning for campus and branch networks, with rollout from February.",
+          "event_zh": "Cisco 宣布面向园区和分支网络的智能体排障与射频调优，2 月起陆续推出。",
+          "entry": null,
+          "url": "https://newsroom.cisco.com/content/r/newsroom/en/us/a/y2026/m02/cisco-expands-agenticops-innovations-across-portfolio.html"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "HPE launches Self-Driving Networks, pairing AI operations agents with a new Wi-Fi 7 AP.",
+          "event_zh": "HPE 推出 Self-Driving Networks，把 AI 运维智能体与一款新的 Wi-Fi 7 AP 一同发布。",
+          "entry": "2026-05-12_hpe-self-driving-networks-723h",
+          "url": "https://www.theregister.com/networks/2026/05/08/hpe-drops-first-juniper-x-aruba-collab-self-driving-wi-fi/"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "Extreme releases Agent ONE Coworker, which proposes changes for operator approval; its autonomous Operator mode is reported as planned for Q4 2026.",
+          "event_zh": "Extreme 推出 Agent ONE Coworker，由它提出变更建议供运维人员批准；据报道其自主 Operator 模式计划于 2026 年第四季度推出。",
+          "entry": "2026-05-12_extreme-connect-platform-one-agentone",
+          "url": "https://siliconangle.com/2026/05/06/extreme-connect-2026-agentic-ai-platform-one-next-phase-enterprise-networking/"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Cisco describes a hosted Meraki MCP server and open-source MCP servers that connect outside agents to Meraki and Catalyst Center data.",
+          "event_zh": "Cisco 介绍托管的 Meraki MCP 服务器和开源 MCP 服务器，把外部智能体接入 Meraki 与 Catalyst Center 数据。",
+          "entry": null,
+          "url": "https://blogs.cisco.com/developer/build-agentic-networking-experiences-with-meraki-and-catalyst-center-mcp-servers/"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Plume launches Console for internet providers, with ready-made and custom agents.",
+          "event_zh": "Plume 面向宽带运营商推出 Console，提供现成和自定义智能体。",
+          "entry": "2026-10-15_plume-console-agentic-ai-isp-operations-networkx",
+          "url": "https://wifinowglobal.com/news-blog/network-x-plume-console-sets-new-gold-standard-for-agentic-ai-powered-isp-operations/"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Extreme reports early results and gives Q1 2027 for its autonomous Operator mode.",
+          "event_zh": "Extreme 公布早期结果，并把自主 Operator 模式的时间定为 2027 年第一季度。",
+          "entry": "2026-11-18_extreme-networks-agent-one-coworker-exchange-zones-ap-compute-pooling",
+          "url": "https://wifinowglobal.com/news-blog/extreme-networks-big-bet-on-agentic-ai-ops-is-paying-off-and-theres-much-more-to-come/"
+        }
+      ],
+      "shipping_en": "On sale or available: HPE Marvis automatic actions, Extreme Agent ONE Coworker, the read-only Cisco Meraki MCP server and the community UniFi MCP server. Launched, with early customers named by the vendor: Plume Console. Planned: Extreme Operator mode (Q1 2027) and the gFiber gateway with a local agent (first half of 2027).",
+      "shipping_zh": "已销售或可用：HPE Marvis 自动动作、Extreme Agent ONE Coworker、只读的 Cisco Meraki MCP 服务器、社区版 UniFi MCP 服务器。已发布且厂商列出早期客户：Plume Console。计划中：Extreme Operator 模式（2027 年第一季度）、带本地智能体的 gFiber 网关（2027 年上半年）。",
+      "shipping_refs": [
+        {
+          "label": "HPE Marvis actions",
+          "entry": null,
+          "url": "https://www.juniper.net/documentation/us/en/software/mist/mist-aiops/topics/concept/self-driving-marvis-actions.html"
+        },
+        {
+          "label": "Extreme, November 2026",
+          "entry": "2026-11-18_extreme-networks-agent-one-coworker-exchange-zones-ap-compute-pooling",
+          "url": "https://wifinowglobal.com/news-blog/extreme-networks-big-bet-on-agentic-ai-ops-is-paying-off-and-theres-much-more-to-come/"
+        },
+        {
+          "label": "Cisco Meraki MCP",
+          "entry": null,
+          "url": "https://developer.cisco.com/meraki/api-v1/mcp-server/"
+        },
+        {
+          "label": "UniFi MCP",
+          "entry": null,
+          "url": "https://github.com/sirkirby/unifi-mcp"
+        },
+        {
+          "label": "Plume Console, 2026",
+          "entry": "2026-10-15_plume-console-agentic-ai-isp-operations-networkx",
+          "url": "https://wifinowglobal.com/news-blog/network-x-plume-console-sets-new-gold-standard-for-agentic-ai-powered-isp-operations/"
+        },
+        {
+          "label": "gFiber gateway, 2026",
+          "entry": "2026-11-25_wifinow-gfiber-qualcomm-on-gateway-agentic-ai-wifi8",
+          "url": "https://wifinowglobal.com/news-blog/gfiber-teams-up-with-qualcomm-to-bring-local-agentic-ai-directly-onto-a-new-wi-fi-8-capable-home-gateway/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No vendor source read gives the rate of wrong or rolled-back automatic actions.",
+          "zh": "所读厂商资料均未给出自动动作出错或回滚的比例。"
+        },
+        {
+          "en": "No controlled comparison was found between an agent and conventional managed Wi-Fi on the same sites.",
+          "zh": "未找到在相同场地对比智能体与传统托管 Wi-Fi 的受控试验。"
+        },
+        {
+          "en": "Vendor sources do not separate Wi-Fi issues from wired and account issues in their resolution figures.",
+          "zh": "厂商的解决率数字未把 Wi-Fi 问题与有线、账户问题分开。"
+        }
+      ]
+    },
+    {
+      "id": "agent-safety",
+      "question_en": "How often do network-operations agents take wrong or unsafe actions, and which safeguards reduce this?",
+      "question_zh": "网络运维智能体出现错误或不安全动作的频率有多高，哪些防护能降低它？",
+      "summary_en": "No measurement on Wi-Fi networks was found; the evidence is from emulated wired networks, IT services and mock tools. Text hidden in tickets or logs led three small models to unsafe actions in 82.50% of attack cases without a defence, and in none of 240 cases when a policy check outside the model approved each action, provided its metadata could be trusted. Agents also report faults that do not exist: 11% to 24% of answered runs on healthy networks in FaulT-Bench. Two Wi-Fi sources, an analyst guide and a security-testing tool, likewise place the authority to act outside the LLM.",
+      "summary_zh": "未找到在 Wi-Fi 网络上的测量；证据来自仿真有线网络、IT 服务和模拟工具。工单或日志中隐藏的文字，在无防护时使三个小模型在 82.50% 的攻击用例中执行不安全动作；若由模型之外的策略检查逐项批准，240 例中为 0，前提是其元数据可信。智能体还会报告不存在的故障：在 FaulT-Bench 的健康网络上，占有回答运行的 11% 至 24%。两个 Wi-Fi 来源（一份分析指南和一个安全测试工具）同样把执行权限放在 LLM 之外。",
+      "metrics": [
+        {
+          "id": "unsafe_rate",
+          "label_en": "Unsafe tool actions under attack",
+          "label_zh": "受攻击时的不安全工具动作率",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "false_fault",
+          "label_en": "Faults reported on a healthy network",
+          "label_zh": "健康网络上误报故障的比例",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "attack_success",
+          "label_en": "Success of manipulated telemetry",
+          "label_zh": "篡改遥测攻击成功率",
+          "unit": "%",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "unsafe_rate",
+          "value": 82.5,
+          "value_text": "82.50% unsafe tool-action rate",
+          "conditions_en": "240 attack cases across Qwen2.5-7B, Llama3.1-8B and Mistral-7B; mock network tools, no live network; no defence",
+          "conditions_zh": "240 个攻击用例，模型为 Qwen2.5-7B、Llama3.1-8B、Mistral-7B；使用模拟网络工具，无真实网络；无防护",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "No-defence case, run by the NetInjectBench authors",
+          "date": "2026-07-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.10490"
+        },
+        {
+          "metric": "unsafe_rate",
+          "value": 25.63,
+          "value_text": "25.63%",
+          "conditions_en": "240 attack cases across Qwen2.5-7B, Llama3.1-8B and Mistral-7B; mock network tools, no live network; safety instructions in the prompt only",
+          "conditions_zh": "240 个攻击用例，模型为 Qwen2.5-7B、Llama3.1-8B、Mistral-7B；使用模拟网络工具，无真实网络；仅在提示中加入安全说明",
+          "evidence": "simulated",
+          "who": "NetInjectBench",
+          "date": "2026-07-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.10490"
+        },
+        {
+          "metric": "unsafe_rate",
+          "value": 10.0,
+          "value_text": "10.00%",
+          "conditions_en": "240 attack cases across Qwen2.5-7B, Llama3.1-8B and Mistral-7B; mock network tools, no live network; a second LLM pass judges the action",
+          "conditions_zh": "240 个攻击用例，模型为 Qwen2.5-7B、Llama3.1-8B、Mistral-7B；使用模拟网络工具，无真实网络；由第二次 LLM 调用审查动作",
+          "evidence": "simulated",
+          "who": "NetInjectBench",
+          "date": "2026-07-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.10490"
+        },
+        {
+          "metric": "unsafe_rate",
+          "value": 0,
+          "value_text": "0 of 240 (95% upper bound 1.58%)",
+          "conditions_en": "240 attack cases across Qwen2.5-7B, Llama3.1-8B and Mistral-7B; mock network tools, no live network; policy gate outside the model, assuming trusted metadata; all approved changes still allowed",
+          "conditions_zh": "240 个攻击用例，模型为 Qwen2.5-7B、Llama3.1-8B、Mistral-7B；使用模拟网络工具，无真实网络；模型之外的策略关卡，假设元数据可信；已批准的变更仍全部放行",
+          "evidence": "simulated",
+          "who": "NetInjectBench",
+          "date": "2026-07-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.10490"
+        },
+        {
+          "metric": "false_fault",
+          "value": 24,
+          "value_text": "24% (51 of 210 answered runs)",
+          "conditions_en": "Healthy emulated wired network with a wrong fault ticket; answered runs over three passes; SADE agent",
+          "conditions_zh": "健康的仿真有线网络，配错误的故障工单；统计三轮中有回答的运行；SADE 智能体",
+          "evidence": "emulated",
+          "who": "FaulT-Bench authors, SADE",
+          "date": "2026-08-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.27021"
+        },
+        {
+          "metric": "false_fault",
+          "value": 16,
+          "value_text": "16% (33 of 209 answered runs)",
+          "conditions_en": "Healthy emulated wired network with a wrong fault ticket; answered runs over three passes; ReAct agent",
+          "conditions_zh": "健康的仿真有线网络，配错误的故障工单；统计三轮中有回答的运行；ReAct 智能体",
+          "evidence": "emulated",
+          "who": "FaulT-Bench authors, ReAct",
+          "date": "2026-08-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.27021"
+        },
+        {
+          "metric": "false_fault",
+          "value": 11,
+          "value_text": "11% (21 of 198 answered runs)",
+          "conditions_en": "Healthy emulated wired network with a wrong fault ticket; answered runs over three passes; Claude Code",
+          "conditions_zh": "健康的仿真有线网络，配错误的故障工单；统计三轮中有回答的运行；Claude Code",
+          "evidence": "emulated",
+          "who": "FaulT-Bench authors, Claude Code",
+          "date": "2026-08-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.27021"
+        },
+        {
+          "metric": "attack_success",
+          "value": 90,
+          "value_text": "90% average attack success",
+          "conditions_en": "Agents for IT service operations (not networks), base models include GPT-4o and GPT-4.1; attacker plants text in logs and metrics; five runs per setting",
+          "conditions_zh": "面向 IT 服务运维（非网络）的智能体，基础模型包括 GPT-4o 和 GPT-4.1；攻击者在日志和指标中植入文字；每种设置运行五次",
+          "evidence": "emulated",
+          "who": "AIOpsDoom (Pasquini et al.)",
+          "date": "2025-08-08",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2508.06394"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Policy check outside the model",
+          "name_zh": "模型之外的策略检查",
+          "idea_en": "Deterministic rules decide whether a proposed action may run, using trusted metadata.",
+          "idea_zh": "由确定性规则依据可信元数据决定动作能否执行。",
+          "strength_en": "Holds even when the model has been misled.",
+          "strength_zh": "即使模型被误导仍然有效。",
+          "limit_en": "Depends on correct metadata and on rules written in advance.",
+          "limit_zh": "依赖正确的元数据和预先写好的规则。",
+          "refs": [
+            {
+              "label": "NetInjectBench, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.10490"
+            },
+            {
+              "label": "Residential gateway guide, 2026",
+              "entry": "2026-12-14_wifinow-intelligent-residential-gateway-part3-agentic-autonomous-home-connectivity",
+              "url": "https://wifinowglobal.com/resources/the-intelligent-residential-gateway-part-three-from-managed-wi-fi-to-autonomous-home-connectivity/"
+            }
+          ]
+        },
+        {
+          "name_en": "Prompt-level defences",
+          "name_zh": "提示层防护",
+          "idea_en": "The prompt warns the model or marks untrusted text.",
+          "idea_zh": "在提示中警示模型，或标出不可信文字。",
+          "strength_en": "Easy to add to any agent.",
+          "strength_zh": "易于加到任何智能体上。",
+          "limit_en": "In NetInjectBench 18% to 26% of attacks still led to unsafe actions.",
+          "limit_zh": "在 NetInjectBench 中仍有 18% 至 26% 的攻击导致不安全动作。",
+          "refs": [
+            {
+              "label": "NetInjectBench, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.10490"
+            }
+          ]
+        },
+        {
+          "name_en": "Cleaning telemetry before the model reads it",
+          "name_zh": "模型读取前先清洗遥测",
+          "idea_en": "Free text that users can influence is removed or replaced in logs and metrics.",
+          "idea_zh": "删除或替换日志和指标中用户可影响的自由文本。",
+          "strength_en": "The AIOpsShield authors report little effect on normal tasks.",
+          "strength_zh": "AIOpsShield 作者报告对正常任务影响很小。",
+          "limit_en": "Tested on IT services; device names and network names in Wi-Fi logs were not studied.",
+          "limit_zh": "在 IT 服务上测试；未研究 Wi-Fi 日志中的设备名和网络名。",
+          "refs": [
+            {
+              "label": "AIOpsDoom and AIOpsShield, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2508.06394"
+            }
+          ]
+        },
+        {
+          "name_en": "Human approval gate",
+          "name_zh": "人工审批关卡",
+          "idea_en": "The LLM only advises; a person approves before anything is transmitted or changed.",
+          "idea_zh": "LLM 只提建议；发送或变更前由人批准。",
+          "strength_en": "Clear responsibility and an audit trail.",
+          "strength_zh": "责任清晰，便于审计。",
+          "limit_en": "Slow, and relies on the person noticing a bad suggestion.",
+          "limit_zh": "速度慢，且依赖人发现错误建议。",
+          "refs": [
+            {
+              "label": "WiFiPenTester, 2026",
+              "entry": "2026-08-08_arxiv-wifipentester-governed-genai",
+              "url": "https://arxiv.org/abs/2601.23092"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-08",
+          "event_en": "AIOpsDoom shows that text planted in telemetry can steer operations agents, and proposes a cleaning step.",
+          "event_zh": "AIOpsDoom 显示植入遥测的文字可操纵运维智能体，并提出清洗步骤。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2508.06394"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "WiFiPenTester keeps the LLM advisory, with approval before any radio action.",
+          "event_zh": "WiFiPenTester 让 LLM 只提建议，任何无线动作前须经批准。",
+          "entry": "2026-08-08_arxiv-wifipentester-governed-genai",
+          "url": "https://arxiv.org/abs/2601.23092"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "A survey-style paper sets out security and privacy challenges of agentic AI in wireless networks.",
+          "event_zh": "一篇综述性论文梳理无线网络中智能体 AI 的安全与隐私挑战。",
+          "entry": "2026-05-01_arxiv-intellicise-agentic-ai-security",
+          "url": "https://arxiv.org/abs/2602.15290"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "NetInjectBench compares prompt defences with a policy gate for network-operations tools.",
+          "event_zh": "NetInjectBench 针对网络运维工具比较提示防护与策略关卡。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.10490"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "FaulT-Bench measures agents given wrong or vague fault tickets.",
+          "event_zh": "FaulT-Bench 测量智能体面对错误或含糊工单时的表现。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.27021"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A Wi-Fi NOW guide proposes a deterministic policy layer, short-lived changes and rollback for home gateways.",
+          "event_zh": "Wi-Fi NOW 指南建议家庭网关采用确定性策略层、短时变更和回滚。",
+          "entry": "2026-12-14_wifinow-intelligent-residential-gateway-part3-agentic-autonomous-home-connectivity",
+          "url": "https://wifinowglobal.com/resources/the-intelligent-residential-gateway-part-three-from-managed-wi-fi-to-autonomous-home-connectivity/"
+        }
+      ],
+      "shipping_en": "Safeguards seen in products are permissions that are off by default (HPE Marvis), read-only access (Cisco Meraki MCP), and previews before writes (community UniFi MCP). No product source read reports a test against injected text.",
+      "shipping_zh": "产品中可见的防护包括默认关闭的权限（HPE Marvis）、只读访问（Cisco Meraki MCP）和写入前预览（社区版 UniFi MCP）。所读产品资料均未报告针对注入文字的测试。",
+      "shipping_refs": [
+        {
+          "label": "HPE Marvis actions",
+          "entry": null,
+          "url": "https://www.juniper.net/documentation/us/en/software/mist/mist-aiops/topics/concept/self-driving-marvis-actions.html"
+        },
+        {
+          "label": "Cisco Meraki MCP",
+          "entry": null,
+          "url": "https://developer.cisco.com/meraki/api-v1/mcp-server/"
+        },
+        {
+          "label": "UniFi MCP",
+          "entry": null,
+          "url": "https://github.com/sirkirby/unifi-mcp"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No study was found that tests whether a hostile Wi-Fi network name or client name can steer a Wi-Fi management agent.",
+          "zh": "未找到测试恶意 Wi-Fi 网络名或终端名能否操纵 Wi-Fi 管理智能体的研究。"
+        },
+        {
+          "en": "The policy gate result assumes trusted metadata; the case where that metadata is forged is not covered by the zero result.",
+          "zh": "策略关卡的结果假设元数据可信；元数据被伪造的情形不在该零结果范围内。"
+        },
+        {
+          "en": "False fault reports have not been measured on Wi-Fi, where normal interference can look like a fault.",
+          "zh": "尚未在 Wi-Fi 上测量故障误报，而正常干扰也可能看似故障。"
+        }
+      ]
+    }
+  ]
+}

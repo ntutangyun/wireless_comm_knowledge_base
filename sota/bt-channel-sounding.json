@@ -1,0 +1,1430 @@
+{
+  "schema_version": 1,
+  "topic": "bt-channel-sounding",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: all 15 primary knowledge-base entries and the secondary entry on Samsung SmartTag3, plus evaluation papers on commercial boards, attack papers, student theses, and developer pages from Apple and Google. Numbers are the authors’ own and few have been repeated by others. Blind spots: five journal papers (Infineon 2024, Shoudha 2022, Seo and Joo 2026, two by Gunia and Ellinger 2026) and three student theses were read only as abstracts; Nordic’s developer forum and blog could not be opened; Chinese-language sources were not searched. Kinds of entries that got no thread: chip announcements without ranging figures (cited under shipping) and the physical-layer simulator, which reports no accuracy.",
+  "coverage_zh": "已阅读：知识库全部 15 篇主条目和关于三星 SmartTag3 的次要条目，另有商用开发板评测论文、攻击论文、学生学位论文，以及 Apple 和 Google 的开发者页面。数值均为作者自述，很少经他人复现。盲区：五篇期刊论文（Infineon 2024、Shoudha 2022、Seo 与 Joo 2026、Gunia 与 Ellinger 2026 年的两篇）和三篇学位论文只读到摘要；Nordic 开发者论坛和博客无法打开；未检索中文资料。未单列主题的条目类型：没有测距数据的芯片发布（在产品部分引用），以及未报告精度的物理层仿真器。",
+  "threads": [
+    {
+      "id": "ranging-error",
+      "question_en": "How far off is a Bluetooth Channel Sounding distance in real rooms and outdoors?",
+      "question_zh": "在真实房间和室外，蓝牙信道探测测出的距离误差有多大？",
+      "summary_en": "Independent tests on commercial boards put typical errors between a few tenths of a metre and about 3 m, depending on distance, obstruction and algorithm. The error exceeded by one estimate in ten is reported between 0.56 m and about 2.5 m when the algorithm suits the setting; an unsuited one reached about 8 m. The \"centimetre-level\" wording used by vendors is not matched by these measurements, except at a metre or less in favourable device poses. Several studies find that no single algorithm holds up everywhere: the super-resolution method MUSIC did better indoors within 10 m, and a plain phase-slope fit did better at longer range and outdoors.",
+      "summary_zh": "在商用开发板上的独立测试中，典型误差从零点几米到约 3 m 不等，取决于距离、遮挡和算法。算法适合场景时，约十分之一估计会超过的误差为 0.56 m 到约 2.5 m；算法不适合时达到约 8 m。除 1 m 以内且设备姿态有利的情况外，这些测量没有达到厂商所说的“厘米级”。多项研究发现没有一种算法处处适用：超分辨方法 MUSIC 在 10 m 以内的室内更好，简单的相位斜率拟合在更远距离和室外更好。",
+      "metrics": [
+        {
+          "id": "error_p90",
+          "label_en": "Error at about the 90th percentile",
+          "label_zh": "约 90 分位误差",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "error_typical",
+          "label_en": "Typical error (mean absolute or root-mean-square, as stated in each row)",
+          "label_zh": "典型误差（平均绝对误差或均方根误差，见各行说明）",
+          "unit": "m",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "error_p90",
+          "value": 0.56,
+          "value_text": "below 0.56 m in 90% of the measurements",
+          "conditions_en": "Office with people moving; single- and dual-antenna set-ups; the abstract does not say which one the figure refers to, nor the distances or hardware",
+          "conditions_zh": "办公室，有人员走动；含单天线和双天线配置；摘要未说明该数值对应哪种配置，也未给出距离和硬件",
+          "evidence": "testbed",
+          "who": "Jiang (Lund University, master’s thesis)",
+          "date": "2026-06-23",
+          "entry": null,
+          "url": "https://lup.lub.lu.se/student-papers/record/9242320"
+        },
+        {
+          "metric": "error_p90",
+          "value": 1.2,
+          "value_text": "90% peak error at most 1.2 m with data-dependent adaptation and tracking; at most 1.6 m without adaptation",
+          "conditions_en": "Complex indoor environments; Infineon Bluetooth prototype; minimum-variance (MVDR) processing chain; distances not given in the abstract",
+          "conditions_zh": "复杂室内环境；Infineon 蓝牙原型；最小方差（MVDR）处理流程；摘要未给出距离",
+          "evidence": "testbed",
+          "who": "Santra et al. (Infineon)",
+          "date": "2024-09-09",
+          "entry": null,
+          "url": "https://doi.org/10.1109/LSENS.2024.3456002"
+        },
+        {
+          "metric": "error_p90",
+          "value": 2.0,
+          "value_text": "errors below 2 m in more than 90% of over 800 measurements",
+          "conditions_en": "Open field, line of sight, 1 to 72 m; phase-slope and FFT algorithms; two nRF54L15 boards, one antenna each; distance reference from a measuring wheel",
+          "conditions_zh": "开阔场地，视距，1–72 m；相位斜率与 FFT 算法；两块 nRF54L15 开发板，各一根天线；距离参考用测距轮",
+          "evidence": "testbed",
+          "who": "Wieme et al. (Ghent University, imec)",
+          "date": "2025-10-20",
+          "entry": null,
+          "url": "https://imec-publications.be/bitstreams/e98519f5-ceab-4944-b0e8-c3ad214ce8eb/download"
+        },
+        {
+          "metric": "error_p90",
+          "value": 2.5,
+          "value_text": "below 2.5 m in 87% of cases with the phase-slope method; about 8 m at the same percentile with MUSIC",
+          "conditions_en": "Warehouse laboratory with metal racks, line of sight, up to 20 m; two nRF54L15 boards, one antenna each; the stated percentile is the 87th",
+          "conditions_zh": "带金属货架的仓库实验室，视距，最远 20 m；两块 nRF54L15，各一根天线；原文给出的是 87 分位",
+          "evidence": "testbed",
+          "who": "Wieme et al. (Ghent University, imec)",
+          "date": "2025-10-20",
+          "entry": null,
+          "url": "https://imec-publications.be/bitstreams/e98519f5-ceab-4944-b0e8-c3ad214ce8eb/download"
+        },
+        {
+          "metric": "error_typical",
+          "value": 0.718,
+          "value_text": "root-mean-square error 0.718 m",
+          "conditions_en": "Open area outdoors, unobstructed, robot driving past a point 1.2 m to the side of its path; two nRF54L15 boards",
+          "conditions_zh": "室外开阔区域，无遮挡，机器人从路径侧方 1.2 m 处的测点旁驶过；两块 nRF54L15",
+          "evidence": "testbed",
+          "who": "Pedestrian-localization study (arXiv 2605.18295)",
+          "date": "2026-05-18",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2605.18295"
+        },
+        {
+          "metric": "error_typical",
+          "value": 0.226,
+          "value_text": "root-mean-square error 0.226 m for ultra-wideband (UWB) in the same run",
+          "conditions_en": "Same open-area run, UWB reference measured with Qorvo DWM3001CDK boards",
+          "conditions_zh": "同一次开阔区域实验，超宽带（UWB）对照，使用 Qorvo DWM3001CDK",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "UWB baseline in arXiv 2605.18295, measured by its authors",
+          "date": "2026-05-18",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2605.18295"
+        },
+        {
+          "metric": "error_typical",
+          "value": 2.75,
+          "value_text": "root-mean-square error 2.75 m (1.39 m unobstructed at the same place)",
+          "conditions_en": "Next to a building, a person blocking the direct path, same boards and path; UWB gave 1.958 m in this run",
+          "conditions_zh": "建筑物旁，由人遮挡直达路径，开发板与路线相同；同次实验中 UWB 为 1.958 m",
+          "evidence": "testbed",
+          "who": "Pedestrian-localization study (arXiv 2605.18295)",
+          "date": "2026-05-18",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2605.18295"
+        },
+        {
+          "metric": "error_typical",
+          "value": 1.6417,
+          "value_text": "mean absolute error 164.17 cm over all runs; 19.70 to 39.15 cm at 1 to 3 ft, 195 to 266 cm beyond 5 ft",
+          "conditions_en": "Indoor corridor, nine distances from 0.30 to 9.14 m, nine poses of one device; EFR32xG24 Channel Sounding kits, phase-based ranging, two antennas",
+          "conditions_zh": "室内走廊，0.30–9.14 m 共九个距离，一端设备九种姿态；EFR32xG24 信道探测套件，相位测距，双天线",
+          "evidence": "testbed",
+          "who": "Bapat and Nagaraj",
+          "date": "2026-09-01",
+          "entry": "2026-09-02_arxiv-ble-cs-imu-orientation-ranging-correction",
+          "url": "https://arxiv.org/abs/2609.00650"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Phase-slope fit",
+          "name_zh": "相位斜率拟合",
+          "idea_en": "Phase-based ranging (PBR) measures the phase of a tone on up to 72 channels; the slope of phase against frequency gives the distance.",
+          "idea_zh": "相位测距（PBR）在最多 72 个信道上测量单音的相位；相位随频率变化的斜率即对应距离。",
+          "strength_en": "Very light to compute; held up better than MUSIC in the warehouse beyond 10 m and in open fields.",
+          "strength_zh": "计算量很小；在仓库 10 m 以外和开阔场地中比 MUSIC 稳定。",
+          "limit_en": "Reflections bend the slope and bias the result; clearly worse than MUSIC in the obstructed indoor test.",
+          "limit_zh": "反射会使斜率弯曲并带来偏差；在有遮挡的室内测试中明显差于 MUSIC。",
+          "refs": [
+            {
+              "label": "Wieme et al., 2025",
+              "entry": null,
+              "url": "https://imec-publications.be/bitstreams/e98519f5-ceab-4944-b0e8-c3ad214ce8eb/download"
+            },
+            {
+              "label": "Channel Sounding simulator, 2026",
+              "entry": "2026-08-19_arxiv-bt-channel-sounding-phy-simulator-impairments",
+              "url": "https://arxiv.org/abs/2608.17497"
+            }
+          ]
+        },
+        {
+          "name_en": "Super-resolution (MUSIC, MVDR)",
+          "name_zh": "超分辨算法（MUSIC、MVDR）",
+          "idea_en": "Separate the direct path from reflections using the full set of tones, then take the earliest path.",
+          "idea_zh": "利用全部单音把直达路径与反射路径分开，再取最早到达的路径。",
+          "strength_en": "Better separation of paths inside the 80 MHz band; one study reports a 58% accuracy gain from its refinements.",
+          "strength_zh": "在 80 MHz 频带内更好地分离路径；有研究报告其改进使精度提升 58%。",
+          "limit_en": "Sensitive to settings and missing channels; the Ghent group found it could not keep the 90th-percentile error under 1 m consistently, even with calibration and several antennas.",
+          "limit_zh": "对参数设置和缺失信道敏感；Ghent 团队发现即使做了校准并使用多天线，也无法稳定地把 90 分位误差控制在 1 m 以内。",
+          "refs": [
+            {
+              "label": "Shoudha et al., 2022",
+              "entry": null,
+              "url": "https://doi.org/10.1109/ACCESS.2022.3165653"
+            },
+            {
+              "label": "Santra et al., 2024",
+              "entry": null,
+              "url": "https://doi.org/10.1109/LSENS.2024.3456002"
+            },
+            {
+              "label": "Wieme et al., IPIN 2026",
+              "entry": null,
+              "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+            }
+          ]
+        },
+        {
+          "name_en": "Round-trip time as a coarse check",
+          "name_zh": "用往返时间做粗略校验",
+          "idea_en": "Time packets in both directions (RTT) and use the result to reject phase estimates that are clearly wrong.",
+          "idea_zh": "对双向数据包计时（RTT），用其结果剔除明显错误的相位估计。",
+          "strength_en": "Independent of the phase ambiguity; helps against outliers.",
+          "strength_zh": "不受相位模糊影响；有助于剔除离群值。",
+          "limit_en": "Coarser than phase; an IEEE society article gives 1 to 2 m in practice.",
+          "limit_zh": "比相位测距粗；IEEE 学会的一篇文章给出的实际精度为 1–2 m。",
+          "refs": [
+            {
+              "label": "IEEE SPS article, 2026",
+              "entry": null,
+              "url": "https://signalprocessingsociety.org/newsletter/2026/07/are-we-there-yet-indoor-localization-and-tracking"
+            },
+            {
+              "label": "RA-PDoA, 2026",
+              "entry": "2026-11-10_arxiv-ble-cs-ra-pdoa-scalable-localization",
+              "url": "https://arxiv.org/abs/2611.09451"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned filling of missing tones",
+          "name_zh": "用学习方法补全缺失单音",
+          "idea_en": "A small neural network rebuilds channels that are reserved or disturbed before the distance is computed.",
+          "idea_zh": "在计算距离之前，用小型神经网络重建被保留或受干扰的信道。",
+          "strength_en": "Close to a full-band reference when few tones are missing, with up to 60.5 kB of extra memory.",
+          "strength_zh": "缺失单音较少时接近全频带参考，额外内存最多 60.5 kB。",
+          "limit_en": "Large gaps remain a problem: the IPIN 2026 study dropped measurements with more than 10 adjacent channels missing.",
+          "limit_zh": "较大的缺口仍难处理：IPIN 2026 的研究剔除了连续缺失超过 10 个信道的测量。",
+          "refs": [
+            {
+              "label": "Missing-tone ranging, 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2211.00502"
+            },
+            {
+              "label": "Wieme et al., IPIN 2026",
+              "entry": null,
+              "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-04",
+          "event_en": "Two-way Bluetooth phase ranging with refined super-resolution reports a 58% accuracy gain on collected data, before the feature was standardized.",
+          "event_zh": "在该特性标准化之前，改进的超分辨双向蓝牙相位测距在实采数据上报告精度提升 58%。",
+          "entry": null,
+          "url": "https://doi.org/10.1109/ACCESS.2022.3165653"
+        },
+        {
+          "date": "2024-09",
+          "event_en": "Bluetooth Core 6.0 adds Channel Sounding, combining phase-based ranging and round-trip time.",
+          "event_zh": "蓝牙核心规范 6.0 加入信道探测，结合相位测距与往返时间。",
+          "entry": "2026-09-02_arxiv-ble-cs-imu-orientation-ranging-correction",
+          "url": "https://arxiv.org/abs/2609.00650"
+        },
+        {
+          "date": "2024-09",
+          "event_en": "Infineon authors report a 90% error of at most 1.2 m indoors on a prototype.",
+          "event_zh": "Infineon 作者在原型上报告室内 90% 误差不超过 1.2 m。",
+          "entry": null,
+          "url": "https://doi.org/10.1109/LSENS.2024.3456002"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "Ghent University and imec publish an evaluation on commercial boards with over 20,000 public measurements, later reused by the tone-selection paper listed under interference.",
+          "event_zh": "Ghent 大学与 imec 发布商用开发板评测和 2 万多条公开测量数据，后被“干扰”主题下的单音选择论文使用。",
+          "entry": null,
+          "url": "https://doi.org/10.1109/ACCESS.2025.3623242"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "A side-by-side outdoor test on a robot finds lower error for UWB in every configuration.",
+          "event_zh": "机器人室外并排测试中，UWB 在每种配置下的误差都更低。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2605.18295"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A cross-vendor study of eight set-ups reports that sub-metre error at the 90th percentile is not reached consistently.",
+          "event_zh": "一项覆盖八种配置的跨厂商研究报告，90 分位误差无法稳定达到亚米级。",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+        }
+      ],
+      "shipping_en": "Phones: Android has a ranging interface that includes Channel Sounding from Android 16, on select models, and iOS 27 supports it on iPhones with Apple’s N1 chip (iPhone 17 and later, except the 17e according to Nordic). Trackers: Samsung Galaxy SmartTag3 uses it for guidance from up to 60 m in line of sight, with UWB nearby, and Google’s Pixel Tag carries both. Press reports infer that Apple’s new Siri Remote uses it too; Apple has not said so in the sources read. Chips and modules come from Nordic, Silicon Labs, NXP and others. None of the product pages read gives a measured error distribution.",
+      "shipping_zh": "手机：Android 16 起的测距接口包含信道探测，仅部分机型支持；iOS 27 在搭载 Apple N1 芯片的 iPhone 上支持（iPhone 17 及以后，Nordic 称 17e 除外）。防丢器：三星 Galaxy SmartTag3 用它在视距条件下最远 60 m 提供引导，近处改用 UWB；Google Pixel Tag 同时具备两者。媒体推断 Apple 新款 Siri Remote 也使用该技术，但所读资料中 Apple 未予说明。芯片和模组来自 Nordic、Silicon Labs、NXP 等。所读产品页面均未给出实测误差分布。",
+      "shipping_refs": [
+        {
+          "label": "Android ranging guide",
+          "entry": null,
+          "url": "https://developer.android.com/develop/connectivity/ranging"
+        },
+        {
+          "label": "Apple WWDC26 session 369",
+          "entry": null,
+          "url": "https://developer.apple.com/videos/play/wwdc2026/369/"
+        },
+        {
+          "label": "Nordic on iPhone support, 2026",
+          "entry": "2026-11-05_nordic-channel-sounding-comes-to-iphone-ios-27-ipt",
+          "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/bluetooth-channel-sounding-comes-to-iphone-distance-measurement-for-both-ecosystems"
+        },
+        {
+          "label": "Samsung SmartTag3, 2026",
+          "entry": "2026-10-12_samsung-smarttag3-ble-channel-sounding-uwb",
+          "url": "https://news.samsung.com/au/samsung-galaxy-smarttag3-makes-it-easier-to-keep-track-of-what-matters"
+        },
+        {
+          "label": "Google Pixel Tag, 2026",
+          "entry": null,
+          "url": "https://www.androidcentral.com/accessories/the-pixel-tag-takes-googles-find-hub-network-to-the-next-level"
+        },
+        {
+          "label": "Pixel Tag on sale, 2026",
+          "entry": null,
+          "url": "https://9to5google.com/2026/11/15/google-pixel-tag-find-hub-problems/"
+        },
+        {
+          "label": "Siri Remote report, 2026",
+          "entry": "2026-10-20_appleinsider-siri-remote-precision-finding-bluetooth-channel-sounding",
+          "url": "https://appleinsider.com/articles/26/10/14/precision-finding-on-the-new-siri-remote-comes-with-an-unexpected-catch"
+        },
+        {
+          "label": "Nordic nRF54L15 Tag, 2026",
+          "entry": "2026-07-06_nordic-nrf54l15-tag-channel-sounding",
+          "url": "https://www.cnx-software.com/2026/06/23/nordic-nrf54l15-tag-prototyping-platform-supports-bluetooth-channel-sounding-matter-edge-ai/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent error distribution was found for a finished phone-and-tag pair in homes; phone data read here is one small test of a Pixel 10 in an anechoic chamber.",
+          "zh": "没有找到成品手机与防丢器在家庭环境中的独立误差分布；这里读到的手机数据仅为 Pixel 10 在消声室中的一次小规模测试。"
+        },
+        {
+          "en": "The sources use different error measures (mean, root-mean-square, percentiles) and distances, and no shared benchmark was found besides the Ghent dataset.",
+          "zh": "各资料采用的误差指标（均值、均方根、分位数）和距离不同，除 Ghent 数据集外未找到共同的基准。"
+        },
+        {
+          "en": "No algorithm in the sources read is shown to work both within 10 m in clutter and beyond 10 m without switching method.",
+          "zh": "所读资料中没有一种算法能在不切换方法的情况下，同时适用于 10 m 以内的杂乱环境和 10 m 以外的距离。"
+        }
+      ]
+    },
+    {
+      "id": "hardware-and-orientation",
+      "question_en": "How much do the board, the antennas and the way a device is held change the measured distance, and can calibration fix it?",
+      "question_zh": "开发板、天线和设备姿态会使测得的距离变化多少？校准能否解决？",
+      "summary_en": "Even with no reflections at all, uncalibrated boards from different vendors are off by about 0.4 to 2.3 m on average at a true distance of 3 m, partly because of cable and antenna delay. A fixed offset per product removes much of this, but offsets measured per pose in a chamber do not carry over well to real rooms. Two antennas on both sides gave more stable results than one antenna on either side. Pose alone can move the error at under 1 m from about 9 cm to 58 cm; correcting it with a motion sensor works in one corridor and is untested elsewhere.",
+      "summary_zh": "即使完全没有反射，不同厂商未经校准的开发板在真实距离 3 m 处平均也会偏差约 0.4–2.3 m，部分来自线缆和天线时延。为每种产品设一个固定偏移量可消除其中大部分，但在消声室中按姿态测得的偏移量不能很好地迁移到真实房间。两端各用两根天线比任一端只用一根天线更稳定。仅姿态变化就能使 1 m 以内的误差从约 9 cm 变到 58 cm；用运动传感器修正在一条走廊中有效，其他环境未经测试。",
+      "metrics": [
+        {
+          "id": "chamber_error",
+          "label_en": "Mean absolute error in an anechoic chamber, uncalibrated",
+          "label_zh": "消声室平均绝对误差（未校准）",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "room_error",
+          "label_en": "Mean absolute error in a furnished room",
+          "label_zh": "真实房间内平均绝对误差",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "error_cut",
+          "label_en": "Error reduction reported for a remedy",
+          "label_zh": "改进措施带来的误差降幅",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "chamber_error",
+          "value": 0.44,
+          "value_text": "0.44 m (standard deviation 0.47 m), averaged over poses",
+          "conditions_en": "Silicon Labs xG24 boards, two antennas on each side; 3 m; the authors suspect the chip already corrects its raw data",
+          "conditions_zh": "Silicon Labs xG24，两端各两根天线；3 m；作者推测芯片已对原始数据做过修正",
+          "evidence": "testbed",
+          "who": "Wieme et al. (IPIN 2026)",
+          "date": "2026-10",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+        },
+        {
+          "metric": "chamber_error",
+          "value": 0.6,
+          "value_text": "0.60 m (standard deviation 0.27 m), averaged over poses",
+          "conditions_en": "NXP MCX W72 boards, two antennas on each side; 3 m",
+          "conditions_zh": "NXP MCX W72，两端各两根天线；3 m",
+          "evidence": "testbed",
+          "who": "Wieme et al. (IPIN 2026)",
+          "date": "2026-10",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+        },
+        {
+          "metric": "chamber_error",
+          "value": 0.71,
+          "value_text": "0.71 m (standard deviation 0.31 m); some poses read up to 4 m",
+          "conditions_en": "Google Pixel 10 with an nRF54L15 board; 3 m; limited set of measurements",
+          "conditions_zh": "Google Pixel 10 与 nRF54L15 开发板；3 m；测量数量有限",
+          "evidence": "testbed",
+          "who": "Wieme et al. (IPIN 2026)",
+          "date": "2026-10",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+        },
+        {
+          "metric": "chamber_error",
+          "value": 1.05,
+          "value_text": "1.05 m (standard deviation 0.63 m), averaged over poses",
+          "conditions_en": "Two nRF54L15 boards, one on-board antenna each; 3 m",
+          "conditions_zh": "两块 nRF54L15，各一根板载天线；3 m",
+          "evidence": "testbed",
+          "who": "Wieme et al. (IPIN 2026)",
+          "date": "2026-10",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+        },
+        {
+          "metric": "room_error",
+          "value": 0.47,
+          "value_text": "0.47 m after one fixed offset (1.72 m raw)",
+          "conditions_en": "Care room, line of sight, 1.5 m vertical spacing; Ezurio modules, two antennas on each side; single-shot estimates",
+          "conditions_zh": "护理室，视距，垂直间距 1.5 m；Ezurio 模组，两端各两根天线；单次估计",
+          "evidence": "testbed",
+          "who": "Wieme et al. (IPIN 2026)",
+          "date": "2026-10",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+        },
+        {
+          "metric": "room_error",
+          "value": 0.62,
+          "value_text": "0.62 m after one fixed offset (2.77 m raw; the authors put the delay of the antenna cables at roughly 0.9 m of that)",
+          "conditions_en": "Same room and spacing; nRF54L15 boards with two external antennas on each side",
+          "conditions_zh": "同一房间与间距；nRF54L15 开发板，两端各两根外接天线",
+          "evidence": "testbed",
+          "who": "Wieme et al. (IPIN 2026)",
+          "date": "2026-10",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+        },
+        {
+          "metric": "room_error",
+          "value": 1.22,
+          "value_text": "1.22 m after one fixed offset (2.06 m raw)",
+          "conditions_en": "Same room and spacing; nRF54L15 boards with one antenna each",
+          "conditions_zh": "同一房间与间距；nRF54L15 开发板，各一根天线",
+          "evidence": "testbed",
+          "who": "Wieme et al. (IPIN 2026)",
+          "date": "2026-10",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+        },
+        {
+          "metric": "error_cut",
+          "value": 74.6,
+          "value_text": "74.6% lower mean absolute error, tested on poses left out of training",
+          "conditions_en": "Random forest fed by a motion sensor (IMU); EFR32xG24 kits, one corridor, only one of the two devices was turned",
+          "conditions_zh": "以运动传感器（IMU）为输入的随机森林；EFR32xG24 套件，一条走廊，仅转动两台设备中的一台",
+          "evidence": "testbed",
+          "who": "Bapat and Nagaraj",
+          "date": "2026-09-01",
+          "entry": "2026-09-02_arxiv-ble-cs-imu-orientation-ranging-correction",
+          "url": "https://arxiv.org/abs/2609.00650"
+        },
+        {
+          "metric": "error_cut",
+          "value": 58,
+          "value_text": "58% lower error on average (root-mean-square and maximum error)",
+          "conditions_en": "Multi-antenna set-up judged optimal by the author, against one antenna; office with strong reflections; hardware not given in the abstract",
+          "conditions_zh": "作者认定的最优多天线配置与单天线对比；反射较强的办公室；摘要未给出硬件",
+          "evidence": "testbed",
+          "who": "van de Water (TU Delft, master’s thesis)",
+          "date": "2025-07-07",
+          "entry": null,
+          "url": "https://repository.tudelft.nl/record/uuid:f89894f9-7782-47d5-b016-eea83fa65648"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "One fixed offset per product",
+          "name_zh": "每种产品一个固定偏移量",
+          "idea_en": "Measure the average bias of a hardware design once and subtract it.",
+          "idea_zh": "对某一硬件设计测一次平均偏差并予以扣除。",
+          "strength_en": "Simple; in complex rooms it was often more robust than per-pose offsets.",
+          "strength_zh": "简单；在复杂房间中往往比按姿态校准更稳健。",
+          "limit_en": "Must be redone for each antenna and board design; it made one platform worse because its data were already corrected.",
+          "limit_zh": "每种天线和电路板设计都要重做；某平台的数据已内部修正，再加偏移反而变差。",
+          "refs": [
+            {
+              "label": "Wieme et al., IPIN 2026",
+              "entry": null,
+              "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+            },
+            {
+              "label": "Google Find Hub tag requirements",
+              "entry": null,
+              "url": "https://developers.google.com/nearby/fast-pair/specifications/devicefeaturerequirement/devicefeaturerequirement_locatortags"
+            }
+          ]
+        },
+        {
+          "name_en": "Antenna diversity",
+          "name_zh": "天线分集",
+          "idea_en": "Repeat the tone exchange over several antenna pairs and average or select among them.",
+          "idea_zh": "在多对天线上重复单音交换，再做平均或选择。",
+          "strength_en": "Shortens the tail of large errors; two antennas at both ends avoid a single weak point.",
+          "strength_zh": "缩短大误差的长尾；两端各两根天线可避免单点薄弱。",
+          "limit_en": "Costs board space, a switch and airtime, which small tags lack.",
+          "limit_zh": "占用电路板面积、开关和空口时间，小型标签难以承受。",
+          "refs": [
+            {
+              "label": "Wieme et al., IPIN 2026",
+              "entry": null,
+              "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+            },
+            {
+              "label": "van de Water, 2025",
+              "entry": null,
+              "url": "https://repository.tudelft.nl/record/uuid:f89894f9-7782-47d5-b016-eea83fa65648"
+            },
+            {
+              "label": "Metirionic MARS, 2026",
+              "entry": "2026-08-03_metirionic-cs-distance-angle-mars",
+              "url": "https://markets.financialcontent.com/clarkebroadcasting.mymotherlode/article/gnwcq-2026-3-9-metirionic-debuts-industry-first-bluetooth-channel-sounding-solution-for-simultaneous-distance-and-angle-precision"
+            }
+          ]
+        },
+        {
+          "name_en": "Pose correction with a motion sensor",
+          "name_zh": "用运动传感器修正姿态误差",
+          "idea_en": "Train a model that maps tilt and rotation to the expected ranging error.",
+          "idea_zh": "训练模型，把倾斜和旋转映射为预期测距误差。",
+          "strength_en": "Works in software on boards that already have the sensor.",
+          "strength_zh": "对已带传感器的板卡，仅需软件即可实现。",
+          "limit_en": "Shown in one corridor; the IPIN 2026 study finds pose effects largely hidden by reflections in real rooms.",
+          "limit_zh": "仅在一条走廊中验证；IPIN 2026 的研究发现真实房间中姿态影响大多被反射掩盖。",
+          "refs": [
+            {
+              "label": "Bapat and Nagaraj, 2026",
+              "entry": "2026-09-02_arxiv-ble-cs-imu-orientation-ranging-correction",
+              "url": "https://arxiv.org/abs/2609.00650"
+            },
+            {
+              "label": "Wieme et al., IPIN 2026",
+              "entry": null,
+              "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-07",
+          "event_en": "A TU Delft thesis reports 58% lower error with several antennas in an office.",
+          "event_zh": "TU Delft 一篇论文报告办公室中使用多天线可使误差降低 58%。",
+          "entry": null,
+          "url": "https://repository.tudelft.nl/record/uuid:f89894f9-7782-47d5-b016-eea83fa65648"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "The Ghent evaluation finds a few poses and height differences that fail far more often than the rest.",
+          "event_zh": "Ghent 的评测发现少数姿态和高度差组合的失败率远高于其他情况。",
+          "entry": null,
+          "url": "https://doi.org/10.1109/ACCESS.2025.3623242"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "Metirionic demonstrates distance and bearing from one Channel Sounding exchange with four antennas; the accuracy is the company’s claim.",
+          "event_zh": "Metirionic 演示用四根天线从一次信道探测交换中同时得到距离和方位；精度为该公司自述。",
+          "entry": "2026-08-03_metirionic-cs-distance-angle-mars",
+          "url": "https://markets.financialcontent.com/clarkebroadcasting.mymotherlode/article/gnwcq-2026-3-9-metirionic-debuts-industry-first-bluetooth-channel-sounding-solution-for-simultaneous-distance-and-angle-precision"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "A comparison of four commercial platforms covers pose, distance, environment, mode, settings and movement, and advises choosing devices per deployment.",
+          "event_zh": "一项对四个商用平台的比较涵盖姿态、距离、环境、模式、参数和移动，建议按部署场景选择设备。",
+          "entry": null,
+          "url": "https://doi.org/10.1109/ACCESS.2026.3711332"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A motion-sensor correction reports 74.6% lower error on poses not seen in training.",
+          "event_zh": "一种运动传感器修正方法在未训练过的姿态上报告误差降低 74.6%。",
+          "entry": "2026-09-02_arxiv-ble-cs-imu-orientation-ranging-correction",
+          "url": "https://arxiv.org/abs/2609.00650"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Eight hardware set-ups are compared in a chamber and in rooms; all need calibration.",
+          "event_zh": "八种硬件配置在消声室和房间中对比；全部需要校准。",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+        }
+      ],
+      "shipping_en": "Google’s Find Hub requirements for locator tags already address this: for Channel Sounding, at least two antenna paths must be supported and all hardware must be calibrated against systematic offset. The same page limits the change of group-delay distance bias over orientation to less than 60 cm (less than 20 cm recommended), but states that limit in its section on UWB antennas, not for Channel Sounding. Dual-antenna development kits are sold by Ezurio, and the Silicon Labs and NXP boards tested above have two antennas. No shipping product with motion-sensor correction was found.",
+      "shipping_zh": "Google Find Hub 对定位标签的要求已涉及这一问题：对信道探测，至少支持两条天线路径，且所有硬件必须经过校准以消除系统性偏移。同一页面还要求群时延造成的距离偏差随朝向的变化小于 60 cm（建议小于 20 cm），但该限值写在 UWB 天线一节，并非针对信道探测。Ezurio 出售双天线开发套件，上文测试的 Silicon Labs 和 NXP 板卡也有两根天线。没有发现带运动传感器修正的上市产品。",
+      "shipping_refs": [
+        {
+          "label": "Google Find Hub tag requirements",
+          "entry": null,
+          "url": "https://developers.google.com/nearby/fast-pair/specifications/devicefeaturerequirement/devicefeaturerequirement_locatortags"
+        },
+        {
+          "label": "Metirionic MARS and partner kits, 2026",
+          "entry": "2026-08-03_metirionic-cs-distance-angle-mars",
+          "url": "https://markets.financialcontent.com/clarkebroadcasting.mymotherlode/article/gnwcq-2026-3-9-metirionic-debuts-industry-first-bluetooth-channel-sounding-solution-for-simultaneous-distance-and-angle-precision"
+        },
+        {
+          "label": "Wieme et al., IPIN 2026",
+          "entry": null,
+          "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source read turns both devices at once while also measuring in several rooms.",
+          "zh": "所读资料中，没有同时转动两台设备并在多个房间中测量的结果。"
+        },
+        {
+          "en": "Unit-to-unit spread of the offset within one product, and its drift with temperature or a case, is not reported.",
+          "zh": "同一产品不同个体之间偏移量的离散程度，以及随温度或外壳的漂移，均未见报告。"
+        },
+        {
+          "en": "Error with the device in a pocket or bag, or worn on the body, was measured in none of the sources read.",
+          "zh": "所读资料均未测量设备放在口袋、包内或佩戴在身上时的误差。"
+        }
+      ]
+    },
+    {
+      "id": "interference-and-tone-choice",
+      "question_en": "What happens to the distance estimate when Wi-Fi or other Bluetooth pairs occupy the same band, and which tones should be used?",
+      "question_zh": "当 Wi-Fi 或其他蓝牙设备对占用同一频段时，距离估计会怎样？应选用哪些单音？",
+      "summary_en": "Interference turns a sub-metre result into one that is metres off: in one simulation the median error with all 72 tones rose from 0.52 to 2.33 m when three Wi-Fi channels were busy, and overlapping Channel Sounding pairs produced peak errors above 3 m on real boards. Avoiding busy tones is not enough, because large gaps between the remaining tones create false distance peaks. A method that bounds the gaps reports a 0.30 m median with 15 tones next to active Wi-Fi, in one office and compared only with random tone choice.",
+      "summary_zh": "干扰会使亚米级结果偏差数米：某仿真中，三个 Wi-Fi 信道繁忙时，使用全部 72 个单音的误差中位数从 0.52 m 升到 2.33 m；在真实板卡上，相互重叠的信道探测设备对出现了超过 3 m 的峰值误差。仅避开繁忙单音并不够，因为剩余单音之间的大间隔会产生虚假的距离峰值。一种限制间隔的方法在活跃 Wi-Fi 旁用 15 个单音报告了 0.30 m 的中位误差，但仅在一间办公室测试，且只与随机选择单音比较。",
+      "metrics": [
+        {
+          "id": "median_error",
+          "label_en": "Median distance error under Wi-Fi interference",
+          "label_zh": "Wi-Fi 干扰下的距离误差中位数",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "within_cell",
+          "label_en": "Estimates within 2.026 m of the true distance",
+          "label_zh": "与真实距离相差 2.026 m 以内的比例",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "peak_error",
+          "label_en": "Largest error seen",
+          "label_zh": "最大误差",
+          "unit": "m",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "median_error",
+          "value": 0.3,
+          "value_text": "0.30 m",
+          "conditions_en": "15 tones chosen by the proposed method; Wi-Fi channels 1, 6 and 11 active; 12 m x 7 m office, 4 to 10 m, 17 captures; two nRF54L15 boards",
+          "conditions_zh": "按所提方法选 15 个单音；Wi-Fi 信道 1、6、11 活跃；12 m × 7 m 办公室，4–10 m，17 组采集；两块 nRF54L15",
+          "evidence": "testbed",
+          "who": "Kim and Tripathi (Purdue)",
+          "date": "2026-11-17",
+          "entry": "2026-11-23_arxiv-ble-cs-interference-aware-tone-selection",
+          "url": "https://arxiv.org/abs/2611.23471"
+        },
+        {
+          "metric": "median_error",
+          "value": 5.23,
+          "value_text": "5.23 m",
+          "conditions_en": "Same test with 15 tones picked at random among the free ones",
+          "conditions_zh": "同一测试，在空闲单音中随机选 15 个",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Random selection, measured by Kim and Tripathi",
+          "date": "2026-11-17",
+          "entry": "2026-11-23_arxiv-ble-cs-interference-aware-tone-selection",
+          "url": "https://arxiv.org/abs/2611.23471"
+        },
+        {
+          "metric": "median_error",
+          "value": 2.33,
+          "value_text": "2.33 m (0.52 m without interference)",
+          "conditions_en": "All 72 tones with Wi-Fi channels 1, 6 and 11 busy; signal 5 dB below the interference; simulated rooms",
+          "conditions_zh": "使用全部 72 个单音，Wi-Fi 信道 1、6、11 繁忙；信号比干扰低 5 dB；仿真房间",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "All-tone reference, simulated by Kim and Tripathi",
+          "date": "2026-11-17",
+          "entry": "2026-11-23_arxiv-ble-cs-interference-aware-tone-selection",
+          "url": "https://arxiv.org/abs/2611.23471"
+        },
+        {
+          "metric": "within_cell",
+          "value": 83.9,
+          "value_text": "83.9% (1.6% for random selection)",
+          "conditions_en": "Same office test as above",
+          "conditions_zh": "与上文相同的办公室测试",
+          "evidence": "testbed",
+          "who": "Kim and Tripathi (Purdue)",
+          "date": "2026-11-17",
+          "entry": "2026-11-23_arxiv-ble-cs-interference-aware-tone-selection",
+          "url": "https://arxiv.org/abs/2611.23471"
+        },
+        {
+          "metric": "within_cell",
+          "value": 52.0,
+          "value_text": "52.0% (23.3% for random selection)",
+          "conditions_en": "Recorded measurements at 13 indoor positions, 3 to 22 m, with and without line of sight; tone maps for six assumed Wi-Fi occupancy patterns applied afterwards and averaged (the recordings do not contain that interference)",
+          "conditions_zh": "13 个室内位置的已录测量，3–22 m，含视距与非视距；事后套用六种假定 Wi-Fi 占用情形下的单音图并取平均（录制数据本身不含这些干扰）",
+          "evidence": "emulated",
+          "who": "Kim and Tripathi, on the Ghent dataset",
+          "date": "2026-11-17",
+          "entry": "2026-11-23_arxiv-ble-cs-interference-aware-tone-selection",
+          "url": "https://arxiv.org/abs/2611.23471"
+        },
+        {
+          "metric": "peak_error",
+          "value": 3.31,
+          "value_text": "331 cm and 309 cm for two pairs under collisions",
+          "conditions_en": "24 of 72 channels deliberately overlapped, as expected for 30 pairs measuring at once; open grass field, nRF54L15 boards, 0.5 to 5.5 m",
+          "conditions_zh": "72 个信道中人为重叠 24 个，相当于 30 对设备同时测量的预期值；开阔草地，nRF54L15，0.5–5.5 m",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Collision case in Schex et al., version 3",
+          "date": "2026-09-23",
+          "entry": "2026-05-24_arxiv-connectionless-ble-cs-pawr",
+          "url": "https://arxiv.org/abs/2605.17094"
+        },
+        {
+          "metric": "peak_error",
+          "value": 0.25,
+          "value_text": "25 cm for both pairs without collisions; mean absolute error 6 to 10 cm",
+          "conditions_en": "Same session with centrally assigned channel sequences that never overlap; matching antenna polarization",
+          "conditions_zh": "同一次实验，由中心分配互不重叠的信道序列；天线极化一致",
+          "evidence": "testbed",
+          "who": "Schex et al., version 3",
+          "date": "2026-09-23",
+          "entry": "2026-05-24_arxiv-connectionless-ble-cs-pawr",
+          "url": "https://arxiv.org/abs/2605.17094"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Sound all 72 tones and repeat",
+          "name_zh": "使用全部 72 个单音并重复",
+          "idea_en": "Use the full band, sampling most channels twice so that bad samples can be outvoted.",
+          "idea_zh": "使用整个频带，大多数信道采样两次，以抵消不良样本。",
+          "strength_en": "Finest resolution the band allows; what vendor reference code typically does.",
+          "strength_zh": "获得频带允许的最高分辨率；厂商参考代码通常如此。",
+          "limit_en": "Hits every busy Wi-Fi channel; accuracy fell quickly in one study when fewer than 140 steps were kept.",
+          "limit_zh": "会碰上每个繁忙的 Wi-Fi 信道；某研究中保留步数低于 140 时精度迅速下降。",
+          "refs": [
+            {
+              "label": "Wieme et al., 2025",
+              "entry": null,
+              "url": "https://imec-publications.be/bitstreams/e98519f5-ceab-4944-b0e8-c3ad214ce8eb/download"
+            },
+            {
+              "label": "Tone selection, 2026",
+              "entry": "2026-11-23_arxiv-ble-cs-interference-aware-tone-selection",
+              "url": "https://arxiv.org/abs/2611.23471"
+            }
+          ]
+        },
+        {
+          "name_en": "Few tones with bounded gaps",
+          "name_zh": "少量单音并限制间隔",
+          "idea_en": "Skip occupied tones, pick the widest window whose gaps stay small enough, and spread 15 tones evenly in it. Maps can be stored in a table.",
+          "idea_zh": "跳过被占用的单音，选出间隔足够小的最宽窗口，并在其中均匀布置 15 个单音。可预先存成查找表。",
+          "strength_en": "No search at run time; fewer tones also mean less airtime.",
+          "strength_zh": "运行时无需搜索；单音更少也意味着空口时间更短。",
+          "limit_en": "Needs to know which tones are busy; not compared on hardware with the usual 72 tones.",
+          "limit_zh": "需要知道哪些单音繁忙；未在硬件上与常用的 72 单音比较。",
+          "refs": [
+            {
+              "label": "Tone selection, 2026",
+              "entry": "2026-11-23_arxiv-ble-cs-interference-aware-tone-selection",
+              "url": "https://arxiv.org/abs/2611.23471"
+            }
+          ]
+        },
+        {
+          "name_en": "Repair the disturbed tones",
+          "name_zh": "修复受扰单音",
+          "idea_en": "Estimate the disturbed samples from neighbouring tones before ranging.",
+          "idea_zh": "测距前用相邻单音估计受扰样本。",
+          "strength_en": "Keeps the full band for the distance step.",
+          "strength_zh": "测距步骤仍可使用整个频带。",
+          "limit_en": "Good only for small gaps.",
+          "limit_zh": "只适合较小的缺口。",
+          "refs": [
+            {
+              "label": "Missing-tone ranging, 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2211.00502"
+            },
+            {
+              "label": "Wieme et al., IPIN 2026",
+              "entry": null,
+              "url": "https://biblio.ugent.be/publication/01M7W87YTG8EF5Q5AA2YH2K8CY"
+            }
+          ]
+        },
+        {
+          "name_en": "Central channel assignment",
+          "name_zh": "集中分配信道",
+          "idea_en": "A coordinator gives each pair a sequence that does not collide with the others.",
+          "idea_zh": "由协调器为每对设备分配互不冲突的序列。",
+          "strength_en": "Removes collisions between Channel Sounding pairs.",
+          "strength_zh": "消除信道探测设备对之间的碰撞。",
+          "limit_en": "Does nothing against Wi-Fi; needs infrastructure and test-mode commands.",
+          "limit_zh": "对 Wi-Fi 无效；需要基础设施和测试模式命令。",
+          "refs": [
+            {
+              "label": "Connectionless ranging, 2026",
+              "entry": "2026-05-24_arxiv-connectionless-ble-cs-pawr",
+              "url": "https://arxiv.org/abs/2605.17094"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-11",
+          "event_en": "Two schemes for ranging with missing or disturbed tones are tested in simulation and on measurements.",
+          "event_zh": "两种应对单音缺失或受扰的测距方案在仿真和实测中得到检验。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2211.00502"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "The Ghent evaluation shows error growing as channels or steps are removed.",
+          "event_zh": "Ghent 的评测显示，减少信道或步数会使误差增大。",
+          "entry": null,
+          "url": "https://doi.org/10.1109/ACCESS.2025.3623242"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "A simulator models Wi-Fi interference, phase noise and other impairments one at a time; it reports no ranging accuracy.",
+          "event_zh": "一款仿真器可逐项模拟 Wi-Fi 干扰、相位噪声等非理想因素；未报告测距精度。",
+          "entry": "2026-08-19_arxiv-bt-channel-sounding-phy-simulator-impairments",
+          "url": "https://arxiv.org/abs/2608.17497"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A coordinated scheme keeps peak error at 25 cm where simulated collisions give more than 3 m.",
+          "event_zh": "一种协调方案把峰值误差保持在 25 cm，而模拟碰撞时超过 3 m。",
+          "entry": "2026-05-24_arxiv-connectionless-ble-cs-pawr",
+          "url": "https://arxiv.org/abs/2605.17094"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Bounded-gap tone selection reports a 0.30 m median next to active Wi-Fi.",
+          "event_zh": "限制间隔的单音选择在活跃 Wi-Fi 旁报告 0.30 m 的中位误差。",
+          "entry": "2026-11-23_arxiv-ble-cs-interference-aware-tone-selection",
+          "url": "https://arxiv.org/abs/2611.23471"
+        }
+      ],
+      "shipping_en": "The specification allows 15 to 72 tones but does not say how to choose them, and vendor reference code typically uses all 72. Apple says iOS may lower the measurement rate when other Bluetooth or Wi-Fi activity increases, and that it filters outliers. No product documentation read describes interference-aware tone selection.",
+      "shipping_zh": "规范允许使用 15–72 个单音，但未规定如何选择，厂商参考代码通常使用全部 72 个。Apple 表示当其他蓝牙或 Wi-Fi 活动增加时，iOS 可能降低测量频率，并会过滤离群值。所读产品文档中没有描述感知干扰的单音选择。",
+      "shipping_refs": [
+        {
+          "label": "Tone selection, 2026",
+          "entry": "2026-11-23_arxiv-ble-cs-interference-aware-tone-selection",
+          "url": "https://arxiv.org/abs/2611.23471"
+        },
+        {
+          "label": "Apple WWDC26 session 369",
+          "entry": null,
+          "url": "https://developer.apple.com/videos/play/wwdc2026/369/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Interference-aware selection has not been compared on hardware with the common 72-tone default.",
+          "zh": "感知干扰的选择方法尚未在硬件上与常见的 72 单音默认方案比较。"
+        },
+        {
+          "en": "No measurement was found with changing Wi-Fi load, or with the Wi-Fi radio in the same phone.",
+          "zh": "没有找到 Wi-Fi 负载变化时，或 Wi-Fi 与蓝牙同处一部手机时的测量。"
+        },
+        {
+          "en": "Dozens of real pairs ranging at once have not been shown; the 30-pair case was imitated with two pairs.",
+          "zh": "尚无数十对真实设备同时测距的结果；30 对的情形是用两对设备模拟的。"
+        }
+      ]
+    },
+    {
+      "id": "distance-attacks",
+      "question_en": "Can an attacker make a distant device look close, and do the built-in checks notice?",
+      "question_zh": "攻击者能否让远处的设备看起来很近？内置的检查能否发现？",
+      "summary_en": "Yes, under laboratory conditions. Years before the standard, a relay made phase-only ranging report about 2 m for devices more than 85 m apart. Channel Sounding adds round-trip time and a Normalized Attack Detector Metric (NADM), but in 2026 two groups reported attacks on the timing part: one shortens the distance by up to 18 m in simulation and is hard to detect, the other drives the detector close to random guessing. No source read shows a complete theft-style attack on a shipping Channel Sounding lock or car.",
+      "summary_zh": "在实验室条件下可以。早在标准发布之前，中继攻击就能让相距 85 m 以上的设备在纯相位测距中显示约 2 m。信道探测加入了往返时间和归一化攻击检测指标（NADM），但 2026 年有两个团队报告了针对计时部分的攻击：一种在仿真中最多缩短 18 m 且难以检测，另一种使检测器接近随机猜测。所读资料中，没有针对已上市的信道探测门锁或汽车的完整盗用式攻击。",
+      "metrics": [
+        {
+          "id": "distance_cut",
+          "label_en": "Distance removed by the attack",
+          "label_zh": "攻击缩短的距离",
+          "unit": "m",
+          "better": "neutral"
+        },
+        {
+          "id": "detector_eer",
+          "label_en": "Equal error rate of the attack detector (50% is guessing)",
+          "label_zh": "攻击检测器等错误率（50% 即随机猜测）",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "distance_cut",
+          "value": 18,
+          "value_text": "up to 18 m (arrival time advanced by up to 60 ns)",
+          "conditions_en": "Round-trip-time part of Channel Sounding; a negative-group-delay filter simulated in LTspice with a MATLAB receiver; the filter was also built and tested over a cable",
+          "conditions_zh": "针对信道探测的往返时间部分；LTspice 仿真负群时延滤波器，MATLAB 接收机；滤波器另有实物并经线缆测试",
+          "evidence": "simulated",
+          "who": "Anliker et al.",
+          "date": "2026-05-11",
+          "entry": "2026-05-26_arxiv-toa-ranging-ngd-attack-bt-cs",
+          "url": "https://arxiv.org/abs/2605.10632"
+        },
+        {
+          "metric": "distance_cut",
+          "value": 86,
+          "value_text": "nodes 88 to 93 m apart made to measure about 2 m (reduction of about 86 m or more, derived)",
+          "conditions_en": "Phase-only ranging on commercial Bluetooth LE transceivers before the standard; 40 carriers in fixed order; relay stations 86 m apart joined by a cable, wireless at both ends",
+          "conditions_zh": "标准发布前商用 BLE 收发器上的纯相位测距；40 个载波按固定顺序；两个中继站相距 86 m 并以线缆相连，两端为无线",
+          "evidence": "testbed",
+          "who": "Staat et al.",
+          "date": "2022-02-14",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2202.06554"
+        },
+        {
+          "metric": "distance_cut",
+          "value": 47,
+          "value_text": "devices more than 50 m apart measured at less than 3 m (reduction of more than 47 m, derived)",
+          "conditions_en": "Phase-only ranging, a commercial ranging system, before Bluetooth adopted the method; figures from the abstract",
+          "conditions_zh": "纯相位测距，一款商用测距系统，早于蓝牙采用该方法；数值取自摘要",
+          "evidence": "testbed",
+          "who": "Ólafsdóttir, Ranganathan and Capkun",
+          "date": "2016-10-19",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1610.06077"
+        },
+        {
+          "metric": "detector_eer",
+          "value": 11,
+          "value_text": "below 11%",
+          "conditions_en": "Baseline early-detect / late-commit attacker against NADM; the abstract says only \"experimental results\" and gives no hardware, distance or method for this test",
+          "conditions_zh": "基线“早检测/晚提交”攻击者对 NADM；摘要只说“实验结果”，未给出该测试的硬件、距离和方法",
+          "evidence": "vendor-claim",
+          "baseline": true,
+          "who": "Baseline attacker in Seo and Joo",
+          "date": "2026-07-08",
+          "entry": null,
+          "url": "https://doi.org/10.1109/ACCESS.2026.3711332"
+        },
+        {
+          "metric": "detector_eer",
+          "value": 43,
+          "value_text": "43 to 49% (lower end plotted)",
+          "conditions_en": "Improved early-detect / late-commit attack that keeps phase deviation at zero while it waits for the symbol; same caveat",
+          "conditions_zh": "改进的“早检测/晚提交”攻击，在等待符号判决期间保持零相位偏差；限制同上",
+          "evidence": "vendor-claim",
+          "who": "Seo and Joo",
+          "date": "2026-07-08",
+          "entry": null,
+          "url": "https://doi.org/10.1109/ACCESS.2026.3711332"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Cross-check phase and round-trip time",
+          "name_zh": "相位与往返时间互相校验",
+          "idea_en": "Reject a distance when the two independent measurements disagree.",
+          "idea_zh": "两种独立测量结果不一致时拒绝该距离。",
+          "strength_en": "Blocks the simple phase manipulation that broke earlier systems.",
+          "strength_zh": "可阻止攻破早期系统的简单相位篡改。",
+          "limit_en": "The authors of the filter attack argue that it affects both measurements; a 2025 thesis found development kits that skipped the cross-check.",
+          "limit_zh": "滤波器攻击的作者认为该攻击对两种测量都有效；2025 年一篇论文发现有开发套件未做互相校验。",
+          "refs": [
+            {
+              "label": "Anliker et al., 2026",
+              "entry": "2026-05-26_arxiv-toa-ranging-ngd-attack-bt-cs",
+              "url": "https://arxiv.org/abs/2605.10632"
+            },
+            {
+              "label": "Jurenka, TU Munich, 2025",
+              "entry": null,
+              "url": "https://www.sec.in.tum.de/i20/student-work/bluetooth-channel-sounding-a-secure-approach-to-high-accuracy-distance-measurement"
+            }
+          ]
+        },
+        {
+          "name_en": "Attack detector metric (NADM)",
+          "name_zh": "攻击检测指标（NADM）",
+          "idea_en": "The receiver scores how much each timing packet deviates from the expected waveform.",
+          "idea_zh": "接收机为每个计时数据包偏离预期波形的程度打分。",
+          "strength_en": "Defined in the specification; works against the basic attacker.",
+          "strength_zh": "已写入规范；对基本攻击者有效。",
+          "limit_en": "Implementation is left to vendors; two 2026 papers report attacks that it hardly notices.",
+          "limit_zh": "具体实现由厂商决定；2026 年两篇论文报告了它几乎察觉不到的攻击。",
+          "refs": [
+            {
+              "label": "Seo and Joo, 2026",
+              "entry": null,
+              "url": "https://doi.org/10.1109/ACCESS.2026.3711332"
+            },
+            {
+              "label": "Anliker et al., 2026",
+              "entry": "2026-05-26_arxiv-toa-ranging-ngd-attack-bt-cs",
+              "url": "https://arxiv.org/abs/2605.10632"
+            }
+          ]
+        },
+        {
+          "name_en": "Random channel order and random bits",
+          "name_zh": "随机信道顺序与随机比特",
+          "idea_en": "Both devices derive the hopping order and packet contents from a shared secret.",
+          "idea_zh": "双方由共享密钥推导跳频顺序和数据包内容。",
+          "strength_en": "Removes the predictable sweep that early relay attacks relied on.",
+          "strength_zh": "消除了早期中继攻击所依赖的可预测扫频。",
+          "limit_en": "Attacks that reshape the waveform do not need to know the bits.",
+          "limit_zh": "改变波形的攻击无需知道比特内容。",
+          "refs": [
+            {
+              "label": "Staat et al., 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2202.06554"
+            },
+            {
+              "label": "Jurenka, TU Munich, 2025",
+              "entry": null,
+              "url": "https://www.sec.in.tum.de/i20/student-work/bluetooth-channel-sounding-a-secure-approach-to-high-accuracy-distance-measurement"
+            }
+          ]
+        },
+        {
+          "name_en": "Repeated ranging as distance bounding",
+          "name_zh": "重复测距形成距离上界",
+          "idea_en": "Require many consistent measurements within a time limit before unlocking.",
+          "idea_zh": "在限定时间内获得多次一致的测量后才允许解锁。",
+          "strength_en": "Raises the effort for a relay; can be built on standard measurements.",
+          "strength_zh": "提高中继攻击的难度；可基于标准测量实现。",
+          "limit_en": "Needs stable readings, which took several antennas indoors.",
+          "limit_zh": "需要稳定的读数，在室内要靠多天线才能做到。",
+          "refs": [
+            {
+              "label": "van de Water, 2025",
+              "entry": null,
+              "url": "https://repository.tudelft.nl/record/uuid:f89894f9-7782-47d5-b016-eea83fa65648"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2016-10",
+          "event_en": "Phase-based ranging is shown to be open to distance reduction, on a commercial system.",
+          "event_zh": "在一款商用系统上证明相位测距可被缩短距离。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1610.06077"
+        },
+        {
+          "date": "2022-02",
+          "event_en": "An analog relay manipulates Bluetooth phase ranging over about 90 m and opens a car and a smart lock that relied on Bluetooth proximity.",
+          "event_zh": "一种模拟中继在约 90 m 距离上篡改蓝牙相位测距，并打开依赖蓝牙接近判断的汽车和智能门锁。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2202.06554"
+        },
+        {
+          "date": "2025-02",
+          "event_en": "A TU Munich thesis finds that development kits from two vendors omit optional security checks.",
+          "event_zh": "TU Munich 一篇论文发现两家厂商的开发套件省略了可选的安全检查。",
+          "entry": null,
+          "url": "https://www.sec.in.tum.de/i20/student-work/bluetooth-channel-sounding-a-secure-approach-to-high-accuracy-distance-measurement"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "A filter-based attack on the round-trip-time mode reports up to 18 m without reading any symbols.",
+          "event_zh": "一种基于滤波器的往返时间模式攻击报告最多缩短 18 m，且无需读取任何符号。",
+          "entry": "2026-05-26_arxiv-toa-ranging-ngd-attack-bt-cs",
+          "url": "https://arxiv.org/abs/2605.10632"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "An improved timing attack raises the detector’s equal error rate from below 11% to 43 to 49%.",
+          "event_zh": "一种改进的计时攻击使检测器的等错误率从低于 11% 升至 43%–49%。",
+          "entry": null,
+          "url": "https://doi.org/10.1109/ACCESS.2026.3711332"
+        }
+      ],
+      "shipping_en": "Silicon Labs lists combined phase and timing measurement (Mode 3) and NADM for its BG2B chip, with launch planned for 2027 (early access before that); NXP aims KW43 at car keys, with broad availability targeted for the second quarter of 2027. On phones the picture differs: Apple’s developer session says iOS 27 uses phase-based ranging and asks accessories for modes 0 and 2, and does not mention round-trip time. No vendor response to the 2026 attacks was found.",
+      "shipping_zh": "Silicon Labs 为 BG2B 芯片列出相位与计时合并测量（Mode 3）和 NADM，计划 2027 年上市（此前为早期试用）；NXP 的 KW43 面向车钥匙，目标 2027 年第二季度大规模供货。手机上的情况不同：Apple 开发者视频称 iOS 27 使用相位测距，要求配件支持 mode 0 和 mode 2，未提及往返时间。没有找到厂商对 2026 年这些攻击的回应。",
+      "shipping_refs": [
+        {
+          "label": "Silicon Labs BG2B, 2026",
+          "entry": "2026-08-14_silabs-bg2b-coin-cell-channel-sounding-soc",
+          "url": "https://www.cnx-software.com/2026/08/04/bg2b-lowest-power-bluetooth-le-soc-from-silicon-labs/"
+        },
+        {
+          "label": "NXP KW43 and MCX W70, 2026",
+          "entry": "2026-11-02_nxp-kw43-mcx-w70-bluetooth-channel-sounding-mcus",
+          "url": "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-ADVANCING-SECURE-MCX-W70-KW43"
+        },
+        {
+          "label": "Apple WWDC26 session 369",
+          "entry": null,
+          "url": "https://developer.apple.com/videos/play/wwdc2026/369/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No over-the-air, end-to-end distance reduction has been shown against a product running standard Channel Sounding with timing and NADM enabled.",
+          "zh": "尚无针对启用计时和 NADM 的标准信道探测产品的空口端到端距离缩短演示。"
+        },
+        {
+          "en": "No countermeasure with measured detection and false-alarm rates was found for the two 2026 attacks.",
+          "zh": "针对 2026 年的两种攻击，没有找到给出实测检出率和误报率的对策。"
+        },
+        {
+          "en": "Documentation read for phones does not say which security level or modes a third-party lock can require.",
+          "zh": "所读手机文档没有说明第三方门锁可以要求何种安全等级或模式。"
+        }
+      ]
+    },
+    {
+      "id": "energy-and-scale",
+      "question_en": "What does each distance update cost in charge and time, and how does it scale to many tags and anchors?",
+      "question_zh": "每次距离更新要消耗多少电荷和时间？标签和锚点很多时如何扩展？",
+      "summary_en": "The radio exchange takes a few milliseconds, but sending the raw samples back over the connection took up to 500 ms in one study and a large share of the charge in another. On an nRF54L15 the active charge is about 51 to 91 microcoulombs per one-second update, depending on how results are returned. Two ways to cut this are in play: Bluetooth 6.3 folds the reflector’s phase result into the exchange itself, and a research scheme drops the connection altogether. Position fixes from several anchors remain mostly simulated.",
+      "summary_zh": "射频交换只需几毫秒，但通过连接回传原始样本在一项研究中最多耗时 500 ms，在另一项研究中占了相当一部分电荷。在 nRF54L15 上，每秒更新一次的有效电荷约为 51–91 微库仑，取决于结果的回传方式。目前有两条降低开销的路线：蓝牙 6.3 把反射端的相位结果并入交换过程；另有研究方案完全去掉连接。多锚点定位大多仍停留在仿真阶段。",
+      "metrics": [
+        {
+          "id": "charge_per_update",
+          "label_en": "Active charge per distance update",
+          "label_zh": "每次距离更新的有效电荷",
+          "unit": "µC",
+          "better": "lower"
+        },
+        {
+          "id": "result_transfer",
+          "label_en": "Time to transfer raw results",
+          "label_zh": "原始结果回传时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "position_p90",
+          "label_en": "Position error, 90th percentile",
+          "label_zh": "定位误差 90 分位",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "devices_per_train",
+          "label_en": "Active devices served by one broadcast schedule",
+          "label_zh": "单个广播调度可服务的活动设备数",
+          "unit": "devices",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "charge_per_update",
+          "value": 51.29,
+          "value_text": "2.57 + 42.03 + 6.69 = 51.29 µC (sum derived; sleep charge excluded)",
+          "conditions_en": "Connectionless scheme, 72 channels, one partner, 1 s updates; reflector side, nRF54L15 at 3 V",
+          "conditions_zh": "无连接方案，72 信道，单一对端，1 s 更新；反射端，nRF54L15，3 V",
+          "evidence": "testbed",
+          "who": "Schex et al., version 3",
+          "date": "2026-09-23",
+          "entry": "2026-05-24_arxiv-connectionless-ble-cs-pawr",
+          "url": "https://arxiv.org/abs/2605.17094"
+        },
+        {
+          "metric": "charge_per_update",
+          "value": 68.44,
+          "value_text": "42.45 + 22.72 + 3.27 = 68.44 µC (sum derived; sleep charge excluded)",
+          "conditions_en": "Standard connection, real-time result mode (optional), same settings",
+          "conditions_zh": "标准连接，实时结果模式（可选），设置相同",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Connected baseline in Schex et al., version 3",
+          "date": "2026-09-23",
+          "entry": "2026-05-24_arxiv-connectionless-ble-cs-pawr",
+          "url": "https://arxiv.org/abs/2605.17094"
+        },
+        {
+          "metric": "charge_per_update",
+          "value": 91.33,
+          "value_text": "40.69 + 26.85 + 23.79 = 91.33 µC (sum derived; sleep charge excluded)",
+          "conditions_en": "Standard connection, on-demand result mode (mandatory), same settings",
+          "conditions_zh": "标准连接，按需结果模式（必选），设置相同",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Connected baseline in Schex et al., version 3",
+          "date": "2026-09-23",
+          "entry": "2026-05-24_arxiv-connectionless-ble-cs-pawr",
+          "url": "https://arxiv.org/abs/2605.17094"
+        },
+        {
+          "metric": "result_transfer",
+          "value": 500,
+          "value_text": "up to 500 ms, against a few milliseconds for the measurement itself",
+          "conditions_en": "Raw samples sent from reflector to initiator over the Bluetooth LE connection; nRF54L15, up to 160 steps",
+          "conditions_zh": "原始样本经 BLE 连接从反射端发到发起端；nRF54L15，最多 160 步",
+          "evidence": "testbed",
+          "who": "Wieme et al. (Ghent University, imec)",
+          "date": "2025-10-20",
+          "entry": null,
+          "url": "https://imec-publications.be/bitstreams/e98519f5-ceab-4944-b0e8-c3ad214ce8eb/download"
+        },
+        {
+          "metric": "devices_per_train",
+          "value": 14080,
+          "value_text": "up to 14,080 devices at a minimum update cycle of 40.8 s (timing analysis; 6,400 devices at 72 channels; the first version of the paper gave 16,384)",
+          "conditions_en": "37 channels at 2 MHz spacing, four measurements per device and cycle, one antenna path; calculated from slot timing, no deployment",
+          "conditions_zh": "37 个信道、2 MHz 间隔，每台设备每周期四次测量，单天线路径；由时隙计时推算，无实际部署",
+          "evidence": "simulated",
+          "who": "Schex et al., version 3",
+          "date": "2026-09-23",
+          "entry": "2026-05-24_arxiv-connectionless-ble-cs-pawr",
+          "url": "https://arxiv.org/abs/2605.17094"
+        },
+        {
+          "metric": "position_p90",
+          "value": 0.955,
+          "value_text": "95.5 cm",
+          "conditions_en": "One active and several passive synchronized anchors, body blocking some links; modelled indoor reflections, no hardware",
+          "conditions_zh": "一个主动锚点和多个同步被动锚点，部分链路被人体遮挡；室内反射为模型，无硬件",
+          "evidence": "simulated",
+          "who": "RA-PDoA (Wieme et al.)",
+          "date": "2026-11-06",
+          "entry": "2026-11-10_arxiv-ble-cs-ra-pdoa-scalable-localization",
+          "url": "https://arxiv.org/abs/2611.09451"
+        },
+        {
+          "metric": "position_p90",
+          "value": 1.753,
+          "value_text": "175.3 cm",
+          "conditions_en": "Same simulation, tag broadcast heard only by passive anchors",
+          "conditions_zh": "同一仿真，仅由被动锚点接收标签广播",
+          "evidence": "simulated",
+          "baseline": true,
+          "who": "Broadcast baseline, simulated by Wieme et al.",
+          "date": "2026-11-06",
+          "entry": "2026-11-10_arxiv-ble-cs-ra-pdoa-scalable-localization",
+          "url": "https://arxiv.org/abs/2611.09451"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Inline phase result (Bluetooth 6.3)",
+          "name_zh": "内联相位结果（蓝牙 6.3）",
+          "idea_en": "The reflector applies its phase correction to the tone it sends back, so the initiator does not need a separate report.",
+          "idea_zh": "反射端把相位校正直接加在回传的单音上，发起端无需另外接收报告。",
+          "strength_en": "Cuts the transfer step; required by iOS 27.",
+          "strength_zh": "省去回传步骤；iOS 27 要求支持。",
+          "limit_en": "Not all vendors’ existing chips can do it; no measured saving was found.",
+          "limit_zh": "并非所有厂商的现有芯片都支持；没有找到实测节省数据。",
+          "refs": [
+            {
+              "label": "Bluetooth Core 6.3, 2026",
+              "entry": "2026-05-24_bluetooth-core-6-3-spec-release",
+              "url": "https://audioxpress.com/news/bluetooth-sig-releases-bluetooth-core-6-3"
+            },
+            {
+              "label": "Nordic on iPhone support, 2026",
+              "entry": "2026-11-05_nordic-channel-sounding-comes-to-iphone-ios-27-ipt",
+              "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/bluetooth-channel-sounding-comes-to-iphone-distance-measurement-for-both-ecosystems"
+            },
+            {
+              "label": "Apple WWDC26 session 369",
+              "entry": null,
+              "url": "https://developer.apple.com/videos/play/wwdc2026/369/"
+            }
+          ]
+        },
+        {
+          "name_en": "Connectionless ranging with scheduled broadcasts",
+          "name_zh": "基于调度广播的无连接测距",
+          "idea_en": "A coordinator broadcasts who measures whom and when, and devices answer in assigned slots.",
+          "idea_zh": "协调器广播由谁在何时测量谁，设备在指定时隙中应答。",
+          "strength_en": "25 to 44% less active charge at 72 channels; switching partners costs about 97% less than a new connection.",
+          "strength_zh": "72 信道时有效电荷减少 25%–44%；切换对端的开销比新建连接少约 97%。",
+          "limit_en": "Uses a test-mode command and a custom coordinator; the 88% daily saving is a projection.",
+          "limit_zh": "使用测试模式命令和自定义协调器；每日节省 88% 为推算值。",
+          "refs": [
+            {
+              "label": "Schex et al., 2026",
+              "entry": "2026-05-24_arxiv-connectionless-ble-cs-pawr",
+              "url": "https://arxiv.org/abs/2605.17094"
+            }
+          ]
+        },
+        {
+          "name_en": "One active anchor, many listeners",
+          "name_zh": "一个主动锚点，多个监听锚点",
+          "idea_en": "Only one anchor exchanges tones with the tag; synchronized anchors listen and recover their own channel from it.",
+          "idea_zh": "只有一个锚点与标签交换单音；其他同步锚点监听并据此恢复各自的信道。",
+          "strength_en": "Airtime does not grow with the number of anchors.",
+          "strength_zh": "空口时间不随锚点数量增加。",
+          "limit_en": "Simulation only; needs a synchronized backbone and careful anchor survey.",
+          "limit_zh": "仅有仿真；需要同步的骨干网络和精确的锚点测绘。",
+          "refs": [
+            {
+              "label": "RA-PDoA, 2026",
+              "entry": "2026-11-10_arxiv-ble-cs-ra-pdoa-scalable-localization",
+              "url": "https://arxiv.org/abs/2611.09451"
+            }
+          ]
+        },
+        {
+          "name_en": "Distance plus angle or signal strength",
+          "name_zh": "距离结合角度或信号强度",
+          "idea_en": "Take bearing from an antenna array during the same exchange, or add signal strength to the position solver.",
+          "idea_zh": "在同一次交换中由天线阵列得到方位，或把信号强度加入定位求解。",
+          "strength_en": "Fewer anchors needed; signal strength comes for free.",
+          "strength_zh": "需要的锚点更少；信号强度无需额外开销。",
+          "limit_en": "The bearing figures are a vendor’s; angle methods in one thesis got worse away from the front of the array.",
+          "limit_zh": "方位数据为厂商自述；一篇论文中的测角方法在偏离阵列正面时变差。",
+          "refs": [
+            {
+              "label": "Metirionic MARS, 2026",
+              "entry": "2026-08-03_metirionic-cs-distance-angle-mars",
+              "url": "https://markets.financialcontent.com/clarkebroadcasting.mymotherlode/article/gnwcq-2026-3-9-metirionic-debuts-industry-first-bluetooth-channel-sounding-solution-for-simultaneous-distance-and-angle-precision"
+            },
+            {
+              "label": "Jiang, 2026",
+              "entry": null,
+              "url": "https://lup.lub.lu.se/student-papers/record/9242320"
+            },
+            {
+              "label": "Gunia and Ellinger, 2026",
+              "entry": null,
+              "url": "https://doi.org/10.1109/ACCESS.2026.3726275"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-10",
+          "event_en": "The Ghent evaluation names the transfer of raw samples, up to 500 ms, as the main delay.",
+          "event_zh": "Ghent 的评测指出，最长 500 ms 的原始样本回传是主要时延。",
+          "entry": null,
+          "url": "https://doi.org/10.1109/ACCESS.2025.3623242"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "A TU Dresden study says connecting to several stations in turn makes position updates take minutes on early hardware.",
+          "event_zh": "TU Dresden 的研究称，早期硬件逐一连接多个基站使位置更新往往需要数分钟。",
+          "entry": null,
+          "url": "https://doi.org/10.1109/ACCESS.2026.3660596"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "Bluetooth Core 6.3 adds the inline phase result.",
+          "event_zh": "蓝牙核心规范 6.3 加入内联相位结果。",
+          "entry": "2026-05-24_bluetooth-core-6-3-spec-release",
+          "url": "https://audioxpress.com/news/bluetooth-sig-releases-bluetooth-core-6-3"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "A revised paper on connectionless ranging gives measured charge per update on nRF54L15.",
+          "event_zh": "无连接测距论文的修订版给出 nRF54L15 上每次更新的实测电荷。",
+          "entry": "2026-05-24_arxiv-connectionless-ble-cs-pawr",
+          "url": "https://arxiv.org/abs/2605.17094"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "iOS 27 is released with Channel Sounding and requires the inline phase result from accessories.",
+          "event_zh": "iOS 27 发布并支持信道探测，要求配件支持内联相位结果。",
+          "entry": "2026-11-05_nordic-channel-sounding-comes-to-iphone-ios-27-ipt",
+          "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/bluetooth-channel-sounding-comes-to-iphone-distance-measurement-for-both-ecosystems"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A one-active-anchor design reports 95.5 cm at the 90th percentile in simulation.",
+          "event_zh": "一种单主动锚点设计在仿真中报告 90 分位误差 95.5 cm。",
+          "entry": "2026-11-10_arxiv-ble-cs-ra-pdoa-scalable-localization",
+          "url": "https://arxiv.org/abs/2611.09451"
+        }
+      ],
+      "shipping_en": "Inline phase transfer is offered on Nordic’s Channel-Sounding-capable nRF54L chips and announced for Atmosic ATM53 and Silicon Labs BG2B. Google’s Find Hub rules ask tags to range continuously for at least 5 minutes at 4 Hz and to last a year at one minute a day on a non-rechargeable battery. Vendors give radio currents but no charge per distance update. No commercial multi-anchor positioning system based on Channel Sounding was identified in this review.",
+      "shipping_zh": "Nordic 支持信道探测的 nRF54L 芯片已提供内联相位传输，Atmosic ATM53 和 Silicon Labs BG2B 也已宣布支持。Google Find Hub 规则要求标签能以 4 Hz 连续测距至少 5 分钟，并在不可充电电池上按每天一分钟使用至少一年。厂商给出射频电流，但不给出每次距离更新的电荷。本次梳理没有找到基于信道探测的商用多锚点定位系统。",
+      "shipping_refs": [
+        {
+          "label": "Nordic on iPhone support, 2026",
+          "entry": "2026-11-05_nordic-channel-sounding-comes-to-iphone-ios-27-ipt",
+          "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/bluetooth-channel-sounding-comes-to-iphone-distance-measurement-for-both-ecosystems"
+        },
+        {
+          "label": "Atmosic ATM53, 2026",
+          "entry": "2026-09-23_atmosic-atm53-ble63-channel-sounding-soc",
+          "url": "https://www.01net.it/atmosic-unveils-atm53-series-a-new-era-in-physical-ai-driven-asset-tracking/"
+        },
+        {
+          "label": "Silicon Labs BG2B, 2026",
+          "entry": "2026-08-14_silabs-bg2b-coin-cell-channel-sounding-soc",
+          "url": "https://www.cnx-software.com/2026/08/04/bg2b-lowest-power-bluetooth-le-soc-from-silicon-labs/"
+        },
+        {
+          "label": "Nordic nRF54LC10A, 2026",
+          "entry": "2026-09-18_nordic-nrf54lc10a-multiprotocol-soc",
+          "url": "https://international.electronica-azi.ro/nordic-semiconductor-continues-nrf54l-series-expansion-with-new-multiprotocol-soc-for-size-and-cost-effective-iot-devices/"
+        },
+        {
+          "label": "Google Find Hub tag requirements",
+          "entry": null,
+          "url": "https://developers.google.com/nearby/fast-pair/specifications/devicefeaturerequirement/devicefeaturerequirement_locatortags"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured charge or latency was found for the inline phase result against the older report-back method.",
+          "zh": "没有找到内联相位结果与旧的回传方式在电荷或时延上的实测对比。"
+        },
+        {
+          "en": "No measured position error with several Channel Sounding anchors was found in the sources that could be read in full.",
+          "zh": "在能够读到全文的资料中，没有找到多个信道探测锚点的实测定位误差。"
+        },
+        {
+          "en": "The connectionless scheme has been run with a few boards; thousands of devices are a calculation.",
+          "zh": "无连接方案只在少量开发板上运行过；数千台设备的规模是计算得出的。"
+        },
+        {
+          "en": "No comparison of charge per distance update between Channel Sounding and UWB on equal terms was found.",
+          "zh": "没有找到在同等条件下信道探测与 UWB 每次距离更新电荷的比较。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1731 @@
+{
+  "schema_version": 1,
+  "topic": "uwb-ranging",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the summaries of all 87 primary knowledge-base entries, the full text of those that supply numbers, and the secondary entries that bear on positioning; plus papers, two data sets, a vendor-sponsored white paper and platform documentation from 2019 on. Numbers are the authors’ or vendors’ own, and most have not been independently repeated. Blind spots: several older positioning systems and Chinese-language products were not searched, the FlexTDOA paper could not be opened (it appears only as re-run by others), and the body-worn blockage study was read as an abstract. Kinds of entries that got no thread: UWB as a data or audio link; full-body pose from worn tags; carrier-phase ranging for surgical tools; simulators, testbeds and synthetic signals; maker boards; item trackers and car keys; market forecasts. Security against distance manipulation has its own topic.",
+  "coverage_zh": "已阅读：知识库中全部 87 篇主条目的摘要、其中提供数值的条目全文，以及与定位有关的次要条目；另有 2019 年以来的论文、两个数据集、一份厂商赞助的白皮书和平台文档。数值均为作者或厂商自述，多数未经独立复现。盲区：未检索部分较早的定位系统和中文市场产品；FlexTDOA 论文未能打开（仅以他人复现的形式出现）；人体遮挡研究只读到摘要。未单列主题的条目类型：把 UWB 用作数据或音频链路；用佩戴标签估计全身姿态；用于手术器械的载波相位测距；仿真器、试验平台与合成信号；创客开发板；物品追踪器与车钥匙；市场预测。防距离篡改的安全问题另有专题。",
+  "threads": [
+    {
+      "id": "nlos-range-error",
+      "question_en": "How large is the UWB distance error when walls, trees or bodies block the direct path, and how much of it can be corrected?",
+      "question_zh": "当墙体、树木或人体遮挡直射路径时，UWB 测距误差有多大？其中多少可以校正？",
+      "summary_en": "With a clear path, the ultra-wideband (UWB) ranging errors in the results read are about 4 to 20 cm; blocked paths add a positive error that depends on the obstacle, and constant offsets of up to 1.19 m were seen on some links in one warehouse. Correction models that read the channel impulse response (CIR) report removing roughly 30 to 45% of the mean error on their own test sets, and small versions fit on a tag. After correction, mean residuals in the results read are still about 7 to 20 cm. Most models are tested in environments similar to their training data, so transfer to a new building, chip or radio setting is the main uncertainty.",
+      "summary_zh": "在直射路径畅通时，所读结果中的超宽带（UWB）测距误差约为 4–20 cm；路径受阻会带来正向误差，大小取决于遮挡物，某仓库的部分链路上出现过最高 1.19 m 的固定偏差。读取信道冲激响应（CIR）的校正模型在各自测试集上报告可去除约 30%–45% 的平均误差，小型版本可在标签上运行。所读结果中，校正后的平均残余误差仍约为 7–20 cm。多数模型的测试环境与训练数据相近，能否迁移到新建筑、新芯片或新射频配置是主要的不确定性。",
+      "metrics": [
+        {
+          "id": "range_error",
+          "label_en": "Ranging error (mean absolute unless stated)",
+          "label_zh": "测距误差（除注明外为平均绝对误差）",
+          "unit": "cm",
+          "better": "lower"
+        },
+        {
+          "id": "position_error_nlos",
+          "label_en": "Mean position error in cluttered sites",
+          "label_zh": "复杂环境中的平均定位误差",
+          "unit": "m",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "range_error",
+          "value": 19.9,
+          "value_text": "19.9 cm mean absolute error, the largest among the devices in that environment; below 20 cm for all phones tested",
+          "conditions_en": "iPhone 12 Pro to an iPhone 12 mini in the lab environment, which has many reflecting surfaces; reproducible rotating testbed; Pixel 6 Pro and Galaxy S21 Ultra also tested",
+          "conditions_zh": "iPhone 12 Pro 对 iPhone 12 mini，实验室环境（反射面多）；可复现的旋转测试平台；另测 Pixel 6 Pro 与 Galaxy S21 Ultra",
+          "evidence": "testbed",
+          "who": "Heinrich et al. (TU Darmstadt)",
+          "date": "2023-03-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.11220"
+        },
+        {
+          "metric": "range_error",
+          "value": 6.87,
+          "value_text": "0.0687 m on blocked paths (0.0445 m with a clear path); 44.7% lower than uncorrected on blocked paths",
+          "conditions_en": "REMnet network on raw CIR, DW1000-class radio; trained on other rooms, tested in the medium-size room",
+          "conditions_zh": "REMnet 网络，输入原始 CIR，DW1000 类射频；在其他房间训练，在中等房间测试",
+          "evidence": "testbed",
+          "who": "REMnet (Angarano et al.)",
+          "date": "2020-11-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2011.14684"
+        },
+        {
+          "metric": "range_error",
+          "value": 12.8,
+          "value_text": "128 mm on blocked-path samples (194 mm uncorrected); 112 mm over all samples (162 mm uncorrected)",
+          "conditions_en": "Reinforcement learning on CIR without ground-truth labels; real-world UWB measurements, offline",
+          "conditions_zh": "基于 CIR 的强化学习，不需要真值标注；真实 UWB 测量，离线评估",
+          "evidence": "testbed",
+          "who": "Coppens et al. (Ghent University, imec)",
+          "date": "2024-03-28",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.19262"
+        },
+        {
+          "metric": "range_error",
+          "value": 19.4,
+          "value_text": "194 mm on blocked-path samples, no correction",
+          "conditions_en": "Same data set as the row above",
+          "conditions_zh": "与上一行同一数据集",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Uncorrected UWB, as measured by Coppens et al.",
+          "date": "2024-03-28",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.19262"
+        },
+        {
+          "metric": "range_error",
+          "value": 19.9,
+          "value_text": "199 mm (326 mm uncorrected); 90th percentile 392 mm (598 mm uncorrected)",
+          "conditions_en": "DW1000 CIR of 150 samples, 11,418 test ranges; encoder pretrained on synthetic signals and frozen, 1,153-parameter head",
+          "conditions_zh": "DW1000 CIR（150 点），11,418 个测试测距；编码器用合成信号预训练后冻结，输出头 1,153 个参数",
+          "evidence": "testbed",
+          "who": "RFShape (Cheraghinia et al.)",
+          "date": "2026-11-02",
+          "entry": "2026-11-05_arxiv-rfshape-iq-pretrained-wireless-foundation-model-uwb-cir",
+          "url": "https://arxiv.org/abs/2611.03947"
+        },
+        {
+          "metric": "range_error",
+          "value": 27,
+          "value_text": "0.27 m median residual (Wi-Fi fine timing measurement 1.46 m, Bluetooth 4.76 m)",
+          "conditions_en": "Industrial hall 44 m x 18 m, 10 anchors, 48 surveyed points, two-way ranging; no correction",
+          "conditions_zh": "44 m × 18 m 工业厂房，10 个锚点，48 个测绘点，双向测距；未校正",
+          "evidence": "testbed",
+          "who": "HYMN benchmark (Schwarzbach and Ammad)",
+          "date": "2026-09-22",
+          "entry": "2026-09-23_arxiv-hymn-benchmark-uwb-ble-wifi-positioning",
+          "url": "https://arxiv.org/abs/2609.25835"
+        },
+        {
+          "metric": "position_error_nlos",
+          "value": 0.32,
+          "value_text": "0.32 m mean (0.75 m with plain least squares); 0.29, 0.16 and 0.74 m in the three other environments",
+          "conditions_en": "Environment 3 of four indoor sites (apartments, workshop, office); diffusion model of the error plus maximum-likelihood positioning; same sites in training",
+          "conditions_zh": "四个室内场地（公寓、车间、办公楼层）中的环境 3；扩散模型描述误差分布，再做最大似然定位；训练与测试为相同场地",
+          "evidence": "testbed",
+          "who": "DIBEM (Kianfar et al.)",
+          "date": "2026-11-22",
+          "entry": "2026-11-25_arxiv-dibem-diffusion-uwb-ranging-error-ml-localization",
+          "url": "https://arxiv.org/abs/2611.29656"
+        },
+        {
+          "metric": "position_error_nlos",
+          "value": 0.75,
+          "value_text": "0.75 m mean",
+          "conditions_en": "Same data (environment 3), no error model",
+          "conditions_zh": "同一数据（环境 3），无误差模型",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Least squares, as run by the DIBEM authors",
+          "date": "2026-11-22",
+          "entry": "2026-11-25_arxiv-dibem-diffusion-uwb-ranging-error-ml-localization",
+          "url": "https://arxiv.org/abs/2611.29656"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "CIR-based correction network",
+          "name_zh": "基于 CIR 的校正网络",
+          "idea_en": "A small network or boosted-tree model reads the CIR of each packet and predicts the distance error to subtract.",
+          "idea_zh": "小型网络或提升树模型读取每个数据包的 CIR，预测需要扣除的距离误差。",
+          "strength_en": "Per-link and fast; the forest models need about 2 to 14 kB of storage and can run on the device.",
+          "strength_zh": "逐链路处理、速度快；森林场景的模型只需约 2–14 kB 存储，可在设备端运行。",
+          "limit_en": "Needs labelled ranges, and is tied to the chip, channel and sites it was trained on.",
+          "limit_zh": "需要带标注的测距数据，且与训练所用的芯片、信道和场地绑定。",
+          "refs": [
+            {
+              "label": "REMnet, 2020",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2011.14684"
+            },
+            {
+              "label": "Forest mitigation, 2026",
+              "entry": "2026-12-10_arxiv-uwb-forest-positioning-resource-constrained-range-error-mitigation",
+              "url": "https://arxiv.org/abs/2612.13919"
+            }
+          ]
+        },
+        {
+          "name_en": "Detect the blockage, then down-weight",
+          "name_zh": "先检测遮挡，再降低权重",
+          "idea_en": "Classify each link as clear or blocked from CIR features or simple radio indicators, then discard or down-weight it.",
+          "idea_zh": "用 CIR 特征或简单的链路指标判断链路是否受阻，再剔除或降低其权重。",
+          "strength_en": "Cheap; simple indicators run on worn tags.",
+          "strength_zh": "成本低；简单指标可在可穿戴标签上运行。",
+          "limit_en": "Results depend heavily on channel and radio settings; a study of 21 classifiers on 1.5 million samples found up to 39.6 times more energy for marginal accuracy gains.",
+          "limit_zh": "结果高度依赖信道和射频配置；一项用 150 万样本比较 21 种分类器的研究发现，为极小的准确率提升最多要多耗 39.6 倍能量。",
+          "refs": [
+            {
+              "label": "Wearer-induced blockage, 2026",
+              "entry": "2026-11-03_arxiv-wearer-induced-nlos-chest-worn-uwb-tags-on-device-detection",
+              "url": "https://arxiv.org/abs/2610.41799"
+            }
+          ]
+        },
+        {
+          "name_en": "Learning without ground-truth distances",
+          "name_zh": "无需真值距离的学习",
+          "idea_en": "Use smooth trajectories or signals from other systems to train the corrector, so that no surveyed positions are needed.",
+          "idea_zh": "利用平滑轨迹或其他系统的信号训练校正器，无需测绘真值。",
+          "strength_en": "Removes most of the data-collection cost.",
+          "strength_zh": "省去大部分数据采集成本。",
+          "limit_en": "Relies on a moving tag and enough links, or on a pretrained encoder; mean error can improve while the median does not (RFShape positioning).",
+          "limit_zh": "依赖移动标签和足够的链路，或依赖预训练编码器；可能出现均值改善而中位数未改善的情况（RFShape 定位）。",
+          "refs": [
+            {
+              "label": "Self-supervised RL, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2403.19262"
+            },
+            {
+              "label": "RFShape, 2026",
+              "entry": "2026-11-05_arxiv-rfshape-iq-pretrained-wireless-foundation-model-uwb-cir",
+              "url": "https://arxiv.org/abs/2611.03947"
+            }
+          ]
+        },
+        {
+          "name_en": "Model the full error distribution",
+          "name_zh": "建模完整误差分布",
+          "idea_en": "Predict a distribution of the error per link and pass it to the position solver instead of one corrected distance.",
+          "idea_zh": "为每条链路预测误差分布并交给定位求解器，而不是只给出一个校正距离。",
+          "strength_en": "Uses uncertainty directly; lowers mean position error by 36 to 65% against least squares in DIBEM’s tests.",
+          "strength_zh": "直接利用不确定性；在 DIBEM 的测试中，平均定位误差比最小二乘低 36%–65%。",
+          "limit_en": "Slow: about 2.15 s per link for the diffusion version, against under 1 ms for simpler models.",
+          "limit_zh": "速度慢：扩散版本每条链路约 2.15 s，而较简单的模型不到 1 ms。",
+          "refs": [
+            {
+              "label": "DIBEM, 2026",
+              "entry": "2026-11-25_arxiv-dibem-diffusion-uwb-ranging-error-ml-localization",
+              "url": "https://arxiv.org/abs/2611.29656"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-11",
+          "event_en": "REMnet shows range-error correction from raw CIR with a 6,151-parameter network meant for edge devices.",
+          "event_zh": "REMnet 展示了用 6,151 个参数的网络从原始 CIR 校正测距误差，面向边缘设备。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2011.14684"
+        },
+        {
+          "date": "2023-03",
+          "event_en": "A testbed study of Apple, Google and Samsung phones reports errors under 20 cm but unreliable measurements in some scenarios.",
+          "event_zh": "一项针对 Apple、Google、Samsung 手机的平台测试报告误差低于 20 cm，但部分场景测量不可靠。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.11220"
+        },
+        {
+          "date": "2024-03",
+          "event_en": "A reinforcement-learning corrector matches a supervised network without labelled distances.",
+          "event_zh": "强化学习校正器在没有距离标注的情况下达到有监督网络的水平。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2403.19262"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "The HYMN benchmark shows a learned positioner’s median error rising from 0.554 to 3.222 m when test points are held out by location.",
+          "event_zh": "HYMN 基准显示，按位置留出测试点后，学习型定位器的误差中位数从 0.554 m 升到 3.222 m。",
+          "entry": "2026-09-23_arxiv-hymn-benchmark-uwb-ble-wifi-positioning",
+          "url": "https://arxiv.org/abs/2609.25835"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "A data set of 1.5 million samples on body-worn tags is released with a tool for choosing a classifier.",
+          "event_zh": "发布 150 万样本的人体佩戴标签数据集及分类器选择工具。",
+          "entry": "2026-11-03_arxiv-wearer-induced-nlos-chest-worn-uwb-tags-on-device-detection",
+          "url": "https://arxiv.org/abs/2610.41799"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Range-error models trained in a forest cut positioning error by 20 to 25% and carry over to a separate forest site.",
+          "event_zh": "在森林中训练的测距误差模型把定位均方根误差降低 20%–25%，并可用于另一处林地。",
+          "entry": "2026-12-10_arxiv-uwb-forest-positioning-resource-constrained-range-error-mitigation",
+          "url": "https://arxiv.org/abs/2612.13919"
+        }
+      ],
+      "shipping_en": "No product datasheet read gives a blocked-path error for its correction software. On the antenna side, AntennaWare states 6 to 12 dB more link margin for on-body tags with BodyWave, now offered with SynchronicIT’s omlox tag stack. Murata states under 1 m for its factory system, including obstacle-heavy areas. The wearer-blockage data set and recommender are public.",
+      "shipping_zh": "所读产品资料均未给出其校正软件在遮挡条件下的误差。天线方面，AntennaWare 称 BodyWave 可为人体佩戴标签增加 6–12 dB 链路余量，现与 SynchronicIT 的 omlox 标签协议栈配套提供。Murata 称其工厂定位系统在障碍物密集区域误差也低于 1 m。人体遮挡数据集和推荐工具已公开。",
+      "shipping_refs": [
+        {
+          "label": "AntennaWare BodyWave, 2026",
+          "entry": "2026-08-31_antennaware-bodywave-uwb-onbody-link-margin",
+          "url": "https://antennaware.com/resources/news/antennaware-synchronicit-uwb-rtls-partnership"
+        },
+        {
+          "label": "Murata factory tracking, 2026",
+          "entry": "2026-08-05_murata-uwb-factory-tracking-sub1m",
+          "url": "https://jp.ibtimes.com/murata-launches-uwb-factory-tracking-system-sub-1-meter-accuracy-102554"
+        },
+        {
+          "label": "Wearer-blockage data set, 2026",
+          "entry": "2026-11-03_arxiv-wearer-induced-nlos-chest-worn-uwb-tags-on-device-detection",
+          "url": "https://arxiv.org/abs/2610.41799"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Most correction results use the DW1000 chip; no source read reports a residual range error for a corrector trained on one chip family and run on another.",
+          "zh": "多数校正结果基于 DW1000 芯片；所读资料中，没有给出在一种芯片上训练、在另一种芯片上运行的校正器的残余误差。"
+        },
+        {
+          "en": "DIBEM and REMnet do not test an unseen building with an unseen anchor layout together.",
+          "zh": "DIBEM 和 REMnet 都没有同时测试未见过的建筑和未见过的锚点布局。"
+        },
+        {
+          "en": "The body-blockage study covers chest-worn tags only; pocket, bag and wrist positions are not measured there.",
+          "zh": "人体遮挡研究只覆盖胸前佩戴的标签，没有测量口袋、包内和手腕位置。"
+        },
+        {
+          "en": "No phone study read was made on models newer than the 2020 to 2021 generation.",
+          "zh": "所读资料中没有针对 2020–2021 年之后机型的手机测距研究。"
+        }
+      ]
+    },
+    {
+      "id": "moving-target-fusion",
+      "question_en": "How accurately can a moving robot, drone or person be tracked with UWB, alone or fused with other sensors?",
+      "question_zh": "对移动的机器人、无人机或人员，单用 UWB 或与其他传感器融合，跟踪精度能达到多少？",
+      "summary_en": "Fused with an inertial unit, odometry or lidar, UWB tracks moving targets with errors of roughly 0.1 to 0.3 m in the tests read, from rooms to a warehouse and an outdoor cable car. UWB alone fails when fewer than four anchors are in view: on the cable-car run it gives 1.95 m, against 0.14 m with learned fusion. Conventional filters degrade sharply in the cluttered layout of the UTIL data set. Most figures come from single sites with surveyed anchors, and several are computed offline.",
+      "summary_zh": "在所读测试中，UWB 与惯性单元、里程计或激光雷达融合后，对移动目标的跟踪误差约为 0.1–0.3 m，场景从室内房间到仓库和室外缆车。可见锚点少于四个时，单用 UWB 会失效：在缆车实验中误差为 1.95 m，而学习型融合为 0.14 m。在 UTIL 数据集有障碍物的布局中，传统滤波器明显变差。多数数值来自单一场地且锚点经过测绘，部分为离线计算。",
+      "metrics": [
+        {
+          "id": "tracking_error",
+          "label_en": "Position error of a moving target (mean or RMSE, as stated)",
+          "label_zh": "移动目标定位误差（均值或均方根误差，见各行）",
+          "unit": "m",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "tracking_error",
+          "value": 0.1,
+          "value_text": "about 10 cm error in obstacle-free layouts; performance “deteriorates greatly” in the cluttered layout",
+          "conditions_en": "Quadrotor at 0.45 m/s average; time difference of arrival (TDoA) plus inertial data; DWM1000 modules; surveyed anchors",
+          "conditions_zh": "四旋翼，平均速度 0.45 m/s；到达时间差（TDoA）加惯性数据；DWM1000 模块；锚点经测绘",
+          "evidence": "testbed",
+          "who": "UTIL data set (Zhao et al., University of Toronto)",
+          "date": "2022-03-28",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2203.14471"
+        },
+        {
+          "metric": "tracking_error",
+          "value": 0.21,
+          "value_text": "21 cm average RMSE (16 cm with three people after moving the four anchors to the ceiling frame)",
+          "conditions_en": "Five people walking and running with handheld devices, four anchors, TDoA plus inertial data",
+          "conditions_zh": "五人手持设备行走和奔跑，四个锚点，TDoA 加惯性数据",
+          "evidence": "testbed",
+          "who": "Zhao et al.",
+          "date": "2024-12-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.12427"
+        },
+        {
+          "metric": "tracking_error",
+          "value": 0.28,
+          "value_text": "28 cm average (24 cm in the cafeteria, 34 cm in the hallway)",
+          "conditions_en": "Cafeteria and narrow hallway, 16 anchors placed by optimisation, five runs; fridge, counter and vending machine modelled as metal obstacles",
+          "conditions_zh": "餐厅加狭窄走廊，16 个经优化布置的锚点，五次实验；冰箱、柜台和自动售货机按金属障碍物建模",
+          "evidence": "testbed",
+          "who": "Zhao et al.",
+          "date": "2024-12-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.12427"
+        },
+        {
+          "metric": "tracking_error",
+          "value": 0.175,
+          "value_text": "0.175 m mean, 0.555 m maximum (0.187 m with 4 anchors and 1 tag)",
+          "conditions_en": "Commercial warehouse robot crossing from indoors to outdoors; 12 anchors, 3 tags, wheel odometry, ground-surface model",
+          "conditions_zh": "商用仓储机器人由室内驶向室外；12 个锚点、3 个标签、轮式里程计、地面模型",
+          "evidence": "testbed",
+          "who": "Raab et al. (AGILOX, University of Klagenfurt)",
+          "date": "2026-07-17",
+          "entry": "2026-08-15_arxiv-uwb-amr-auto-anchor-calibration",
+          "url": "https://arxiv.org/abs/2607.15807"
+        },
+        {
+          "metric": "tracking_error",
+          "value": 0.136,
+          "value_text": "0.136 m RMSE; 95th percentile 0.276 m",
+          "conditions_en": "Sensor node on a cable-car counterweight in the Alps; six anchors, often fewer than four visible; one trajectory, offline",
+          "conditions_zh": "阿尔卑斯山缆车配重上的传感节点；六个锚点，常少于四个可见；单条轨迹，离线处理",
+          "evidence": "testbed",
+          "who": "AoI-FusionNet (Bibi et al.)",
+          "date": "2026-03-13",
+          "entry": "2026-12-30_arxiv-aoi-fusionnet-uwb-imu-avalanche",
+          "url": "https://arxiv.org/abs/2603.12849"
+        },
+        {
+          "metric": "tracking_error",
+          "value": 1.954,
+          "value_text": "1.954 m RMSE",
+          "conditions_en": "Same run, UWB only, multilateration",
+          "conditions_zh": "同一次实验，仅用 UWB，多边定位",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "UWB-only baseline, as run by Bibi et al.",
+          "date": "2026-03-13",
+          "entry": "2026-12-30_arxiv-aoi-fusionnet-uwb-imu-avalanche",
+          "url": "https://arxiv.org/abs/2603.12849"
+        },
+        {
+          "metric": "tracking_error",
+          "value": 0.126,
+          "value_text": "0.126 m and 2.275° average (0.11 m and 2.12° in a second area)",
+          "conditions_en": "Relative pose among three ground robots without anchors, 17.1 m x 6.2 m; UWB, lidar and wheel odometry",
+          "conditions_zh": "三台地面机器人之间的相对位姿，无锚点，17.1 m × 6.2 m；UWB、激光雷达与轮式里程计",
+          "evidence": "testbed",
+          "who": "Cao et al.",
+          "date": "2026-10-08",
+          "entry": "2026-12-28_arxiv-uwb-lidar-odometry-relative-localization-robots",
+          "url": "https://arxiv.org/abs/2610.11308"
+        },
+        {
+          "metric": "tracking_error",
+          "value": 0.22,
+          "value_text": "0.22 m average RMSE (2.56 m for plain pose-graph optimisation)",
+          "conditions_en": "Public RCV data set, six sequences; network pretrained on many scenes and fine-tuned on one trajectory",
+          "conditions_zh": "公开 RCV 数据集，六个序列；网络在多场景预训练，再用一条轨迹微调",
+          "evidence": "testbed",
+          "who": "AnyAmber (Wang et al.)",
+          "date": "2026-11-30",
+          "entry": "2026-12-02_arxiv-anyamber-generalist-uwb-bearing-range-tracking",
+          "url": "https://arxiv.org/abs/2611.41250"
+        },
+        {
+          "metric": "tracking_error",
+          "value": 0.248,
+          "value_text": "0.248 m trajectory error on the largest sequence; under 0.15 m in most others",
+          "conditions_en": "Drone, NTU VIRAL data set, 140 m x 65 m x 30 m; lidar-inertial mapping fused with UWB, anchors calibrated from an earlier flight",
+          "conditions_zh": "无人机，NTU VIRAL 数据集，140 m × 65 m × 30 m；激光雷达惯性建图与 UWB 融合，锚点由先前一次飞行标定",
+          "evidence": "testbed",
+          "who": "Nguyen et al.",
+          "date": "2025-10-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.05992"
+        },
+        {
+          "metric": "tracking_error",
+          "value": 0.076,
+          "value_text": "7.6 cm body placement error (16.8 cm without UWB)",
+          "conditions_en": "13 people in one room, six body-worn tags with inertial sensors, four fixed anchors",
+          "conditions_zh": "13 人，同一房间，六个带惯性传感器的佩戴标签，四个固定锚点",
+          "evidence": "testbed",
+          "who": "AnchorPoser (Toha et al.)",
+          "date": "2026-12-10",
+          "entry": "2026-12-14_arxiv-anchorposer-uwb-imu-wearables-room-anchored-avatar-video",
+          "url": "https://arxiv.org/abs/2612.15958"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Tightly coupled filter or graph",
+          "name_zh": "紧耦合滤波或图优化",
+          "idea_en": "Feed each range or time difference into a Kalman filter or factor graph together with inertial, wheel or lidar data.",
+          "idea_zh": "把每个测距值或时间差与惯性、轮速或激光雷达数据一起送入卡尔曼滤波器或因子图。",
+          "strength_en": "Runs in real time: the AGILOX filter needs under 15 µs per range update and still reaches 0.187 m with 4 anchors and 1 tag.",
+          "strength_zh": "可实时运行：AGILOX 的滤波器每次测距更新耗时不到 15 µs，在 4 个锚点、1 个标签时仍达到 0.187 m。",
+          "limit_en": "Assumes well-behaved errors unless biases are modelled; needs known anchors.",
+          "limit_zh": "除非对偏差建模，否则要求误差分布规则；需要已知锚点位置。",
+          "refs": [
+            {
+              "label": "UTIL, 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2203.14471"
+            },
+            {
+              "label": "AGILOX robot, 2026",
+              "entry": "2026-08-15_arxiv-uwb-amr-auto-anchor-calibration",
+              "url": "https://arxiv.org/abs/2607.15807"
+            },
+            {
+              "label": "UWB and SLAM, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2510.05992"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned correction inside the filter",
+          "name_zh": "滤波器内的学习型校正",
+          "idea_en": "A generative or recurrent model corrects each measurement using the current motion estimate, and the filter uses its uncertainty.",
+          "idea_zh": "生成式或循环模型结合当前运动估计校正每个测量值，滤波器使用其给出的不确定性。",
+          "strength_en": "DUAL-Fusion reports about 44% lower trajectory error than its strongest uncorrected baseline on two public drone data sets.",
+          "strength_zh": "DUAL-Fusion 在两个公开无人机数据集上报告轨迹误差比最强的未校正基线低约 44%。",
+          "limit_en": "Evaluated on recorded data; anchors must be known and fixed.",
+          "limit_zh": "在录制数据上评估；锚点必须已知且固定。",
+          "refs": [
+            {
+              "label": "DUAL-Fusion, 2026",
+              "entry": "2026-12-04_arxiv-dual-fusion-uwb-imu-rectified-flow-correction",
+              "url": "https://arxiv.org/abs/2612.01080"
+            },
+            {
+              "label": "AoI-FusionNet, 2026",
+              "entry": "2026-12-30_arxiv-aoi-fusionnet-uwb-imu-avalanche",
+              "url": "https://arxiv.org/abs/2603.12849"
+            }
+          ]
+        },
+        {
+          "name_en": "Anchor-free team localization",
+          "name_zh": "无锚点的编队相对定位",
+          "idea_en": "Robots range to one another and combine the distances with lidar or camera bearings to find relative poses.",
+          "idea_zh": "机器人之间相互测距，并结合激光雷达或相机方位求相对位姿。",
+          "strength_en": "No infrastructure; the UWB radio identifies which robot is which.",
+          "strength_zh": "无需基础设施；UWB 可用于辨认是哪台机器人。",
+          "limit_en": "Hardware tests stay at a few robots; larger teams are mostly simulated.",
+          "limit_zh": "硬件测试只涉及少量机器人；更大编队多为仿真。",
+          "refs": [
+            {
+              "label": "UWB, lidar and odometry, 2026",
+              "entry": "2026-12-28_arxiv-uwb-lidar-odometry-relative-localization-robots",
+              "url": "https://arxiv.org/abs/2610.11308"
+            },
+            {
+              "label": "AnyAmber, 2026",
+              "entry": "2026-12-02_arxiv-anyamber-generalist-uwb-bearing-range-tracking",
+              "url": "https://arxiv.org/abs/2611.41250"
+            },
+            {
+              "label": "AnyAmber++, 2026",
+              "entry": "2026-12-15_arxiv-anyamber-plusplus-diffusion-filter-uwb-range-anonymous-bearing-localization",
+              "url": "https://arxiv.org/abs/2612.06974"
+            }
+          ]
+        },
+        {
+          "name_en": "Independent backup reference",
+          "name_zh": "独立的备用参考",
+          "idea_en": "Add a reference that does not use radio, such as sensing fibre under the floor, for periods when UWB drops out.",
+          "idea_zh": "加入不依赖无线电的参考，例如地面传感光纤，应对 UWB 中断。",
+          "strength_en": "With two fibre layers, error during a full UWB outage falls by 66.4% in the authors’ room test.",
+          "strength_zh": "采用双层光纤时，作者的房间实验中 UWB 完全中断期间误差降低 66.4%。",
+          "limit_en": "Extra cabling; little benefit while three anchors work (0.3 to 6.4%).",
+          "limit_zh": "需要额外布线；三个锚点正常时收益很小（0.3%–6.4%）。",
+          "refs": [
+            {
+              "label": "FTALoc, 2026",
+              "entry": "2026-09-23_arxiv-ftaloc-fiber-uwb-degraded-positioning",
+              "url": "https://arxiv.org/abs/2609.23568"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-03",
+          "event_en": "The UTIL data set publishes about 150 minutes of drone flights with TDoA, including a cluttered layout where standard filters degrade.",
+          "event_zh": "UTIL 数据集公开约 150 分钟的 TDoA 无人机飞行数据，其中的杂乱布局使常规滤波器明显变差。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2203.14471"
+        },
+        {
+          "date": "2024-12",
+          "event_en": "A system study covers anchor placement and 39 minutes of tests with up to five people, 16 to 28 cm.",
+          "event_zh": "一项系统研究涵盖锚点布置与最多五人、共 39 分钟的测试，误差为 16–28 cm。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2412.12427"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "Anchors calibrated in one drone flight are reused in later flights, with error mostly under 15 cm.",
+          "event_zh": "一次无人机飞行标定的锚点可在后续飞行中复用，误差大多低于 15 cm。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.05992"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "AoI-FusionNet reports 0.136 m on an alpine run where UWB alone gives 1.954 m.",
+          "event_zh": "AoI-FusionNet 在阿尔卑斯山实验中报告 0.136 m，而单用 UWB 为 1.954 m。",
+          "entry": "2026-12-30_arxiv-aoi-fusionnet-uwb-imu-avalanche",
+          "url": "https://arxiv.org/abs/2603.12849"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "A robot maker and a university report 0.175 m mean error for a warehouse robot driving outdoors.",
+          "event_zh": "机器人厂商与高校合作，报告仓储机器人驶出室外过程中的平均误差为 0.175 m。",
+          "entry": "2026-08-15_arxiv-uwb-amr-auto-anchor-calibration",
+          "url": "https://arxiv.org/abs/2607.15807"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "AnyAmber++ and DUAL-Fusion bring diffusion and flow models into UWB tracking.",
+          "event_zh": "AnyAmber++ 与 DUAL-Fusion 把扩散模型和流模型用于 UWB 跟踪。",
+          "entry": "2026-12-15_arxiv-anyamber-plusplus-diffusion-filter-uwb-range-anonymous-bearing-localization",
+          "url": "https://arxiv.org/abs/2612.06974"
+        }
+      ],
+      "shipping_en": "Industrial tracking is sold as complete systems: HID’s Zevon line quotes up to 30 cm in optimal conditions and about 0.5 m in typical deployments, and Murata runs more than 100 receivers in its own factories. Hyundai and Kia describe Vision Pulse, a vehicle-to-person warning system using UWB, as pre-development. AnyAmber’s code and the AGILOX warehouse data are public.",
+      "shipping_zh": "工业跟踪以整套系统出售：HID 的 Zevon 产品线称最优条件下可达 30 cm、典型部署约 0.5 m；Murata 在自有工厂运行 100 多个接收机。Hyundai 与 Kia 的 Vision Pulse（利用 UWB 的车对人预警）仍处于预研阶段。AnyAmber 代码和 AGILOX 仓库数据已公开。",
+      "shipping_refs": [
+        {
+          "label": "HID Zevon, 2026",
+          "entry": "2026-09-25_hid-sewio-zevon-8ghz-uwb-rtls",
+          "url": "https://wiot-group.com/think/en/news/hid-sewio-zevon-8ghz-uwb-rtls/"
+        },
+        {
+          "label": "Murata factory tracking, 2026",
+          "entry": "2026-08-05_murata-uwb-factory-tracking-sub1m",
+          "url": "https://jp.ibtimes.com/murata-launches-uwb-factory-tracking-system-sub-1-meter-accuracy-102554"
+        },
+        {
+          "label": "Hyundai and Kia Vision Pulse, 2026",
+          "entry": "2026-08-18_hyundai-kia-vision-pulse-uwb-v2x-safety",
+          "url": "https://www.hyundaimotorgroup.com/en/news/hyundai-motor-and-kia-unveil-vision-pulse-driver-safety-technology-that-detects-beyond-obstacles"
+        },
+        {
+          "label": "AnyAmber, 2026",
+          "entry": "2026-12-02_arxiv-anyamber-generalist-uwb-bearing-range-tracking",
+          "url": "https://arxiv.org/abs/2611.41250"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "AoI-FusionNet is tested on one trajectory with one anchor layout, so transfer to another slope is unknown.",
+          "zh": "AoI-FusionNet 只在一条轨迹、一种锚点布局上测试，能否用于其他坡面未知。"
+        },
+        {
+          "en": "The warehouse-robot study does not handle blocked paths explicitly and gives no comparison with external tightly coupled systems.",
+          "zh": "仓储机器人研究没有显式处理遮挡路径，也没有与外部紧耦合系统比较。"
+        },
+        {
+          "en": "The real-world results quoted in the entries read for anchor-free relative localization use 3 to 5 robots; larger teams appear in simulation or are not broken out.",
+          "zh": "所读条目中引用的无锚点相对定位实测结果只用了 3–5 台机器人；更大的编队出现在仿真中，或未单独给出。"
+        },
+        {
+          "en": "DUAL-Fusion reports no deployment on a flying drone; its results come from two recorded data sets.",
+          "zh": "DUAL-Fusion 没有在飞行中的无人机上部署，结果来自两个录制数据集。"
+        }
+      ]
+    },
+    {
+      "id": "anchor-setup",
+      "question_en": "Can UWB anchors locate and calibrate themselves instead of being surveyed by hand, and how accurate is the result?",
+      "question_zh": "UWB 锚点能否自行定位和标定而不用人工测绘？精度如何？",
+      "summary_en": "Anchors that range to one another can recover their own layout to about 0.1 to 0.2 m with clear paths, or when a robot with a good pose estimate drives past them. With blocked links the error grows to roughly 0.6 to 1 m, and simple closed-form methods can fail by metres. Several studies find that per-device or per-link range offsets matter more than the choice of solver. Wi-Fi access points with UWB now use the same idea to place themselves on a floor plan.",
+      "summary_zh": "路径畅通时，或由位姿估计良好的机器人驶过时，锚点通过相互测距可把自身布局恢复到约 0.1–0.2 m。链路受阻时误差增大到约 0.6–1 m，简单的闭式方法可能偏差数米。多项研究发现，逐设备或逐链路的测距偏置比求解器的选择更重要。带 UWB 的 Wi-Fi 接入点也已用同样思路在平面图上自动定位。",
+      "metrics": [
+        {
+          "id": "anchor_error",
+          "label_en": "Anchor position error",
+          "label_zh": "锚点位置误差",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "tag_error_selfcal",
+          "label_en": "Tag position error with self-calibrated anchors",
+          "label_zh": "使用自标定锚点时的标签定位误差",
+          "unit": "m",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "anchor_error",
+          "value": 0.18,
+          "value_text": "18 cm mean",
+          "conditions_en": "12 warehouse anchors; robot with lidar pose and three DWM1001 tags; offsets of up to 1.19 m found on some links",
+          "conditions_zh": "12 个仓库锚点；带激光雷达位姿与三个 DWM1001 标签的机器人；部分链路偏置达 1.19 m",
+          "evidence": "testbed",
+          "who": "Raab et al. (AGILOX, University of Klagenfurt)",
+          "date": "2026-07-17",
+          "entry": "2026-08-15_arxiv-uwb-amr-auto-anchor-calibration",
+          "url": "https://arxiv.org/abs/2607.15807"
+        },
+        {
+          "metric": "anchor_error",
+          "value": 0.13,
+          "value_text": "0.13 m RMSE with per-device offsets (0.23 m without)",
+          "conditions_en": "Industrial hall, 10 anchors, clear paths, all anchors ranging to each other; DW1000 modules, 2D",
+          "conditions_zh": "工业厂房，10 个锚点，路径畅通，锚点两两测距；DW1000 模块，二维",
+          "evidence": "testbed",
+          "who": "Schwarzbach (TU Dresden)",
+          "date": "2026-11-11",
+          "entry": "2026-11-16_arxiv-infrastructure-self-calibration-tutorial-radio-positioning",
+          "url": "https://arxiv.org/abs/2611.15503"
+        },
+        {
+          "metric": "anchor_error",
+          "value": 0.79,
+          "value_text": "0.79 m RMSE with a robust (Cauchy) loss (3.94 m with a Gaussian loss)",
+          "conditions_en": "Same hall, second deployment with many blocked links; 2D",
+          "conditions_zh": "同一厂房，另一套遮挡较多的部署；二维",
+          "evidence": "testbed",
+          "who": "Schwarzbach (TU Dresden)",
+          "date": "2026-11-11",
+          "entry": "2026-11-16_arxiv-infrastructure-self-calibration-tutorial-radio-positioning",
+          "url": "https://arxiv.org/abs/2611.15503"
+        },
+        {
+          "metric": "anchor_error",
+          "value": 0.99,
+          "value_text": "0.62 to 0.99 m median with blocked starting links (upper end plotted); closed-form method 1.48 to 2.43 m",
+          "conditions_en": "12 static nodes indoors, two-way ranging; Bayesian grid method",
+          "conditions_zh": "室内 12 个静态节点，双向测距；贝叶斯网格方法",
+          "evidence": "testbed",
+          "who": "Schwarzbach and Jung",
+          "date": "2026-04-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.10526"
+        },
+        {
+          "metric": "anchor_error",
+          "value": 1.109,
+          "value_text": "1.109 m RMSE in global coordinates (1.705 m with GNSS alone)",
+          "conditions_en": "Six battery-powered outdoor anchors, four with a low-cost satellite receiver in the field test; DWM3000",
+          "conditions_zh": "六个电池供电的室外锚点，现场测试中其中四个带低成本卫星接收机；DWM3000",
+          "evidence": "testbed",
+          "who": "UWB and GNSS anchor network",
+          "date": "2026-08-06",
+          "entry": "2026-12-10_arxiv-uwb-gnss-fused-low-power-anchor-localization",
+          "url": "https://arxiv.org/abs/2612.13721"
+        },
+        {
+          "metric": "anchor_error",
+          "value": 0.5,
+          "value_text": "about 0.5 m mean accuracy in more than 95% of cases, as presented",
+          "conditions_en": "Wi-Fi 7 access points (HPE AP47) placing themselves by two-way ranging; spacing up to 25 m advised",
+          "conditions_zh": "Wi-Fi 7 接入点（HPE AP47）通过双向测距自动定位；建议间距不超过 25 m",
+          "evidence": "vendor-claim",
+          "who": "HPE, reported by Wi-Fi NOW",
+          "date": "2026-11-11",
+          "entry": "2026-11-18_uwb-in-action-2026-chemnitz-expert-insights-session-figures",
+          "url": "https://wifinowglobal.com/resources/uwb-in-action-october-29-the-year-of-indoor-navigation-inside-europes-first-uwb-summit/"
+        },
+        {
+          "metric": "tag_error_selfcal",
+          "value": 0.154,
+          "value_text": "15.4 cm median, 19.3 cm RMSE, 36.6 cm at the 95th percentile",
+          "conditions_en": "Forest of about 30 m x 50 m, 16 anchors, no survey and no other sensor; one 357 m walk; lidar reference; offline refinement",
+          "conditions_zh": "约 30 m × 50 m 的森林，16 个锚点，无测绘、无其他传感器；一次 357 m 步行；激光雷达参考；离线精化",
+          "evidence": "testbed",
+          "who": "ScaleUWB (Liu et al.)",
+          "date": "2026-12-16",
+          "entry": "2026-12-18_arxiv-scaleuwb-incremental-anchor-self-calibration-forest",
+          "url": "https://arxiv.org/abs/2612.26277"
+        },
+        {
+          "metric": "tag_error_selfcal",
+          "value": 0.241,
+          "value_text": "24.1 to 26.1 cm median across three methods (lower end plotted)",
+          "conditions_en": "Same walk; multidimensional scaling, incremental and graph methods without offset calibration",
+          "conditions_zh": "同一次步行；多维标度、增量式与图优化方法，均不做偏置标定",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Three baselines, as run by the ScaleUWB authors",
+          "date": "2026-12-16",
+          "entry": "2026-12-18_arxiv-scaleuwb-incremental-anchor-self-calibration-forest",
+          "url": "https://arxiv.org/abs/2612.26277"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Static mesh among anchors",
+          "name_zh": "锚点间静态网状测距",
+          "idea_en": "Every anchor ranges to every other one, and a solver finds the layout that fits the distances.",
+          "idea_zh": "每个锚点与其他锚点测距，由求解器找出符合距离的布局。",
+          "strength_en": "No moving device needed; quick to repeat when an anchor is moved.",
+          "strength_zh": "不需要移动设备；锚点移动后可快速重做。",
+          "limit_en": "Needs most links to be clear; gives only a relative map without some surveyed points.",
+          "limit_zh": "要求大多数链路畅通；没有测绘点时只能得到相对地图。",
+          "refs": [
+            {
+              "label": "Calibration tutorial, 2026",
+              "entry": "2026-11-16_arxiv-infrastructure-self-calibration-tutorial-radio-positioning",
+              "url": "https://arxiv.org/abs/2611.15503"
+            },
+            {
+              "label": "Bayesian grid, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.10526"
+            },
+            {
+              "label": "UWB-ASC data set, 2026",
+              "entry": "2026-11-11_arxiv-uwb-asc-anchor-self-calibration-dataset",
+              "url": "https://arxiv.org/abs/2611.11579"
+            }
+          ]
+        },
+        {
+          "name_en": "Robot with a known pose",
+          "name_zh": "位姿已知的机器人",
+          "idea_en": "A robot with lidar or visual localization drives past and solves for anchor positions and link offsets together.",
+          "idea_zh": "具备激光雷达或视觉定位的机器人驶过现场，联合求解锚点位置和链路偏置。",
+          "strength_en": "Gives anchors in the robot’s own map, with uncertainties.",
+          "strength_zh": "锚点直接位于机器人地图坐标系，并带有不确定度。",
+          "limit_en": "Needs an accurate robot during set-up.",
+          "limit_zh": "部署时需要一台定位准确的机器人。",
+          "refs": [
+            {
+              "label": "AGILOX robot, 2026",
+              "entry": "2026-08-15_arxiv-uwb-amr-auto-anchor-calibration",
+              "url": "https://arxiv.org/abs/2607.15807"
+            },
+            {
+              "label": "UWB and SLAM, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2510.05992"
+            }
+          ]
+        },
+        {
+          "name_en": "Grow the network while walking",
+          "name_zh": "边走边扩展网络",
+          "idea_en": "Start from three anchors and admit new ones only after a consistency check, using ranges alone.",
+          "idea_zh": "从三个锚点开始，仅凭测距，新锚点通过一致性检验后才加入。",
+          "strength_en": "No survey, camera or lidar needed for positioning.",
+          "strength_zh": "定位无需测绘、相机或激光雷达。",
+          "limit_en": "Five of 16 anchors failed the online check and needed an offline pass; scale stays slightly uncertain.",
+          "limit_zh": "16 个锚点中有 5 个未通过在线检验，需离线处理；尺度仍有小幅不确定。",
+          "refs": [
+            {
+              "label": "ScaleUWB, 2026",
+              "entry": "2026-12-18_arxiv-scaleuwb-incremental-anchor-self-calibration-forest",
+              "url": "https://arxiv.org/abs/2612.26277"
+            }
+          ]
+        },
+        {
+          "name_en": "Global alignment with satellite receivers",
+          "name_zh": "借助卫星接收机的全局对齐",
+          "idea_en": "Fit the UWB distances between anchors to satellite positions from a few of them.",
+          "idea_zh": "把锚点间 UWB 距离与其中少数锚点的卫星定位结果对齐。",
+          "strength_en": "Places the network on a global map; about 40 mW per anchor.",
+          "strength_zh": "把网络放到全球坐标中；每个锚点约 40 mW。",
+          "limit_en": "Accuracy stays around a metre with low-cost receivers.",
+          "limit_zh": "使用低成本接收机时精度仍在米级。",
+          "refs": [
+            {
+              "label": "UWB and GNSS, 2026",
+              "entry": "2026-12-10_arxiv-uwb-gnss-fused-low-power-anchor-localization",
+              "url": "https://arxiv.org/abs/2612.13721"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-10",
+          "event_en": "A two-stage method recovers anchor positions from one drone flight and reuses them later.",
+          "event_zh": "两阶段方法从一次无人机飞行中恢复锚点位置，供后续使用。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.05992"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "A Bayesian grid method, first posted in November 2025, is revised with results on 12 real nodes with blocked starting links.",
+          "event_zh": "2025 年 11 月首次发布的贝叶斯网格方法在修订版中给出 12 个真实节点、起始链路受阻条件下的结果。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.10526"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "AGILOX and Klagenfurt report 18 cm anchor error from one calibration drive and release the data.",
+          "event_zh": "AGILOX 与克拉根福大学报告一次标定行驶得到 18 cm 锚点误差，并公开数据。",
+          "entry": "2026-08-15_arxiv-uwb-amr-auto-anchor-calibration",
+          "url": "https://arxiv.org/abs/2607.15807"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "UWB-ASC and its companion tutorial provide surveyed data and shared code for comparing methods.",
+          "event_zh": "UWB-ASC 数据集及配套教程提供测绘真值数据和公共代码，便于比较方法。",
+          "entry": "2026-11-11_arxiv-uwb-asc-anchor-self-calibration-dataset",
+          "url": "https://arxiv.org/abs/2611.11579"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "ScaleUWB reports a 15.4 cm median in a forest without surveying anchors.",
+          "event_zh": "ScaleUWB 在森林中不测绘锚点，报告 15.4 cm 误差中位数。",
+          "entry": "2026-12-18_arxiv-scaleuwb-incremental-anchor-self-calibration-forest",
+          "url": "https://arxiv.org/abs/2612.26277"
+        }
+      ],
+      "shipping_en": "Cisco Meraki’s AP Auto Locate uses UWB ranging between Wi-Fi 7 access points (CW9176, CW9178I, CW9179F), with units within 40 m of one another; HPE presented the same function on the AP47. SynchronicIT’s location engine in NXP’s omlox starter kit advertises automatic topology. The calibration tutorial’s code (radiocal) and the UWB-ASC data are public.",
+      "shipping_zh": "Cisco Meraki 的 AP Auto Locate 在 Wi-Fi 7 接入点（CW9176、CW9178I、CW9179F）之间使用 UWB 测距，要求彼此相距 40 m 以内；HPE 在 AP47 上介绍了相同功能。NXP omlox 入门套件中的 SynchronicIT 定位引擎宣称支持自动拓扑。标定教程代码（radiocal）和 UWB-ASC 数据已公开。",
+      "shipping_refs": [
+        {
+          "label": "Meraki AP Auto Locate",
+          "entry": null,
+          "url": "https://documentation.meraki.com/Wireless/Design_and_Configure/Deployment_Guides/AP_Auto_Locate"
+        },
+        {
+          "label": "HPE at UWB in ACTION, 2026",
+          "entry": "2026-11-18_uwb-in-action-2026-chemnitz-expert-insights-session-figures",
+          "url": "https://wifinowglobal.com/resources/uwb-in-action-october-29-the-year-of-indoor-navigation-inside-europes-first-uwb-summit/"
+        },
+        {
+          "label": "NXP omlox starter kit, 2026",
+          "entry": "2026-08-15_nxp-omlox-uwb-rtls-starter-kit",
+          "url": "https://www.rfidnews.co.uk/index.php/2026/03/25/nxp-advances-real-time-industrial-positioning-with-new-omlox-starter-kit/"
+        },
+        {
+          "label": "Calibration tutorial, 2026",
+          "entry": "2026-11-16_arxiv-infrastructure-self-calibration-tutorial-radio-positioning",
+          "url": "https://arxiv.org/abs/2611.15503"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The calibration tutorial states that its examples do not test how anchor errors carry over to tag positions.",
+          "zh": "标定教程说明，其示例没有检验锚点误差如何传递到标签定位。"
+        },
+        {
+          "en": "An offset that differs for each pair of devices cannot be found from ranges alone, which the tutorial lists as open.",
+          "zh": "每对设备各不相同的测距偏置无法仅凭测距求得，教程将其列为未决问题。"
+        },
+        {
+          "en": "ScaleUWB is shown on one walk at one site and in 2D with all anchors assumed at equal height.",
+          "zh": "ScaleUWB 仅在一个场地的一次步行中展示，且为二维、假设锚点等高。"
+        },
+        {
+          "en": "No independent measurement of the access-point self-placement accuracy was found.",
+          "zh": "没有找到对接入点自动定位精度的独立测量。"
+        }
+      ]
+    },
+    {
+      "id": "many-tags-low-energy",
+      "question_en": "How can one UWB system serve many tags at a high update rate and with little energy, and what accuracy is left?",
+      "question_zh": "一套 UWB 系统如何以高更新率、低能耗服务大量标签？还能保持多少精度？",
+      "summary_en": "Letting tags only listen removes the limit on their number: anchors transmit and each tag computes its own position from time differences of arrival (downlink TDoA). Published systems of this kind report median or mean errors of about 9 to 26 cm in single rooms or small testbeds. Overlapping the anchors’ replies cuts the exchange to one reception, and this now runs on the tag itself. Wake-up radios bring the cost of a position fix to about 1 to 3 mJ, but the long battery-life figures come from simulation.",
+      "summary_zh": "让标签只接收就不再限制其数量：锚点发送信号，每个标签用到达时间差自行计算位置（下行 TDoA）。此类已发表系统在单个房间或小型试验平台中报告的误差中位数或均值约为 9–26 cm。让各锚点的应答重叠，可把一次交互缩短为一次接收，目前已能在标签上完成。唤醒接收机把单次定位能耗降到约 1–3 mJ，但长续航数字来自仿真。",
+      "metrics": [
+        {
+          "id": "position_error",
+          "label_en": "Position error (mean or median, as stated)",
+          "label_zh": "定位误差（均值或中位数，见各行）",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "energy_per_fix",
+          "label_en": "Tag energy per position fix",
+          "label_zh": "标签单次定位能耗",
+          "unit": "mJ",
+          "better": "lower"
+        },
+        {
+          "id": "update_rate",
+          "label_en": "System position updates (or per-tag rate where tags only listen)",
+          "label_zh": "系统定位更新速率（标签只接收时为单标签速率）",
+          "unit": "updates/s",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "position_error",
+          "value": 0.184,
+          "value_text": "18.4 cm median, 33.7 cm at the 90th percentile with wired timing correction (25.4 and 55.8 cm with wireless correction)",
+          "conditions_en": "Listening tags, overlapping anchor replies, DW1000; office and classroom; six positions within 1.5 m of an anchor left out of the error analysis",
+          "conditions_zh": "标签只接收，锚点应答重叠，DW1000；办公室与教室；误差分析剔除了距锚点 1.5 m 以内的六个位置",
+          "evidence": "testbed",
+          "who": "SnapLoc (Großwindhager et al.)",
+          "date": "2019-04-16",
+          "entry": null,
+          "url": "https://bgwh.github.io/pubs/grosswindhager2019snaploc.pdf"
+        },
+        {
+          "metric": "position_error",
+          "value": 0.172,
+          "value_text": "17.2 cm and 17.1 cm median in two testbeds",
+          "conditions_en": "Listening tags, overlapping replies, all processing on a DWM3001C tag; 23 and 19 positions, channel 5",
+          "conditions_zh": "标签只接收，应答重叠，全部处理在 DWM3001C 标签上完成；23 与 19 个位置，信道 5",
+          "evidence": "testbed",
+          "who": "CLoc (Soprana et al.)",
+          "date": "2026-11-06",
+          "entry": "2026-11-10_arxiv-cloc-uwb-concurrent-transmissions-on-device",
+          "url": "https://arxiv.org/abs/2611.09619"
+        },
+        {
+          "metric": "position_error",
+          "value": 0.091,
+          "value_text": "9.1 cm mean in 2D for the listening tag (7.7 cm for the active tag); vertical error far larger",
+          "conditions_en": "One room, motion-capture reference, 9,467 fixes over 70 tag layouts; DW3000-class radio with wake-up receiver",
+          "conditions_zh": "单个房间，动作捕捉参考，70 种标签布局共 9,467 次定位；带唤醒接收机的 DW3000 类射频",
+          "evidence": "testbed",
+          "who": "WakeLoc (Cortesi et al., ETH Zurich)",
+          "date": "2025-04-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.20545"
+        },
+        {
+          "metric": "position_error",
+          "value": 0.129,
+          "value_text": "12.9 cm mean in 2D",
+          "conditions_en": "Same room and hardware as the row above",
+          "conditions_zh": "与上一行相同的房间和硬件",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "FlexTDOA, as run by Cortesi et al.",
+          "date": "2025-04-29",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.20545"
+        },
+        {
+          "metric": "position_error",
+          "value": 0.257,
+          "value_text": "25.70 cm mean in 3D for listening tags (21.89 cm for active tags)",
+          "conditions_en": "8.6 m x 7.6 m room, five anchors, solar-powered nodes, DWM3000",
+          "conditions_zh": "8.6 m × 7.6 m 房间，五个锚点，太阳能供电节点，DWM3000",
+          "evidence": "testbed",
+          "who": "Eco-WakeLoc (Cortesi et al., ETH Zurich)",
+          "date": "2026-01-06",
+          "entry": "2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls",
+          "url": "https://arxiv.org/abs/2601.03171"
+        },
+        {
+          "metric": "energy_per_fix",
+          "value": 3.22,
+          "value_text": "3.22 mJ for an active tag",
+          "conditions_en": "Ranging with five anchors after a wake-up call; tag computes its position",
+          "conditions_zh": "唤醒后与五个锚点测距；标签自行计算位置",
+          "evidence": "testbed",
+          "who": "Eco-WakeLoc (Cortesi et al., ETH Zurich)",
+          "date": "2026-01-06",
+          "entry": "2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls",
+          "url": "https://arxiv.org/abs/2601.03171"
+        },
+        {
+          "metric": "energy_per_fix",
+          "value": 0.951,
+          "value_text": "951 µJ for a listening tag (353 µJ for an anchor)",
+          "conditions_en": "Same system; the tag reuses another tag’s exchange",
+          "conditions_zh": "同一系统；标签复用其他标签的测距交互",
+          "evidence": "testbed",
+          "who": "Eco-WakeLoc (Cortesi et al., ETH Zurich)",
+          "date": "2026-01-06",
+          "entry": "2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls",
+          "url": "https://arxiv.org/abs/2601.03171"
+        },
+        {
+          "metric": "update_rate",
+          "value": 1000,
+          "value_text": "more than 1,000 position results per second",
+          "conditions_en": "Tags transmit in scheduled slots, anchors compute (uplink TDoA); capacity from the authors’ analysis with a load experiment",
+          "conditions_zh": "标签按时隙发送，由锚点侧计算（上行 TDoA）；容量来自作者分析并配合负载实验",
+          "evidence": "emulated",
+          "who": "ATLAS FaST (Tiemann et al.)",
+          "date": "2019-05",
+          "entry": null,
+          "url": "https://comnets.etit.tu-dortmund.de/storages/cni-etit/r/Research/Publications/2019/Tiemann_ICRA/Tiemann_ICRA_05_2019.pdf"
+        },
+        {
+          "metric": "update_rate",
+          "value": 996,
+          "value_text": "about 996 Hz per tag on a slow microcontroller (2.3 kHz theoretical), any number of tags",
+          "conditions_en": "Listening tags; rate derived by the authors from radio and data-readout time",
+          "conditions_zh": "标签只接收；速率由作者按射频与数据读取时间推算",
+          "evidence": "simulated",
+          "who": "SnapLoc (Großwindhager et al.)",
+          "date": "2019-04-16",
+          "entry": null,
+          "url": "https://bgwh.github.io/pubs/grosswindhager2019snaploc.pdf"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Scheduled uplink TDoA",
+          "name_zh": "按时隙调度的上行 TDoA",
+          "idea_en": "Each tag sends one short blink in its slot, and synchronised anchors compute the position.",
+          "idea_zh": "每个标签在自己的时隙发送一个短信标，由时间同步的锚点计算位置。",
+          "strength_en": "Very simple tags with low energy use; common in industrial tracking.",
+          "strength_zh": "标签极简、能耗低；常见于工业跟踪。",
+          "limit_en": "Capacity is shared by all tags, and clock errors between anchors turn into position error; AB-Sync cuts the spread of time differences by 9.4% without extra messages.",
+          "limit_zh": "容量由所有标签分享；锚点间时钟误差会转为定位误差；AB-Sync 在不增加报文的情况下把时间差的离散度降低 9.4%。",
+          "refs": [
+            {
+              "label": "ATLAS FaST, 2019",
+              "entry": null,
+              "url": "https://comnets.etit.tu-dortmund.de/storages/cni-etit/r/Research/Publications/2019/Tiemann_ICRA/Tiemann_ICRA_05_2019.pdf"
+            },
+            {
+              "label": "AB-Sync, 2026",
+              "entry": "2026-06-29_arxiv-ab-sync-uwb-tdoa-clock-sync",
+              "url": "https://arxiv.org/abs/2606.28087"
+            }
+          ]
+        },
+        {
+          "name_en": "Downlink TDoA with listening tags",
+          "name_zh": "标签只接收的下行 TDoA",
+          "idea_en": "Anchors exchange messages in turn; tags listen and solve for their own position.",
+          "idea_zh": "锚点依次交换报文，标签侦听并自行求解位置。",
+          "strength_en": "Unlimited tags, and the network does not learn where they are.",
+          "strength_zh": "标签数量不受限，网络也不知道其位置。",
+          "limit_en": "Tags keep the receiver on, which costs energy; error grows quickly outside the anchor area.",
+          "limit_zh": "标签需保持接收，耗能较多；超出锚点围成的区域后误差迅速增大。",
+          "refs": [
+            {
+              "label": "WakeLoc, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2504.20545"
+            },
+            {
+              "label": "Adaptive DL-TDoA, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2402.10515"
+            },
+            {
+              "label": "SPL, 2026",
+              "entry": "2026-12-16_arxiv-spl-secure-passive-localization-uwb-dwm3000",
+              "url": "https://arxiv.org/abs/2612.20823"
+            }
+          ]
+        },
+        {
+          "name_en": "Overlapping anchor replies",
+          "name_zh": "锚点应答重叠发送",
+          "idea_en": "Several anchors answer at the same time, and the tag separates their arrivals in one CIR.",
+          "idea_zh": "多个锚点同时应答，标签在一个 CIR 中区分各自到达时刻。",
+          "strength_en": "One reception per fix; conventional staggered replies use up to 85% more energy than CLoc.",
+          "strength_zh": "每次定位只需一次接收；传统错开应答的能耗比 CLoc 最多高 85%。",
+          "limit_en": "With plain preambles, other UWB traffic caused more than half of fixes to be rejected; scrambled sequences cut that to about 5 to 6%.",
+          "limit_zh": "使用普通前导码时，其他 UWB 业务使一半以上定位被拒；改用加扰序列后降到约 5%–6%。",
+          "refs": [
+            {
+              "label": "Concurrent ranging, 2020",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2004.06324"
+            },
+            {
+              "label": "SnapLoc, 2019",
+              "entry": null,
+              "url": "https://bgwh.github.io/pubs/grosswindhager2019snaploc.pdf"
+            },
+            {
+              "label": "CLoc, 2026",
+              "entry": "2026-11-10_arxiv-cloc-uwb-concurrent-transmissions-on-device",
+              "url": "https://arxiv.org/abs/2611.09619"
+            }
+          ]
+        },
+        {
+          "name_en": "Wake-up radio and harvested energy",
+          "name_zh": "唤醒接收机与能量采集",
+          "idea_en": "Nodes sleep until a separate low-power receiver calls them, and the fix rate follows the energy collected.",
+          "idea_zh": "节点休眠，由独立的低功耗接收机唤醒；定位频率随采集到的能量调整。",
+          "strength_en": "Anchors need no wiring; sleep power is 7.84 µW.",
+          "strength_zh": "锚点无需布线；休眠功率为 7.84 µW。",
+          "limit_en": "Long-term operation is simulated, and the darkest indoor light profile drained every node.",
+          "limit_zh": "长期运行为仿真结果；最暗的室内光照条件下所有节点都会耗尽电量。",
+          "refs": [
+            {
+              "label": "WakeLoc, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2504.20545"
+            },
+            {
+              "label": "Eco-WakeLoc, 2026",
+              "entry": "2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls",
+              "url": "https://arxiv.org/abs/2601.03171"
+            }
+          ]
+        },
+        {
+          "name_en": "Low-rate pulse radio",
+          "name_zh": "低速率脉冲射频",
+          "idea_en": "Send fewer, stronger pulses (LRP) instead of dense pulse trains (HRP).",
+          "idea_zh": "发送更少但更强的脉冲（LRP），而不是密集脉冲串（HRP）。",
+          "strength_en": "In one side-by-side test it used 28 µJ per two-way range against 180 µJ for the DW1000.",
+          "strength_zh": "在一次对比测试中，每次双向测距耗能 28 µJ，而 DW1000 为 180 µJ。",
+          "limit_en": "The phone and access-point products read about here use HRP, so the two do not interwork.",
+          "limit_zh": "此处所读的手机和接入点产品使用 HRP，两者不能互通。",
+          "refs": [
+            {
+              "label": "LRP and HRP comparison, 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2104.11042"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-04",
+          "event_en": "SnapLoc shows positioning from one reception for any number of listening tags.",
+          "event_zh": "SnapLoc 展示任意数量的只接收标签通过一次接收完成定位。",
+          "entry": null,
+          "url": "https://bgwh.github.io/pubs/grosswindhager2019snaploc.pdf"
+        },
+        {
+          "date": "2019-05",
+          "event_en": "ATLAS FaST schedules more than 1,000 tag positions per second and is released as open source.",
+          "event_zh": "ATLAS FaST 每秒可调度 1,000 个以上标签定位，并开源。",
+          "entry": null,
+          "url": "https://comnets.etit.tu-dortmund.de/storages/cni-etit/r/Research/Publications/2019/Tiemann_ICRA/Tiemann_ICRA_05_2019.pdf"
+        },
+        {
+          "date": "2020-04",
+          "event_en": "Concurrent ranging reaches decimetre-level accuracy on DW1000 hardware.",
+          "event_zh": "并发测距在 DW1000 硬件上达到分米级精度。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2004.06324"
+        },
+        {
+          "date": "2025-04",
+          "event_en": "WakeLoc adds a wake-up radio and estimates 5 years on a coin cell for anchors.",
+          "event_zh": "WakeLoc 加入唤醒接收机，估算锚点用一颗纽扣电池可工作约 5 年。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2504.20545"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "Eco-WakeLoc runs from indoor light with fixes costing 1 to 3 mJ.",
+          "event_zh": "Eco-WakeLoc 依靠室内光供能，单次定位耗能 1–3 mJ。",
+          "entry": "2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls",
+          "url": "https://arxiv.org/abs/2601.03171"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "Android 17 gains a downlink-TDoA interface for apps.",
+          "event_zh": "Android 17 向应用开放下行 TDoA 接口。",
+          "entry": "2026-07-28_apple-google-uwb-indoor-gps-platform",
+          "url": "https://wifinowglobal.com/news-blog/ultra-wideband-apple-and-google-may-have-quietly-laid-the-foundation-for-a-universal-indoor-gps-platform/"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "CLoc moves overlapping replies onto the tag and measures behaviour with interfering UWB traffic.",
+          "event_zh": "CLoc 把重叠应答处理移到标签上，并测量存在 UWB 干扰业务时的表现。",
+          "entry": "2026-11-10_arxiv-cloc-uwb-concurrent-transmissions-on-device",
+          "url": "https://arxiv.org/abs/2611.09619"
+        }
+      ],
+      "shipping_en": "Android 17 lets apps act as a downlink-TDoA tag through the Ranging module on phones that support it. Apple published a UWB interoperability specification for iOS 27 aimed at chip vendors. NXP’s omlox starter kit supports TDoA, round-trip time-of-flight and downlink TDoA, and Qorvo states that access points from unnamed makers host FiRa and omlox anchors. ATLAS FaST is open source.",
+      "shipping_zh": "Android 17 通过 Ranging 模块允许应用在支持的手机上作为下行 TDoA 标签工作。Apple 面向芯片厂商发布了 iOS 27 的 UWB 互操作规范。NXP 的 omlox 入门套件支持 TDoA、往返飞行时间和下行 TDoA；Qorvo 称未具名厂商的接入点可充当 FiRa 与 omlox 锚点。ATLAS FaST 已开源。",
+      "shipping_refs": [
+        {
+          "label": "Android Ranging module",
+          "entry": null,
+          "url": "https://developer.android.com/develop/connectivity/ranging"
+        },
+        {
+          "label": "Apple and Google platform support, 2026",
+          "entry": "2026-07-28_apple-google-uwb-indoor-gps-platform",
+          "url": "https://wifinowglobal.com/news-blog/ultra-wideband-apple-and-google-may-have-quietly-laid-the-foundation-for-a-universal-indoor-gps-platform/"
+        },
+        {
+          "label": "NXP omlox starter kit, 2026",
+          "entry": "2026-08-15_nxp-omlox-uwb-rtls-starter-kit",
+          "url": "https://www.rfidnews.co.uk/index.php/2026/03/25/nxp-advances-real-time-industrial-positioning-with-new-omlox-starter-kit/"
+        },
+        {
+          "label": "Qorvo in Wi-Fi access points, 2026",
+          "entry": "2026-08-19_qorvo-uwb-rtls-enterprise-wifi-access-points",
+          "url": "https://www.qorvo.com/newsroom/news/2026/qorvo-transforms-enterprise-wifi-access-points-into-scalable-uwb-rtls-infrastructure"
+        },
+        {
+          "label": "ATLAS FaST, 2019",
+          "entry": null,
+          "url": "https://comnets.etit.tu-dortmund.de/storages/cni-etit/r/Research/Publications/2019/Tiemann_ICRA/Tiemann_ICRA_05_2019.pdf"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured accuracy for downlink TDoA on a retail phone was found.",
+          "zh": "没有找到零售手机上下行 TDoA 的实测精度。"
+        },
+        {
+          "en": "Overlapping replies are shown with four responders in CLoc; handover between anchor groups in a large building is not measured.",
+          "zh": "CLoc 的重叠应答使用四个应答锚点；大型建筑内锚点组之间的切换没有测量。"
+        },
+        {
+          "en": "Eco-WakeLoc’s one-year operation is simulated; no long hardware run on harvested light is reported.",
+          "zh": "Eco-WakeLoc 的一年运行为仿真；没有报告依靠光能的长期硬件运行。"
+        },
+        {
+          "en": "Vertical error stays large when anchors are close to one plane: WakeLoc’s active tag averages 52.7 cm in height against 7.7 cm in 2D.",
+          "zh": "锚点接近同一平面时高度误差仍大：WakeLoc 主动标签高度平均误差为 52.7 cm，而二维误差为 7.7 cm。"
+        }
+      ]
+    },
+    {
+      "id": "long-range",
+      "question_en": "How far can UWB measure distance within the power limits, and how much do the newer narrowband-assisted chips add?",
+      "question_zh": "在功率限制内 UWB 能测多远？新一代窄带辅助芯片能增加多少距离？",
+      "summary_en": "Independent tests with current chips range from 25 m to more than 300 m, depending on pulse type, preamble length, data rate and surroundings. Chips that spread a measurement over several milliseconds and use a narrowband radio for coordination (multi-millisecond ranging, MMS, and narrowband assistance, NBA) are announced with 4 to 32 times the range, or more than 400 to 650 m. Those figures come from vendors or are calculated from link budgets; no independent distance measurement of these chips was found.",
+      "summary_zh": "用现有芯片做的独立测试，测距距离从 25 m 到 300 m 以上不等，取决于脉冲类型、前导码长度、数据速率和环境。新芯片把一次测量分散到数毫秒内，并用窄带射频协调（多毫秒测距 MMS 与窄带辅助 NBA），厂商宣称距离提升 4–32 倍，或超过 400–650 m。这些数值来自厂商或由链路预算推算；没有找到对这类芯片的独立距离实测。",
+      "metrics": [
+        {
+          "id": "max_range",
+          "label_en": "Reported ranging distance",
+          "label_zh": "报告的测距距离",
+          "unit": "m",
+          "better": "higher"
+        },
+        {
+          "id": "link_gain",
+          "label_en": "Added link budget over 802.15.4z ranging",
+          "label_zh": "相对 802.15.4z 测距增加的链路预算",
+          "unit": "dB",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "max_range",
+          "value": 300,
+          "value_text": "stable ranging at more than 300 m",
+          "conditions_en": "DW3000 on a university athletic field, channel 5, 256-symbol preamble with raised output; within regulatory limits by the authors’ analysis",
+          "conditions_zh": "DW3000，大学田径场，信道 5，256 符号前导码并提高输出；按作者分析符合法规限值",
+          "evidence": "testbed",
+          "who": "Han and Jang (Kookmin University)",
+          "date": "2025-05-12",
+          "entry": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12115022/"
+        },
+        {
+          "metric": "max_range",
+          "value": 90,
+          "value_text": "above 90 m at 850 kbps; 62.3 to 71.77 m with the other settings",
+          "conditions_en": "DW3000 in a straight campus hallway of about 90 m, clear path; 4,096-symbol preamble",
+          "conditions_zh": "DW3000，约 90 m 的校园直走廊，视距；4,096 符号前导码",
+          "evidence": "testbed",
+          "who": "Han and Jang (Kookmin University)",
+          "date": "2025-05-12",
+          "entry": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12115022/"
+        },
+        {
+          "metric": "max_range",
+          "value": 194,
+          "value_text": "packet success above 0.9 at almost all distances up to 194 m",
+          "conditions_en": "Low-rate pulse device (3db Access), outdoor path, 6.5 GHz; losses between 65 and 90 m",
+          "conditions_zh": "低速率脉冲设备（3db Access），室外道路，6.5 GHz；65–90 m 处丢包较多",
+          "evidence": "testbed",
+          "who": "Flueratoru et al.",
+          "date": "2021-04-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2104.11042"
+        },
+        {
+          "metric": "max_range",
+          "value": 25,
+          "value_text": "no packets received beyond 25 m",
+          "conditions_en": "DW1000 in its short-packet mode, same path and band as the row above",
+          "conditions_zh": "DW1000 短包模式，与上一行相同的路线和频段",
+          "evidence": "testbed",
+          "who": "Flueratoru et al.",
+          "date": "2021-04-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2104.11042"
+        },
+        {
+          "metric": "max_range",
+          "value": 50,
+          "value_text": "about 50 m with a clear path",
+          "conditions_en": "Student-built runner tracking with DWM3000 modules",
+          "conditions_zh": "学生自建的跑者跟踪系统，DWM3000 模块",
+          "evidence": "vendor-claim",
+          "who": "Zeus WPI (Ghent University)",
+          "date": "2026-08-01",
+          "entry": "2026-08-21_hn-12urenloop-uwb-runner-tracking-lps",
+          "url": "https://news.ycombinator.com/item?id=49133850"
+        },
+        {
+          "metric": "max_range",
+          "value": 400,
+          "value_text": "beyond 400 m; also through five vehicles in an underground garage",
+          "conditions_en": "Dubhe chip, multi-millisecond ranging assisted by Bluetooth; test method not described",
+          "conditions_zh": "Dubhe 芯片，蓝牙辅助的多毫秒测距；未说明测试方法",
+          "evidence": "vendor-claim",
+          "who": "Calterah",
+          "date": "2026-01-05",
+          "entry": "2026-06-04_calterah-dubhe-uwb-soc-802154ab",
+          "url": "https://www.webwire.com/ViewPressRel.asp?aId=348707"
+        },
+        {
+          "metric": "max_range",
+          "value": 650,
+          "value_text": "greater than 650 m with a clear path",
+          "conditions_en": "Narrowband-assisted multi-millisecond ranging in general; white paper by ABI Research sponsored by STMicroelectronics, no test described",
+          "conditions_zh": "泛指窄带辅助多毫秒测距；ABI Research 白皮书，由 STMicroelectronics 赞助，未描述测试",
+          "evidence": "vendor-claim",
+          "who": "ABI Research for STMicroelectronics",
+          "date": "2025-12",
+          "entry": null,
+          "url": "https://www.st.com/resource/en/white_paper/whitepaper-ieee-802-15-4ab-unlocking-uwb-potential.pdf"
+        },
+        {
+          "metric": "max_range",
+          "value": 100,
+          "value_text": "100 m radius with about 10 cm accuracy",
+          "conditions_en": "Vision Pulse, car to UWB-equipped people and vehicles; pre-development",
+          "conditions_zh": "Vision Pulse，车辆对携带 UWB 设备的人和车；预研阶段",
+          "evidence": "vendor-claim",
+          "who": "Hyundai and Kia",
+          "date": "2026-01-30",
+          "entry": "2026-08-18_hyundai-kia-vision-pulse-uwb-v2x-safety",
+          "url": "https://www.hyundaimotorgroup.com/en/news/hyundai-motor-and-kia-unveil-vision-pulse-driver-safety-technology-that-detects-beyond-obstacles"
+        },
+        {
+          "metric": "link_gain",
+          "value": 18,
+          "value_text": "18 dB for one multi-millisecond exchange, plus 3 dB per doubling of fragments up to 12 dB more at 16",
+          "conditions_en": "Calculated against 802.15.4z ranging",
+          "conditions_zh": "相对 802.15.4z 测距的计算值",
+          "evidence": "vendor-claim",
+          "who": "ABI Research for STMicroelectronics",
+          "date": "2025-12",
+          "entry": null,
+          "url": "https://www.st.com/resource/en/white_paper/whitepaper-ieee-802-15-4ab-unlocking-uwb-potential.pdf"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Longer preamble and slower data",
+          "name_zh": "更长前导码与更低速率",
+          "idea_en": "Tune preamble length, receiver settings and data rate on existing chips so that both parts of the packet reach equally far.",
+          "idea_zh": "在现有芯片上调整前导码长度、接收参数和数据速率，使数据包两部分的覆盖距离一致。",
+          "strength_en": "Works on shipping hardware.",
+          "strength_zh": "现有硬件即可实现。",
+          "limit_en": "More airtime and energy per range; the weaker part of the packet sets the limit.",
+          "limit_zh": "每次测距占用更多空口时间和能量；数据包较弱的部分决定上限。",
+          "refs": [
+            {
+              "label": "Han and Jang, 2025",
+              "entry": null,
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12115022/"
+            }
+          ]
+        },
+        {
+          "name_en": "Multi-millisecond ranging with narrowband help",
+          "name_zh": "窄带辅助的多毫秒测距",
+          "idea_en": "Split the ranging signal into fragments one millisecond apart, each with the full power allowance, and synchronise over a narrowband link.",
+          "idea_zh": "把测距信号拆成间隔 1 毫秒的多个片段，每段都用足功率额度，并通过窄带链路同步。",
+          "strength_en": "Adds link budget without a higher average power limit.",
+          "strength_zh": "无需提高平均功率限值即可增加链路预算。",
+          "limit_en": "Longer exchanges cost airtime and receiver energy, and a 2023 paper shows analytically that clock manipulation could shorten a measured distance by over 90 m in the design it analysed.",
+          "limit_zh": "交互更长，占用空口时间并增加接收能耗；2023 年的一篇论文从理论上表明，在其分析的设计中利用时钟操纵可把测得距离缩短 90 m 以上。",
+          "refs": [
+            {
+              "label": "ST64UWB, 2026",
+              "entry": "2026-05-25_st64uwb-first-802-15-4ab-soc-narrowband-assist",
+              "url": "https://blog.st.com/st64uwb/"
+            },
+            {
+              "label": "imec receiver, 2026",
+              "entry": "2026-06-12_imec-802154ab-nba-receiver-rfic2026",
+              "url": "https://www.iotinsider.com/industries/communications/imec-unveils-worlds-first-ieee-802-15-4ab-uwb-receiver/"
+            },
+            {
+              "label": "Cost analysis, 2026",
+              "entry": "2026-09-16_wifinow-uwb-price-accuracy-deployment-economics",
+              "url": "https://wifinowglobal.com/news-blog/guest-blog-if-uwb-is-so-accurate-why-is-no-one-deploying-it-the-price-accuracy-equation-is-off/"
+            },
+            {
+              "label": "Clock attacks, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2305.09433"
+            }
+          ]
+        },
+        {
+          "name_en": "Low-rate, high-energy pulses",
+          "name_zh": "低速率高能量脉冲",
+          "idea_en": "Concentrate the allowed energy in fewer pulses.",
+          "idea_zh": "把允许的能量集中在较少的脉冲中。",
+          "strength_en": "Reached 194 m where a short-packet DW1000 stopped at 25 m.",
+          "strength_zh": "在短包模式 DW1000 止于 25 m 的路线上达到 194 m。",
+          "limit_en": "Not compatible with the high-rate devices in phones.",
+          "limit_zh": "与手机中的高速率设备不兼容。",
+          "refs": [
+            {
+              "label": "LRP and HRP comparison, 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2104.11042"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-04",
+          "event_en": "A side-by-side outdoor test measures 194 m for a low-rate device and 25 m for a DW1000 in short-packet mode.",
+          "event_zh": "一次室外对比测试测得低速率设备 194 m，DW1000 短包模式 25 m。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2104.11042"
+        },
+        {
+          "date": "2025-05",
+          "event_en": "Careful packet settings take a DW3000 beyond 300 m on an open field.",
+          "event_zh": "通过调整数据包参数，DW3000 在开阔场地的测距超过 300 m。",
+          "entry": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12115022/"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "Calterah announces the Dubhe chip and states more than 400 m.",
+          "event_zh": "Calterah 发布 Dubhe 芯片，称可超过 400 m。",
+          "entry": "2026-06-04_calterah-dubhe-uwb-soc-802154ab",
+          "url": "https://www.webwire.com/ViewPressRel.asp?aId=348707"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "STMicroelectronics launches ST64UWB with narrowband assistance and states about 8 times the range; Ceva offers licensable designs.",
+          "event_zh": "STMicroelectronics 推出带窄带辅助的 ST64UWB，称距离约为 8 倍；Ceva 提供可授权设计。",
+          "entry": "2026-05-25_st64uwb-first-802-15-4ab-soc-narrowband-assist",
+          "url": "https://blog.st.com/st64uwb/"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "imec presents a narrowband receiver using less than 6 mW and states a fourfold range increase.",
+          "event_zh": "imec 展示功耗低于 6 mW 的窄带接收机，称距离提升四倍。",
+          "entry": "2026-06-12_imec-802154ab-nba-receiver-rfic2026",
+          "url": "https://www.iotinsider.com/industries/communications/imec-unveils-worlds-first-ieee-802-15-4ab-uwb-receiver/"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "LitePoint reports validating the ST64UWB radio but publishes no figures.",
+          "event_zh": "LitePoint 宣布完成 ST64UWB 射频验证，但未公布数值。",
+          "entry": "2026-08-23_litepoint-st64uwb-4ab-phy-validation",
+          "url": "https://www.stocktitan.net/news/TER/lite-point-collaborates-with-st-microelectronics-to-validate-next-hnb900q1ww8q.html"
+        }
+      ],
+      "shipping_en": "Announced silicon and designs with multi-millisecond ranging: STMicroelectronics ST64UWB, Calterah Dubhe and the Ceva-Waves UWB design. A report from a November 2026 article says chips and development kits are available while the protocol layer is about half finished. No consumer product using the long-range mode was found.",
+      "shipping_zh": "已发布的支持多毫秒测距的芯片与设计：STMicroelectronics ST64UWB、Calterah Dubhe 和 Ceva-Waves UWB。2026 年 11 月的一篇报道称芯片和开发套件已可获得，但协议层约完成一半。没有发现使用长距离模式的消费产品。",
+      "shipping_refs": [
+        {
+          "label": "ST64UWB, 2026",
+          "entry": "2026-05-25_st64uwb-first-802-15-4ab-soc-narrowband-assist",
+          "url": "https://blog.st.com/st64uwb/"
+        },
+        {
+          "label": "Calterah Dubhe, 2026",
+          "entry": "2026-06-04_calterah-dubhe-uwb-soc-802154ab",
+          "url": "https://www.webwire.com/ViewPressRel.asp?aId=348707"
+        },
+        {
+          "label": "Ceva-Waves UWB, 2026",
+          "entry": "2026-05-26_ceva-waves-uwb-ip-802154ab",
+          "url": "https://www.prnewswire.com/news-releases/ceva-launches-next-generation-uwb-ip-with-extended-range-and-higher-throughput-302708842.html"
+        },
+        {
+          "label": "UWB in ACTION figures, 2026",
+          "entry": "2026-11-18_uwb-in-action-2026-chemnitz-expert-insights-session-figures",
+          "url": "https://wifinowglobal.com/resources/uwb-in-action-october-29-the-year-of-indoor-navigation-inside-europes-first-uwb-summit/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent paper was found that measures range or error for ST64UWB, Dubhe or another multi-millisecond chip.",
+          "zh": "没有找到独立论文实测 ST64UWB、Dubhe 或其他多毫秒芯片的距离或误差。"
+        },
+        {
+          "en": "The DW3000 field test above 300 m gives no ranging error at that distance in the text read.",
+          "zh": "DW3000 在 300 m 以上的场地测试，所读正文没有给出该距离下的测距误差。"
+        },
+        {
+          "en": "No published anchor-spacing guidance exists for the longer range, according to one September 2026 analysis.",
+          "zh": "据 2026 年 9 月的一篇分析，针对更长距离尚无公开的锚点间距指南。"
+        },
+        {
+          "en": "Capacity with many devices using long multi-fragment exchanges at once is not measured in the sources read.",
+          "zh": "所读资料没有测量大量设备同时使用多片段长交互时的系统容量。"
+        }
+      ]
+    },
+    {
+      "id": "power-and-siting-rules",
+      "question_en": "What transmit power and which places do the rules allow for UWB ranging equipment, and what may change?",
+      "question_zh": "法规允许 UWB 测距设备使用多大功率、部署在哪些场所？可能有哪些变化？",
+      "summary_en": "In the United States, handheld and indoor UWB devices are limited to -41.3 dBm/MHz on average and 0 dBm in 50 MHz at peak, and use on aircraft, ships and in toys is prohibited. The Federal Communications Commission (FCC) proposed in September 2026 to widen the definition of UWB and to add a category for compact fixed or mobile devices; it is a proposal, and reply comments are due on 4 January 2027. According to a vendor overview, the European Union already allows 10 dB more for qualifying indoor devices, and China confines UWB to 7163 to 8812 MHz. There is no performance metric for this thread, because it concerns rules and filings.",
+      "summary_zh": "在美国，手持和室内 UWB 设备的平均功率谱密度上限为 -41.3 dBm/MHz，峰值为每 50 MHz 0 dBm，并禁止用于飞机、船舶和玩具。美国联邦通信委员会（FCC）于 2026 年 9 月提议放宽 UWB 定义，并为小型固定或移动设备新设类别；目前仍是提案，答复意见截止日为 2027 年 1 月 4 日。据一份厂商综述，欧盟已对符合条件的室内设备放宽 10 dB，中国则把 UWB 限定在 7163–8812 MHz。本主题涉及规则和意见书，没有可比较的性能指标。",
+      "metrics": [],
+      "records": [],
+      "approaches": [
+        {
+          "name_en": "Raise indoor power",
+          "name_zh": "提高室内功率",
+          "idea_en": "Allow about 10 dB more indoors, mainly for fixed installations or in channel 9 near 8 GHz.",
+          "idea_zh": "允许室内增加约 10 dB，主要针对固定设施或 8 GHz 附近的信道 9。",
+          "strength_en": "The industry petitioners say 10 dB would roughly double range; walls limit leakage outdoors.",
+          "strength_zh": "行业联合请愿方称 10 dB 可使距离约翻倍；墙体可限制向室外泄漏。",
+          "limit_en": "Qualcomm and CTIA oppose higher limits, citing interference to mobile networks.",
+          "limit_zh": "Qualcomm 与 CTIA 以干扰移动网络为由反对提高限值。",
+          "refs": [
+            {
+              "label": "Joint petitioners, 2026",
+              "entry": "2026-12-18_fcc-uwb-nprm-joint-petitioners-comments-fixed-outdoor-indoor-power-ten-second-rule",
+              "url": "https://www.fcc.gov/ecfs/document/26110085809/1"
+            },
+            {
+              "label": "Cisco, 2026",
+              "entry": "2026-12-17_fcc-uwb-nprm-cisco-comments-indoor-power-ships-stadiums",
+              "url": "https://www.fcc.gov/ecfs/document/26110085808/1"
+            },
+            {
+              "label": "Apple, 2026",
+              "entry": "2026-12-17_fcc-uwb-nprm-apple-comments-short-range-category-indoor-limit-waveforms",
+              "url": "https://www.fcc.gov/ecfs/document/26110085807/1"
+            },
+            {
+              "label": "Qualcomm, 2026",
+              "entry": "2026-12-18_fcc-uwb-nprm-qualcomm-comments-duty-cycle-limits-keep-toy-ban",
+              "url": "https://www.fcc.gov/ecfs/document/26110085806/1"
+            }
+          ]
+        },
+        {
+          "name_en": "New category for compact devices",
+          "name_zh": "新设小型设备类别",
+          "idea_en": "Cover door locks, readers, gates and safety ranging outdoors without individual waivers.",
+          "idea_zh": "覆盖室外门锁、读卡器、闸机和安全测距，不再逐案豁免。",
+          "strength_en": "Replaces repeated waiver requests.",
+          "strength_zh": "取代反复提出的豁免申请。",
+          "limit_en": "The proposed duty cycle under 1% in 24 hours could restrict tracking systems that transmit continuously; Cisco asks to keep such systems out of the category.",
+          "limit_zh": "拟议的 24 小时内占空比低于 1% 可能限制持续发射的跟踪系统；Cisco 要求把这类系统排除在该类别之外。",
+          "refs": [
+            {
+              "label": "Federal Register notice, 2026",
+              "entry": "2026-11-05_fcc-uwb-nprm-federal-register-comment-dates-et-docket-26-245",
+              "url": "https://www.federalregister.gov/documents/2026/11/02/2026-22337/unleashing-the-power-of-unlicensed-ultra-wideband-devices-petition-of-robert-bosch-llc-for-amendment"
+            },
+            {
+              "label": "Cisco, 2026",
+              "entry": "2026-12-17_fcc-uwb-nprm-cisco-comments-indoor-power-ships-stadiums",
+              "url": "https://www.fcc.gov/ecfs/document/26110085808/1"
+            },
+            {
+              "label": "Pozyx overview, 2026",
+              "entry": "2026-12-15_pozyx-state-of-uwb-going-into-2027-regulation-spectrum-certification",
+              "url": "https://www.pozyx.io/newsroom/the-state-of-uwb"
+            }
+          ]
+        },
+        {
+          "name_en": "Short-window duty-cycle limits",
+          "name_zh": "短时窗占空比限制",
+          "idea_en": "Add limits of 5% over 100 ms and 1% over 1 s.",
+          "idea_zh": "增加 100 ms 内 5% 与 1 s 内 1% 的限制。",
+          "strength_en": "Qualcomm and CTIA say this accommodates ranging while protecting mobile receivers.",
+          "strength_zh": "Qualcomm 与 CTIA 认为这能容纳测距业务并保护移动接收机。",
+          "limit_en": "The two filings read rest on Qualcomm’s own analysis and on earlier European conditions, not on a joint test.",
+          "limit_zh": "所读两份意见书依据的是 Qualcomm 自己的分析和早先的欧洲条件，而不是联合测试。",
+          "refs": [
+            {
+              "label": "Qualcomm, 2026",
+              "entry": "2026-12-18_fcc-uwb-nprm-qualcomm-comments-duty-cycle-limits-keep-toy-ban",
+              "url": "https://www.fcc.gov/ecfs/document/26110085806/1"
+            },
+            {
+              "label": "CTIA, 2026",
+              "entry": "2026-12-21_fcc-uwb-nprm-ctia-comments-7-ghz-mobile-layered-duty-cycle-limits",
+              "url": "https://www.fcc.gov/ecfs/document/26110085847/1"
+            }
+          ]
+        },
+        {
+          "name_en": "Open or keep the use bans",
+          "name_zh": "放开或保留使用禁令",
+          "idea_en": "Decide whether UWB may be used in toys, on ships, aircraft and drones.",
+          "idea_zh": "决定 UWB 能否用于玩具、船舶、飞机和无人机。",
+          "strength_en": "Apple asks to lift the bans on aircraft, ships and toys, Wing the restriction on drones; Cisco names cargo tracking and crew badging on ships.",
+          "strength_zh": "Apple 要求取消对飞机、船舶和玩具的禁令，Wing 要求取消对无人机的限制；Cisco 列举了船上的货物跟踪和船员胸牌等用途。",
+          "limit_en": "The US federal spectrum agency NTIA would confine toys to channels 8 and 9 and wants more study of drones and aircraft.",
+          "limit_zh": "美国联邦频谱管理机构 NTIA 主张玩具限于信道 8 和 9，并要求对无人机和飞机做更多研究。",
+          "refs": [
+            {
+              "label": "NTIA, 2026",
+              "entry": "2026-12-18_fcc-uwb-nprm-ntia-comments-channels-8-9-toys-drones-coordination",
+              "url": "https://www.fcc.gov/ecfs/document/26110085816/1"
+            },
+            {
+              "label": "Wing, 2026",
+              "entry": "2026-12-24_fcc-uwb-wing-ex-parte-lift-airborne-uwb-drone-restriction",
+              "url": "https://www.fcc.gov/ecfs/document/26110087394/1"
+            },
+            {
+              "label": "Apple, 2026",
+              "entry": "2026-12-17_fcc-uwb-nprm-apple-comments-short-range-category-indoor-limit-waveforms",
+              "url": "https://www.fcc.gov/ecfs/document/26110085807/1"
+            },
+            {
+              "label": "Cisco, 2026",
+              "entry": "2026-12-17_fcc-uwb-nprm-cisco-comments-indoor-power-ships-stadiums",
+              "url": "https://www.fcc.gov/ecfs/document/26110085808/1"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-05",
+          "event_en": "The EU adopts a decision raising the limit for qualifying indoor devices to -31.3 dBm/MHz, as summarised by Pozyx.",
+          "event_zh": "据 Pozyx 综述，欧盟通过决定，把符合条件的室内设备限值提高到 -31.3 dBm/MHz。",
+          "entry": "2026-12-15_pozyx-state-of-uwb-going-into-2027-regulation-spectrum-certification",
+          "url": "https://www.pozyx.io/newsroom/the-state-of-uwb"
+        },
+        {
+          "date": "2025-08",
+          "event_en": "China’s UWB equipment rules take effect, defining the 7163 to 8812 MHz range, as summarised by Pozyx.",
+          "event_zh": "据 Pozyx 综述，中国 UWB 设备管理规定生效，限定 7163–8812 MHz 频段。",
+          "entry": "2026-12-15_pozyx-state-of-uwb-going-into-2027-regulation-spectrum-certification",
+          "url": "https://www.pozyx.io/newsroom/the-state-of-uwb"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "The FCC adopts its proposal to revise the 2002 UWB rules.",
+          "event_zh": "FCC 通过修订 2002 年 UWB 规则的提案。",
+          "entry": "2026-11-05_fcc-uwb-nprm-federal-register-comment-dates-et-docket-26-245",
+          "url": "https://www.federalregister.gov/documents/2026/11/02/2026-22337/unleashing-the-power-of-unlicensed-ultra-wideband-devices-petition-of-robert-bosch-llc-for-amendment"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "The proposal is published in the Federal Register, which starts the comment period.",
+          "event_zh": "提案在《联邦公报》刊登，意见征集期开始。",
+          "entry": "2026-11-05_fcc-uwb-nprm-federal-register-comment-dates-et-docket-26-245",
+          "url": "https://www.federalregister.gov/documents/2026/11/02/2026-22337/unleashing-the-power-of-unlicensed-ultra-wideband-devices-petition-of-robert-bosch-llc-for-amendment"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Apple, Cisco, Qualcomm, CTIA, NTIA, the Wi-Fi Alliance and others file comments.",
+          "event_zh": "Apple、Cisco、Qualcomm、CTIA、NTIA、Wi-Fi Alliance 等提交意见。",
+          "entry": "2026-12-18_fcc-uwb-nprm-ntia-comments-channels-8-9-toys-drones-coordination",
+          "url": "https://www.fcc.gov/ecfs/document/26110085816/1"
+        }
+      ],
+      "shipping_en": "Products are already moving toward channel 9 and the 8 GHz region: HID’s Zevon tracking line is sold on that basis, and FiRa, as quoted by Pozyx, calls channel 9 the one channel available worldwide. The higher power and the new category are proposals in the United States; final rules have not been adopted.",
+      "shipping_zh": "产品已在向信道 9 和 8 GHz 附近转移：HID 的 Zevon 跟踪产品线以此为卖点；Pozyx 引述 FiRa 称信道 9 是全球唯一通用的信道。在美国，更高功率和新类别仍是提案，最终规则尚未通过。",
+      "shipping_refs": [
+        {
+          "label": "HID Zevon, 2026",
+          "entry": "2026-09-25_hid-sewio-zevon-8ghz-uwb-rtls",
+          "url": "https://wiot-group.com/think/en/news/hid-sewio-zevon-8ghz-uwb-rtls/"
+        },
+        {
+          "label": "Pozyx overview, 2026",
+          "entry": "2026-12-15_pozyx-state-of-uwb-going-into-2027-regulation-spectrum-certification",
+          "url": "https://www.pozyx.io/newsroom/the-state-of-uwb"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No shared field measurement of UWB interference to mobile or Wi-Fi receivers at the requested higher power is cited in the filings read.",
+          "zh": "所读意见书没有引用在所请求的更高功率下 UWB 对移动或 Wi-Fi 接收机干扰的共同实测。"
+        },
+        {
+          "en": "Whether multi-millisecond transmissions are averaged over 1 ms in normal operation is raised by Cisco and not settled.",
+          "zh": "多毫秒发射在正常工作状态下是否按 1 ms 平均，由 Cisco 提出，尚未明确。"
+        },
+        {
+          "en": "Channel 9 overlaps 7.75 to 8.4 GHz, which the 2027 world radio conference will consider for mobile networks, so its long-term availability is open.",
+          "zh": "信道 9 与 7.75–8.4 GHz 重叠，2027 年世界无线电通信大会将审议该频段用于移动网络，其长期可用性未定。"
+        }
+      ]
+    }
+  ]
+}

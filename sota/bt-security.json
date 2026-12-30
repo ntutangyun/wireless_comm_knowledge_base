@@ -1,0 +1,1986 @@
+{
+  "schema_version": 1,
+  "topic": "bt-security",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: all 28 primary knowledge-base entries of this topic (three of them for scope only and not cited) and the secondary entry on association privacy; the other secondary entries were read as summaries. Also read: about 30 outside pages and papers found by web search, including conference papers, Bluetooth SIG notices, project sites and vendor announcements. Blind spots: BLUFFS, FuzzBT, BLuEMan and several arXiv papers were read as abstracts only; the full ERNW paper on Airoha chips was not opened; Bluetooth Mesh provisioning, broadcast-audio encryption and attacks on Channel Sounding distance measurement are not covered by a thread here; Chinese-language sources were not searched. Most figures are the authors' own and have not been independently repeated.",
+  "coverage_zh": "已读：本主题全部 28 篇主条目（其中三篇仅用于了解范围，未引用）以及关于关联隐私的次级条目，其余次级条目仅读摘要。另经网络搜索阅读约 30 个外部网页和论文，包括会议论文、蓝牙 SIG 通告、项目网站和厂商公告。已知盲区：BLUFFS、FuzzBT、BLuEMan 及若干 arXiv 论文仅读摘要；未打开 ERNW 关于 Airoha 芯片的白皮书全文；蓝牙 Mesh 入网、广播音频加密，以及针对信道探测（Channel Sounding）测距的攻击未设线索；未检索中文来源。多数数据为作者自测，未经独立复现。",
+  "threads": [
+    {
+      "id": "pairing-session-attacks",
+      "question_en": "Can a nearby attacker take over, impersonate or decrypt a Bluetooth link between devices that are already paired, or slip into pairing itself?",
+      "question_zh": "攻击者在附近时，能否接管、冒充或解密两台已配对设备之间的蓝牙链路，或在配对过程中插入自己？",
+      "summary_en": "Published attacks have worked against commercial devices from several directions: short session keys (KNOB), missing mutual authentication (BIAS), reused session keys (BLUFFS), unauthenticated re-pairing on Bluetooth Low Energy (BLERP) and accessories that accept pairing when they should not (Stealtooth, WhisperPair). A November 2026 formal analysis adds a further key-length downgrade on Bluetooth Classic, shown in the symbolic model only. Fixes so far are mostly vendor hardening; the BLERP authors say the Bluetooth SIG (Special Interest Group) does not plan to change the specification for their findings. Device counts below depend on what each team chose to test and are not infection or exposure rates.",
+      "summary_zh": "已公开的攻击从多个方向对商用设备奏效：会话密钥过短（KNOB）、缺少双向认证（BIAS）、会话密钥可被重复使用（BLUFFS）、低功耗蓝牙（BLE）重新配对未经认证（BLERP），以及配件在不应接受配对时仍接受配对（Stealtooth、WhisperPair）。2026 年 11 月的一项形式化分析又给出一种针对经典蓝牙的密钥长度降级攻击，但仅在符号模型中验证。目前的修复以厂商加固为主；BLERP 作者称，蓝牙技术联盟（SIG）不打算针对其发现修改规范。下表的设备数取决于各团队选择的测试对象，不代表受影响比例。",
+      "metrics": [
+        {
+          "id": "devices_hit",
+          "label_en": "Commercial devices on which the attack was shown",
+          "label_zh": "攻击得到验证的商用设备数",
+          "unit": "devices",
+          "better": "neutral"
+        },
+        {
+          "id": "hijack_time",
+          "label_en": "Time to take over the accessory",
+          "label_zh": "接管配件所需时间",
+          "unit": "s",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "devices_hit",
+          "value": 24,
+          "value_text": "24 devices (more than 17 Bluetooth chips), all vulnerable",
+          "conditions_en": "KNOB; Bluetooth Classic, session key forced to 1 byte of entropy; devices as sold before vendor fixes",
+          "conditions_zh": "KNOB；经典蓝牙，会话密钥被压到 1 字节熵；厂商修复前的在售设备",
+          "evidence": "testbed",
+          "who": "KNOB (Antonioli, Tippenhauer, Rasmussen)",
+          "date": "2019-08",
+          "entry": null,
+          "url": "https://knobattack.com/"
+        },
+        {
+          "metric": "devices_hit",
+          "value": 30,
+          "value_text": "30 devices (28 chips), all vulnerable",
+          "conditions_en": "BIAS; Bluetooth Classic, attacker impersonates a previously paired device without the link key",
+          "conditions_zh": "BIAS；经典蓝牙，攻击者在没有链路密钥的情况下冒充已配对设备",
+          "evidence": "testbed",
+          "who": "BIAS (Antonioli, Tippenhauer, Rasmussen)",
+          "date": "2020-05-18",
+          "entry": null,
+          "url": "https://francozappa.github.io/about-bias/"
+        },
+        {
+          "metric": "devices_hit",
+          "value": 14,
+          "value_text": "14 devices, 16 chips",
+          "conditions_en": "BLUR attacks on cross-transport key derivation (one pairing creates keys for both Classic and Low Energy)",
+          "conditions_zh": "BLUR 攻击，针对跨传输密钥派生（一次配对同时生成经典蓝牙和 BLE 的密钥）",
+          "evidence": "testbed",
+          "who": "BLURtooth (Antonioli et al.)",
+          "date": "2020-09-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2009.11776"
+        },
+        {
+          "metric": "devices_hit",
+          "value": 18,
+          "value_text": "evaluated on 18 devices with 17 chips; the abstract does not give a per-attack result",
+          "conditions_en": "BLUFFS; Bluetooth Classic session key reuse across sessions, six attacks",
+          "conditions_zh": "BLUFFS；经典蓝牙，跨会话重用会话密钥，共六种攻击；摘要未给出每种攻击的逐设备结果",
+          "evidence": "testbed",
+          "who": "BLUFFS (Antonioli)",
+          "date": "2023-11",
+          "entry": null,
+          "url": "https://github.com/francozappa/bluffs"
+        },
+        {
+          "metric": "devices_hit",
+          "value": 22,
+          "value_text": "22 targets (16 Centrals and 9 Peripherals by role)",
+          "conditions_en": "BLERP; BLE re-pairing, Bluetooth 4.2 to 5.4, includes Secure Connections Only and authenticated pairing; nRF52 attack hardware",
+          "conditions_zh": "BLERP；BLE 重新配对，蓝牙 4.2 至 5.4，含仅安全连接模式和经认证的配对；攻击硬件为 nRF52",
+          "evidence": "testbed",
+          "who": "BLERP (Sacchetti, Antonioli)",
+          "date": "2026-02",
+          "entry": null,
+          "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-f121-paper.pdf"
+        },
+        {
+          "metric": "devices_hit",
+          "value": 8,
+          "value_text": "8 of 10 tested (4 of them also in the man-in-the-middle variant)",
+          "conditions_en": "Stealtooth; Bluetooth audio devices that enter pairing mode automatically, link key silently overwritten",
+          "conditions_zh": "Stealtooth；会自动进入配对模式的蓝牙音频设备，链路密钥被静默覆盖",
+          "evidence": "testbed",
+          "who": "Stealtooth (Kimura et al.)",
+          "date": "2025-07-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.00847"
+        },
+        {
+          "metric": "devices_hit",
+          "value": 17,
+          "value_text": "17 of 25 accessories (68%) accepted unsolicited pairing",
+          "conditions_en": "WhisperPair; Google Fast Pair accessories from 16 vendors, outside pairing mode, 14 m",
+          "conditions_zh": "WhisperPair；16 家厂商的 Google Fast Pair 配件，未处于配对模式，距离 14 m",
+          "evidence": "testbed",
+          "who": "WhisperPair (Duttagupta et al.)",
+          "date": "2026-01",
+          "entry": null,
+          "url": "https://whisperpair.eu/whisperpair.pdf"
+        },
+        {
+          "metric": "hijack_time",
+          "value": 10,
+          "value_text": "median 10 s, range 6 to 35 s",
+          "conditions_en": "WhisperPair; five trials per device, 14 m, commodity hardware, no user action",
+          "conditions_zh": "WhisperPair；每台设备五次试验，14 m，通用硬件，无需用户操作",
+          "evidence": "testbed",
+          "who": "WhisperPair (Duttagupta et al.)",
+          "date": "2026-01",
+          "entry": null,
+          "url": "https://whisperpair.eu/whisperpair.pdf"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Downgrading or reusing the session key",
+          "name_zh": "会话密钥降级或重用",
+          "idea_en": "The attacker manipulates unprotected negotiation so that both sides use a short, old or repeated key, then recovers it.",
+          "idea_zh": "攻击者篡改未受保护的协商过程，使双方使用过短、陈旧或重复的密钥，再将其恢复。",
+          "strength_en": "Follows the specification, so it does not depend on one vendor's bug.",
+          "strength_zh": "利用的是规范本身，不依赖某一厂商的实现缺陷。",
+          "limit_en": "Needs a position between or near both devices; enforcing a minimum key length (the SIG recommends at least 7 octets) or Secure Connections blocks or limits it.",
+          "limit_zh": "攻击者须处于两台设备之间或附近；强制最小密钥长度（SIG 建议不少于 7 字节）或启用安全连接可阻止或削弱攻击。",
+          "refs": [
+            {
+              "label": "KNOB, 2019",
+              "entry": null,
+              "url": "https://knobattack.com/"
+            },
+            {
+              "label": "BLUFFS, 2023",
+              "entry": null,
+              "url": "https://github.com/francozappa/bluffs"
+            },
+            {
+              "label": "SIG statement on BLUFFS",
+              "entry": null,
+              "url": "https://www.bluetooth.com/learn-about-bluetooth/key-attributes/bluetooth-security/bluffs-vulnerability/"
+            },
+            {
+              "label": "EntropyVerif / UMD, 2026",
+              "entry": "2026-11-27_arxiv-entropyverif-low-entropy-keys-bluetooth-classic-umd-attack",
+              "url": "https://arxiv.org/abs/2611.33595"
+            }
+          ]
+        },
+        {
+          "name_en": "Impersonation and re-pairing",
+          "name_zh": "冒充与重新配对",
+          "idea_en": "Pose as a known device and either skip authentication or trigger a new pairing that replaces the stored key.",
+          "idea_zh": "冒充已知设备，绕过认证，或触发新的配对以替换已存密钥。",
+          "strength_en": "Works after a legitimate pairing, with one click or none in the BLERP case.",
+          "strength_zh": "在合法配对之后仍有效；BLERP 只需用户点击一次或无需点击。",
+          "limit_en": "Host-side checks can stop it: the BLERP authors report hardened re-pairing in Android 16 and apparently in macOS/iOS 26.",
+          "limit_zh": "主机侧检查可以阻止：BLERP 作者称 Android 16 已加固重新配对逻辑，macOS/iOS 26 似乎也已加固。",
+          "refs": [
+            {
+              "label": "BIAS, 2020",
+              "entry": null,
+              "url": "https://francozappa.github.io/about-bias/"
+            },
+            {
+              "label": "BLERP, 2026",
+              "entry": null,
+              "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-f121-paper.pdf"
+            },
+            {
+              "label": "Fire TV remote, 2026",
+              "entry": "2026-12-29_40c3-fire-tv-alexa-remote-ble-microphone",
+              "url": "https://events.ccc.de/congress/2026/hub/event/40c3-2662-always-listening-turning-amazon-s-firetv-stick-into-an-over-the-air-spying-device/"
+            }
+          ]
+        },
+        {
+          "name_en": "Abusing convenience pairing",
+          "name_zh": "滥用便捷配对",
+          "idea_en": "Target accessories that enter pairing mode on their own or do not check that they are in pairing mode.",
+          "idea_zh": "针对会自动进入配对模式、或不检查自身是否处于配对模式的配件。",
+          "strength_en": "Commodity hardware and no user action; gives microphone and audio access on headsets.",
+          "strength_zh": "只需通用硬件，无需用户操作；可获得耳机的麦克风和音频访问权。",
+          "limit_en": "Depends on the product; 8 of 25 Fast Pair accessories and 2 of 10 audio devices resisted.",
+          "limit_zh": "取决于具体产品；25 款 Fast Pair 配件中有 8 款、10 款音频设备中有 2 款未受影响。",
+          "refs": [
+            {
+              "label": "Stealtooth, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2507.00847"
+            },
+            {
+              "label": "WhisperPair, 2026",
+              "entry": null,
+              "url": "https://whisperpair.eu/whisperpair.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Confusing the user during pairing",
+          "name_zh": "在配对时误导用户",
+          "idea_en": "Make the two devices run different pairing methods so that the code the user copies helps the attacker.",
+          "idea_zh": "使两台设备执行不同的配对方式，让用户输入的代码为攻击者所用。",
+          "strength_en": "Applies to Secure Connections pairing; the authors say the SIG confirmed the passkey-entry confusion finding on 7 February 2025.",
+          "strength_zh": "适用于安全连接配对；作者称 SIG 于 2025 年 2 月 7 日确认了口令输入混淆问题。",
+          "limit_en": "Must be present at the moment of pairing and needs the user to go along.",
+          "limit_zh": "必须在配对当时在场，并需要用户配合操作。",
+          "refs": [
+            {
+              "label": "PE confusion, 2026",
+              "entry": null,
+              "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-f779-paper.pdf"
+            },
+            {
+              "label": "SIG security notices",
+              "entry": null,
+              "url": "https://www.bluetooth.com/learn-about-bluetooth/key-attributes/bluetooth-security/reporting-security/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-08",
+          "event_en": "KNOB shows that Bluetooth Classic accepts session keys with 1 byte of entropy.",
+          "event_zh": "KNOB 表明经典蓝牙会接受仅 1 字节熵的会话密钥。",
+          "entry": null,
+          "url": "https://knobattack.com/"
+        },
+        {
+          "date": "2020-05",
+          "event_en": "BIAS shows impersonation of paired devices without the link key.",
+          "event_zh": "BIAS 表明无需链路密钥即可冒充已配对设备。",
+          "entry": null,
+          "url": "https://francozappa.github.io/about-bias/"
+        },
+        {
+          "date": "2020-09",
+          "event_en": "BLURtooth carries an attack from one Bluetooth transport to the other.",
+          "event_zh": "BLURtooth 把攻击从一种蓝牙传输扩展到另一种。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2009.11776"
+        },
+        {
+          "date": "2023-11",
+          "event_en": "BLUFFS breaks forward and future secrecy across Classic sessions; the SIG publishes guidance.",
+          "event_zh": "BLUFFS 破坏经典蓝牙跨会话的前向与未来保密性；SIG 发布指导意见。",
+          "entry": null,
+          "url": "https://www.bluetooth.com/learn-about-bluetooth/key-attributes/bluetooth-security/bluffs-vulnerability/"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "WhisperPair discloses silent pairing with Fast Pair accessories (CVE-2025-36911).",
+          "event_zh": "WhisperPair 公开对 Fast Pair 配件的静默配对攻击（CVE-2025-36911）。",
+          "entry": null,
+          "url": "https://whisperpair.eu/"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "BLERP describes re-pairing attacks on BLE, including the strictest pairing settings.",
+          "event_zh": "BLERP 描述针对 BLE 重新配对的攻击，覆盖最严格的配对设置。",
+          "entry": null,
+          "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-f121-paper.pdf"
+        },
+        {
+          "date": "2026-11-25",
+          "event_en": "EntropyVerif reports a repeated key-length downgrade (UMD) on Bluetooth Classic, found and checked in a symbolic model.",
+          "event_zh": "EntropyVerif 报告经典蓝牙上的多次密钥长度降级攻击（UMD），在符号模型中发现并验证。",
+          "entry": "2026-11-27_arxiv-entropyverif-low-entropy-keys-bluetooth-classic-umd-attack",
+          "url": "https://arxiv.org/abs/2611.33595"
+        }
+      ],
+      "shipping_en": "Fixes ship as host and firmware updates, not as a new protocol. The BLERP authors report hardening in Android 16 and apparently macOS/iOS 26; the WhisperPair authors say many, not all, accessory makers have released patches; Linux tightened its public-key check for passkey pairing in kernel releases listed in December 2026.",
+      "shipping_zh": "修复以主机和固件更新的形式发布，而不是新协议。BLERP 作者称 Android 16 已加固，macOS/iOS 26 似乎也已加固；WhisperPair 作者称许多（并非全部）配件厂商已发布补丁；Linux 在 2026 年 12 月公布的内核版本中收紧了口令配对的公钥检查。",
+      "shipping_refs": [
+        {
+          "label": "BLERP disclosure section",
+          "entry": null,
+          "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-f121-paper.pdf"
+        },
+        {
+          "label": "WhisperPair site",
+          "entry": null,
+          "url": "https://whisperpair.eu/"
+        },
+        {
+          "label": "Linux SMP fix, 2026",
+          "entry": "2026-12-30_linux-kernel-bluetooth-cve-batch-dec-22",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157569"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The UMD downgrade has not been run on real devices; the authors validated it in the symbolic model only.",
+          "zh": "UMD 降级攻击尚未在真实设备上运行，作者仅在符号模型中验证。"
+        },
+        {
+          "en": "No source read re-tests the KNOB, BIAS or BLUFFS device sets on current firmware, so how many shipping devices remain open is not known.",
+          "zh": "所读来源均未在当前固件上重测 KNOB、BIAS 或 BLUFFS 的设备，仍受影响的在售设备数量不明。"
+        },
+        {
+          "en": "No measurement was found of how many Fast Pair accessories in use have received the WhisperPair fix.",
+          "zh": "未找到在用 Fast Pair 配件中已安装 WhisperPair 修复的比例数据。"
+        }
+      ]
+    },
+    {
+      "id": "hardened-pairing-cost",
+      "question_en": "What do stronger pairing, key exchange or access-control designs cost on real Bluetooth hardware?",
+      "question_zh": "更强的配对、密钥交换或访问控制设计，在真实蓝牙硬件上要付出多少代价？",
+      "summary_en": "Prototypes exist on small boards, but each measures a different thing. BlueBrothers replaces pairing and session setup and reports lower latency than today's BLE Secure Connections on an nRF52840. Post-quantum designs are limited by the link, not the processor: a key exchange over near-field communication (NFC) takes 11 to 21 seconds, and post-quantum certificates over Bluetooth Classic add waiting time in proportion to the bytes sent. None of these is part of the Bluetooth specification.",
+      "summary_zh": "小型开发板上已有原型，但各自测量的内容不同。BlueBrothers 替换配对和会话建立过程，作者称在 nRF52840 上时延低于现有 BLE 安全连接。抗量子方案受限于链路而非处理器：经近场通信（NFC）完成密钥交换需 11 至 21 秒；在经典蓝牙上使用抗量子证书时，等待时间随传输字节数成比例增加。以上方案均未进入蓝牙规范。",
+      "metrics": [
+        {
+          "id": "setup_time",
+          "label_en": "Time to complete the secure setup",
+          "label_zh": "完成安全建立所需时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "latency_cut",
+          "label_en": "Latency reduction against standard BLE Secure Connections",
+          "label_zh": "相对标准 BLE 安全连接的时延降幅",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "battery_cost",
+          "label_en": "Projected battery-life overhead",
+          "label_zh": "预计电池寿命开销",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "latency_cut",
+          "value": 59,
+          "value_text": "up to 59% lower latency",
+          "conditions_en": "BlueBrothers pairing, session and rekey protocols; nRF52840 (Cortex-M4), modified NimBLE; compared with Secure Connections pairing and standard session setup",
+          "conditions_zh": "BlueBrothers 配对、会话与密钥更新协议；nRF52840（Cortex-M4），修改版 NimBLE；对比安全连接配对和标准会话建立",
+          "evidence": "testbed",
+          "who": "BlueBrothers (Sacchetti, Rasmussen, Antonioli)",
+          "date": "2026-06",
+          "entry": null,
+          "url": "https://s3.eurecom.fr/docs/wisec26_sacchetti_bbro.pdf"
+        },
+        {
+          "metric": "setup_time",
+          "value": 20.7,
+          "value_text": "11.4 to 20.7 s end to end (upper end shown)",
+          "conditions_en": "Post-quantum key exchange (Kyber or SABER families) carried entirely over NFC; ESP32-S3 with PN532 and a Galaxy A54; the key protects application data over BLE, not BLE pairing itself",
+          "conditions_zh": "抗量子密钥交换（Kyber 或 SABER 系列）全程经 NFC 传输；ESP32-S3 加 PN532，对端为 Galaxy A54；密钥保护 BLE 上的应用数据，而非 BLE 配对本身",
+          "evidence": "testbed",
+          "who": "Javaid et al.",
+          "date": "2026-10-06",
+          "entry": "2026-10-12_arxiv-ble-nfc-oob-quantum-resistant-pairing-implants",
+          "url": "https://arxiv.org/abs/2610.07870"
+        },
+        {
+          "metric": "battery_cost",
+          "value": 0.57,
+          "value_text": "under 0.57% for Kyber-1024 (under 0.56% for FireSABER)",
+          "conditions_en": "Same prototype; battery model from measured currents, 1.5 Ah cell, one 60 s BLE session a day, monthly re-pairing; relative to unauthenticated Just Works pairing",
+          "conditions_zh": "同一原型；用实测电流建立的电池模型，1.5 Ah 电池，每天一次 60 s BLE 会话，每月重新配对；相对未认证的 Just Works 配对",
+          "evidence": "simulated",
+          "who": "Javaid et al.",
+          "date": "2026-10-06",
+          "entry": "2026-10-12_arxiv-ble-nfc-oob-quantum-resistant-pairing-implants",
+          "url": "https://arxiv.org/abs/2610.07870"
+        },
+        {
+          "metric": "setup_time",
+          "value": 1.251,
+          "value_text": "1.251 s TLS 1.3 handshake",
+          "conditions_en": "SLH-DSA-192f signatures over Bluetooth Classic (RFCOMM/SLIP tunnel, 5 m, 0.75 Mb/s measured); Raspberry Pi 4 to laptop; Bluetooth pairing unchanged",
+          "conditions_zh": "SLH-DSA-192f 签名，经典蓝牙（RFCOMM/SLIP 隧道，5 m，实测 0.75 Mb/s）；Raspberry Pi 4 对笔记本；蓝牙配对不变",
+          "evidence": "testbed",
+          "who": "Hasan, Alif, Hasan",
+          "date": "2026-12-10",
+          "entry": "2026-12-15_arxiv-pqc-tls-authentication-overhead-bluetooth-br-edr-wifi",
+          "url": "https://arxiv.org/abs/2612.17780"
+        },
+        {
+          "metric": "setup_time",
+          "value": 0.118,
+          "value_text": "0.118 s TLS 1.3 handshake",
+          "conditions_en": "Classical ECDSA P-256 signature on the same Bluetooth Classic link",
+          "conditions_zh": "同一经典蓝牙链路上的传统 ECDSA P-256 签名",
+          "evidence": "testbed",
+          "who": "Classical reference, measured by Hasan, Alif, Hasan",
+          "date": "2026-12-10",
+          "entry": "2026-12-15_arxiv-pqc-tls-authentication-overhead-bluetooth-br-edr-wifi",
+          "url": "https://arxiv.org/abs/2612.17780",
+          "baseline": true
+        },
+        {
+          "metric": "setup_time",
+          "value": 1.09,
+          "value_text": "about 1.09 s, of which 0.99 s is wallet signing",
+          "conditions_en": "Token-based service authorization on top of normal pairing; Raspberry Pi 4B as the Bluetooth device; the paper focuses on Bluetooth Classic and gives no profile details; smart contracts on a local Ethereum test network",
+          "conditions_zh": "在常规配对之上叠加基于代币的服务授权；Raspberry Pi 4B 作为蓝牙设备；论文以经典蓝牙为主，未给出 profile 细节；智能合约部署在本地以太坊测试网络",
+          "evidence": "testbed",
+          "who": "NFT soft pairing (Liang et al.)",
+          "date": "2026-08-24",
+          "entry": "2026-08-26_arxiv-nft-soft-pairing-bluetooth-access-control",
+          "url": "https://arxiv.org/abs/2608.22754"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Replace the pairing and session protocols",
+          "name_zh": "替换配对与会话协议",
+          "idea_en": "One protocol does pairing and session setup with integrity protection; another refreshes keys within a session.",
+          "idea_zh": "用一个协议完成带完整性保护的配对与会话建立，再用另一个协议在会话内更新密钥。",
+          "strength_en": "Addresses the causes of the 17 design-level attacks the authors list; checked in ProVerif.",
+          "strength_zh": "针对作者列出的 17 种设计层攻击的成因；已用 ProVerif 验证。",
+          "limit_en": "Both ends must change; session and rekey steps can use slightly more energy.",
+          "limit_zh": "两端都须改动；会话与密钥更新步骤的能耗可能略增。",
+          "refs": [
+            {
+              "label": "BlueBrothers, 2026",
+              "entry": null,
+              "url": "https://s3.eurecom.fr/docs/wisec26_sacchetti_bbro.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Harden within the current specification",
+          "name_zh": "在现有规范内加固",
+          "idea_en": "Stricter host rules for re-pairing, a floor on key length, or binding pairing intent into the key.",
+          "idea_zh": "对重新配对采用更严格的主机规则、设定密钥长度下限，或把配对意图绑定进密钥。",
+          "strength_en": "Hardened re-pairing is backward compatible and can be shipped by vendors now.",
+          "strength_zh": "加固后的重新配对向后兼容，厂商现在即可发布。",
+          "limit_en": "Per-vendor rollout; does not remove the underlying design gap.",
+          "limit_zh": "依赖各厂商分别推送，未消除底层设计缺陷。",
+          "refs": [
+            {
+              "label": "BLERP hardened re-pairing",
+              "entry": null,
+              "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-f121-paper.pdf"
+            },
+            {
+              "label": "IntentPair, 2026",
+              "entry": null,
+              "url": "https://whisperpair.eu/whisperpair.pdf"
+            },
+            {
+              "label": "UMD fix proposals",
+              "entry": "2026-11-27_arxiv-entropyverif-low-entropy-keys-bluetooth-classic-umd-attack",
+              "url": "https://arxiv.org/abs/2611.33595"
+            }
+          ]
+        },
+        {
+          "name_en": "Move the key exchange to another channel",
+          "name_zh": "把密钥交换移到其他信道",
+          "idea_en": "Run a post-quantum key exchange over NFC and use the key above the BLE link.",
+          "idea_zh": "经 NFC 执行抗量子密钥交换，并在 BLE 链路之上使用该密钥。",
+          "strength_en": "No change to the BLE stack; computation is under 0.25% of session time.",
+          "strength_zh": "无需修改 BLE 协议栈；计算占会话时间不到 0.25%。",
+          "limit_en": "NFC transport dominates the delay; assumes the attacker can only listen on NFC.",
+          "limit_zh": "时延主要来自 NFC 传输；假设攻击者在 NFC 上只能窃听。",
+          "refs": [
+            {
+              "label": "NFC post-quantum pairing, 2026",
+              "entry": "2026-10-12_arxiv-ble-nfc-oob-quantum-resistant-pairing-implants",
+              "url": "https://arxiv.org/abs/2610.07870"
+            }
+          ]
+        },
+        {
+          "name_en": "Add authorization above pairing",
+          "name_zh": "在配对之上增加授权",
+          "idea_en": "Keep pairing as it is and check a revocable credential for each service.",
+          "idea_zh": "保持配对不变，对每项服务校验可撤销凭证。",
+          "strength_en": "Access can expire, be transferred or be revoked without unpairing.",
+          "strength_zh": "无需解除配对即可设定访问期限、转让或撤销。",
+          "limit_en": "The device must reach a server or chain when access is requested; no formal attacker model given.",
+          "limit_zh": "请求访问时设备须能连到服务器或链；未给出正式的攻击者模型。",
+          "refs": [
+            {
+              "label": "NFT soft pairing, 2026",
+              "entry": "2026-08-26_arxiv-nft-soft-pairing-bluetooth-access-control",
+              "url": "https://arxiv.org/abs/2608.22754"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-02",
+          "event_en": "BLERP proposes two fixes for re-pairing and tests the backward-compatible one.",
+          "event_zh": "BLERP 提出两种重新配对修复方案，并测试了向后兼容的一种。",
+          "entry": null,
+          "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-f121-paper.pdf"
+        },
+        {
+          "date": "2026-06",
+          "event_en": "BlueBrothers presents replacement protocols with measurements on nRF52.",
+          "event_zh": "BlueBrothers 提出替代协议，并给出 nRF52 上的测量。",
+          "entry": null,
+          "url": "https://s3.eurecom.fr/docs/wisec26_sacchetti_bbro.pdf"
+        },
+        {
+          "date": "2026-10-06",
+          "event_en": "A post-quantum key exchange over NFC is prototyped for medical implants.",
+          "event_zh": "面向植入式医疗设备的 NFC 抗量子密钥交换原型。",
+          "entry": "2026-10-12_arxiv-ble-nfc-oob-quantum-resistant-pairing-implants",
+          "url": "https://arxiv.org/abs/2610.07870"
+        },
+        {
+          "date": "2026-12-10",
+          "event_en": "A measurement ties post-quantum handshake delay on Bluetooth Classic to bytes carried (7.65 ms per kB on that link).",
+          "event_zh": "一项测量表明经典蓝牙上的抗量子握手时延由传输字节数决定（该链路上每 kB 7.65 ms）。",
+          "entry": "2026-12-15_arxiv-pqc-tls-authentication-overhead-bluetooth-br-edr-wifi",
+          "url": "https://arxiv.org/abs/2612.17780"
+        }
+      ],
+      "shipping_en": "No shipping Bluetooth product with post-quantum pairing or with the replacement protocols was found. What ships is hardening of existing pairing logic in phone operating systems and accessory firmware.",
+      "shipping_zh": "未发现采用抗量子配对或上述替代协议的在售蓝牙产品。已发布的是手机操作系统和配件固件对现有配对逻辑的加固。",
+      "shipping_refs": [
+        {
+          "label": "BLERP disclosure section",
+          "entry": null,
+          "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-f121-paper.pdf"
+        },
+        {
+          "label": "BlueBrothers",
+          "entry": null,
+          "url": "https://s3.eurecom.fr/docs/wisec26_sacchetti_bbro.pdf"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of a post-quantum key exchange carried over the BLE radio itself; the prototype uses NFC and the TLS study uses Bluetooth Classic.",
+          "zh": "没有抗量子密钥交换直接经 BLE 无线链路传输的测量；现有原型走 NFC，TLS 研究用的是经典蓝牙。"
+        },
+        {
+          "en": "The replacement protocols have not been shown on a phone or a closed vendor stack.",
+          "zh": "替代协议尚未在手机或闭源厂商协议栈上得到验证。"
+        },
+        {
+          "en": "The implant battery figure is a model; no long-term measurement on an implant-class device is reported.",
+          "zh": "植入设备的电池数据来自模型，未报告植入级设备上的长期实测。"
+        }
+      ]
+    },
+    {
+      "id": "stack-implementation-flaws",
+      "question_en": "How are implementation flaws in Bluetooth stacks and chips found, how far do they reach, and how fast do fixes arrive?",
+      "question_zh": "蓝牙协议栈和芯片中的实现缺陷如何被发现、影响多大、修复多快到位？",
+      "summary_en": "Fuzzing, meaning automated malformed or out-of-order input, keeps finding new flaws in both controllers and hosts, on closed chips over the air and on open-source stacks in simulation. December 2026 alone brought advisory batches for Zephyr, Apache NimBLE and the Linux kernel. Reach comes from shared chips and software kits: BrakTooth mapped to over 1,400 product listings, and a flaw set in one car stack was still being fixed in vehicles two years after the supplier's patch. Bug counts below come from different targets and time budgets.",
+      "summary_zh": "模糊测试（自动发送畸形或乱序输入）持续在控制器和主机中发现新缺陷，既可经空口测试闭源芯片，也可在仿真中测试开源协议栈。仅 2026 年 12 月，Zephyr、Apache NimBLE 和 Linux 内核就各自发布了成批的安全公告。影响范围来自共用芯片和软件开发包：BrakTooth 对应 1400 多个产品列名；某车载协议栈的一组缺陷在供应商发布补丁两年后仍在向车辆推送修复。下表的缺陷数来自不同测试对象和时间投入。",
+      "metrics": [
+        {
+          "id": "new_flaws",
+          "label_en": "Previously unknown flaws reported",
+          "label_zh": "报告的此前未知缺陷数",
+          "unit": "flaws",
+          "better": "higher"
+        },
+        {
+          "id": "products_hit",
+          "label_en": "Products confirmed or listed as affected",
+          "label_zh": "确认或列名受影响的产品数",
+          "unit": "products",
+          "better": "neutral"
+        },
+        {
+          "id": "fix_delay",
+          "label_en": "Delay until the fix reached end devices",
+          "label_zh": "修复到达终端设备的延迟",
+          "unit": "months",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "new_flaws",
+          "value": 11,
+          "value_text": "11 new vulnerabilities, 13 CVE IDs",
+          "conditions_en": "SweynTooth; over-the-air fuzzing of BLE peripherals, 12 devices from eight vendors and four IoT products",
+          "conditions_zh": "SweynTooth；经空口对 BLE 外设做模糊测试，八家厂商的 12 款设备和四款物联网产品",
+          "evidence": "testbed",
+          "who": "SweynTooth (Garbelini et al.)",
+          "date": "2020-07",
+          "entry": null,
+          "url": "https://www.usenix.org/system/files/atc20-garbelini.pdf"
+        },
+        {
+          "metric": "new_flaws",
+          "value": 18,
+          "value_text": "18 unknown flaws, 24 CVE IDs",
+          "conditions_en": "BrakTooth; over-the-air fuzzing of the Bluetooth Classic link manager and baseband, 13 devices from 11 vendors",
+          "conditions_zh": "BrakTooth；经空口对经典蓝牙链路管理与基带做模糊测试，11 家厂商的 13 款设备",
+          "evidence": "testbed",
+          "who": "BrakTooth (Garbelini et al.)",
+          "date": "2022-08",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity22/presentation/garbelini"
+        },
+        {
+          "metric": "new_flaws",
+          "value": 34,
+          "value_text": "34 previously unknown bugs, 9 with CVE IDs",
+          "conditions_en": "BSFuzzer; LLM reads the Core Specification to build test sequences; 9 BLE chips and 10 smartphones",
+          "conditions_zh": "BSFuzzer；由 LLM 阅读核心规范生成测试序列；9 款 BLE 芯片和 10 款智能手机",
+          "evidence": "testbed",
+          "who": "BSFuzzer (Yang et al.)",
+          "date": "2026-02",
+          "entry": null,
+          "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-f94-paper.pdf"
+        },
+        {
+          "metric": "new_flaws",
+          "value": 18,
+          "value_text": "18 previously unknown bugs, 9 CVE IDs",
+          "conditions_en": "FuzzBT; host stacks of the Linux and Zephyr kernels, iterating over build configurations; how the stacks were run is not given in the abstract",
+          "conditions_zh": "FuzzBT；Linux 与 Zephyr 内核的主机协议栈，遍历多种编译配置；摘要未说明协议栈的运行方式",
+          "evidence": "vendor-claim",
+          "who": "FuzzBT (Kim et al.)",
+          "date": "2026-08",
+          "entry": null,
+          "url": "https://www.usenix.org/node/320128"
+        },
+        {
+          "metric": "new_flaws",
+          "value": 4,
+          "value_text": "four new vulnerabilities, all with CVE IDs",
+          "conditions_en": "BLuEMan; real open-source BLE stacks on a simulated radio layer",
+          "conditions_zh": "BLuEMan；真实开源 BLE 协议栈运行在仿真物理层上",
+          "evidence": "emulated",
+          "who": "BLuEMan (Kao et al.)",
+          "date": "2025-08",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/kao"
+        },
+        {
+          "metric": "products_hit",
+          "value": 1400,
+          "value_text": "over 1,400 product listings",
+          "conditions_en": "BrakTooth; count of Bluetooth product listings using the affected chips, not tested one by one",
+          "conditions_zh": "BrakTooth；按使用受影响芯片的蓝牙产品列名统计，并非逐一测试",
+          "evidence": "vendor-claim",
+          "who": "BrakTooth (Garbelini et al.)",
+          "date": "2022-08",
+          "entry": null,
+          "url": "https://www.usenix.org/system/files/sec22-garbelini.pdf"
+        },
+        {
+          "metric": "products_hit",
+          "value": 29,
+          "value_text": "29 devices from ten vendors",
+          "conditions_en": "Unauthenticated debug protocol (RACE) in Airoha audio chips; press report of the researchers' confirmed list",
+          "conditions_zh": "Airoha 音频芯片中未经认证的调试协议（RACE）；媒体报道的研究者确认清单",
+          "evidence": "vendor-claim",
+          "who": "ERNW, reported by BleepingComputer",
+          "date": "2025-06-29",
+          "entry": null,
+          "url": "https://www.bleepingcomputer.com/news/security/bluetooth-flaws-could-let-hackers-spy-through-your-microphone/"
+        },
+        {
+          "metric": "fix_delay",
+          "value": 25,
+          "value_text": "derived: supplier patch in September 2024, vehicle rollout from late October 2026 (about 25 months; about 16 months after public disclosure)",
+          "conditions_en": "PerfektBlue flaws in the BlueSDK car stack; older Volkswagen infotainment, some cars need a workshop visit",
+          "conditions_zh": "BlueSDK 车载协议栈中的 PerfektBlue 缺陷；较早一代大众信息娱乐系统，部分车辆需到店升级",
+          "evidence": "vendor-claim",
+          "who": "OpenSynergy and VW statements, relayed by PCA and heise",
+          "date": "2026-11-19",
+          "entry": "2026-11-23_community-vw-perfektblue-bluesdk-infotainment-fix-rollout",
+          "url": "https://www.heise.de/en/news/VW-cars-could-be-eavesdropped-on-and-tracked-via-Bluetooth-for-16-months-11531075.html"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Over-the-air fuzzing",
+          "name_zh": "空口模糊测试",
+          "idea_en": "A modified radio sends malformed or mistimed packets to a real device and watches how it responds.",
+          "idea_zh": "用改造的无线电向真实设备发送畸形或时机错误的报文，并观察其响应。",
+          "strength_en": "Works on closed chips and phones without source code.",
+          "strength_zh": "无需源代码即可测试闭源芯片和手机。",
+          "limit_en": "Sees mostly crashes and wrong replies; slower than simulation.",
+          "limit_zh": "主要能看到崩溃和错误响应；速度低于仿真。",
+          "refs": [
+            {
+              "label": "SweynTooth, 2020",
+              "entry": null,
+              "url": "https://www.usenix.org/system/files/atc20-garbelini.pdf"
+            },
+            {
+              "label": "BrakTooth, 2022",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/usenixsecurity22/presentation/garbelini"
+            },
+            {
+              "label": "BSFuzzer, 2026",
+              "entry": null,
+              "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-f94-paper.pdf"
+            }
+          ]
+        },
+        {
+          "name_en": "Fuzzing the stack in software",
+          "name_zh": "在软件中对协议栈做模糊测试",
+          "idea_en": "Run the real host or full stack against a virtual controller or simulated radio.",
+          "idea_zh": "让真实主机或完整协议栈对接虚拟控制器或仿真无线电。",
+          "strength_en": "Fast and repeatable; BLuEMan reports up to 162.3 times the rate of platform-based methods.",
+          "strength_zh": "速度快、可重复；BLuEMan 称速率最高为基于实机平台方法的 162.3 倍。",
+          "limit_en": "Needs source code, so closed controllers are out of reach.",
+          "limit_zh": "需要源代码，无法覆盖闭源控制器。",
+          "refs": [
+            {
+              "label": "BLuEMan, 2025",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/kao"
+            },
+            {
+              "label": "FuzzBT, 2026",
+              "entry": null,
+              "url": "https://www.usenix.org/node/320128"
+            }
+          ]
+        },
+        {
+          "name_en": "Code review, including AI-assisted review",
+          "name_zh": "代码审查（含 AI 辅助）",
+          "idea_en": "Read the source for unchecked lengths, races and leaks; some December 2026 Linux records credit AI tools.",
+          "idea_zh": "检查源代码中未校验的长度、竞态和泄漏；2026 年 12 月的部分 Linux 记录注明使用了 AI 工具。",
+          "strength_en": "Finds flaws on paths that are hard to reach by radio.",
+          "strength_zh": "可发现难以经空口触及的路径上的缺陷。",
+          "limit_en": "Two of the records say the fix was only build-tested or compile-tested, and the records give no attacker model.",
+          "limit_zh": "其中两条记录注明修复仅做过编译测试，记录中也没有攻击者模型。",
+          "refs": [
+            {
+              "label": "Linux batch, 29 Dec 2026",
+              "entry": "2026-12-30_linux-kernel-bluetooth-cve-batch-dec-29",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161716"
+            },
+            {
+              "label": "Linux batch, 22 Dec 2026",
+              "entry": "2026-12-30_linux-kernel-bluetooth-cve-batch-dec-22",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157569"
+            }
+          ]
+        },
+        {
+          "name_en": "Product teardown and reverse engineering",
+          "name_zh": "产品拆解与逆向",
+          "idea_en": "Extract firmware and app keys from one product and test its own protocol on top of Bluetooth.",
+          "idea_zh": "从单个产品提取固件和应用密钥，测试其在蓝牙之上的私有协议。",
+          "strength_en": "Exposes hard-coded keys and missing checks that stack testing does not cover.",
+          "strength_zh": "能发现协议栈测试覆盖不到的硬编码密钥和缺失校验。",
+          "limit_en": "One product at a time; findings are often the researcher's claim until a vendor confirms.",
+          "limit_zh": "每次只针对一款产品；在厂商确认前多为研究者单方结论。",
+          "refs": [
+            {
+              "label": "COROS watches, 2026",
+              "entry": "2026-12-28_coros-watch-ble-advisories",
+              "url": "https://coros.com/eu/security-advisories/COROS-SA-2026-001"
+            },
+            {
+              "label": "Glucose monitors, 2026",
+              "entry": "2026-12-28_certpl-cgm-ble-sibionics-sinocare",
+              "url": "https://cert.pl/en/posts/2026/12/CVE-2026-154243/"
+            },
+            {
+              "label": "Fire TV remote, 2026",
+              "entry": "2026-12-29_40c3-fire-tv-alexa-remote-ble-microphone",
+              "url": "https://events.ccc.de/congress/2026/hub/event/40c3-2662-always-listening-turning-amazon-s-firetv-stick-into-an-over-the-air-spying-device/"
+            },
+            {
+              "label": "Airoha RACE",
+              "entry": null,
+              "url": "https://ernw.de/en/whitepapers/issue-74.html"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-07",
+          "event_en": "SweynTooth is published with 11 flaws in BLE chips.",
+          "event_zh": "SweynTooth 发表，披露 BLE 芯片的 11 个缺陷。",
+          "entry": null,
+          "url": "https://www.usenix.org/system/files/atc20-garbelini.pdf"
+        },
+        {
+          "date": "2022-08",
+          "event_en": "BrakTooth extends over-the-air fuzzing to the Bluetooth Classic link manager.",
+          "event_zh": "BrakTooth 把空口模糊测试扩展到经典蓝牙链路管理层。",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity22/presentation/garbelini"
+        },
+        {
+          "date": "2025-06",
+          "event_en": "ERNW discloses an unauthenticated debug protocol in Airoha-based headphones.",
+          "event_zh": "ERNW 披露采用 Airoha 芯片的耳机中存在未经认证的调试协议。",
+          "entry": null,
+          "url": "https://www.bleepingcomputer.com/news/security/bluetooth-flaws-could-let-hackers-spy-through-your-microphone/"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "BSFuzzer uses an LLM to derive tests from the Bluetooth specification.",
+          "event_zh": "BSFuzzer 用 LLM 从蓝牙规范推导测试。",
+          "entry": null,
+          "url": "https://www.ndss-symposium.org/wp-content/uploads/2026-f94-paper.pdf"
+        },
+        {
+          "date": "2026-11-19",
+          "event_en": "Volkswagen is reported to be rolling out the PerfektBlue fix to older cars.",
+          "event_zh": "据报道，大众开始向较早车型推送 PerfektBlue 修复。",
+          "entry": "2026-11-23_community-vw-perfektblue-bluesdk-infotainment-fix-rollout",
+          "url": "https://www.heise.de/en/news/VW-cars-could-be-eavesdropped-on-and-tracked-via-Bluetooth-for-16-months-11531075.html"
+        },
+        {
+          "date": "2026-12-21",
+          "event_en": "Apache NimBLE publishes ten CVEs, including a legacy-pairing authentication flaw, fixed in 1.11.0.",
+          "event_zh": "Apache NimBLE 公布十个 CVE，其中包括传统配对认证缺陷，在 1.11.0 中修复。",
+          "entry": "2026-12-28_apache-nimble-1-11-bluetooth-cve-batch",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/22/11"
+        },
+        {
+          "date": "2026-12-28",
+          "event_en": "Zephyr publishes three more Bluetooth advisories after ten on 18 and 21 December.",
+          "event_zh": "Zephyr 继 12 月 18 日和 21 日的十份公告后，再发布三份蓝牙公告。",
+          "entry": "2026-12-29_zephyr-h4-l2cap-advisories-dec-28",
+          "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-8hrv-gvw7-rjqc"
+        }
+      ],
+      "shipping_en": "Fixed releases exist for the main open-source stacks: Apache NimBLE 1.11.0, Zephyr 4.3.2, 4.4.3, 4.5.0 and 4.5.1 depending on the advisory, and stable Linux kernels listed per record. BTstack had a fix commit but no newer tag when the entry was written. SiBionics and Sinocare glucose monitors had several issues with no fix at publication.",
+      "shipping_zh": "主要开源协议栈已有修复版本：Apache NimBLE 1.11.0；Zephyr 4.3.2、4.4.3、4.5.0、4.5.1（视公告而定）；Linux 稳定版内核按各条记录列出。条目撰写时，BTstack 已有修复提交但没有新版本标签。SiBionics 与 Sinocare 血糖仪的若干问题在公布时尚无修复。",
+      "shipping_refs": [
+        {
+          "label": "NimBLE 1.11.0",
+          "entry": "2026-12-28_apache-nimble-1-11-bluetooth-cve-batch",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/22/11"
+        },
+        {
+          "label": "Zephyr, 18 and 21 Dec",
+          "entry": "2026-12-28_zephyr-bluetooth-advisories-dec-18-21",
+          "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-94rq-v8rv-24w6"
+        },
+        {
+          "label": "Zephyr, 28 Dec",
+          "entry": "2026-12-29_zephyr-h4-l2cap-advisories-dec-28",
+          "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-8hrv-gvw7-rjqc"
+        },
+        {
+          "label": "Zephyr PHY update leak",
+          "entry": "2026-11-02_zephyr-ble-controller-phy-update-rx-node-leak-cve-2026-19740",
+          "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-rgw4-3qr8-pp36"
+        },
+        {
+          "label": "BTstack AVRCP",
+          "entry": "2026-12-30_btstack-avrcp-heap-overflow-cve-2026-146757",
+          "url": "https://www.vulncheck.com/advisories/bluekitchen-btstack-through-1.8.3-heap-overflow-via-avrcp-get-element-attributes-parser"
+        },
+        {
+          "label": "BlueZ AVRCP",
+          "entry": "2026-12-30_bluez-avrcp-browsing-heap-overflow",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-156494"
+        },
+        {
+          "label": "Glucose monitors",
+          "entry": "2026-12-28_certpl-cgm-ble-sibionics-sinocare",
+          "url": "https://cert.pl/en/posts/2026/12/CVE-2026-154243/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source read runs the recent fuzzers on the same targets with the same time budget, so their bug counts cannot be compared.",
+          "zh": "所读来源均未在相同对象和相同时间投入下运行各近期模糊测试工具，缺陷数无法相互比较。"
+        },
+        {
+          "en": "The December 2026 Linux records do not say whether a remote device can trigger most of the flaws.",
+          "zh": "2026 年 12 月的 Linux 记录大多没有说明远端设备能否触发这些缺陷。"
+        },
+        {
+          "en": "Whether the Zephyr PHY-update leak pattern exists in closed controllers has not been reported.",
+          "zh": "Zephyr 的 PHY 更新泄漏模式是否也存在于闭源控制器中，尚无报告。"
+        },
+        {
+          "en": "No public count was found of patched versus unpatched Airoha-based headphones.",
+          "zh": "未找到采用 Airoha 芯片的耳机中已修复与未修复数量的公开统计。"
+        }
+      ]
+    },
+    {
+      "id": "address-rotation-tracking",
+      "question_en": "Does rotating the Bluetooth LE address stop a passive listener from following a device?",
+      "question_zh": "轮换 BLE 地址能否阻止被动监听者持续跟踪同一设备？",
+      "summary_en": "Not on its own. Advertising content and timing can link one address to the next, and small radio imperfections, mainly the carrier frequency offset, persist across rotations. In a 2022 field study 40% of 162 devices had a fingerprint not confused with any other, so radio tracking works for some devices and not others. A 2026 paper replaces hand-written linking rules with a simple classifier, tested on 14 devices. Bluetooth 6.1 randomizes when the address changes, which does not touch content or radio fingerprints.",
+      "summary_zh": "仅靠地址轮换不够。广播内容和时序可以把前后地址关联起来，而以载波频偏为主的射频硬件偏差在轮换后依然存在。2022 年的实地研究中，162 台设备里有 40% 的指纹不与其他设备混淆，因此射频跟踪对部分设备有效、对另一些无效。2026 年的一篇论文用简单分类器取代人工编写的关联规则，测试了 14 台设备。蓝牙 6.1 随机化地址更换的时刻，但不涉及广播内容和射频指纹。",
+      "metrics": [
+        {
+          "id": "unique_share",
+          "label_en": "Devices with a radio fingerprint not shared by others",
+          "label_zh": "射频指纹不与他人混淆的设备占比",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "link_recall",
+          "label_en": "Target packets or addresses correctly linked",
+          "label_zh": "目标报文或地址的正确关联率",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "false_match",
+          "label_en": "Other devices wrongly taken for the target",
+          "label_zh": "其他设备被误认为目标的比例",
+          "unit": "%",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "unique_share",
+          "value": 40,
+          "value_text": "40% of 162 devices had zero false positives",
+          "conditions_en": "Uncontrolled devices in public places including a library and a food court; USRP N210, about one hour per site",
+          "conditions_zh": "图书馆、美食广场等公共场所中的非受控设备；USRP N210，每处约一小时",
+          "evidence": "field",
+          "who": "Givehchian et al.",
+          "date": "2022-05",
+          "entry": null,
+          "url": "https://wcsng.ucsd.edu/files/sp22_paper.pdf"
+        },
+        {
+          "metric": "unique_share",
+          "value": 47.1,
+          "value_text": "47.1% (305 devices) in a larger set of 647",
+          "conditions_en": "Devices passing briefly within range at one facility; USRP receiver; frequency offset and I/Q offset",
+          "conditions_zh": "在某场所短暂经过接收范围的设备；USRP 接收机；特征为频偏和 I/Q 偏移",
+          "evidence": "field",
+          "who": "Givehchian et al.",
+          "date": "2022-05",
+          "entry": null,
+          "url": "https://wcsng.ucsd.edu/files/sp22_paper.pdf"
+        },
+        {
+          "metric": "false_match",
+          "value": 0.62,
+          "value_text": "median false positive rate 0.62% per device (false negative rate 2.5%)",
+          "conditions_en": "Same 162-device field set, radio fingerprint only",
+          "conditions_zh": "同一组 162 台实地设备，仅用射频指纹",
+          "evidence": "field",
+          "who": "Givehchian et al.",
+          "date": "2022-05",
+          "entry": null,
+          "url": "https://wcsng.ucsd.edu/files/sp22_paper.pdf"
+        },
+        {
+          "metric": "link_recall",
+          "value": 98.6,
+          "value_text": "98.6% recall, 91.4% precision at packet level",
+          "conditions_en": "Decision tree on advertising metadata and payload; 14 target devices, at least 30 minutes and three rotations each; the attacker first observes the target for two address periods",
+          "conditions_zh": "基于广播元数据和载荷的决策树；14 台目标设备，每台至少 30 分钟、三次轮换；攻击者须先在两个地址周期内观察目标",
+          "evidence": "testbed",
+          "who": "Alghamdi, Verna, Mellia",
+          "date": "2026-09-17",
+          "entry": "2026-09-23_arxiv-ble-ml-reidentification-rpa-randomization",
+          "url": "https://arxiv.org/abs/2609.26079"
+        },
+        {
+          "metric": "false_match",
+          "value": 0.38,
+          "value_text": "0.38% false device identification after combining packets",
+          "conditions_en": "Same test, against 3,884 background addresses collected in real environments",
+          "conditions_zh": "同一测试，背景为真实环境采集的 3884 个地址",
+          "evidence": "testbed",
+          "who": "Alghamdi, Verna, Mellia",
+          "date": "2026-09-17",
+          "entry": "2026-09-23_arxiv-ble-ml-reidentification-rpa-randomization",
+          "url": "https://arxiv.org/abs/2609.26079"
+        },
+        {
+          "metric": "link_recall",
+          "value": 98,
+          "value_text": "over 98% for rotation periods of 30 s or longer; about 80% at 10 s",
+          "conditions_en": "Clustering on signal strength and rotation timing; two ESP32 boards imitating AirTags, with a fast address rotation set by the authors (the paper measures about 24 hours for real AirTags); attacker using an Android phone",
+          "conditions_zh": "按信号强度和轮换时序聚类；两块模仿 AirTag 的 ESP32 开发板，地址快速轮换由作者设定（论文实测真实 AirTag 约 24 小时轮换一次）；攻击者使用 Android 手机",
+          "evidence": "emulated",
+          "who": "Snatcher (Ren et al.)",
+          "date": "2026-06-19",
+          "entry": "2026-07-26_arxiv-snatcher-find-my-ble-tracking",
+          "url": "https://arxiv.org/abs/2606.21067"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Linking by content and timing",
+          "name_zh": "按内容与时序关联",
+          "idea_en": "Payload fields that do not change at the same moment as the address, or stable metadata, connect the old address to the new one.",
+          "idea_zh": "载荷字段与地址不同步变化，或元数据保持不变，从而把旧地址与新地址关联起来。",
+          "strength_en": "Needs only an ordinary Bluetooth receiver.",
+          "strength_zh": "只需普通蓝牙接收机。",
+          "limit_en": "A device that changes everything together and sends uniform content gives less to link; the learning version needs a training period near the target.",
+          "limit_zh": "若设备同步更换全部字段且内容统一，可关联信息减少；学习型方法需先在目标附近训练。",
+          "refs": [
+            {
+              "label": "Becker et al., 2019",
+              "entry": null,
+              "url": "https://www.petsymposium.org/popets/2019/popets-2019-0036.pdf"
+            },
+            {
+              "label": "Apple Continuity study, 2019",
+              "entry": null,
+              "url": "https://arxiv.org/abs/1904.10600"
+            },
+            {
+              "label": "Learning to Link, 2026",
+              "entry": "2026-09-23_arxiv-ble-ml-reidentification-rpa-randomization",
+              "url": "https://arxiv.org/abs/2609.26079"
+            }
+          ]
+        },
+        {
+          "name_en": "Radio hardware fingerprinting",
+          "name_zh": "射频硬件指纹",
+          "idea_en": "Measure carrier frequency offset and I/Q offset, which come from manufacturing and do not rotate.",
+          "idea_zh": "测量载波频偏和 I/Q 偏移，这些来自制造差异，不随地址轮换。",
+          "strength_en": "Ignores all protocol-level randomization.",
+          "strength_zh": "不受任何协议层随机化影响。",
+          "limit_en": "Drifts with temperature and is not unique for every device.",
+          "limit_zh": "随温度漂移，且并非每台设备都唯一。",
+          "refs": [
+            {
+              "label": "Givehchian et al., 2022",
+              "entry": null,
+              "url": "https://wcsng.ucsd.edu/files/sp22_paper.pdf"
+            },
+            {
+              "label": "Temperature study, 2026",
+              "entry": "2026-08-18_arxiv-temperature-aware-rff-ble",
+              "url": "https://arxiv.org/abs/2607.25070"
+            }
+          ]
+        },
+        {
+          "name_en": "Asking who knows whom",
+          "name_zh": "探测设备间的关联",
+          "idea_en": "Replay or relay a reconnection request and see whether a device answers; the reply reveals a relationship.",
+          "idea_zh": "重放或中继重连请求，观察设备是否应答，由此得知设备间关系。",
+          "strength_en": "Defeats address rotation without identifying the device itself.",
+          "strength_zh": "无需识别设备本身即可绕过地址轮换。",
+          "limit_en": "An active attack; condition-independent replies, freshness checks and distance bounding are proposed fixes.",
+          "limit_zh": "属于主动攻击；已提出的对策有无差别应答、新鲜性校验和距离限定。",
+          "refs": [
+            {
+              "label": "Association inference, 2026",
+              "entry": "2026-08-13_arxiv-association-privacy-wifi-p2p-ble",
+              "url": "https://arxiv.org/abs/2608.11337"
+            }
+          ]
+        },
+        {
+          "name_en": "Hiding the radio fingerprint",
+          "name_zh": "隐藏射频指纹",
+          "idea_en": "Firmware shifts the frequency offset over time in a pattern chosen to resist long observation.",
+          "idea_zh": "固件按抗长期观察的规律随时间改变频偏。",
+          "strength_en": "The authors report attacker accuracy falling from nearly 100% to 10-20% better than a random guess after 24 hours, using firmware changes on a commodity chip.",
+          "strength_zh": "作者称，在商用芯片上只改固件，攻击者观察 24 小时后的准确率从接近 100% 降到仅比随机猜测高 10-20%。",
+          "limit_en": "Covers frequency offset, not payload content; no product was found that ships it.",
+          "limit_zh": "只处理频偏，不处理载荷内容；未发现已采用的产品。",
+          "refs": [
+            {
+              "label": "Givehchian et al., 2024",
+              "entry": null,
+              "url": "https://wcsng.ucsd.edu/files/phy-obf.pdf"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-04",
+          "event_en": "A study of Apple Continuity messages shows sequence numbers that allow tracking across address changes.",
+          "event_zh": "对 Apple Continuity 消息的研究表明，其序列号可用于跨地址跟踪。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1904.10600"
+        },
+        {
+          "date": "2019-07",
+          "event_en": "Becker et al. publish the address-carryover method.",
+          "event_zh": "Becker 等发表地址延续关联方法。",
+          "entry": null,
+          "url": "https://www.petsymposium.org/popets/2019/popets-2019-0036.pdf"
+        },
+        {
+          "date": "2022-05",
+          "event_en": "A field study measures radio fingerprinting on hundreds of uncontrolled BLE devices.",
+          "event_zh": "一项实地研究在数百台非受控 BLE 设备上测量射频指纹跟踪。",
+          "entry": null,
+          "url": "https://wcsng.ucsd.edu/files/sp22_paper.pdf"
+        },
+        {
+          "date": "2024-05",
+          "event_en": "Firmware-based fingerprint obfuscation is shown on commodity BLE chips.",
+          "event_zh": "在商用 BLE 芯片上实现基于固件的指纹混淆。",
+          "entry": null,
+          "url": "https://wcsng.ucsd.edu/files/phy-obf.pdf"
+        },
+        {
+          "date": "2025-05",
+          "event_en": "The Bluetooth SIG describes Randomized RPA Updates, which randomize the time of address change in the controller.",
+          "event_zh": "蓝牙 SIG 介绍 RPA 随机更新：由控制器随机化地址更换时刻。",
+          "entry": null,
+          "url": "https://www.bluetooth.com/blog/enhancing-device-privacy-and-energy-efficiency-with-bluetooth-randomized-rpa-updates/"
+        },
+        {
+          "date": "2026-08-11",
+          "event_en": "Association inference is modelled for BLE and Wi-Fi P2P; the paper reports acknowledgement by the SIG and the Wi-Fi Alliance.",
+          "event_zh": "针对 BLE 和 Wi-Fi P2P 的关联推断建模发表；论文称已获 SIG 与 Wi-Fi 联盟确认。",
+          "entry": "2026-08-13_arxiv-association-privacy-wifi-p2p-ble",
+          "url": "https://arxiv.org/abs/2608.11337"
+        },
+        {
+          "date": "2026-09-17",
+          "event_en": "A decision tree re-identifies 14 devices across rotations without hand-written rules.",
+          "event_zh": "决策树无需人工规则即可在地址轮换后重新识别 14 台设备。",
+          "entry": "2026-09-23_arxiv-ble-ml-reidentification-rpa-randomization",
+          "url": "https://arxiv.org/abs/2609.26079"
+        }
+      ],
+      "shipping_en": "Resolvable private addresses are part of Bluetooth LE, with a default change interval of 900 s; the newer randomized form sets a minimum and maximum instead. On the tracking side, Leonardo sells SignalTrace, roadside equipment that logs Bluetooth, Wi-Fi and RFID identifiers and looks for groups of devices that travel together; reported deployment is one or two US sites.",
+      "shipping_zh": "可解析私有地址（RPA）是 BLE 的组成部分，默认更换间隔为 900 s；新的随机更新方式改为设定最小值和最大值。在跟踪一侧，Leonardo 销售 SignalTrace 路侧设备，记录蓝牙、Wi-Fi 和 RFID 标识并寻找同行的设备组合；据报道在美国部署了一到两处。",
+      "shipping_refs": [
+        {
+          "label": "Randomized RPA Updates",
+          "entry": null,
+          "url": "https://www.bluetooth.com/blog/enhancing-device-privacy-and-energy-efficiency-with-bluetooth-randomized-rpa-updates/"
+        },
+        {
+          "label": "SignalTrace",
+          "entry": "2026-08-19_hn-signaltrace-alpr-bluetooth-wifi-device-fingerprint",
+          "url": "https://news.ycombinator.com/item?id=49333448"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement was found of tracking success against devices that use Bluetooth 6.1 randomized address updates.",
+          "zh": "未找到针对采用蓝牙 6.1 地址随机更新的设备的跟踪成功率测量。"
+        },
+        {
+          "en": "The learning-based linking was tested on 14 devices; no crowd-scale result is reported.",
+          "zh": "学习型关联方法只测试了 14 台设备，没有人群规模的结果。"
+        },
+        {
+          "en": "No study read combines content, timing and radio fingerprint on the same devices.",
+          "zh": "所读研究均未在同一批设备上同时结合内容、时序和射频指纹。"
+        },
+        {
+          "en": "SignalTrace's vendor gives no accuracy or false-match figure in the material read.",
+          "zh": "在所读材料中，SignalTrace 厂商未给出准确率或误匹配数据。"
+        }
+      ]
+    },
+    {
+      "id": "finding-network-abuse",
+      "question_en": "Can Bluetooth finding networks such as Find My and Find Hub be turned against people, and how quickly are victims warned?",
+      "question_zh": "Find My、Find Hub 等蓝牙查找网络能否被用来对付他人？受害者多久能收到警告？",
+      "summary_en": "Yes, in several demonstrated ways: a remote program can make a computer trackable as if it were an AirTag, a stranger can walk to a lost device using its own sound function, and some Fast Pair headsets could be enrolled in the attacker's account. Location reports are encrypted end to end, which protects owners but also stops the operator from checking whether reports are true. Warning times in published tests range from about half an hour to over eight hours and depend on phone, time of day and place.",
+      "summary_zh": "可以，已有多种方式得到验证：远程程序可让电脑像 AirTag 一样被跟踪；陌生人可利用丢失设备自身的发声功能走到其位置；部分 Fast Pair 耳机可被登记到攻击者账户。位置报告采用端到端加密，保护了物主，也使运营方无法核实报告真伪。公开测试中的告警时间从约半小时到八小时以上不等，取决于手机、时段和地点。",
+      "metrics": [
+        {
+          "id": "attack_success",
+          "label_en": "Attack success",
+          "label_zh": "攻击成功率",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "alert_delay",
+          "label_en": "Time until the victim is warned",
+          "label_zh": "受害者收到警告所需时间",
+          "unit": "min",
+          "better": "lower"
+        },
+        {
+          "id": "location_error",
+          "label_en": "Location error available to an attacker",
+          "label_zh": "攻击者可得的位置误差",
+          "unit": "m",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "attack_success",
+          "value": 90,
+          "value_text": "over 90% in 3 minutes for about 2.20 US dollars (calculated by the authors: 165 s for a 90% match)",
+          "conditions_en": "nRootTag; search for a key matching the victim computer's Bluetooth address on 200 rented RTX 3080 GPUs; the figure is key-search success, calculated from the measured key-generation rate of one GPU, not a timed run",
+          "conditions_zh": "nRootTag；租用 200 块 RTX 3080 GPU，搜索与受害电脑蓝牙地址匹配的密钥；数值为密钥搜索成功率，由单块 GPU 实测的密钥生成速率推算，并非计时实测",
+          "evidence": "simulated",
+          "who": "nRootTag (Chen et al.)",
+          "date": "2025-08",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/chen-junming"
+        },
+        {
+          "metric": "attack_success",
+          "value": 85,
+          "value_text": "about 85% at 30 m (about 92% at 10 m, 86% at 20 m)",
+          "conditions_en": "Snatcher; walking to a lost accessory by triggering its sound; ordinary Android phone, quiet office",
+          "conditions_zh": "Snatcher；触发丢失配件发声并步行接近；普通 Android 手机，安静办公室",
+          "evidence": "testbed",
+          "who": "Snatcher (Ren et al.)",
+          "date": "2026-06-19",
+          "entry": "2026-07-26_arxiv-snatcher-find-my-ble-tracking",
+          "url": "https://arxiv.org/abs/2606.21067"
+        },
+        {
+          "metric": "attack_success",
+          "value": 90,
+          "value_text": "90% at 30 m",
+          "conditions_en": "Snatcher; silent device, signal strength combined with step counting",
+          "conditions_zh": "Snatcher；不发声的设备，信号强度结合步行航迹推算",
+          "evidence": "testbed",
+          "who": "Snatcher (Ren et al.)",
+          "date": "2026-06-19",
+          "entry": "2026-07-26_arxiv-snatcher-find-my-ble-tracking",
+          "url": "https://arxiv.org/abs/2606.21067"
+        },
+        {
+          "metric": "attack_success",
+          "value": 40,
+          "value_text": "40% at 30 m",
+          "conditions_en": "Same task using short-term signal strength only",
+          "conditions_zh": "同一任务，仅用短时信号强度",
+          "evidence": "testbed",
+          "who": "Simple method, run by the Snatcher authors",
+          "date": "2026-06-19",
+          "entry": "2026-07-26_arxiv-snatcher-find-my-ble-tracking",
+          "url": "https://arxiv.org/abs/2606.21067",
+          "baseline": true
+        },
+        {
+          "metric": "location_error",
+          "value": 10,
+          "value_text": "on the order of 10 m",
+          "conditions_en": "Unauthorized access to Find My location reports, urban areas; the authors say Apple partly addressed the flaws",
+          "conditions_zh": "未授权读取 Find My 位置报告，城区；作者称 Apple 已部分修复",
+          "evidence": "testbed",
+          "who": "Heinrich et al.",
+          "date": "2021-03-03",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2103.02282"
+        },
+        {
+          "metric": "alert_delay",
+          "value": 480,
+          "value_text": "over 8 hours during the day, faster at night",
+          "conditions_en": "Apple safety alert for an unknown AirTag; iPhone as the victim's device",
+          "conditions_zh": "Apple 对未知 AirTag 的安全提醒；受害者使用 iPhone",
+          "evidence": "testbed",
+          "who": "Shafqat et al.",
+          "date": "2023-07",
+          "entry": null,
+          "url": "https://petsymposium.org/popets/2023/popets-2023-0102.php"
+        },
+        {
+          "metric": "alert_delay",
+          "value": 31,
+          "value_text": "31 minutes",
+          "conditions_en": "AirGuard app on Android; trackers in a backpack, one test trip",
+          "conditions_zh": "Android 上的 AirGuard 应用；跟踪器放在背包中，一次测试行程",
+          "evidence": "testbed",
+          "who": "AirGuard (Heinrich et al.)",
+          "date": "2022-02-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2202.11813"
+        },
+        {
+          "metric": "alert_delay",
+          "value": 240,
+          "value_text": "more than 4 hours",
+          "conditions_en": "Built-in iOS detection (iOS 15 era) on the same backpack trip",
+          "conditions_zh": "同一背包行程中的 iOS 内置检测（iOS 15 时期）",
+          "evidence": "testbed",
+          "who": "iOS reference, measured by the AirGuard authors",
+          "date": "2022-02-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2202.11813",
+          "baseline": true
+        },
+        {
+          "metric": "alert_delay",
+          "value": 40,
+          "value_text": "at least 40 minutes, a threshold set by the design",
+          "conditions_en": "AirCatch; radio fingerprint detection of a tracker that changes identity at every transmission; no false positives in the authors' traces",
+          "conditions_zh": "AirCatch；用射频指纹检测每次发送都更换身份的跟踪器；在作者的轨迹数据中无误报",
+          "evidence": "testbed",
+          "who": "AirCatch (Mishra et al.)",
+          "date": "2026-02-07",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.07656"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Making a victim device act as a tag",
+          "name_zh": "让受害设备充当标签",
+          "idea_en": "Find a key that fits the device's own Bluetooth address, or register an unclaimed accessory to the attacker's account.",
+          "idea_zh": "找到与设备自身蓝牙地址相符的密钥，或把无主配件登记到攻击者账户。",
+          "strength_en": "Needs no hardware on the victim; reports come from other people's phones.",
+          "strength_zh": "无需在受害者处放置硬件；位置由他人手机上报。",
+          "limit_en": "nRootTag needs a program running on the victim computer; the Fast Pair route needs a vulnerable accessory never paired with Android.",
+          "limit_zh": "nRootTag 需要在受害电脑上运行程序；Fast Pair 途径要求配件存在漏洞且从未与 Android 配对。",
+          "refs": [
+            {
+              "label": "nRootTag, 2025",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/chen-junming"
+            },
+            {
+              "label": "WhisperPair, 2026",
+              "entry": null,
+              "url": "https://whisperpair.eu/"
+            }
+          ]
+        },
+        {
+          "name_en": "Finding or misplacing someone else's tag",
+          "name_zh": "寻找或误导他人的标签",
+          "idea_en": "Walk to a lost tag using its sound and signal, or relay its broadcasts so the owner sees a false place.",
+          "idea_zh": "利用声音和信号走到丢失标签处，或中继其广播使物主看到错误位置。",
+          "strength_en": "Uses ordinary phones and standard Bluetooth functions.",
+          "strength_zh": "使用普通手机和标准蓝牙功能。",
+          "limit_en": "Sound works to about 30 m; the relay work reports no success rate in its abstract.",
+          "limit_zh": "声音有效距离约 30 m；中继研究的摘要未给出成功率。",
+          "refs": [
+            {
+              "label": "Snatcher, 2026",
+              "entry": "2026-07-26_arxiv-snatcher-find-my-ble-tracking",
+              "url": "https://arxiv.org/abs/2606.21067"
+            },
+            {
+              "label": "AirTag relay, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2604.10138"
+            }
+          ]
+        },
+        {
+          "name_en": "End-to-end encrypted reports with rotating keys",
+          "name_zh": "端到端加密上报与密钥轮换",
+          "idea_en": "The tag broadcasts a changing public key; any phone encrypts the location to it, and only the owner can read it.",
+          "idea_zh": "标签广播不断变化的公钥；任意手机用其加密位置，只有物主可解密。",
+          "strength_en": "The operator cannot read locations; the Google report says its server also rejects unregistered identifiers.",
+          "strength_zh": "运营方无法读取位置；Google 的报告称其服务器还会拒收未登记的标识。",
+          "limit_en": "Planted trackers are outside the design's scope, and the Google report gives cost estimates, not tests.",
+          "limit_zh": "恶意放置的跟踪器不在设计范围内；Google 的报告只给出成本估算，没有测试。",
+          "refs": [
+            {
+              "label": "Eddystone-E2EE-EID, 2026",
+              "entry": "2026-12-07_arxiv-eddystone-e2ee-eid-end-to-end-encrypted-ble-item-tracking",
+              "url": "https://arxiv.org/abs/2612.05430"
+            },
+            {
+              "label": "Find My analysis, 2021",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2103.02282"
+            }
+          ]
+        },
+        {
+          "name_en": "Detecting unwanted trackers",
+          "name_zh": "检测恶意跟踪器",
+          "idea_en": "Phones look for an unknown tag that keeps moving with the user, by identifier or by radio fingerprint.",
+          "idea_zh": "手机按标识或射频指纹寻找持续随用户移动的未知标签。",
+          "strength_en": "Built into iOS and Android; third-party tools can warn sooner.",
+          "strength_zh": "已内置于 iOS 和 Android；第三方工具可更早告警。",
+          "limit_en": "Identifier-based detection fails against tags that rotate fast; fingerprints weaken if the attacker shifts the radio frequency.",
+          "limit_zh": "基于标识的检测对快速轮换身份的标签失效；若攻击者改变射频频率，指纹方法会减弱。",
+          "refs": [
+            {
+              "label": "AirGuard, 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2202.11813"
+            },
+            {
+              "label": "AirCatch, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.07656"
+            },
+            {
+              "label": "IETF DULT draft",
+              "entry": null,
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-dult-accessory-protocol/"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-03",
+          "event_en": "The Find My protocol is reverse-engineered and two flaws are reported.",
+          "event_zh": "Find My 协议被逆向分析，并报告两处缺陷。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2103.02282"
+        },
+        {
+          "date": "2022-02",
+          "event_en": "AirGuard brings AirTag stalking detection to Android and compares it with iOS.",
+          "event_zh": "AirGuard 为 Android 提供 AirTag 跟踪检测，并与 iOS 对比。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2202.11813"
+        },
+        {
+          "date": "2023-07",
+          "event_en": "A cloned AirTag is shown to track without triggering alerts.",
+          "event_zh": "研究表明克隆 AirTag 可在不触发提醒的情况下跟踪。",
+          "entry": null,
+          "url": "https://petsymposium.org/popets/2023/popets-2023-0102.php"
+        },
+        {
+          "date": "2024-05-13",
+          "event_en": "Apple and Google launch cross-platform unwanted-tracking alerts.",
+          "event_zh": "Apple 与 Google 推出跨平台恶意跟踪提醒。",
+          "entry": null,
+          "url": "https://www.apple.com/newsroom/2024/05/apple-and-google-deliver-support-for-unwanted-tracking-alerts-in-ios-and-android/"
+        },
+        {
+          "date": "2025-08",
+          "event_en": "nRootTag turns ordinary computers into Find My tags without root access.",
+          "event_zh": "nRootTag 无需 root 权限即可把普通电脑变为 Find My 标签。",
+          "entry": null,
+          "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/chen-junming"
+        },
+        {
+          "date": "2026-06-19",
+          "event_en": "Snatcher shows strangers locating lost Apple devices with a phone.",
+          "event_zh": "Snatcher 展示陌生人用手机定位丢失的 Apple 设备。",
+          "entry": "2026-07-26_arxiv-snatcher-find-my-ble-tracking",
+          "url": "https://arxiv.org/abs/2606.21067"
+        },
+        {
+          "date": "2026-12-03",
+          "event_en": "Google Research publishes the encryption design it says underlies Find Hub.",
+          "event_zh": "Google Research 发表其称为 Find Hub 基础的加密设计。",
+          "entry": "2026-12-07_arxiv-eddystone-e2ee-eid-end-to-end-encrypted-ble-item-tracking",
+          "url": "https://arxiv.org/abs/2612.05430"
+        }
+      ],
+      "shipping_en": "Apple Find My and Google Find Hub are in service. Unwanted-tracking alerts ship in iOS 17.5 and on Android 6.0 and later. AirGuard is a released Android app. The accessory specification is still an IETF working draft (version 01, October 2026).",
+      "shipping_zh": "Apple Find My 与 Google Find Hub 已投入使用。恶意跟踪提醒随 iOS 17.5 提供，并支持 Android 6.0 及以上版本。AirGuard 是已发布的 Android 应用。配件规范仍为 IETF 工作组草案（01 版，2026 年 10 月）。",
+      "shipping_refs": [
+        {
+          "label": "Apple and Google alerts, 2024",
+          "entry": null,
+          "url": "https://www.apple.com/newsroom/2024/05/apple-and-google-deliver-support-for-unwanted-tracking-alerts-in-ios-and-android/"
+        },
+        {
+          "label": "IETF DULT accessory draft",
+          "entry": null,
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-dult-accessory-protocol/"
+        },
+        {
+          "label": "AirGuard",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2202.11813"
+        },
+        {
+          "label": "Find Hub design",
+          "entry": "2026-12-07_arxiv-eddystone-e2ee-eid-end-to-end-encrypted-ble-item-tracking",
+          "url": "https://arxiv.org/abs/2612.05430"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "The alert-delay tests read predate the May 2024 cross-platform alerts or use small scripted trips; no large measurement of current iOS and Android was found.",
+          "zh": "所读告警时间测试或早于 2024 年 5 月的跨平台提醒，或仅为小规模设定行程；未找到对当前 iOS 与 Android 的大规模测量。"
+        },
+        {
+          "en": "The Google design report contains no experiment or attack test.",
+          "zh": "Google 的设计报告不含实验或攻击测试。"
+        },
+        {
+          "en": "No source read resolves how a tag can be easy for a stalking victim to find and hard for a thief to find.",
+          "zh": "所读来源均未解决如何让被跟踪者容易找到标签，同时让窃贼难以找到。"
+        }
+      ]
+    },
+    {
+      "id": "rf-fingerprint-authentication",
+      "question_en": "Can a receiver authenticate a Bluetooth LE device by its radio hardware fingerprint?",
+      "question_zh": "接收端能否用射频硬件指纹来认证 BLE 设备？",
+      "summary_en": "In controlled tests with up to 31 low-cost devices, classifiers identify devices with over 90% accuracy, but plain models fail when temperature, channel or receiver changes. Better input features and temperature input recover much of the loss. The same research group also shows that an attacker with a different radio can imitate a chosen device's fingerprint, so the method has not been shown to stand alone as authentication. All results below use software-defined radios as receivers, not Bluetooth chips.",
+      "summary_zh": "在最多 31 台低成本设备的受控测试中，分类器识别设备的准确率超过 90%，但温度、信道或接收机改变后，普通模型会失效。改进输入特征或加入温度信息可弥补大部分损失。同一研究组还表明，攻击者用不同的无线电也能模仿指定设备的指纹，因此尚无证据表明该方法可单独用于认证。下列结果的接收机均为软件无线电，而非蓝牙芯片。",
+      "metrics": [
+        {
+          "id": "id_accuracy",
+          "label_en": "Device identification accuracy",
+          "label_zh": "设备识别准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "impersonation_success",
+          "label_en": "Targeted impersonation success",
+          "label_zh": "定向冒充成功率",
+          "unit": "%",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "id_accuracy",
+          "value": 97,
+          "value_text": "above 97% across all tested temperatures",
+          "conditions_en": "12 ESP32-C3 transmitters, 30 to 56 degrees C warm-up, same location for training and test; device reports its own temperature; USRP B210",
+          "conditions_zh": "12 台 ESP32-C3 发射机，30 至 56 °C 升温过程，训练与测试同一位置；设备上报自身温度；USRP B210",
+          "evidence": "testbed",
+          "who": "Albousayri, Hamdaoui",
+          "date": "2026-07-27",
+          "entry": "2026-08-18_arxiv-temperature-aware-rff-ble",
+          "url": "https://arxiv.org/abs/2607.25070"
+        },
+        {
+          "metric": "id_accuracy",
+          "value": 40,
+          "value_text": "about 40% at temperatures not seen in training",
+          "conditions_en": "Same test, model without temperature information",
+          "conditions_zh": "同一测试，模型不含温度信息",
+          "evidence": "testbed",
+          "who": "Temperature-unaware reference, by the same authors",
+          "date": "2026-07-27",
+          "entry": "2026-08-18_arxiv-temperature-aware-rff-ble",
+          "url": "https://arxiv.org/abs/2607.25070",
+          "baseline": true
+        },
+        {
+          "metric": "id_accuracy",
+          "value": 92,
+          "value_text": "about 92%",
+          "conditions_en": "Temperature-aware model trained at 1.5 m line of sight, tested at 1.5 m behind metal",
+          "conditions_zh": "温度感知模型，在 1.5 m 视距下训练，在 1.5 m 金属遮挡下测试",
+          "evidence": "testbed",
+          "who": "Albousayri, Hamdaoui",
+          "date": "2026-07-27",
+          "entry": "2026-08-18_arxiv-temperature-aware-rff-ble",
+          "url": "https://arxiv.org/abs/2607.25070"
+        },
+        {
+          "metric": "id_accuracy",
+          "value": 94.68,
+          "value_text": "94.68% averaged over unseen setups and network types",
+          "conditions_en": "31 devices, outdoor captures at different distances, phase-derivative input; trained on one setup, tested on three others",
+          "conditions_zh": "31 台设备，室外不同距离采集，输入为相位导数；在一种设置下训练，在另外三种下测试",
+          "evidence": "testbed",
+          "who": "Albousayri, Hamdaoui",
+          "date": "2026-10-30",
+          "entry": "2026-11-04_arxiv-ble-dl-device-fingerprinting-iq-dataset",
+          "url": "https://arxiv.org/abs/2611.00332"
+        },
+        {
+          "metric": "id_accuracy",
+          "value": 84.73,
+          "value_text": "84.73% averaged over unseen setups and network types",
+          "conditions_en": "Same test with raw I/Q samples as input",
+          "conditions_zh": "同一测试，输入为原始 I/Q 采样",
+          "evidence": "testbed",
+          "who": "Raw I/Q reference, by the same authors",
+          "date": "2026-10-30",
+          "entry": "2026-11-04_arxiv-ble-dl-device-fingerprinting-iq-dataset",
+          "url": "https://arxiv.org/abs/2611.00332",
+          "baseline": true
+        },
+        {
+          "metric": "id_accuracy",
+          "value": 99,
+          "value_text": "about 99% with the same or a different receiver",
+          "conditions_en": "31 devices cabled to the receiver (wired setup), one frequency channel, transient phase-derivative feature; trained on one receiver, tested on another",
+          "conditions_zh": "31 台设备经线缆接入接收机（有线连接），单一频道，瞬态相位导数特征；在一台接收机上训练，在另一台上测试",
+          "evidence": "testbed",
+          "who": "Albousayri et al.",
+          "date": "2025-10-11",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.09940"
+        },
+        {
+          "metric": "impersonation_success",
+          "value": 97,
+          "value_text": "more than 97% under all three attacker models",
+          "conditions_en": "Attack signal built from estimated hardware offsets of the target; 12 devices impersonated; signals injected directly into the classifier, not transmitted over the air; captures from ESP32-C3 devices and a USRP B210",
+          "conditions_zh": "根据估计的目标硬件偏差合成攻击信号；冒充 12 台设备；信号直接注入分类器，未经空口发射；数据采自 ESP32-C3 设备与 USRP B210",
+          "evidence": "emulated",
+          "who": "Albousayri, Hamdaoui",
+          "date": "2026-07-06",
+          "entry": "2026-08-18_arxiv-rff-impersonation-attack-ble-hwe",
+          "url": "https://arxiv.org/abs/2607.05549"
+        },
+        {
+          "metric": "impersonation_success",
+          "value": 39.6,
+          "value_text": "39.6% to 50.3% (lower end shown); the lowest values over the enrolment sizes tested",
+          "conditions_en": "Same attack with 31 devices enrolled; attacker with no access to the classifier; direct injection, not over the air",
+          "conditions_zh": "同一攻击，登记设备为 31 台；攻击者无法访问分类器；信号直接注入，未经空口发射",
+          "evidence": "emulated",
+          "who": "Albousayri, Hamdaoui",
+          "date": "2026-07-06",
+          "entry": "2026-08-18_arxiv-rff-impersonation-attack-ble-hwe",
+          "url": "https://arxiv.org/abs/2607.05549"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Domain-robust features",
+          "name_zh": "抗域变化特征",
+          "idea_en": "Feed the classifier phase derivatives or the start-up transient in place of raw samples.",
+          "idea_zh": "用相位导数或开机瞬态代替原始采样作为分类器输入。",
+          "strength_en": "Keeps accuracy when channel, receiver or place changes; phase features were also the hardest to imitate in the attack paper.",
+          "strength_zh": "在信道、接收机或位置变化时仍能保持准确率；在攻击论文中，相位类特征也最难模仿。",
+          "limit_en": "Shown on one low-cost transmitter family by one research group.",
+          "limit_zh": "仅由一个研究组在一类低成本发射机上验证。",
+          "refs": [
+            {
+              "label": "Transient phase derivative, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2510.09940"
+            },
+            {
+              "label": "31-device dataset, 2026",
+              "entry": "2026-11-04_arxiv-ble-dl-device-fingerprinting-iq-dataset",
+              "url": "https://arxiv.org/abs/2611.00332"
+            }
+          ]
+        },
+        {
+          "name_en": "Temperature-aware models",
+          "name_zh": "温度感知模型",
+          "idea_en": "The device sends its temperature in the advertising payload and the model learns how its offset drifts.",
+          "idea_zh": "设备在广播载荷中发送自身温度，模型学习频偏随温度的漂移。",
+          "strength_en": "Handles the minutes after power-on, when frequency drifts most.",
+          "strength_zh": "可应对上电后数分钟内频率漂移最大的阶段。",
+          "limit_en": "Trusts a value the device reports itself, which an attacker could fake.",
+          "limit_zh": "依赖设备自报数值，攻击者可以伪造。",
+          "refs": [
+            {
+              "label": "Temperature-aware fingerprinting, 2026",
+              "entry": "2026-08-18_arxiv-temperature-aware-rff-ble",
+              "url": "https://arxiv.org/abs/2607.25070"
+            }
+          ]
+        },
+        {
+          "name_en": "Compact attention models",
+          "name_zh": "紧凑注意力模型",
+          "idea_en": "Compress long signal captures before classification to cut memory and computation.",
+          "idea_zh": "分类前压缩较长的信号采样，以减少内存和计算量。",
+          "strength_en": "The authors report 16.9 times fewer operations than an earlier model.",
+          "strength_zh": "作者称运算量为早期某模型的 1/16.9。",
+          "limit_en": "The later 31-device benchmark measured 69.46% average accuracy on unseen setups.",
+          "limit_zh": "后来的 31 台设备基准测试中，其在未见设置下的平均准确率为 69.46%。",
+          "refs": [
+            {
+              "label": "Mbed-ATN, 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2210.02897"
+            },
+            {
+              "label": "Benchmark, 2026",
+              "entry": "2026-11-04_arxiv-ble-dl-device-fingerprinting-iq-dataset",
+              "url": "https://arxiv.org/abs/2611.00332"
+            }
+          ]
+        },
+        {
+          "name_en": "Impersonation by hardware-offset synthesis",
+          "name_zh": "合成硬件偏差进行冒充",
+          "idea_en": "Estimate a target's offsets from its broadcasts and stamp them onto new frames.",
+          "idea_zh": "从目标的广播中估计其硬件偏差，并施加到新帧上。",
+          "strength_en": "Needs neither the victim's classifier nor its receiver.",
+          "strength_zh": "无需获得受害方的分类器或接收机。",
+          "limit_en": "Targeted success falls as more devices are enrolled and with distance.",
+          "limit_zh": "定向成功率随登记设备增多和距离增大而下降。",
+          "refs": [
+            {
+              "label": "HWE attack, 2026",
+              "entry": "2026-08-18_arxiv-rff-impersonation-attack-ble-hwe",
+              "url": "https://arxiv.org/abs/2607.05549"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-09",
+          "event_en": "Mbed-ATN targets real-world Bluetooth fingerprinting with lower memory and computation.",
+          "event_zh": "Mbed-ATN 面向真实蓝牙设备指纹识别，降低内存与计算量。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2210.02897"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "The effect of frequency hopping on BLE fingerprints is studied and a phase-based feature proposed.",
+          "event_zh": "研究跳频对 BLE 指纹的影响，并提出基于相位的特征。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.09940"
+        },
+        {
+          "date": "2026-07-06",
+          "event_en": "An impersonation attack from a different radio is demonstrated.",
+          "event_zh": "演示用不同无线电实施的冒充攻击。",
+          "entry": "2026-08-18_arxiv-rff-impersonation-attack-ble-hwe",
+          "url": "https://arxiv.org/abs/2607.05549"
+        },
+        {
+          "date": "2026-07-27",
+          "event_en": "Device temperature is shown to break fingerprints, with a fix that reports temperature.",
+          "event_zh": "表明设备温度会使指纹失效，并给出上报温度的修正方法。",
+          "entry": "2026-08-18_arxiv-temperature-aware-rff-ble",
+          "url": "https://arxiv.org/abs/2607.25070"
+        },
+        {
+          "date": "2026-10-30",
+          "event_en": "A 31-device dataset covering days, places, temperatures, channels and receivers is released.",
+          "event_zh": "发布覆盖不同日期、地点、温度、信道和接收机的 31 台设备数据集。",
+          "entry": "2026-11-04_arxiv-ble-dl-device-fingerprinting-iq-dataset",
+          "url": "https://arxiv.org/abs/2611.00332"
+        }
+      ],
+      "shipping_en": "No shipping Bluetooth product that authenticates devices by radio fingerprint was found; the work is at dataset and laboratory stage.",
+      "shipping_zh": "未发现用射频指纹认证设备的在售蓝牙产品；相关工作仍处于数据集和实验室阶段。",
+      "shipping_refs": [
+        {
+          "label": "BLE fingerprint dataset, 2026",
+          "entry": "2026-11-04_arxiv-ble-dl-device-fingerprinting-iq-dataset",
+          "url": "https://arxiv.org/abs/2611.00332"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No test with more than 31 enrolled Bluetooth LE devices of one model in the fingerprint-authentication papers read.",
+          "zh": "所读指纹认证论文中，没有登记超过 31 台同型号 BLE 设备的测试。"
+        },
+        {
+          "en": "No result uses a commercial Bluetooth chip as the verifying receiver.",
+          "zh": "没有以商用蓝牙芯片作为验证接收机的结果。"
+        },
+        {
+          "en": "The phase-derivative feature has not been shown to reject the impersonation attack over the air to a stated security level.",
+          "zh": "尚未证明相位导数特征能在空口条件下以明确的安全水平抵御冒充攻击。"
+        }
+      ]
+    },
+    {
+      "id": "advertising-spam",
+      "question_en": "How much harm does forged Bluetooth LE advertising (spam and flooding) do, and can it be detected or blunted?",
+      "question_zh": "伪造 BLE 广播（垃圾广播与泛洪）危害多大？能否检测或削弱？",
+      "summary_en": "A pocket tool can fill most of the advertising traffic near it: 68% of captured packets at a 20 ms interval. A slower spammer is harder to notice, because at 100 ms it adds about as many packets as one Windows laptop, so detection has to look at address churn and payloads instead of volume. The one defence with numbers was tested only in a model. The records come from one research group and one attack tool.",
+      "summary_zh": "一个便携工具即可占据附近大部分广播流量：间隔 20 ms 时占捕获报文的 68%。更慢的攻击更难察觉：间隔 100 ms 时新增报文数与一台 Windows 笔记本相当，因此检测应看地址变化和载荷，而不是流量。唯一有数据的防御仅在模型中测试。这些记录均来自同一研究组和同一种攻击工具。",
+      "metrics": [
+        {
+          "id": "spam_share",
+          "label_en": "Spam share of captured advertising packets",
+          "label_zh": "垃圾广播占捕获广播报文的比例",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "spam_rate",
+          "label_en": "Packets added by the source",
+          "label_zh": "该来源新增的报文速率",
+          "unit": "packets/s",
+          "better": "neutral"
+        },
+        {
+          "id": "max_success",
+          "label_en": "Highest modelled chance that spam succeeds",
+          "label_zh": "模型中垃圾广播成功概率的上限",
+          "unit": "%",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "spam_share",
+          "value": 29.84,
+          "value_text": "29.84%",
+          "conditions_en": "Flipper Zero at 100 ms intervals, one hour, all devices within 1 m in an open office, nRF52840 sniffer",
+          "conditions_zh": "Flipper Zero，间隔 100 ms，持续一小时，开放办公室内设备均在 1 m 内，nRF52840 嗅探器",
+          "evidence": "testbed",
+          "who": "Rauf, Martinez, Mohsen",
+          "date": "2026-06-19",
+          "entry": "2026-09-04_arxiv-ble-spam-flooding-iot-agility-defense",
+          "url": "https://arxiv.org/abs/2606.21016"
+        },
+        {
+          "metric": "spam_share",
+          "value": 68.01,
+          "value_text": "68.01%",
+          "conditions_en": "Same setup at 20 ms intervals",
+          "conditions_zh": "同一环境，间隔 20 ms",
+          "evidence": "testbed",
+          "who": "Rauf, Martinez, Mohsen",
+          "date": "2026-06-19",
+          "entry": "2026-09-04_arxiv-ble-spam-flooding-iot-agility-defense",
+          "url": "https://arxiv.org/abs/2606.21016"
+        },
+        {
+          "metric": "spam_rate",
+          "value": 28,
+          "value_text": "27 to 28 packets/s (upper end shown)",
+          "conditions_en": "Flipper Zero at 100 ms intervals, unshielded room",
+          "conditions_zh": "Flipper Zero，间隔 100 ms，无屏蔽房间",
+          "evidence": "testbed",
+          "who": "Martinez, Rauf, Mohsen",
+          "date": "2026-12-09",
+          "entry": "2026-12-11_arxiv-ble-advertising-layer-spam-dataset-flipper-zero",
+          "url": "https://arxiv.org/abs/2612.15408"
+        },
+        {
+          "metric": "spam_rate",
+          "value": 27,
+          "value_text": "25 to 27 packets/s (upper end shown)",
+          "conditions_en": "A Windows laptop's own beacons in the same captures",
+          "conditions_zh": "同一批捕获中一台 Windows 笔记本自身的信标",
+          "evidence": "testbed",
+          "who": "Benign reference, measured by Martinez, Rauf, Mohsen",
+          "date": "2026-12-09",
+          "entry": "2026-12-11_arxiv-ble-advertising-layer-spam-dataset-flipper-zero",
+          "url": "https://arxiv.org/abs/2612.15408",
+          "baseline": true
+        },
+        {
+          "metric": "max_success",
+          "value": 22,
+          "value_text": "about 22%",
+          "conditions_en": "Model of 10 adaptive attackers against a device that randomizes its duty cycle; no radio test",
+          "conditions_zh": "10 个自适应攻击者对随机化占空比设备的模型；无射频测试",
+          "evidence": "simulated",
+          "who": "Rauf, Martinez, Mohsen",
+          "date": "2026-06-19",
+          "entry": "2026-09-04_arxiv-ble-spam-flooding-iot-agility-defense",
+          "url": "https://arxiv.org/abs/2606.21016"
+        },
+        {
+          "metric": "max_success",
+          "value": 100,
+          "value_text": "approaches certainty (about 1.0)",
+          "conditions_en": "Same model with a fixed duty cycle",
+          "conditions_zh": "同一模型，占空比固定",
+          "evidence": "simulated",
+          "who": "Fixed-duty-cycle reference, same authors",
+          "date": "2026-06-19",
+          "entry": "2026-09-04_arxiv-ble-spam-flooding-iot-agility-defense",
+          "url": "https://arxiv.org/abs/2606.21016",
+          "baseline": true
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Detect by payload and address behaviour",
+          "name_zh": "按载荷与地址行为检测",
+          "idea_en": "Look for repeated forged payload formats, fast address churn and random addresses marked as public.",
+          "idea_zh": "寻找重复的伪造载荷格式、快速变化的地址，以及被标为公共地址的随机地址。",
+          "strength_en": "A payload signature matched the attacker's fixed-address packets without error in three sessions.",
+          "strength_zh": "在三个会话中，载荷特征无误地匹配了攻击者的固定地址报文。",
+          "limit_en": "Built from one tool's payload set; a custom attacker could differ.",
+          "limit_zh": "特征来自单一工具的载荷集；定制攻击者可能不同。",
+          "refs": [
+            {
+              "label": "Spam dataset, 2026",
+              "entry": "2026-12-11_arxiv-ble-advertising-layer-spam-dataset-flipper-zero",
+              "url": "https://arxiv.org/abs/2612.15408"
+            }
+          ]
+        },
+        {
+          "name_en": "Detect by traffic volume",
+          "name_zh": "按流量检测",
+          "idea_en": "Raise an alarm when advertising traffic exceeds a threshold.",
+          "idea_zh": "广播流量超过阈值时告警。",
+          "strength_en": "Simple, and a 20 ms attacker stands out.",
+          "strength_zh": "简单，20 ms 间隔的攻击很明显。",
+          "limit_en": "A 100 ms attacker looks like an ordinary laptop.",
+          "limit_zh": "100 ms 间隔的攻击看起来与普通笔记本无异。",
+          "refs": [
+            {
+              "label": "Spam dataset, 2026",
+              "entry": "2026-12-11_arxiv-ble-advertising-layer-spam-dataset-flipper-zero",
+              "url": "https://arxiv.org/abs/2612.15408"
+            }
+          ]
+        },
+        {
+          "name_en": "Randomize the defender's duty cycle",
+          "name_zh": "随机化防御方占空比",
+          "idea_en": "The device changes when it listens so that an attacker cannot match it.",
+          "idea_zh": "设备改变监听时段，使攻击者无法对准。",
+          "strength_en": "Needs no authentication of advertisements.",
+          "strength_zh": "无需对广播进行认证。",
+          "limit_en": "Model only; the authors say practical use remains a challenge.",
+          "limit_zh": "仅为模型；作者称落地仍有挑战。",
+          "refs": [
+            {
+              "label": "Agility defence, 2026",
+              "entry": "2026-09-04_arxiv-ble-spam-flooding-iot-agility-defense",
+              "url": "https://arxiv.org/abs/2606.21016"
+            }
+          ]
+        },
+        {
+          "name_en": "Limit pop-ups in the operating system",
+          "name_zh": "由操作系统限制弹窗",
+          "idea_en": "The phone or laptop suppresses repeated pairing prompts.",
+          "idea_zh": "手机或笔记本抑制重复的配对提示。",
+          "strength_en": "Protects the user without changing Bluetooth.",
+          "strength_zh": "无需改动蓝牙即可保护用户。",
+          "limit_en": "Hides the prompt, not the channel load; the authors observed Windows filtering least effectively.",
+          "limit_zh": "只隐藏提示，不减少信道负载；作者观察到 Windows 的过滤效果最弱。",
+          "refs": [
+            {
+              "label": "Host behaviour notes, 2026",
+              "entry": "2026-12-11_arxiv-ble-advertising-layer-spam-dataset-flipper-zero",
+              "url": "https://arxiv.org/abs/2612.15408"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-06-19",
+          "event_en": "Spam share and a crossover near a 43 ms interval are measured on a small testbed.",
+          "event_zh": "在小型测试台上测得垃圾广播占比，以及约 43 ms 间隔处的交叉点。",
+          "entry": "2026-09-04_arxiv-ble-spam-flooding-iot-agility-defense",
+          "url": "https://arxiv.org/abs/2606.21016"
+        },
+        {
+          "date": "2026-06-19",
+          "event_en": "A duty-cycle randomization defence is proposed and evaluated in a model.",
+          "event_zh": "提出占空比随机化防御，并在模型中评估。",
+          "entry": "2026-09-04_arxiv-ble-spam-flooding-iot-agility-defense",
+          "url": "https://arxiv.org/abs/2606.21016"
+        },
+        {
+          "date": "2026-12-09",
+          "event_en": "An open dataset of about 5.7 million raw advertising packets with labelled attacks is released.",
+          "event_zh": "发布含标注攻击、约 570 万条原始广播报文的开放数据集。",
+          "entry": "2026-12-11_arxiv-ble-advertising-layer-spam-dataset-flipper-zero",
+          "url": "https://arxiv.org/abs/2612.15408"
+        }
+      ],
+      "shipping_en": "Phone platforms already limit repeated pop-ups, as observed by the dataset authors on Android and Apple devices. No shipping detector for advertising spam was found; the open dataset is the public resource available.",
+      "shipping_zh": "手机平台已会限制重复弹窗，数据集作者在 Android 和 Apple 设备上观察到这一点。未发现已上市的广播垃圾检测产品；现有公开资源为该开放数据集。",
+      "shipping_refs": [
+        {
+          "label": "BLE spam dataset, 2026",
+          "entry": "2026-12-11_arxiv-ble-advertising-layer-spam-dataset-flipper-zero",
+          "url": "https://arxiv.org/abs/2612.15408"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No detector has been trained and scored on the released captures.",
+          "zh": "尚无检测器在已发布的捕获数据上训练并评分。"
+        },
+        {
+          "en": "No measurement of battery drain or lost connections on the victim devices is given.",
+          "zh": "未给出受害设备耗电或连接丢失的测量。"
+        },
+        {
+          "en": "The sniffer used one radio, so counts are lower bounds; no synchronized three-channel capture is reported.",
+          "zh": "嗅探器只有一个射频，计数为下限；未报告三信道同步捕获。"
+        }
+      ]
+    }
+  ]
+}

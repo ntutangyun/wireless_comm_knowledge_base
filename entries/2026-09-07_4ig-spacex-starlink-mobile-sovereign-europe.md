@@ -9,7 +9,7 @@ title_zh: "4iG 与 SpaceX 签署双方称为欧洲首个的 Starlink Mobile 及�
 url: "https://www.4ig.hu/4ig-group-spacex-starlink-mobile-sovereign-solutions-agreement"
 source_quality: full
 topics: [4iG, Starlink-Mobile, Starlink-Mobile-V2, Sovereign-Solutions, direct-to-cell, 5G-NTN, 2GHz-spectrum, Hungary, Western-Balkans, national-security]
-topic_primary: starlink
+topic_primary: sat-direct-device
 topics_secondary: [sat-direct-device]
 novelty_score: 2
 cover: "https://www.4ig.hu/static/assets/img/4iG-digital-innovation.jpg"

@@ -9,7 +9,7 @@ title_zh: "责任频谱：面向海事信息物理事故重建的无线证据取
 url: "https://arxiv.org/abs/2610.25411"
 source_quality: abstract-only
 topics: [GNSS-spoofing, GNSS-jamming, AIS, maritime, IQ-capture, digital-forensics, hash-chain, NMEA]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: []
 novelty_score: 2
 ---

@@ -1,0 +1,1667 @@
+{
+  "schema_version": 1,
+  "topic": "edge-ai-networking",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the topic's 13 primary knowledge-base entries, 5 related entries filed under other topics, and about 20 outside sources found by web search (papers on traffic measurement, 5G edge scheduling, token and media transport and user studies, plus vendor, standards-meeting and support pages). Blind spots: very little is measured over Wi-Fi, so cellular, emulated and simulated results fill the gap; several edge-scheduling results use vision workloads instead of LLMs; Ericsson's own traffic pages could not be opened and are cited through press coverage; the Tutti figure comes from the abstract only; Chinese-language and paywalled sources were not searched systematically; no figure has been independently confirmed.",
+  "coverage_zh": "已读：本主题的 13 篇主条目、归在其他主题下的 5 篇相关条目，以及经网络搜索找到的约 20 个外部来源（流量测量、5G 边缘调度、token 与媒体传输、用户研究方面的论文，以及厂商、标准会议和技术支持页面）。已知盲区：在 Wi-Fi 上的实测很少，因此以蜂窝、仿真链路和仿真结果补充；部分边缘调度结果使用视觉负载而非大模型；爱立信的流量报告原页面无法打开，经媒体报道引用；Tutti 的数据仅来自摘要；未系统检索中文和付费来源；所有数据均未经独立验证。",
+  "threads": [
+    {
+      "id": "session-traffic-shape",
+      "question_en": "What do LLM, multimodal and agent sessions look like as network traffic: which direction, how much, and in what bursts?",
+      "question_zh": "大模型、多模态和智能体会话的网络流量是什么样：以哪个方向为主、数据量多大、突发如何分布？",
+      "summary_en": "Direction depends on the workload. Text chat apps captured at a Wi-Fi access point (AP) were mostly downlink, while live video chat and agent sessions were over 90% uplink by bytes in the captures listed here. On one operator network, generative AI traffic moved from a 75:25 to a 70:30 downlink-to-uplink split between 2025 and 2026, but was still only about 0.31% of mobile data. Timing is bursty at several scales: about 10 ms between bursts of streamed text, and seconds to minutes between the model calls of an agent; two studies reject the Poisson arrival model for agent calls.",
+      "summary_zh": "流量方向取决于负载类型。在 Wi-Fi 接入点（AP）上抓取的文本聊天应用以下行为主，而在此处列出的抓包中，实时视频对话和智能体会话按字节计超过 90% 是上行。在一家运营商的网络上，生成式 AI 流量的下行与上行之比从 2025 年的 75:25 变为 2026 年的 70:30，但仍只占移动数据的约 0.31%。时间上在多个尺度呈现突发：流式文本的突发间隔约 10 ms，智能体的模型调用间隔则为数秒到数分钟；两项研究都否定了用泊松到达模型描述智能体调用。",
+      "metrics": [
+        {
+          "id": "uplink_share_pct",
+          "label_en": "Uplink share of bytes",
+          "label_zh": "上行字节占比",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "median_gap_s",
+          "label_en": "Median gap between bursts or model calls",
+          "label_zh": "突发或模型调用的间隔中位数",
+          "unit": "s",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "uplink_share_pct",
+          "value": 30,
+          "value_text": "70:30 downlink to uplink in 2026 (75:25 in 2025)",
+          "conditions_en": "29 generative AI mobile apps, one week in autumn 2026, one operator in one advanced market; Ericsson study read through press coverage because the original page was blocked",
+          "conditions_zh": "29 款生成式 AI 移动应用，2026 年秋季一周，单一先进市场的一家运营商；爱立信研究，因原页面无法访问，数据取自媒体报道",
+          "evidence": "field",
+          "who": "Ericsson Mobility Report, as reported by Unite.AI",
+          "date": "2026-11-30",
+          "entry": null,
+          "url": "https://unite.ai/ericsson-finds-genai-traffic-small-but-more-uplink-intensive"
+        },
+        {
+          "metric": "uplink_share_pct",
+          "value": 10,
+          "value_text": "about 90:10 downlink to uplink",
+          "conditions_en": "Typical mobile traffic of all kinds, given as the reference in the same report",
+          "conditions_zh": "同一报告给出的参照：一般移动网络的全部流量",
+          "evidence": "field",
+          "baseline": true,
+          "who": "Ericsson Mobility Report, as reported by Unite.AI",
+          "date": "2026-11-30",
+          "entry": null,
+          "url": "https://unite.ai/ericsson-finds-genai-traffic-small-but-more-uplink-intensive"
+        },
+        {
+          "metric": "uplink_share_pct",
+          "value": 35,
+          "value_text": "downlink 65% of volume, so uplink about 35% (derived)",
+          "conditions_en": "Microsoft Copilot Android app, text answers; 10 h of captures at a Wi-Fi AP, October 2024 to June 2025",
+          "conditions_zh": "Microsoft Copilot 安卓应用，文本回答；在 Wi-Fi AP 上抓包 10 小时，2024 年 10 月至 2025 年 6 月",
+          "evidence": "testbed",
+          "who": "From Prompts to Packets (arXiv 2510.11269)",
+          "date": "2025-10",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.11269"
+        },
+        {
+          "metric": "uplink_share_pct",
+          "value": 6,
+          "value_text": "downlink exceeds 94% of volume, so uplink is under 6% (derived)",
+          "conditions_en": "ChatGPT Android app, text and image answers; captures at a Wi-Fi AP, October 2024 to June 2025",
+          "conditions_zh": "ChatGPT 安卓应用，文本与图像回答；在 Wi-Fi AP 上抓包，2024 年 10 月至 2025 年 6 月",
+          "evidence": "testbed",
+          "who": "From Prompts to Packets (arXiv 2510.11269)",
+          "date": "2025-10",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.11269"
+        },
+        {
+          "metric": "uplink_share_pct",
+          "value": 96.5,
+          "value_text": "1,930 kbps up, 71 kbps down (share derived)",
+          "conditions_en": "ChatGPT live video chat; packet capture on an Android phone; the local test phone used Wi-Fi of about 100 Mbps",
+          "conditions_zh": "ChatGPT 实时视频对话；在安卓手机上抓包；本地测试手机使用约 100 Mbps 的 Wi-Fi",
+          "evidence": "testbed",
+          "who": "AI video chat measurement (arXiv 2510.00481, version 2)",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.00481"
+        },
+        {
+          "metric": "uplink_share_pct",
+          "value": 94.7,
+          "value_text": "479 kbps up, 27 kbps down (share derived)",
+          "conditions_en": "Gemini live video chat, about 1 frame per second over QUIC; same measurement setup",
+          "conditions_zh": "Gemini 实时视频对话，约每秒 1 帧，经 QUIC 传输；同一测量环境",
+          "evidence": "testbed",
+          "who": "AI video chat measurement (arXiv 2510.00481, version 2)",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.00481"
+        },
+        {
+          "metric": "uplink_share_pct",
+          "value": 98.9,
+          "value_text": "median 121 KB up and 1.4 KB down per model call, about 89 to 1 (share derived)",
+          "conditions_en": "One agent platform (WorkBuddy) on a PC behind one 5G link; 5,305 model calls in 631 tasks; application payload from telemetry, not packet capture",
+          "conditions_zh": "单一智能体平台（WorkBuddy），PC 经一条 5G 链路接入；631 个任务中的 5,305 次模型调用；数据为遥测得到的应用载荷，非抓包",
+          "evidence": "testbed",
+          "who": "Agent Traffic as a 6G Workload (arXiv 2612.15561)",
+          "date": "2026-09-04",
+          "entry": "2026-12-14_arxiv-agent-traffic-6g-workload-real-cellular-telemetry",
+          "url": "https://arxiv.org/abs/2612.15561"
+        },
+        {
+          "metric": "uplink_share_pct",
+          "value": 96.2,
+          "value_text": "25 bytes up per byte down (share derived)",
+          "conditions_en": "\"Some\" agentic traffic in US homes using Plume software, an upper case and not an average; identification method not given",
+          "conditions_zh": "使用 Plume 软件的美国家庭中“部分”智能体流量，属于较高情形而非平均值；未说明识别方法",
+          "evidence": "vendor-claim",
+          "who": "Plume, The Upload Era",
+          "date": "2026-10-23",
+          "entry": "2026-12-27_plume-upload-era-agentic-ai-home-traffic",
+          "url": "https://www.plume.ai/newsroom/the-upload-era"
+        },
+        {
+          "metric": "median_gap_s",
+          "value": 0.01,
+          "value_text": "median 10 ms between bursts",
+          "conditions_en": "Streamed text answers fetched through provider APIs; burst timing reported as consistent over Ethernet, Wi-Fi and 5G access",
+          "conditions_zh": "经服务商 API 获取的流式文本回答；作者称突发时序在以太网、Wi-Fi 和 5G 接入下一致",
+          "evidence": "testbed",
+          "who": "MINT (arXiv 2609.35742)",
+          "date": "2026-09-28",
+          "entry": "2026-12-30_arxiv-mint-genai-traffic-model-ethernet-wifi-5g",
+          "url": "https://arxiv.org/abs/2609.35742"
+        },
+        {
+          "metric": "median_gap_s",
+          "value": 13.7,
+          "value_text": "median about 13.7 s; 90th percentile 86.5 s; 99th percentile 288 s",
+          "conditions_en": "Gap between model calls, pooled over 631 agent tasks; one platform, one 5G link",
+          "conditions_zh": "631 个智能体任务合并统计的模型调用间隔；单一平台、单条 5G 链路",
+          "evidence": "testbed",
+          "who": "Agent Traffic as a 6G Workload (arXiv 2612.15561)",
+          "date": "2026-09-04",
+          "entry": "2026-12-14_arxiv-agent-traffic-6g-workload-real-cellular-telemetry",
+          "url": "https://arxiv.org/abs/2612.15561"
+        },
+        {
+          "metric": "median_gap_s",
+          "value": 4.49,
+          "value_text": "median 4.49 s; 95th percentile 8.52 s",
+          "conditions_en": "Gap between model calls, discussion stage, agents called one after another; 500 runs; no wireless link stated",
+          "conditions_zh": "讨论阶段的模型调用间隔，智能体依次调用；500 次运行；未说明有无线链路",
+          "evidence": "testbed",
+          "who": "Agent topology traffic study (arXiv 2608.20494)",
+          "date": "2026-08-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.20494"
+        },
+        {
+          "metric": "median_gap_s",
+          "value": 0.236,
+          "value_text": "median 236 ms; 38.2% of gaps are under 50 ms",
+          "conditions_en": "Same framework, full-mesh discussion between agents; 500 runs",
+          "conditions_zh": "同一框架，智能体之间全互联讨论；500 次运行",
+          "evidence": "testbed",
+          "who": "Agent topology traffic study (arXiv 2608.20494)",
+          "date": "2026-08-20",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.20494"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Client-side packet capture with fitted burst models",
+          "name_zh": "客户端抓包并拟合突发模型",
+          "idea_en": "Isolate each session, group packet gaps by time scale, fit distributions and replay them in a simulator.",
+          "idea_zh": "隔离每个会话，按时间尺度对包间隔分组，拟合分布后在仿真器中重放。",
+          "strength_en": "MINT reproduces measured burst gaps within 2-25% normalised Wasserstein distance; a constant-rate generator deviated by up to 491%.",
+          "strength_zh": "MINT 复现实测突发间隔的归一化 Wasserstein 距离为 2-25%；恒定速率生成器的偏差最高达 491%。",
+          "limit_en": "Covers single-shot API calls only; agent sessions and multi-turn use with think time are not modelled.",
+          "limit_zh": "只覆盖单次 API 调用；未建模智能体会话和带思考时间的多轮使用。",
+          "refs": [
+            {
+              "label": "MINT, 2026",
+              "entry": "2026-12-30_arxiv-mint-genai-traffic-model-ethernet-wifi-5g",
+              "url": "https://arxiv.org/abs/2609.35742"
+            },
+            {
+              "label": "From Prompts to Packets, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2510.11269"
+            }
+          ]
+        },
+        {
+          "name_en": "Application telemetry",
+          "name_zh": "应用层遥测",
+          "idea_en": "Read call times, parent-child links and payload sizes from the agent platform instead of from packets.",
+          "idea_zh": "从智能体平台读取调用时刻、父子关系和载荷大小，而不是从数据包推断。",
+          "strength_en": "Shows which call triggered which, and why uplink grows: each call sends the accumulated context again.",
+          "strength_zh": "能看出调用之间的触发关系，也能解释上行为何增长：每次调用都会重发累积的上下文。",
+          "limit_en": "Misses protocol overhead, retransmissions and radio behaviour.",
+          "limit_zh": "看不到协议开销、重传和无线侧行为。",
+          "refs": [
+            {
+              "label": "Agent traffic telemetry, 2026",
+              "entry": "2026-12-14_arxiv-agent-traffic-6g-workload-real-cellular-telemetry",
+              "url": "https://arxiv.org/abs/2612.15561"
+            },
+            {
+              "label": "Agent topology study, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2608.20494"
+            }
+          ]
+        },
+        {
+          "name_en": "Operator and home-gateway statistics",
+          "name_zh": "运营商与家庭网关统计",
+          "idea_en": "Count traffic per AI app over a whole network or a panel of homes.",
+          "idea_zh": "在整张网络或一批家庭中按 AI 应用统计流量。",
+          "strength_en": "Real users at scale, including the share of AI in all traffic.",
+          "strength_zh": "反映大规模真实用户，并给出 AI 在总流量中的占比。",
+          "limit_en": "One operator or one vendor each; app identification is only partly described, and ratios differ widely from controlled captures.",
+          "limit_zh": "各自只来自一家运营商或厂商；应用识别方法说明有限，比例与受控抓包差异很大。",
+          "refs": [
+            {
+              "label": "Ericsson via Unite.AI, 2026",
+              "entry": null,
+              "url": "https://unite.ai/ericsson-finds-genai-traffic-small-but-more-uplink-intensive"
+            },
+            {
+              "label": "Plume, 2026",
+              "entry": "2026-12-27_plume-upload-era-agentic-ai-home-traffic",
+              "url": "https://www.plume.ai/newsroom/the-upload-era"
+            }
+          ]
+        },
+        {
+          "name_en": "Emulated network profiles",
+          "name_zh": "仿真网络条件",
+          "idea_en": "Run the same AI services under ideal, cell-centre, cell-edge and congested settings.",
+          "idea_zh": "让同一批 AI 服务在理想、小区中心、小区边缘和拥塞条件下运行。",
+          "strength_en": "Shows how the link changes the pattern: for a web-search agent the peak-to-mean ratio reached about 8 at the emulated cell edge.",
+          "strength_zh": "能看出链路如何改变流量形态：网页搜索智能体在仿真小区边缘的峰均比约为 8。",
+          "limit_en": "Loss and delay are drawn from fixed distributions, not taken from a real radio.",
+          "limit_zh": "丢包和时延取自固定分布，并非来自真实无线链路。",
+          "refs": [
+            {
+              "label": "NVIDIA AI-native 6G study, 2026",
+              "entry": "2026-08-24_arxiv-ai-native-6g-traffic-ai-grid",
+              "url": "https://arxiv.org/abs/2608.14627"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-10",
+          "event_en": "Captures at a Wi-Fi AP characterise three generative AI chat apps and release the traces.",
+          "event_zh": "在 Wi-Fi AP 上抓包刻画三款生成式 AI 聊天应用，并公开数据集。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.11269"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "A revised study of six AI video chat apps reports uplink rates at least five times the downlink rates.",
+          "event_zh": "一项针对六款 AI 视频对话应用的研究修订版报告：上行速率至少是下行的 5 倍。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.00481"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Agent topology is shown to change the arrival process: parallel dispatch adds sub-50 ms bursts.",
+          "event_zh": "研究表明智能体拓扑会改变到达过程：并行分发带来间隔小于 50 ms 的突发。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.20494"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "MINT releases an ns-3 traffic source fitted to generative AI sessions over Ethernet, Wi-Fi and 5G.",
+          "event_zh": "MINT 发布 ns-3 流量源，拟合以太网、Wi-Fi 和 5G 上的生成式 AI 会话。",
+          "entry": "2026-12-30_arxiv-mint-genai-traffic-model-ethernet-wifi-5g",
+          "url": "https://arxiv.org/abs/2609.35742"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "Telemetry from a deployed agent on a 5G link shows log-normal call gaps and uplink-dominant payloads.",
+          "event_zh": "5G 链路上已部署智能体的遥测显示：调用间隔服从对数正态分布，载荷以上行为主。",
+          "entry": "2026-12-14_arxiv-agent-traffic-6g-workload-real-cellular-telemetry",
+          "url": "https://arxiv.org/abs/2612.15561"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "Ericsson reports generative AI traffic at 70:30 downlink to uplink on one operator network.",
+          "event_zh": "爱立信报告一家运营商网络上生成式 AI 流量的下行与上行之比为 70:30。",
+          "entry": null,
+          "url": "https://unite.ai/ericsson-finds-genai-traffic-small-but-more-uplink-intensive"
+        }
+      ],
+      "shipping_en": "Open data and tools are available: the MINT traces and ns-3 application, the MIRAGE-GenAI-2025 app captures, and the agentraffic measurement framework. No standard traffic model for home AI offload was found in the sources read.",
+      "shipping_zh": "已有公开数据和工具：MINT 的轨迹与 ns-3 应用、MIRAGE-GenAI-2025 应用抓包数据集，以及 agentraffic 测量框架。所读来源中未找到面向家庭 AI 卸载的标准流量模型。",
+      "shipping_refs": [
+        {
+          "label": "MINT, 2026",
+          "entry": "2026-12-30_arxiv-mint-genai-traffic-model-ethernet-wifi-5g",
+          "url": "https://arxiv.org/abs/2609.35742"
+        },
+        {
+          "label": "MIRAGE-GenAI-2025 (From Prompts to Packets)",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.11269"
+        },
+        {
+          "label": "agentraffic (agent topology study)",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.20494"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No trace of a session between a phone or glasses and a model running inside the same home was found; the captures go to cloud services or a single edge server.",
+          "zh": "未找到手机或眼镜与同一家庭内模型之间会话的轨迹；现有抓包都面向云服务或单台边缘服务器。"
+        },
+        {
+          "en": "The agent payload figures come from one platform and one 5G link, with 47% of calls sitting at a serialisation size of about 124 KB.",
+          "zh": "智能体载荷数据只来自一个平台和一条 5G 链路，且 47% 的调用集中在约 124 KB 的序列化大小。"
+        },
+        {
+          "en": "No packet-level model of agent sessions exists in the sources read; MINT shows code generation only qualitatively.",
+          "zh": "所读来源中没有智能体会话的包级模型；MINT 对代码生成只做了定性展示。"
+        },
+        {
+          "en": "App captures and operator statistics disagree on the uplink share of ChatGPT (under 6% against about 35% as reported by Ericsson), and no source explains the gap.",
+          "zh": "ChatGPT 的上行占比在应用抓包（低于 6%）与运营商统计（爱立信报告约 35%）之间不一致，没有来源解释这一差距。"
+        }
+      ]
+    },
+    {
+      "id": "link-share-of-latency",
+      "question_en": "How much of the first-token and token-stream delay comes from the wireless link, and what happens when the link degrades?",
+      "question_zh": "首 token 时延和 token 流时延中有多少来自无线链路？链路变差时会怎样？",
+      "summary_en": "On a clean link the model can take most of the time: on a 5G testbed inference was 74-87% of delay for image questions, though transmission was 81-86% when the answer was an image. The tail is where the link shows. On one campus Wi-Fi network, competing uplink traffic raised the 99th-percentile round trip from about 21 ms to 504 ms, and on a lossy phone hotspot the 95th-percentile token stall for one model grew from 377 ms to 3.5 s. No source read separates radio, queueing and compute delay for LLM sessions over home Wi-Fi.",
+      "summary_zh": "链路良好时，时间可能大多花在模型上：在一个 5G 测试床上，图像提问的时延有 74-87% 来自推理；但当回答是图像时，传输占 81-86%。链路的影响主要体现在尾部。在一个校园 Wi-Fi 网络上，竞争上行流量使往返时延的 99 分位从约 21 ms 升到 504 ms；在有丢包的手机热点上，某一模型的 token 停顿 95 分位从 377 ms 增至 3.5 秒。所读来源都没有针对家庭 Wi-Fi 上的大模型会话，把无线、排队和计算时延分开测量。",
+      "metrics": [
+        {
+          "id": "network_share_pct",
+          "label_en": "Share of delay spent on transmission",
+          "label_zh": "传输占总时延的比例",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "ttft_ms",
+          "label_en": "Time to first token",
+          "label_zh": "首 token 时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "rtt_p99_ms",
+          "label_en": "99th-percentile round-trip time",
+          "label_zh": "往返时延 99 分位",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "stall_p95_ms",
+          "label_en": "95th-percentile token stall",
+          "label_zh": "token 停顿 95 分位",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "network_share_pct",
+          "value": 26,
+          "value_text": "inference is 74-87% of delay, so everything else is 13-26% (derived; upper end listed)",
+          "conditions_en": "Image question, text answer; commercial phones on a 5G testbed with the model in the core network",
+          "conditions_zh": "图像提问、文本回答；商用终端接入 5G 测试床，模型部署在核心网",
+          "evidence": "testbed",
+          "who": "WiLLM (Liu et al.)",
+          "date": "2025-06-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2506.19030"
+        },
+        {
+          "metric": "network_share_pct",
+          "value": 86,
+          "value_text": "downlink transmission is 81-86% of delay (upper end listed)",
+          "conditions_en": "Text request, image answer; same 5G testbed",
+          "conditions_zh": "文本请求、图像回答；同一 5G 测试床",
+          "evidence": "testbed",
+          "who": "WiLLM (Liu et al.)",
+          "date": "2025-06-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2506.19030"
+        },
+        {
+          "metric": "ttft_ms",
+          "value": 154,
+          "value_text": "154 ms mean, standard deviation 23 ms; round trip 20 ms",
+          "conditions_en": "Qwen2.5-VL-7B (AWQ quantised) on a server next to the 5G base station; 5G standalone testbed, 903 requests",
+          "conditions_zh": "Qwen2.5-VL-7B（AWQ 量化），部署在 5G 基站旁的服务器；5G 独立组网测试床，903 个请求",
+          "evidence": "testbed",
+          "who": "SUTD AI-RAN testbed (Yet et al.)",
+          "date": "2026-02-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "metric": "ttft_ms",
+          "value": 314,
+          "value_text": "314 ms mean, standard deviation 36 ms; round trip 84 ms",
+          "conditions_en": "Same model and testbed, served from the cloud",
+          "conditions_zh": "同一模型和测试床，由云端提供服务",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "SUTD AI-RAN testbed (Yet et al.)",
+          "date": "2026-02-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "metric": "ttft_ms",
+          "value": 78.71,
+          "value_text": "78.71 ms; the authors report up to 6 times more under impairment",
+          "conditions_en": "Llama-3.1-8B on an RTX 4090 edge server, Jetson client; Ethernet shaped to imitate a 6G-like link",
+          "conditions_zh": "Llama-3.1-8B 运行于 RTX 4090 边缘服务器，Jetson 为客户端；以太网整形模拟类 6G 链路",
+          "evidence": "emulated",
+          "who": "Edge-device collaboration study (arXiv 2611.27994)",
+          "date": "2026-08-01",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "metric": "ttft_ms",
+          "value": 315.22,
+          "value_text": "315.22 ms, of which 152.93 ms is uplink",
+          "conditions_en": "Same setup with the model split between device and server; about 1.6 MB sent uplink per prompt",
+          "conditions_zh": "同一环境，模型在终端与服务器之间切分；每次提示约上行 1.6 MB",
+          "evidence": "emulated",
+          "who": "Edge-device collaboration study (arXiv 2611.27994)",
+          "date": "2026-08-01",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "metric": "rtt_p99_ms",
+          "value": 20.61,
+          "value_text": "20.61 ms (median 7.05 ms)",
+          "conditions_en": "Laptop on a campus Wi-Fi network, UDP probes every 80 ms, no added load",
+          "conditions_zh": "笔记本接入校园 Wi-Fi，每 80 ms 发送 UDP 探测包，无附加负载",
+          "evidence": "testbed",
+          "who": "BabelFish (Li Chen)",
+          "date": "2026-12-18",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        },
+        {
+          "metric": "rtt_p99_ms",
+          "value": 503.53,
+          "value_text": "503.53 ms (median 386.05 ms)",
+          "conditions_en": "Same campus Wi-Fi with a competing bulk upload",
+          "conditions_zh": "同一校园 Wi-Fi，加入竞争的大流量上传",
+          "evidence": "testbed",
+          "who": "BabelFish (Li Chen)",
+          "date": "2026-12-18",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        },
+        {
+          "metric": "stall_p95_ms",
+          "value": 377,
+          "value_text": "377 ms",
+          "conditions_en": "GPT-3.5-turbo streamed to a laptop on fast office Wi-Fi",
+          "conditions_zh": "GPT-3.5-turbo 流式输出到接入高速办公 Wi-Fi 的笔记本",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Reference case measured by the Eloquent authors",
+          "date": "2024-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.12961"
+        },
+        {
+          "metric": "stall_p95_ms",
+          "value": 3483,
+          "value_text": "3,483 ms",
+          "conditions_en": "Same service and prompt; laptop on an iPhone hotspot over LTE, carried within 30 m of the phone; average loss 10.5%",
+          "conditions_zh": "同一服务和提示词；笔记本接入 LTE 手机 iPhone 热点，在 30 m 内走动；平均丢包 10.5%",
+          "evidence": "testbed",
+          "who": "Eloquent measurement (Li et al.)",
+          "date": "2024-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.12961"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Break delay into stages",
+          "name_zh": "把时延拆成各阶段",
+          "idea_en": "Synchronise the clocks of device, radio and server, and time uplink, inference and downlink separately.",
+          "idea_zh": "同步终端、无线和服务器的时钟，分别计量上行、推理和下行时间。",
+          "strength_en": "Shows which part to fix; WiLLM found the bottleneck moves when the radio slice grows.",
+          "strength_zh": "能指出该优化哪一段；WiLLM 发现无线切片资源变化时瓶颈会转移。",
+          "limit_en": "Needs access to all three; published examples are cellular or shaped Ethernet.",
+          "limit_zh": "需要同时掌握三侧；已发表的例子都是蜂窝或整形以太网。",
+          "refs": [
+            {
+              "label": "WiLLM, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2506.19030"
+            },
+            {
+              "label": "Edge-device collaboration study, 2026",
+              "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+              "url": "https://arxiv.org/abs/2611.27994"
+            }
+          ]
+        },
+        {
+          "name_en": "Move the model closer",
+          "name_zh": "把模型放近一些",
+          "idea_en": "Serve from the radio edge instead of the cloud to remove wide-area round trips.",
+          "idea_zh": "从无线边缘而不是云端提供服务，省去广域往返。",
+          "strength_en": "On the SUTD testbed the quantised 7B model met a 0.5 s limit in 99.0% of requests at the edge and 32.9% from the cloud.",
+          "strength_zh": "在 SUTD 测试床上，量化 7B 模型在边缘有 99.0% 的请求满足 0.5 秒时限，云端为 32.9%。",
+          "limit_en": "Does not remove local queueing; the edge server served a fixed replay load.",
+          "limit_zh": "无法消除本地排队；边缘服务器只承受固定的重放负载。",
+          "refs": [
+            {
+              "label": "SUTD AI-RAN testbed, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.23722"
+            }
+          ]
+        },
+        {
+          "name_en": "Use first-token time as a queue signal",
+          "name_zh": "用首 token 时延作为排队信号",
+          "idea_en": "Watch time to first token at the client to detect prefill or queueing stalls.",
+          "idea_zh": "在客户端观察首 token 时延，以发现预填充或排队造成的停顿。",
+          "strength_en": "Needs no change in the network.",
+          "strength_zh": "无需改动网络。",
+          "limit_en": "Mixes radio and compute queueing, so it does not say which one is congested.",
+          "limit_zh": "无线排队与计算排队混在一起，无法区分是哪一侧拥塞。",
+          "refs": [
+            {
+              "label": "SUTD AI-RAN testbed, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.23722"
+            },
+            {
+              "label": "NVIDIA AI-native 6G study, 2026",
+              "entry": "2026-08-24_arxiv-ai-native-6g-traffic-ai-grid",
+              "url": "https://arxiv.org/abs/2608.14627"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-01",
+          "event_en": "Eloquent measures token stalls of a chat service on a lossy hotspot and traces them to retransmission blocking.",
+          "event_zh": "Eloquent 在有丢包的热点上测量聊天服务的 token 停顿，并归因于重传阻塞。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.12961"
+        },
+        {
+          "date": "2025-06",
+          "event_en": "WiLLM publishes stage-by-stage delay data for LLM services on a 5G testbed.",
+          "event_zh": "WiLLM 公布 5G 测试床上大模型服务的分阶段时延数据。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2506.19030"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "An AI-RAN testbed compares first-token time on device, at the radio edge and in the cloud.",
+          "event_zh": "一个 AI-RAN 测试床对比终端、无线边缘和云端的首 token 时延。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Four device-edge collaboration modes are timed by stage under emulated impairment.",
+          "event_zh": "四种端边协同模式在仿真损伤下按阶段计时。",
+          "entry": "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "url": "https://arxiv.org/abs/2611.27994"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "BabelFish publishes campus Wi-Fi probe traces with and without competing uplink traffic.",
+          "event_zh": "BabelFish 公布校园 Wi-Fi 在有无竞争上行流量时的探测轨迹。",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        }
+      ],
+      "shipping_en": "The WiLLM framework and dataset and the BabelFish traces are described by their authors as open. No product was found that shows a user or administrator how much of an AI answer delay came from the Wi-Fi link.",
+      "shipping_zh": "作者称 WiLLM 框架与数据集、BabelFish 轨迹均已开放。未找到能向用户或管理员显示 AI 回答时延中有多少来自 Wi-Fi 链路的产品。",
+      "shipping_refs": [
+        {
+          "label": "WiLLM, 2025",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2506.19030"
+        },
+        {
+          "label": "BabelFish, 2026",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No stage-by-stage delay measurement of an LLM session over home Wi-Fi with several active clients.",
+          "zh": "没有在多个活跃客户端的家庭 Wi-Fi 上对大模型会话做分阶段时延测量。"
+        },
+        {
+          "en": "The loaded campus Wi-Fi result uses UDP probes from one laptop, not a real token stream.",
+          "zh": "有负载的校园 Wi-Fi 结果来自一台笔记本的 UDP 探测，而不是真实 token 流。"
+        },
+        {
+          "en": "The hotspot stall figures cover two cloud models and one prompt, and have not been repeated with current models.",
+          "zh": "热点停顿数据只涉及两个云端模型和一个提示词，未用当前模型复测。"
+        },
+        {
+          "en": "None of the sources measures the effect of roaming, power save or multi-link operation on token stalls.",
+          "zh": "所有来源都没有测量漫游、省电或多链路操作对 token 停顿的影响。"
+        }
+      ]
+    },
+    {
+      "id": "compute-aware-radio-scheduling",
+      "question_en": "Does scheduling the radio together with the compute deadline or queue get more requests finished on time?",
+      "question_zh": "让无线调度与计算时限或计算队列协同，能否让更多请求按时完成？",
+      "summary_en": "The studies read report gains, but almost all the evidence is cellular or simulated and much of it uses vision models, not LLMs. SMEC, on a private 5G testbed, reports 90-96% of requests on time with separate deadline-aware schedulers in the radio and the server. The one real Wi-Fi testbed found, WiFetch with three devices, reports 4.5% more timely-answer utility and 24.7% less image payload than the strongest scheduler it compared. A Wi-Fi simulation shows the opposite risk: a GPU-driven scheduler that assumes fixed network delay makes uploads collide.",
+      "summary_zh": "所读研究都报告了增益，但证据几乎都来自蜂窝或仿真，且不少使用视觉模型而非大模型。SMEC 在专用 5G 测试床上，用无线侧和服务器侧各自独立的截止时间感知调度，报告 90-96% 的请求按时完成。找到的唯一真实 Wi-Fi 测试床是三台设备的 WiFetch，报告比所对比的最强调度器按时回答效用高 4.5%，图像载荷少 24.7%。一项 Wi-Fi 仿真展示了反面风险：只按 GPU 调度、假设网络时延固定时，上传会相互碰撞。",
+      "metrics": [
+        {
+          "id": "on_time_pct",
+          "label_en": "Requests or control steps served on time",
+          "label_zh": "按时完成的请求或控制步比例",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "latency_cut_pct",
+          "label_en": "Latency reduction against the stated reference",
+          "label_zh": "相对所述参照的时延降幅",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "scheduler_gain_pct",
+          "label_en": "Gain over the strongest scheduler compared",
+          "label_zh": "相对所对比最强调度器的增益",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "on_time_pct",
+          "value": 91,
+          "value_text": "91% (100 ms limit)",
+          "conditions_en": "SMEC; 4K video upload and transcoding, 12 clients sharing a private 5G cell (80 MHz) and one edge server; not an LLM workload",
+          "conditions_zh": "SMEC；4K 视频上传与转码，12 个客户端共享一个专用 5G 小区（80 MHz）和一台边缘服务器；非大模型负载",
+          "evidence": "testbed",
+          "who": "SMEC (Zhang, Kim)",
+          "date": "2026-01-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.19162"
+        },
+        {
+          "metric": "on_time_pct",
+          "value": 6,
+          "value_text": "under 6%",
+          "conditions_en": "Same workload under the default, Tutti and ARMA schedulers",
+          "conditions_zh": "同一负载，使用默认、Tutti 和 ARMA 调度器",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Baselines re-run by the SMEC authors",
+          "date": "2026-01-27",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.19162"
+        },
+        {
+          "metric": "on_time_pct",
+          "value": 90,
+          "value_text": "90% (plus or minus 17) of control steps within 133 ms; 0% for earliest-deadline-first, 53% for the closest variant compared; 57% with twelve robots",
+          "conditions_en": "Eight robots (GR00T model) sending 300 KB observations to one GPU over one simulated 802.11ax AP, 80 MHz; vision-language-action model timings from published profiles",
+          "conditions_zh": "8 台机器人（GR00T 模型）经一个仿真 802.11ax AP（80 MHz）向一块 GPU 上传 300 KB 观测；视觉-语言-动作模型的耗时取自已发表数据",
+          "evidence": "simulated",
+          "who": "Channel-aware robot upload scheduler (Aun et al.)",
+          "date": "2026-12-02",
+          "entry": "2026-12-04_arxiv-channel-aware-upload-scheduling-robot-fleets-shared-wifi-edge-gpu",
+          "url": "https://arxiv.org/abs/2612.03963"
+        },
+        {
+          "metric": "on_time_pct",
+          "value": 69.9,
+          "value_text": "69.9% meet both first-token and per-token limits; 47.6% for decode-first",
+          "conditions_en": "PAEO at the highest load; two edge sites, fixed access delay, normalised time units, no radio variation",
+          "conditions_zh": "PAEO，最高负载；两个边缘站点，固定接入时延，归一化时间单位，无信道变化",
+          "evidence": "simulated",
+          "who": "PAEO (Chen et al.)",
+          "date": "2026-12-03",
+          "entry": "2026-12-08_arxiv-paeo-phase-aware-orchestration-generative-ai-serving-wireless-edge-ttft-tpot",
+          "url": "https://arxiv.org/abs/2612.06571"
+        },
+        {
+          "metric": "on_time_pct",
+          "value": 78,
+          "value_text": "about 78% meet the accuracy target; about 65% for the strongest baseline",
+          "conditions_en": "24 concurrent image questions to LLaVA-v1.5-7B sharing 60 MHz of uplink; idealised rate formula",
+          "conditions_zh": "24 个并发图像提问发往 LLaVA-v1.5-7B，共享 60 MHz 上行；理想化速率公式",
+          "evidence": "simulated",
+          "who": "Demand-aware visual tokens (Yan, Deng, Schober)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-demand-aware-visual-token-transmission-multi-user-wireless-edge-vlm-uplink",
+          "url": "https://arxiv.org/abs/2612.12334"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 61.69,
+          "value_text": "61.69% lower average response latency",
+          "conditions_en": "Tutti; video analytics on a software-defined 5G platform, against an uncoordinated 5G edge system; devices and load not given in the abstract",
+          "conditions_zh": "Tutti；软件定义 5G 平台上的视频分析，参照为无协同的 5G 边缘系统；摘要未给出设备与负载",
+          "evidence": "testbed",
+          "who": "Tutti (Xu et al.)",
+          "date": "2022-10-14",
+          "entry": null,
+          "url": "https://hit.globalimpact.cn/en/publications/tutti-coupling-5g-ran-and-mobile-edge-computing-for-latency-criti/"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 52,
+          "value_text": "250 ms to 120 ms average",
+          "conditions_en": "LLM-Slice; LLaMA on an edge server, one client PC, 5G software radio; preliminary result, as the authors call it",
+          "conditions_zh": "LLM-Slice；LLaMA 运行于边缘服务器，一台客户端 PC，5G 软件无线电；作者称为初步结果",
+          "evidence": "testbed",
+          "who": "LLM-Slice (Liu, Tong, Zhang)",
+          "date": "2024-10-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2410.18499"
+        },
+        {
+          "metric": "latency_cut_pct",
+          "value": 30,
+          "value_text": "at least 30% lower average air-interface round trip",
+          "conditions_en": "AI glasses image recognition with a user-level slice on China Mobile's live 5G network in Dezhou; absolute values and sample size not given",
+          "conditions_zh": "AI 眼镜识物业务，在中国移动德州 5G 现网上使用用户级切片；未给出绝对值和样本量",
+          "evidence": "vendor-claim",
+          "who": "Ericsson, China Mobile and OPPO, via TelecomTV",
+          "date": "2026-05-14",
+          "entry": null,
+          "url": "https://www.telecomtv.com/content/5g/ericsson-china-mobile-and-oppo-complete-5g-sa-network-slicing-test-55465/"
+        },
+        {
+          "metric": "scheduler_gain_pct",
+          "value": 4.5,
+          "value_text": "4.5% higher weighted utility of timely correct answers; payload down from 63.34 to 47.67 MB per run",
+          "conditions_en": "WiFetch; three Jetson devices on one 20 MHz Wi-Fi AP, low rates imposed on purpose; vision-language model on a wired GPU host",
+          "conditions_zh": "WiFetch；三台 Jetson 接入一个 20 MHz Wi-Fi AP，有意设为低速率；视觉语言模型运行于有线连接的 GPU 主机",
+          "evidence": "testbed",
+          "who": "WiFetch (Liu et al.)",
+          "date": "2026-12-24",
+          "entry": "2026-12-25_arxiv-wifetch-progressive-wireless-data-access-edge-inference",
+          "url": "https://arxiv.org/abs/2612.40395"
+        },
+        {
+          "metric": "scheduler_gain_pct",
+          "value": 4.27,
+          "value_text": "4.27% more timely completions",
+          "conditions_en": "SGPE-SR; two-stage image upload to one GPU server; radio rates simulated, GPU times measured offline; gain is over the strongest rate-based baseline",
+          "conditions_zh": "SGPE-SR；向一台 GPU 服务器分两阶段上传图像；无线速率为仿真，GPU 耗时为离线实测；增益相对最强的基于速率的基线",
+          "evidence": "simulated",
+          "who": "SGPE-SR (arXiv 2608.08338)",
+          "date": "2026-08-08",
+          "entry": "2026-11-19_arxiv-sgpe-sr-radio-gpu-scheduling-progressive-edge-inference",
+          "url": "https://arxiv.org/abs/2608.08338"
+        },
+        {
+          "metric": "scheduler_gain_pct",
+          "value": 5.4,
+          "value_text": "5.4-10.2% higher ratio of requests finished within the limit across the compared methods (lower end listed)",
+          "conditions_en": "TP-MPPO; 6 edge nodes, 20 users, LLM prompts of 128-512 tokens, limits of 3-9 s",
+          "conditions_zh": "TP-MPPO；6 个边缘节点、20 个用户，128-512 token 提示词，时限 3-9 秒",
+          "evidence": "simulated",
+          "who": "Goodput-aware LLM offloading (arXiv 2608.25543)",
+          "date": "2026-08-26",
+          "entry": "2026-08-29_arxiv-goodput-slo-llm-edge-offloading",
+          "url": "https://arxiv.org/abs/2608.25543"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Radio and server coordinate explicitly",
+          "name_zh": "无线与服务器显式协同",
+          "idea_en": "The edge application tells the base station what it needs by when, and the radio allocates accordingly.",
+          "idea_zh": "边缘应用告诉基站需要多少资源、何时需要，无线侧据此分配。",
+          "strength_en": "Tutti reports a 61.69% lower average latency than an uncoordinated system.",
+          "strength_zh": "Tutti 报告平均时延比无协同系统低 61.69%。",
+          "limit_en": "The SMEC authors argue that feedback delay and separate ownership of radio and server make it hard to deploy.",
+          "limit_zh": "SMEC 作者认为反馈时延以及无线与服务器分属不同主体，使其难以部署。",
+          "refs": [
+            {
+              "label": "Tutti, 2022",
+              "entry": null,
+              "url": "https://hit.globalimpact.cn/en/publications/tutti-coupling-5g-ran-and-mobile-edge-computing-for-latency-criti/"
+            }
+          ]
+        },
+        {
+          "name_en": "Separate deadline-aware schedulers",
+          "name_zh": "各自独立的截止时间感知调度",
+          "idea_en": "The radio infers new requests from buffer reports, the server estimates time already spent, and each acts alone.",
+          "idea_zh": "无线侧从缓存状态报告推断新请求，服务器估计已耗时间，两侧各自决策。",
+          "strength_en": "No message exchange between radio and server; code is open.",
+          "strength_zh": "无线与服务器之间无需交互；代码已开源。",
+          "limit_en": "Relies on 5G buffer reports; no Wi-Fi version was found.",
+          "limit_zh": "依赖 5G 缓存状态报告；未找到 Wi-Fi 版本。",
+          "refs": [
+            {
+              "label": "SMEC, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2601.19162"
+            }
+          ]
+        },
+        {
+          "name_en": "Receiver decides what to fetch",
+          "name_zh": "由接收端决定取什么",
+          "idea_en": "The server holding the model grants each upload by its expected value to a timely answer, and may stop early.",
+          "idea_zh": "运行模型的服务器按每次上传对按时回答的预期价值授权，也可提前停止。",
+          "strength_en": "Runs on existing network stacks and was tested over real Wi-Fi.",
+          "strength_zh": "可在现有协议栈上运行，并在真实 Wi-Fi 上测试过。",
+          "limit_en": "Three devices at deliberately low rates; needs a learned value for each input.",
+          "limit_zh": "只有三台设备且有意限速；需要学习每个输入的价值。",
+          "refs": [
+            {
+              "label": "WiFetch, 2026",
+              "entry": "2026-12-25_arxiv-wifetch-progressive-wireless-data-access-edge-inference",
+              "url": "https://arxiv.org/abs/2612.40395"
+            },
+            {
+              "label": "Demand-aware visual tokens, 2026",
+              "entry": "2026-12-10_arxiv-demand-aware-visual-token-transmission-multi-user-wireless-edge-vlm-uplink",
+              "url": "https://arxiv.org/abs/2612.12334"
+            }
+          ]
+        },
+        {
+          "name_en": "Stagger uploads around GPU batches",
+          "name_zh": "围绕 GPU 批处理错开上传",
+          "idea_en": "Space the uploads so that clients whose results come from the same GPU batch do not contend at once.",
+          "idea_zh": "错开上传时刻，避免同一批 GPU 结果的客户端同时竞争信道。",
+          "strength_en": "In simulation, upload overlap fell to 0-13%, from 57-98% with a scheduler assuming fixed delay.",
+          "strength_zh": "仿真中上传重叠降至 0-13%，而假设固定时延的调度器为 57-98%。",
+          "limit_en": "Stationary clients with good links and no neighbouring networks; the authors list regimes where simpler schedulers win.",
+          "limit_zh": "客户端静止、链路良好、无邻近网络；作者列出了简单调度器更优的情形。",
+          "refs": [
+            {
+              "label": "Robot upload scheduler, 2026",
+              "entry": "2026-12-04_arxiv-channel-aware-upload-scheduling-robot-fleets-shared-wifi-edge-gpu",
+              "url": "https://arxiv.org/abs/2612.03963"
+            }
+          ]
+        },
+        {
+          "name_en": "Count only requests that meet the limit",
+          "name_zh": "只计按时完成的请求",
+          "idea_en": "Optimise goodput or joint success (first-token and per-token limits) and refuse work that cannot finish.",
+          "idea_zh": "以有效吞吐或联合成功率（首 token 与逐 token 时限）为目标，拒绝无法完成的任务。",
+          "strength_en": "Avoids spending airtime and GPU memory on answers that arrive too late.",
+          "strength_zh": "避免把空口时间和显存花在来不及的回答上。",
+          "limit_en": "Simulated so far; PAEO fell behind a simple decode-first policy when backhaul was slow.",
+          "limit_zh": "目前只有仿真；回传较慢时 PAEO 落后于简单的解码优先策略。",
+          "refs": [
+            {
+              "label": "Goodput offloading, 2026",
+              "entry": "2026-08-29_arxiv-goodput-slo-llm-edge-offloading",
+              "url": "https://arxiv.org/abs/2608.25543"
+            },
+            {
+              "label": "PAEO, 2026",
+              "entry": "2026-12-08_arxiv-paeo-phase-aware-orchestration-generative-ai-serving-wireless-edge-ttft-tpot",
+              "url": "https://arxiv.org/abs/2612.06571"
+            }
+          ]
+        },
+        {
+          "name_en": "Reserve a network slice",
+          "name_zh": "预留网络切片",
+          "idea_en": "Give AI sessions their own radio share or priority.",
+          "idea_zh": "为 AI 会话分配专用无线资源或优先级。",
+          "strength_en": "Uses mechanisms already in 5G networks; tried on a live network.",
+          "strength_zh": "使用 5G 已有机制；已在现网试验。",
+          "limit_en": "Does not see the compute queue: WiLLM found that more slice resource only moved the bottleneck.",
+          "limit_zh": "看不到计算队列：WiLLM 发现增加切片资源只是转移了瓶颈。",
+          "refs": [
+            {
+              "label": "LLM-Slice, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2410.18499"
+            },
+            {
+              "label": "AI glasses slice test, 2026",
+              "entry": null,
+              "url": "https://www.telecomtv.com/content/5g/ericsson-china-mobile-and-oppo-complete-5g-sa-network-slicing-test-55465/"
+            },
+            {
+              "label": "WiLLM, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2506.19030"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-10",
+          "event_en": "Tutti couples a 5G radio scheduler with edge video analytics deadlines.",
+          "event_zh": "Tutti 把 5G 无线调度与边缘视频分析的截止时间耦合。",
+          "entry": null,
+          "url": "https://hit.globalimpact.cn/en/publications/tutti-coupling-5g-ran-and-mobile-edge-computing-for-latency-criti/"
+        },
+        {
+          "date": "2024-10",
+          "event_en": "LLM-Slice shows a preliminary 5G slice dedicated to LLM traffic.",
+          "event_zh": "LLM-Slice 展示了专用于大模型流量的 5G 切片初步结果。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2410.18499"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "SMEC drops the coordination channel: radio and server each track deadlines on their own.",
+          "event_zh": "SMEC 取消协同信道：无线与服务器各自跟踪截止时间。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.19162"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "A user-level slice for AI glasses is tested on a live 5G network.",
+          "event_zh": "面向 AI 眼镜的用户级切片在 5G 现网测试。",
+          "entry": null,
+          "url": "https://www.telecomtv.com/content/5g/ericsson-china-mobile-and-oppo-complete-5g-sa-network-slicing-test-55465/"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "LLM offloading is formulated around requests finished within the limit (simulation).",
+          "event_zh": "以时限内完成的请求数为目标建模大模型卸载（仿真）。",
+          "entry": "2026-08-29_arxiv-goodput-slo-llm-edge-offloading",
+          "url": "https://arxiv.org/abs/2608.25543"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A Wi-Fi simulation shows GPU batching synchronises robot uploads and proposes staggering.",
+          "event_zh": "Wi-Fi 仿真表明 GPU 批处理会使机器人上传同步，并提出错峰。",
+          "entry": "2026-12-04_arxiv-channel-aware-upload-scheduling-robot-fleets-shared-wifi-edge-gpu",
+          "url": "https://arxiv.org/abs/2612.03963"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "WiFetch tests value-based upload grants with three devices on real Wi-Fi.",
+          "event_zh": "WiFetch 用三台设备在真实 Wi-Fi 上测试按价值授权上传。",
+          "entry": "2026-12-25_arxiv-wifetch-progressive-wireless-data-access-edge-inference",
+          "url": "https://arxiv.org/abs/2612.40395"
+        }
+      ],
+      "shipping_en": "SMEC is open source for a 5G software stack. The slice test for AI glasses is not a launched service: its sponsors say commercial deployment still needs terminal support. Home routers offer traffic classes for gaming, video calls and streaming (for example ASUS Adaptive QoE); the ASUS page read lists no class for AI sessions, and no router that reads a compute queue was found.",
+      "shipping_zh": "SMEC 面向 5G 软件协议栈开源。AI 眼镜切片测试并非已上线的业务：参与方称商用仍需终端支持。家用路由器提供游戏、视频通话和流媒体等流量类别（例如 ASUS Adaptive QoE）；所读 ASUS 页面未列出 AI 会话类别，也未找到能读取计算队列的路由器。",
+      "shipping_refs": [
+        {
+          "label": "SMEC, 2026",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.19162"
+        },
+        {
+          "label": "AI glasses slice test, TelecomTV, 2026",
+          "entry": null,
+          "url": "https://www.telecomtv.com/content/5g/ericsson-china-mobile-and-oppo-complete-5g-sa-network-slicing-test-55465/"
+        },
+        {
+          "label": "ASUS Adaptive QoE support page",
+          "entry": null,
+          "url": "https://www.asus.com/us/support/faq/1055838/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of LLM token streams from several clients under a compute-aware scheduler on a real Wi-Fi AP.",
+          "zh": "没有在真实 Wi-Fi AP 上，用算力感知调度器服务多个客户端大模型 token 流的实测。"
+        },
+        {
+          "en": "The Wi-Fi testbed result covers uploads from three devices at 6-12 Mbit/s or the lowest VHT rates; behaviour at normal rates is not shown.",
+          "zh": "Wi-Fi 测试床结果只涉及三台设备、6-12 Mbit/s 或最低 VHT 速率的上传；未展示正常速率下的表现。"
+        },
+        {
+          "en": "None of the studies covers more than one AP or interference from neighbouring networks.",
+          "zh": "没有研究涉及多个 AP 或邻近网络的干扰。"
+        },
+        {
+          "en": "The studies do not report what the scheduling costs ordinary traffic such as video streaming on the same Wi-Fi network.",
+          "zh": "这些研究没有报告调度对同一 Wi-Fi 上视频流等普通业务的影响。"
+        }
+      ]
+    },
+    {
+      "id": "realtime-stream-transport",
+      "question_en": "How can voice, video, tokens and bulk context share one link without stalling the live part?",
+      "question_zh": "语音、视频、token 与大块上下文共用一条链路时，如何避免实时部分卡顿？",
+      "summary_en": "The common idea is to treat parts of a session differently: drop or repeat small urgent data, delay bulk data, and cut video that the model does not need. On a replayed Wi-Fi 6 trace, HAFS kept 95th-percentile video frame delay at 107 ms while sending model context at 192.5 Mbps; without coordination it was 318 ms. Separate streams alone are not enough: BabelFish met its audio deadline on a clean link but reached tens of seconds of delay when bandwidth collapsed. All the results listed use emulated links, replayed traces or simulation.",
+      "summary_zh": "共同思路是区别对待会话中的不同部分：小而紧急的数据可丢弃或重复发送，大块数据延后，模型用不到的视频则削减。在回放的 Wi-Fi 6 轨迹上，HAFS 以 192.5 Mbps 发送模型上下文的同时，把视频帧时延的 95 分位保持在 107 ms；无协调时为 318 ms。仅靠分流并不够：BabelFish 在良好链路上满足音频时限，但带宽骤降时时延达到数十秒。所列结果均来自仿真链路、轨迹回放或仿真。",
+      "metrics": [
+        {
+          "id": "tail_frame_delay_ms",
+          "label_en": "Tail delay of live audio or video frames",
+          "label_zh": "实时音视频帧的尾部时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "impairment_cut_pct",
+          "label_en": "Reduction of the stated stall or delay measure",
+          "label_zh": "所述停顿或时延指标的降幅",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "tail_frame_delay_ms",
+          "value": 107,
+          "value_text": "47 ms median, 107 ms 95th percentile; 0.1% of frames over 150 ms",
+          "conditions_en": "HAFS; live video plus key-value (KV) cache transfer at 192.5 Mbps; replayed Wi-Fi 6 trace, about 258 Mbps",
+          "conditions_zh": "HAFS；实时视频加键值缓存（KV cache）传输 192.5 Mbps；回放 Wi-Fi 6 轨迹，约 258 Mbps",
+          "evidence": "emulated",
+          "who": "HAFS (arXiv 2607.22854)",
+          "date": "2026-07-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.22854"
+        },
+        {
+          "metric": "tail_frame_delay_ms",
+          "value": 318,
+          "value_text": "46 ms median, 318 ms 95th percentile; 25.7% of frames over 150 ms",
+          "conditions_en": "Same trace and load, video and context flows not coordinated (default WebRTC)",
+          "conditions_zh": "同一轨迹和负载，视频流与上下文流不协调（默认 WebRTC）",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "Uncoordinated baseline, measured by the HAFS authors",
+          "date": "2026-07-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.22854"
+        },
+        {
+          "metric": "tail_frame_delay_ms",
+          "value": 89,
+          "value_text": "46 ms median, 89 ms 95th percentile",
+          "conditions_en": "Same trace, raw context sent instead of KV cache (0.9 Mbps), inference on the receiving device",
+          "conditions_zh": "同一轨迹，发送原始上下文而非 KV cache（0.9 Mbps），在接收设备上推理",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "Raw-context reference, measured by the HAFS authors",
+          "date": "2026-07-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.22854"
+        },
+        {
+          "metric": "tail_frame_delay_ms",
+          "value": 122,
+          "value_text": "122.0 ms at the 99.9th percentile",
+          "conditions_en": "BabelFish audio frames with video on the same path; emulated clean 10 Mbps link; 160 ms budget",
+          "conditions_zh": "BabelFish 音频帧，与视频同路径；仿真的良好 10 Mbps 链路；预算 160 ms",
+          "evidence": "emulated",
+          "who": "BabelFish (Li Chen)",
+          "date": "2026-12-18",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        },
+        {
+          "metric": "tail_frame_delay_ms",
+          "value": 46.1,
+          "value_text": "46.1 ms at the 99.9th percentile (WebRTC: 112.3 ms)",
+          "conditions_en": "WebSockets on the same clean 10 Mbps link",
+          "conditions_zh": "同一良好 10 Mbps 链路上的 WebSocket",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "WebSockets baseline, measured by the BabelFish author",
+          "date": "2026-12-18",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        },
+        {
+          "metric": "tail_frame_delay_ms",
+          "value": 75139.4,
+          "value_text": "75,139.4 ms mean of five 99.9th-percentile values (WebSockets 1,595.9 ms; WebRTC 51,400.5 ms)",
+          "conditions_en": "BabelFish when bandwidth drops from 10 Mbps to 20 kbps and recovers to 5 Mbps; a reported failure case",
+          "conditions_zh": "BabelFish，带宽从 10 Mbps 骤降至 20 kbps 再恢复到 5 Mbps；作者报告的失败情形",
+          "evidence": "emulated",
+          "who": "BabelFish (Li Chen)",
+          "date": "2026-12-18",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        },
+        {
+          "metric": "impairment_cut_pct",
+          "value": 71,
+          "value_text": "71.0% lower stall ratio than TCP-style retransmission",
+          "conditions_en": "Eloquent; token stream over a simulated two-state lossy link, 400 ms round trip",
+          "conditions_zh": "Eloquent；token 流经仿真的两状态丢包链路，往返 400 ms",
+          "evidence": "simulated",
+          "who": "Eloquent (Li et al.)",
+          "date": "2024-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.12961"
+        },
+        {
+          "metric": "impairment_cut_pct",
+          "value": 27.4,
+          "value_text": "27.4% lower stall ratio than TCP-style retransmission",
+          "conditions_en": "Eloquent; loss pattern taken from a real phone-hotspot capture, 400 ms round trip",
+          "conditions_zh": "Eloquent；丢包模式取自真实手机热点抓包，往返 400 ms",
+          "evidence": "simulated",
+          "who": "Eloquent (Li et al.)",
+          "date": "2024-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.12961"
+        },
+        {
+          "metric": "impairment_cut_pct",
+          "value": 94.3,
+          "value_text": "up to 94.3% fewer violations of an 800 ms limit",
+          "conditions_en": "MoS; video plus derived text sent to a cloud video LLM; replayed 4G/5G uplink traces, compared with streaming baselines",
+          "conditions_zh": "MoS；向云端视频大模型发送视频及派生文本；回放 4G/5G 上行轨迹，对比流传输基线",
+          "evidence": "emulated",
+          "who": "MoS (Li, Zhu, Fan)",
+          "date": "2026-11-25",
+          "entry": "2026-11-30_arxiv-mos-mixture-of-modality-streaming-video-llm-4g-5g-uplink",
+          "url": "https://arxiv.org/abs/2611.33898"
+        },
+        {
+          "metric": "impairment_cut_pct",
+          "value": 47,
+          "value_text": "10-47% lower time to first token than HTTP/2 (upper end listed)",
+          "conditions_en": "HTTP/3 proxy in front of gpt-oss:20b; added one-way delay 0-100 ms and random loss 0-30%",
+          "conditions_zh": "gpt-oss:20b 前置 HTTP/3 代理；附加单向时延 0-100 ms、随机丢包 0-30%",
+          "evidence": "emulated",
+          "who": "NTT (Baba), IETF 127 slides",
+          "date": "2026-11-16",
+          "entry": null,
+          "url": "https://datatracker.ietf.org/meeting/127/materials/slides-127-nmrg-sessa-3-priority-based-data-transfer-control-for-llm-inference-streaming-leveraging-prompt-importance-ieee-netsoft-2026-00"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Coordinate rates in the application",
+          "name_zh": "在应用层协调速率",
+          "idea_en": "One controller sets the rate of live video and bulk context together, using the frame deadline as the limit.",
+          "idea_zh": "由一个控制器同时设定实时视频和大块上下文的速率，以帧截止时间为约束。",
+          "strength_en": "HAFS kept near-full throughput with 0.1% late frames; no router change needed.",
+          "strength_zh": "HAFS 在接近满吞吐的同时迟到帧仅 0.1%；无需改动路由器。",
+          "limit_en": "Covers flows of one application; other traffic on the same AP is outside its control.",
+          "limit_zh": "只管理同一应用的流；同一 AP 上的其他流量不受其控制。",
+          "refs": [
+            {
+              "label": "HAFS, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.22854"
+            }
+          ]
+        },
+        {
+          "name_en": "Repeat unacknowledged tokens",
+          "name_zh": "重复发送未确认的 token",
+          "idea_en": "Each packet carries the new tokens and those not yet acknowledged, so one loss does not block display.",
+          "idea_zh": "每个数据包都携带新 token 和尚未确认的 token，单个丢包不会阻塞显示。",
+          "strength_en": "Tokens are tiny, so redundancy is cheap.",
+          "strength_zh": "token 很小，冗余代价低。",
+          "limit_en": "Shown in simulation only; the real-loss trace gave a smaller gain than the synthetic one.",
+          "limit_zh": "只有仿真验证；真实丢包轨迹下的增益小于合成信道。",
+          "refs": [
+            {
+              "label": "Eloquent, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2401.12961"
+            }
+          ]
+        },
+        {
+          "name_en": "Separate streams with different reliability",
+          "name_zh": "不同可靠性的独立流",
+          "idea_en": "Use QUIC streams per object type; do not retransmit late audio; drop stalled objects.",
+          "idea_zh": "按对象类型使用 QUIC 流；迟到音频不重传；丢弃停滞对象。",
+          "strength_en": "Audio kept its deadline through an injected 200 ms stall (125 of 125 frames).",
+          "strength_zh": "注入 200 ms 停滞时音频仍全部准时（125 帧中的 125 帧）。",
+          "limit_en": "Streams still share one congestion window; unfinished video blocked recovery after a bandwidth collapse.",
+          "limit_zh": "各流仍共用一个拥塞窗口；带宽骤降后未完成的视频阻碍恢复。",
+          "refs": [
+            {
+              "label": "BabelFish, 2026",
+              "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+              "url": "https://arxiv.org/abs/2612.30159"
+            },
+            {
+              "label": "NTT HTTP/3 proxy, 2026",
+              "entry": null,
+              "url": "https://datatracker.ietf.org/meeting/127/materials/slides-127-nmrg-sessa-3-priority-based-data-transfer-control-for-llm-inference-streaming-leveraging-prompt-importance-ieee-netsoft-2026-00"
+            }
+          ]
+        },
+        {
+          "name_en": "Send only what the model needs",
+          "name_zh": "只发送模型需要的内容",
+          "idea_en": "Cap video bitrate once answer accuracy stops improving, spend bits on relevant regions, replace video with text, or send fewer tokens when the link queue grows.",
+          "idea_zh": "回答准确率不再提升时限制视频码率，把比特用于相关区域，用文本代替视频，或在链路队列变长时少发 token。",
+          "strength_en": "Artic reports 135.31 ms lower average latency than WebRTC on replayed mobile uplink traces.",
+          "strength_zh": "Artic 报告在回放的移动上行轨迹上，平均时延比 WebRTC 低 135.31 ms。",
+          "limit_en": "Depends on model feedback or on-device captioning; later questions may need discarded detail.",
+          "limit_zh": "依赖模型反馈或终端侧生成描述；后续提问可能需要已丢弃的细节。",
+          "refs": [
+            {
+              "label": "Artic, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.12641"
+            },
+            {
+              "label": "MoS, 2026",
+              "entry": "2026-11-30_arxiv-mos-mixture-of-modality-streaming-video-llm-4g-5g-uplink",
+              "url": "https://arxiv.org/abs/2611.33898"
+            },
+            {
+              "label": "Queue-aware tokens, 2026",
+              "entry": "2026-11-06_arxiv-queue-aware-token-communications-adaptive-token-budget",
+              "url": "https://arxiv.org/abs/2610.16730"
+            }
+          ]
+        },
+        {
+          "name_en": "Fall back to a local result",
+          "name_zh": "退回本地结果",
+          "idea_en": "The device always produces its own output and uses the remote correction only if it arrives in time.",
+          "idea_zh": "终端始终生成自己的输出，远端校正按时到达才采用。",
+          "strength_en": "A late packet costs quality, not a stall.",
+          "strength_zh": "数据迟到只损失质量，不造成停顿。",
+          "limit_en": "Needs a capable local model; tested for video generation on replayed cellular traces without packet loss.",
+          "limit_zh": "需要足够强的本地模型；仅在无丢包的蜂窝轨迹回放中针对视频生成测试。",
+          "refs": [
+            {
+              "label": "LatentDuet, 2026",
+              "entry": "2026-12-07_arxiv-latentduet-streaming-video-edge-generation-cloud-corrections-cellular-traces",
+              "url": "https://arxiv.org/abs/2612.02544"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-01",
+          "event_en": "Eloquent treats token streaming as its own transport problem.",
+          "event_zh": "Eloquent 把 token 流传输作为独立的传输问题提出。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.12961"
+        },
+        {
+          "date": "2025-07",
+          "event_en": "A position paper argues that video sent to a model should follow answer accuracy, not human viewing quality.",
+          "event_zh": "一篇观点论文提出：发给模型的视频应以回答准确率而非人眼观感为准。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.10510"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "Artic builds accuracy-aware bitrate control for AI video assistants.",
+          "event_zh": "Artic 为 AI 视频助手实现了以准确率为依据的码率控制。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.12641"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "HAFS coordinates live video with KV cache transfer and evaluates it on Wi-Fi 6 and 5G.",
+          "event_zh": "HAFS 协调实时视频与 KV cache 传输，并在 Wi-Fi 6 和 5G 上评估。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.22854"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "NTT compares HTTP/2 and HTTP/3 for token delivery and maps prompt importance to network priority.",
+          "event_zh": "NTT 对比 HTTP/2 与 HTTP/3 的 token 传输，并把提示重要性映射到网络优先级。",
+          "entry": null,
+          "url": "https://datatracker.ietf.org/meeting/127/materials/slides-127-nmrg-sessa-3-priority-based-data-transfer-control-for-llm-inference-streaming-leveraging-prompt-importance-ieee-netsoft-2026-00"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "BabelFish reports both the gain and the failure case of per-stream reliability for full-duplex speech.",
+          "event_zh": "BabelFish 同时报告了逐流可靠性在全双工语音中的收益与失败情形。",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        }
+      ],
+      "shipping_en": "OpenAI recommends WebRTC for browser and mobile clients of its Realtime API and WebSocket for server-to-server use. In a six-app measurement, Gemini carried live media over QUIC and the other five used RTP. The research systems above are prototypes; BabelFish code is public.",
+      "shipping_zh": "OpenAI 建议其 Realtime API 的浏览器和移动客户端使用 WebRTC，服务器之间使用 WebSocket。在一项六款应用的测量中，Gemini 用 QUIC 承载实时媒体，其余五款使用 RTP。上述研究系统均为原型；BabelFish 代码已公开。",
+      "shipping_refs": [
+        {
+          "label": "OpenAI Realtime API WebSocket guide",
+          "entry": null,
+          "url": "https://developers.openai.com/api/docs/guides/realtime-websocket.md"
+        },
+        {
+          "label": "AI video chat measurement, 2026",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.00481"
+        },
+        {
+          "label": "BabelFish, 2026",
+          "entry": "2026-12-22_arxiv-babelfish-full-duplex-multimodal-serving-wan-quic-wifi-traces",
+          "url": "https://arxiv.org/abs/2612.30159"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No system read maps the urgent and bulk parts of one AI session to different Wi-Fi access categories and measures the result.",
+          "zh": "所读系统都没有把同一 AI 会话中的紧急部分与大块部分映射到不同 Wi-Fi 接入类别并测量效果。"
+        },
+        {
+          "en": "The NTT tests use fixed delay and random loss; the authors state that congestion and mixed-priority traffic were not evaluated.",
+          "zh": "NTT 的测试采用固定时延和随机丢包；作者说明未评估拥塞和混合优先级流量。"
+        },
+        {
+          "en": "Recovery after a sudden bandwidth collapse remains unsolved in the BabelFish tests, for its own design and for WebRTC.",
+          "zh": "在 BabelFish 的测试中，带宽骤降后的恢复仍未解决，其自身设计和 WebRTC 均如此。"
+        },
+        {
+          "en": "Token-repeat schemes have not been shown in a real QUIC or RTP implementation in the sources read.",
+          "zh": "所读来源中没有 token 重复发送方案在真实 QUIC 或 RTP 实现中的结果。"
+        }
+      ]
+    },
+    {
+      "id": "experience-metrics",
+      "question_en": "Which numbers describe the user experience of an AI session, and what delay do users accept?",
+      "question_zh": "哪些指标能描述 AI 会话的用户体验？用户能接受多大时延？",
+      "summary_en": "There is no single agreed metric. Andes scores a text stream against the pace at which the user reads; video-chat studies measure the time from the end of speech to the start of the reply; schedulers count requests that meet a limit. Live video chat apps averaged 2.85 to 4.44 s of reply delay in one measurement. User studies do not give one threshold: in typed tasks 2 s answers were rated less useful than 9 s answers, while in spoken conversation delays became less bearable beyond 4 s.",
+      "summary_zh": "目前没有统一的指标。Andes 按用户阅读节奏为文本流打分；视频对话研究测量从说话结束到开始回答的时间；调度研究则统计满足时限的请求。在一项测量中，实时视频对话应用的平均回答时延为 2.85 至 4.44 秒。用户研究也没有给出单一阈值：在打字任务中，2 秒的回答被认为不如 9 秒的回答有用；而在语音对话中，时延超过 4 秒后更难忍受。",
+      "metrics": [
+        {
+          "id": "reply_delay_s",
+          "label_en": "Delay from end of speech to start of reply",
+          "label_zh": "从说话结束到开始回答的时延",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "qoe_score",
+          "label_en": "Andes quality-of-experience score (0-1)",
+          "label_zh": "Andes 体验质量得分（0-1）",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "id": "usefulness_1_7",
+          "label_en": "Mean usefulness rating (1-7)",
+          "label_zh": "有用性平均评分（1-7）",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "id": "min_bandwidth_kbps",
+          "label_en": "Lowest bandwidth at which the app still reads a printed title",
+          "label_zh": "应用仍能识别印刷标题的最低带宽",
+          "unit": "kbps",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "reply_delay_s",
+          "value": 2.85,
+          "value_text": "2.85 s average",
+          "conditions_en": "Yuanbao live video chat, the shortest of six apps; delay includes network, scheduling and model",
+          "conditions_zh": "Yuanbao 实时视频对话，六款应用中最短；时延包含网络、调度和模型",
+          "evidence": "testbed",
+          "who": "AI video chat measurement (arXiv 2510.00481, version 2)",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.00481"
+        },
+        {
+          "metric": "reply_delay_s",
+          "value": 4.44,
+          "value_text": "4.44 s average",
+          "conditions_en": "Qwen live video chat, the longest of six apps; same method",
+          "conditions_zh": "Qwen 实时视频对话，六款应用中最长；同一方法",
+          "evidence": "testbed",
+          "who": "AI video chat measurement (arXiv 2510.00481, version 2)",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.00481"
+        },
+        {
+          "metric": "qoe_score",
+          "value": 0.99,
+          "value_text": "0.99 average; average time to first token 1.8 s",
+          "conditions_en": "Andes scheduler; one hour of a real request trace replayed on A100 GPUs; no network impairment stated",
+          "conditions_zh": "Andes 调度器；在 A100 GPU 上回放一小时真实请求轨迹；未说明网络损伤",
+          "evidence": "emulated",
+          "who": "Andes (Liu et al.)",
+          "date": "2024-12-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.16283"
+        },
+        {
+          "metric": "qoe_score",
+          "value": 0.88,
+          "value_text": "0.88 average; average time to first token 10.5 s",
+          "conditions_en": "vLLM, first come first served, same trace",
+          "conditions_zh": "vLLM，先到先服务，同一轨迹",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "vLLM baseline, measured by the Andes authors",
+          "date": "2024-12-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.16283"
+        },
+        {
+          "metric": "usefulness_1_7",
+          "value": 6.19,
+          "value_text": "6.19 mean (95% interval 5.96-6.42)",
+          "conditions_en": "Injected 2 s time to first token; typed tasks with GPT-4o; controlled online study, 240 participants over all conditions",
+          "conditions_zh": "人为设定首 token 时延 2 秒；使用 GPT-4o 的打字任务；受控在线实验，全部条件共 240 人",
+          "evidence": "emulated",
+          "who": "Response latency study (arXiv 2604.06183)",
+          "date": "2026-02-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.06183"
+        },
+        {
+          "metric": "usefulness_1_7",
+          "value": 6.44,
+          "value_text": "6.44 mean (95% interval 6.29-6.59)",
+          "conditions_en": "Injected 9 s time to first token; same study",
+          "conditions_zh": "人为设定首 token 时延 9 秒；同一研究",
+          "evidence": "emulated",
+          "who": "Response latency study (arXiv 2604.06183)",
+          "date": "2026-02-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.06183"
+        },
+        {
+          "metric": "min_bandwidth_kbps",
+          "value": 300,
+          "value_text": "300 kbps",
+          "conditions_en": "Gemini live video chat; phone on a Wi-Fi AP with rate limited in 100 kbps steps",
+          "conditions_zh": "Gemini 实时视频对话；手机接入 Wi-Fi AP，以 100 kbps 为步长限速",
+          "evidence": "emulated",
+          "who": "AI video chat measurement (arXiv 2510.00481, version 2)",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.00481"
+        },
+        {
+          "metric": "min_bandwidth_kbps",
+          "value": 1000,
+          "value_text": "1,000 kbps to read the title; still connected at 300 kbps",
+          "conditions_en": "Grok live video chat, same method",
+          "conditions_zh": "Grok 实时视频对话，同一方法",
+          "evidence": "emulated",
+          "who": "AI video chat measurement (arXiv 2510.00481, version 2)",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.00481"
+        },
+        {
+          "metric": "min_bandwidth_kbps",
+          "value": 700,
+          "value_text": "700 kbps for two human viewers; the call stays up at 100 kbps",
+          "conditions_en": "WhatsApp video call between people, same method",
+          "conditions_zh": "WhatsApp 真人视频通话，同一方法",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "WhatsApp reference, measured by the same authors",
+          "date": "2026-05-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.00481"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Score the stream against reading pace",
+          "name_zh": "按阅读节奏为 token 流打分",
+          "idea_en": "Compare when each token arrives with when the user would consume it; early tokens add nothing, late ones cost.",
+          "idea_zh": "比较每个 token 的到达时刻与用户消费时刻；早到无收益，迟到扣分。",
+          "strength_en": "Combines first-token delay and later stalls in one number; also tells the server when it can pause a request.",
+          "strength_zh": "把首 token 时延和后续停顿合为一个数；还能告诉服务器何时可暂停某个请求。",
+          "limit_en": "The expected pace has to be assumed for each user, and the evaluation varies server load, not the network.",
+          "limit_zh": "需为每个用户假定阅读节奏；评估改变的是服务器负载而非网络。",
+          "refs": [
+            {
+              "label": "Andes, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2404.16283"
+            }
+          ]
+        },
+        {
+          "name_en": "Joint limit on first token and per-token time",
+          "name_zh": "首 token 与逐 token 时间的联合时限",
+          "idea_en": "Count a request as good only if both limits, or an end-to-end limit, are met.",
+          "idea_zh": "只有同时满足两个时限（或端到端时限）的请求才算成功。",
+          "strength_en": "Easy to schedule against and to report as a percentage.",
+          "strength_zh": "便于作为调度目标，也便于以百分比报告。",
+          "limit_en": "Limits differ between papers (3-9 s end to end in one, normalised units in another), so percentages do not compare.",
+          "limit_zh": "各论文时限不同（一篇为端到端 3-9 秒，另一篇用归一化单位），百分比不可互比。",
+          "refs": [
+            {
+              "label": "Goodput offloading, 2026",
+              "entry": "2026-08-29_arxiv-goodput-slo-llm-edge-offloading",
+              "url": "https://arxiv.org/abs/2608.25543"
+            },
+            {
+              "label": "PAEO, 2026",
+              "entry": "2026-12-08_arxiv-paeo-phase-aware-orchestration-generative-ai-serving-wireless-edge-ttft-tpot",
+              "url": "https://arxiv.org/abs/2612.06571"
+            }
+          ]
+        },
+        {
+          "name_en": "Ask users directly",
+          "name_zh": "直接询问用户",
+          "idea_en": "Inject controlled delay and collect ratings.",
+          "idea_zh": "注入受控时延并收集评分。",
+          "strength_en": "Shows effects no system metric predicts, such as short waits lowering perceived thoughtfulness.",
+          "strength_zh": "能发现系统指标无法预测的效应，例如等待过短会降低“深思熟虑”的感受。",
+          "limit_en": "Results depend on the task and on voice or text; delays were injected, not caused by a real link.",
+          "limit_zh": "结果取决于任务以及语音或文本方式；时延为人为注入，并非真实链路造成。",
+          "refs": [
+            {
+              "label": "Response latency study, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2604.06183"
+            },
+            {
+              "label": "VR voice agent study, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2507.22352"
+            },
+            {
+              "label": "QoNext, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2509.21889"
+            }
+          ]
+        },
+        {
+          "name_en": "Use answer accuracy as the video metric",
+          "name_zh": "用回答准确率衡量视频",
+          "idea_en": "Judge transmitted video by whether the model still answers correctly.",
+          "idea_zh": "以模型能否仍然答对来评判所传视频。",
+          "strength_en": "Fits a viewer that is a model: smoothness and frame rate matter less.",
+          "strength_zh": "适合观看者是模型的情形：流畅度和帧率不再那么重要。",
+          "limit_en": "Needs a question set for each use, and misses the effect of delay.",
+          "limit_zh": "每种用途都需要题库，且不反映时延影响。",
+          "refs": [
+            {
+              "label": "AI video chat position paper, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2507.10510"
+            },
+            {
+              "label": "Artic, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2602.12641"
+            }
+          ]
+        },
+        {
+          "name_en": "Report link and compute state together",
+          "name_zh": "同时上报链路与算力状态",
+          "idea_en": "Describe each local or remote option by reliability, delay and cost so that a scheduler can choose.",
+          "idea_zh": "用可靠性、时延和成本描述每个本地或远端选项，供调度器选择。",
+          "strength_en": "In simulation, hiding the communication state cut deadline satisfaction from 99.6% to 88.3%.",
+          "strength_zh": "仿真中，屏蔽通信状态使时限满足率从 99.6% 降至 88.3%。",
+          "limit_en": "One device and one edge server in simulation; no measured link.",
+          "limit_zh": "仅为单设备、单边缘服务器的仿真；无实测链路。",
+          "refs": [
+            {
+              "label": "IaaR, 2026",
+              "entry": "2026-12-29_arxiv-iaar-intelligence-supply-physical-ai",
+              "url": "https://arxiv.org/abs/2612.41705"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-04",
+          "event_en": "Andes defines a quality score for text streaming based on the user's reading timeline.",
+          "event_zh": "Andes 依据用户阅读时间线定义文本流的体验得分。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.16283"
+        },
+        {
+          "date": "2025-07",
+          "event_en": "A 54-person virtual-reality study finds spoken-reply delay less bearable beyond 4 s.",
+          "event_zh": "一项 54 人的虚拟现实研究发现：语音回答时延超过 4 秒后更难忍受。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.22352"
+        },
+        {
+          "date": "2025-09",
+          "event_en": "QoNext models user ratings from content accuracy, output speed and pauses.",
+          "event_zh": "QoNext 用内容准确率、输出速度和停顿对用户评分建模。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2509.21889"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "A 240-person study finds 2 s answers rated less thoughtful and useful than slower ones.",
+          "event_zh": "一项 240 人的研究发现：2 秒的回答被认为不如更慢的回答周到和有用。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.06183"
+        },
+        {
+          "date": "2026-05",
+          "event_en": "Six AI video chat apps are compared on reply delay and on bandwidth limits over Wi-Fi.",
+          "event_zh": "六款 AI 视频对话应用在回答时延和 Wi-Fi 限速下的表现得到对比。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.00481"
+        }
+      ],
+      "shipping_en": "No shipping router, access point or operator service that reports an experience score for AI sessions was found. Time to first token and per-token time appear in the research and serving systems read, but as server or client figures without a link component.",
+      "shipping_zh": "未找到能为 AI 会话给出体验得分的在售路由器、接入点或运营商服务。所读的研究与推理服务系统使用首 token 时延和逐 token 时间，但都是服务器或客户端侧数据，不含链路分量。",
+      "shipping_refs": [
+        {
+          "label": "Andes, 2024",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2404.16283"
+        },
+        {
+          "label": "SUTD AI-RAN testbed, 2026",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.23722"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No user study links Wi-Fi measures such as airtime load or retries to a rating of an AI session.",
+          "zh": "没有用户研究把信道占用、重传等 Wi-Fi 指标与 AI 会话评分联系起来。"
+        },
+        {
+          "en": "The user studies vary a fixed first-token delay or a single pause; irregular stalls like those of a contended link are not tested.",
+          "zh": "用户研究只改变固定的首 token 时延或单次停顿；未测试类似信道竞争造成的不规则停顿。"
+        },
+        {
+          "en": "No accepted experience metric for agent sessions, where the user waits for a task of many calls, was found.",
+          "zh": "未找到针对智能体会话的公认体验指标；此类会话中用户等待的是由多次调用组成的任务。"
+        }
+      ]
+    }
+  ]
+}

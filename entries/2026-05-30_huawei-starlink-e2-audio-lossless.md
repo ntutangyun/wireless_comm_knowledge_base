@@ -8,7 +8,7 @@ title_zh: "华为星闪 E2.0 音频：基于 NearLink 的母带级无损无线�
 url: "https://finance.sina.com.cn/roll/2025-11-26/doc-infystcp2024958.shtml"
 source_quality: snippet_only
 topics: [NearLink, SparkLink, StarLink-audio, L2HC, lossless-audio, Kirin-A3, TWS]
-topic_primary: nearlink-slb
+topic_primary: nearlink-sle
 topics_secondary: [nearlink-sle]
 technology: nearlink
 novelty_score: 2
