@@ -9,8 +9,8 @@ title_zh: "面向边缘 IoT 系统的副本感知拆分推理"
 url: "https://arxiv.org/abs/2611.04779"
 source_quality: full
 topics: [split-inference, TinyML, IoT, replica-placement, fault-tolerance, MILP, Wi-Fi, BLE, ESP-NOW]
-topic_primary: compute-offloading
-topics_secondary: [on-device-inference, edge-orchestration]
+topic_primary: distributed-inference
+topics_secondary: [on-device-inference]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.04779v1/Replica_Aware_architecture.png"
 cover_kind: figure

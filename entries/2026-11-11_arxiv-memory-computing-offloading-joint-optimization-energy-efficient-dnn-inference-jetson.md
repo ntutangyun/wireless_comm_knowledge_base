@@ -9,8 +9,8 @@ title_zh: "把内存频率纳入卸载决策：联合优化内存、计算与上
 url: "https://arxiv.org/abs/2611.11106"
 source_quality: full
 topics: [computation-offloading, DNN-inference, DVFS, uplink-bandwidth-allocation, mobile-edge-computing]
-topic_primary: compute-offloading
-topics_secondary: [edge-orchestration]
+topic_primary: offload-energy
+topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.11106v1/Intro_New_1124.png"
 cover_kind: figure

@@ -9,8 +9,8 @@ title_zh: "更早看到答案：面向 AI 眼镜边云协同的推测式动作�
 url: "https://arxiv.org/abs/2612.01152"
 source_quality: full
 topics: [AI-glasses, speculative-execution, edge-cloud-collaboration, vision-language-model, Wi-Fi, Jetson, queueing, wearable-AI]
-topic_primary: on-device-inference
-topics_secondary: [compute-offloading, edge-orchestration]
+topic_primary: wearable-offload
+topics_secondary: [compute-offloading]
 novelty_score: 3
 ---
 

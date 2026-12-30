@@ -9,7 +9,7 @@ title_zh: "将智能体能力视为资源：智能体互联网中面向可行性
 url: "https://arxiv.org/abs/2612.14229"
 source_quality: full
 topics: [internet-of-agents, task-allocation, neural-auction, wireless-uplink-downlink-resources, llm-agent-computation-memory-requirements]
-topic_primary: edge-orchestration
+topic_primary: compute-discovery
 topics_secondary: [edge-ai-networking]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.14229v1/A2A_system_model_draft4.png"

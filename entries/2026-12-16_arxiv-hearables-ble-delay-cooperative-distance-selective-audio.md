@@ -9,7 +9,7 @@ title_zh: "无线耳戴设备上的距离选择性听觉增强"
 url: "https://arxiv.org/abs/2612.22680"
 source_quality: full
 topics: [wireless hearables, Bluetooth LE, cooperative microphone array, delay-aware neural network, on-device inference, hearing aids]
-topic_primary: on-device-inference
+topic_primary: wearable-offload
 novelty_score: 4
 ---
 

@@ -9,7 +9,7 @@ title_zh: "SAGE：智能眼镜上的高效受保护视觉语言推理，在真�
 url: "https://arxiv.org/abs/2610.14089"
 source_quality: abstract_only
 topics: [smart-glasses, VLM, split-inference, INT8, privacy, thermal, Mentra-Live]
-topic_primary: on-device-inference
+topic_primary: wearable-offload
 topics_secondary: [edge-ai-networking]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.14089v1/motivation.png"

@@ -9,7 +9,7 @@ title_zh: "无线边缘生成式 AI 服务的阶段感知编排"
 url: "https://arxiv.org/abs/2612.06571"
 source_quality: full
 topics: [LLM-serving, MEC, TTFT, TPOT, KV-cache, chunked-prefill, state-migration, mobility, backhaul]
-topic_primary: edge-orchestration
+topic_primary: edge-ai-networking
 topics_secondary: [compute-offloading]
 novelty_score: 3
 ---

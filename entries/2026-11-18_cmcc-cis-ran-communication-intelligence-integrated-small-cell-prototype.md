@@ -9,7 +9,7 @@ title_zh: "中国移动发布 CIS-RAN 通智一体小站样机：基站 BBU 集�
 url: "https://m.c114.com.cn/w3542-1320962.html"
 source_quality: full
 topics: [communication-intelligence-integration, ai-ran, ran-for-ai, base-station-compute, china-mobile, embodied-ai-data-collection]
-topic_primary: edge-orchestration
+topic_primary: home-edge-ai
 topics_secondary: [edge-ai-networking, compute-offloading]
 novelty_score: 3
 cover: "https://image.c114.com.cn/cover/a1320961.png"

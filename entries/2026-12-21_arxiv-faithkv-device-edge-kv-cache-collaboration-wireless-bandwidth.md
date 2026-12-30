@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2612.28330"
 source_quality: full
 topics: [collaborative-llm-inference, kv-cache-transfer, bandwidth-adaptive-upload, device-edge-collaboration, split-inference]
 topic_primary: compute-offloading
-topics_secondary: [edge-orchestration]
+topics_secondary: []
 novelty_score: 3
 ---
 

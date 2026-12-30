@@ -9,7 +9,7 @@ title_zh: "SplitFT：面向异构场景的设备-服务器流水线并行拆分�
 url: "https://arxiv.org/abs/2612.17989"
 source_quality: full
 topics: [split federated learning, LLM fine-tuning, LoRA, Wi-Fi testbed, Jetson]
-topic_primary: edge-federated-learning
+topic_primary: distributed-inference
 topics_secondary: [compute-offloading]
 novelty_score: 4
 ---

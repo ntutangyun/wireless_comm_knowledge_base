@@ -50,11 +50,11 @@ ComVLA 由柏林工业大学与华为慕尼黑海森堡研究中心的研究者�
 
 ## Why it matters / what's new (EN)
 
-The contribution is a compute/token-partitioning policy for an AI workload rather than a change to the wireless mechanism itself, which is why it sits alongside other wireless-adjacent offloading work in this KB (`2026-09-02_arxiv-prosthesis-5g-mec-edge-offloading`, `2026-09-03_arxiv-network-aware-ml-forecasting-wireless-aps`). Its distinctive move is tying the visual-token budget to instantaneous channel capacity, so the same policy degrades gracefully as SNR falls instead of failing at a fixed budget. The paper frames the setting as 6G robotics (a 6-page IEEE GLOBECOM 2026 paper per its arXiv comment).
+The contribution is a compute/token-partitioning policy for an AI workload rather than a change to the wireless mechanism itself, which is why it sits alongside other wireless-adjacent offloading work in this KB (`2026-09-03_arxiv-network-aware-ml-forecasting-wireless-aps`). Its distinctive move is tying the visual-token budget to instantaneous channel capacity, so the same policy degrades gracefully as SNR falls instead of failing at a fixed budget. The paper frames the setting as 6G robotics (a 6-page IEEE GLOBECOM 2026 paper per its arXiv comment).
 
 ## Why it matters / what's new (ZH)
 
-本文的贡献是面向 AI 工作负载的算力/token 划分策略，而非对无线机制本身的改动，因此它与本知识库中其他与无线密切相关的卸载类研究并列（`2026-09-02_arxiv-prosthesis-5g-mec-edge-offloading`、`2026-09-03_arxiv-network-aware-ml-forecasting-wireless-aps`）。其独到之处在于把视觉 token 预算与瞬时信道容量绑定，因而同一策略在信噪比下降时能够平缓退化，而不是在固定预算下失效。论文将应用场景设定为 6G 机器人（据其 arXiv 说明，为一篇 6 页的 IEEE GLOBECOM 2026 论文）。
+本文的贡献是面向 AI 工作负载的算力/token 划分策略，而非对无线机制本身的改动，因此它与本知识库中其他与无线密切相关的卸载类研究并列（`2026-09-03_arxiv-network-aware-ml-forecasting-wireless-aps`）。其独到之处在于把视觉 token 预算与瞬时信道容量绑定，因而同一策略在信噪比下降时能够平缓退化，而不是在固定预算下失效。论文将应用场景设定为 6G 机器人（据其 arXiv 说明，为一篇 6 页的 IEEE GLOBECOM 2026 论文）。
 
 ## Images
 

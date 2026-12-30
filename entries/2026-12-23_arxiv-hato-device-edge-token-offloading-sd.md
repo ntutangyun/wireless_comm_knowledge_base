@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2612.34111"
 source_quality: full
 topics: [split-inference, speculative-decoding, token-offloading, KV-cache, scheduling]
 topic_primary: compute-offloading
-topics_secondary: [edge-orchestration]
+topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.34111v1/HATO.png"
 cover_kind: figure

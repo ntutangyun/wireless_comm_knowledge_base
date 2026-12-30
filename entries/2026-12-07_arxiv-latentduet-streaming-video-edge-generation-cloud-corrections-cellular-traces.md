@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2612.02544"
 source_quality: full
 topics: [video-diffusion, edge-cloud-collaborative-inference, residual-coding, adaptive-bitrate, cellular-traces, split-deployment, KV-cache]
 topic_primary: compute-offloading
-topics_secondary: [edge-ai-networking, edge-orchestration]
+topics_secondary: [edge-ai-networking]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.02544v1/outage_0372_rec_out6_rf.png"
 cover_kind: figure

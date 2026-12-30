@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2612.13438"
 source_quality: full
 topics: [cloud-edge-split, world-action-model, robot, planning-token-codec, stale-representation, campus-Wi-Fi, payload-compression]
 topic_primary: compute-offloading
-topics_secondary: [edge-orchestration]
+topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.13438v2/fig1_main_system.png"
 cover_kind: figure

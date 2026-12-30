@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2611.27994"
 source_quality: full
 topics: [LLM-inference, model-split, speculative-decoding, model-routing, hardware-in-the-loop, network-emulation, TTFT]
 topic_primary: compute-offloading
-topics_secondary: [edge-ai-networking, edge-orchestration]
+topics_secondary: [edge-ai-networking]
 novelty_score: 3
 ---
 

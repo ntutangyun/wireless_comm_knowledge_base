@@ -9,8 +9,8 @@ title_zh: "NVIDIA Personal AI Router（PAIR）：在家庭网络内跨多台机�
 url: "https://www.sdxcentral.com/news/nvidia-brings-ai-data-center-networking-to-the-home-with-personal-ai-router/"
 source_quality: full
 topics: [PAIR, NVIDIA, home-inference-cluster, Ollama, LM-Studio, DGX-Spark, mTLS, local-AI-routing]
-topic_primary: home-edge-ai
-topics_secondary: [edge-orchestration, on-device-inference]
+topic_primary: compute-discovery
+topics_secondary: [on-device-inference]
 novelty_score: 3
 ---
 

@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2612.03186"
 source_quality: full
 topics: [VLA, split-inference, token-selection, payload-reduction, PCA, uplink, OpenVLA-OFT]
 topic_primary: compute-offloading
-topics_secondary: [task-oriented-communication]
+topics_secondary: []
 novelty_score: 3
 ---
 

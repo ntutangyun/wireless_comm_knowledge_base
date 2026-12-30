@@ -9,8 +9,8 @@ title_zh: "WiFetch：面向交互式 AI 的渐进式无线数据获取（三设�
 url: "https://arxiv.org/abs/2612.40395"
 source_quality: full
 topics: [Wi-Fi, edge-inference, VLM, progressive-inference, uplink-scheduling]
-topic_primary: compute-offloading
-topics_secondary: [edge-ai-networking, task-oriented-communication]
+topic_primary: edge-ai-networking
+topics_secondary: []
 novelty_score: 4
 cover: "https://arxiv.org/html/2612.40395v1/fig_method.png"
 cover_kind: figure

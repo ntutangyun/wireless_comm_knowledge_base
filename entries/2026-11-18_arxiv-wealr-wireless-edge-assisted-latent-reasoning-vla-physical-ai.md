@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2611.19131"
 source_quality: full
 topics: [vla, latent-reasoning, collaborative-inference, constrained-rl, physical-ai, uplink-rate]
 topic_primary: compute-offloading
-topics_secondary: [edge-orchestration, task-oriented-communication]
+topics_secondary: []
 novelty_score: 3
 ---
 

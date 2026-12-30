@@ -9,8 +9,8 @@ title_zh: "EdgeVisor：打破移动设备间协同大模型推理的优化死锁
 url: "https://arxiv.org/abs/2612.08632"
 source_quality: full
 topics: [collaborative-inference, LLM, KV-cache, distributed-inference, Wi-Fi-6, network-volatility, edge-cluster]
-topic_primary: compute-offloading
-topics_secondary: [edge-orchestration]
+topic_primary: distributed-inference
+topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.08632v1/Workflow.png"
 cover_kind: figure

@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2612.00984"
 source_quality: full
 topics: [vision-language-action, split-inference, latent-token-compression, communication-delay, age-of-information, server-occupancy, robot-manipulation]
 topic_primary: compute-offloading
-topics_secondary: [task-oriented-communication]
+topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.00984v1/crc_overview_1col.png"
 cover_kind: figure

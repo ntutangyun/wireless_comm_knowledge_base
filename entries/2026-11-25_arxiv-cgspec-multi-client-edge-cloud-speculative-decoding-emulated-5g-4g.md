@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2611.30455"
 source_quality: full
 topics: [speculative-decoding, edge-cloud-inference, LLM-serving, verification-scheduling, network-emulation]
 topic_primary: compute-offloading
-topics_secondary: [edge-orchestration]
+topics_secondary: []
 novelty_score: 3
 ---
 

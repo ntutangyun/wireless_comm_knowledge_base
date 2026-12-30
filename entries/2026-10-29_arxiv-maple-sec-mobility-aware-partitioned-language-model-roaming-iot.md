@@ -9,7 +9,7 @@ title_zh: "MAPLE-Sec：在漫游设备与最近的边缘节点之间划分紧凑
 url: "https://arxiv.org/abs/2610.37147"
 source_quality: full
 topics: [split-inference, early-exit, activation-compression, handover, mobile-edge-computing, Jetson-Orin-Nano, intrusion-detection]
-topic_primary: compute-offloading
+topic_primary: session-continuity
 topics_secondary: [edge-ai-networking]
 novelty_score: 2
 cover: "https://arxiv.org/html/2610.37147v1/fig1.png"

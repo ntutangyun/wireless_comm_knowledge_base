@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2611.11023"
 source_quality: full
 topics: [collaborative-inference, model-partitioning, embodied-intelligence, private-5G, Wi-Fi, VLA]
 topic_primary: compute-offloading
-topics_secondary: [edge-orchestration]
+topics_secondary: []
 novelty_score: 4
 cover: "https://arxiv.org/html/2611.11023v1/arch2.png"
 cover_kind: figure

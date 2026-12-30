@@ -9,7 +9,7 @@ title_zh: "面向端-边-云 AI 服务的 Token 通信：框架、应用与挑�
 url: "https://arxiv.org/abs/2612.17393"
 source_quality: full
 topics: [token communication, task-oriented communication, unequal error protection, wearable VQA, end-edge-cloud]
-topic_primary: task-oriented-communication
+topic_primary: wearable-offload
 topics_secondary: [compute-offloading, edge-ai-networking]
 novelty_score: 3
 ---

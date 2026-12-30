@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2611.33898"
 source_quality: full
 topics: [video-LLM, device-cloud-split, modality-streaming, 4G-5G-uplink-traces, latency-SLO, drift-plus-penalty]
 topic_primary: compute-offloading
-topics_secondary: [task-oriented-communication, edge-ai-networking]
+topics_secondary: [edge-ai-networking]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.33898v1/figs/illu_mos.png"
 cover_kind: figure

@@ -9,8 +9,8 @@ title_zh: "队列感知的令牌通信：把 AI 令牌视为排队负载，并�
 url: "https://arxiv.org/abs/2610.16730"
 source_quality: full
 topics: [token-communication, task-oriented-communication, split-inference, queueing, token-budget, vision-transformer]
-topic_primary: task-oriented-communication
-topics_secondary: [compute-offloading, edge-ai-networking]
+topic_primary: edge-ai-networking
+topics_secondary: [compute-offloading]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.16730v1/Visio-system_model.png"
 cover_kind: figure

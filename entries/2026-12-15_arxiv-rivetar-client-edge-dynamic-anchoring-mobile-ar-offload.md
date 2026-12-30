@@ -9,7 +9,7 @@ title_zh: "RivetAR：面向移动增强现实的连续动态锚定"
 url: "https://arxiv.org/abs/2612.17794"
 source_quality: full
 topics: [mobile AR, client-edge offloading, object pose tracking, uplink payload]
-topic_primary: compute-offloading
+topic_primary: wearable-offload
 topics_secondary: [on-device-inference]
 novelty_score: 3
 ---

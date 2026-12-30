@@ -9,7 +9,7 @@ title_zh: "OpenGlass：ESP32 眼镜经 Wi-Fi 把画面传给附近主机上的�
 url: "https://arxiv.org/abs/2607.03213"
 source_quality: full
 topics: [smart-glasses, wifi, sensing-computing-split, multimodal-llm, local-first, latency]
-topic_primary: compute-offloading
+topic_primary: wearable-offload
 topics_secondary: [on-device-inference]
 novelty_score: 3
 ---

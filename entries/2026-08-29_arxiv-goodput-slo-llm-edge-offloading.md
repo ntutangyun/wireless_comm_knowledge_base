@@ -9,8 +9,8 @@ title_zh: "以 goodput 而非吞吐量为目标：面向无线边缘推理的 SL
 url: "https://arxiv.org/abs/2608.25543"
 source_quality: full
 topics: [offloading, goodput, SLO, TTFT, TPOT, maskable-PPO, bandwidth-allocation, edge-serving, IEEE-WCL]
-topic_primary: compute-offloading
-topics_secondary: [edge-ai-networking, edge-orchestration]
+topic_primary: edge-ai-networking
+topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2608.25543v1/Fig1_llm_revise.png"
 cover_kind: figure

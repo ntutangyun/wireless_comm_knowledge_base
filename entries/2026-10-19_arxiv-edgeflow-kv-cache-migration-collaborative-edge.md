@@ -9,7 +9,7 @@ title_zh: "EdgeFlow：面向协作边缘服务器 LLM 推理的混合 KV 缓存�
 url: "https://arxiv.org/abs/2610.22172"
 source_quality: abstract_only
 topics: [KV-cache, collaborative-edge-computing, distributed-LLM-inference, migration, model-sharding]
-topic_primary: edge-orchestration
+topic_primary: session-continuity
 topics_secondary: [compute-offloading, on-device-inference]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.22172v1/Decentralized_LLM_Inference_v2.png"

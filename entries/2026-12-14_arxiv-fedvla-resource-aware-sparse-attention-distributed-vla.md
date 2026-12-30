@@ -9,8 +9,8 @@ title_zh: "FedVLA：面向分布式网络的视觉-语言-动作推理资源感�
 url: "https://arxiv.org/abs/2612.16070"
 source_quality: full
 topics: [split-inference, VLA, embodied-AI, KV-cache]
-topic_primary: compute-offloading
-topics_secondary: [edge-federated-learning]
+topic_primary: distributed-inference
+topics_secondary: []
 novelty_score: 3
 ---
 

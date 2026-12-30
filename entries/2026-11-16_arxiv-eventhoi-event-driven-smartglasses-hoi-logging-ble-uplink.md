@@ -9,7 +9,7 @@ title_zh: "EventHOI：事件相机触发与面向手物交互的编码把智能�
 url: "https://arxiv.org/abs/2611.09089"
 source_quality: full
 topics: [smartglasses, bluetooth-low-energy, uplink-bandwidth, event-camera, remote-inference, wearables]
-topic_primary: on-device-inference
+topic_primary: wearable-offload
 topics_secondary: [compute-offloading]
 novelty_score: 4
 ---

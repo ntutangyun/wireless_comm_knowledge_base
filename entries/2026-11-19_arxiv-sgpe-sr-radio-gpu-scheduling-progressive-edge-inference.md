@@ -9,8 +9,8 @@ title_zh: "面向及时渐进式边缘推理的分割门控池化证据随机推
 url: "https://arxiv.org/abs/2608.08338"
 source_quality: full
 topics: [progressive-inference, radio-scheduling, edge-inference, uplink, GPU-batching, deadline]
-topic_primary: compute-offloading
-topics_secondary: [edge-orchestration]
+topic_primary: edge-ai-networking
+topics_secondary: []
 novelty_score: 3
 ---
 

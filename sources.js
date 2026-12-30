@@ -515,6 +515,216 @@ window.SOURCES_DATA = {
       "technology": "wifi"
     },
     {
+      "id": "arxiv-uwa-comm",
+      "name": "arxiv search listing — underwater acoustic communication (all categories)",
+      "url": "https://arxiv.org/search/?query=%22underwater+acoustic%22+communication&searchtype=all&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "uwa-phy",
+        "uwa-channel",
+        "uwa-networking"
+      ],
+      "notes": "200 to curl on 2026-12-30, 50 rows, about 5 ids per month. Papers land in eess.SP, cs.IT, cs.NI, cs.SD, eess.AS and physics.ao-ph, so read this listing and not one category. Judge every id above last_seen_id; skip ids already in dedup_index. Sonar and detection papers match the query: apply the communication-link gate. On the first runs, read at size=200 and backfill the in-window papers of the last 12 months, best first.",
+      "technology": "underwater"
+    },
+    {
+      "id": "arxiv-uwa-network",
+      "name": "arxiv search listing — underwater networks / Internet of Underwater Things",
+      "url": "https://arxiv.org/search/?query=%22underwater%22+AND+%28%22sensor+network%22+OR+%22acoustic+network%22+OR+%22Internet+of+Underwater+Things%22+OR+%22acoustic+modem%22%29&searchtype=all&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "uwa-networking",
+        "uwa-systems"
+      ],
+      "notes": "Catches MAC / routing / IoUT / modem papers whose abstract does not say 'acoustic communication'. Dedupe by id against arxiv-uwa-comm.",
+      "technology": "underwater"
+    },
+    {
+      "id": "arxiv-cross-medium",
+      "name": "arxiv search listing — water–air cross-medium communication",
+      "url": "https://arxiv.org/search/?query=%28%22cross-medium%22+OR+%22cross-boundary%22+OR+%22water-air%22+OR+%22air-water%22+OR+%22water-to-air%22+OR+%22air-to-water%22%29+AND+%28communication+OR+link+OR+downlink+OR+uplink%29+AND+%28underwater+OR+%22water+surface%22+OR+%22sea+surface%22%29&searchtype=all&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "cross-medium-links",
+        "underwater-nonacoustic"
+      ],
+      "notes": "The bare terms are very noisy (2026-12-30 probe: fluid dynamics, heat exchangers, cross-modal learning), hence the three AND groups. Still read every abstract. If the combined query errors or returns nothing, run the phrases one at a time. Known in-scope examples from the probe: 2605.22861 and 2603.23727 (water-to-air optical channels), 2611.04763 (air-ground-sea simulator).",
+      "technology": "underwater"
+    },
+    {
+      "id": "arxiv-uw-optical",
+      "name": "arxiv search listing — underwater wireless optical communication",
+      "url": "https://arxiv.org/search/?query=%22underwater+optical+wireless%22+OR+%22underwater+wireless+optical%22+OR+%22underwater+visible+light+communication%22&searchtype=all&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "underwater-nonacoustic",
+        "cross-medium-links"
+      ],
+      "notes": "200 to curl on 2026-12-30. Lower preference than acoustic and cross-medium at equal novelty, except when the optical link crosses the surface.",
+      "technology": "underwater"
+    },
+    {
+      "id": "arxiv-uw-magnetic-induction",
+      "name": "arxiv search listing — underwater magnetic-induction / RF links",
+      "url": "https://arxiv.org/search/?query=underwater+%22magnetic+induction%22+communication&searchtype=all&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "underwater-nonacoustic",
+        "cross-medium-links"
+      ],
+      "notes": "Small literature; weekly is enough.",
+      "technology": "underwater"
+    },
+    {
+      "id": "uwa-journals-openalex",
+      "name": "Underwater acoustic communication journal papers (OpenAlex probe)",
+      "url": "https://api.openalex.org/works?search=%22underwater%20acoustic%20communication%22&filter=from_publication_date:{since}&sort=publication_date:desc&per-page=50",
+      "kind": "direct-api",
+      "category": "academia",
+      "topics_hint": [
+        "uwa-phy",
+        "uwa-channel",
+        "uwa-networking"
+      ],
+      "notes": "Much of this field never reaches arXiv (IEEE JOE, JASA, Applied Acoustics, IEEE TWC / IoT-J, Ocean Engineering, 声学学报, 哈尔滨工程大学学报). Plain curl GET, no key; set {since} to the last probe date minus 14 days. OpenAlex returns venue, publication_date and a reconstructable abstract (abstract_inverted_index); DOI goes in url. Write an entry only when the abstract or an open full text was read; a title alone is a lead. Fallback when OpenAlex search is paused: https://api.crossref.org/works?query=underwater+acoustic+communication&filter=from-pub-date:{since}&sort=issued&order=desc (200 on 2026-12-30).",
+      "technology": "underwater"
+    },
+    {
+      "id": "cross-medium-journals-openalex",
+      "name": "Cross-medium (water–air) communication journal papers (OpenAlex probe)",
+      "url": "https://api.openalex.org/works?search=%22cross-medium%20communication%22%20OR%20%22water-air%20communication%22%20OR%20%22air-water%20communication%22%20OR%20%22%E8%B7%A8%E4%BB%8B%E8%B4%A8%E9%80%9A%E4%BF%A1%22&filter=from_publication_date:{since}&sort=publication_date:desc&per-page=50",
+      "kind": "direct-api",
+      "category": "academia",
+      "topics_hint": [
+        "cross-medium-links"
+      ],
+      "notes": "Same recipe as uwa-journals-openalex. Run the phrases separately if the OR query returns noise. Optics Express, Optics Letters, IEEE Photonics Journal, IEEE JOE and Chinese journals carry most of it.",
+      "technology": "underwater"
+    },
+    {
+      "id": "uw-venues",
+      "name": "Venues — WUWNet, IEEE OCEANS, UComms, ICASSP / ICC underwater sessions",
+      "url": "https://wuwnet.acm.org/",
+      "kind": "web-search",
+      "category": "academia",
+      "topics_hint": [
+        "uwa-networking",
+        "uwa-phy",
+        "cross-medium-links"
+      ],
+      "notes": "wuwnet.acm.org 200 on 2026-12-30; ucomms.net did not answer. Use for programme and proceedings dates and for accepted-paper leads; write entries from the papers themselves.",
+      "technology": "underwater"
+    },
+    {
+      "id": "uw-research-labs",
+      "name": "Research groups and programmes (university / institute news)",
+      "kind": "web-search",
+      "category": "academia",
+      "topics_hint": [
+        "cross-medium-links",
+        "uwa-phy",
+        "uwa-systems"
+      ],
+      "notes": "University and institute news pages are where cross-medium demonstrations are announced (acoustic-to-radar, airborne sonar, underwater backscatter). Keep only items with their own dated page and a paper or technical description behind them. cmre.nato.int returned 403 to curl on 2026-12-30: use web search for JANUS / CMRE items.",
+      "technology": "underwater"
+    },
+    {
+      "id": "sonardyne-news",
+      "name": "Sonardyne news",
+      "url": "https://www.sonardyne.com/news/",
+      "kind": "html",
+      "category": "industry",
+      "topics_hint": [
+        "uwa-systems",
+        "underwater-nonacoustic"
+      ],
+      "notes": "200 to curl on 2026-12-30. Keep communication and telemetry items (acoustic modems, BlueComm optical); drop positioning-only and survey contract news.",
+      "technology": "underwater"
+    },
+    {
+      "id": "teledyne-marine-news",
+      "name": "Teledyne Marine news (Benthos acoustic modems)",
+      "url": "https://www.teledynemarine.com/en-us/news",
+      "kind": "html",
+      "category": "industry",
+      "topics_hint": [
+        "uwa-systems"
+      ],
+      "notes": "200 to curl on 2026-12-30. Most items are vehicles and imaging: keep modem and acoustic-network items only.",
+      "technology": "underwater"
+    },
+    {
+      "id": "uw-modem-vendors-weekly",
+      "name": "Acoustic modem and subsea wireless vendors (one combined weekly query)",
+      "kind": "web-search",
+      "category": "industry",
+      "topics_hint": [
+        "uwa-systems",
+        "underwater-nonacoustic",
+        "cross-medium-links"
+      ],
+      "notes": "One or two searches a week; keep only items with their own dated vendor or trade-press page. Probe 2026-12-30: hydromea.com/news and csignum.com/news answered 200 to curl; the guessed news URLs for EvoLogics, Kongsberg, Water Linked and Subnero returned 404 (find the real ones before adding a named source). If a vendor starts producing, split it out as its own source.",
+      "technology": "underwater"
+    },
+    {
+      "id": "marine-tech-trade-press",
+      "name": "Marine technology trade press",
+      "url": "https://www.oceannews.com/news",
+      "kind": "html",
+      "category": "industry",
+      "topics_hint": [
+        "uwa-systems",
+        "uwa-networking",
+        "cross-medium-links"
+      ],
+      "notes": "200 to curl on 2026-12-30: oceannews.com/news, hydro-international.com/news, marinetechnologynews.com/news. marinelink.com and unmannedsystemstechnology.com returned 403 to curl. Read the listings by title for communication items; most news is survey, vehicles and offshore energy and is out of scope. Prefer the vendor's or programme's own page as the entry url when the trade item is a rewrite.",
+      "technology": "underwater"
+    },
+    {
+      "id": "uw-defense-programmes",
+      "name": "Navy and defence programmes — public announcements",
+      "kind": "web-search",
+      "category": "industry",
+      "topics_hint": [
+        "uwa-systems",
+        "cross-medium-links",
+        "uwa-networking"
+      ],
+      "notes": "Public sources only (press releases, navalnews.com, official programme pages). Report the source's claim as its claim, with no capability speculation. navalnews.com 200 to curl on 2026-12-30.",
+      "technology": "underwater"
+    },
+    {
+      "id": "cn-uwa-news",
+      "name": "中文 — 水声通信 / 跨介质通信 新闻与成果",
+      "kind": "web-search",
+      "category": "industry",
+      "topics_hint": [
+        "uwa-systems",
+        "cross-medium-links",
+        "uwa-phy"
+      ],
+      "notes": "Institute and university pages (中国科学院声学研究所, 哈尔滨工程大学, 西北工业大学, 厦门大学, 浙江大学, 中国海洋大学), 科技日报 / 中国科学报 and trade media. ioa.cas.cn did not answer curl on 2026-12-30. Keep only items with a dated page and technical content (rate, range, depth, band, trial site); a ceremony or a funding notice with no technical content is dropped.",
+      "technology": "underwater"
+    },
+    {
+      "id": "cn-uwa-journals",
+      "name": "中文期刊 — 声学学报 / 应用声学 / 哈尔滨工程大学学报 / 水下无人系统学报",
+      "kind": "web-search",
+      "category": "academia",
+      "topics_hint": [
+        "uwa-phy",
+        "uwa-channel",
+        "cross-medium-links"
+      ],
+      "notes": "Write an entry only when the abstract page was read; CNKI pages are often gated, so prefer the journal's own site.",
+      "technology": "underwater"
+    },
+    {
       "id": "arxiv-cs-ni-cellular",
       "name": "arxiv.org cs.NI — cellular papers",
       "url": "https://arxiv.org/list/cs.NI/current",
@@ -1497,16 +1707,118 @@ window.SOURCES_DATA = {
       "technology": "nearlink"
     },
     {
-      "id": "arxiv-over-the-air-computation",
-      "name": "arxiv search listing — over-the-air computation (AirComp)",
-      "url": "https://arxiv.org/search/?query=%22over-the-air+computation%22&searchtype=all&order=-announced_date_first&size=25",
+      "id": "arxiv-distributed-llm-inference",
+      "name": "arxiv search listing — distributed / collaborative LLM inference across devices",
+      "url": "https://arxiv.org/search/?query=%22LLM+inference%22+AND+%28distributed+OR+collaborative%29+AND+%28edge+OR+mobile+OR+devices%29&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
       "kind": "html",
       "category": "academia",
       "topics_hint": [
-        "over-the-air-computation",
-        "edge-federated-learning"
+        "distributed-inference",
+        "compute-offloading"
       ],
-      "notes": "Added 2026-11-05 (通算一体 re-scope). The purest communication–computing integration line: the channel computes the sum. Over-the-air FL papers are plentiful and often incremental power-control variants — keep the ones with a new computation target (inference, MoE, non-sum functions), a hardware/SDR demo, or a short-range-link evaluation.",
+      "notes": "Added 2026-12-30 (domain narrowed to AI inference offloading over WLAN / short-range links). Core listing: one model across several phones, laptops or edge boxes; sharding; layer placement under memory limits. Datacentre-only serving papers are drops. Tested 2026-12-30: 48 results, on target.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-llm-over-wifi",
+      "name": "arxiv search listing — LLM / VLM workloads over Wi-Fi",
+      "url": "https://arxiv.org/search/?query=LLM+Wi-Fi+inference&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "edge-ai-networking",
+        "compute-offloading",
+        "offload-energy"
+      ],
+      "notes": "Added 2026-12-30 (domain narrowed to AI inference offloading over WLAN / short-range links). Anything measuring or designing LLM / VLM inference over a WLAN. Papers that use an LLM to manage Wi-Fi route to the WiFi scout. Query form untested 2026-12-30 (bracketed forms returned nothing): tune on first run and record the working form here.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-kv-cache-transfer",
+      "name": "arxiv search listing — KV-cache migration / transfer / handover",
+      "url": "https://arxiv.org/search/?query=%22KV+cache%22+AND+%28migration+OR+handover+OR+transfer+OR+edge+OR+device%29&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "session-continuity",
+        "compute-offloading"
+      ],
+      "notes": "Added 2026-12-30 (domain narrowed to AI inference offloading over WLAN / short-range links). Session state across nodes: migration versus re-prefill, compression, handover. Single-machine cache-eviction papers are drops. Tested 2026-12-30: 55 results, on target.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-speculative-decoding-edge",
+      "name": "arxiv search listing — device-edge speculative decoding and model routing",
+      "url": "https://arxiv.org/search/?query=%22speculative+decoding%22+AND+%28edge+OR+device+OR+cloud%29&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "compute-offloading"
+      ],
+      "notes": "Added 2026-12-30 (domain narrowed to AI inference offloading over WLAN / short-range links). Collaboration modes between a small local model and a larger remote one, with the link in the evaluation. Tested 2026-12-30: 85 results, some single-machine papers to drop.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-ai-traffic-qos",
+      "name": "arxiv search listing — LLM / agent traffic characterisation and QoS",
+      "url": "https://arxiv.org/search/?query=LLM+traffic+wireless+measurement&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "edge-ai-networking"
+      ],
+      "notes": "Added 2026-12-30 (domain narrowed to AI inference offloading over WLAN / short-range links). Traffic models, traces, TTFT / per-token objectives, tail latency, QoE metrics for inference sessions. Query form untested 2026-12-30: tune on first run. arXiv simple search fails on quoted phrases inside brackets and on a leading bracket.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-on-device-llm-provider",
+      "name": "arxiv search listing — on-device LLM runtime capacity on phones and laptops",
+      "url": "https://arxiv.org/search/?query=%22on-device+LLM%22+AND+%28memory+OR+energy+OR+smartphone+OR+latency%29&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "on-device-inference",
+        "offload-energy"
+      ],
+      "notes": "Added 2026-12-30 (domain narrowed to AI inference offloading over WLAN / short-range links). Readmitted on-device material, only where it sets what a device can offer as a provider: memory mapping, storage paging, GPU / NPU offload limits, energy per token. New chips and compression methods alone are drops. Tested 2026-12-30: 47 results.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-glasses-wearable-offload",
+      "name": "arxiv search listing — smart glasses / wearable AI offload",
+      "url": "https://arxiv.org/search/?query=%22smart+glasses%22+AND+%28offloading+OR+VLM+OR+LLM+OR+latency%29&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "wearable-offload",
+        "offload-energy"
+      ],
+      "notes": "Added 2026-12-30 (domain narrowed to AI inference offloading over WLAN / short-range links). End-to-end glasses and wearable systems that send AI work to a phone, host or cloud. Tested 2026-12-30: 7 results.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-compute-discovery-agents",
+      "name": "arxiv search listing — compute / agent discovery and capability advertisement",
+      "url": "https://arxiv.org/search/?query=%22agent+discovery%22+AND+%28network+OR+protocol+OR+wireless+OR+edge%29&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "compute-discovery",
+        "edge-ai-networking"
+      ],
+      "notes": "Added 2026-12-30 (domain narrowed to AI inference offloading over WLAN / short-range links). How compute or agents are advertised and selected; MCP / A2A discovery cost on local networks; compute-aware routing. Tested 2026-12-30: 6 results, half off-topic.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-offload-security",
+      "name": "arxiv search listing — security and privacy of offloaded inference",
+      "url": "https://arxiv.org/search/?query=%22LLM+inference%22+AND+%28attestation+OR+verifiable%29&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "offload-security"
+      ],
+      "notes": "Added 2026-12-30 (domain narrowed to AI inference offloading over WLAN / short-range links). Provider attestation, proof of execution, token-stream side channels. Keep only with a remote-execution setting. Query form untested 2026-12-30: tune on first run.",
       "technology": "edge-ai"
     },
     {
@@ -1517,48 +1829,9 @@ window.SOURCES_DATA = {
       "category": "academia",
       "topics_hint": [
         "compute-offloading",
-        "task-oriented-communication"
+        "distributed-inference"
       ],
       "notes": "Added 2026-11-05. Successor to the retired arxiv-on-device-llm as the highest-volume listing. Prefer papers measured over a real Wi-Fi/BT/5G link; simulated-link papers are fine but must be labelled as such in the entry.",
-      "technology": "edge-ai"
-    },
-    {
-      "id": "arxiv-compute-offloading",
-      "name": "arxiv search listing — computation / inference offloading",
-      "url": "https://arxiv.org/search/?query=offloading+inference+edge&searchtype=all&order=-announced_date_first&size=25",
-      "kind": "html",
-      "category": "academia",
-      "topics_hint": [
-        "compute-offloading",
-        "edge-orchestration"
-      ],
-      "notes": "The user named AI/computation offloading as a first-class topic (2026-08-28) and it is the core of 通算一体. 2026-09-23: converted to a dated listing. 2026-11-05: apply the wireless-link gate — offloading papers that decide on cost/accuracy with no link model are drops.",
-      "technology": "edge-ai"
-    },
-    {
-      "id": "arxiv-task-oriented-communication",
-      "name": "arxiv search listing — task-oriented / semantic communication for inference",
-      "url": "https://arxiv.org/search/?query=task-oriented+communication+inference&searchtype=all&order=-announced_date_first&size=25",
-      "kind": "html",
-      "category": "academia",
-      "topics_hint": [
-        "task-oriented-communication",
-        "compute-offloading"
-      ],
-      "notes": "Added 2026-11-05. Keep work whose objective is a downstream computation (task accuracy vs bits). Pure semantic-coding PHY work with no computation target, or framed as a 6G air-interface proposal, routes to the cellular scout.",
-      "technology": "edge-ai"
-    },
-    {
-      "id": "arxiv-federated-edge",
-      "name": "arxiv search listing — wireless federated & distributed learning",
-      "url": "https://arxiv.org/search/?query=wireless+federated+learning&searchtype=all&order=-announced_date_first&size=25",
-      "kind": "html",
-      "category": "academia",
-      "topics_hint": [
-        "edge-federated-learning",
-        "over-the-air-computation"
-      ],
-      "notes": "2026-11-05: query narrowed from 'federated learning on-device' to 'wireless federated learning'. The bar is unchanged — mostly incremental; ingest only papers with a real systems or wireless-link contribution, a released artifact, or a deployment.",
       "technology": "edge-ai"
     },
     {
@@ -1570,7 +1843,7 @@ window.SOURCES_DATA = {
       "topics_hint": [
         "compute-offloading",
         "edge-ai-networking",
-        "edge-orchestration"
+        "home-edge-ai"
       ],
       "notes": "2026-11-05: query narrowed from 'edge inference' to 'wireless edge inference' — the old query was dominated by on-device compute papers that now fail the gate.",
       "technology": "edge-ai"
@@ -1582,11 +1855,11 @@ window.SOURCES_DATA = {
       "kind": "html",
       "category": "academia",
       "topics_hint": [
-        "edge-orchestration",
+        "distributed-inference",
         "compute-offloading",
-        "edge-federated-learning"
+        "on-device-inference"
       ],
-      "notes": "cs.DC is dominated by HPC and datacentre work. 2026-11-05: ask the fetch only for papers whose title/abstract names a wireless link, mobile/MEC edge, or a bandwidth-constrained device–edge hop. 2026-12-07 (user-approved): part of the every-run /recent sweep (SKILL.md Workflow step 2a); SKIP-EXEMPT, never auto-skip on cf>=3.",
+      "notes": "2026-12-30: now a primary listing. Shortlist distributed / collaborative LLM inference on phones, laptops and edge boxes, model sharding, KV-cache transfer, heterogeneous device clusters, on-device runtime memory behaviour. cs.DC is dominated by HPC and datacentre work. 2026-11-05: ask the fetch only for papers whose title/abstract names a wireless link, mobile/MEC edge, or a bandwidth-constrained device–edge hop. 2026-12-07 (user-approved): part of the every-run /recent sweep (SKILL.md Workflow step 2a); SKIP-EXEMPT, never auto-skip on cf>=3.",
       "technology": "edge-ai"
     },
     {
@@ -1596,66 +1869,12 @@ window.SOURCES_DATA = {
       "kind": "html",
       "category": "academia",
       "topics_hint": [
+        "edge-ai-networking",
         "compute-offloading",
-        "edge-orchestration",
-        "edge-ai-networking"
+        "compute-discovery",
+        "session-continuity"
       ],
-      "notes": "Added 2026-12-07 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Offloading, MEC and edge-cloud scheduling papers are filed here without matching the search listings' phrases (AeroGLIDER 2611.36975). The WiFi scout reads the same listing for Wi-Fi; judge it here only for the wireless-link gate. SKIP-EXEMPT: never auto-skip on cf>=3.",
-      "technology": "edge-ai"
-    },
-    {
-      "id": "arxiv-eess-iv-recent",
-      "name": "arxiv eess.IV /recent — image & video processing",
-      "url": "https://arxiv.org/list/eess.IV/recent?skip=0&show=2000",
-      "kind": "html",
-      "category": "academia",
-      "topics_hint": [
-        "compute-offloading",
-        "task-oriented-communication"
-      ],
-      "notes": "Added 2026-12-07 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Device-edge-cloud video generation, streaming and analytics over constrained links. Most of the listing is medical imaging and codecs: take only titles naming edge, cloud, device, streaming, bandwidth, wireless or split. SKIP-EXEMPT: never auto-skip on cf>=3.",
-      "technology": "edge-ai"
-    },
-    {
-      "id": "arxiv-cs-it-recent",
-      "name": "arxiv cs.IT /recent — information theory",
-      "url": "https://arxiv.org/list/cs.IT/recent?skip=0&show=2000",
-      "kind": "html",
-      "category": "academia",
-      "topics_hint": [
-        "over-the-air-computation",
-        "task-oriented-communication",
-        "edge-federated-learning"
-      ],
-      "notes": "Added 2026-12-07 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). AirComp, integrated sensing-communication-computation and wireless FL theory. Pure PHY papers with no computation target route to the cellular scout. SKIP-EXEMPT: never auto-skip on cf>=3.",
-      "technology": "edge-ai"
-    },
-    {
-      "id": "arxiv-eess-sp-recent",
-      "name": "arxiv eess.SP /recent — signal processing",
-      "url": "https://arxiv.org/list/eess.SP/recent?skip=0&show=2000",
-      "kind": "html",
-      "category": "academia",
-      "topics_hint": [
-        "over-the-air-computation",
-        "edge-federated-learning",
-        "task-oriented-communication"
-      ],
-      "notes": "Added 2026-12-08 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Read by title (about 180 papers a week). AirComp, ISAC-assisted federated learning and task-oriented transmission. Pure PHY papers with no computation target route to the cellular scout. SKIP-EXEMPT: never auto-skip on cf>=3.",
-      "technology": "edge-ai"
-    },
-    {
-      "id": "arxiv-eess-sy-recent",
-      "name": "arxiv eess.SY /recent — systems & control",
-      "url": "https://arxiv.org/list/eess.SY/recent?skip=0&show=2000",
-      "kind": "html",
-      "category": "academia",
-      "topics_hint": [
-        "compute-offloading",
-        "task-oriented-communication",
-        "edge-orchestration"
-      ],
-      "notes": "Added 2026-12-25 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Read by title (196 papers in the 21-25 December listing). Origin: WiFetch (2612.40395) is listed here and reached this scout only through the WiFi scout. Most of the listing is power systems and pure control theory: take only papers that compute over a wireless link. SKIP-EXEMPT: never auto-skip on cf>=3.",
+      "notes": "2026-12-30: shortlist titles pairing LLM / VLM / agent / inference / token with a network, WLAN, roaming, traffic or QoS term; skip vehicular / UAV / satellite / MEC task-offloading RL. Added 2026-12-07 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Offloading, MEC and edge-cloud scheduling papers are filed here without matching the search listings' phrases (AeroGLIDER 2611.36975). The WiFi scout reads the same listing for Wi-Fi; judge it here only for the wireless-link gate. SKIP-EXEMPT: never auto-skip on cf>=3.",
       "technology": "edge-ai"
     },
     {
@@ -1666,10 +1885,50 @@ window.SOURCES_DATA = {
       "category": "academia",
       "topics_hint": [
         "compute-offloading",
-        "edge-ai-networking",
-        "edge-orchestration"
+        "distributed-inference",
+        "edge-ai-networking"
       ],
       "notes": "Added 2026-12-08 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). KEYWORD CHECK ONLY: about 1,650 papers a week, so curl the page and filter titles with the pattern in step 2a; never read the whole listing into context. SKIP-EXEMPT: never auto-skip on cf>=3.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-cs-cl-recent",
+      "name": "arxiv cs.CL /recent — computation & language (keyword check)",
+      "url": "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "distributed-inference",
+        "compute-offloading",
+        "on-device-inference"
+      ],
+      "notes": "Added 2026-12-30. KEYWORD CHECK ONLY (large listing): curl and filter titles with the step 2a pattern. LLM-serving papers about device-edge collaboration, speculative decoding and KV-cache sharing are filed here without any networking word.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-eess-sy-recent",
+      "name": "arxiv eess.SY /recent — systems & control",
+      "url": "https://arxiv.org/list/eess.SY/recent?skip=0&show=2000",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "edge-ai-networking",
+        "compute-offloading"
+      ],
+      "notes": "Added 2026-12-25 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Read by title (196 papers in the 21-25 December listing). Origin: WiFetch (2612.40395) is listed here and reached this scout only through the WiFi scout. Most of the listing is power systems and pure control theory: take only papers that compute over a wireless link. SKIP-EXEMPT: never auto-skip on cf>=3.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "arxiv-eess-iv-recent",
+      "name": "arxiv eess.IV /recent — image & video processing",
+      "url": "https://arxiv.org/list/eess.IV/recent?skip=0&show=2000",
+      "kind": "html",
+      "category": "academia",
+      "topics_hint": [
+        "compute-offloading",
+        "wearable-offload"
+      ],
+      "notes": "2026-12-30: keep only device-edge video / VLM inference systems; drop semantic coding. Added 2026-12-07 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). Device-edge-cloud video generation, streaming and analytics over constrained links. Most of the listing is medical imaging and codecs: take only titles naming edge, cloud, device, streaming, bandwidth, wireless or split. SKIP-EXEMPT: never auto-skip on cf>=3.",
       "technology": "edge-ai"
     },
     {
@@ -1679,23 +1938,9 @@ window.SOURCES_DATA = {
       "kind": "html",
       "category": "academia",
       "topics_hint": [
-        "compute-offloading",
-        "on-device-inference"
+        "compute-offloading"
       ],
-      "notes": "Added 2026-12-08 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). KEYWORD CHECK ONLY: about 700 papers a week, so curl and filter titles with the pattern in step 2a. Cloud- or edge-assisted robot policies whose design depends on link delay. SKIP-EXEMPT: never auto-skip on cf>=3.",
-      "technology": "edge-ai"
-    },
-    {
-      "id": "ieee-comsoc-venues",
-      "name": "IEEE ComSoc venues — JSAC / TWC / TMC / INFOCOM / ICC (integrated communication & computation)",
-      "kind": "web-search",
-      "category": "academia",
-      "topics_hint": [
-        "over-the-air-computation",
-        "compute-offloading",
-        "task-oriented-communication"
-      ],
-      "notes": "Added 2026-11-05. The 通算一体 literature is published here first as special issues and calls (JSAC/TWC special issues on communication–computation integration, INFOCOM accepted papers). Many have arxiv versions — dedupe by title before writing; a special-issue call itself is not an entry.",
+      "notes": "2026-12-30: lower priority. Keep a robot paper only when the model is VLM / VLA class and the split or offload over Wi-Fi or a measured link is the contribution. Added 2026-12-08 (user-approved). Part of the every-run /recent sweep (SKILL.md Workflow step 2a). KEYWORD CHECK ONLY: about 700 papers a week, so curl and filter titles with the pattern in step 2a. Cloud- or edge-assisted robot policies whose design depends on link delay. SKIP-EXEMPT: never auto-skip on cf>=3.",
       "technology": "edge-ai"
     },
     {
@@ -1704,11 +1949,64 @@ window.SOURCES_DATA = {
       "kind": "web-search",
       "category": "academia",
       "topics_hint": [
-        "compute-offloading",
-        "home-edge-ai",
-        "on-device-inference"
+        "distributed-inference",
+        "wearable-offload",
+        "on-device-inference",
+        "home-edge-ai"
       ],
       "notes": "Seasonal. Measurement-grade systems work over real links (phone ↔ glasses, AP-hosted compute) lands here. Camera-ready preprints appear 1-2 months before each conference — bump to daily around MobiSys (June), MobiCom (autumn), SenSys (November). 2026-11-05: on-device-only papers from these venues now fail the gate.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "ieee-comsoc-venues",
+      "name": "IEEE ComSoc venues — JSAC / TWC / TMC / INFOCOM / ICC (integrated communication & computation)",
+      "kind": "web-search",
+      "category": "academia",
+      "topics_hint": [
+        "compute-offloading",
+        "edge-ai-networking",
+        "session-continuity"
+      ],
+      "notes": "Added 2026-11-05. The 通算一体 literature is published here first as special issues and calls (JSAC/TWC special issues on communication–computation integration, INFOCOM accepted papers). Many have arxiv versions — dedupe by title before writing; a special-issue call itself is not an entry.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "distributed-inference-projects",
+      "name": "Open-source distributed / local-cluster inference projects (prima.cpp, exo, llama.cpp RPC, distributed-llama, Petals)",
+      "url": "https://api.github.com/repos/{owner}/{repo}/releases?per_page=5",
+      "kind": "direct-api",
+      "category": "industry",
+      "topics_hint": [
+        "distributed-inference",
+        "on-device-inference",
+        "compute-discovery"
+      ],
+      "notes": "Added 2026-12-30, untested. Repos to poll: Lizonghang/prima.cpp, exo-explore/exo, b4rtaz/distributed-llama, bigscience-workshop/petals; for ggml-org/llama.cpp use web search (its releases are per-commit builds). Fall back to /commits or /tags when a repo publishes no releases. Ingest a release or write-up only when it changes what a multi-device ring can do (new device class, scheduler, memory handling, measured tokens per second across devices). Routine version bumps are drops.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "phone-llm-runtimes",
+      "name": "Phone / laptop LLM runtimes as providers (MNN, MLC, ExecuTorch, LiteRT, HarmonyOS, Core ML)",
+      "kind": "web-search",
+      "category": "industry",
+      "topics_hint": [
+        "on-device-inference",
+        "offload-energy"
+      ],
+      "notes": "Added 2026-12-30. Provider-capacity angle only: how large a model a phone or laptop can host, memory and storage behaviour, OS limits on background compute, measured tokens per second and energy. Launch announcements with only TOPS figures are drops.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "wifi-vendor-ai-offload",
+      "name": "Wi-Fi chip and AP vendors — AI offload and AI-traffic features in products",
+      "kind": "web-search",
+      "category": "industry",
+      "topics_hint": [
+        "home-edge-ai",
+        "edge-ai-networking",
+        "compute-discovery"
+      ],
+      "notes": "Added 2026-12-30. Product and white-paper material on AP-side compute for client AI workloads and on handling AI traffic. A change to a Wi-Fi mechanism routes to the WiFi scout; standardization documents are out of scope.",
       "technology": "edge-ai"
     },
     {
@@ -1717,8 +2015,8 @@ window.SOURCES_DATA = {
       "kind": "web-search",
       "category": "industry",
       "topics_hint": [
-        "on-device-inference",
-        "compute-offloading"
+        "wearable-offload",
+        "offload-energy"
       ],
       "notes": "Added 2026-11-05 — the most short-range-specific line in the domain: wearables that tether their AI compute to a phone over Wi-Fi / Bluetooth (or UWB/NearLink). Keep items that state what runs where and over which link; a feature-list refresh is a drop.",
       "technology": "edge-ai"
@@ -1730,7 +2028,7 @@ window.SOURCES_DATA = {
       "category": "industry",
       "topics_hint": [
         "home-edge-ai",
-        "edge-ai-networking"
+        "compute-discovery"
       ],
       "notes": "User-requested 2026-08-28 and now central to the domain: the wireless box as the compute node. Covers AI-capable CPE silicon (Qualcomm Dragonwing / Networking Pro, Broadcom, MediaTek Filogic with NPU), router vendors adding on-box inference, FTTR gateways. A finding about the Wi-Fi mechanism itself routes to wifi_research_scout — this source is for the compute story on the box.",
       "technology": "edge-ai"
@@ -1742,9 +2040,9 @@ window.SOURCES_DATA = {
       "kind": "html",
       "category": "industry",
       "topics_hint": [
-        "compute-offloading",
+        "wearable-offload",
         "home-edge-ai",
-        "on-device-inference"
+        "compute-offloading"
       ],
       "notes": "2026-11-05: re-targeted from NPU/AI-PC launches (now out of scope) to Qualcomm's cross-device AI (phone ↔ glasses/PC split over Wi-Fi/BT) and gateway compute. Snapdragon NPU launches are drops unless the announcement is about splitting work across a link.",
       "technology": "edge-ai"
@@ -1755,24 +2053,11 @@ window.SOURCES_DATA = {
       "kind": "web-search",
       "category": "industry",
       "topics_hint": [
-        "compute-offloading",
+        "distributed-inference",
         "home-edge-ai",
-        "edge-ai-networking"
+        "compute-discovery"
       ],
       "notes": "2026-11-05: re-targeted from Ascend/端侧大模型 to Huawei's communication–computing integration material (通算一体 white papers, 星闪/Wi-Fi + AI cross-device collaboration, router/FTTR compute). Chinese first; cross-check HDC announcements against the landing-confirmation guard. 2026-12-15 (user-approved 11b review): cadence set to weekly. Dry since the 11-05 re-scope (cf 4); kept because Chinese 通算一体 and MEC material is published in bursts around white-paper and plenary dates. Disable if still dry at the 2027-01-15 review.",
-      "technology": "edge-ai"
-    },
-    {
-      "id": "operator-computing-network",
-      "name": "Operators & industry bodies — 算力网络 / 通算融合 (China Mobile, IMT-2030 推进组, CCSA)",
-      "kind": "web-search",
-      "category": "industry",
-      "topics_hint": [
-        "edge-orchestration",
-        "edge-ai-networking",
-        "compute-offloading"
-      ],
-      "notes": "Added 2026-11-05. Where the 通算一体 term itself is defined and pushed (operator white papers, IMT-2030 推进组 reports, CCSA study items). Ingest documents with technical content; conference-keynote slogans are drops. Pure wide-area 算力网络 (datacentre interconnect) with no wireless access angle is a drop; RAN-side items route to cellular.",
       "technology": "edge-ai"
     },
     {
@@ -1781,23 +2066,36 @@ window.SOURCES_DATA = {
       "kind": "web-search",
       "category": "industry",
       "topics_hint": [
-        "compute-offloading",
+        "wearable-offload",
         "home-edge-ai",
-        "on-device-inference"
+        "distributed-inference"
       ],
       "notes": "2026-11-05: re-targeted from 端侧大模型 to Chinese communication–computing integration news (router/FTTR compute, phone ↔ wearable AI collaboration, 星闪 + AI). Apply the year-disambiguation clause rigorously — Chinese sources routinely write dates without a year. 2026-12-15 (user-approved 11b review): cadence set to weekly. Dry since the 11-05 re-scope (cf 4); kept because Chinese 通算一体 and MEC material is published in bursts around white-paper and plenary dates. Disable if still dry at the 2027-01-15 review.",
       "technology": "edge-ai"
     },
     {
-      "id": "etsi-mec-ai",
-      "name": "ETSI MEC — AI workloads on the operator edge",
+      "id": "operator-computing-network",
+      "name": "Operators & industry bodies — 算力网络 / 通算融合 (China Mobile, IMT-2030 推进组, CCSA)",
+      "kind": "web-search",
+      "category": "industry",
+      "topics_hint": [
+        "compute-discovery",
+        "edge-ai-networking"
+      ],
+      "notes": "Added 2026-11-05. Where the 通算一体 term itself is defined and pushed (operator white papers, IMT-2030 推进组 reports, CCSA study items). Ingest documents with technical content; conference-keynote slogans are drops. Pure wide-area 算力网络 (datacentre interconnect) with no wireless access angle is a drop; RAN-side items route to cellular.",
+      "technology": "edge-ai"
+    },
+    {
+      "id": "sdo-neighbours",
+      "name": "Neighbouring standards work outside IEEE 802 (3GPP split AI/ML, IETF CATS, Wi-Fi Alliance, WBA, CCSA)",
       "kind": "web-search",
       "category": "standards",
       "topics_hint": [
-        "edge-orchestration",
-        "compute-offloading"
+        "compute-discovery",
+        "edge-ai-networking",
+        "session-continuity"
       ],
-      "notes": "BOUNDARY SOURCE — read the routing rule first. MEC infrastructure itself stays in cellular's `mec` bin (user decision 2026-08-28); this source exists to catch the computation-on-MEC items and to route the pure-infrastructure ones to cellular_research_scout. Expect to route more than you keep. 2026-12-15 (user-approved 11b review): cadence set to weekly. Dry since the 11-05 re-scope (cf 4); kept because Chinese 通算一体 and MEC material is published in bursts around white-paper and plenary dates. Disable if still dry at the 2027-01-15 review.",
+      "notes": "Added 2026-12-30; replaces etsi-mec-ai. IEEE 802 documents stay out of scope (wifi_research_scout Step 4a) — never fetch or summarise them here. Ingest a published specification, report or adopted draft with technical content; meeting chatter is a drop.",
       "technology": "edge-ai"
     }
   ]

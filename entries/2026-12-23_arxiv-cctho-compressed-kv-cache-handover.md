@@ -9,7 +9,7 @@ title_zh: "低时延边缘大模型切换中的压缩 KV 缓存迁移（基站�
 url: "https://arxiv.org/abs/2612.33777"
 source_quality: full
 topics: [MEC, edge-LLM, handover, KV-cache]
-topic_primary: edge-orchestration
+topic_primary: session-continuity
 topics_secondary: [compute-offloading]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.33777v1/schematic_illustration_v3.png"

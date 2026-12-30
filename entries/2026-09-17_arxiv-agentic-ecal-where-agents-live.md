@@ -9,7 +9,7 @@ title_zh: "智能体应部署在何处？面向边缘-云连续体的智能体�
 url: "https://arxiv.org/abs/2609.18283"
 source_quality: full
 topics: [agentic-AI, multi-agent-orchestration, energy-modeling, LLM-serving]
-topic_primary: edge-orchestration
+topic_primary: on-device-inference
 topics_secondary: [compute-offloading]
 novelty_score: 4
 ---

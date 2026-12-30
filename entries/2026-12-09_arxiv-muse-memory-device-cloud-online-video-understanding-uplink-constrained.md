@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2612.01295"
 source_quality: full
 topics: [device-cloud-collaboration, VideoLLM, uplink-bandwidth, frame-selection, visual-token-memory, online-video-understanding]
 topic_primary: compute-offloading
-topics_secondary: [task-oriented-communication]
+topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.01295v1/figure/fig1_left.png"
 cover_kind: figure

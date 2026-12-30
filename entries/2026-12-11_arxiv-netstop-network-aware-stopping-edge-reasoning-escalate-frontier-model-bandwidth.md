@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2612.14117"
 source_quality: full
 topics: [edge-cloud-collaboration, small-reasoning-models, optimal-stopping, variable-bandwidth-link, shared-link-contention, escalation-to-frontier-model]
 topic_primary: compute-offloading
-topics_secondary: [edge-orchestration]
+topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.14117v1/fig_arch.png"
 cover_kind: figure

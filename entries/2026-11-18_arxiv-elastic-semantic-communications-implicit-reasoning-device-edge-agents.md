@@ -9,8 +9,8 @@ title_zh: "弹性语义通信：设备端运行可变深度隐式推理，仅当
 url: "https://arxiv.org/abs/2611.20399"
 source_quality: full
 topics: [elastic-semantic-communication, implicit-reasoning, device-edge-inference, ai-agent-networks, state-transfer, wireless-conditions]
-topic_primary: task-oriented-communication
-topics_secondary: [compute-offloading, edge-ai-networking]
+topic_primary: compute-offloading
+topics_secondary: [edge-ai-networking]
 novelty_score: 3
 ---
 

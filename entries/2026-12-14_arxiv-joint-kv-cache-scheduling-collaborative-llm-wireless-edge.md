@@ -9,7 +9,7 @@ title_zh: "无线边缘网络中协同 LLM 推理的联合 KV 缓存调度与资
 url: "https://arxiv.org/abs/2612.16402"
 source_quality: full
 topics: [KV-cache, LLM-serving, resource-allocation, wireless-edge]
-topic_primary: compute-offloading
+topic_primary: home-edge-ai
 topics_secondary: []
 novelty_score: 3
 ---

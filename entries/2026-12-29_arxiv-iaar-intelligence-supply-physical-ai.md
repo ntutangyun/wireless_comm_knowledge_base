@@ -9,8 +9,8 @@ title_zh: "面向物理 AI 的“智能即资源”：定义、指标与框架�
 url: "https://arxiv.org/abs/2612.41705"
 source_quality: full
 topics: [physical-AI, local-edge-collaboration, runtime-state, offloading]
-topic_primary: compute-offloading
-topics_secondary: [edge-ai-networking]
+topic_primary: edge-ai-networking
+topics_secondary: []
 novelty_score: 3
 cover: "assets/2026-12-29_arxiv-iaar-intelligence-supply-physical-ai/cover.png"
 cover_kind: screenshot

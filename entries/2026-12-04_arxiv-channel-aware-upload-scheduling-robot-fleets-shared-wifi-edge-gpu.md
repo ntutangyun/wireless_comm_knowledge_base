@@ -9,8 +9,8 @@ title_zh: "先喂最饿的机器人，但别一拥而上：共享 Wi-Fi 与边�
 url: "https://arxiv.org/abs/2612.03963"
 source_quality: full
 topics: [VLA, robot-fleet, 802.11ax, edge-GPU, batching, TCP, upload-scheduling, offloading]
-topic_primary: compute-offloading
-topics_secondary: [edge-orchestration, home-edge-ai]
+topic_primary: edge-ai-networking
+topics_secondary: [home-edge-ai]
 novelty_score: 3
 ---
 

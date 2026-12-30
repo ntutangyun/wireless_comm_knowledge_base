@@ -9,7 +9,7 @@ title_zh: "基于 Wi-Fi 6E 的多节点共享边缘 AI 推理性能评估"
 url: "https://arxiv.org/abs/2612.24451"
 source_quality: full
 topics: [edge AI inference, inference offloading, Wi-Fi 6E, roadside units, object detection, YOLOv5, multi-node contention]
-topic_primary: compute-offloading
+topic_primary: home-edge-ai
 novelty_score: 3
 ---
 

@@ -10,7 +10,7 @@ url: "https://arxiv.org/abs/2612.10795"
 source_quality: full
 topics: [zero-streaming, video-queries, vision-language-model, uplink-bandwidth, edge-cloud, captions, frame-retrieval]
 topic_primary: compute-offloading
-topics_secondary: [task-oriented-communication]
+topics_secondary: []
 novelty_score: 3
 ---
 

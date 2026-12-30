@@ -19,16 +19,22 @@ Entries carry a `technology` field and the viewer groups them by domain:
 | `uwb` | Ultra-Wideband (UWB) |
 | `nearlink` | NearLink / SparkLink |
 | `edge-ai` | Communication–Computing Integration (通算一体) |
+| `underwater` | Underwater Acoustic & Cross-Medium Communication (水声通信与跨介质通信) |
 
 The first six are radio technologies. `edge-ai` (the id is kept for link
-stability) is communication–computing integration: computation designed
-together with the wireless link that carries it, AI workloads first. It covers
-offloading and split inference over Wi-Fi, Bluetooth, cellular and satellite
-links, over-the-air and RF-domain computation, task-oriented communication,
-wireless federated learning, APs and gateways as compute nodes, and AI traffic
-over wireless networks. Pure on-device compute with no communication angle
-(chips, model compression, AI PCs) is out of scope. Findings whose substance is
-a radio mechanism belong in the radio domain that owns it, not here.
+stability) covers AI inference shared across devices that are connected by
+Wi-Fi or another short-range or home link, with large language, vision-language
+and agent workloads first: one model split across several devices, device–edge
+offloading and its collaboration modes, compute discovery and provider
+selection, session continuity under roaming, AI traffic and quality of service,
+power save and energy, access points and gateways as compute providers,
+wearables that offload, and the security of offloaded inference. Over-the-air
+computation, semantic communication and federated learning are out of scope
+unless the work is about model inference over a local wireless link (the domain
+was narrowed on 2026-12-30). Findings whose substance is a radio mechanism
+belong in the radio domain that owns it, not here. `underwater` covers
+underwater acoustic communication, links across the water–air boundary, and the
+optical, magnetic-induction and radio links used under water.
 
 The full domain and topic vocabularies live in `technologies.json` and
 `topics.json`.

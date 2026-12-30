@@ -9,7 +9,7 @@ title_zh: "车联网边缘大模型服务中跨切换 KV 缓存交易的组合�
 url: "https://arxiv.org/abs/2612.37445"
 source_quality: full
 topics: [MEC, vehicular, edge-LLM, handover, KV-cache, auction]
-topic_primary: edge-orchestration
+topic_primary: session-continuity
 topics_secondary: [compute-offloading]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.37445v1/fig1_system.png"

@@ -9,7 +9,7 @@ title_zh: "ProSwiftSNNI：网络约束下分布式安全神经网络推理的内
 url: "https://arxiv.org/abs/2612.20654"
 source_quality: full
 topics: [secure-inference, scheduling, cross-node-staging, bandwidth-constrained-delivery, function-secret-sharing]
-topic_primary: edge-orchestration
+topic_primary: offload-security
 topics_secondary: [compute-offloading]
 novelty_score: 3
 ---

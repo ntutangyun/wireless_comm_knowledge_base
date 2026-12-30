@@ -9,8 +9,8 @@ title_zh: "面向多用户无线边缘 VLM 推理的需求感知视觉 token 传
 url: "https://arxiv.org/abs/2612.12334"
 source_quality: full
 topics: [wireless-edge-inference, vision-language-model, visual-token-selection, uplink-bandwidth-allocation, goal-oriented-communication]
-topic_primary: compute-offloading
-topics_secondary: [task-oriented-communication]
+topic_primary: edge-ai-networking
+topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.12334v1/systemmodel-cropped-0929-01.png"
 cover_kind: figure

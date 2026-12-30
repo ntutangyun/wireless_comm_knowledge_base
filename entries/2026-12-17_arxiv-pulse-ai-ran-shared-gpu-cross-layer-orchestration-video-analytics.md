@@ -9,7 +9,7 @@ title_zh: "PULSE：面向共享 AI-RAN GPU 上视频分析的内存争用感知�
 url: "https://arxiv.org/abs/2612.23636"
 source_quality: full
 topics: [AI-RAN, video analytics, uplink offloading, GPU sharing, MAC scheduling, transport block size, commercial smartphones]
-topic_primary: edge-orchestration
+topic_primary: home-edge-ai
 novelty_score: 4
 ---
 

@@ -9,7 +9,7 @@ title_zh: "中国移动发布 6G 智能应用共创行动：6G 就近提供智�
 url: "https://www.news.cn/info/20261106/5d61f2af45b44d139d60fa48ff2f94a5/c.html"
 source_quality: full
 topics: [6G, computation-offloading, inference-offloading, operator-vision, China-Mobile]
-topic_primary: compute-offloading
+topic_primary: compute-discovery
 topics_secondary: [edge-ai-networking]
 novelty_score: 2
 ---
