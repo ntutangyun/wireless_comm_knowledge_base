@@ -1,26 +1,26 @@
 window.KB_DATA = {
   "schema_version": 6,
-  "last_updated": "2026-12-29",
-  "last_scanned": "2026-12-29",
+  "last_updated": "2026-12-30",
+  "last_scanned": "2026-12-30",
   "topic_counts": {
-    "LEO": 153,
+    "LEO": 154,
     "6G": 134,
     "O-RAN": 125,
-    "UWB": 117,
+    "UWB": 121,
+    "NearLink": 116,
     "802.11bn": 114,
-    "NearLink": 114,
-    "SparkLink": 103,
+    "SparkLink": 105,
     "Starlink": 80,
     "FCC": 78,
     "CSI": 76,
-    "ISAC": 67,
-    "BLE": 66,
-    "security": 64,
+    "ISAC": 69,
+    "BLE": 67,
+    "security": 66,
     "direct-to-device": 60,
     "WiFi-sensing": 59,
     "agentic-AI": 59,
+    "AI-RAN": 56,
     "NTN": 55,
-    "AI-RAN": 55,
     "5G-NR": 50,
     "scheduling": 49,
     "OpenAirInterface": 49,
@@ -32,8 +32,8 @@ window.KB_DATA = {
     "802.11be": 43,
     "xApp": 41,
     "LLM": 41,
+    "IoT": 40,
     "MAC-layer": 40,
-    "IoT": 39,
     "federated-learning": 37,
     "handover": 35,
     "spectrum-policy": 34,
@@ -46,7 +46,7 @@ window.KB_DATA = {
     "Part-15": 30,
     "MLO": 30,
     "energy-efficiency": 30,
-    "Wi-Fi 8": 28,
+    "Wi-Fi 8": 29,
     "automotive": 26,
     "ET Docket 26-245": 25,
     "massive-MIMO": 25,
@@ -69,18 +69,18 @@ window.KB_DATA = {
     "ray-tracing": 22,
     "802.11bq": 22,
     "802.11bp": 22,
+    "GNSS": 21,
+    "split-inference": 21,
     "SLB": 21,
     "Doppler": 21,
     "ranging": 21,
     "IMMW": 21,
-    "split-inference": 20,
     "resource-allocation": 20,
+    "Ka-band": 20,
     "LLM-agent": 20,
     "Open5GS": 20,
-    "GNSS": 20,
     "TGbt": 20,
     "ns-3": 19,
-    "Ka-band": 19,
     "NGSO": 19,
     "Sionna": 19,
     "TGbp": 19,
@@ -93,24 +93,25 @@ window.KB_DATA = {
     "REVmf": 18,
     "AMP": 18,
     "FR3": 17,
+    "OpenHarmony": 17,
     "D2D": 17,
+    "localization": 17,
     "Wi-Fi sensing": 17,
     "QoS": 17,
     "comment resolution": 17,
     "RIC": 17,
     "TGm": 17,
     "indoor-positioning": 17,
-    "OpenHarmony": 16,
+    "MEC": 16,
     "802.11ah": 16,
     "edge-AI": 16,
     "OFDM": 16,
-    "localization": 16,
     "Ericsson": 16,
     "channel-sounding": 16,
     "OFDMA": 16,
     "over-the-air-computation": 16,
     "intent-based-networking": 16,
-    "MEC": 15,
+    "open-source": 15,
     "OneWeb": 15,
     "Wi-Fi": 15,
     "sidelink": 15,
@@ -135,7 +136,9 @@ window.KB_DATA = {
     "V2X": 14,
     "inter-satellite-link": 14,
     "digital-car-key": 14,
-    "open-source": 13,
+    "task-offloading": 13,
+    "positioning": 13,
+    "SDR": 13,
     "RIS": 13,
     "embodied-intelligence": 13,
     "reinforcement-learning": 13,
@@ -151,12 +154,11 @@ window.KB_DATA = {
     "machine-learning": 13,
     "NearLink-audio": 13,
     "IMT-2030": 13,
+    "spoofing": 12,
     "AirComp": 12,
     "S-band": 12,
-    "positioning": 12,
-    "SDR": 12,
     "LE-Audio": 12,
-    "task-offloading": 12,
+    "testbed": 12,
     "Ku-band": 12,
     "FlexRIC": 12,
     "Open-RAN": 12,
@@ -166,13 +168,16 @@ window.KB_DATA = {
     "TG4ab": 12,
     "SA ballot recirculation": 12,
     "XR": 12,
+    "jamming": 11,
     "DRL": 11,
+    "CVE": 11,
     "LoRA": 11,
+    "benchmark": 11,
+    "roaming": 11,
     "private-5G": 11,
     "Verizon": 11,
     "mobility": 11,
     "speculative-decoding": 11,
-    "testbed": 11,
     "generative-AI": 11,
     "MSS": 11,
     "UPF": 11,
@@ -186,23 +191,24 @@ window.KB_DATA = {
     "AI-native": 11,
     "Co-TDMA": 11,
     "MARL": 11,
-    "spoofing": 11,
     "beam-hopping": 11,
     "CEIC2026": 11,
     "power-control": 11,
     "ambient-power": 11,
-    "CVE": 10,
+    "MediaTek": 10,
     "GPU": 10,
+    "HiSilicon": 10,
+    "wearables": 10,
     "measurement": 10,
     "HARQ": 10,
-    "roaming": 10,
     "HAPS": 10,
     "physical-layer-security": 10,
     "Japan": 10,
+    "RTLS": 10,
     "lossless-audio": 10,
     "multipath": 10,
+    "Qualcomm": 10,
     "near-RT-RIC": 10,
-    "benchmark": 10,
     "backscatter": 10,
     "eMBB": 10,
     "GNN": 10,
@@ -211,11 +217,9 @@ window.KB_DATA = {
     "DRU": 10,
     "inter-satellite-links": 10,
     "foundation-model": 10,
-    "jamming": 10,
-    "HiSilicon": 9,
+    "channel-estimation": 9,
+    "robotics": 9,
     "OpenWrt": 9,
-    "wearables": 9,
-    "MediaTek": 9,
     "6 GHz": 9,
     "transformer": 9,
     "edge-computing": 9,
@@ -226,14 +230,12 @@ window.KB_DATA = {
     "Amazon-Leo": 9,
     "digital twin": 9,
     "mid-band": 9,
-    "RTLS": 9,
     "deep-reinforcement-learning": 9,
     "latency": 9,
     "Sionna-RT": 9,
     "standardization": 9,
     "link-adaptation": 9,
     "NTIA": 9,
-    "Qualcomm": 9,
     "Transformer": 9,
     "802.15.4z": 9,
     "LLM-agents": 9,
@@ -248,7 +250,6 @@ window.KB_DATA = {
     "WIN-SG": 9,
     "Kubernetes": 9,
     "mesh": 8,
-    "robotics": 8,
     "QoE": 8,
     "regulation": 8,
     "Starship": 8,
@@ -257,11 +258,11 @@ window.KB_DATA = {
     "ESP32": 8,
     "survey": 8,
     "post-quantum-cryptography": 8,
-    "channel-estimation": 8,
     "MIMO": 8,
     "RSSI": 8,
     "TP-Link": 8,
     "NPU": 8,
+    "TDoA": 8,
     "Globalstar": 8,
     "AoA": 8,
     "MILP": 8,
@@ -270,6 +271,7 @@ window.KB_DATA = {
     "RTT": 8,
     "WIN SG": 8,
     "collaborative-inference": 8,
+    "diffusion-model": 8,
     "ML-KEM": 8,
     "P-EDCA": 8,
     "sub-GHz": 8,
@@ -277,12 +279,15 @@ window.KB_DATA = {
     "SMD": 8,
     "SLA": 8,
     "MCS": 8,
+    "E2.0": 8,
     "Eutelsat": 8,
     "802.11bi": 8,
     "security-privacy": 8,
     "AMP-IoT": 8,
     "TR-38.901": 7,
+    "optical-ISL": 7,
     "smart-home": 7,
+    "FDD": 7,
     "E2": 7,
     "authentication": 7,
     "knowledge-distillation": 7,
@@ -297,7 +302,6 @@ window.KB_DATA = {
     "Nokia": 7,
     "A2A": 7,
     "Iridium": 7,
-    "TDoA": 7,
     "HDT": 7,
     "RSRP": 7,
     "DeepMIMO": 7,
@@ -308,18 +312,17 @@ window.KB_DATA = {
     "anomaly-detection": 7,
     "AI": 7,
     "intrusion-detection": 7,
+    "MEO": 7,
     "UWB-radar": 7,
     "5G-LENA": 7,
     "HarmonyOS": 7,
     "zero-shot": 7,
-    "diffusion-model": 7,
     "backhaul": 7,
     "IR-UWB": 7,
     "NLOS": 7,
     "QKD": 7,
     "O-Cloud": 7,
     "SMO": 7,
-    "E2.0": 7,
     "multi-agent-RL": 7,
     "energy-saving": 7,
     "OpenLab": 7,
@@ -329,13 +332,17 @@ window.KB_DATA = {
     "FWA": 7,
     "Matter": 7,
     "orbital-computing": 7,
+    "energy-harvesting": 7,
     "phased-array": 7,
     "LEO-PNT": 7,
+    "security-advisory": 6,
+    "Auracast": 6,
+    "GPS": 6,
+    "FPGA": 6,
     "precoding": 6,
     "channel-prediction": 6,
     "PUSCH": 6,
     "satellite-IoT": 6,
-    "optical-ISL": 6,
     "token-communication": 6,
     "VLM": 6,
     "uplink-scheduling": 6,
@@ -371,7 +378,6 @@ window.KB_DATA = {
     "USRP": 6,
     "NR-NTN": 6,
     "BFI": 6,
-    "MEO": 6,
     "EPFD": 6,
     "Android": 6,
     "maritime": 6,
@@ -379,7 +385,6 @@ window.KB_DATA = {
     "NVIDIA": 6,
     "LE-UWB": 6,
     "CCC": 6,
-    "FDD": 6,
     "OMP": 6,
     "seamless roaming": 6,
     "world-model": 6,
@@ -402,14 +407,13 @@ window.KB_DATA = {
     "Non-RT-RIC": 6,
     "Release-21": 6,
     "low-power": 6,
-    "energy-harvesting": 6,
     "standards": 6,
     "device-authentication": 6,
     "PDT": 6,
     "IAB": 6,
-    "security-advisory": 5,
     "user-terminal": 5,
-    "FPGA": 5,
+    "MCX": 5,
+    "router-security": 5,
     "802.1X": 5,
     "orbital-data-center": 5,
     "firmware": 5,
@@ -437,7 +441,7 @@ window.KB_DATA = {
     "Wi-Fi-sensing": 5,
     "network slicing": 5,
     "PC5": 5,
-    "Auracast": 5,
+    "UWB-ranging": 5,
     "6-GHz": 5,
     "channel-knowledge-map": 5,
     "SES": 5,
@@ -451,7 +455,6 @@ window.KB_DATA = {
     "pseudorange": 5,
     "Grain-Management": 5,
     "radar": 5,
-    "GPS": 5,
     "ITU-R": 5,
     "fingerprinting": 5,
     "chips": 5,
@@ -495,10 +498,14 @@ window.KB_DATA = {
     "LB291": 5,
     "policy": 5,
     "orchestration": 5,
+    "baseband": 4,
     "pairing": 4,
     "GATT": 4,
+    "MAPPO": 4,
+    "broadcast-audio": 4,
     "age-of-information": 4,
     "in-orbit-computing": 4,
+    "physical-AI": 4,
     "802.11mc": 4,
     "China": 4,
     "vulnerability-report": 4,
@@ -529,7 +536,6 @@ window.KB_DATA = {
     "nRF54L": 4,
     "standard-power": 4,
     "Orange": 4,
-    "router-security": 4,
     "radio-map": 4,
     "BBR": 4,
     "HAR": 4,
@@ -622,8 +628,8 @@ window.KB_DATA = {
     "delay-Doppler": 4,
     "free5GC": 4,
     "PAKE": 4,
-    "MCX": 4,
     "TR-38.811": 4,
+    "DS-TWR": 4,
     "blockage": 4,
     "EMLSR": 4,
     "adversarial-attack": 4,
@@ -656,6 +662,7 @@ window.KB_DATA = {
     "AI-inference": 4,
     "traffic-prediction": 4,
     "802.11az": 4,
+    "HCI": 3,
     "Zephyr": 3,
     "Bluetooth-Classic": 3,
     "remote-sensing": 3,
@@ -663,12 +670,14 @@ window.KB_DATA = {
     "power-amplifier": 3,
     "DM-RS": 3,
     "ISL": 3,
+    "mt_wifi": 3,
+    "fuzzing": 3,
     "FTM": 3,
     "ESP32-C3": 3,
     "time-of-flight": 3,
     "wpa_supplicant": 3,
+    "self-interference": 3,
     "Near-RT RIC": 3,
-    "physical-AI": 3,
     "AIEP": 3,
     "channel-measurement": 3,
     "path-loss": 3,
@@ -720,7 +729,6 @@ window.KB_DATA = {
     "TR 38.901": 3,
     "Massive MIMO": 3,
     "6G Vision Fest": 3,
-    "broadcast-audio": 3,
     "hearing-aids": 3,
     "cmWave": 3,
     "enterprise-WLAN": 3,
@@ -836,7 +844,6 @@ window.KB_DATA = {
     "C-3": 3,
     "7GHz": 3,
     "Start of Ranging": 3,
-    "MAPPO": 3,
     "cell-free": 3,
     "802.11bx": 3,
     "Rayleigh-fading": 3,
@@ -859,7 +866,6 @@ window.KB_DATA = {
     "resilience": 3,
     "CCA": 3,
     "Mentor digest": 3,
-    "DS-TWR": 3,
     "low-latency": 3,
     "LPI": 3,
     "full-duplex": 3,
@@ -877,7 +883,7 @@ window.KB_DATA = {
     "hardware-impairments": 3,
     "AWS-3": 3,
     "on-device-inference": 3,
-    "baseband": 3,
+    "Diameter": 3,
     "802.11r": 3,
     "reference-architecture": 3,
     "LoRaWAN": 3,
@@ -941,9 +947,18 @@ window.KB_DATA = {
     "AQM": 3,
     "deterministic": 3,
     "cellular-ai": 3,
-    "HCI": 2,
+    "emulation": 2,
+    "RFCOMM": 2,
+    "6LoWPAN": 2,
+    "40C3": 2,
+    "trust": 2,
+    "continual-learning": 2,
     "L2CAP": 2,
     "duty-cycle": 2,
+    "B6G": 2,
+    "FRMCS": 2,
+    "CVE-2026-79062": 2,
+    "fragment reassembly": 2,
     "distance-bounding": 2,
     "EAP-TEAP": 2,
     "beam-squint": 2,
@@ -966,6 +981,10 @@ window.KB_DATA = {
     "slotted-ALOHA": 2,
     "vehicular": 2,
     "traffic classification": 2,
+    "SparkLink Low Energy": 2,
+    "ZigBee": 2,
+    "physical layer": 2,
+    "NACK-only multicast": 2,
     "BLE-stack": 2,
     "orbital-debris": 2,
     "Bluetooth-Mesh": 2,
@@ -988,7 +1007,6 @@ window.KB_DATA = {
     "CCK": 2,
     "256TR": 2,
     "Deutsche Telekom": 2,
-    "mt_wifi": 2,
     "router market access": 2,
     "congestion control": 2,
     "domain shift": 2,
@@ -1066,7 +1084,6 @@ window.KB_DATA = {
     "inter-satellite link failure": 2,
     "fast reroute": 2,
     "SRv6": 2,
-    "UWB-ranging": 2,
     "UWB-IMU-fusion": 2,
     "human-pose-estimation": 2,
     "Federal Register": 2,
@@ -1083,7 +1100,10 @@ window.KB_DATA = {
     "delay-spread": 2,
     "BLE-advertising": 2,
     "ephemeris": 2,
+    "wlan": 2,
+    "security advisory": 2,
     "Find-Hub": 2,
+    "location-tracking": 2,
     "SoC": 2,
     "channel-impulse-response": 2,
     "Qorvo-DWM3001CDK": 2,
@@ -1240,7 +1260,6 @@ window.KB_DATA = {
     "multi-cell": 2,
     "deterministic-networking": 2,
     "diffusion": 2,
-    "self-interference": 2,
     "ath10k": 2,
     "SINR": 2,
     "Iridium-NTN-Direct": 2,
@@ -1377,6 +1396,9 @@ window.KB_DATA = {
     "Jetson-Orin-Nano": 2,
     "gesture recognition": 2,
     "rank-2": 2,
+    "NearLink audio": 2,
+    "Huawei phones": 2,
+    "device compatibility": 2,
     "codec": 2,
     "shadow-fading": 2,
     "energy efficiency": 2,
@@ -1390,6 +1412,7 @@ window.KB_DATA = {
     "onboard-AI": 2,
     "DeepSets": 2,
     "Bluetooth-Channel-Sounding": 2,
+    "wake-up-radio": 2,
     "early-exit": 2,
     "differential-privacy": 2,
     "effective-capacity": 2,
@@ -1428,10 +1451,8 @@ window.KB_DATA = {
     "network-optimization": 2,
     "PoW": 2,
     "cellular": 2,
-    "Diameter": 2,
     "Cx": 2,
     "threat-modeling": 2,
-    "fuzzing": 2,
     "modem": 2,
     "clock-synchronization": 2,
     "multi-agent": 2,
@@ -1667,10 +1688,20 @@ window.KB_DATA = {
     "industrial-wireless": 2,
     "chipset": 2,
     "Rel-19": 2,
+    "GSM": 1,
+    "OsmocomBB": 1,
+    "QEMU": 1,
+    "DSP": 1,
+    "Linux-kernel": 1,
+    "BlueZ": 1,
     "OTA-update": 1,
     "firmware-security": 1,
     "voice-remote": 1,
-    "40C3": 1,
+    "elastic-networks": 1,
+    "beam-selection": 1,
+    "JieLi": 1,
+    "JL701N": 1,
+    "firmware-reverse-engineering": 1,
     "H4-UART": 1,
     "dwell-time": 1,
     "token-merging": 1,
@@ -1679,6 +1710,18 @@ window.KB_DATA = {
     "system-level-simulation": 1,
     "on-board-AI": 1,
     "topology-design": 1,
+    "GSM-R": 1,
+    "ETCS": 1,
+    "EuroRadio": 1,
+    "A5/1": 1,
+    "static analysis": 1,
+    "coordinated disclosure": 1,
+    "Exsul": 1,
+    "rtw89": 1,
+    "mt76": 1,
+    "Realtek": 1,
+    "Linux driver": 1,
+    "firmware research": 1,
     "reverse engineering": 1,
     "Geespace": 1,
     "GeeSATCOM": 1,
@@ -1692,6 +1735,9 @@ window.KB_DATA = {
     "wearable-SoC": 1,
     "Wi-Fi-HaLow": 1,
     "safety": 1,
+    "passive-intermodulation": 1,
+    "PIM": 1,
+    "neural-networks": 1,
     "true-time-delay": 1,
     "802.11k": 1,
     "channel selection": 1,
@@ -1744,6 +1790,7 @@ window.KB_DATA = {
     "beam": 1,
     "DNN": 1,
     "LLM agents": 1,
+    "reference sequences": 1,
     "ISO": 1,
     "extended-advertising": 1,
     "processing-round": 1,
@@ -1948,10 +1995,6 @@ window.KB_DATA = {
     "conflict-detection": 1,
     "EU spectrum award": 1,
     "3GPP NTN roaming": 1,
-    "SparkLink Low Energy": 1,
-    "ZigBee": 1,
-    "physical layer": 1,
-    "NACK-only multicast": 1,
     "ToF ranging": 1,
     "AI-native air interface": 1,
     "waveform design": 1,
@@ -1986,8 +2029,6 @@ window.KB_DATA = {
     "CCC-digital-key": 1,
     "FCC-NPRM": 1,
     "mesh backhaul": 1,
-    "CVE-2026-79062": 1,
-    "fragment reassembly": 1,
     "firmware advisory": 1,
     "operator survey": 1,
     "Omdia": 1,
@@ -2130,11 +2171,9 @@ window.KB_DATA = {
     "Calix": 1,
     "case-study": 1,
     "Bluetooth-BR-EDR": 1,
-    "RFCOMM": 1,
     "SLIP": 1,
     "SLH-DSA": 1,
     "handshake-latency": 1,
-    "continual-learning": 1,
     "catastrophic-forgetting": 1,
     "ensemble": 1,
     "residual-correction": 1,
@@ -2226,12 +2265,16 @@ window.KB_DATA = {
     "multi-user precoding": 1,
     "recurrent network": 1,
     "feedback delay": 1,
+    "MBSSID": 1,
+    "CVE-2026-66123": 1,
+    "CVE-2026-66124": 1,
+    "CVE-2026-66129": 1,
+    "CVE-2026-66130": 1,
     "FDD MIMO": 1,
     "3GPP Type I codebook": 1,
     "3GPP Type II codebook": 1,
     "finite scalar quantization": 1,
     "DULT": 1,
-    "location-tracking": 1,
     "BG24": 1,
     "BG27": 1,
     "Mexico": 1,
@@ -2279,8 +2322,6 @@ window.KB_DATA = {
     "control-subevent": 1,
     "Galaxy-S27": 1,
     "FCC-listing": 1,
-    "wlan": 1,
-    "security advisory": 1,
     "CVE-2027-20593": 1,
     "CVE-2027-20602": 1,
     "keyboard": 1,
@@ -2690,6 +2731,8 @@ window.KB_DATA = {
     "post-HE": 1,
     "wireless bridge": 1,
     "repeater": 1,
+    "Hi-OHOS": 1,
+    "on-device AI": 1,
     "control messages": 1,
     "passive measurement": 1,
     "air-to-ground-channel": 1,
@@ -3682,7 +3725,6 @@ window.KB_DATA = {
     "low-resolution-ADC": 1,
     "pilot-reuse": 1,
     "activity-detection": 1,
-    "wake-up-radio": 1,
     "wake-up-signal": 1,
     "spiking": 1,
     "noncoherent-detection": 1,
@@ -4316,7 +4358,6 @@ window.KB_DATA = {
     "foundation model": 1,
     "formation-of-arrays": 1,
     "Fraunhofer-distance": 1,
-    "B6G": 1,
     "co-design": 1,
     "monotone-DPI": 1,
     "cyber-physical": 1,
@@ -4409,7 +4450,6 @@ window.KB_DATA = {
     "Mininet": 1,
     "multi-shell": 1,
     "congestion-routing": 1,
-    "emulation": 1,
     "SaaS": 1,
     "CaaS": 1,
     "CAS": 1,
@@ -4990,7 +5030,6 @@ window.KB_DATA = {
     "closed-loop": 1,
     "Theory-of-Mind": 1,
     "cellular-sheaf": 1,
-    "trust": 1,
     "hallucination": 1,
     "solar-energy-harvesting": 1,
     "onboard-computing": 1,
@@ -5532,7 +5571,6 @@ window.KB_DATA = {
     "CORS": 1,
     "TEC": 1,
     "dev-kit": 1,
-    "6LoWPAN": 1,
     "IP-Link": 1,
     "radio-scheduling": 1,
     "GPU-batching": 1,
@@ -5794,7 +5832,6 @@ window.KB_DATA = {
     "NNPN": 1,
     "Industry-4.0": 1,
     "Rel-21": 1,
-    "FRMCS": 1,
     "fiber-placement": 1,
     "Oniro": 1,
     "Eclipse Foundation": 1,
@@ -5851,6 +5888,8 @@ window.KB_DATA = {
     "OPEX": 1,
     "green-networks": 1,
     "CMAB": 1,
+    "IMU-fusion": 1,
+    "motion-capture": 1,
     "dimensioning": 1,
     "capacity-planning": 1,
     "attenuation": 1,
@@ -5940,10 +5979,7 @@ window.KB_DATA = {
     "Juniper": 1,
     "Extreme": 1,
     "Platform ONE": 1,
-    "NearLink audio": 1,
     "precise find": 1,
-    "device compatibility": 1,
-    "Huawei phones": 1,
     "space-economy": 1,
     "semantic-control-plane": 1,
     "multi-user": 1,
@@ -5955,6 +5991,9 @@ window.KB_DATA = {
     "fiber-access": 1,
     "open-source-hardware": 1,
     "voice-AI": 1,
+    "SS7": 1,
+    "SIMjacker": 1,
+    "IPX": 1,
     "fall-detection": 1,
     "supplemental-coverage": 1,
     "HiPlay": 1,
@@ -6033,6 +6072,8 @@ window.KB_DATA = {
     "sensitivity": 1,
     "ACM-TIoT": 1,
     "U-NII": 1,
+    "TeraWave": 1,
+    "Q/V-band": 1,
     "EtherCAT": 1,
     "HRP": 1,
     "Ghost-Peak": 1,
@@ -6074,20 +6115,20 @@ window.KB_DATA = {
     "vulnerability": 1
   },
   "primary_topic_counts": {
-    "leo-constellations": 179,
-    "cellular-ai": 97,
-    "uwb-ranging": 95,
+    "leo-constellations": 180,
+    "cellular-ai": 98,
+    "uwb-ranging": 98,
     "wifi8-uhr": 88,
+    "security-privacy": 86,
     "5g-nr": 86,
     "6g-vision": 85,
-    "security-privacy": 83,
     "open-ran": 81,
     "sensing-csi": 81,
     "sat-ai": 77,
-    "sat-direct-device": 73,
-    "cellular-security": 68,
-    "compute-offloading": 66,
-    "nearlink-sle": 63,
+    "sat-direct-device": 74,
+    "cellular-security": 71,
+    "compute-offloading": 67,
+    "nearlink-sle": 66,
     "wifi7-deployment": 56,
     "ngso-regulation": 47,
     "amp-iot": 41,
@@ -6095,17 +6136,17 @@ window.KB_DATA = {
     "spectrum-policy": 38,
     "starlink": 37,
     "mapc-cosr": 34,
-    "cellular-massive-mimo": 32,
+    "cellular-massive-mimo": 33,
     "task-oriented-communication": 31,
     "network-slicing": 31,
     "bt-le": 26,
+    "bt-security": 25,
     "edge-federated-learning": 25,
     "over-the-air-computation": 25,
     "ai-for-wifi": 25,
     "ntn": 25,
-    "bt-security": 23,
     "cellular-spectrum": 23,
-    "edge-orchestration": 21,
+    "edge-orchestration": 22,
     "mmwave-bq": 21,
     "uwb-fi-ra": 18,
     "sat-iot": 18,
@@ -6131,12 +6172,12 @@ window.KB_DATA = {
     "redcap-iot": 3
   },
   "type_counts": {
-    "academic-paper": 1231,
-    "industry-news": 370,
+    "academic-paper": 1239,
+    "industry-news": 379,
     "ieee-document": 172,
-    "satellite-news": 123,
-    "product": 61,
-    "community-signal": 56,
+    "satellite-news": 124,
+    "product": 62,
+    "community-signal": 57,
     "nearlink-spec": 14,
     "tutorial": 9,
     "bluetooth-spec": 5,
@@ -6145,8 +6186,8 @@ window.KB_DATA = {
     "3gpp-document": 1
   },
   "category_counts": {
-    "academia": 1240,
-    "industry": 610,
+    "academia": 1248,
+    "industry": 622,
     "standards": 198
   },
   "technologies_vocab": {
@@ -7994,6 +8035,7 @@ window.KB_DATA = {
         "2026-12-25_wifinow-mediatek-tsr-wifi-chipset-share-2026",
         "2026-12-22_tomshardware-tp-link-systems-renames-arqorem-fcc-waiver-wifi8",
         "2026-12-18_wba-qualcomm-standard-power-6ghz-afc-deployment-data",
+        "2026-12-30_qualcomm-dec-bulletin-wlan-cves-uhr-element",
         "2026-12-14_wifinow-intelligent-residential-gateway-part2-npu-heterogeneous-compute",
         "2026-12-09_delloro-3q26-wlan-record-revenue-wifi7-over-50-percent-indoor-aps",
         "2026-12-08_ieee-mentor-win-sg-oppo-agent-to-agent-intent-aware-communication-dcn-2168",
@@ -8860,6 +8902,8 @@ window.KB_DATA = {
       "diagram_mmd_en": "mindmap\n  root((Security & privacy))\n    Attacks\n      AirSnitch client-isolation (NDSS'26)\n      CSI-RFF microsignals\n      StateFi FSM fingerprinting\n      VWattacker VoWiFi\n      Rural deployment surface\n    Defenses\n      PHY-preamble signatures (CE)\n      Runtime MAC re-randomization\n      Secure FTM (cross to ftm-ranging)\n    Standards activity\n      TGbi EPPKE\n      TGbt post-quantum / crypto agility\n    Watch\n      WPA3 successor at IETF/IEEE\n      Sensing-privacy regulation\n      RFF rotation + MAC re-randomization",
       "diagram_mmd_zh": "mindmap\n  root((安全与隐私))\n    攻击\n      AirSnitch 客户端隔离（NDSS'26）\n      CSI-RFF 微信号\n      StateFi FSM 指纹\n      VWattacker VoWiFi\n      乡村部署攻击面\n    防御\n      PHY 前导码签名（CE）\n      运行时 MAC 再随机化\n      安全 FTM（关联 ftm-ranging）\n    标准活动\n      TGbi EPPKE\n      TGbt 后量子 / 加密敏捷\n    关注\n      WPA3 后继在 IETF/IEEE\n      感知隐私监管\n      RFF 轮换 + MAC 再随机化",
       "entries_primary": [
+        "2026-12-30_40c3-frag8-mediatek-wifi-driver-preauth-overflow",
+        "2026-12-30_40c3-exsul-linux-wifi-drivers-userspace",
         "2026-12-28_cve-2026-160609-wpa-supplicant-eap-teap",
         "2026-12-26_openwrt-25-12-7-security-release-hostapd-iwinfo",
         "2026-12-24_hostapd-2-12-cve-batch-mlo-ft-owe-proofnet",
@@ -8869,6 +8913,7 @@ window.KB_DATA = {
         "2026-12-22_tplink-advisory-mediatek-wifi-ap-driver-fragment-reassembly-cve-2026-79062",
         "2026-12-15_saenguine-mediatek-mt-wifi-driver-wpa3-auth-bypass-report",
         "2026-12-15_arxiv-rf-fingerprinting-pretraining-ambient-wifi-signals",
+        "2026-12-30_qualcomm-dec-bulletin-wlan-cves-uhr-element",
         "2026-12-29_mediatek-dec-bulletin-wlan-cves-ap-chipsets",
         "2026-12-07_hn-open-source-firmware-mediatek-mt7601u-usb-wifi",
         "2026-12-10_arxiv-as-moe-sparse-expert-80211-intrusion-detection",
@@ -8998,12 +9043,15 @@ window.KB_DATA = {
       ],
       "by_type_primary": {
         "industry-news": [
+          "2026-12-30_40c3-frag8-mediatek-wifi-driver-preauth-overflow",
+          "2026-12-30_40c3-exsul-linux-wifi-drivers-userspace",
           "2026-12-28_cve-2026-160609-wpa-supplicant-eap-teap",
           "2026-12-26_openwrt-25-12-7-security-release-hostapd-iwinfo",
           "2026-12-24_hostapd-2-12-cve-batch-mlo-ft-owe-proofnet",
           "2026-12-24_mt-wifi-followup-glinet-4-11-5-fix-residual-flaws",
           "2026-12-22_tplink-advisory-mediatek-wifi-ap-driver-fragment-reassembly-cve-2026-79062",
           "2026-12-15_saenguine-mediatek-mt-wifi-driver-wpa3-auth-bypass-report",
+          "2026-12-30_qualcomm-dec-bulletin-wlan-cves-uhr-element",
           "2026-12-29_mediatek-dec-bulletin-wlan-cves-ap-chipsets",
           "2026-08-29_ubiquiti-unifi-bulletin-067-22-cves",
           "2026-05-29_plume-superproxy-residential-proxyware-media-boxes"
@@ -9636,7 +9684,8 @@ window.KB_DATA = {
         "2026-08-21_arxiv-mcptt-cross-carrier-jitter-cliff",
         "2026-08-18_fcc-aws3-auction-113-closes-3-5-billion",
         "2026-05-27_arxiv-encor-anchorless-cellular-core",
-        "2026-05-21_kddi-ericsson-ai-uplink-ropt"
+        "2026-05-21_kddi-ericsson-ai-uplink-ropt",
+        "2026-12-30_citizenlab-ss7-diameter-sim-surveillance-40c3"
       ],
       "by_type_primary": {
         "industry-news": [
@@ -9749,6 +9798,7 @@ window.KB_DATA = {
         "2026-05-30_arxiv-semantic-waveforms-ossdm-6g"
       ],
       "entries_secondary": [
+        "2026-12-30_arxiv-phyliteadapt-elastic-ran-nn-adaptation",
         "2026-12-25_arxiv-upper-midband-o2i-2p9-15ghz-measurements",
         "2026-12-25_arxiv-rfdiorama-fpga-channel-emulator-live-5g",
         "2026-12-27_arxiv-tempowimae-csi-foundation-model",
@@ -9973,6 +10023,7 @@ window.KB_DATA = {
       "entries_primary": [
         "2026-12-29_arxiv-rate-invariant-precoding",
         "2026-12-29_arxiv-leanran-path-based-gpu-ran",
+        "2026-12-30_arxiv-open-pim-cancellation-benchmark",
         "2026-12-25_arxiv-eactrl-oran-cell-free-mimo-energy-orchestration",
         "2026-12-24_ericsson-kddi-air-3267-wideband-massive-mimo-radio",
         "2026-12-28_arxiv-joint-pilot-data-compression-fronthaul-massive-mimo",
@@ -10042,6 +10093,7 @@ window.KB_DATA = {
         "academic-paper": [
           "2026-12-29_arxiv-rate-invariant-precoding",
           "2026-12-29_arxiv-leanran-path-based-gpu-ran",
+          "2026-12-30_arxiv-open-pim-cancellation-benchmark",
           "2026-12-25_arxiv-eactrl-oran-cell-free-mimo-energy-orchestration",
           "2026-12-28_arxiv-joint-pilot-data-compression-fronthaul-massive-mimo",
           "2026-12-24_arxiv-mimo-beamforming-5g-nr-oran-systems-tutorial",
@@ -10687,6 +10739,7 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
+        "2026-12-30_arxiv-phyliteadapt-elastic-ran-nn-adaptation",
         "2026-12-27_arxiv-tempowimae-csi-foundation-model",
         "2026-12-26_gsma-otel-2-5-open-telco-ai-att-four-models",
         "2026-12-22_arxiv-aion-agentic-intent-driven-orchestration-ai-native-6g",
@@ -10787,6 +10840,7 @@ window.KB_DATA = {
       ],
       "entries_secondary": [
         "2026-12-29_arxiv-leanran-path-based-gpu-ran",
+        "2026-12-30_arxiv-open-pim-cancellation-benchmark",
         "2026-12-29_arxiv-ran-edge-ai-shared-silicon-oran-aal",
         "2026-12-27_arxiv-ruapps-o-ru-rf-edge-applications",
         "2026-12-25_arxiv-eactrl-oran-cell-free-mimo-energy-orchestration",
@@ -10966,6 +11020,7 @@ window.KB_DATA = {
       ],
       "by_type_primary": {
         "academic-paper": [
+          "2026-12-30_arxiv-phyliteadapt-elastic-ran-nn-adaptation",
           "2026-12-27_arxiv-tempowimae-csi-foundation-model",
           "2026-12-22_arxiv-aion-agentic-intent-driven-orchestration-ai-native-6g",
           "2026-12-21_arxiv-hyperbeam-hyperdimensional-computing-codebook-beam-selection-npu",
@@ -11176,6 +11231,8 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
+        "2026-12-30_40c3-qosmo-gsm-baseband-dsp-emulation",
+        "2026-12-30_40c3-gsm-r-railway-radio-lab-frmcs",
         "2026-12-24_ericsson-telefonica-germany-quantum-safe-5g-roaming-poc",
         "2026-12-25_arxiv-pqc-signature-overhead-nr-v2x-sidelink",
         "2026-12-17_arxiv-kavach-subscriber-attributed-threat-detection-private-5g",
@@ -11243,7 +11300,8 @@ window.KB_DATA = {
         "2026-06-17_arxiv-di5guise-vsim-5g-privacy",
         "2026-06-15_arxiv-storm-rj-5g-uplink-jamming",
         "2026-06-01_arxiv-kairos-timing-induced-failures-5g-core",
-        "2026-06-01_arxiv-jamming-resilient-prb-reservation-oran"
+        "2026-06-01_arxiv-jamming-resilient-prb-reservation-oran",
+        "2026-12-30_citizenlab-ss7-diameter-sim-surveillance-40c3"
       ],
       "entries_secondary": [
         "2026-12-22_arxiv-secure-hybrid-beamforming-cell-free-mmwave-massive-mimo-gevd",
@@ -11264,7 +11322,10 @@ window.KB_DATA = {
       ],
       "by_type_primary": {
         "industry-news": [
-          "2026-12-24_ericsson-telefonica-germany-quantum-safe-5g-roaming-poc"
+          "2026-12-30_40c3-qosmo-gsm-baseband-dsp-emulation",
+          "2026-12-30_40c3-gsm-r-railway-radio-lab-frmcs",
+          "2026-12-24_ericsson-telefonica-germany-quantum-safe-5g-roaming-poc",
+          "2026-12-30_citizenlab-ss7-diameter-sim-surveillance-40c3"
         ],
         "academic-paper": [
           "2026-12-25_arxiv-pqc-signature-overhead-nr-v2x-sidelink",
@@ -11718,6 +11779,7 @@ window.KB_DATA = {
         "2026-05-29_arxiv-quantum-safe-ike-satellite",
         "2026-05-21_arxiv-leo-mmwave-subthz-relay",
         "2026-05-24_amazon-leo-300-satellites-may-2026",
+        "2026-12-30_blue-origin-terawave-5408-satellite-constellation",
         "2026-07-03_eutelsat-airbus-340-oneweb-satellites"
       ],
       "entries_secondary": [
@@ -12061,6 +12123,7 @@ window.KB_DATA = {
           "2026-07-26_south-korea-k-starlink-2035-ratified",
           "2026-07-04_amazon-leo-396-sats-initial-service",
           "2026-07-13_reliance-jio-sovereign-leo-constellation",
+          "2026-12-30_blue-origin-terawave-5408-satellite-constellation",
           "2026-07-03_eutelsat-airbus-340-oneweb-satellites"
         ],
         "industry-news": [
@@ -12157,6 +12220,7 @@ window.KB_DATA = {
       "diagram_mmd_en": "mindmap\n  root((Satellite direct-to-device))\n    Operators\n      Starlink direct-to-cell\n      AST SpaceMobile BlueBird\n      Apple / Globalstar SOS\n    Spectrum\n      EchoStar 65 MHz mid-band (AWS-3/4, H-Block)\n      Earlier FCC D2C spectrum denial\n    Strategy shift 2026\n      Retail Starlink Mobile ambitions\n      Possible terrestrial buildout\n    Hardware\n      Block 2 BlueBird 2,400 sq ft arrays\n      989 Mbps peak D2D measured\n    Watch\n      EchoStar transfer ~Nov 2027\n      Gen2 100x capacity claim\n      AST 45-60 satellites by end-2026\n      3GPP NTN handset support",
       "diagram_mmd_zh": "mindmap\n  root((卫星直连手机))\n    运营方\n      Starlink 直连蜂窝\n      AST SpaceMobile BlueBird\n      Apple / Globalstar 紧急求救\n    频谱\n      EchoStar 65 MHz 中频段（AWS-3/4、H-Block）\n      此前 FCC 否决 D2C 频谱申请\n    2026 战略转向\n      Starlink Mobile 零售野心\n      可能自建地面网络\n    硬件\n      Block 2 BlueBird 2,400 平方英尺阵列\n      实测 989 Mbps 峰值 D2D\n    待关注\n      EchoStar 转让 ~2027 年 11 月\n      Gen2 百倍容量宣称\n      AST 年底 45-60 颗\n      3GPP NTN 终端支持",
       "entries_primary": [
+        "2026-12-30_40c3-bare-metal-gps-jamming-spoofing",
         "2026-12-29_arxiv-ep2d-ntn-channel-prediction-dmrs-overhead",
         "2026-12-26_el-salvador-siget-starlink-direct-to-cell-concession",
         "2026-12-23_carrier-jv-selects-ast-spacemobile-d2d",
@@ -12282,6 +12346,11 @@ window.KB_DATA = {
         "2026-06-01_arxiv-uav-connectivity-cellular-vs-starlink"
       ],
       "by_type_primary": {
+        "community-signal": [
+          "2026-12-30_40c3-bare-metal-gps-jamming-spoofing",
+          "2026-12-07_x-att-fcc-comments-spacex-grain-800mhz-warehousing-question",
+          "2026-10-29_starlink-mobile-vivo-brazil-nationwide-d2d-launch"
+        ],
         "academic-paper": [
           "2026-12-29_arxiv-ep2d-ntn-channel-prediction-dmrs-overhead",
           "2026-12-27_arxiv-satellite-direct-to-smartphone-agentic-ai",
@@ -12358,10 +12427,6 @@ window.KB_DATA = {
           "2026-07-03_starlink-mobile-retail-carrier-plans",
           "2026-06-18_ast-spacemobile-bluebird-block2-launch",
           "2026-07-22_amazon-globalstar-acquisition-apple-satellite"
-        ],
-        "community-signal": [
-          "2026-12-07_x-att-fcc-comments-spacex-grain-800mhz-warehousing-question",
-          "2026-10-29_starlink-mobile-vivo-brazil-nationwide-d2d-launch"
         ]
       }
     },
@@ -12720,6 +12785,7 @@ window.KB_DATA = {
         "2026-05-24_ast-spacemobile-q1-2026-45-bluebirds",
         "2026-05-24_amazon-leo-300-satellites-may-2026",
         "2026-05-30_fcc-ast-spacemobile-full-constellation-approval",
+        "2026-12-30_blue-origin-terawave-5408-satellite-constellation",
         "2026-07-03_eutelsat-airbus-340-oneweb-satellites",
         "2026-05-30_keysight-samsung-rel19-nr-ntn-sband"
       ],
@@ -12823,6 +12889,7 @@ window.KB_DATA = {
         "2026-05-30_nordic-nrf54lm20b-npu-ble-soc"
       ],
       "entries_secondary": [
+        "2026-12-30_linux-kernel-bluetooth-cve-batch-dec-29",
         "2026-12-29_40c3-fire-tv-alexa-remote-ble-microphone",
         "2026-12-29_zephyr-h4-l2cap-advisories-dec-28",
         "2026-12-28_coros-watch-ble-advisories",
@@ -12926,6 +12993,7 @@ window.KB_DATA = {
         "2026-08-05_ceva-actions-ats296x-hdt-audio-socs"
       ],
       "entries_secondary": [
+        "2026-12-30_40c3-jieli-bluetooth-speaker-reversing",
         "2026-12-28_zephyr-bluetooth-advisories-dec-18-21",
         "2026-12-28_apache-nimble-1-11-bluetooth-cve-batch",
         "2026-12-17_bluetooth-sig-abi-research-hdt-market-research-note",
@@ -13068,7 +13136,9 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
+        "2026-12-30_linux-kernel-bluetooth-cve-batch-dec-29",
         "2026-12-29_40c3-fire-tv-alexa-remote-ble-microphone",
+        "2026-12-30_40c3-jieli-bluetooth-speaker-reversing",
         "2026-12-29_zephyr-h4-l2cap-advisories-dec-28",
         "2026-12-28_coros-watch-ble-advisories",
         "2026-12-28_zephyr-bluetooth-advisories-dec-18-21",
@@ -13104,7 +13174,9 @@ window.KB_DATA = {
       ],
       "by_type_primary": {
         "industry-news": [
+          "2026-12-30_linux-kernel-bluetooth-cve-batch-dec-29",
           "2026-12-29_40c3-fire-tv-alexa-remote-ble-microphone",
+          "2026-12-30_40c3-jieli-bluetooth-speaker-reversing",
           "2026-12-29_zephyr-h4-l2cap-advisories-dec-28",
           "2026-12-28_coros-watch-ble-advisories",
           "2026-12-28_zephyr-bluetooth-advisories-dec-18-21",
@@ -13288,13 +13360,16 @@ window.KB_DATA = {
         "2026-08-29_eetasia-consumer-uwb-tag-architecture-convergence",
         "2026-08-17_arxiv-radiorange-ranging-simulator",
         "2026-06-12_imec-802154ab-nba-receiver-rfic2026",
+        "2026-12-30_arxiv-ultra-diffusion-poser-uwb-imu",
         "2026-08-19_qorvo-uwb-rtls-enterprise-wifi-access-points",
         "2026-05-24_spark-sr1120-le-uwb-wwc-pitch",
         "2026-08-15_nxp-omlox-uwb-rtls-starter-kit",
         "2026-05-26_ceva-waves-uwb-ip-802154ab",
         "2026-05-25_st64uwb-first-802-15-4ab-soc-narrowband-assist",
+        "2026-12-30_arxiv-automated-testbed-uwb-localization-ros2",
         "2026-08-31_antennaware-bodywave-uwb-onbody-link-margin",
         "2026-08-18_hyundai-kia-vision-pulse-uwb-v2x-safety",
+        "2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls",
         "2026-06-04_calterah-dubhe-uwb-soc-802154ab"
       ],
       "entries_secondary": [
@@ -13418,7 +13493,10 @@ window.KB_DATA = {
           "2026-08-15_arxiv-uwb-amr-auto-anchor-calibration",
           "2026-08-15_arxiv-gaia-uwb-workzone-denoiser",
           "2026-06-29_arxiv-ab-sync-uwb-tdoa-clock-sync",
-          "2026-08-17_arxiv-radiorange-ranging-simulator"
+          "2026-08-17_arxiv-radiorange-ranging-simulator",
+          "2026-12-30_arxiv-ultra-diffusion-poser-uwb-imu",
+          "2026-12-30_arxiv-automated-testbed-uwb-localization-ros2",
+          "2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls"
         ],
         "ieee-document": [
           "2026-11-26_ieee-mentor-802-15-tg4ab-digest",
@@ -13821,6 +13899,7 @@ window.KB_DATA = {
         "2026-12-28_nearlink-hisilicon-hi3322v-riscv-sle2-wearable-soc",
         "2026-12-24_nearlink-wg22-dali-standards-approvals",
         "2026-12-24_nearlink-security-group-4th-meeting-vulnerability-rules",
+        "2026-12-30_nearlink-ace-phy-multicast-ranging-survey-sle",
         "2026-12-26_nearlink-goldcard-gas-devices-one-million",
         "2026-12-17_nearlink-security-group-4th-meeting-agenda-dali-vulnerability-pqc",
         "2026-12-17_nearlink-ace-short-range-phy-signal-processing-sle-ble-zigbee-uwb-nack-only",
@@ -13830,6 +13909,7 @@ window.KB_DATA = {
         "2026-12-10_nearlink-audio-world-ai-headphone-conference-shenzhen-l2hc-framework",
         "2026-12-16_nearlink-20-dual-band-rf-transceiver-jssc-personal-audio",
         "2026-12-29_nearlink-huawei-gen3-audio-chip-nearlink-baseband",
+        "2026-12-30_nearlink-hisilicon-hi-ohos-openharmony-platform",
         "2026-12-01_nearlink-fuxin-taifeng-smart-entrance-door-member-profile",
         "2026-11-26_nearlink-power-energy-om-sig-kickoff-guangzhou",
         "2026-12-18_nearlink-eacome-sl10-speaker-passes-alliance-conformance-tests-openharmony-compat",
@@ -13842,6 +13922,7 @@ window.KB_DATA = {
         "2026-11-11_nearlink-indoor-gas-safety-sig-seminar-caict",
         "2026-11-11_nearlink-epaper-six-scenarios-guodong-qinda-ceic2026",
         "2026-11-04_nearlink-maxscend-mxd2680-dual-mode-ranging-chip-and-three-solutions",
+        "2026-12-30_nearlink-huawei-enjoy-100-pro-max-e2-audio",
         "2026-11-04_nearlink-weilian-mesh-modules-industrialisation-practice",
         "2026-11-12_nearlink-huawei-pura-90-plus-e2-audio-launch",
         "2026-11-02_edifier-lolli-spark-nearlink-bluetooth-dual-mode-ceic2026",
@@ -13933,6 +14014,7 @@ window.KB_DATA = {
           "2026-12-17_nearlink-security-group-4th-meeting-agenda-dali-vulnerability-pqc",
           "2026-12-10_nearlink-audio-world-ai-headphone-conference-shenzhen-l2hc-framework",
           "2026-12-29_nearlink-huawei-gen3-audio-chip-nearlink-baseband",
+          "2026-12-30_nearlink-hisilicon-hi-ohos-openharmony-platform",
           "2026-12-01_nearlink-fuxin-taifeng-smart-entrance-door-member-profile",
           "2026-11-26_nearlink-power-energy-om-sig-kickoff-guangzhou",
           "2026-12-18_nearlink-eacome-sl10-speaker-passes-alliance-conformance-tests-openharmony-compat",
@@ -13971,6 +14053,7 @@ window.KB_DATA = {
           "2026-12-28_nearlink-hisilicon-hi3322v-riscv-sle2-wearable-soc",
           "2026-12-14_nearlink-edifier-lolli-spark-goes-on-sale-379-yuan-sle2-bluetooth6-dual-mode",
           "2026-12-23_nearlink-huawei-star-leap-folding-keyboard-on-sale",
+          "2026-12-30_nearlink-huawei-enjoy-100-pro-max-e2-audio",
           "2026-09-03_huawei-watch-6-global-nearlink-support",
           "2026-08-18_edifier-comfo-clip-q2-first-third-party-nearlink-audio",
           "2026-08-17_xiaohong-ai-openharmony-riscv-nearlink-device"
@@ -13983,6 +14066,7 @@ window.KB_DATA = {
           "2026-06-05_nearlink-sle-gbt-46803-national-standard"
         ],
         "academic-paper": [
+          "2026-12-30_nearlink-ace-phy-multicast-ranging-survey-sle",
           "2026-12-17_nearlink-ace-short-range-phy-signal-processing-sle-ble-zigbee-uwb-nack-only",
           "2026-12-14_nearlink-sle-ranging-physics-conditioned-residual-correction-multipath-mst",
           "2026-12-16_nearlink-20-dual-band-rf-transceiver-jssc-personal-audio",
@@ -14067,6 +14151,7 @@ window.KB_DATA = {
         "2026-12-02_nearlink-europe-forum-exhibition-area-product-matrix",
         "2026-11-11_nearlink-zhongke-jingshang-ceic2026-14-of-15-standards-slb2-chip",
         "2026-11-04_nearlink-maxscend-mxd2680-dual-mode-ranging-chip-and-three-solutions",
+        "2026-12-30_nearlink-huawei-enjoy-100-pro-max-e2-audio",
         "2026-11-05_nearlink-jiemian-chip-supply-next-test-vivo-glasses-harman",
         "2026-10-27_nearlink-ceic2026-expo-ecosystem-test-tools-chips-applications",
         "2026-10-27_nearlink-ceic2026-application-forum-embodied-power-industrial-chips",
@@ -14354,6 +14439,7 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
+        "2026-12-30_arxiv-tcsf-trustworthy-mec-task-offloading",
         "2026-12-29_arxiv-tdci-collaborative-inference-leo-satellites",
         "2026-12-29_arxiv-iaar-intelligence-supply-physical-ai",
         "2026-12-26_arxiv-traffic-signal-mec-offloading-codesign",
@@ -14422,6 +14508,7 @@ window.KB_DATA = {
         "2026-11-16_arxiv-openglass-esp32-glasses-wifi-local-mllm-split-acl-demo"
       ],
       "entries_secondary": [
+        "2026-12-30_arxiv-connected-physical-ai-beyond-6g-vision",
         "2026-12-25_arxiv-sattoken-leo-satellite-ground-collaborative-inference",
         "2026-12-25_arxiv-ai-ran-multi-robot-spatial-alignment-sidelink",
         "2026-12-24_arxiv-handover-aware-kv-cache-auction-vehicular",
@@ -14482,6 +14569,7 @@ window.KB_DATA = {
       ],
       "by_type_primary": {
         "academic-paper": [
+          "2026-12-30_arxiv-tcsf-trustworthy-mec-task-offloading",
           "2026-12-29_arxiv-tdci-collaborative-inference-leo-satellites",
           "2026-12-29_arxiv-iaar-intelligence-supply-physical-ai",
           "2026-12-26_arxiv-traffic-signal-mec-offloading-codesign",
@@ -14651,6 +14739,7 @@ window.KB_DATA = {
       "diagram_mmd_zh": "",
       "entries_primary": [
         "2026-12-29_arxiv-metalore-isac-digital-twin-mec-factory",
+        "2026-12-30_arxiv-connected-physical-ai-beyond-6g-vision",
         "2026-12-25_arxiv-sc3-codesign-embodied-agents-edge-hub",
         "2026-12-25_arxiv-ai-ran-multi-robot-spatial-alignment-sidelink",
         "2026-12-24_arxiv-handover-aware-kv-cache-auction-vehicular",
@@ -14673,6 +14762,7 @@ window.KB_DATA = {
         "2026-09-17_arxiv-agentic-ecal-where-agents-live"
       ],
       "entries_secondary": [
+        "2026-12-30_arxiv-tcsf-trustworthy-mec-task-offloading",
         "2026-12-29_arxiv-tdci-collaborative-inference-leo-satellites",
         "2026-12-26_arxiv-traffic-signal-mec-offloading-codesign",
         "2026-12-26_arxiv-oran-vehicular-handover-offloading",
@@ -14725,6 +14815,7 @@ window.KB_DATA = {
       "by_type_primary": {
         "academic-paper": [
           "2026-12-29_arxiv-metalore-isac-digital-twin-mec-factory",
+          "2026-12-30_arxiv-connected-physical-ai-beyond-6g-vision",
           "2026-12-25_arxiv-sc3-codesign-embodied-agents-edge-hub",
           "2026-12-25_arxiv-ai-ran-multi-robot-spatial-alignment-sidelink",
           "2026-12-24_arxiv-handover-aware-kv-cache-auction-vehicular",
@@ -14812,6 +14903,7 @@ window.KB_DATA = {
         "2026-11-23_arxiv-diffusion-language-models-mobile-edge-agentic-ai-survey"
       ],
       "entries_secondary": [
+        "2026-12-30_arxiv-connected-physical-ai-beyond-6g-vision",
         "2026-12-29_arxiv-cafe-federated-finetuning-wireless-agents",
         "2026-12-29_arxiv-iaar-intelligence-supply-physical-ai",
         "2026-12-25_arxiv-wifetch-progressive-wireless-data-access-edge-inference",
@@ -14880,6 +14972,67 @@ window.KB_DATA = {
   },
   "entries": [
     {
+      "id": "2026-12-30_40c3-qosmo-gsm-baseband-dsp-emulation",
+      "date_found": "2026-12-30",
+      "technology": "cellular",
+      "date_published": "2026-12-30",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "40C3 talk: running a real GSM phone's baseband DSP ROM unmodified in emulation (qosmo)",
+      "title_zh": "40C3 演讲：在仿真环境中原样运行真实 GSM 手机基带 DSP ROM（qosmo）",
+      "url": "https://events.ccc.de/congress/2026/hub/event/40c3-3179-emulating-the-baseband/",
+      "topics": [
+        "GSM",
+        "baseband",
+        "emulation",
+        "OsmocomBB",
+        "QEMU",
+        "DSP",
+        "open-source"
+      ],
+      "topic_primary": "cellular-security",
+      "topics_secondary": [],
+      "novelty_score": 4,
+      "entry_path": "entries/2026-12-30_40c3-qosmo-gsm-baseband-dsp-emulation.md",
+      "summary_short_en": "Bastien Baranoff's talk \"Emulating the baseband\" (40th Chaos Communication Congress, scheduled 30 December 2026) describes an emulator for the TI Calypso GSM baseband. A Calypso baseband has an ARM processor running the protocol stack, which OsmocomBB has provided as free software since 2010, and a TMS320C54x DSP running the physical layer from an undocumented mask ROM. This project emulates the DSP closely enough to run the original ROM, next to a QEMU Calypso machine running OsmocomBB's unmodified layer 1. This write-up is based on the talk abstract and the project's README, not on the delivered talk.",
+      "summary_short_zh": "Bastien Baranoff 的演讲《Emulating the baseband》（第 40 届混沌通信大会，排期为 2026 年 12 月 30 日）介绍了一个 TI Calypso GSM 基带的仿真器。Calypso 基带包含运行协议栈的 ARM 处理器（OsmocomBB 自 2010 年起提供其自由软件实现），以及从无公开文档的掩膜 ROM 运行物理层的 TMS320C54x DSP。该项目对 DSP 的仿真精细到可以运行原始 ROM，与运行 OsmocomBB 原版第 1 层的 QEMU Calypso 机器并行工作。本条目依据演讲摘要和项目 README，而非现场演讲内容。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Bastien Baranoff's talk &quot;Emulating the baseband&quot; (40th Chaos Communication Congress, scheduled 30 December 2026) describes an emulator for the TI Calypso GSM baseband. A Calypso baseband has an ARM processor running the protocol stack, which OsmocomBB has provided as free software since 2010, and a TMS320C54x DSP running the physical layer from an undocumented mask ROM. This project emulates the DSP closely enough to run the original ROM, next to a QEMU Calypso machine running OsmocomBB's unmodified layer 1. This write-up is based on the talk abstract and the project's README, not on the delivered talk.</p>\n<p>The talk page says the bench completes attach, SMS in both directions, USSD and a voice call with A5 encryption, with nothing on air. In the 4 October run it reports 33 layer-1 functions handled by the chain, 1 degraded and 1 not handled (frequency hopping, out of scope). The DSP ROM does FCCH detection, SCH decoding, all downlink channel decoding, speech decoding and A5; RACH, FACCH/SACCH on TCH, uplink speech and uplink A5 are still encoded on the host side in the full system. The emulated DSP processes a 4.62 ms TDMA frame in 4.61 ms on a laptop.</p>\n<p>The author states the limits: the emulated core passes 150 of TI's 230 worked instruction examples (58 fail and 22 do not assemble yet), so every statement about what the ROM does is conditional on that. Most of the emulator code was written with an AI assistant, and the author says correctness is judged by the unmodified ROM, the unmodified OsmocomBB stack, bit-by-bit comparison of ROM and host encoders, and the end-to-end bench. The ROM dump is not redistributed.</p>\n<h3>Key technical points</h3>\n<ul><li>The ARM firmware can be run under gdb through QEMU, and the DSP has its own shell to stop it, step through the ROM and dump the decoded ARM–DSP shared memory.</li><li>One result the author reports: the ROM hard-codes a 191-sample SB window, which explains the &quot;magic 23&quot; margin marked as a FIXME in OsmocomBB since April 2010.</li><li>The README lists known issues with the external DSP: a bad-frame flag on every speech frame (the ROM reports roughly 3 to 20% bit errors) and occasional loss of signal during a call.</li><li>A gr-gsm based layer 1 is available as an alternative to the DSP ROM path.</li><li>The author says the lab ships as a bootable ISO and Docker images, with srsRAN (4G over ZeroMQ, CS fallback to the 2G core) and a multi-operator SS7 setup.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The author's case is that 2G is still carried in tunnels, mines, railways (GSM-R) and most fallback paths, while its baseband has stayed a black box; with this setup the DSP can be observed without hardware or a licence and each claim checked against a public ROM dump and public source.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Bastien Baranoff 的演讲《Emulating the baseband》（第 40 届混沌通信大会，排期为 2026 年 12 月 30 日）介绍了一个 TI Calypso GSM 基带的仿真器。Calypso 基带包含运行协议栈的 ARM 处理器（OsmocomBB 自 2010 年起提供其自由软件实现），以及从无公开文档的掩膜 ROM 运行物理层的 TMS320C54x DSP。该项目对 DSP 的仿真精细到可以运行原始 ROM，与运行 OsmocomBB 原版第 1 层的 QEMU Calypso 机器并行工作。本条目依据演讲摘要和项目 README，而非现场演讲内容。</p>\n<p>演讲页面称，该测试台在无任何空口发射的情况下完成了附着、双向短信、USSD 和带 A5 加密的语音呼叫。10 月 4 日的运行报告显示，链路处理了 33 项第 1 层功能，1 项降级，1 项未处理（跳频，不在范围内）。DSP ROM 完成 FCCH 检测、SCH 解码、全部下行信道解码、语音解码和 A5；在完整系统中，RACH、TCH 上的 FACCH/SACCH、上行语音和上行 A5 仍由主机侧编码。仿真 DSP 在笔记本电脑上用 4.61 ms 处理一个 4.62 ms 的 TDMA 帧。</p>\n<p>作者说明了局限：仿真内核通过了 TI 230 个指令示例中的 150 个（58 个失败，22 个尚无法汇编），因此所有关于“ROM 做了什么”的论断都以此为前提。仿真器代码大部分借助 AI 助手编写，作者称正确性由原版 ROM、原版 OsmocomBB 协议栈、ROM 与主机编码器逐比特对比以及端到端测试台来判定。ROM 转储不随项目分发。</p>\n<h3>技术要点</h3>\n<ul><li>ARM 固件可通过 QEMU 在 gdb 下运行；DSP 有独立的命令行，可暂停、在 ROM 中单步执行，并导出解码后的 ARM–DSP 共享内存。</li><li>作者报告的一项结果：ROM 中写死了 191 个采样的 SB 窗口，这解释了 OsmocomBB 中自 2010 年 4 月起标为 FIXME 的“神秘数字 23”。</li><li>README 列出了外部 DSP 模式下的已知问题：每个语音帧都带坏帧标志（ROM 报告约 3% 至 20% 的比特错误），通话中偶发信号丢失（LOS）。</li><li>除 DSP ROM 路径外，还可选用基于 gr-gsm 的第 1 层。</li><li>作者称实验环境以可启动 ISO 和 Docker 镜像发布，含 srsRAN（经 ZeroMQ 的 4G，CS 回落到 2G 核心网）和多运营商 SS7 配置。</li></ul>\n<h3>意义与新意</h3>\n<p>作者的理由是：2G 仍在隧道、矿山、铁路（GSM-R）和多数回落路径中承载业务，而其基带长期是黑盒；借助该环境，无需硬件和无线电执照即可观察 DSP，并可对照公开的 ROM 转储和公开源码核对每一项论断。</p>",
+      "images": [],
+      "search_blob": "40c3 talk: running a real gsm phone's baseband dsp rom unmodified in emulation (qosmo) 40c3 演讲：在仿真环境中原样运行真实 gsm 手机基带 dsp rom（qosmo） gsm baseband emulation osmocombb qemu dsp open-source bastien baranoff's talk \"emulating the baseband\" (40th chaos communication congress, scheduled 30 december 2026) describes an emulator for the ti calypso gsm baseband. a calypso baseband has an arm processor running the protocol stack, which osmocombb has provided as free software since 2010, and a tms320c54x dsp running the physical layer from an undocumented mask rom. this project emulates the dsp closely enough to run the original rom, next to a qemu calypso machine running osmocombb's unmodified layer 1. this write-up is based on the talk abstract and the project's readme, not on the delivered talk. bastien baranoff 的演讲《emulating the baseband》（第 40 届混沌通信大会，排期为 2026 年 12 月 30 日）介绍了一个 ti calypso gsm 基带的仿真器。calypso 基带包含运行协议栈的 arm 处理器（osmocombb 自 2010 年起提供其自由软件实现），以及从无公开文档的掩膜 rom 运行物理层的 tms320c54x dsp。该项目对 dsp 的仿真精细到可以运行原始 rom，与运行 osmocombb 原版第 1 层的 qemu calypso 机器并行工作。本条目依据演讲摘要和项目 readme，而非现场演讲内容。 industry-news cellular"
+    },
+    {
+      "id": "2026-12-30_linux-kernel-bluetooth-cve-batch-dec-29",
+      "date_found": "2026-12-30",
+      "technology": "bluetooth",
+      "date_published": "2026-12-29",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "Linux kernel publishes 11 Bluetooth CVE records on 29 December covering connection handling, management interface, serial drivers, 6LoWPAN and RFCOMM",
+      "title_zh": "Linux 内核 12 月 29 日发布 11 条蓝牙 CVE 记录：涉及连接处理、管理接口、串口驱动、6LoWPAN 与 RFCOMM",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161716",
+      "topics": [
+        "Linux-kernel",
+        "BlueZ",
+        "HCI",
+        "RFCOMM",
+        "6LoWPAN",
+        "security-advisory"
+      ],
+      "topic_primary": "bt-security",
+      "topics_secondary": [
+        "bt-le"
+      ],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_linux-kernel-bluetooth-cve-batch-dec-29.md",
+      "summary_short_en": "On 29 December 2026 the kernel.org CVE authority published 11 records for flaws already resolved in the Linux Bluetooth subsystem and drivers. The NVD entries carried status \"Received\" and no CVSS score when read on 30 December. None of the eleven descriptions reports an observed attack or states a severity.",
+      "summary_short_zh": "2026 年 12 月 29 日，kernel.org 的 CVE 编号机构发布了 11 条记录，对应 Linux 蓝牙子系统及驱动中已经修复的缺陷。12 月 30 日读取时，NVD 条目状态为 \"Received\"，没有 CVSS 评分。11 条描述均未报告实际攻击，也未给出严重等级。",
+      "body_html_en": "<h3>Summary</h3>\n<p>On 29 December 2026 the kernel.org CVE authority published 11 records for flaws already resolved in the Linux Bluetooth subsystem and drivers. The NVD entries carried status &quot;Received&quot; and no CVSS score when read on 30 December. None of the eleven descriptions reports an observed attack or states a severity.</p>\n<p>Six records concern the host core and management path: a connection could be created after the device had been flushed on shutdown and then never be freed (CVE-2026-157822); connection flags overflowed their storage on 32-bit architectures (161622); management commands cancelled during a power-off race got no reply, which could leave bluetoothd unable to register the adapter (161634); the LE parameter validator accepted invalid supervision timeout and latency combinations (161635); delayed connection work could be queued while the workqueue was draining (161659); and the handler for LE Set Extended Advertising Enable did not check the length of the sent command before reading it (161685).</p>\n<p>Two concern serial HCI drivers: a flush could free a frame the transmit worker was still sending (161665), and the Qualcomm driver (hci_qca) could use a serial port after a failed reopen (161666). Three concern protocols: a buffer over-release and leak in Bluetooth 6LoWPAN receive (161661), a possible use-after-free during RFCOMM TTY registration (161708), and a check-then-dereference race against session teardown in an RFCOMM socket option (161716).</p>\n<h3>Key technical points</h3>\n<ul><li><strong>Fixed stable releases differ by record.</strong> For example, CVE-2026-161716 lists 6.1.195, 6.6.165, 6.12.122, 6.18.68, 7.3.9 and 7.4, with the code affected since 2.6.30.</li><li><strong>Longest and shortest lists</strong>: CVE-2026-161635 also lists fixes in 5.10.276 and 5.15.227 (affected since 4.3); CVE-2026-161622 lists only 7.3.7 and 7.4.</li><li><strong>Serial drivers</strong>: CVE-2026-161665 and -161666 are fixed in 6.18.69, 7.3.10 and 7.4.</li><li><strong>Tool assistance noted in the records</strong>: 161716 was found with an LLM-assisted code review tool, verified by inspection and only build-tested; 161665 states that AI assistance was used; 161635 credits Sashiko with identifying the underflow.</li><li><strong>Attack conditions</strong>: the descriptions give no attacker model, and none says a remote device can trigger the flaw.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>These are fixes in the Bluetooth stack that Linux systems run, so integrators can check their kernel against the fixed release listed in each record. They are separate from the Zephyr host-stack advisories in 2026-12-29_zephyr-h4-l2cap-advisories-dec-28.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>2026 年 12 月 29 日，kernel.org 的 CVE 编号机构发布了 11 条记录，对应 Linux 蓝牙子系统及驱动中已经修复的缺陷。12 月 30 日读取时，NVD 条目状态为 &quot;Received&quot;，没有 CVSS 评分。11 条描述均未报告实际攻击，也未给出严重等级。</p>\n<p>6 条涉及主机核心与管理路径：关闭设备时清空连接之后仍可能新建连接，且该连接永远不会释放（CVE-2026-157822）；连接标志位在 32 位架构上超出存储范围（161622）；断电竞争中被取消的管理命令得不到回复，可能导致 bluetoothd 无法注册适配器（161634）；LE 参数校验器接受了无效的监督超时与时延组合（161635）；工作队列排空期间仍可能有延迟连接任务入队（161659）；LE Set Extended Advertising Enable 的处理函数在读取已发送命令前未检查其长度（161685）。</p>\n<p>2 条涉及串口 HCI 驱动：flush 操作可能释放发送工作线程仍在发送的帧（161665）；高通驱动（hci_qca）在串口重新打开失败后仍可能使用该串口（161666）。3 条涉及协议层：蓝牙 6LoWPAN 接收路径中的缓冲区重复释放与泄漏（161661）、RFCOMM TTY 注册期间可能的释放后使用（161708），以及某个 RFCOMM 套接字选项与会话拆除之间的&quot;先检查后解引用&quot;竞争（161716）。</p>\n<h3>技术要点</h3>\n<ul><li><strong>各记录的修复稳定版本不同。</strong> 例如 CVE-2026-161716 列出 6.1.195、6.6.165、6.12.122、6.18.68、7.3.9 和 7.4，相关代码自 2.6.30 起受影响。</li><li><strong>版本列表最长与最短的记录</strong>：CVE-2026-161635 还列出 5.10.276 与 5.15.227 中的修复（自 4.3 起受影响）；CVE-2026-161622 仅列出 7.3.7 和 7.4。</li><li><strong>串口驱动</strong>：CVE-2026-161665 与 -161666 在 6.18.69、7.3.10 和 7.4 中修复。</li><li><strong>记录中提到的工具辅助</strong>：161716 由 LLM 辅助代码审查工具发现，经人工检视确认，仅做了编译测试；161665 注明使用了 AI 辅助；161635 称下溢问题由 Sashiko 指出。</li><li><strong>攻击条件</strong>：各描述未给出攻击者模型，也没有任何一条称远端设备可触发该缺陷。</li></ul>\n<h3>意义与新意</h3>\n<p>这些是 Linux 系统所用蓝牙协议栈中的修复，集成方可对照每条记录列出的修复版本核查自己的内核。它们与 2026-12-29_zephyr-h4-l2cap-advisories-dec-28 中的 Zephyr 主机协议栈公告是两回事。</p>",
+      "images": [],
+      "search_blob": "linux kernel publishes 11 bluetooth cve records on 29 december covering connection handling, management interface, serial drivers, 6lowpan and rfcomm linux 内核 12 月 29 日发布 11 条蓝牙 cve 记录：涉及连接处理、管理接口、串口驱动、6lowpan 与 rfcomm linux-kernel bluez hci rfcomm 6lowpan security-advisory on 29 december 2026 the kernel.org cve authority published 11 records for flaws already resolved in the linux bluetooth subsystem and drivers. the nvd entries carried status \"received\" and no cvss score when read on 30 december. none of the eleven descriptions reports an observed attack or states a severity. 2026 年 12 月 29 日，kernel.org 的 cve 编号机构发布了 11 条记录，对应 linux 蓝牙子系统及驱动中已经修复的缺陷。12 月 30 日读取时，nvd 条目状态为 \"received\"，没有 cvss 评分。11 条描述均未报告实际攻击，也未给出严重等级。 industry-news bluetooth"
+    },
+    {
       "id": "2026-12-29_40c3-fire-tv-alexa-remote-ble-microphone",
       "date_found": "2026-12-29",
       "technology": "bluetooth",
@@ -14916,6 +15069,165 @@ window.KB_DATA = {
         }
       ],
       "search_blob": "40c3 talk: a researcher turns the fire tv alexa voice remote into a microphone that streams audio over bluetooth le 40c3 演讲：研究者将 fire tv 的 alexa 语音遥控器变为经低功耗蓝牙外传音频的麦克风 ble pairing gatt ota-update firmware-security voice-remote 40c3 the 40th chaos communication congress programme lists a talk on 29 december 2026 by independent security researcher gian carlo martinelli (hexpwn) on the alexa voice remote that ships with fire tv devices. the remote has a microphone and a bluetooth radio, talks to the fire tv stick over bluetooth low energy, and is built on a cypress/infineon cyw20735 bluetooth 5.0 system-on-chip. the published slides describe two separate attack chains, from 2021 and 2026, both ending in the researcher's own code running on the remote. the findings below are the researcher's claims. 第 40 届混沌通信大会（40c3）日程列有独立安全研究者 gian carlo martinelli（hexpwn）2026 年 12 月 29 日的演讲，对象是随 fire tv 设备附带的 alexa 语音遥控器。该遥控器带有麦克风和蓝牙射频，通过低功耗蓝牙与 fire tv stick 通信，主控为 cypress/infineon 的 cyw20735 蓝牙 5.0 单芯片。公开的幻灯片介绍了 2021 年和 2026 年两条相互独立的攻击链，结果都是让研究者自己的代码在遥控器上运行。以下发现均为研究者本人的说法。 industry-news bluetooth"
+    },
+    {
+      "id": "2026-12-30_arxiv-tcsf-trustworthy-mec-task-offloading",
+      "date_found": "2026-12-30",
+      "technology": "edge-ai",
+      "date_published": "2026-12-28",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Trustworthy Task Offloading Under Partial Observability via Task-Conditioned Service-Suitability Feedback",
+      "title_zh": "部分可观测下基于任务条件化服务适配度反馈的可信任务卸载（仿真抽象上行链路）",
+      "url": "https://arxiv.org/abs/2612.44100",
+      "topics": [
+        "MEC",
+        "task-offloading",
+        "MAPPO",
+        "trust"
+      ],
+      "topic_primary": "compute-offloading",
+      "topics_secondary": [
+        "edge-orchestration"
+      ],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_arxiv-tcsf-trustworthy-mec-task-offloading.md",
+      "summary_short_en": "Peng Zhang, Minghui Min, Shiyin Li (China University of Mining and Technology) and Xianbin Wang (Western University) study how terminals in mobile edge computing (MEC) choose an edge server and an offloading ratio when they cannot see the servers' current service conditions or the other terminals' decisions (arXiv, 28 Dec 2026). The link is a simulated wireless uplink: a Shannon-rate abstraction with orthogonal uplinks, so there is no radio interference between terminals and no specific radio standard.",
+      "summary_short_zh": "Peng Zhang、Minghui Min、Shiyin Li（中国矿业大学）与 Xianbin Wang（西安大略大学）研究移动边缘计算（MEC）中的终端在看不到服务器当前服务状况、也看不到其他终端决策时，如何选择边缘服务器与卸载比例（arXiv，2026 年 12 月 28 日）。链路为仿真的无线上行：采用香农速率抽象与正交上行，终端之间没有无线干扰，也不对应具体的无线制式。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Peng Zhang, Minghui Min, Shiyin Li (China University of Mining and Technology) and Xianbin Wang (Western University) study how terminals in mobile edge computing (MEC) choose an edge server and an offloading ratio when they cannot see the servers' current service conditions or the other terminals' decisions (arXiv, 28 Dec 2026). The link is a simulated wireless uplink: a Shannon-rate abstraction with orthogonal uplinks, so there is no radio interference between terminals and no specific radio standard.</p>\n<p>A trusted cloud evaluator turns the current task profile and earlier verified service records into a per-server suitability score and a support confidence, called task-conditioned service-suitability feedback (TCSF). Suitability weighs service continuity, execution fidelity and behavioral honesty according to the task; confidence reflects how well the task maps to reference profiles and how sufficient and fresh the evidence is.</p>\n<p>The terminals run CTP-MAPPO, a recurrent multi-agent PPO policy that decides whether to offload, to which server and how much. TCSF adjusts server selection within a bound, and a training-only action critic provides counterfactual credit. All results are from simulation with 4 terminals and 5 servers in the main setup.</p>\n<h3>Key technical points</h3>\n<ul><li>Link and compute model: uplink rate from the Shannon formula with 1 MHz bandwidth and 0.2 W transmit power; finite server capacity is shared proportionally among offloaded tasks; offloading ratios from 0.1 to 1.0.</li><li>Task conditioning raises the mean cross-server Spearman rank correlation from 0.2393 (equal-weight global scoring) to 0.4978, and top-server agreement from 35.34% to 56.01%.</li><li>After 200 training episodes, counterfactual credit gives a held-out aggregate cost of 0.2966 against 0.8181 without it (63.7% lower).</li><li>Against a TOVEC-adapted baseline, the baseline reaches higher realized suitability at all tested semantic-contrast levels; CTP-MAPPO has lower cost point estimates at low and medium contrast but not at high contrast.</li><li>From 4 terminals / 5 servers to 16 / 10, actor time grows from 1.18 to 1.47 ms and TCSF generation from 3.18 to 28.19 ms (CPU medians, not end-to-end latency).</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The paper keeps the suitability score and the amount of evidence behind it as two separate signals to the terminal. The authors state that the results show different service-cost operating points and not universal superiority. The wireless side is a rate model only.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Peng Zhang、Minghui Min、Shiyin Li（中国矿业大学）与 Xianbin Wang（西安大略大学）研究移动边缘计算（MEC）中的终端在看不到服务器当前服务状况、也看不到其他终端决策时，如何选择边缘服务器与卸载比例（arXiv，2026 年 12 月 28 日）。链路为仿真的无线上行：采用香农速率抽象与正交上行，终端之间没有无线干扰，也不对应具体的无线制式。</p>\n<p>可信的云端评估器根据当前任务画像和此前经过验证的服务记录，给出每台服务器的适配度分数与支撑置信度，称为任务条件化服务适配度反馈（TCSF）。适配度按任务对服务连续性、执行保真度和行为诚实度加权；置信度反映任务与参考画像的匹配质量，以及证据的充分性与新鲜度。</p>\n<p>终端运行 CTP-MAPPO，一种带循环结构的多智能体 PPO 策略，决定是否卸载、卸载到哪台服务器以及卸载多少。TCSF 在限定幅度内调整服务器选择，仅训练时使用的动作评论家提供反事实信用分配。所有结果来自仿真，主要设置为 4 个终端、5 台服务器。</p>\n<h3>技术要点</h3>\n<ul><li>链路与计算模型：上行速率按香农公式计算，带宽 1 MHz、发射功率 0.2 W；有限的服务器算力在卸载任务之间按比例共享；卸载比例取 0.1 至 1.0。</li><li>任务条件化把跨服务器 Spearman 秩相关均值从 0.2393（等权全局打分）提高到 0.4978，首选服务器一致率从 35.34% 提高到 56.01%。</li><li>训练 200 个回合后，带反事实信用的留出集总成本为 0.2966，不带时为 0.8181（低 63.7%）。</li><li>与改造版 TOVEC 基线相比，基线在所有测试的语义对比度下实际适配度更高；CTP-MAPPO 在低、中对比度下成本点估计更低，高对比度下则不然。</li><li>规模从 4 终端 / 5 服务器增至 16 / 10 时，策略推理时间由 1.18 ms 增至 1.47 ms，TCSF 生成时间由 3.18 ms 增至 28.19 ms（CPU 中位数，非端到端时延）。</li></ul>\n<h3>意义与新意</h3>\n<p>论文把适配度分数与其背后的证据支撑作为两个独立信号提供给终端。作者表示，结果呈现的是不同的服务—成本工作点，而不是全面占优。无线侧仅为速率模型。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2612.44100v1/figure1_TCSF_Information_Order.png",
+          "caption_en": "System model and information timing for TCSF-guided partial offloading",
+          "caption_zh": "TCSF 引导的部分卸载系统模型与信息时序"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44100v1/figure4_control_mechanism_analysis_NEW.png",
+          "caption_en": "Guidance-configuration and counterfactual-credit comparisons",
+          "caption_zh": "引导配置与反事实信用对比"
+        }
+      ],
+      "search_blob": "trustworthy task offloading under partial observability via task-conditioned service-suitability feedback 部分可观测下基于任务条件化服务适配度反馈的可信任务卸载（仿真抽象上行链路） mec task-offloading mappo trust peng zhang, minghui min, shiyin li (china university of mining and technology) and xianbin wang (western university) study how terminals in mobile edge computing (mec) choose an edge server and an offloading ratio when they cannot see the servers' current service conditions or the other terminals' decisions (arxiv, 28 dec 2026). the link is a simulated wireless uplink: a shannon-rate abstraction with orthogonal uplinks, so there is no radio interference between terminals and no specific radio standard. peng zhang、minghui min、shiyin li（中国矿业大学）与 xianbin wang（西安大略大学）研究移动边缘计算（mec）中的终端在看不到服务器当前服务状况、也看不到其他终端决策时，如何选择边缘服务器与卸载比例（arxiv，2026 年 12 月 28 日）。链路为仿真的无线上行：采用香农速率抽象与正交上行，终端之间没有无线干扰，也不对应具体的无线制式。 academic-paper edge-ai"
+    },
+    {
+      "id": "2026-12-30_arxiv-phyliteadapt-elastic-ran-nn-adaptation",
+      "date_found": "2026-12-30",
+      "technology": "cellular",
+      "date_published": "2026-12-28",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Compute-Efficient Continual Adaptation of Elastic RAN Neural Networks via Physical Measurements",
+      "title_zh": "借助物理测量实现弹性 RAN 神经网络的低算力持续适配",
+      "url": "https://arxiv.org/abs/2612.44120",
+      "topics": [
+        "AI-RAN",
+        "continual-learning",
+        "elastic-networks",
+        "channel-estimation",
+        "beam-selection",
+        "positioning"
+      ],
+      "topic_primary": "cellular-ai",
+      "topics_secondary": [
+        "6g-vision"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-phyliteadapt-elastic-ran-nn-adaptation.md",
+      "summary_short_en": "Kuiyuan Ding, Caili Guo, Yang Yang (Beijing University of Posts and Telecommunications), Jiangbo Dong (China Mobile Design Institute), Dong Wei and Meng Zhang (Institute of Information Engineering, CAS) consider neural networks in the radio access network that must both adapt as the radio environment drifts and run at different compute budgets. An elastic network offers many width and depth subnetworks, and the authors note that updating only the largest one does not guarantee gains for the smaller ones, while adapting each separately duplicates work.",
+      "summary_short_zh": "Kuiyuan Ding、Caili Guo、Yang Yang（北京邮电大学）、Jiangbo Dong（中国移动设计院）、Dong Wei 和 Meng Zhang（中国科学院信息工程研究所）考虑无线接入网中这样的神经网络：既要随无线环境漂移持续适配，又要在不同算力预算下运行。弹性网络提供多种宽度与深度的子网络；作者指出，只更新最大的子网络并不能保证较小子网络同样受益，而逐个单独适配又带来重复开销。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Kuiyuan Ding, Caili Guo, Yang Yang (Beijing University of Posts and Telecommunications), Jiangbo Dong (China Mobile Design Institute), Dong Wei and Meng Zhang (Institute of Information Engineering, CAS) consider neural networks in the radio access network that must both adapt as the radio environment drifts and run at different compute budgets. An elastic network offers many width and depth subnetworks, and the authors note that updating only the largest one does not guarantee gains for the smaller ones, while adapting each separately duplicates work.</p>\n<p>Their method, PhyLiteAdapt, freezes the elastic backbone and adds one analytic branch shared by all subnetworks. The branch takes a fixed representation built directly from physical measurements (such as CSI or received signal strength), so it does not depend on subnetwork width or depth. It is updated in closed form from accumulated statistics, without replaying old training data or backpropagation, and its output is fused with each subnetwork's own prediction using coefficients calibrated on the task metric.</p>\n<p>The tests cover localisation on the measured DICHASUS-cf02 industrial dataset, beam selection on a 28 GHz ray-tracing dataset, and OFDM channel estimation on 3GPP TDL-A channels. Against RanPAC, an analytic continual-learning baseline, cumulative update FLOPs fall by 24.3% to 36.9%, while family-mean localisation error falls by 43.5%, RSS loss by 0.330 dB and channel-estimation NMSE by 0.141 dB respectively.</p>\n<h3>Key technical points</h3>\n<ul><li>The authors prove that, under common quadratic fitting conditions, the best shared readout is the mean of the independently optimised readouts, and bound the extra loss caused by sharing.</li><li>Sharing reduces readout storage by factors of 9, 9 and 15 across the three tasks.</li><li>Localisation error after four adaptation batches is 1.054 m, against 1.810 m for InfLoRA and 3.429 m for full fine-tuning; joint training on all seen data reaches 0.895 m.</li><li>Cumulative update FLOPs are under 5% of those of joint training on all observed data.</li><li>Over-the-air channel estimation with three USRPs under structured interference: -20.55 dB NMSE after the third interference domain, against -20.17 dB for RanPAC, -20.15 dB for full fine-tuning and -20.47 dB for joint training.</li><li>Experiments ran on NVIDIA RTX 4090 GPUs.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The authors argue that update computation competes with time-critical network functions on RAN platforms. Their method targets the update cost of a whole elastic model family, which they say existing continual-adaptation methods, designed mainly for fixed architectures, do not directly address.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Kuiyuan Ding、Caili Guo、Yang Yang（北京邮电大学）、Jiangbo Dong（中国移动设计院）、Dong Wei 和 Meng Zhang（中国科学院信息工程研究所）考虑无线接入网中这样的神经网络：既要随无线环境漂移持续适配，又要在不同算力预算下运行。弹性网络提供多种宽度与深度的子网络；作者指出，只更新最大的子网络并不能保证较小子网络同样受益，而逐个单独适配又带来重复开销。</p>\n<p>他们的方法 PhyLiteAdapt 冻结弹性主干，增加一个由所有子网络共享的解析分支。该分支的输入是直接由物理测量（如 CSI 或接收信号强度）构造的固定表示，因此与子网络的宽度和深度无关。它依据累积统计量以闭式解更新，无需回放历史训练数据，也无需反向传播；其输出与各子网络自身的预测按照任务指标标定出的系数融合。</p>\n<p>实验包括在实测工业场景数据集 DICHASUS-cf02 上做定位、在 28 GHz 射线追踪数据集上做波束选择，以及在 3GPP TDL-A 信道上做 OFDM 信道估计。与解析持续学习基线 RanPAC 相比，累计更新 FLOPs 降低 24.3% 至 36.9%，同时子网络族平均定位误差降低 43.5%、RSS 损失降低 0.330 dB、信道估计 NMSE 降低 0.141 dB。</p>\n<h3>技术要点</h3>\n<ul><li>作者证明：在共同的二次拟合条件下，最优共享读出层等于各自独立优化的读出层的均值，并给出共享带来的额外损失上界。</li><li>共享使三个任务的读出层存储分别缩小 9、9 和 15 倍。</li><li>经过四批适配后定位误差为 1.054 m，InfLoRA 为 1.810 m，全量微调为 3.429 m；用全部已见数据联合训练可达 0.895 m。</li><li>累计更新 FLOPs 不到用全部已观测数据联合训练的 5%。</li><li>三台 USRP 在结构化干扰下的空口信道估计：第三个干扰域之后 NMSE 为 -20.55 dB，RanPAC 为 -20.17 dB，全量微调 -20.15 dB，联合训练 -20.47 dB。</li><li>实验在 NVIDIA RTX 4090 GPU 上运行。</li></ul>\n<h3>意义与新意</h3>\n<p>作者认为，在 RAN 平台上模型更新的计算会与时间敏感的网络功能争抢资源。该方法针对整个弹性模型族的更新开销；作者称现有持续适配方法主要面向固定结构，未直接处理这一问题。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2612.44120v1/framework.png",
+          "caption_en": "Overall architecture of PhyLiteAdapt",
+          "caption_zh": "PhyLiteAdapt 总体架构"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44120v1/ota_main_1x3.png",
+          "caption_en": "Over-the-air channel estimation testbed and results",
+          "caption_zh": "空口信道估计实验平台与结果"
+        }
+      ],
+      "search_blob": "compute-efficient continual adaptation of elastic ran neural networks via physical measurements 借助物理测量实现弹性 ran 神经网络的低算力持续适配 ai-ran continual-learning elastic-networks channel-estimation beam-selection positioning kuiyuan ding, caili guo, yang yang (beijing university of posts and telecommunications), jiangbo dong (china mobile design institute), dong wei and meng zhang (institute of information engineering, cas) consider neural networks in the radio access network that must both adapt as the radio environment drifts and run at different compute budgets. an elastic network offers many width and depth subnetworks, and the authors note that updating only the largest one does not guarantee gains for the smaller ones, while adapting each separately duplicates work. kuiyuan ding、caili guo、yang yang（北京邮电大学）、jiangbo dong（中国移动设计院）、dong wei 和 meng zhang（中国科学院信息工程研究所）考虑无线接入网中这样的神经网络：既要随无线环境漂移持续适配，又要在不同算力预算下运行。弹性网络提供多种宽度与深度的子网络；作者指出，只更新最大的子网络并不能保证较小子网络同样受益，而逐个单独适配又带来重复开销。 academic-paper cellular"
+    },
+    {
+      "id": "2026-12-30_40c3-jieli-bluetooth-speaker-reversing",
+      "date_found": "2026-12-30",
+      "technology": "bluetooth",
+      "date_published": "2026-12-28",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "40C3 talk: reverse engineering a cheap JieLi-based Bluetooth speaker, from firmware extraction to custom flashing and its multi-speaker broadcast",
+      "title_zh": "40C3 演讲：逆向一款廉价的杰理芯片蓝牙音箱——从固件提取、自定义刷写到多音箱广播模式",
+      "url": "https://events.ccc.de/congress/2026/hub/event/40c3-3416-the-hitchhikers-guide-to-reversing-cheap-bluetooth-devices/",
+      "topics": [
+        "JieLi",
+        "JL701N",
+        "firmware-reverse-engineering",
+        "Auracast",
+        "broadcast-audio",
+        "40C3"
+      ],
+      "topic_primary": "bt-security",
+      "topics_secondary": [
+        "bt-le-audio"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_40c3-jieli-bluetooth-speaker-reversing.md",
+      "summary_short_en": "At the 40th Chaos Communication Congress on 28 December 2026, speakers georg and cluosh (SBA Research) gave the talk \"The Hitchhikers Guide to Reversing Cheap Bluetooth Devices\" (the published slides are titled \"... Cheap Bluetooth Speakers\"). The target is the IKEA KALLSUP, a portable 3 W Bluetooth speaker built on a chip from Zhuhai Jie Li Technology (JieLi). The talk abstract names the JL701N; the slides identify the part on the board as JL7016C8, a Bluetooth 5.3 audio SoC with MCU and DSP. According to the authors, these chips seem to be very common in cheap Bluetooth devices, and there is no official documentation for their custom DSP-like architecture. This entry is based on the talk page and the slides; the recording was not reviewed.",
+      "summary_short_zh": "2026 年 12 月 28 日，在第 40 届混沌通信大会（40C3）上，演讲者 georg 与 cluosh（SBA Research）作了题为 \"The Hitchhikers Guide to Reversing Cheap Bluetooth Devices\" 的报告（公开的幻灯片标题为 \"... Cheap Bluetooth Speakers\"）。分析对象是宜家 KALLSUP：一款 3 W 便携蓝牙音箱，主控来自珠海杰理科技（JieLi）。演讲摘要称芯片为 JL701N；幻灯片将板上器件标识为 JL7016C8，是一颗集成 MCU 与 DSP 的蓝牙 5.3 音频 SoC。作者称这类芯片在廉价蓝牙设备中似乎非常常见，而其定制的类 DSP 架构没有官方文档。本条目依据演讲页面与幻灯片撰写，未查看录像。",
+      "body_html_en": "<h3>Summary</h3>\n<p>At the 40th Chaos Communication Congress on 28 December 2026, speakers georg and cluosh (SBA Research) gave the talk &quot;The Hitchhikers Guide to Reversing Cheap Bluetooth Devices&quot; (the published slides are titled &quot;... Cheap Bluetooth Speakers&quot;). The target is the IKEA KALLSUP, a portable 3 W Bluetooth speaker built on a chip from Zhuhai Jie Li Technology (JieLi). The talk abstract names the JL701N; the slides identify the part on the board as JL7016C8, a Bluetooth 5.3 audio SoC with MCU and DSP. According to the authors, these chips seem to be very common in cheap Bluetooth devices, and there is no official documentation for their custom DSP-like architecture. This entry is based on the talk page and the slides; the recording was not reviewed.</p>\n<p>The slides report that the authors got the firmware out of the speaker, undid several layers of vendor obfuscation, recovered a memory and peripheral layout, and analysed the code with an existing Ghidra processor module (originally by kagaimiq, improved by Quarkslab) and with function matching against binaries built from the vendor SDK. They also report that flashing modified firmware and sound files works once the vendor's key file is reproduced, which they describe as basically an obfuscation layer.</p>\n<p>On the radio side, the slides describe the speaker's multi-speaker mode as similar to Auracast, using the same underlying technologies, but not directly compatible. Speakers connect without an assistant, and broadcasting starts as soon as Bluetooth audio plays on the sending speaker. The authors can capture the broadcast but cannot yet decode it: the codec appears to be a modified variant rather than standard LC3, and reversing it is still in progress.</p>\n<h3>Key technical points</h3>\n<ul><li><strong>Chip as listed in the slides</strong>: 32-bit dual-core DSP at 160 MHz, 640 KB SRAM, 1 MB flash, Bluetooth 5.3.</li><li><strong>Firmware</strong>: a custom file system (JLFS) holding configuration, application and resource data; the vendor SDK is distributed as LLVM IR.</li><li><strong>Disassembly quality</strong>: using the ROM listing shipped in the SDK as ground truth, the authors report a 10% mismatch with the Ghidra definitions.</li><li><strong>Multi-speaker mode</strong>: on pairing, a speaker looks for a broadcast named br28_big_soundbox and plays it; no action is needed on the sending speaker.</li><li><strong>Sniffing</strong>: the slides point to the Zephyr-based Auracast Hackers Toolkit on an nRF52840 dongle.</li><li><strong>Claim level</strong>: the slides note that IKEA cannot update the speaker over the air and raise exploiting the Bluetooth stack only as a question; they report no Bluetooth stack vulnerability. No vendor response is mentioned.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>It is an independent, hands-on look inside a mass-market Bluetooth audio device whose broadcast mode is, by the authors' account, close to Auracast without being interoperable with it. It is a separate 40C3 talk from the one in 2026-12-29_40c3-fire-tv-alexa-remote-ble-microphone.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>2026 年 12 月 28 日，在第 40 届混沌通信大会（40C3）上，演讲者 georg 与 cluosh（SBA Research）作了题为 &quot;The Hitchhikers Guide to Reversing Cheap Bluetooth Devices&quot; 的报告（公开的幻灯片标题为 &quot;... Cheap Bluetooth Speakers&quot;）。分析对象是宜家 KALLSUP：一款 3 W 便携蓝牙音箱，主控来自珠海杰理科技（JieLi）。演讲摘要称芯片为 JL701N；幻灯片将板上器件标识为 JL7016C8，是一颗集成 MCU 与 DSP 的蓝牙 5.3 音频 SoC。作者称这类芯片在廉价蓝牙设备中似乎非常常见，而其定制的类 DSP 架构没有官方文档。本条目依据演讲页面与幻灯片撰写，未查看录像。</p>\n<p>幻灯片称，作者从音箱中取出了固件，解开了厂商的多层混淆，还原出内存与外设布局，并借助 现有的 Ghidra 处理器模块（最初由 kagaimiq 编写，Quarkslab 改进）以及与厂商 SDK 编译产物的函数匹配来分析代码。作者还称，复现出厂商的密钥文件后即可成功刷入修改过的固件和提示音；他们认为该密钥机制基本上只是一层混淆。</p>\n<p>无线方面，幻灯片称该音箱的多音箱模式与 Auracast 类似、底层技术相同，但不直接兼容。音箱之间无需 assistant 即可连接，发送端音箱一旦播放蓝牙音频，广播随即开始。作者能够抓取该广播，但尚无法解码：所用编解码器似乎是某种修改版而非标准 LC3，相关逆向仍在进行中。</p>\n<h3>技术要点</h3>\n<ul><li><strong>幻灯片列出的芯片参数</strong>：32 位双核 DSP，160 MHz，640 KB SRAM，1 MB flash，蓝牙 5.3。</li><li><strong>固件</strong>：定制文件系统（JLFS），包含配置、应用程序和资源数据；厂商 SDK 以 LLVM IR 形式分发。</li><li><strong>反汇编质量</strong>：以 SDK 自带的 ROM 反汇编清单为基准，作者称 Ghidra 指令定义有 10% 不一致。</li><li><strong>多音箱模式</strong>：配对操作后，音箱搜索名为 br28_big_soundbox 的广播并播放；发送端音箱无需任何操作。</li><li><strong>抓包</strong>：幻灯片指向运行在 nRF52840 dongle 上、基于 Zephyr 的 Auracast Hackers Toolkit。</li><li><strong>结论层级</strong>：幻灯片指出宜家无法对该音箱做 OTA 升级，对&quot;能否利用蓝牙协议栈&quot;仅以提问方式提出，未报告任何蓝牙协议栈漏洞；也未提及厂商回应。</li></ul>\n<h3>意义与新意</h3>\n<p>这是对一款大众市场蓝牙音频设备内部的独立实测分析；按作者的说法，其广播模式接近 Auracast 却无法互通。本报告与 2026-12-29_40c3-fire-tv-alexa-remote-ble-microphone 所收录的 40C3 演讲是两场不同的报告。</p>",
+      "images": [
+        {
+          "url": "https://jielie.appsec.at/figures/kallsup/kallsup_green.png",
+          "caption_en": "The IKEA KALLSUP speaker analysed in the talk",
+          "caption_zh": "演讲分析的宜家 KALLSUP 音箱"
+        }
+      ],
+      "search_blob": "40c3 talk: reverse engineering a cheap jieli-based bluetooth speaker, from firmware extraction to custom flashing and its multi-speaker broadcast 40c3 演讲：逆向一款廉价的杰理芯片蓝牙音箱——从固件提取、自定义刷写到多音箱广播模式 jieli jl701n firmware-reverse-engineering auracast broadcast-audio 40c3 at the 40th chaos communication congress on 28 december 2026, speakers georg and cluosh (sba research) gave the talk \"the hitchhikers guide to reversing cheap bluetooth devices\" (the published slides are titled \"... cheap bluetooth speakers\"). the target is the ikea kallsup, a portable 3 w bluetooth speaker built on a chip from zhuhai jie li technology (jieli). the talk abstract names the jl701n; the slides identify the part on the board as jl7016c8, a bluetooth 5.3 audio soc with mcu and dsp. according to the authors, these chips seem to be very common in cheap bluetooth devices, and there is no official documentation for their custom dsp-like architecture. this entry is based on the talk page and the slides; the recording was not reviewed. 2026 年 12 月 28 日，在第 40 届混沌通信大会（40c3）上，演讲者 georg 与 cluosh（sba research）作了题为 \"the hitchhikers guide to reversing cheap bluetooth devices\" 的报告（公开的幻灯片标题为 \"... cheap bluetooth speakers\"）。分析对象是宜家 kallsup：一款 3 w 便携蓝牙音箱，主控来自珠海杰理科技（jieli）。演讲摘要称芯片为 jl701n；幻灯片将板上器件标识为 jl7016c8，是一颗集成 mcu 与 dsp 的蓝牙 5.3 音频 soc。作者称这类芯片在廉价蓝牙设备中似乎非常常见，而其定制的类 dsp 架构没有官方文档。本条目依据演讲页面与幻灯片撰写，未查看录像。 industry-news bluetooth"
+    },
+    {
+      "id": "2026-12-30_40c3-bare-metal-gps-jamming-spoofing",
+      "date_found": "2026-12-30",
+      "technology": "satellite",
+      "date_published": "2026-12-28",
+      "type": "community-signal",
+      "category": "industry",
+      "title_en": "40C3 talk: a GPS L1 receiver built up in Python, with recorded jamming and spoofing and a low-power coherent jammer demonstration",
+      "title_zh": "40C3 报告：用 Python 从零搭建 GPS L1 接收机，并展示实录的干扰与欺骗及低功率相干干扰机演示",
+      "url": "https://events.ccc.de/congress/2026/hub/event/40c3-3162-bare-metal-gps-hello-satellite-learning-signal-processing-in-python-all-the-way-down-to-the-fpga/",
+      "topics": [
+        "GNSS",
+        "GPS",
+        "jamming",
+        "spoofing",
+        "SDR",
+        "FPGA"
+      ],
+      "topic_primary": "sat-direct-device",
+      "topics_secondary": [],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_40c3-bare-metal-gps-jamming-spoofing.md",
+      "summary_short_en": "On 28 December 2026 Milosch Meriac presented \"Bare-metal GPS: Hello, satellite! Learning signal processing in Python, all the way down to the FPGA\" at the 40th Chaos Communication Congress (40C3) in Hamburg. The talk starts from the fact that the GPS L1 signal reaches the antenna 14.6 dB below the thermal noise and ends with satellites found in samples that an FPGA downmixed, with Python at every step.",
+      "summary_short_zh": "2026 年 12 月 28 日，Milosch Meriac 在汉堡第 40 届 Chaos Communication Congress（40C3）上做了题为 \"Bare-metal GPS: Hello, satellite! Learning signal processing in Python, all the way down to the FPGA\" 的报告。报告从 GPS L1 信号到达天线时比热噪声低 14.6 dB 这一事实讲起，最后在经 FPGA 下变频的采样中找到卫星，每一步都使用 Python。",
+      "body_html_en": "<h3>Summary</h3>\n<p>On 28 December 2026 Milosch Meriac presented &quot;Bare-metal GPS: Hello, satellite! Learning signal processing in Python, all the way down to the FPGA&quot; at the 40th Chaos Communication Congress (40C3) in Hamburg. The talk starts from the fact that the GPS L1 signal reaches the antenna 14.6 dB below the thermal noise and ends with satellites found in samples that an FPGA downmixed, with Python at every step.</p>\n<p>The signal-processing part explains I/Q sampling, BPSK, the per-satellite PRN codes and correlation by FFT. According to the slides, about 22 W are transmitted for L1 C/A (479 W EIRP), a satellite's Doppler shift reaches up to 4.9 kHz, and correlating 1 ms with the known code gains 30 dB. The search fits into 95 lines of NumPy and SciPy and finds six satellites in a 250 ms RTL-SDR recording. In the speaker's laptop measurement, processing 30 s of signal takes 96 s on the CPU and 6.9 s on the GPU with PyTorch.</p>\n<p>The talk then shows two attacks recorded off the air. In the first, a noise jammer raises the band level and the correlation peaks drown; the last tracked satellite is lost. In the second, a spoofer sends copies of eleven satellites at once and each satellite gets a second peak beside the real one; the speaker notes that a receiver which trusts the strongest peak is easily deceived.</p>\n<p>Finally the speaker describes a &quot;smart jammer&quot; of his own whose signals are copies of the GPS signals, and states that it needs up to 500 times less power than a noise or sweeping jammer to override a GPS signal. The slides show it run over cable through an attenuator, not into an antenna. These are the speaker's own results; this entry found no independent confirmation.</p>\n<h3>Key technical points</h3>\n<ul><li>Link budget given in the slides: 22 W transmitter, antenna gain of 22 (479 W EIRP), at least -158.5 dBW received, 14.6 dB under thermal noise; 30 dB correlation gain puts the peak 15.5 dB above noise.</li><li>Acquisition in the teaching code searches 71 Doppler steps of 200 Hz against 32 codes, with all code starts tried at once by FFT.</li><li>GPU versus CPU on the speaker's laptop for 30 s of signal: 6.9 s against 96 s, and 0.20 Wh against 0.91 Wh.</li><li>Noise-jamming recording: the band level rises 5.3 dB at onset and 16.3 dB by the end of the film; per the slides it took a jammer about 500 times as strong as a satellite to drown the last one.</li><li>Spoofing recording: the band level rises 1.5 dB when the spoofer switches on, which the speaker says a receiver can watch for without any correlation.</li><li>Coherent jammer: the abstract states up to 500 times less power than a noise or sweeping jammer; a slide separately states an advantage of up to 30 dB (1000 times) for a single satellite.</li><li>The closing part uses Migen to turn Python into circuits for the FPGA of the ZeSDR platform; the speaker says it fits every GNSS system on the upper L-band into one gigabit link.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The talk puts recorded jamming and spoofing, seen inside a receiver's correlation space, next to a teaching implementation of acquisition, and argues from a demonstration that a jammer using the satellites' codes needs far less power than a noise jammer. It adds a practitioner view to the GNSS interference work already in this knowledge base.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>2026 年 12 月 28 日，Milosch Meriac 在汉堡第 40 届 Chaos Communication Congress（40C3）上做了题为 &quot;Bare-metal GPS: Hello, satellite! Learning signal processing in Python, all the way down to the FPGA&quot; 的报告。报告从 GPS L1 信号到达天线时比热噪声低 14.6 dB 这一事实讲起，最后在经 FPGA 下变频的采样中找到卫星，每一步都使用 Python。</p>\n<p>信号处理部分讲解 I/Q 采样、BPSK、各卫星的 PRN 码以及基于 FFT 的相关。幻灯片称 L1 C/A 的发射功率约 22 W（EIRP 479 W），卫星多普勒频移最高 4.9 kHz，用已知码对 1 ms 信号做相关可获得 30 dB 增益。整个搜索过程用 95 行 NumPy 与 SciPy 代码即可实现，在一段 250 ms 的 RTL-SDR 录制中找到六颗卫星。演讲者在笔记本上实测：处理 30 秒信号，CPU 需 96 秒，GPU（PyTorch）需 6.9 秒。</p>\n<p>随后报告展示了两段空口实录的攻击。第一段中，噪声干扰机抬高了整个频带的电平，相关峰被淹没，最后一颗被跟踪的卫星也丢失。第二段中，欺骗源同时发送十一颗卫星的副本，每颗卫星在真实峰旁出现第二个峰；演讲者指出，只信任最强峰的接收机很容易被欺骗。</p>\n<p>最后，演讲者介绍了自己的“智能干扰机”，其发射信号是 GPS 信号的副本，他称压制 GPS 信号所需功率比噪声或扫频干扰机低最多 500 倍。幻灯片显示该实验经衰减器以线缆连接运行，没有接天线发射。以上均为演讲者本人的结果；本条目未找到独立验证。</p>\n<h3>技术要点</h3>\n<ul><li>幻灯片给出的链路预算：发射功率 22 W，天线增益 22 倍（EIRP 479 W），接收功率至少 -158.5 dBW，低于热噪声 14.6 dB；30 dB 相关增益使峰值高出噪声 15.5 dB。</li><li>教学代码的捕获过程在 71 个 200 Hz 步进的多普勒频点上对 32 个码做搜索，并用 FFT 一次尝试所有码起点。</li><li>演讲者笔记本上处理 30 秒信号的 GPU 与 CPU 对比：6.9 秒对 96 秒，0.20 Wh 对 0.91 Wh。</li><li>噪声干扰录制：干扰开启时频带电平上升 5.3 dB，到影片结束时上升 16.3 dB；幻灯片称干扰机强度约为卫星信号的 500 倍时才淹没最后一颗卫星。</li><li>欺骗录制：欺骗源开启时频带电平上升 1.5 dB，演讲者称接收机无需任何相关运算即可监测到这一变化。</li><li>相干干扰机：摘要称所需功率比噪声或扫频干扰机低最多 500 倍；另有一页幻灯片称针对单颗卫星的优势最高 30 dB（1000 倍）。</li><li>报告最后部分用 Migen 把 Python 转成 ZeSDR 平台 FPGA 上的电路；演讲者称它能把上 L 频段的所有 GNSS 系统装进一条千兆链路。</li></ul>\n<h3>意义与新意</h3>\n<p>该报告把在接收机相关空间中观察到的实录干扰与欺骗，与一套教学用的捕获实现放在一起，并通过演示论证：利用卫星扩频码的干扰机所需功率远低于噪声干扰机。它为本知识库已有的 GNSS 干扰研究补充了实践者视角。</p>",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/meriac/bare-metal-gps/main/docs/images/example_superframe_per_prn.png",
+          "caption_en": "Per-satellite correlation stripes from the speaker's gnss-acq tool",
+          "caption_zh": "演讲者 gnss-acq 工具输出的逐卫星相关条带"
+        },
+        {
+          "url": "https://zesdr.org/40C3/assets/waterfall-gnss-l1-iXskf0s1.png",
+          "caption_en": "Upper L-band GNSS waterfall from the talk's live slides",
+          "caption_zh": "报告在线幻灯片中的上 L 频段 GNSS 瀑布图"
+        }
+      ],
+      "search_blob": "40c3 talk: a gps l1 receiver built up in python, with recorded jamming and spoofing and a low-power coherent jammer demonstration 40c3 报告：用 python 从零搭建 gps l1 接收机，并展示实录的干扰与欺骗及低功率相干干扰机演示 gnss gps jamming spoofing sdr fpga on 28 december 2026 milosch meriac presented \"bare-metal gps: hello, satellite! learning signal processing in python, all the way down to the fpga\" at the 40th chaos communication congress (40c3) in hamburg. the talk starts from the fact that the gps l1 signal reaches the antenna 14.6 db below the thermal noise and ends with satellites found in samples that an fpga downmixed, with python at every step. 2026 年 12 月 28 日，milosch meriac 在汉堡第 40 届 chaos communication congress（40c3）上做了题为 \"bare-metal gps: hello, satellite! learning signal processing in python, all the way down to the fpga\" 的报告。报告从 gps l1 信号到达天线时比热噪声低 14.6 db 这一事实讲起，最后在经 fpga 下变频的采样中找到卫星，每一步都使用 python。 community-signal satellite"
     },
     {
       "id": "2026-12-29_zephyr-h4-l2cap-advisories-dec-28",
@@ -15277,6 +15589,151 @@ window.KB_DATA = {
         }
       ],
       "search_blob": "cayleytopo: deadline-aware topology design for leo satellite networks cayleytopo：面向截止时间的低轨卫星网络星间链路拓扑设计 leo isl topology-design in-orbit-computing oneweb starlink luo, zhang, wang and shao (arxiv 28 dec 2026) study which inter-satellite links (isls) a leo constellation should provision when the goal is a \"gather\": a group of satellites each sends data to one root satellite, and the task succeeds only if every payload arrives and is processed before a shared deadline. luo、zhang、wang 与 shao（arxiv 2026 年 12 月 28 日）研究当目标是一次“汇聚”（gather）时，低轨星座应当配置哪些星间链路（isl）：一组卫星各自把数据发给一颗根卫星，只有当所有负载都在共同的截止时间前到达并处理完毕，任务才算成功。 academic-paper satellite"
+    },
+    {
+      "id": "2026-12-30_arxiv-connected-physical-ai-beyond-6g-vision",
+      "date_found": "2026-12-30",
+      "technology": "edge-ai",
+      "date_published": "2026-12-27",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Connected Physical AI Systems: Why Robots at Scale Need Beyond 6G Wireless",
+      "title_zh": "互联物理 AI 系统：规模化机器人为何需要超 6G 无线（愿景论文）",
+      "url": "https://arxiv.org/abs/2612.43990",
+      "topics": [
+        "physical-AI",
+        "B6G",
+        "ISAC",
+        "split-inference",
+        "robotics"
+      ],
+      "topic_primary": "edge-orchestration",
+      "topics_secondary": [
+        "compute-offloading",
+        "edge-ai-networking"
+      ],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_arxiv-connected-physical-ai-beyond-6g-vision.md",
+      "summary_short_en": "Haris Gacanin (RWTH Aachen University) argues in a vision paper (arXiv, 27 Dec 2026) that beyond-6G (B6G) radio access, integrating communications, sensing and computing, is what fleets of robots need in order to run Physical AI. The link in question is the B6G radio between heterogeneous autonomous guided vehicles (hAGVs) and edge servers, plus short-range links among the vehicles and machines; the paper is a proposal of research directions, not an evaluation of them.",
+      "summary_short_zh": "Haris Gacanin（亚琛工业大学）在一篇愿景论文（arXiv，2026 年 12 月 27 日）中提出，机器人机群运行物理 AI，需要融合通信、感知与计算的超 6G（B6G）无线接入。所讨论的链路是异构自主导引车（hAGV）与边缘服务器之间的 B6G 无线链路，以及车辆与机器之间的短距链路；论文提出的是研究方向，并未对这些方向做评估。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Haris Gacanin (RWTH Aachen University) argues in a vision paper (arXiv, 27 Dec 2026) that beyond-6G (B6G) radio access, integrating communications, sensing and computing, is what fleets of robots need in order to run Physical AI. The link in question is the B6G radio between heterogeneous autonomous guided vehicles (hAGVs) and edge servers, plus short-range links among the vehicles and machines; the paper is a proposal of research directions, not an evaluation of them.</p>\n<p>It names four limitations: deterministic connectivity, spatio-temporal sensing alignment, computing efficiency, and teaching and training in real time. The argument is that vision-language-action and world models are too large to run entirely on battery-powered vehicles, while their control loops are too time-critical to depend on a remote server over an unreliable link.</p>\n<p>The proposed directions are deterministic access that treats control, sensor and bulk traffic as separate task-aware flows; connected embodied sensing and computing (eISAC); embodied on-device learning on each vehicle with slower, larger learning at the edge, coordinated by an AI-programmable learning controller; and spatial computing that builds a shared live model of the site. A construction site and a production hall set in 2036 serve as examples, and the author describes a small testbed built on software-defined radios.</p>\n<h3>Key technical points</h3>\n<ul><li>Requirements quoted in the paper: control latency of 1-10 ms at 99.9999% reliability for up to 2,000 mobile robots per km2; sensor data within 10-50 ms; a new command every 20 ms (50 Hz) in vision-language-action control loops.</li><li>One vision-language-action inference takes 73 ms on a desktop GPU and 86 ms when offloaded over wireless (a figure the paper cites from other work).</li><li>Proposed radio design: sub-6 GHz for robust coverage and a companion control link, FR3 (7-24 GHz) for most vehicle traffic, mmWave for short-range bulk transfers; control messages in reserved slots, duplicated on a short-range link against blockage.</li><li>Testbed described by the author: software-defined radios with up to 1 GHz of processed bandwidth and a hardware MAC, with a measured station-to-station round trip below 1 ms.</li><li>From the author's earlier measurements on a vehicle: sending only detection results needed 43.8 kb/s, adding a compressed video stream raised this to 1.05 Mb/s.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The paper argues that where communication, computing and sensing run (on the vehicle, at the edge or in the cloud) is the central design question at fleet scale. Its own lessons so far: guaranteed latency matters more than throughput, data selection belongs on the vehicle, and failures arising from many correct local decisions can only be seen and fixed by learning at the edge. It is a position statement; the full-scale system cannot be built with today's platforms, as the author notes.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Haris Gacanin（亚琛工业大学）在一篇愿景论文（arXiv，2026 年 12 月 27 日）中提出，机器人机群运行物理 AI，需要融合通信、感知与计算的超 6G（B6G）无线接入。所讨论的链路是异构自主导引车（hAGV）与边缘服务器之间的 B6G 无线链路，以及车辆与机器之间的短距链路；论文提出的是研究方向，并未对这些方向做评估。</p>\n<p>论文列出四项限制：确定性连接、时空感知对齐、计算效率，以及实时示教与训练。其论点是：视觉-语言-动作模型和世界模型过大，无法完全在电池供电的车辆上运行，而控制环路对时间过于敏感，又不能依赖经由不可靠链路访问的远端服务器。</p>\n<p>提出的方向包括：把控制、传感和批量数据作为不同任务感知流分别对待的确定性接入；互联具身感知与计算（eISAC）；每台车上的具身端侧学习配合边缘上更慢、更大的学习，由 AI 可编程学习控制器协调；以及构建现场共享实时模型的空间计算。论文以设定在 2036 年的建筑工地和生产车间为例，作者还介绍了一个基于软件无线电的小型测试床。</p>\n<h3>技术要点</h3>\n<ul><li>论文引述的需求：每平方公里最多 2,000 台移动机器人时，控制时延 1-10 ms、可靠性 99.9999%；传感数据 10-50 ms 内到达；视觉-语言-动作控制环每 20 ms（50 Hz）下发一条新指令。</li><li>一次视觉-语言-动作推理在台式 GPU 上需 73 ms，经无线卸载时需 86 ms（论文引自其他工作的数字）。</li><li>建议的无线设计：Sub-6 GHz 提供稳健覆盖并承载伴随控制链路，FR3（7-24 GHz）承载大部分车辆流量，毫米波用于短距批量传输；控制消息放在预留时隙中，并在短距链路上复制发送以应对遮挡。</li><li>作者介绍的测试床：软件无线电处理带宽最高 1 GHz，MAC 由硬件实现，实测站点间往返时间低于 1 ms。</li><li>作者此前在车辆上的测量：只发送检测结果需 43.8 kb/s，加上压缩视频流后升至 1.05 Mb/s。</li></ul>\n<h3>意义与新意</h3>\n<p>论文认为，在机群规模下，通信、计算与感知运行在何处（车上、边缘还是云端）是核心设计问题。作者目前的经验是：有保证的时延比吞吐量更重要；数据筛选应放在车辆上；由许多各自正确的本地决策造成的故障，只能通过边缘侧学习来发现和修复。这是一篇立场性论述；作者指出，以当今的平台还无法建成全尺寸系统。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2612.43990v1/fig_system_architecture.png",
+          "caption_en": "Connected Physical AI architecture from fleet over radio access to edge computing",
+          "caption_zh": "从机群经无线接入到边缘计算的互联物理 AI 架构"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.43990v1/fig_construction_site.png",
+          "caption_en": "Fully connected Physical AI systems on a construction site",
+          "caption_zh": "建筑工地上的全连接物理 AI 系统"
+        }
+      ],
+      "search_blob": "connected physical ai systems: why robots at scale need beyond 6g wireless 互联物理 ai 系统：规模化机器人为何需要超 6g 无线（愿景论文） physical-ai b6g isac split-inference robotics haris gacanin (rwth aachen university) argues in a vision paper (arxiv, 27 dec 2026) that beyond-6g (b6g) radio access, integrating communications, sensing and computing, is what fleets of robots need in order to run physical ai. the link in question is the b6g radio between heterogeneous autonomous guided vehicles (hagvs) and edge servers, plus short-range links among the vehicles and machines; the paper is a proposal of research directions, not an evaluation of them. haris gacanin（亚琛工业大学）在一篇愿景论文（arxiv，2026 年 12 月 27 日）中提出，机器人机群运行物理 ai，需要融合通信、感知与计算的超 6g（b6g）无线接入。所讨论的链路是异构自主导引车（hagv）与边缘服务器之间的 b6g 无线链路，以及车辆与机器之间的短距链路；论文提出的是研究方向，并未对这些方向做评估。 academic-paper edge-ai"
+    },
+    {
+      "id": "2026-12-30_40c3-gsm-r-railway-radio-lab-frmcs",
+      "date_found": "2026-12-30",
+      "technology": "cellular",
+      "date_published": "2026-12-27",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "40C3 talk: a low-budget GSM-R security lab, a test of published train-attack assumptions, and open questions for FRMCS",
+      "title_zh": "40C3 演讲：低成本搭建 GSM-R 安全实验室，检验既有列车攻击论断，并对 FRMCS 提出疑问",
+      "url": "https://media.ccc.de/v/40c3-3252-securing-future-railway-radio-what-we-can-learn-from-gsm-r",
+      "topics": [
+        "GSM-R",
+        "FRMCS",
+        "ETCS",
+        "EuroRadio",
+        "A5/1",
+        "MCX",
+        "security"
+      ],
+      "topic_primary": "cellular-security",
+      "topics_secondary": [],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_40c3-gsm-r-railway-radio-lab-frmcs.md",
+      "summary_short_en": "At the 40th Chaos Communication Congress on 27 December 2026, Katja Assaf and Jörn Sobotta presented \"Securing Future Railway Radio – What we can learn from GSM-R\". GSM-R is the 2G-based railway radio system; in ETCS Level 2 it carries the traffic between trains and the Radio Block Center, including movement authorities, which are protected by a message authentication code. This write-up is based on the talk page and the automatically generated English transcript.",
+      "summary_short_zh": "在 2026 年 12 月 27 日的第 40 届混沌通信大会上，Katja Assaf 与 Jörn Sobotta 作了题为《保障未来铁路无线通信：我们能从 GSM-R 学到什么》的演讲。GSM-R 是基于 2G 的铁路无线系统；在 ETCS 2 级中，它承载列车与无线闭塞中心之间的通信，其中包括受消息认证码保护的行车许可。本条目依据演讲页面和自动生成的英文字幕撰写。",
+      "body_html_en": "<h3>Summary</h3>\n<p>At the 40th Chaos Communication Congress on 27 December 2026, Katja Assaf and Jörn Sobotta presented &quot;Securing Future Railway Radio – What we can learn from GSM-R&quot;. GSM-R is the 2G-based railway radio system; in ETCS Level 2 it carries the traffic between trains and the Radio Block Center, including movement authorities, which are protected by a message authentication code. This write-up is based on the talk page and the automatically generated English transcript.</p>\n<p>The speakers set out to test the published attack of forging a movement authority. They built an Osmocom-based lab, later ran it over the air under an experimental licence from the German regulator (Bundesnetzagentur), added data-call decoding to gr-gsm, and built a charger for a second-hand railway handset. They report that GSM-R data calls add no security over GSM and that A5/1 can still be broken: the talk page says cracking went from about 30 minutes by hand to under 30 seconds automated, while the transcript of the talk gives 10 to 20 minutes and one to two minutes. It also states that the offsets needed for the Kraken attack are identical in GSM and GSM-R, that the EuroRadio protocol does not encrypt, and that more than one key secures the connections between trains and interlockings.</p>\n<p>On forging a movement authority through a MAC collision, their conclusion is that it is not realistic: a 1% chance would need about 610 million messages, against a usual session of 12 minutes. They then raise questions about the successor, FRMCS, whose first technical specifications were published in 2026: legacy interworking with GSM-R and TETRA, system complexity, and how much analysis the design received before deployment. They say the public information is limited and leave several of these as unknown; one vendor told them it is aware of the legacy problem and that it is being managed.</p>\n<h3>Key technical points</h3>\n<ul><li>Published papers, as the speakers summarise them, assumed GSM-R was already broken and started from the layers above; the speakers set out to demonstrate the whole stack.</li><li>FRMCS separates transport, service and application strata; the transport and service strata are based on 3GPP standards, the application stratum is railway-specific.</li><li>In FRMCS the on-board application binds over TLS; the speakers note that TLS 1.3 has an integrity-only option, so this may not add encryption.</li><li>The service stratum uses a mission-critical (MCX) client and server to register applications and authorise prioritisation.</li><li>The speakers list downgrade to 2G, backward compatibility with GSM-R and TETRA, and added attack surface from complexity as potential pitfalls.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The talk separates what the speakers could reproduce (weaknesses GSM-R shares with GSM) from a claim they judge impractical (forging movement authorities by MAC collision). The KB's earlier mention of FRMCS is as a Rel-20 mission-critical work item (2026-07-09_3gpp-sa6-mcx-6g-study).</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>在 2026 年 12 月 27 日的第 40 届混沌通信大会上，Katja Assaf 与 Jörn Sobotta 作了题为《保障未来铁路无线通信：我们能从 GSM-R 学到什么》的演讲。GSM-R 是基于 2G 的铁路无线系统；在 ETCS 2 级中，它承载列车与无线闭塞中心之间的通信，其中包括受消息认证码保护的行车许可。本条目依据演讲页面和自动生成的英文字幕撰写。</p>\n<p>两位演讲者起初要验证已发表的“伪造行车许可”攻击。他们搭建了基于 Osmocom 的实验网，后来在德国联邦网络局（Bundesnetzagentur）的实验许可下做空口运行，为 gr-gsm 补上了数据呼叫解码，并为一部二手铁路手持机自制了充电器。他们报告称，GSM-R 数据呼叫并未在 GSM 之上增加任何安全性，A5/1 仍可被破解：演讲页面称破解时间从手工约 30 分钟降到自动化后 30 秒以内，而演讲字幕中的说法是从 10 至 20 分钟降到一两分钟。页面还指出，Kraken 攻击所需的偏移量在 GSM 与 GSM-R 中相同，EuroRadio 协议不做加密，保护列车与联锁之间连接的密钥不止一个。</p>\n<p>对于通过 MAC 碰撞伪造行车许可，他们的结论是不现实：要达到 1% 的成功概率约需 6.1 亿条消息，而一次会话通常只有 12 分钟。他们随后对后继系统 FRMCS（首批技术规范于 2026 年发布）提出疑问：与 GSM-R、TETRA 的旧系统互通、系统复杂度，以及设计在部署前经过多少分析。他们表示公开信息有限，其中若干问题仍属未知；有一家厂商告诉他们已知晓旧系统互通问题，并正在处理。</p>\n<h3>技术要点</h3>\n<ul><li>按演讲者的概括，既有论文默认 GSM-R 已被攻破，从其上层开始研究；他们则要演示完整协议栈。</li><li>FRMCS 分为传输层面、业务层面和应用层面（stratum）；传输与业务层面基于 3GPP 标准，应用层面为铁路专用。</li><li>FRMCS 中车载应用通过 TLS 绑定；演讲者指出 TLS 1.3 有仅完整性保护的选项，因此未必增加加密。</li><li>业务层面使用关键任务（MCX）客户端与服务器完成应用注册和优先级授权。</li><li>演讲者列出的潜在隐患包括降级到 2G、向后兼容 GSM-R 与 TETRA，以及复杂度带来的更大攻击面。</li></ul>\n<h3>意义与新意</h3>\n<p>该演讲区分了两类内容：演讲者能够复现的部分（GSM-R 与 GSM 共有的弱点），以及他们认为不可行的说法（靠 MAC 碰撞伪造行车许可）。本库此前提及 FRMCS，是作为 Rel-20 关键任务业务的一个工作项（2026-07-09_3gpp-sa6-mcx-6g-study）。</p>",
+      "images": [],
+      "search_blob": "40c3 talk: a low-budget gsm-r security lab, a test of published train-attack assumptions, and open questions for frmcs 40c3 演讲：低成本搭建 gsm-r 安全实验室，检验既有列车攻击论断，并对 frmcs 提出疑问 gsm-r frmcs etcs euroradio a5/1 mcx security at the 40th chaos communication congress on 27 december 2026, katja assaf and jörn sobotta presented \"securing future railway radio – what we can learn from gsm-r\". gsm-r is the 2g-based railway radio system; in etcs level 2 it carries the traffic between trains and the radio block center, including movement authorities, which are protected by a message authentication code. this write-up is based on the talk page and the automatically generated english transcript. 在 2026 年 12 月 27 日的第 40 届混沌通信大会上，katja assaf 与 jörn sobotta 作了题为《保障未来铁路无线通信：我们能从 gsm-r 学到什么》的演讲。gsm-r 是基于 2g 的铁路无线系统；在 etcs 2 级中，它承载列车与无线闭塞中心之间的通信，其中包括受消息认证码保护的行车许可。本条目依据演讲页面和自动生成的英文字幕撰写。 industry-news cellular"
+    },
+    {
+      "id": "2026-12-30_40c3-frag8-mediatek-wifi-driver-preauth-overflow",
+      "date_found": "2026-12-30",
+      "technology": "wifi",
+      "date_published": "2026-12-27",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "40C3 talk: the researcher behind CVE-2026-79062 says the MediaTek Wi-Fi driver overflow gave him pre-authentication kernel code execution on two routers",
+      "title_zh": "40C3 演讲：CVE-2026-79062 的发现者称，该联发科 Wi-Fi 驱动溢出漏洞使他在两款路由器上无需认证即可执行内核代码",
+      "url": "https://media.ccc.de/v/40c3-2843-frag8-how-one-wifi-driver-bug-hits-every-router-that-ships-it",
+      "topics": [
+        "CVE-2026-79062",
+        "MediaTek",
+        "mt_wifi",
+        "router-security",
+        "fragment reassembly",
+        "static analysis",
+        "coordinated disclosure"
+      ],
+      "topic_primary": "security-privacy",
+      "topics_secondary": [],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_40c3-frag8-mediatek-wifi-driver-preauth-overflow.md",
+      "summary_short_en": "In a 40C3 talk on 27 December 2026, \"frag8: How One WiFi Driver Bug Hits Every Router That Ships It\", Daniil Gordeev described a heap overflow in the 802.11 fragment reassembly code of MediaTek's proprietary `mt_wifi` access-point driver, tracked as CVE-2026-79062. According to the talk page, a size check in the function permits more data than the reassembly buffer can hold, and the code is MediaTek reference code shipped to equipment makers.",
+      "summary_short_zh": "2026 年 12 月 27 日，Daniil Gordeev 在 40C3 作题为 “frag8: How One WiFi Driver Bug Hits Every Router That Ships It” 的演讲，介绍联发科专有接入点驱动 `mt_wifi` 中 802.11 分片重组代码的一个堆溢出漏洞，编号 CVE-2026-79062。演讲页面称，该函数中的长度检查允许的数据量超过重组缓冲区的容量，且这段代码是联发科提供给设备厂商的参考代码。",
+      "body_html_en": "<h3>Summary</h3>\n<p>In a 40C3 talk on 27 December 2026, &quot;frag8: How One WiFi Driver Bug Hits Every Router That Ships It&quot;, Daniil Gordeev described a heap overflow in the 802.11 fragment reassembly code of MediaTek's proprietary <code>mt_wifi</code> access-point driver, tracked as CVE-2026-79062. According to the talk page, a size check in the function permits more data than the reassembly buffer can hold, and the code is MediaTek reference code shipped to equipment makers.</p>\n<p>The speaker says he developed working exploits that run code in the router's kernel using only radio range, with no password or PIN, first on a TP-Link Archer C20 and then on an ASUS RT-AX53U with an MT7915 chipset. These results are the speaker's own account. He did not give a live demonstration, which he attributes to an agreement with MediaTek, and he withheld technical details, saying a full write-up is to follow by February 2027.</p>\n<p>He found the bug with a static-analysis pipeline: a tool of his, ghidra-decomp, turns the driver binary into a browsable source tree with Ghidra's intermediate representation; semgrep picks out memory copies that sit behind a size check; and the Z3 solver tests whether a check allows more than the destination buffer holds. He reports 260 guarded copy sites in 104 functions and 15 proven overflows, some of them still being worked on.</p>\n<p>On disclosure, he says he reported to TP-Link and MediaTek at the end of summer, that MediaTek at first declined to fix it, calling the product end of life, and that MediaTek began investigating after he filed with CERT/CC, covering MediaTek, TP-Link and ASUS. CERT/CC's note VU#171529 (15 December) says MediaTek access-point drivers from several generations are affected, that the flaw can be triggered before authentication by an attacker in wireless range and may allow remote code execution with kernel privileges, and names MediaTek's December 2026 security bulletin. In the note MediaTek states that it has addressed the vulnerability and that patches went to affected equipment makers two months before the bulletin.</p>\n<h3>Key technical points</h3>\n<ul><li>The CVE record lists ten chipsets: MT7613, MT7615, MT7629, MT7915, MT7916, MT7981, MT7986, MT7990, MT7992 and MT7996. The speaker says MediaTek acknowledged a span from Wi-Fi 4 to Wi-Fi 7; CERT/CC's note gives 802.11n through 802.11ax.</li><li>CERT/CC lists the MT7628 (v4.1.0.0), MT7613 (v6.0.2.0) and MT7915 (v7.4.0.0) driver families among those affected, and says several consumer routers have been confirmed vulnerable.</li><li>CERT/CC's mitigations include updating drivers and disabling WPS; it says disabling WPS does not fix the flaw but removes one known way of delivering a payload. It notes that Keenetic released a patched driver in KeeneticOS 5.2 on 5 November 2026.</li><li>Asked whether routers running OpenWrt are affected, the speaker said he does not know, and that he thinks OpenWrt uses a different MediaTek driver.</li><li>The exploitation steps shown in outline in the talk are deliberately omitted here.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The KB already holds TP-Link's advisory for this CVE (<code>2026-12-22_tplink-advisory-mediatek-wifi-ap-driver-fragment-reassembly-cve-2026-79062</code>, which records TP-Link's CVSS 6.4 with a physical attack vector) and MediaTek's bulletin (<code>2026-12-29_mediatek-dec-bulletin-wlan-cves-ap-chipsets</code>). This entry adds the finder's account: code execution claimed on two router models, the analysis method, the disclosure history and CERT/CC's note. The separate <code>mt_wifi</code> authentication-bypass report (<code>2026-12-15_saenguine-mediatek-mt-wifi-driver-wpa3-auth-bypass-report</code>) is a different researcher's work.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>2026 年 12 月 27 日，Daniil Gordeev 在 40C3 作题为 “frag8: How One WiFi Driver Bug Hits Every Router That Ships It” 的演讲，介绍联发科专有接入点驱动 <code>mt_wifi</code> 中 802.11 分片重组代码的一个堆溢出漏洞，编号 CVE-2026-79062。演讲页面称，该函数中的长度检查允许的数据量超过重组缓冲区的容量，且这段代码是联发科提供给设备厂商的参考代码。</p>\n<p>演讲者称，他开发出了可用的利用代码，仅凭处于无线范围内、无需密码或 PIN，就能在路由器内核中执行代码：先在 TP-Link Archer C20 上实现，后在采用 MT7915 芯片的 ASUS RT-AX53U 上复现。这些结果是演讲者本人的陈述。现场没有做实机演示（他解释为与联发科的约定），部分技术细节暂未公开，他表示完整文章将在 2027 年 2 月前发布。</p>\n<p>他用一套静态分析流程发现该漏洞：自研工具 ghidra-decomp 借助 Ghidra 的中间表示把驱动二进制转换为可浏览的源码树；semgrep 找出带长度检查的内存复制点；Z3 求解器判断检查条件是否允许超过目标缓冲区容量的数据。他报告在 104 个函数中找到 260 处带检查的复制点，并证明了 15 处溢出，其中部分仍在处理中。</p>\n<p>关于披露过程，他称在夏末向 TP-Link 和联发科报告，联发科起初以产品已停止支持为由不予处理；在他向 CERT/CC 提交、涉及联发科、TP-Link 和 ASUS 三家之后，联发科开始调查。CERT/CC 公告 VU#171529（12 月 15 日）称，多代联发科接入点驱动受影响，无线范围内的攻击者可在认证前触发该缺陷，并可能以内核权限远程执行代码；公告指向联发科 2026 年 12 月安全公告。联发科在其中声明已处理该漏洞，并在安全公告发布前两个月向受影响的设备厂商提供了补丁。</p>\n<h3>技术要点</h3>\n<ul><li>CVE 记录列出十款芯片：MT7613、MT7615、MT7629、MT7915、MT7916、MT7981、MT7986、MT7990、MT7992、MT7996。演讲者称联发科承认覆盖范围从 Wi-Fi 4 到 Wi-Fi 7；CERT/CC 公告给出的范围是 802.11n 至 802.11ax。</li><li>CERT/CC 列出的受影响驱动系列包括 MT7628（v4.1.0.0）、MT7613（v6.0.2.0）和 MT7915（v7.4.0.0），并称已确认多款消费级路由器存在漏洞。</li><li>CERT/CC 建议的缓解措施包括更新驱动和关闭 WPS；公告说明关闭 WPS 并不能修复漏洞，只是去掉一条已知的载荷投递途径。公告还提到 Keenetic 于 2026 年 11 月 5 日在 KeeneticOS 5.2 中发布了修复驱动。</li><li>被问及运行 OpenWrt 的路由器是否受影响时，演讲者表示不清楚，并认为 OpenWrt 使用的是另一套联发科驱动。</li><li>演讲中概述的利用步骤，此处有意省略。</li></ul>\n<h3>意义与新意</h3>\n<p>知识库此前已收录 TP-Link 针对该 CVE 的公告（<code>2026-12-22_tplink-advisory-mediatek-wifi-ap-driver-fragment-reassembly-cve-2026-79062</code>，其中记录 TP-Link 给出 CVSS 6.4、物理接触类攻击向量）以及联发科安全公告（<code>2026-12-29_mediatek-dec-bulletin-wlan-cves-ap-chipsets</code>）。本条补充发现者本人的陈述：声称在两款路由器上实现代码执行、分析方法、披露经过以及 CERT/CC 公告。另一份 <code>mt_wifi</code> 认证绕过报告（<code>2026-12-15_saenguine-mediatek-mt-wifi-driver-wpa3-auth-bypass-report</code>）是另一位研究者的工作。</p>",
+      "images": [
+        {
+          "url": "https://static.media.ccc.de/media/congress/2026/2843-75e954c0-fda3-5786-8cf5-d0689da5e2f4_preview.jpg",
+          "caption_en": "A slide from the 40C3 recording on static analysis of the decompiled driver",
+          "caption_zh": "40C3 录像中关于对反编译驱动做静态分析的幻灯片"
+        }
+      ],
+      "search_blob": "40c3 talk: the researcher behind cve-2026-79062 says the mediatek wi-fi driver overflow gave him pre-authentication kernel code execution on two routers 40c3 演讲：cve-2026-79062 的发现者称，该联发科 wi-fi 驱动溢出漏洞使他在两款路由器上无需认证即可执行内核代码 cve-2026-79062 mediatek mt_wifi router-security fragment reassembly static analysis coordinated disclosure in a 40c3 talk on 27 december 2026, \"frag8: how one wifi driver bug hits every router that ships it\", daniil gordeev described a heap overflow in the 802.11 fragment reassembly code of mediatek's proprietary `mt_wifi` access-point driver, tracked as cve-2026-79062. according to the talk page, a size check in the function permits more data than the reassembly buffer can hold, and the code is mediatek reference code shipped to equipment makers. 2026 年 12 月 27 日，daniil gordeev 在 40c3 作题为 “frag8: how one wifi driver bug hits every router that ships it” 的演讲，介绍联发科专有接入点驱动 `mt_wifi` 中 802.11 分片重组代码的一个堆溢出漏洞，编号 cve-2026-79062。演讲页面称，该函数中的长度检查允许的数据量超过重组缓冲区的容量，且这段代码是联发科提供给设备厂商的参考代码。 industry-news wifi"
+    },
+    {
+      "id": "2026-12-30_40c3-exsul-linux-wifi-drivers-userspace",
+      "date_found": "2026-12-30",
+      "technology": "wifi",
+      "date_published": "2026-12-27",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "40C3 talk: Exsul runs unmodified Linux Wi-Fi driver modules, including Realtek Wi-Fi 7 USB, as userspace processes for debugging and fuzzing",
+      "title_zh": "40C3 演讲：Exsul 将未经修改的 Linux Wi-Fi 驱动模块（含 Realtek Wi-Fi 7 USB）作为用户态进程运行，用于调试与模糊测试",
+      "url": "https://media.ccc.de/v/40c3-2663-the-kernel-is-optional-running-wi-fi-drivers-in-userspace",
+      "topics": [
+        "Exsul",
+        "rtw89",
+        "mt76",
+        "Realtek",
+        "Linux driver",
+        "fuzzing",
+        "firmware research",
+        "open-source"
+      ],
+      "topic_primary": "security-privacy",
+      "topics_secondary": [],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_40c3-exsul-linux-wifi-drivers-userspace.md",
+      "summary_short_en": "In a 40C3 talk on 27 December 2026, \"The Kernel is Optional: Running Wi-Fi Drivers in Userspace\", Edoardo Mantovani presented Exsul, an open-source (BSD 3-Clause) framework that loads Linux kernel modules (`.ko` files) and runs them as ordinary userspace processes. The main target of the talk is the Realtek RTL8922AU, a Wi-Fi 7 USB chipset supported by the `rtw89` driver family; Wi-Fi 6/6E devices are also supported.",
+      "summary_short_zh": "2026 年 12 月 27 日，Edoardo Mantovani 在 40C3 作题为 “The Kernel is Optional: Running Wi-Fi Drivers in Userspace” 的演讲，介绍开源（BSD 3-Clause）框架 Exsul：它加载 Linux 内核模块（`.ko` 文件），让其作为普通用户态进程运行。演讲的主要对象是 Realtek RTL8922AU，这是一款由 `rtw89` 驱动系列支持的 Wi-Fi 7 USB 芯片；Wi-Fi 6/6E 设备同样支持。",
+      "body_html_en": "<h3>Summary</h3>\n<p>In a 40C3 talk on 27 December 2026, &quot;The Kernel is Optional: Running Wi-Fi Drivers in Userspace&quot;, Edoardo Mantovani presented Exsul, an open-source (BSD 3-Clause) framework that loads Linux kernel modules (<code>.ko</code> files) and runs them as ordinary userspace processes. The main target of the talk is the Realtek RTL8922AU, a Wi-Fi 7 USB chipset supported by the <code>rtw89</code> driver family; Wi-Fi 6/6E devices are also supported.</p>\n<p>Exsul reproduces the kernel's module loading (section layout, x86-64 relocations, symbol resolution, static calls) and reimplements the kernel services the driver calls, such as workqueues, waitqueues, memory management, firmware loading and the cfg80211/mac80211 interfaces, with libusb carrying the USB traffic. The speaker puts the number of reimplemented kernel functions at almost 900. Because Linux has no stable internal ABI, Exsul rewrites structure accesses into runtime look-ups and takes the offsets from each module's DWARF debugging data; for modules without it, it uses a table built from Ubuntu debug packages that the speaker says covers kernels 5.15 to 7.3.0.</p>\n<p>The talk shows Wi-Fi scanning and monitor mode (the abstract also lists access-point mode), capture of I/Q samples, merging the loaded modules into a standalone executable, sending C code over a socket to instrument the running driver, and a Windows build. The stated main purpose is fuzzing the driver-to-firmware interface without risking a kernel crash; the fuzzer itself was not presented. The project's README calls the tool experimental and not a drop-in replacement for the Linux kernel.</p>\n<h3>Key technical points</h3>\n<ul><li>Both SoftMAC drivers (mac80211) and FullMAC drivers (cfg80211) are handled; <code>rtw89</code> is SoftMAC, so layer-2 handling had to be implemented in Exsul.</li><li>The README lists <code>rtw89</code> and <code>mt76</code> as the tested driver families, and says MediaTek Wi-Fi support is not yet full; USB Bluetooth drivers have been run since version 2.7.0.</li><li>I/Q capture uses a feature the mainline driver does not implement, which the speaker took from Realtek's out-of-tree driver; he says each capture covers only a few milliseconds before it has to be requested again.</li><li>The speaker says spinlocks are left as empty functions and mutexes and workqueues are built on pthreads.</li><li>Planned work: PCIe devices, ARM and MIPS, a browser version (WebUSB and WebAssembly) and runtime firmware modification.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>Running a production Wi-Fi driver outside the kernel lets ordinary debuggers, sanitizers and coverage-guided fuzzers be applied to it, which is the use the speaker proposes for security research on the driver and firmware boundary. The talk does not report any vulnerability found with the tool.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>2026 年 12 月 27 日，Edoardo Mantovani 在 40C3 作题为 “The Kernel is Optional: Running Wi-Fi Drivers in Userspace” 的演讲，介绍开源（BSD 3-Clause）框架 Exsul：它加载 Linux 内核模块（<code>.ko</code> 文件），让其作为普通用户态进程运行。演讲的主要对象是 Realtek RTL8922AU，这是一款由 <code>rtw89</code> 驱动系列支持的 Wi-Fi 7 USB 芯片；Wi-Fi 6/6E 设备同样支持。</p>\n<p>Exsul 复现内核的模块加载过程（段布局、x86-64 重定位、符号解析、static call），并重新实现驱动调用的内核服务，例如工作队列、等待队列、内存管理、固件加载以及 cfg80211/mac80211 接口，USB 传输由 libusb 承担。演讲者称已重新实现近 900 个内核函数。由于 Linux 没有稳定的内核内部 ABI，Exsul 把对结构体的访问改写为运行时查表，偏移量取自各模块的 DWARF 调试信息；对不含调试信息的模块，则使用从 Ubuntu 调试包生成的对照表，演讲者称其覆盖 5.15 至 7.3.0 内核。</p>\n<p>演讲展示了 Wi-Fi 扫描与监听模式（摘要还列出接入点模式）、I/Q 样本采集、把已加载模块合并为独立可执行文件、通过套接字发送 C 代码对运行中的驱动插桩，以及 Windows 版本。其声明的主要用途是在不导致内核崩溃的前提下对驱动与固件间接口做模糊测试；模糊测试器本身未在演讲中展示。项目 README 称该工具仍属实验性质，不能直接替代 Linux 内核。</p>\n<h3>技术要点</h3>\n<ul><li>同时支持 SoftMAC 驱动（mac80211）和 FullMAC 驱动（cfg80211）；<code>rtw89</code> 属于 SoftMAC，因此二层处理需在 Exsul 中实现。</li><li>README 列出的已测试驱动系列为 <code>rtw89</code> 和 <code>mt76</code>，并说明对联发科 Wi-Fi 的支持尚不完整；自 2.7.0 版起可运行 USB 蓝牙驱动。</li><li>I/Q 采集使用了主线驱动未实现的功能，演讲者取自 Realtek 的树外驱动；他称每次采集只覆盖几毫秒，之后需重新发起。</li><li>演讲者称自旋锁实现为空函数，互斥锁和工作队列基于 pthread。</li><li>计划中的工作：PCIe 设备、ARM 与 MIPS、浏览器版本（WebUSB 与 WebAssembly）以及运行时固件修改。</li></ul>\n<h3>意义与新意</h3>\n<p>把量产 Wi-Fi 驱动移出内核后，可以直接用常规调试器、内存检测工具和覆盖率引导的模糊测试器对其分析，这正是演讲者提出的驱动与固件边界安全研究用途。演讲未报告用该工具发现的任何漏洞。</p>",
+      "images": [
+        {
+          "url": "https://static.media.ccc.de/media/congress/2026/2663-c441969b-a2cf-5dca-943e-acc8c7b527b6_preview.jpg",
+          "caption_en": "A slide from the 40C3 recording on the structure-offset database",
+          "caption_zh": "40C3 录像中关于结构体偏移数据库的幻灯片"
+        }
+      ],
+      "search_blob": "40c3 talk: exsul runs unmodified linux wi-fi driver modules, including realtek wi-fi 7 usb, as userspace processes for debugging and fuzzing 40c3 演讲：exsul 将未经修改的 linux wi-fi 驱动模块（含 realtek wi-fi 7 usb）作为用户态进程运行，用于调试与模糊测试 exsul rtw89 mt76 realtek linux driver fuzzing firmware research open-source in a 40c3 talk on 27 december 2026, \"the kernel is optional: running wi-fi drivers in userspace\", edoardo mantovani presented exsul, an open-source (bsd 3-clause) framework that loads linux kernel modules (`.ko` files) and runs them as ordinary userspace processes. the main target of the talk is the realtek rtl8922au, a wi-fi 7 usb chipset supported by the `rtw89` driver family; wi-fi 6/6e devices are also supported. 2026 年 12 月 27 日，edoardo mantovani 在 40c3 作题为 “the kernel is optional: running wi-fi drivers in userspace” 的演讲，介绍开源（bsd 3-clause）框架 exsul：它加载 linux 内核模块（`.ko` 文件），让其作为普通用户态进程运行。演讲的主要对象是 realtek rtl8922au，这是一款由 `rtw89` 驱动系列支持的 wi-fi 7 usb 芯片；wi-fi 6/6e 设备同样支持。 industry-news wifi"
     },
     {
       "id": "2026-12-29_arxiv-ravees-ru-aware-energy-scheduler",
@@ -15643,6 +16100,37 @@ window.KB_DATA = {
         }
       ],
       "search_blob": "road work zone system uses wi-fi halow to alert workers' wearables when a vehicle breaches the protected area 道路施工区安全系统用 wi-fi halow 在车辆闯入时向工人的可穿戴设备告警 wi-fi-halow 802.11ah iot edge-ai safety wi-fi now reported on 26 december 2026 on clearworkzone, a work zone safety system from clearobject that warns road workers when a stray vehicle breaches a protective zone ahead of or around the roadworks. clearobject says the new york state thruway authority (nysta) is piloting it in its albany division and has so far equipped ten trucks. wi-fi now 2026 年 12 月 26 日报道了 clearobject 的施工区安全系统 clearworkzone：当有车辆闯入施工区前方或周围的防护区时，系统向道路工人发出警告。clearobject 称，纽约州高速公路管理局（nysta）正在其奥尔巴尼分部试点，目前已为十辆卡车装备该系统。 industry-news wifi"
+    },
+    {
+      "id": "2026-12-30_arxiv-open-pim-cancellation-benchmark",
+      "date_found": "2026-12-30",
+      "technology": "cellular",
+      "date_published": "2026-12-25",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Open PIM: A Benchmark for External PIM Cancellation and a Bridge Between Signal Processing and Machine Learning",
+      "title_zh": "Open PIM：外部无源互调对消基准，连接信号处理与机器学习两个研究圈",
+      "url": "https://arxiv.org/abs/2612.42050",
+      "topics": [
+        "passive-intermodulation",
+        "PIM",
+        "self-interference",
+        "FDD",
+        "neural-networks",
+        "benchmark"
+      ],
+      "topic_primary": "cellular-massive-mimo",
+      "topics_secondary": [
+        "cellular-ai"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-open-pim-cancellation-benchmark.md",
+      "summary_short_en": "Gleb Karpov, Svetlana Kuziakina, Alexander Ryabov, Evgeny Burnaev and Egor Shvetsov (Applied AI Institute, Luxembourg Centre for Systems Biomedicine, AXXX) address digital cancellation of passive intermodulation (PIM): strong transmitted carriers mix in weakly nonlinear passive structures and some products fall into the receive band. The authors say signal-processing and machine-learning work on this kind of problem has developed largely apart and lacks a widely adopted open benchmark.",
+      "summary_short_zh": "Gleb Karpov、Svetlana Kuziakina、Alexander Ryabov、Evgeny Burnaev 与 Egor Shvetsov（Applied AI Institute、卢森堡系统生物医学中心、AXXX）研究无源互调（PIM）的数字对消：强发射载波在弱非线性的无源结构中混频，部分产物落入接收频段。作者称，信号处理与机器学习两个领域在这类问题上大体各自发展，缺少被广泛采用的开放基准。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Gleb Karpov, Svetlana Kuziakina, Alexander Ryabov, Evgeny Burnaev and Egor Shvetsov (Applied AI Institute, Luxembourg Centre for Systems Biomedicine, AXXX) address digital cancellation of passive intermodulation (PIM): strong transmitted carriers mix in weakly nonlinear passive structures and some products fall into the receive band. The authors say signal-processing and machine-learning work on this kind of problem has developed largely apart and lacks a widely adopted open benchmark.</p>\n<p>The paper introduces the problem for readers outside signal processing, describes classical and neural models in a common Wiener–Hammerstein framework (linear transmit and receive filters around a nonlinear core), and compares them under one protocol. The data are synthetic external-PIM signals from a physics-based third-order Volterra model in three configurations: two antennas with two PIM sources, and four antennas with one or three sources. Code and data are released.</p>\n<p>A recurrent core between the filters (WH-RNN) gives the greatest mean cancellation on all three datasets: 11.82 dB (two-channel), 11.03 dB (four channels, one source) and 6.99 dB (four channels, three sources), averaged over five seeds.</p>\n<h3>Key technical points</h3>\n<ul><li>Adding the transmit and receive filters improves both the recurrent and the Transformer core; WH-RNN beats the standalone RNN by 3.78 dB and 4.29 dB on the two four-channel sets.</li><li>The polynomial baseline (WH-Poly), whose core cannot form cross-antenna products, cancels 5.69 dB on two channels and almost nothing (0.07 and 0.47 dB) on the four-channel sets.</li><li>At four channels and sequence length 512, Transformer models need 9.4 to 18.1 times the FLOPs of WH-RNN and none cancels more on any dataset.</li><li>At fixed sequence length, filter cost grows linearly with channel count while the nonlinear cores studied grow quadratically.</li><li>Stated limits: synthetic data only, a generator with the same cascade structure that may favour matching models, one shared training setting without per-model tuning, and filters that see future samples while the standalone RNN is causal.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The contribution is a shared, reproducible comparison ground for PIM cancellation. The absolute numbers, and possibly the ranking, may differ on measured data, as the authors note that no open real-world PIM dataset is available for direct comparison.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Gleb Karpov、Svetlana Kuziakina、Alexander Ryabov、Evgeny Burnaev 与 Egor Shvetsov（Applied AI Institute、卢森堡系统生物医学中心、AXXX）研究无源互调（PIM）的数字对消：强发射载波在弱非线性的无源结构中混频，部分产物落入接收频段。作者称，信号处理与机器学习两个领域在这类问题上大体各自发展，缺少被广泛采用的开放基准。</p>\n<p>论文先向信号处理领域之外的读者介绍该问题，再把经典模型与神经网络模型纳入统一的 Wiener–Hammerstein 框架（非线性核心两侧为发射和接收线性滤波器），并按同一评测规程比较。数据是由基于物理的三阶 Volterra 模型生成的合成外部 PIM 信号，共三种配置：两天线两个 PIM 源，以及四天线一个或三个 PIM 源。代码与数据已公开。</p>\n<p>在滤波器之间使用循环网络核心（WH-RNN）在三个数据集上均取得最大平均对消量：11.82 dB（双通道）、11.03 dB（四通道、单源）和 6.99 dB（四通道、三源），为五个随机种子的平均值。</p>\n<h3>技术要点</h3>\n<ul><li>加入收发滤波器后，循环网络核心和 Transformer 核心都得到提升；在两个四通道数据集上，WH-RNN 比独立 RNN 分别高 3.78 dB 和 4.29 dB。</li><li>多项式基线（WH-Poly）的核心无法构造跨天线乘积项，双通道对消 5.69 dB，四通道数据集上几乎为零（0.07 与 0.47 dB）。</li><li>在四通道、序列长度 512 下，Transformer 模型所需 FLOPs 是 WH-RNN 的 9.4 至 18.1 倍，且在任何数据集上都没有更高的对消量。</li><li>固定序列长度时，滤波器开销随通道数线性增长，而所研究的非线性核心按平方增长。</li><li>作者说明的局限：仅用合成数据；生成器本身的级联结构可能偏向同结构模型；所有模型共用一套训练设置；滤波器能看到未来样本，而独立 RNN 是因果的。</li></ul>\n<h3>意义与新意</h3>\n<p>其贡献是为 PIM 对消提供了一个共享、可复现的比较基础。作者指出目前没有可供直接对照的开放实测 PIM 数据集，因此在实测数据上绝对数值乃至排名都可能不同。</p>",
+      "images": [],
+      "search_blob": "open pim: a benchmark for external pim cancellation and a bridge between signal processing and machine learning open pim：外部无源互调对消基准，连接信号处理与机器学习两个研究圈 passive-intermodulation pim self-interference fdd neural-networks benchmark gleb karpov, svetlana kuziakina, alexander ryabov, evgeny burnaev and egor shvetsov (applied ai institute, luxembourg centre for systems biomedicine, axxx) address digital cancellation of passive intermodulation (pim): strong transmitted carriers mix in weakly nonlinear passive structures and some products fall into the receive band. the authors say signal-processing and machine-learning work on this kind of problem has developed largely apart and lacks a widely adopted open benchmark. gleb karpov、svetlana kuziakina、alexander ryabov、evgeny burnaev 与 egor shvetsov（applied ai institute、卢森堡系统生物医学中心、axxx）研究无源互调（pim）的数字对消：强发射载波在弱非线性的无源结构中混频，部分产物落入接收频段。作者称，信号处理与机器学习两个领域在这类问题上大体各自发展，缺少被广泛采用的开放基准。 academic-paper cellular"
     },
     {
       "id": "2026-12-29_arxiv-rainbow-fmcw-leo-bistatic-isac",
@@ -17299,6 +17787,48 @@ window.KB_DATA = {
         }
       ],
       "search_blob": "are you an agent? mac-layer detection of llm-agent traffic with o-ran dapps 你是智能体吗？用 o-ran dapp 在 mac 层识别 llm 智能体流量 o-ran dapp e3 openairinterface traffic classification llm agents 5g the authors ask whether a gnb can tell that a ue is running a large language model (llm) agent when payloads and server names are encrypted. their premise is that an agent's reasoning loop reacts to each response within milliseconds, a rhythm visible in per-ue mac protocol data unit (pdu) activity inside the gnb but lost in the aggregated kpis that xapps receive. 作者研究的问题是：在载荷和服务器名称都已加密的情况下，gnb 能否判断某个 ue 正在运行大语言模型（llm）智能体。其出发点是智能体的推理循环会在毫秒级内对每个响应作出反应，这种节律体现在 gnb 内部按 ue 划分的 mac 协议数据单元（pdu）活动中，但在 xapp 收到的聚合 kpi 中会丢失。 academic-paper cellular"
+    },
+    {
+      "id": "2026-12-30_nearlink-ace-phy-multicast-ranging-survey-sle",
+      "date_found": "2026-12-30",
+      "technology": "nearlink",
+      "date_published": "2026-12-21",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Key Physical-Layer Technologies for Low-Power Short-Range Wireless Communications (Applied and Computational Engineering)",
+      "title_zh": "低功耗短距无线通信的关键物理层技术（Applied and Computational Engineering）",
+      "url": "https://doi.org/10.54254/2755-2721/2027.40386",
+      "topics": [
+        "SparkLink Low Energy",
+        "BLE",
+        "ZigBee",
+        "UWB",
+        "physical layer",
+        "NACK-only multicast",
+        "ISAC",
+        "reference sequences"
+      ],
+      "topic_primary": "nearlink-sle",
+      "topics_secondary": [],
+      "novelty_score": 1,
+      "entry_path": "entries/2026-12-30_nearlink-ace-phy-multicast-ranging-survey-sle.md",
+      "summary_short_en": "Xiongjie Lin (Wuhan Textile University) published this paper online on 21 December 2026 in Applied and Computational Engineering (EWA Publishing, vol. 296, pages 161-173). It reviews the physical layer of four low-power short-range technologies, BLE, ZigBee, SparkLink SLE and UWB, along two lines: reliable multicast transmission, and physical-layer sensing measurement. The author describes the comparison as qualitative and semi-quantitative.",
+      "summary_short_zh": "武汉纺织大学的 Xiongjie Lin 于 2026 年 12 月 21 日在 Applied and Computational Engineering（EWA Publishing，第 296 卷，第 161-173 页）在线发表本文。论文综述了四种低功耗短距技术（BLE、ZigBee、星闪 SLE 与 UWB）的物理层，主线有二：可靠组播传输与物理层感知测量。作者称所做比较为定性和半定量比较。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Xiongjie Lin (Wuhan Textile University) published this paper online on 21 December 2026 in Applied and Computational Engineering (EWA Publishing, vol. 296, pages 161-173). It reviews the physical layer of four low-power short-range technologies, BLE, ZigBee, SparkLink SLE and UWB, along two lines: reliable multicast transmission, and physical-layer sensing measurement. The author describes the comparison as qualitative and semi-quantitative.</p>\n<p>For multicast, the paper analyses NACK-only feedback, in which a receiver stays silent when decoding succeeds and sends a NACK on group-common uplink resources when it fails, with the retransmission window bounded below by the sum of propagation, decoding and NACK transmission delays. For measurement, it compares dedicated measurement frames with reused synchronization frames, and m-sequences with Zadoff-Chu (ZC) sequences.</p>\n<p>The author concludes that NACK-only feedback removes most of the uplink load of large-scale multicast, at the price of NACK loss and no identification of which node failed; that dedicated frames are more accurate at the cost of extra time slots; and that m-sequences suit single-carrier systems while ZC sequences suit OFDM multi-carrier systems. The paper states that SparkLink SLE, which it describes as supporting both NACK-only multicast retransmission and dedicated sensing measurement frames at the physical layer, starts from an advantageous position for integrated sensing and communication in industrial IoT. The paper presents no simulation or measurement results of its own.</p>\n<h3>Key technical points</h3>\n<ul><li>The paper's table gives: BLE, 2.4 GHz, GFSK, 2 MHz; ZigBee, 2.4 GHz / 915 MHz / 868 MHz, O-QPSK, 0.3 / 1 / 2 MHz; SparkLink SLE, 2.4 GHz, GFSK / OFDM, selectable 1 / 2 / 4 MHz with built-in ISAC reference signals; UWB, 3.1-10.6 GHz, pulse modulation, no less than 500 MHz.</li><li>The paper states that SparkLink SLE uses single-carrier transmission with Polar coding and reaches peak rates of 12 Mbps, and elsewhere that it can run in either GFSK single-carrier or OFDM multi-carrier mode.</li><li>Multicast timing: the paper contrasts BLE's asynchronous advertising-event mechanism with SparkLink SLE's global time synchronization and scheduled multicast, retransmission and feedback instants; the stated cost is more synchronization overhead and tighter clock accuracy.</li><li>Proposed design choices: NACK-only by default, with hybrid ACK/NACK restored by an upper-layer command for small-scale high-reliability control; reuse of synchronization sequences in steady state, switching to a dedicated long-sequence measurement frame on target motion, SNR degradation or a high-accuracy positioning demand.</li><li>Reference sequences: ZC as the default, with an optional m-sequence interface for very low-computing-power terminals.</li><li>Stated future work: coarse identification of the failed node through NACK coding and collision detection; a native ISAC multiplexing waveform; complexity-scalable sequence processing; adaptive choice of feedback mode, frame mode, sequence length and bandwidth.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>It is a secondary analysis that places SparkLink SLE beside BLE, ZigBee and UWB on multicast feedback and measurement design. It appears in the same journal volume as the paper in KB entry 2026-12-17_nearlink-ace-short-range-phy-signal-processing-sle-ble-zigbee-uwb-nack-only (a different author, published 15 December), which covers the same four technologies and NACK-only multicast.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>武汉纺织大学的 Xiongjie Lin 于 2026 年 12 月 21 日在 Applied and Computational Engineering（EWA Publishing，第 296 卷，第 161-173 页）在线发表本文。论文综述了四种低功耗短距技术（BLE、ZigBee、星闪 SLE 与 UWB）的物理层，主线有二：可靠组播传输与物理层感知测量。作者称所做比较为定性和半定量比较。</p>\n<p>组播方面，论文分析了仅 NACK（NACK-only）反馈：接收节点译码成功时保持静默，译码失败时在组公共上行资源上发送 NACK；重传窗口的下限为传播时延、译码时延与 NACK 传输时延之和。测量方面，论文比较了专用测量帧与复用同步帧，以及 m 序列与 Zadoff-Chu（ZC）序列。</p>\n<p>作者的结论是：仅 NACK 反馈消除了大规模组播中的大部分上行负载，代价是存在 NACK 丢失且无法识别失败节点；专用帧精度更高，但需额外时隙；m 序列适合单载波系统，ZC 序列适合 OFDM 多载波系统。论文称星闪 SLE 在物理层同时支持仅 NACK 组播重传和专用感知测量帧，因而在工业物联网通感一体场景中处于有利的起点。论文没有给出作者自己的仿真或实测结果。</p>\n<h3>技术要点</h3>\n<ul><li>论文表格给出：BLE，2.4 GHz，GFSK，2 MHz；ZigBee，2.4 GHz / 915 MHz / 868 MHz，O-QPSK，0.3 / 1 / 2 MHz；星闪 SLE，2.4 GHz，GFSK / OFDM，带宽可选 1 / 2 / 4 MHz，内置通感一体参考信号；UWB，3.1-10.6 GHz，脉冲调制，带宽不低于 500 MHz。</li><li>论文称星闪 SLE 采用单载波传输与 Polar 信道编码，峰值速率可达 12 Mbps；另一处又称其可工作于 GFSK 单载波或 OFDM 多载波模式。</li><li>组播时序：论文对比了 BLE 的异步广播事件机制与星闪 SLE 的全局时间同步、按时序表安排组播、重传和反馈时刻；所述代价是同步维护开销增加、节点时钟精度要求更高。</li><li>建议的设计选择：默认采用仅 NACK 反馈，小规模高可靠控制场景由高层指令恢复混合 ACK/NACK；稳态下复用同步序列，当检测到目标运动、信噪比下降或出现高精度定位需求时启用长训练序列的专用测量帧。</li><li>参考序列：默认用 ZC 序列，为极低算力的低成本终端保留可选的 m 序列接口。</li><li>作者列出的后续方向：通过 NACK 区分编码与碰撞检测粗略识别失败节点；原生通感复用波形；复杂度可伸缩的序列处理；反馈模式、帧模式、序列长度与带宽的自适应决策。</li></ul>\n<h3>意义与新意</h3>\n<p>这是一篇二手分析性论文，从组播反馈与测量设计两方面把星闪 SLE 与 BLE、ZigBee、UWB 放在一起讨论。它与知识库条目 2026-12-17_nearlink-ace-short-range-phy-signal-processing-sle-ble-zigbee-uwb-nack-only 所收论文刊于同一期刊卷次（作者不同，该文发表于 12 月 15 日），两者都涉及这四种技术与仅 NACK 组播。</p>",
+      "images": [
+        {
+          "url": "assets/2026-12-30_nearlink-ace-phy-multicast-ranging-survey-sle/fig1.png",
+          "caption_en": "Fig. 1 of the paper: physical-layer architecture with communication and sensing branches (CC BY 4.0)",
+          "caption_zh": "论文图1：含通信与感知两条支路的物理层架构（CC BY 4.0）"
+        },
+        {
+          "url": "assets/2026-12-30_nearlink-ace-phy-multicast-ranging-survey-sle/fig2.png",
+          "caption_en": "Fig. 2 of the paper: flow of the NACK-only multicast retransmission mechanism (CC BY 4.0)",
+          "caption_zh": "论文图2：仅 NACK 组播重传机制流程（CC BY 4.0）"
+        }
+      ],
+      "search_blob": "key physical-layer technologies for low-power short-range wireless communications (applied and computational engineering) 低功耗短距无线通信的关键物理层技术（applied and computational engineering） sparklink low energy ble zigbee uwb physical layer nack-only multicast isac reference sequences xiongjie lin (wuhan textile university) published this paper online on 21 december 2026 in applied and computational engineering (ewa publishing, vol. 296, pages 161-173). it reviews the physical layer of four low-power short-range technologies, ble, zigbee, sparklink sle and uwb, along two lines: reliable multicast transmission, and physical-layer sensing measurement. the author describes the comparison as qualitative and semi-quantitative. 武汉纺织大学的 xiongjie lin 于 2026 年 12 月 21 日在 applied and computational engineering（ewa publishing，第 296 卷，第 161-173 页）在线发表本文。论文综述了四种低功耗短距技术（ble、zigbee、星闪 sle 与 uwb）的物理层，主线有二：可靠组播传输与物理层感知测量。作者称所做比较为定性和半定量比较。 academic-paper nearlink"
     },
     {
       "id": "2026-12-28_zephyr-bluetooth-advisories-dec-18-21",
@@ -23933,6 +24463,41 @@ window.KB_DATA = {
       "search_blob": "feeding back only what the orbit cannot predict: ephemeris-aided learned csi feedback for leo satellite downlinks 只反馈轨道无法预测的部分：面向低轨卫星下行链路的星历辅助学习型 csi 反馈 leo csi feedback ephemeris multi-user precoding wmmse recurrent network feedback delay a paper posted to arxiv on 9 december 2026 (eess.sp) addresses channel state information (csi) for multi-user precoding from a low-earth-orbit satellite, where the channel changes within the feedback delay of several milliseconds. the authors argue that most of this csi is predictable from the orbit: for a geometry-based multipath model they prove that each channel equals the line-of-sight steering vector, known from the ephemeris and the user location, times a complex gain, with a relative residual energy below 10^-4 for 16 antennas and scatterers within 200 m. because linear precoding ignores the phase of that gain, only its magnitude (the envelope) has to be reported. 2026 年 12 月 9 日发布于 arxiv（eess.sp）的一篇论文讨论低轨卫星多用户预编码所需的信道状态信息（csi）：信道在数毫秒的反馈时延内就会变化。作者认为这部分 csi 大多可由轨道预测：对基于几何的多径模型，他们证明每个信道等于由星历和用户位置已知的视距导向矢量乘以一个复增益，在 16 根天线、散射体位于 200 m 以内时，相对残差能量低于 10^-4。由于线性预编码忽略该增益的相位，只需上报其幅度（包络）。 academic-paper satellite"
     },
     {
+      "id": "2026-12-30_qualcomm-dec-bulletin-wlan-cves-uhr-element",
+      "date_found": "2026-12-30",
+      "technology": "wifi",
+      "date_published": "2026-12-08",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "Qualcomm's December 2026 security bulletin lists four High-rated WLAN flaws, including one in handling the Wi-Fi 8 UHR Operation element",
+      "title_zh": "高通 2026 年 12 月安全公告列出四个高危 WLAN 漏洞，其中一个涉及 Wi-Fi 8 UHR Operation 信息元素的处理",
+      "url": "https://docs.qualcomm.com/product/publicresources/securitybulletin/december-2026-bulletin.html",
+      "topics": [
+        "Qualcomm",
+        "CVE",
+        "wlan",
+        "security advisory",
+        "Wi-Fi 8",
+        "MBSSID",
+        "CVE-2026-66123",
+        "CVE-2026-66124",
+        "CVE-2026-66129",
+        "CVE-2026-66130"
+      ],
+      "topic_primary": "security-privacy",
+      "topics_secondary": [
+        "wifi8-uhr"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_qualcomm-dec-bulletin-wlan-cves-uhr-element.md",
+      "summary_short_en": "Qualcomm's December 2026 Security Bulletin (page marked \"Updated On: 12/09/2026\"; the CVE records were published on 8 December) lists four WLAN vulnerabilities, all rated High with a CVSS score of 7.5. The bulletin describes each as a transient denial of service with a remote access vector, triggered by a malformed information element in received Wi-Fi frames.",
+      "summary_short_zh": "高通 2026 年 12 月安全公告（页面标注 “Updated On: 12/09/2026”；CVE 记录发布于 12 月 8 日）列出四个 WLAN 漏洞，均评为高危，CVSS 分值 7.5。公告将每一项描述为暂时性拒绝服务，访问向量为远程，由接收到的 Wi-Fi 帧中畸形的信息元素触发。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Qualcomm's December 2026 Security Bulletin (page marked &quot;Updated On: 12/09/2026&quot;; the CVE records were published on 8 December) lists four WLAN vulnerabilities, all rated High with a CVSS score of 7.5. The bulletin describes each as a transient denial of service with a remote access vector, triggered by a malformed information element in received Wi-Fi frames.</p>\n<p>CVE-2026-66129 is in WLAN firmware: a buffer over-read when processing a malformed sub-element inside a Non-Transmitting BSSID Profile of a Multiple BSSID element in a management frame. The other three are in the WLAN host driver, with links to public fixes. CVE-2026-66123 is a heap out-of-bounds write from insufficient bounds checking of the power-level count in Transmit Power Envelope elements in beacon frames. CVE-2026-66130 is an out-of-bounds read/write on a malformed Transmit Power Envelope element in beacon or probe response messages. CVE-2026-66124 is an out-of-bounds read on a UHR Operation element with an undersized payload, in a management frame from a nearby access point.</p>\n<p>The affected-chipset lists are long and differ between entries. This entry reports the vendor's bulletin only; it has not been independently confirmed, and it does not say which shipping devices carry the fixes. Qualcomm says patches are being shared with device makers and asks users to contact the manufacturer about patch status.</p>\n<h3>Key technical points</h3>\n<ul><li>CVE-2026-66124 (UHR Operation element) lists, among others, FastConnect 7800, FastConnect 8800, Snapdragon 8 Elite Gen 5, Snapdragon 8 Elite Gen 6 and WCN7860.</li><li>CVE-2026-66129 (firmware, Multiple BSSID) lists, among others, FastConnect 6900, 7800 and 8800 and IPQ-series and QCN-series networking parts such as IPQ9574 and QCN9274.</li><li>CVE-2026-66123 was reported on 5 April 2026 and is credited to Hyunwoo Kim; the other three are marked as found internally.</li><li>Customers were notified of all four on 7 September 2026, according to the bulletin.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The bulletin includes a parsing flaw in the UHR Operation element, a Wi-Fi 8 element, listed for chipsets including FastConnect 8800. For the other large chipset vendor's bulletin of the same month see <code>2026-12-29_mediatek-dec-bulletin-wlan-cves-ap-chipsets</code>.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>高通 2026 年 12 月安全公告（页面标注 “Updated On: 12/09/2026”；CVE 记录发布于 12 月 8 日）列出四个 WLAN 漏洞，均评为高危，CVSS 分值 7.5。公告将每一项描述为暂时性拒绝服务，访问向量为远程，由接收到的 Wi-Fi 帧中畸形的信息元素触发。</p>\n<p>CVE-2026-66129 位于 WLAN 固件：处理管理帧中 Multiple BSSID 元素内 Non-Transmitting BSSID Profile 里的畸形子元素时发生缓冲区越界读。其余三项位于 WLAN 主机驱动，公告附有公开修复链接。CVE-2026-66123 是信标帧中 Transmit Power Envelope 元素的功率级数量缺少充分边界检查导致的堆越界写。CVE-2026-66130 是处理信标或探测响应中畸形 Transmit Power Envelope 元素时的越界读写。CVE-2026-66124 是处理附近接入点管理帧中载荷长度不足的 UHR Operation 元素时的越界读。</p>\n<p>各条目的受影响芯片清单很长且彼此不同。本条目仅转述厂商公告，未经独立确认，也未说明哪些在售设备已包含修复。高通称补丁正在向设备厂商发放，用户应向设备制造商查询修补状态。</p>\n<h3>技术要点</h3>\n<ul><li>CVE-2026-66124（UHR Operation 元素）列出的芯片包括 FastConnect 7800、FastConnect 8800、Snapdragon 8 Elite Gen 5、Snapdragon 8 Elite Gen 6、WCN7860 等。</li><li>CVE-2026-66129（固件，Multiple BSSID）列出的芯片包括 FastConnect 6900、7800、8800，以及 IPQ9574、QCN9274 等 IPQ、QCN 系列网络芯片。</li><li>CVE-2026-66123 于 2026 年 4 月 5 日上报，署名发现者为 Hyunwoo Kim；其余三项标注为内部发现。</li><li>公告称四项漏洞均于 2026 年 9 月 7 日通知客户。</li></ul>\n<h3>意义与新意</h3>\n<p>公告中包含一个 Wi-Fi 8 元素（UHR Operation）的解析缺陷，受影响芯片清单中有 FastConnect 8800。另一家大型芯片厂商同月的公告见 <code>2026-12-29_mediatek-dec-bulletin-wlan-cves-ap-chipsets</code>。</p>",
+      "images": [],
+      "search_blob": "qualcomm's december 2026 security bulletin lists four high-rated wlan flaws, including one in handling the wi-fi 8 uhr operation element 高通 2026 年 12 月安全公告列出四个高危 wlan 漏洞，其中一个涉及 wi-fi 8 uhr operation 信息元素的处理 qualcomm cve wlan security advisory wi-fi 8 mbssid cve-2026-66123 cve-2026-66124 cve-2026-66129 cve-2026-66130 qualcomm's december 2026 security bulletin (page marked \"updated on: 12/09/2026\"; the cve records were published on 8 december) lists four wlan vulnerabilities, all rated high with a cvss score of 7.5. the bulletin describes each as a transient denial of service with a remote access vector, triggered by a malformed information element in received wi-fi frames. 高通 2026 年 12 月安全公告（页面标注 “updated on: 12/09/2026”；cve 记录发布于 12 月 8 日）列出四个 wlan 漏洞，均评为高危，cvss 分值 7.5。公告将每一项描述为暂时性拒绝服务，访问向量为远程，由接收到的 wi-fi 帧中畸形的信息元素触发。 industry-news wifi"
+    },
+    {
       "id": "2026-12-15_arxiv-ecoprec-task-oriented-feedback-3gpp-codebook-fdd-mu-mimo",
       "date_found": "2026-12-15",
       "technology": "cellular",
@@ -29375,6 +29940,52 @@ window.KB_DATA = {
       "body_html_zh": "<h3>摘要</h3>\n<p>DCN 11-26-2013《LB296 CR for NPCA for Wireless Bridge/Repeater》（Avner Epstein、Oren Kedem、Elad Ben-Yosef、Marcelo Senter、Sigurd Schelstraete、Inaki Val Beitia，MaxLinear）是针对 CID 13041（提出人 Avner Epstein，条款 37.18）的意见处理文档。第 2、3 版于 2026 年 11 月 29 日（美东 14:13 和 14:16）上传，已通读第 3 版。文档日期为 2026-11-10，修订历史为：r1“Update Proposal”、r2“Typo Fix”、r3“Terminology Update (Use Bridge instead of Repeater)”。本知识库此前在 2026-10-15_ieee-mentor-tgbn-npca-cobf-interaction-emcca-index-lb296-digest 中将同一 DCN 编号记录为 MaxLinear 幻灯片《NPCA and Co-BF interaction》；Mentor 目前列出的 r0 为意见处理文档（《LB296 CR for NPCA for Wireless Repeater》，日期 2026-11-10，2026 年 11 月 11 日上传），列表标题仍为“npca_and_cobf_interaction”。本版意见表中的“Resolution”栏为空。</p>\n<p>该意见指出，无线中继器不得因网关 BSSID 上的活动而切换到 NPCA 主信道，否则可能错过网关发来的 Trigger 帧，并要求建立一种覆盖两个 NPCA 切换条件的网络排除机制。讨论部分描述了同信道无线桥接器：服务远端客户端的 AP 组件（前传）和关联到网关 AP 的非 AP 组件（回传），二者位于同一主信道，其内部连接为私有设计、不在 802.11 范围内。网关 AP 持有 TXOP 时，桥接器在其非 AP 组件上设置 Intra-NAV，因而不切换到 NPCA；但关联到桥接器 BSS 的 STA 也能听到网关 BSS，将其判为 OBSS，可能反复无效地切换到 NPCA，文档称这会浪费功耗，甚至可能使该 STA 最终关闭 NPCA。让桥接器两个组件使用网关的 BSS Color 可避免此问题，但文档称这会使桥接器与网关无法建立 MAPC 协议。</p>\n<p>所提方案是一种 NPCA 排除（NPCA Exclusion）方法，携带网关的 BSS Color（6 比特）、BSSID（6 字节）以及（如适用）其多 BSSID 集合的大小（1 字节）。文本提议在 UHR Mode Change 元素的 NPCA 模式特定参数中增加 NPCA Exclusion Parameters 字段（64 比特：Excluded BSS Color、Excluded Reference BSSID、MaxBSSID Excluded Indicator）及“NPCA Exclusion Parameters Present”位；在 UHR Parameters Update 元素中新增 Mode ID 7“NPCA Exclusion”；在 UHR Operation 元素中增加 NPCA Exclusion Parameters 字段（0 或 8 字节）及 Present 位；新增条款 37.18.7“NPCA Exclusion Operation”；并修改条款 37.18.3。按修改后的文本，若 PPDU 的 BSS Color 等于 Excluded BSS Color，STA 不将其计为触发 NPCA 条件 1；若 A1 落在 Excluded Reference BSSID 与 MaxBSSID Excluded Indicator 所给的地址范围内，则不将该初始控制帧序列计入条件 2。文档备注称：网关 BSS 上有业务但网关 AP 不是 TXOP 持有者时，桥接器设置 Basic NAV 并可切换到 NPCA；关联到网关 AP 的 STA 无需识别桥接器 BSS 的业务。</p>\n<h3>技术要点</h3>\n<ul><li><strong>DCN 11-26-2013-03 · TGbn</strong> — <a href=\"https://mentor.ieee.org/802.11/documents?is_dcn=2013&amp;is_year=2026\" target=\"_blank\" rel=\"noopener\">文档链接</a> LB296 CR for NPCA for Wireless Bridge/Repeater。Avner Epstein 等（MaxLinear）；CID 13041，条款 37.18；基线为 P802.11bn D2.0（引用条款 37.15.1.4.5）。</li><li>排除参数载荷：Excluded BSS Color（6 比特）、Excluded Reference BSSID（48 比特）、MaxBSSID Excluded Indicator（3 比特，n 取 0 至 8），在 Mode Specific Parameters 字段中共 64 比特；在 UHR Operation 元素中为 0 或 8 字节。</li><li>新增信令：表 9-bb17 中新增 Mode ID 7“NPCA Exclusion”；NPCA 模式特定参数和 UHR Operation Control 字段中的“NPCA Exclusion Parameters Present”位；若同时在 UHR Parameters Update 与 UHR Mode Change 中发送，取值须一致。</li><li>行为：收到该参数的非 AP STA 将指定 OBSS 排除出 NPCA 条件 1（BSS Color 匹配）和条件 2（A1 在被排除的 BSSID 范围内）；桥接器的 AP 组件在 Intra-NAV 下或收到 BSS Color 与网关 AP 相同的条件 1 情形下不切换到 NPCA。</li><li>所述问题：桥接器 BSS 的 STA 把网关 BSS 听作 OBSS 时可能反复无收益地切换到 NPCA（浪费功耗）；文档称共用网关的 BSS Color 会使 MAPC 协议无法建立。</li></ul>\n<h3>意义与新意</h3>\n<p>这是针对 TGbn D2.0（LB296）的意见处理提交，把此前在本知识库中以幻灯片形式出现的“网关加中继器拓扑中的 NPCA”议题（见 2026-10-15_ieee-mentor-tgbn-npca-cobf-interaction-emcca-index-lb296-digest），写成了该幻灯片所提方案之一的规范性草案文本。文档不含测量数据，也未说明动议或处理结果，TGbn 是否采纳无法从文档得知。本条目不对该小组更长的提案历史作任何判断。</p>",
       "images": [],
       "search_blob": "ieee 802.11 tgbn: maxlinear lb296 cr for npca in a co-channel wireless bridge - npca exclusion parameters (dcn 11-26-2013r3, cid 13041) ieee 802.11 tgbn：maxlinear 针对同信道无线桥接器中 npca 的 lb296 意见处理——npca 排除参数（dcn 11-26-2013r3，cid 13041） tgbn 802.11bn uhr npca lb296 wireless bridge repeater dcn 11-26-2013, \"lb296 cr for npca for wireless bridge/repeater\" (avner epstein, oren kedem, elad ben-yosef, marcelo senter, sigurd schelstraete and inaki val beitia, maxlinear), is a comment-resolution document for cid 13041 (commenter avner epstein, clause 37.18). revisions r2 and r3 were uploaded on 29 november 2026 (14:13 and 14:16 et); r3 was read in full. the document is dated 2026-11-10 and its revision history lists r1 \"update proposal\", r2 \"typo fix\" and r3 \"terminology update (use bridge instead of repeater)\". the same dcn number was earlier recorded in this kb as a maxlinear slide deck, \"npca and co-bf interaction\" (2026-10-15_ieee-mentor-tgbn-npca-cobf-interaction-emcca-index-lb296-digest); mentor now lists r0 as a comment-resolution document (\"lb296 cr for npca for wireless repeater\", dated 2026-11-10, uploaded 11 november 2026), and the listing still carries the title \"npca_and_cobf_interaction\". the \"resolution\" cell of the comment table is empty in this revision. dcn 11-26-2013《lb296 cr for npca for wireless bridge/repeater》（avner epstein、oren kedem、elad ben-yosef、marcelo senter、sigurd schelstraete、inaki val beitia，maxlinear）是针对 cid 13041（提出人 avner epstein，条款 37.18）的意见处理文档。第 2、3 版于 2026 年 11 月 29 日（美东 14:13 和 14:16）上传，已通读第 3 版。文档日期为 2026-11-10，修订历史为：r1“update proposal”、r2“typo fix”、r3“terminology update (use bridge instead of repeater)”。本知识库此前在 2026-10-15_ieee-mentor-tgbn-npca-cobf-interaction-emcca-index-lb296-digest 中将同一 dcn 编号记录为 maxlinear 幻灯片《npca and co-bf interaction》；mentor 目前列出的 r0 为意见处理文档（《lb296 cr for npca for wireless repeater》，日期 2026-11-10，2026 年 11 月 11 日上传），列表标题仍为“npca_and_cobf_interaction”。本版意见表中的“resolution”栏为空。 ieee-document wifi"
+    },
+    {
+      "id": "2026-12-30_nearlink-hisilicon-hi-ohos-openharmony-platform",
+      "date_found": "2026-12-30",
+      "technology": "nearlink",
+      "date_published": "2026-11-28",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "HiSilicon presents Hi-OHOS, an OpenHarmony-based OS platform that builds in NearLink connectivity, on-device AI and ultra-HD audio/video",
+      "title_zh": "上海海思介绍 Hi-OHOS：基于开源鸿蒙的统一 OS 平台，融入星闪联接、端侧 AI 与超高清音视频",
+      "url": "https://www.ithome.com/1/033/928.htm",
+      "topics": [
+        "NearLink",
+        "SparkLink",
+        "OpenHarmony",
+        "Hi-OHOS",
+        "HiSilicon",
+        "IoT",
+        "on-device AI"
+      ],
+      "topic_primary": "nearlink-sle",
+      "topics_secondary": [],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_nearlink-hisilicon-hi-ohos-openharmony-platform.md",
+      "summary_short_en": "IT之家 reported on 2026-11-28 that HiSilicon (上海海思), at the 2026 OpenHarmony Technology Conference held that day in Nanjing, presented Hi-OHOS, a unified OS platform built on OpenHarmony. According to the report, the platform brings three capabilities into OpenHarmony: NearLink connectivity, on-device AI, and ultra-HD audio and video. It targets three industrial scenarios, smart home, consumer electronics and automotive electronics, and aims to support a \"light intelligence\" upgrade of IoT terminals numbering in the tens of billions.",
+      "summary_short_zh": "IT之家 2026 年 11 月 28 日报道，上海海思在当天于南京举行的 2026 开源鸿蒙技术大会上介绍了基于开源鸿蒙构建的统一 OS 平台 Hi-OHOS。报道称，该平台将星闪联接、端侧 AI、超高清音视频三大能力融入开源鸿蒙，面向智慧家庭、消费电子、汽车电子三大产业场景，助力百亿量级 IoT 终端实现\"轻智能\"升级。",
+      "body_html_en": "<h3>Summary</h3>\n<p>IT之家 reported on 2026-11-28 that HiSilicon (上海海思), at the 2026 OpenHarmony Technology Conference held that day in Nanjing, presented Hi-OHOS, a unified OS platform built on OpenHarmony. According to the report, the platform brings three capabilities into OpenHarmony: NearLink connectivity, on-device AI, and ultra-HD audio and video. It targets three industrial scenarios, smart home, consumer electronics and automotive electronics, and aims to support a &quot;light intelligence&quot; upgrade of IoT terminals numbering in the tens of billions.</p>\n<p>HiSilicon's stated view is that such terminals need four system-native capabilities: connectivity, computing, sensing and interaction. For connectivity, it combines OpenHarmony's distributed soft bus with the NearLink &quot;hard bus&quot; for interconnection across brands and device categories. On-device NPU inference and AI ISP functions are moved into system-level frameworks, and ultra-HD codecs and audio-visual functions are adapted into the system media pipeline.</p>\n<h3>Key technical points</h3>\n<ul><li>Announced by HiSilicon at the 2026 OpenHarmony Technology Conference in Nanjing (IT之家, 2026-11-28).</li><li>Connectivity: NearLink &quot;hard bus&quot; fused with the OpenHarmony distributed &quot;soft bus&quot;.</li><li>A slide in the article places three tiers on the platform: L0 lightweight (interconnection, labelled OpenHarmony NearLink connectivity), L1 small (light-intelligence interaction, labelled OpenHarmony light AI) and L2 standard (distributed collaboration, labelled OpenHarmony audio-visual).</li><li>The architecture slide shows NearLink connectivity, HiSilicon AI, GPMI and Audio &amp; HDR Vivid at the chip layer, HiSilicon AI and audio framework enhancements above it, and HiSpark Studio among the development tools.</li><li>The same slide lists on-demand OS-level configuration with &quot;128K/64K/32K ultra-low memory&quot;.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>It places NearLink inside a chip vendor's OS platform on OpenHarmony, a software-side layer alongside the developer-facing releases in KB entries 2026-12-28_nearlink-hisilicon-sparklink-mesh-opened-to-developers and 2026-12-28_nearlink-hisilicon-hi3322v-riscv-sle2-wearable-soc (both from HiSilicon's 26 December developer conference). This is a backfill: the platform was not yet covered in this knowledge base.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>IT之家 2026 年 11 月 28 日报道，上海海思在当天于南京举行的 2026 开源鸿蒙技术大会上介绍了基于开源鸿蒙构建的统一 OS 平台 Hi-OHOS。报道称，该平台将星闪联接、端侧 AI、超高清音视频三大能力融入开源鸿蒙，面向智慧家庭、消费电子、汽车电子三大产业场景，助力百亿量级 IoT 终端实现&quot;轻智能&quot;升级。</p>\n<p>海思的表述是，这类终端需要联接、计算、感知、交互四类系统原生能力。联接方面，以开源鸿蒙分布式软总线结合星闪&quot;硬总线&quot;，实现设备跨品牌、跨品类互联互通。端侧 NPU 推理、AI ISP 等能力下沉为系统级框架，超高清编解码与音视频能力适配进系统媒体管线。</p>\n<h3>技术要点</h3>\n<ul><li>上海海思在南京 2026 开源鸿蒙技术大会上介绍（IT之家，2026-11-28）。</li><li>联接：星闪&quot;硬总线&quot;与开源鸿蒙分布式&quot;软总线&quot;融合。</li><li>文中一页图示在平台上划分三层：L0 轻量（互联互通，标注&quot;开源鸿蒙星闪智联&quot;）、L1 小型（轻智能交互，标注&quot;开源鸿蒙轻AI&quot;）、L2 标准（分布式协同，标注&quot;开源鸿蒙智臻视听&quot;）。</li><li>架构图显示芯片层包含星闪联接、海思 AI、GPMI、Audio&amp;HDR Vivid，其上有海思 AI 框架与音频框架增强，开发工具包括 HiSpark Studio。</li><li>同一页图示列出 OS 级别按需配置与&quot;128K/64K/32K超低内存&quot;。</li></ul>\n<h3>意义与新意</h3>\n<p>这一发布将星闪纳入芯片厂商基于开源鸿蒙的 OS 平台，是软件侧的一层，可与知识库条目 2026-12-28_nearlink-hisilicon-sparklink-mesh-opened-to-developers 和 2026-12-28_nearlink-hisilicon-hi3322v-riscv-sle2-wearable-soc（均出自海思 12 月 26 日开发者大会）中面向开发者的发布对照阅读。本条为补录：此前知识库尚未收录该平台。</p>",
+      "images": [
+        {
+          "url": "https://img.ithome.com/newsuploadfiles/2026/11/db055532-caf4-48a4-a672-352ae93736fe.jpg",
+          "caption_en": "Hi-OHOS unified OS platform slide: NearLink connectivity, on-device AI, ultra-HD audio and video",
+          "caption_zh": "Hi-OHOS 统一 OS 平台图示：星闪联接、端侧 AI、超高清音视频"
+        },
+        {
+          "url": "https://img.ithome.com/newsuploadfiles/2026/11/23011627-522c-4bd8-b09a-09a82efd7b68.jpg",
+          "caption_en": "The L0 / L1 / L2 tiers of the Hi-OHOS platform",
+          "caption_zh": "Hi-OHOS 平台的 L0 / L1 / L2 分层"
+        },
+        {
+          "url": "https://img.ithome.com/newsuploadfiles/2026/11/6aa1627a-ddb9-4778-a46f-2d703465aedf.jpg",
+          "caption_en": "Hi-OHOS architecture",
+          "caption_zh": "Hi-OHOS 架构图"
+        }
+      ],
+      "search_blob": "hisilicon presents hi-ohos, an openharmony-based os platform that builds in nearlink connectivity, on-device ai and ultra-hd audio/video 上海海思介绍 hi-ohos：基于开源鸿蒙的统一 os 平台，融入星闪联接、端侧 ai 与超高清音视频 nearlink sparklink openharmony hi-ohos hisilicon iot on-device ai it之家 reported on 2026-11-28 that hisilicon (上海海思), at the 2026 openharmony technology conference held that day in nanjing, presented hi-ohos, a unified os platform built on openharmony. according to the report, the platform brings three capabilities into openharmony: nearlink connectivity, on-device ai, and ultra-hd audio and video. it targets three industrial scenarios, smart home, consumer electronics and automotive electronics, and aims to support a \"light intelligence\" upgrade of iot terminals numbering in the tens of billions. it之家 2026 年 11 月 28 日报道，上海海思在当天于南京举行的 2026 开源鸿蒙技术大会上介绍了基于开源鸿蒙构建的统一 os 平台 hi-ohos。报道称，该平台将星闪联接、端侧 ai、超高清音视频三大能力融入开源鸿蒙，面向智慧家庭、消费电子、汽车电子三大产业场景，助力百亿量级 iot 终端实现\"轻智能\"升级。 industry-news nearlink"
     },
     {
       "id": "2026-12-02_arxiv-starlink-ku-band-downlink-mcs5-broadcast-control-messages-decoded",
@@ -41445,6 +42056,48 @@ window.KB_DATA = {
       "body_html_zh": "<h3>摘要</h3>\n<p>SatNews（2026 年 10 月 31 日）报道，SatNews（10 月 31 日）称 FCC 于 10 月 30 日表决（10 月 29 日 SatNews 已报道该事项；未经 FCC 文件确认）推进一项 NPRM，提议拍卖 25 MHz 中频段频谱：1675-1695 MHz（20 MHz）与 2020-2025 MHz（5 MHz）。这是提议而非最终规则。10 月 29 日的 SatNews 相关文章将同一拍卖指引描述为直连终端 NPRM 的并行程序，面向地面、轨道或混合网络。</p>\n<p>所提结构为 1675-1695 MHz 的地面非联邦固定与移动业务授予同等主要权利（取决于 NTIA 正在进行的审查），并在两段频谱均增设用于国内“太空补充覆盖”（SCS）的次要移动卫星业务（MSS）划分，同时设定共享技术边界以防卫星与地面站之间的上行干扰。</p>\n<h3>技术要点</h3>\n<ul><li><strong>频段</strong>：1675-1695 MHz（20 MHz）与 2020-2025 MHz（5 MHz），共 25 MHz。</li><li><strong>1675-1695 MHz</strong>：地面非联邦固定与移动业务同等主要权利；国内 SCS 次要 MSS 划分；取决于 NTIA 正在进行的审查。</li><li><strong>2020-2025 MHz</strong>：增设国内 SCS 次要 MSS 划分。</li><li><strong>共存</strong>：设定共享技术边界以防卫星与地面站间的上行干扰；文章未给出具体参数。</li><li><strong>未报道</strong>：拍卖的法律依据、评议与回复截止日期。仅单一媒体来源；10 月 29 日 SatNews 文章可佐证频段范围。</li></ul>\n<h3>意义与新意</h3>\n<p>该事项把频谱拍卖与同频段的次要卫星划分结合起来，SatNews 称之为“双重划分模式”。由于划分为次要性质且部分取决于 NTIA 审查，在 NPRM 文本和评议公布前，卫星一侧可用权利仍不确定。</p>",
       "images": [],
       "search_blob": "satnews: fcc nprm proposes auction of 25 mhz at 1675-1695 and 2020-2025 mhz with terrestrial rights and secondary mss allocations for scs satnews：fcc nprm 提议拍卖 1675-1695 与 2020-2025 mhz 共 25 mhz，地面业务获授权并增设用于 scs 的次要 mss 划分 fcc auction mid-band 1675-1695-mhz 2020-2025-mhz scs mss secondary-allocation ntia satnews (31 october 2026) reports that satnews (31 october) reports the fcc voted on 30 october (the 29 october satnews article already covers the item; not confirmed by an fcc document) to advance an nprm proposing to auction 25 mhz of mid-band spectrum: 1675-1695 mhz (20 mhz) and 2020-2025 mhz (5 mhz). it is a proposal rather than a final rule. a related 29 october satnews article describes the same auction guidelines as a parallel proceeding to the direct-to-device nprm, for terrestrial, orbital or hybrid networks. satnews（2026 年 10 月 31 日）报道，satnews（10 月 31 日）称 fcc 于 10 月 30 日表决（10 月 29 日 satnews 已报道该事项；未经 fcc 文件确认）推进一项 nprm，提议拍卖 25 mhz 中频段频谱：1675-1695 mhz（20 mhz）与 2020-2025 mhz（5 mhz）。这是提议而非最终规则。10 月 29 日的 satnews 相关文章将同一拍卖指引描述为直连终端 nprm 的并行程序，面向地面、轨道或混合网络。 satellite-news satellite"
+    },
+    {
+      "id": "2026-12-30_nearlink-huawei-enjoy-100-pro-max-e2-audio",
+      "date_found": "2026-12-30",
+      "technology": "nearlink",
+      "date_published": "2026-10-30",
+      "type": "product",
+      "category": "industry",
+      "title_en": "Huawei Enjoy 100 Pro Max listed with NearLink E2.0 and NearLink audio, which IT之家 calls a first for the Enjoy series",
+      "title_zh": "华为畅享 100 Pro Max 支持星闪 E2.0 与星闪音频，IT之家称为畅享系列首次",
+      "url": "https://www.ithome.com/1/020/326.htm",
+      "topics": [
+        "NearLink",
+        "SparkLink",
+        "E2.0",
+        "NearLink audio",
+        "Huawei phones",
+        "device compatibility"
+      ],
+      "topic_primary": "nearlink-sle",
+      "topics_secondary": [
+        "nearlink-automotive"
+      ],
+      "novelty_score": 1,
+      "entry_path": "entries/2026-12-30_nearlink-huawei-enjoy-100-pro-max-e2-audio.md",
+      "summary_short_en": "IT之家 reported on 2026-10-30 that Huawei had launched the Enjoy 100 Pro Max (畅享 100 Pro Max) on 28 October, priced from 1,999 yuan, and that Huawei's website showed the phone supporting the NearLink E2.0 NearLink audio function. IT之家 writes that this is the first time an Enjoy-series model has had the capability.",
+      "summary_short_zh": "IT之家 2026 年 10 月 30 日报道，华为于 10 月 28 日发布畅享 100 Pro Max，起售价 1999 元，华为官网页面显示该机支持 NearLink E2.0 星闪音频功能。IT之家称这是畅享系列机型首次支持该能力。",
+      "body_html_en": "<h3>Summary</h3>\n<p>IT之家 reported on 2026-10-30 that Huawei had launched the Enjoy 100 Pro Max (畅享 100 Pro Max) on 28 October, priced from 1,999 yuan, and that Huawei's website showed the phone supporting the NearLink E2.0 NearLink audio function. IT之家 writes that this is the first time an Enjoy-series model has had the capability.</p>\n<p>Huawei's support page listing phones with NearLink functions, read on 2026-12-30 (the page is Huawei's current version and may differ from the one in October), lists the Enjoy 100 Pro Max as NearLink E2.0, while the Enjoy 100 Pro, Enjoy 100m and Enjoy 100 are listed as E1.0 without NearLink audio.</p>\n<h3>Key technical points</h3>\n<ul><li>Enjoy 100 Pro Max row on Huawei's page (E2.0): supported are NearLink audio, car key, precise find as finder and as the found device, powered-off finding, keyboard and mouse connection, and connection to NearLink watches; not supported are powered-off ringing, stylus, the NearLink e-sports dedicated link and karaoke in-ear monitoring.</li><li>The launch graphic reproduced by IT之家 lists NearLink next to Wi-Fi 7, with a Kirin 8020 processor and an 8800 mAh battery.</li><li>IT之家 gives the NearLink audio physical-layer rate as up to 16 Mbps, able to carry lossless 48 kHz / 24-bit Hi-Fi audio, and names FreeClip 2 Collector's Edition, FreeClip 2 and FreeBuds Pro 5 among earphones that support NearLink audio.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>NearLink audio reaches a phone priced from 1,999 yuan. KB entry 2026-12-22_nearlink-huawei-phone-nearlink-adaptation-list-e1-e2-feature-matrix records Huawei's list as reported on 3 May 2026, when the Enjoy rows were the Enjoy 90 models, all on E1.0. The current Huawei page also has columns for the e-sports dedicated link and karaoke in-ear monitoring, which that entry's column list does not include.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>IT之家 2026 年 10 月 30 日报道，华为于 10 月 28 日发布畅享 100 Pro Max，起售价 1999 元，华为官网页面显示该机支持 NearLink E2.0 星闪音频功能。IT之家称这是畅享系列机型首次支持该能力。</p>\n<p>华为官网&quot;支持星闪功能的华为手机设备清单&quot;页面（2026-12-30 读取，为当前版本，可能与 10 月时不同）将畅享 100 Pro Max 列为星闪 E2.0，而畅享 100 Pro、畅享 100m、畅享 100 列为 E1.0，且不支持星闪音频。</p>\n<h3>技术要点</h3>\n<ul><li>华为页面中畅享 100 Pro Max（E2.0）一行：支持星闪音频、车钥匙、精确查找的查找端与被查找端、关机查找、键盘与鼠标连接、连接星闪手表；不支持关机响铃、手写笔、星闪电竞专链和星闪 K 歌耳返功能。</li><li>IT之家转载的发布图将星闪与 Wi-Fi 7 并列，并标注麒麟 8020 处理器和 8800 mAh 电池。</li><li>IT之家称星闪音频物理层速率可达 16 Mbps，能承载 48 kHz / 24 bit 无损 Hi-Fi 音频，并列举 FreeClip 2 典藏版、FreeClip 2、FreeBuds Pro 5 等支持星闪音频的耳机。</li></ul>\n<h3>意义与新意</h3>\n<p>起售价 1999 元的手机也支持星闪音频。知识库条目 2026-12-22_nearlink-huawei-phone-nearlink-adaptation-list-e1-e2-feature-matrix 记录的是 2026 年 5 月 3 日报道的华为清单，当时畅享系列仅列畅享 90 机型，均为 E1.0。华为当前页面还设有&quot;星闪电竞专链&quot;和&quot;星闪 K 歌耳返功能&quot;两列，该条目记录的列项中没有这两项。</p>",
+      "images": [
+        {
+          "url": "https://img.ithome.com/newsuploadfiles/2026/10/051c5596-ad34-423b-9259-ed1de7dd500b.jpg",
+          "caption_en": "Launch graphic for the Enjoy 100 Pro Max with NearLink listed",
+          "caption_zh": "畅享 100 Pro Max 发布图，含星闪标识"
+        },
+        {
+          "url": "https://img.ithome.com/newsuploadfiles/2026/10/0348739a-64ff-4c51-b8ff-27d22e19830f.jpg",
+          "caption_en": "Huawei website table marking the Enjoy 100 Pro Max as NearLink E2.0 (reproduced by IT之家)",
+          "caption_zh": "IT之家转载的华为官网表格：畅享 100 Pro Max 为星闪 E2.0"
+        }
+      ],
+      "search_blob": "huawei enjoy 100 pro max listed with nearlink e2.0 and nearlink audio, which it之家 calls a first for the enjoy series 华为畅享 100 pro max 支持星闪 e2.0 与星闪音频，it之家称为畅享系列首次 nearlink sparklink e2.0 nearlink audio huawei phones device compatibility it之家 reported on 2026-10-30 that huawei had launched the enjoy 100 pro max (畅享 100 pro max) on 28 october, priced from 1,999 yuan, and that huawei's website showed the phone supporting the nearlink e2.0 nearlink audio function. it之家 writes that this is the first time an enjoy-series model has had the capability. it之家 2026 年 10 月 30 日报道，华为于 10 月 28 日发布畅享 100 pro max，起售价 1999 元，华为官网页面显示该机支持 nearlink e2.0 星闪音频功能。it之家称这是畅享系列机型首次支持该能力。 product nearlink"
     },
     {
       "id": "2026-12-26_fraunhofer-lc3plus-lossless-bluetooth-ces-2027",
@@ -76992,6 +77645,46 @@ window.KB_DATA = {
       "search_blob": "auguste: online-learning dapp for predictive urllc scheduling auguste：用于预测式 urllc 调度的在线学习 dapp urllc 5g-nr uplink-scheduling online-learning o-ran dapp auguste attacks the uplink-latency bottleneck in real 5g nr: although urllc targets 1–10 ms, measured median uplink latency on real networks is 50–70 ms, dominated by the scheduling request (sr) procedure a ue must complete before it can transmit uplink data. rather than relying on always-on grants (which guarantee low latency at ~100% resource overhead) or configured grant schemes (which need cross-layer synchronization and assume periodic traffic), auguste embeds online machine-learning models directly in the uplink mac scheduler to *predict* packet arrivals and pre-allocate resources proactively. auguste 针对真实 5g nr 的上行时延瓶颈：尽管 urllc 目标为 1–10 ms，真实网络实测上行中位时延为 50–70 ms，主要由 ue 上行发送数据前必须完成的调度请求（sr）流程主导。auguste 不依赖常开授权（以约 100% 资源开销换取低时延），也不依赖配置授权（需跨层同步并假设周期性流量），而是将在线机器学习模型直接嵌入上行 mac 调度器，*预测*分组到达并提前主动分配资源。 academic-paper cellular"
     },
     {
+      "id": "2026-12-30_arxiv-ultra-diffusion-poser-uwb-imu",
+      "date_found": "2026-12-30",
+      "technology": "uwb",
+      "date_published": "2026-06-01",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Ultra Diffusion Poser: Diffusion-Based Human Motion Tracking From Sparse Inertial Sensors and Ranging-Based Between-Sensor Distances",
+      "title_zh": "Ultra Diffusion Poser：基于扩散模型、利用稀疏惯性传感器与传感器间测距的人体动作追踪",
+      "url": "https://arxiv.org/abs/2606.02153",
+      "topics": [
+        "UWB",
+        "UWB-ranging",
+        "IMU-fusion",
+        "motion-capture",
+        "diffusion-model",
+        "wearables"
+      ],
+      "topic_primary": "uwb-ranging",
+      "topics_secondary": [],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-ultra-diffusion-poser-uwb-imu.md",
+      "summary_short_en": "Dominik Hollidt, Tommaso Bendinelli and Christian Holz (ETH Zurich) estimate full-body pose from six body-worn IMU sensors together with the UWB-ranged distances between them. The arXiv version was submitted on 1 June 2026; the paper is listed as CVPR 2026.",
+      "summary_short_zh": "Dominik Hollidt、Tommaso Bendinelli 与 Christian Holz（苏黎世联邦理工学院）利用六个穿戴式 IMU 传感器及其之间的 UWB 测距距离估计全身姿态。arXiv 版本提交于 2026 年 6 月 1 日，论文列为 CVPR 2026。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Dominik Hollidt, Tommaso Bendinelli and Christian Holz (ETH Zurich) estimate full-body pose from six body-worn IMU sensors together with the UWB-ranged distances between them. The arXiv version was submitted on 1 June 2026; the paper is listed as CVPR 2026.</p>\n<p>The authors' point is that earlier work used UWB distances only as an extra input feature and ignored the physical constraints they place on sensor positions. Their method, Ultra Diffusion Poser (UDP), is an autoregressive diffusion model with two additions. A Spatial Layout Module reconstructs the 3D sensor positions from the distances in closed form with multidimensional scaling, with a learned rotation estimator to orient the result. UWB-Diffusion Guidance then steers each sampling step toward poses whose inter-sensor distances agree with the measurements.</p>\n<p>The authors report state-of-the-art results across most settings, with joint position error reduced by up to 22% over prior work. UWB distances in the AMASS, DanceDB, TotalCapture and DIP-IMU evaluations are synthesized from motion ground truth; UIP-DB and GIP-DB provide real recordings. On the noisier UIP-DB without fine-tuning, the earlier UIP method has lower joint position error than UDP.</p>\n<h3>Key technical points</h3>\n<ul><li>Inputs are sensor orientations, accelerations and the pairwise distance matrix; outputs are SMPL body pose and root translation.</li><li>DIP-IMU joint position error: 3.42 cm for UDP against 4.38 cm for UMotion and 5.05 cm for UIP (both use UWB).</li><li>GIP-DB (real recordings) with fine-tuning: 6.68 cm joint position error against 8.70 cm for GIP.</li><li>UIP-DB (real recordings, UWB errors of 17.5 cm): without fine-tuning UDP has 11.72 cm against 10.65 cm for UIP; with fine-tuning 9.04 cm.</li><li>Ablation on TotalCapture: removing both the Spatial Layout Module and the guidance raises joint position error from 3.76 cm to 4.39 cm.</li><li>Stated limitations: sensitivity to very noisy UWB measurements (the guidance coefficient should be matched to the noise level), a fixed six-sensor layout, and no guarantee on foot skating or ground penetration.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The work treats body-to-body UWB ranges as geometry that both conditions and constrains the pose model. The authors also note that body occlusion affects UWB, and their results show that how much the method gains depends on ranging quality: they point to modern, lower-noise UWB radios as important for real-world use.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Dominik Hollidt、Tommaso Bendinelli 与 Christian Holz（苏黎世联邦理工学院）利用六个穿戴式 IMU 传感器及其之间的 UWB 测距距离估计全身姿态。arXiv 版本提交于 2026 年 6 月 1 日，论文列为 CVPR 2026。</p>\n<p>作者指出，此前工作只把 UWB 距离当作额外的输入特征，忽略了它们对传感器位置的物理约束。其方法 Ultra Diffusion Poser（UDP）是一个自回归扩散模型，并增加两项设计：空间布局模块用多维尺度分析从距离中以闭式方式重建传感器三维位置，再由学习得到的旋转估计器确定朝向；UWB 扩散引导则在每个采样步中把结果推向传感器间距离与测量值一致的姿态。</p>\n<p>作者报告在多数设置下达到当前最优结果，关节位置误差相对先前工作最多降低 22%。AMASS、DanceDB、TotalCapture 与 DIP-IMU 评测中的 UWB 距离由动作真值合成；UIP-DB 与 GIP-DB 提供真实采集数据。在噪声更大的 UIP-DB 上、未做微调时，早先的 UIP 方法关节位置误差低于 UDP。</p>\n<h3>技术要点</h3>\n<ul><li>输入为传感器朝向、加速度和两两距离矩阵；输出为 SMPL 人体姿态与根节点平移。</li><li>DIP-IMU 关节位置误差：UDP 为 3.42 cm，同样使用 UWB 的 UMotion 为 4.38 cm、UIP 为 5.05 cm。</li><li>GIP-DB（真实采集）微调后：关节位置误差 6.68 cm，GIP 为 8.70 cm。</li><li>UIP-DB（真实采集，UWB 误差 17.5 cm）：未微调时 UDP 为 11.72 cm，UIP 为 10.65 cm；微调后为 9.04 cm。</li><li>TotalCapture 消融：同时去掉空间布局模块和扩散引导后，关节位置误差从 3.76 cm 升至 4.39 cm。</li><li>作者列出的局限：对噪声很大的 UWB 测量敏感（引导系数应按噪声水平调整）、固定的六传感器布局，以及无法保证不出现脚部滑动或穿地。</li></ul>\n<h3>意义与新意</h3>\n<p>该工作把人体上的 UWB 测距当作几何信息，既作为姿态模型的条件，又作为其约束。作者也指出人体遮挡会影响 UWB；其结果显示方法的收益取决于测距质量，并认为噪声更低的新型 UWB 无线芯片对实际应用很重要。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2606.02153v1/main_figure_7-01.png",
+          "caption_en": "Overview: IMU and UWB inputs, spatial layout and guided pose estimate",
+          "caption_zh": "总览：IMU 与 UWB 输入、空间布局与引导后的姿态估计"
+        },
+        {
+          "url": "https://arxiv.org/html/2606.02153v1/model_architecture_3.png",
+          "caption_en": "UDP model architecture",
+          "caption_zh": "UDP 模型结构"
+        }
+      ],
+      "search_blob": "ultra diffusion poser: diffusion-based human motion tracking from sparse inertial sensors and ranging-based between-sensor distances ultra diffusion poser：基于扩散模型、利用稀疏惯性传感器与传感器间测距的人体动作追踪 uwb uwb-ranging imu-fusion motion-capture diffusion-model wearables dominik hollidt, tommaso bendinelli and christian holz (eth zurich) estimate full-body pose from six body-worn imu sensors together with the uwb-ranged distances between them. the arxiv version was submitted on 1 june 2026; the paper is listed as cvpr 2026. dominik hollidt、tommaso bendinelli 与 christian holz（苏黎世联邦理工学院）利用六个穿戴式 imu 传感器及其之间的 uwb 测距距离估计全身姿态。arxiv 版本提交于 2026 年 6 月 1 日，论文列为 cvpr 2026。 academic-paper uwb"
+    },
+    {
       "id": "2026-06-04_broadcom-samsung-wifi8-5g-fwa-soc",
       "date_found": "2026-06-04",
       "technology": "wifi",
@@ -80502,6 +81195,49 @@ window.KB_DATA = {
       "search_blob": "mediatek @ wwc mountain view 2026: dso+ extension brings wi-fi 8 dso benefits to legacy clients; dpd-driven 20% power reduction mediatek 在 wwc mountain view 2026：dso+ 扩展让 wi-fi 8 dso 收益惠及旧客户端；数字预失真驱动 20% 功耗降低 802.11bn products mac-layer phy-layer power-save at wi-fi world congress mountain view 2026 (april 14, reported april 25), **james chen, vp product & technology marketing at mediatek**, made two technically substantive disclosures behind a wider message about \"humble pie\" wi-fi 8 marketing in a tariff/geopolitics/memory-shortage environment. 在 wi-fi world congress mountain view 2026（4 月 14 日演讲，4 月 25 日报道），**mediatek 产品与技术市场副总裁 james chen** 在\"关税 / 地缘 / 内存短缺\"的大背景之下，于\"低姿态推 wi-fi 8\"的整体叙事中给出两条技术层面的实质性披露。 industry-news wifi"
     },
     {
+      "id": "2026-12-30_citizenlab-ss7-diameter-sim-surveillance-40c3",
+      "date_found": "2026-12-30",
+      "technology": "cellular",
+      "date_published": "2026-04-23",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "Citizen Lab traces two covert location-tracking campaigns across SS7, Diameter and SIM-targeted SMS (presented at 40C3)",
+      "title_zh": "公民实验室追踪两起跨 SS7、Diameter 与 SIM 卡短信的隐蔽定位行动（已在 40C3 宣讲）",
+      "url": "https://citizenlab.ca/research/uncovering-global-telecom-exploitation-by-covert-surveillance-actors/",
+      "topics": [
+        "SS7",
+        "Diameter",
+        "SIMjacker",
+        "roaming",
+        "IPX",
+        "location-tracking",
+        "security"
+      ],
+      "topic_primary": "cellular-security",
+      "topics_secondary": [
+        "4g-lte"
+      ],
+      "novelty_score": 4,
+      "entry_path": "entries/2026-12-30_citizenlab-ss7-diameter-sim-surveillance-40c3.md",
+      "summary_short_en": "\"Bad Connection\" (Citizen Lab Report No. 192, University of Toronto, 23 April 2026), by Gary Miller and Swantje Lange, reports two telecom surveillance campaigns reconstructed from signalling firewall logs, packet captures and routing data, working with Cellusys, Telenor Linx, Roaming Audit and P1 Security. Lange presented the work at the 40th Chaos Communication Congress (40C3) on 28 December 2026. This entry enters the KB eight months after the report, on the occasion of that talk.",
+      "summary_short_zh": "《Bad Connection》（多伦多大学公民实验室第 192 号报告，2026 年 4 月 23 日）由 Gary Miller 与 Swantje Lange 撰写，利用信令防火墙日志、抓包和路由数据，并与 Cellusys、Telenor Linx、Roaming Audit、P1 Security 合作，还原了两起电信监视行动。Lange 于 2026 年 12 月 28 日在第 40 届混沌通信大会（40C3）上宣讲了这项工作。本条目借该演讲之机收录，距报告发布约八个月。",
+      "body_html_en": "<h3>Summary</h3>\n<p>&quot;Bad Connection&quot; (Citizen Lab Report No. 192, University of Toronto, 23 April 2026), by Gary Miller and Swantje Lange, reports two telecom surveillance campaigns reconstructed from signalling firewall logs, packet captures and routing data, working with Cellusys, Telenor Linx, Roaming Audit and P1 Security. Lange presented the work at the 40th Chaos Communication Congress (40C3) on 28 December 2026. This entry enters the KB eight months after the report, on the occasion of that talk.</p>\n<p>The first actor (STA1) mixed 3G SS7 and 4G Diameter queries. On 25 November 2024 it targeted a subscriber of a Middle East operator, whom the operator described as a &quot;VVIP&quot;, rotating through eleven operator identities in nine countries over about four hours. The second actor (STA2) combined signalling queries with a binary SMS addressed to the SIM card, which the authors link to the SIMjacker campaign that ENEA exposed in 2019. In historical firewall data they count more than 15,700 location tracking attempts by this cluster since October 2022, and report that its identifiers and patterns align with those of Fink Telecom Services, while noting that spoofing cannot be ruled out.</p>\n<p>The authors state that they do not directly attribute the attacks to a specific government or organisation, and that an operator address seen in attack traffic does not necessarily mean the operator was involved, because access can be leased or spoofed. The report names 019Mobile (Israel), Airtel Jersey (Sure) and Tango Networks UK as networks that repeatedly appear as entry or transit points. According to the talk, 019Mobile denied that the identifiers belong to its network and sent a lawyer's letter; Airtel Jersey said it leases signalling services, that the third parties it works with are not known for location tracking, and that it would investigate; Tango Networks said it could not comment on the specific activity because of its contracts and would review the findings with partners. In the talk's Q&amp;A, Lange said the analysis rests on firewall logs of blocked messages, so it cannot show how many attempts succeeded.</p>\n<h3>Key technical points</h3>\n<ul><li>SS7 has no source authentication, integrity checks or encryption; Diameter supports TLS/IPsec and inter-operator authentication, but the report says operators have largely not implemented these protections.</li><li>Operators that support combined attach register roaming devices on 3G and 4G at once, which lets an actor with access to both switch between SS7 and Diameter.</li><li>Signs used by the authors to cluster activity include near-sequential SS7 transaction IDs, non-standard Diameter Session-ID formats and identical command parameters across networks.</li><li>Routing checks compare the transit provider seen in attack traffic with the one each operator lists in its GSMA IR.21 roaming document; the report finds repeated mismatches.</li><li>The authors call for authentication, enforceable interconnect controls, transparency in commercial network access and regulatory accountability.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The authors describe the report as the first to map live SS7 and Diameter attack telemetry to operator identifiers and interconnect routes used in cross-protocol mobile surveillance. It is an analysis of observed traffic, which complements the KB's protocol-level Diameter study 2026-10-20_arxiv-lens-llm-diameter-field-exploitability-s6a-cx.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>《Bad Connection》（多伦多大学公民实验室第 192 号报告，2026 年 4 月 23 日）由 Gary Miller 与 Swantje Lange 撰写，利用信令防火墙日志、抓包和路由数据，并与 Cellusys、Telenor Linx、Roaming Audit、P1 Security 合作，还原了两起电信监视行动。Lange 于 2026 年 12 月 28 日在第 40 届混沌通信大会（40C3）上宣讲了这项工作。本条目借该演讲之机收录，距报告发布约八个月。</p>\n<p>第一个行为体（STA1）混用 3G SS7 与 4G Diameter 查询。2024 年 11 月 25 日，它针对一家中东运营商的某用户（运营商称其为“VVIP”），在约四小时内轮换使用了九个国家的十一个运营商身份。第二个行为体（STA2）把信令查询与一条发给 SIM 卡的二进制短信结合起来，作者将其与 ENEA 于 2019 年披露的 SIMjacker 行动相关联。作者在历史防火墙数据中统计到，该集群自 2022 年 10 月以来发起了超过 15,700 次定位尝试，并称其标识与特征同 Fink Telecom Services 的相吻合，同时指出不能排除伪造的可能。</p>\n<p>作者声明并未把这些攻击直接归因于某个政府或组织；攻击流量中出现某运营商地址，也不必然表示该运营商参与其中，因为接入权可能是租用的或被伪造的。报告点名 019Mobile（以色列）、Airtel Jersey（Sure）和 Tango Networks UK 反复作为入口或中转网络出现。据该演讲介绍，019Mobile 否认这些标识属于其网络并发来律师函；Airtel Jersey 称其确实出租信令服务，但合作的第三方并非以定位跟踪著称，并表示将调查；Tango Networks 称受合同限制无法评论具体活动，将与相关伙伴复核研究结果。Lange 在演讲问答中表示，分析依据的是被拦截消息的防火墙日志，因此无法说明有多少次尝试得逞。</p>\n<h3>技术要点</h3>\n<ul><li>SS7 没有来源认证、完整性校验和加密；Diameter 支持 TLS/IPsec 和运营商间认证，但报告称运营商大多没有落实这些防护。</li><li>支持联合附着（combined attach）的运营商会让漫游终端同时注册到 3G 和 4G，使同时拥有两类接入的行为体可以在 SS7 与 Diameter 之间切换。</li><li>作者用于归并活动的特征包括近乎连续的 SS7 事务 ID、不合标准的 Diameter Session-ID 格式，以及跨网络完全相同的命令参数。</li><li>路由核查把攻击流量中实际出现的中转提供商与各运营商在 GSMA IR.21 漫游文件中登记的提供商对比，发现多处不一致。</li><li>作者呼吁落实认证、可强制执行的互联管控、商业网络接入透明度和监管问责。</li></ul>\n<h3>意义与新意</h3>\n<p>作者称该报告首次把实时的 SS7 与 Diameter 攻击遥测对应到跨协议移动监视所用的运营商标识和互联路由上。它分析的是实际观测到的流量，与本库中协议层面的 Diameter 研究（2026-10-20_arxiv-lens-llm-diameter-field-exploitability-s6a-cx）互为补充。</p>",
+      "images": [
+        {
+          "url": "https://citizenlab.ca/wp-content/uploads/2026/04/BC-Figure-3.jpg",
+          "caption_en": "Signalling network paths used in the STA1 campaign",
+          "caption_zh": "STA1 行动所用的信令网络路径"
+        },
+        {
+          "url": "https://citizenlab.ca/wp-content/uploads/2026/04/Fig-1-v2-1.png",
+          "caption_en": "Combined-attach surveillance exposure across 3G and 4G",
+          "caption_zh": "联合附着带来的 3G/4G 跨协议监视暴露面"
+        }
+      ],
+      "search_blob": "citizen lab traces two covert location-tracking campaigns across ss7, diameter and sim-targeted sms (presented at 40c3) 公民实验室追踪两起跨 ss7、diameter 与 sim 卡短信的隐蔽定位行动（已在 40c3 宣讲） ss7 diameter simjacker roaming ipx location-tracking security \"bad connection\" (citizen lab report no. 192, university of toronto, 23 april 2026), by gary miller and swantje lange, reports two telecom surveillance campaigns reconstructed from signalling firewall logs, packet captures and routing data, working with cellusys, telenor linx, roaming audit and p1 security. lange presented the work at the 40th chaos communication congress (40c3) on 28 december 2026. this entry enters the kb eight months after the report, on the occasion of that talk. 《bad connection》（多伦多大学公民实验室第 192 号报告，2026 年 4 月 23 日）由 gary miller 与 swantje lange 撰写，利用信令防火墙日志、抓包和路由数据，并与 cellusys、telenor linx、roaming audit、p1 security 合作，还原了两起电信监视行动。lange 于 2026 年 12 月 28 日在第 40 届混沌通信大会（40c3）上宣讲了这项工作。本条目借该演讲之机收录，距报告发布约八个月。 industry-news cellular"
+    },
+    {
       "id": "2026-05-12_arxiv-wifi-fall-detection-physics-transformer",
       "date_found": "2026-05-12",
       "technology": "wifi",
@@ -81722,6 +82458,45 @@ window.KB_DATA = {
       "search_blob": "rohde & schwarz cmp180 validates qualcomm wi-fi 8 platforms: 5x5 mimo, finer mcs adaptation and distributed-tone rus tested on pre-standard silicon 罗德与施瓦茨 cmp180 完成高通 wi-fi 8 平台验证：在预标准芯片上测试 5x5 mimo、更细粒度 mcs 自适应与分布式音调 ru 802.11bn test-equipment 5x5-mimo dru products rohde & schwarz announced (5 march 2026) that qualcomm completed validation and performance testing of its wi-fi 8 (802.11bn) networking platforms using the r&s cmp180 radio communication tester. three pre-standard uhr capabilities were exercised on real silicon across 2.4, 5, and 6 ghz: 5x5 mimo operation (the fifth spatial stream aimed at raising per-link throughput headroom), finer-grained modulation-and-coding-scheme steps that let rate adaptation track real-time radio conditions more closely, and distributed-tone resource units (dru) that spread a client's uplink energy across the channel to extract more transmit power under psd-constrained regulatory regimes. 罗德与施瓦茨于 2026 年 3 月 5 日宣布，高通已使用 r&s cmp180 无线通信综测仪完成其 wi-fi 8（802.11bn）网络平台的验证与性能测试。三项预标准 uhr 能力在真实芯片上跨 2.4、5、6 ghz 三频段得到验证：5x5 mimo（第五条空间流，用于提升单链路吞吐上限）、更细粒度的 mcs 档位（使速率自适应更贴近实时无线信道状态），以及分布式音调资源单元（dru，将客户端上行能量分散到整个信道，在受 psd 限制的监管制度下获得更高发射功率）。 industry-news wifi"
     },
     {
+      "id": "2026-12-30_arxiv-automated-testbed-uwb-localization-ros2",
+      "date_found": "2026-12-30",
+      "technology": "uwb",
+      "date_published": "2026-03-04",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Automated Testbed for Repeatable Evaluation of Ultra-Wideband Localization Performance",
+      "title_zh": "用于可重复评估超宽带定位性能的自动化测试床",
+      "url": "https://arxiv.org/abs/2603.03918",
+      "topics": [
+        "UWB",
+        "UWB-ranging",
+        "testbed",
+        "localization",
+        "DS-TWR"
+      ],
+      "topic_primary": "uwb-ranging",
+      "topics_secondary": [],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_arxiv-automated-testbed-uwb-localization-ros2.md",
+      "summary_short_en": "Researchers from Silicon Austria Labs, Johannes Kepler University Linz and Infineon Technologies Austria (Alexander Kemptner, Julian Karoliny, Hannah Brunner and co-authors) describe an automated testbed for UWB experiments. The arXiv version was submitted on 4 March 2026 and is marked as accepted at IEEE WFCS 2026.",
+      "summary_short_zh": "来自 Silicon Austria Labs、林茨大学（JKU）与英飞凌奥地利公司的研究者（Alexander Kemptner、Julian Karoliny、Hannah Brunner 等）介绍了一套 UWB 实验自动化测试床。arXiv 版本提交于 2026 年 3 月 4 日，标注已被 IEEE WFCS 2026 录用。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Researchers from Silicon Austria Labs, Johannes Kepler University Linz and Infineon Technologies Austria (Alexander Kemptner, Julian Karoliny, Hannah Brunner and co-authors) describe an automated testbed for UWB experiments. The arXiv version was submitted on 4 March 2026 and is marked as accepted at IEEE WFCS 2026.</p>\n<p>The testbed is built on Robot Operating System 2 (ROS2) with a star topology around a central node. Each device under test is paired with a single-board computer that powers, resets and flashes it and collects its logs, over Wi-Fi or Ethernet so that management does not interfere with UWB. An optical reference system gives ground truth, an autonomous guided vehicle (AGV) positions devices, hosts are synchronized with NTP, and users script experiments through a REST API or a Python interface.</p>\n<p>The authors report a positioning repeatability of 4.8 mm RMSE and an orientation repeatability of 0.493°. In an example campaign with four ceiling anchors and one tag on the AGV, using double-sided two-way ranging (DS-TWR) on channel 9, the localization RMSE across all grids was 14.56 cm.</p>\n<h3>Key technical points</h3>\n<ul><li>Hardware in the reported setup: Raspberry Pi 5 management hosts, PSOC6 CYBLE-416045 boards with Quorvo DWM3000EVB UWB modules, twelve OptiTrack Primex 22 cameras (±0.15 mm accuracy) and a Husarion ROSbot XL; software is containerized with Docker.</li><li>Remote functions per device: USB power switching, serial logging, reset, flash erase and full or address-specific firmware writing.</li><li>AGV repeatability over 100 alternating moves: 4.8 mm RMSE and about 9.32 mm CEP95 for position, about 0.493° RMSE for orientation.</li><li>NTP synchronization across nodes: over 5 GHz 802.11ac, 95% of deviations are within 1.6 ms (RMSE about 0.81 ms); over Ethernet, within 0.67 ms (RMSE 0.36 ms).</li><li>Example campaign: five 5×5 grids with 0.25 m spacing in a 6 m × 6 m area, 100 DS-TWR exchanges with each of 4 anchors per point, Levenberg-Marquardt position solving; average CEP95 radius 5.09 cm and mean offset between true position and median estimate 9.39 cm.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The authors argue that existing literature gives only limited descriptions of fully integrated UWB testbeds, and publish the architecture and component choices so others can rebuild it. Re-running a measurement script lets different firmware versions or UWB chips be compared under the same positions. The paper's measurements use one chip module and a simple localization campaign; it does not compare chips or algorithms.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>来自 Silicon Austria Labs、林茨大学（JKU）与英飞凌奥地利公司的研究者（Alexander Kemptner、Julian Karoliny、Hannah Brunner 等）介绍了一套 UWB 实验自动化测试床。arXiv 版本提交于 2026 年 3 月 4 日，标注已被 IEEE WFCS 2026 录用。</p>\n<p>测试床基于机器人操作系统 2（ROS2）构建，采用以中心节点为核心的星型拓扑。每个被测设备配一台单板计算机，负责供电、复位、烧录固件并采集日志；管理链路走 Wi-Fi 或以太网，因而不干扰 UWB。光学参考系统提供真值，自动导引车（AGV）负责摆放设备，各主机用 NTP 同步，用户通过 REST API 或 Python 接口编写实验脚本。</p>\n<p>作者报告定位重复性的均方根误差为 4.8 mm，朝向重复性为 0.493°。在示例测量中（天花板上四个锚节点，AGV 上一个标签，信道 9，采用双边双向测距 DS-TWR），所有网格的定位均方根误差为 14.56 cm。</p>\n<h3>技术要点</h3>\n<ul><li>文中配置的硬件：Raspberry Pi 5 管理主机、搭载 Quorvo DWM3000EVB UWB 模块的 PSOC6 CYBLE-416045 开发板、十二台 OptiTrack Primex 22 相机（精度 ±0.15 mm）和一台 Husarion ROSbot XL；软件用 Docker 容器化。</li><li>每个设备的远程功能：USB 供电开关、串口日志、复位、Flash 擦除，以及整片或指定地址的固件写入。</li><li>100 次交替移动下的 AGV 重复性：位置均方根误差 4.8 mm、CEP95 约 9.32 mm，朝向均方根误差约 0.493°。</li><li>节点间 NTP 同步：经 5 GHz 802.11ac 时 95% 的偏差在 1.6 ms 以内（均方根约 0.81 ms）；经以太网时在 0.67 ms 以内（均方根 0.36 ms）。</li><li>示例测量：6 m × 6 m 区域内五个间距 0.25 m 的 5×5 网格，每点与 4 个锚节点各做 100 次 DS-TWR，用 Levenberg-Marquardt 解算位置；CEP95 半径平均 5.09 cm，真实位置与估计中位点的平均偏移 9.39 cm。</li></ul>\n<h3>意义与新意</h3>\n<p>作者认为现有文献对全集成 UWB 测试床的描述有限，因此公开架构与组件选型，便于他人复现。重新运行测量脚本即可在相同位置上比较不同固件版本或 UWB 芯片。论文的测量只用了一种芯片模块和一次简单的定位测量，并未对芯片或算法做比较。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2603.03918v1/figures/testbed_overview_v3.png",
+          "caption_en": "Testbed architecture overview",
+          "caption_zh": "测试床总体架构"
+        },
+        {
+          "url": "https://arxiv.org/html/2603.03918v1/figures/detailedblockdiagram_v31.png",
+          "caption_en": "Information and command flow between central node and UWB node",
+          "caption_zh": "中心节点与 UWB 节点间的信息与指令流"
+        }
+      ],
+      "search_blob": "automated testbed for repeatable evaluation of ultra-wideband localization performance 用于可重复评估超宽带定位性能的自动化测试床 uwb uwb-ranging testbed localization ds-twr researchers from silicon austria labs, johannes kepler university linz and infineon technologies austria (alexander kemptner, julian karoliny, hannah brunner and co-authors) describe an automated testbed for uwb experiments. the arxiv version was submitted on 4 march 2026 and is marked as accepted at ieee wfcs 2026. 来自 silicon austria labs、林茨大学（jku）与英飞凌奥地利公司的研究者（alexander kemptner、julian karoliny、hannah brunner 等）介绍了一套 uwb 实验自动化测试床。arxiv 版本提交于 2026 年 3 月 4 日，标注已被 ieee wfcs 2026 录用。 academic-paper uwb"
+    },
+    {
       "id": "2026-05-30_arxiv-native-isac-oran-6g",
       "date_found": "2026-05-30",
       "technology": "cellular",
@@ -82893,6 +83668,43 @@ window.KB_DATA = {
       "search_blob": "cisco cto: 2026 is wi-fi 7's breakout year — three reasons for the inflection cisco cto 视角：2026 年是 wi-fi 7 的爆发之年 —— 三大转折原因 802.11be mlo ofdma products in a 22-jan-2026 rcr wireless interview, cisco cto for wireless matt macpherson lays out a three-part thesis for why 2026 — not 2024 or 2025 — is the year wi-fi 7 enterprise adoption inflects. the argument is interesting because it comes from a vendor with first-hand inventory and refresh-cycle data, and because it ties the standards (mlo, enhanced ofdma, r-twt) to concrete deployment economics rather than the headline 4k-qam throughput number that has dominated marketing. 在 2026 年 1 月 22 日 rcr wireless 的访谈中，cisco 无线 cto matt macpherson 给出了一个三段论：为何 2026 年——而非 2024 或 2025——是 wi-fi 7 企业级渗透的转折之年。该论点之所以值得跟踪，是因为它来自一家拥有一手库存与刷新周期数据的供应商，并且把标准本身（mlo、增强 ofdma、r-twt）与实际部署经济学绑定在一起，而非营销层面常见的 4k-qam 吞吐数字。 industry-news wifi"
     },
     {
+      "id": "2026-12-30_blue-origin-terawave-5408-satellite-constellation",
+      "date_found": "2026-12-30",
+      "technology": "satellite",
+      "date_published": "2026-01-21",
+      "type": "satellite-news",
+      "category": "industry",
+      "title_en": "Blue Origin's TeraWave: a planned 5,408-satellite LEO and MEO network for enterprise, data centre and government customers",
+      "title_zh": "Blue Origin 的 TeraWave：面向企业、数据中心与政府客户、计划由 5408 颗卫星组成的低轨与中轨网络",
+      "url": "https://techcrunch.com/2026/01/21/blue-origins-satellite-internet-network-terawave-will-move-data-at-6tbps/",
+      "topics": [
+        "TeraWave",
+        "LEO",
+        "MEO",
+        "optical-ISL",
+        "Q/V-band",
+        "Ka-band"
+      ],
+      "topic_primary": "leo-constellations",
+      "topics_secondary": [
+        "ngso-regulation"
+      ],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_blue-origin-terawave-5408-satellite-constellation.md",
+      "summary_short_en": "Blue Origin announced the TeraWave satellite network on 21 January 2026, aimed at enterprise, data centre and government customers and offering data speeds of up to 6 Tbps. This entry is a backfill: the knowledge base had no entry on the constellation, and SatNews published a recap on 29 December 2026 that adds the later regulatory steps.",
+      "summary_short_zh": "Blue Origin 于 2026 年 1 月 21 日宣布 TeraWave 卫星网络，面向企业、数据中心与政府客户，数据速率最高 6 Tbps。本条目为补录：知识库此前没有关于该星座的条目，SatNews 于 2026 年 12 月 29 日发表回顾文章，补充了后续监管进展。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Blue Origin announced the TeraWave satellite network on 21 January 2026, aimed at enterprise, data centre and government customers and offering data speeds of up to 6 Tbps. This entry is a backfill: the knowledge base had no entry on the constellation, and SatNews published a recap on 29 December 2026 that adds the later regulatory steps.</p>\n<p>The constellation is planned as 5,408 optically interconnected satellites: 5,280 in low Earth orbit and 128 in medium Earth orbit. The LEO satellites use RF links with a maximum of 144 Gbps, while the MEO satellites use optical links that reach up to 6 Tbps. The company plans to deploy the first satellites in late 2027.</p>\n<p>According to the SatNews recap, the LEO tier operates between 520 and 540 km using Q/V-band links, the MEO tier occupies five altitude shells from 8,000 to 24,200 km, and the service targets roughly 100,000 high-capacity fixed sites with symmetrical upload and download speeds. SatNews also reports that a September amendment to the January FCC filing sought additional Ka-band spectrum (17.3-20.2 GHz space-to-Earth and 27.5-30.0 GHz Earth-to-space), which the FCC accepted for filing on 9 October 2026.</p>\n<h3>Key technical points</h3>\n<ul><li>5,280 LEO plus 128 MEO satellites, 5,408 in total.</li><li>Up to 144 Gbps over RF links from LEO; up to 6 Tbps over optical links from MEO.</li><li>SatNews: LEO at 520-540 km in Q/V band; MEO in five shells between 8,000 and 24,200 km.</li><li>Customers are enterprise, data centre and government users; SatNews describes a fixed-site backbone, not a residential broadband service.</li><li>First deployment planned for late 2027 (SatNews: Q4 2027, on New Glenn).</li><li>SatNews: Ka-band amendment of September 2026 accepted for filing on 9 October 2026; acceptance for filing is not a grant.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>SatNews contrasts TeraWave with consumer-focused LEO networks: it targets high-capacity fixed sites, served by a combined LEO and MEO network with optical interconnection. TechCrunch notes that it is distinct from Amazon Leo, the consumer-oriented network of Jeff Bezos' other company.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Blue Origin 于 2026 年 1 月 21 日宣布 TeraWave 卫星网络，面向企业、数据中心与政府客户，数据速率最高 6 Tbps。本条目为补录：知识库此前没有关于该星座的条目，SatNews 于 2026 年 12 月 29 日发表回顾文章，补充了后续监管进展。</p>\n<p>星座计划由 5408 颗经光链路互联的卫星组成：低轨 5280 颗，中轨 128 颗。低轨卫星使用射频链路，最高 144 Gbps；中轨卫星使用光链路，最高可达 6 Tbps。公司计划于 2027 年末部署首批卫星。</p>\n<p>据 SatNews 回顾文章，低轨层位于 520 至 540 公里并使用 Q/V 频段链路，中轨层分布在 8000 至 24200 公里的五个高度壳层，服务目标是约 10 万个上下行对称的大容量固定站点。SatNews 还报道，9 月对 1 月 FCC 申请所做的修订申请增加 Ka 频段频谱（空对地 17.3-20.2 GHz，地对空 27.5-30.0 GHz），FCC 已于 2026 年 10 月 9 日受理。</p>\n<h3>技术要点</h3>\n<ul><li>低轨 5280 颗加中轨 128 颗，共 5408 颗卫星。</li><li>低轨射频链路最高 144 Gbps；中轨光链路最高 6 Tbps。</li><li>SatNews：低轨位于 520-540 公里、使用 Q/V 频段；中轨为 8000 至 24200 公里之间的五个壳层。</li><li>客户为企业、数据中心与政府用户；SatNews 称其为固定站点骨干网络，而非家庭宽带服务。</li><li>首次部署计划在 2027 年末（SatNews：2027 年第四季度，使用 New Glenn 火箭）。</li><li>SatNews：2026 年 9 月的 Ka 频段修订申请于 2026 年 10 月 9 日被受理；受理不等于批准。</li></ul>\n<h3>意义与新意</h3>\n<p>SatNews 将 TeraWave 与面向消费者的低轨网络相对照：它以低轨与中轨结合、光链路互联的网络服务大容量固定站点。TechCrunch 指出，它与 Jeff Bezos 旗下另一家公司面向消费者的 Amazon Leo 是两个不同的网络。</p>",
+      "images": [
+        {
+          "url": "https://satnews.com/wp-content/uploads/2026/12/BlueOrigin_TeraWave.png",
+          "caption_en": "TeraWave constellation graphic published with the SatNews recap",
+          "caption_zh": "SatNews 回顾文章配发的 TeraWave 星座图"
+        }
+      ],
+      "search_blob": "blue origin's terawave: a planned 5,408-satellite leo and meo network for enterprise, data centre and government customers blue origin 的 terawave：面向企业、数据中心与政府客户、计划由 5408 颗卫星组成的低轨与中轨网络 terawave leo meo optical-isl q/v-band ka-band blue origin announced the terawave satellite network on 21 january 2026, aimed at enterprise, data centre and government customers and offering data speeds of up to 6 tbps. this entry is a backfill: the knowledge base had no entry on the constellation, and satnews published a recap on 29 december 2026 that adds the later regulatory steps. blue origin 于 2026 年 1 月 21 日宣布 terawave 卫星网络，面向企业、数据中心与政府客户，数据速率最高 6 tbps。本条目为补录：知识库此前没有关于该星座的条目，satnews 于 2026 年 12 月 29 日发表回顾文章，补充了后续监管进展。 satellite-news satellite"
+    },
+    {
       "id": "2026-08-31_chuangyao-ethercat-nearlink-humanoid-robot-comms",
       "date_found": "2026-08-31",
       "technology": "nearlink",
@@ -83323,6 +84135,46 @@ window.KB_DATA = {
         }
       ],
       "search_blob": "mediatek filogic 8000 family announced at ces 2026 — first wi-fi 8 platform shipping later in 2026 联发科 filogic 8000 系列在 ces 2026 亮相 —— 首款 wi-fi 8 平台将于 2026 年下半年量产 802.11bn products mediatek used ces 2026 (january 2026) to debut the filogic 8000 chipset family, its wi-fi 8 / 802.11bn product line. the announcement was timeline-only; deep technical specs and per-sku performance claims were not detailed. mediatek positions the family as \"later this year\" availability — implying second-half 2026 shipping. 联发科在 2026 年 1 月的 ces 2026 上发布了 filogic 8000 芯片系列，这是其面向 wi-fi 8 / 802.11bn 的产品线。本次发布只透露了时间表，并未公开具体技术规格和单 sku 性能数据。联发科将上市时间定为\"本年度晚些时候\"，暗示量产将落在 2026 下半年。 product wifi"
+    },
+    {
+      "id": "2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls",
+      "date_found": "2026-12-30",
+      "technology": "uwb",
+      "date_published": "2026-01-06",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Eco-WakeLoc: An Energy-Neutral and Cooperative UWB Real-Time Locating System",
+      "title_zh": "Eco-WakeLoc：能量中性的协作式 UWB 实时定位系统",
+      "url": "https://arxiv.org/abs/2601.03171",
+      "topics": [
+        "UWB",
+        "UWB-ranging",
+        "RTLS",
+        "wake-up-radio",
+        "TDoA",
+        "energy-harvesting"
+      ],
+      "topic_primary": "uwb-ranging",
+      "topics_secondary": [],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls.md",
+      "summary_short_en": "Silvano Cortesi, Lukas Schulthess, Davide Plozza, Christian Vogt and Michele Magno (ETH Zurich) present a UWB real-time locating system whose anchors and tags stay asleep until a wake-up radio calls them, and which runs on indoor solar harvesting. The arXiv version was submitted on 6 January 2026; the paper is marked as accepted by the IEEE Sensors Journal.",
+      "summary_short_zh": "Silvano Cortesi、Lukas Schulthess、Davide Plozza、Christian Vogt 与 Michele Magno（苏黎世联邦理工学院）提出一套 UWB 实时定位系统：锚节点与标签平时休眠，由唤醒无线电唤起，并依靠室内太阳能采集供电。arXiv 版本提交于 2026 年 1 月 6 日；论文标注已被 IEEE Sensors Journal 录用。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Silvano Cortesi, Lukas Schulthess, Davide Plozza, Christian Vogt and Michele Magno (ETH Zurich) present a UWB real-time locating system whose anchors and tags stay asleep until a wake-up radio calls them, and which runs on indoor solar harvesting. The arXiv version was submitted on 6 January 2026; the paper is marked as accepted by the IEEE Sensors Journal.</p>\n<p>The node combines a Qorvo DWM3000 UWB module with an 868 MHz wake-up radio module (WAKEMOD), a low-power microcontroller, a solar cell and a 35 mAh battery. An active tag wakes nearby anchors, ranges with them and computes its own position; passive tags reuse the same messages to localize by time difference of arrival (TDoA). An additive-increase/multiplicative-decrease (AIMD) scheduler adapts each tag's localization rate to the energy it harvests.</p>\n<p>In a controlled 8.6 m × 7.6 m room with five anchors, the authors report average 3D errors of 21.89 cm for active tags (Levenberg-Marquardt trilateration) and 25.70 cm for passive tags (cooperative TDoA). One localization costs 3.22 mJ for an active tag, 951 µJ for a passive tag and 353 µJ for an anchor. On a quadruped robot with nine anchors, active-tag average accuracy is 43 cm with outliers excluded. In one-year simulations starting from empty batteries, tags average up to 2031 localizations per day (AIMD, 100-tag deployment) and keep over 7% battery charge.</p>\n<h3>Key technical points</h3>\n<ul><li>Protocol (based on the authors' earlier WAKELOC): wake-up call, poll, staggered anchor responses with carrier-frequency-offset-corrected single-sided two-way ranging (N+1 messages for N anchors), then a final broadcast of the active tag's position, which passive tags need for TDoA.</li><li>Node deep-sleep power with the wake-up radio listening is 7.84 µW; a localization takes 84.52 ms for an active tag and 34.18 ms for a passive tag.</li><li>Microcontroller cost: the Levenberg-Marquardt multilateration solver averages 1.86 ms against 14.98 ms for the optimal (Larsson) solver, whose mean error is 21.68 cm against 21.89 cm.</li><li>Passive TDoA using the active tag's ground-truth position averaged 33.05 cm, versus 25.66-25.70 cm when using the active tag's estimated position.</li><li>On the robot, passive-tag median error with outliers excluded is 0.43-0.46 m, but the averages are several metres; the authors attribute this to the active tag's less accurate positions and non-line-of-sight conditions.</li><li>Simulation: 89 anchors over 6382 m² with 5, 20 or 100 tags. AIMD averages 634, 1173 and 2031 localizations per tag per day; a constant-rate scheme stays at 180 with 100 tags.</li><li>Under the lowest-light harvesting profile (3.59 µW average), all tags and anchors discharged completely early in the year.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The paper joins wake-up radio signalling, passive-tag reuse of ranging messages and energy-aware scheduling in one hardware design with measured energy figures, so that anchors need no wired power. The long-term energy-neutrality result comes from simulation driven by measured power figures and indoor light data, and depends on the lighting: the darkest profile could not sustain even sleep and battery self-discharge.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Silvano Cortesi、Lukas Schulthess、Davide Plozza、Christian Vogt 与 Michele Magno（苏黎世联邦理工学院）提出一套 UWB 实时定位系统：锚节点与标签平时休眠，由唤醒无线电唤起，并依靠室内太阳能采集供电。arXiv 版本提交于 2026 年 1 月 6 日；论文标注已被 IEEE Sensors Journal 录用。</p>\n<p>节点由 Qorvo DWM3000 UWB 模块、868 MHz 唤醒无线电模块（WAKEMOD）、低功耗微控制器、太阳能电池和 35 mAh 电池组成。主动标签唤醒附近锚节点、与之测距并自行解算位置；被动标签复用同一组消息，用到达时间差（TDoA）定位。一个加性增、乘性减（AIMD）调度器按采集到的能量调整每个标签的定位频率。</p>\n<p>在布设五个锚节点的 8.6 m × 7.6 m 受控房间中，作者报告主动标签（Levenberg-Marquardt 三边定位）平均三维误差 21.89 cm，被动标签（协作 TDoA）为 25.70 cm。单次定位能耗：主动标签 3.22 mJ，被动标签 951 µJ，锚节点 353 µJ。在九个锚节点、四足机器人搭载的实地测试中，剔除离群值后主动标签平均精度 43 cm。在电池从零电量起步的一年期仿真中，标签每天平均定位次数最高达 2031 次（AIMD，100 标签部署），并保有超过 7% 的电量。</p>\n<h3>技术要点</h3>\n<ul><li>协议（基于作者此前的 WAKELOC）：唤醒呼叫、Poll、各锚节点错时应答，采用载波频偏校正的单边双向测距（N 个锚节点共 N+1 条消息），最后广播主动标签的位置，供被动标签做 TDoA。</li><li>节点在唤醒无线电监听状态下的深度睡眠功耗为 7.84 µW；一次定位耗时主动标签 84.52 ms、被动标签 34.18 ms。</li><li>微控制器开销：Levenberg-Marquardt 多边定位求解平均 1.86 ms，最优（Larsson）求解器为 14.98 ms；两者平均误差分别为 21.89 cm 与 21.68 cm。</li><li>被动 TDoA 使用主动标签的真值位置时平均误差 33.05 cm，使用主动标签的估计位置时为 25.66-25.70 cm。</li><li>机器人实测中，剔除离群值后被动标签的中位误差为 0.43-0.46 m，但平均误差达数米；作者归因于主动标签位置不够准确以及非视距条件。</li><li>仿真：6382 m² 内 89 个锚节点，5、20 或 100 个标签。AIMD 下每标签每天平均定位 634、1173、2031 次；固定速率方案在 100 标签时为 180 次。</li><li>在最弱光照采集曲线下（平均 3.59 µW），所有标签和锚节点在年初不久即完全耗尽电量。</li></ul>\n<h3>意义与新意</h3>\n<p>该论文把唤醒无线电信令、被动标签复用测距消息和能量感知调度整合进一个硬件设计，并给出实测能耗，使锚节点无需有线供电。长期能量中性的结论来自以实测功耗和室内光照数据驱动的仿真，且取决于光照条件：最暗的采集曲线连睡眠功耗和电池自放电都无法维持。</p>",
+      "images": [
+        {
+          "url": "assets/2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls/hardware.png",
+          "caption_en": "Block diagram and photo of the sensor node",
+          "caption_zh": "传感节点框图与实物照片"
+        },
+        {
+          "url": "assets/2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls/protocol.png",
+          "caption_en": "Localization message exchange for active tag, anchors and passive tag",
+          "caption_zh": "主动标签、锚节点与被动标签的定位消息时序"
+        }
+      ],
+      "search_blob": "eco-wakeloc: an energy-neutral and cooperative uwb real-time locating system eco-wakeloc：能量中性的协作式 uwb 实时定位系统 uwb uwb-ranging rtls wake-up-radio tdoa energy-harvesting silvano cortesi, lukas schulthess, davide plozza, christian vogt and michele magno (eth zurich) present a uwb real-time locating system whose anchors and tags stay asleep until a wake-up radio calls them, and which runs on indoor solar harvesting. the arxiv version was submitted on 6 january 2026; the paper is marked as accepted by the ieee sensors journal. silvano cortesi、lukas schulthess、davide plozza、christian vogt 与 michele magno（苏黎世联邦理工学院）提出一套 uwb 实时定位系统：锚节点与标签平时休眠，由唤醒无线电唤起，并依靠室内太阳能采集供电。arxiv 版本提交于 2026 年 1 月 6 日；论文标注已被 ieee sensors journal 录用。 academic-paper uwb"
     },
     {
       "id": "2026-08-27_etri-ai-ran-neural-receiver-6g",

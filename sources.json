@@ -156,7 +156,7 @@
       "topics_hint": [
         "security-privacy"
       ],
-      "notes": "Added 2026-12-15 (user-approved 11a). Origin: the SAEnguine mt_wifi report (subjective.work, 2026-12-12) reached the KB only via a low-engagement HN thread; no named source covers researcher blogs or vendor driver advisories. Scope per Step 4a: vendor driver / firmware security reports are in scope. Summarise at claim level, attribute every claim to its author, state verification status, and never reproduce exploit steps or PoC detail. Cross-check against vendor PSIRT pages where possible. 2026-12-21 (user-approved 11b): query widened to CVE / advisory wording and hostapd / wpa_supplicant; the old wording returned only the already-covered mt_wifi report twice. Re-assess after 5 runs. 2026-12-22 (user-approved): vendor PSIRT / security-advisory pages (e.g. vigi.com / TP-Link advisories, which surfaced CVE-2026-79062 via web search) count as primary sources for this bin; when a search hit lands on one, read the advisory itself (affected models, fixed firmware versions, CVE id) and cross-check the CVE record. Promote to a named source if a second PSIRT hit arrives within 30 days. 2026-12-24 (user-approved): also query the NVD keyword API each time this source is due: GET https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=<term>&pubStartDate=<ISO>&pubEndDate=<ISO> for the terms hostapd and wpa_supplicant, window = the days since last_checked (NVD caps a window at 120 days), ~6 s between calls without an API key. Group records published on the same dates by the same assigner into one entry, and read each record (and the assigner advisory it links) before writing. Also read the oss-security list for the same window (https://www.openwall.com/lists/oss-security/YYYY/MM/DD/, one page per day) for Wi-Fi driver / hostapd / wpa_supplicant threads. Origin: web search did not surface the eight hostapd CVE records of 14 and 21 December as a batch; NVD did, and the mt_wifi re-test details were only on oss-security.",
+      "notes": "Added 2026-12-15 (user-approved 11a). Origin: the SAEnguine mt_wifi report (subjective.work, 2026-12-12) reached the KB only via a low-engagement HN thread; no named source covers researcher blogs or vendor driver advisories. Scope per Step 4a: vendor driver / firmware security reports are in scope. Summarise at claim level, attribute every claim to its author, state verification status, and never reproduce exploit steps or PoC detail. Cross-check against vendor PSIRT pages where possible. 2026-12-21 (user-approved 11b): query widened to CVE / advisory wording and hostapd / wpa_supplicant; the old wording returned only the already-covered mt_wifi report twice. Re-assess after 5 runs. 2026-12-22 (user-approved): vendor PSIRT / security-advisory pages (e.g. vigi.com / TP-Link advisories, which surfaced CVE-2026-79062 via web search) count as primary sources for this bin; when a search hit lands on one, read the advisory itself (affected models, fixed firmware versions, CVE id) and cross-check the CVE record. Promote to a named source if a second PSIRT hit arrives within 30 days. 2026-12-24 (user-approved): also query the NVD keyword API each time this source is due: GET https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=<term>&pubStartDate=<ISO>&pubEndDate=<ISO> for the terms hostapd, wpa_supplicant and WLAN (WLAN added 2026-12-29 (user-approved): chipset-driver records such as the MediaTek and Qualcomm WLAN CVEs use that word and neither daemon name; filter its results by title, it also matches unrelated products), window = the days since last_checked (NVD caps a window at 120 days), ~6 s between calls without an API key. Group records published on the same dates by the same assigner into one entry, and read each record (and the assigner advisory it links) before writing. Also read the oss-security list for the same window (https://www.openwall.com/lists/oss-security/YYYY/MM/DD/, one page per day) for Wi-Fi driver / hostapd / wpa_supplicant threads. Origin: web search did not surface the eight hostapd CVE records of 14 and 21 December as a batch; NVD did, and the mt_wifi re-test details were only on oss-security.",
       "technology": "wifi"
     },
     {
@@ -500,6 +500,18 @@
         "spectrum-policy"
       ],
       "notes": "Added 2026-08-03 (user-approved 11a). QUARTERLY cadence, not daily: run on the first meta-run of each quarter (Jan/Apr/Jul/Oct) and additionally after any multi-day run gap. Origin: the FCC Covered-List foreign-router ban (order 2026-03-23, DOC-420034A1) went uncaptured for 4 months and only surfaced 2026-08-03 because a general news sweep re-ranked a March editorial — policy shocks must be captured deliberately, not by editorial re-surfacing luck. Sweep shape: one query per regulator (FCC covered list / equipment authorization; Ofcom statement Wi-Fi spectrum; ECC/CEPT decision RLAN 6 GHz), dedupe by event (order number / docket ID), ingest misses as dated backfills with rationale. Zero yield on most quarters is EXPECTED and is not a failure — do not bump consecutive_failures on off-quarter runs.",
+      "technology": "wifi"
+    },
+    {
+      "id": "chipset-security-bulletins",
+      "name": "Chipset vendor monthly product security bulletins (MediaTek, Qualcomm)",
+      "url": "https://www.mediatek.com/product-security-bulletin/{Month}-{year}",
+      "kind": "html",
+      "category": "industry",
+      "topics_hint": [
+        "security-privacy"
+      ],
+      "notes": "Added 2026-12-29 (user-approved). Origin: the MediaTek December 2026 bulletin (WLAN driver and firmware CVEs) was found 22 days late through a general search; no named source read the chipset vendors' own monthly bulletins. Both vendors publish in the first days of each month: check once after the 5th, and re-check a week later if the month's page is not up yet. MediaTek: plain curl with a browser User-Agent on www.mediatek.com (verified 200 on 2026-12-29; corp.mediatek.com redirects), month capitalised as in December-2026. Qualcomm: the docs.qualcomm.com page is a JavaScript shell to curl (about 3 kB for any path), so read it with the Playwright venv (channel msedge) or fall back to the query_hint search plus the NVD records. Write only the WLAN / Wi-Fi rows; modem and Bluetooth rows are leads for the cellular and Bluetooth scouts, listed in the report. One entry per bulletin, not per CVE. Summarise at claim level from the bulletin's own table (CVE id, severity, affected chipsets, patch status) and never add exploit detail. Standardization scope rule of Step 4a applies.",
       "technology": "wifi"
     },
     {
@@ -1120,18 +1132,16 @@
       "technology": "bluetooth"
     },
     {
-      "id": "arxiv-api-uwb",
-      "name": "arxiv API — UWB papers",
-      "url": "https://export.arxiv.org/api/query?search_query=all:ultra-wideband+OR+all:802.15.4z+OR+all:FiRa&sortBy=submittedDate&sortOrder=descending&max_results=10",
-      "kind": "html",
-      "category": "academia",
+      "id": "nvd-bluetooth",
+      "name": "NVD CVE API — Bluetooth keyword sweep",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=bluetooth&pubStartDate={ISO}&pubEndDate={ISO}",
+      "kind": "direct-api",
+      "category": "industry",
       "topics_hint": [
-        "uwb-ranging",
-        "uwb-radar",
-        "uwb-security"
+        "bt-security"
       ],
-      "notes": "Arxiv API XML. Primary academic source for UWB when WebSearch unavailable.",
-      "technology": "uwb"
+      "notes": "Added 2026-12-29 (user-approved). Origin: three Zephyr host-stack advisories of 2026-12-28 were found only because the agent ran an ad-hoc NVD keyword query; no listed source covers CVE records. Plain GET, no key (verified 200 on 2026-12-29); window = the days since last_checked (NVD caps a window at 120 days); about 6 s between calls without an API key. Terms: bluetooth, then BlueZ and Zephyr only if the first is thin. Read each record and the assigner advisory it links (GitHub advisories via gh api) before writing. Group records published on the same date by the same assigner into one entry. Short records with no advisory behind them go to overflow, not to an entry. Summarise at claim level and never reproduce exploit steps. A window with no stack or controller record is a quiet day, not a failure.",
+      "technology": "bluetooth"
     },
     {
       "id": "uwb-state-of-market-weekly",
@@ -1458,6 +1468,32 @@
         "nearlink-sle"
       ],
       "notes": "Added 2026-12-22 (user-approved). Huawei publishes device-matrix lists (phones, tablets, routers, watches, peripherals) of which models support which NearLink features, and IT之家 reports each update; the phone list (05-03) and the tablet list (07-05) were missing from the KB for months. Search in ZH and EN, follow to Huawei's own page where linked. Tables use multi-row headers: curl the raw HTML and read colspan/rowspan before copying per-column support marks, because WebFetch summaries mis-assign sub-columns. If two secondary write-ups disagree on the model list, use neither and go to the primary page.",
+      "technology": "nearlink"
+    },
+    {
+      "id": "comentropy-home",
+      "name": "通信熵 comentropy.org.cn — home page (reposts of alliance recaps)",
+      "url": "https://www.comentropy.org.cn/",
+      "kind": "html",
+      "category": "industry",
+      "topics_hint": [
+        "nearlink-sle",
+        "nearlink-slb"
+      ],
+      "notes": "Added 2026-12-29 (user-approved). Origin: the Dali embodied-agent conference recap (post 34808) appeared here and never reached the alliance site lists. Plain curl with a browser User-Agent (verified 200 on 2026-12-29). Read the home page list for 星闪 / SparkLink items newer than last_checked. Posts are reposts of alliance WeChat articles: attribute claims to the alliance or the speaker, and prefer the alliance page as url when one exists.",
+      "technology": "nearlink"
+    },
+    {
+      "id": "nearlink-news-tag-pages",
+      "name": "MyDrivers and IT之家 — 星闪 tag pages",
+      "url": "https://news.mydrivers.com/tag/xingshan.htm",
+      "kind": "html",
+      "category": "industry",
+      "topics_hint": [
+        "nearlink-sle",
+        "nearlink-slb"
+      ],
+      "notes": "Added 2026-12-29 (user-approved; proposed on 12-28 and again on 12-29). Origin: the MyDrivers tag page surfaced the 12-29 audio-chip item that the keyword searches missed. Plain curl with a browser User-Agent (both verified 200 on 2026-12-29; the IT之家 address redirects to its /tags/ form). Dated lists: read items newer than last_checked, then the article itself. These are secondary reports: go to the vendor or alliance page where one is linked, and when two write-ups disagree use neither. The weekly ithome-huawei-nearlink-adaptation-lists source keeps its own search.",
       "technology": "nearlink"
     },
     {
