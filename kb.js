@@ -149480,7 +149480,7 @@ window.KB_DATA = {
                 "value_text": "2 Mbps, 1 MB sent; packet delivery about 88% at the end",
                 "conditions_en": "450 nm LED modems in the Oslofjord by day, one on a ROV and one fixed; two short losses of alignment",
                 "conditions_zh": "奥斯陆峡湾日间试验，450 nm LED 调制解调器，一端在 ROV 上、一端固定；出现两次短暂失准",
-                "evidence": "testbed",
+                "evidence": "field",
                 "who": "PROTEUS (Saksvik and Hassani)",
                 "date": "2026-08-18",
                 "entry": "2026-12-30_uwa-proteus-optical-modem-framing-sea-trial",
@@ -149746,6 +149746,18 @@ window.KB_DATA = {
                 "records": [
                   {
                     "metric": "data_rate",
+                    "value": 2,
+                    "value_text": "2 Mbps, 1 MB sent; packet delivery about 88% at the end",
+                    "conditions_en": "450 nm LED modems in the Oslofjord by day, one on a ROV and one fixed; two short losses of alignment",
+                    "conditions_zh": "奥斯陆峡湾日间试验，450 nm LED 调制解调器，一端在 ROV 上、一端固定；出现两次短暂失准",
+                    "evidence": "field",
+                    "who": "PROTEUS (Saksvik and Hassani)",
+                    "date": "2026-08-18",
+                    "entry": "2026-12-30_uwa-proteus-optical-modem-framing-sea-trial",
+                    "url": "https://arxiv.org/abs/2612.15502"
+                  },
+                  {
+                    "metric": "data_rate",
                     "value": 125,
                     "value_text": "125 Mbps over 30 m; 97.4 Mbps of Ethernet traffic",
                     "conditions_en": "Green laser link between two cabled seafloor nodes at 1650 m depth; bit error rate below 1e-5 through a 30-day test, one hour a day",
@@ -149791,18 +149803,6 @@ window.KB_DATA = {
                     "date": "2026-10-19",
                     "entry": null,
                     "url": "https://doi.org/10.1364/oe.613570"
-                  },
-                  {
-                    "metric": "data_rate",
-                    "value": 2,
-                    "value_text": "2 Mbps, 1 MB sent; packet delivery about 88% at the end",
-                    "conditions_en": "450 nm LED modems in the Oslofjord by day, one on a ROV and one fixed; two short losses of alignment",
-                    "conditions_zh": "奥斯陆峡湾日间试验，450 nm LED 调制解调器，一端在 ROV 上、一端固定；出现两次短暂失准",
-                    "evidence": "testbed",
-                    "who": "PROTEUS (Saksvik and Hassani)",
-                    "date": "2026-08-18",
-                    "entry": "2026-12-30_uwa-proteus-optical-modem-framing-sea-trial",
-                    "url": "https://arxiv.org/abs/2612.15502"
                   },
                   {
                     "metric": "data_rate",
