@@ -397,6 +397,67 @@ def category_for_type(t: str) -> str:
     return TYPE_TO_CATEGORY.get(t, "industry")
 
 
+SOTA_EVIDENCE = ["field", "testbed", "emulated", "simulated", "vendor-claim"]
+SOTA_WARNINGS: list = []   # filled by load_topic_sota, printed with the other warnings
+
+
+def load_topic_sota(data_root: Path, topic_id: str, entry_ids: set,
+                    warnings: list) -> Any:
+    """Read sota/<id>.json: the topic's state-of-the-art page.
+
+    The file holds threads (one question each) with metrics, result records,
+    approaches, a timeline, what ships and open problems. This function
+    checks it, and adds to every thread a computed `scoreboard`: per metric,
+    the records ordered by evidence level (measured before simulated) and,
+    inside a level, newest first. Records under
+    different conditions are listed, never merged. Returns None when the topic
+    has no file or the file does not parse.
+    """
+    path = data_root / "sota" / f"{topic_id}.json"
+    if not path.exists():
+        return None
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        warnings.append(f"sota/{topic_id}.json: does not parse ({exc})")
+        return None
+    for th in doc.get("threads", []):
+        metrics = {m.get("id"): m for m in th.get("metrics", [])}
+        board = []
+        for mid, m in metrics.items():
+            recs = []
+            for r in th.get("records", []):
+                if r.get("metric") != mid:
+                    continue
+                if r.get("evidence") not in SOTA_EVIDENCE:
+                    warnings.append(f"sota/{topic_id}.json [{th.get('id')}]: evidence '{r.get('evidence')}' not allowed")
+                    continue
+                if not isinstance(r.get("value"), (int, float)):
+                    warnings.append(f"sota/{topic_id}.json [{th.get('id')}]: record value is not a number ({r.get('who')})")
+                    continue
+                recs.append(r)
+            # Measured before simulated; inside a level newest first. Never by value:
+            # conditions differ between records, so a value order would read as a ranking.
+            recs.sort(key=lambda r: str(r.get("date", "")), reverse=True)
+            recs.sort(key=lambda r: SOTA_EVIDENCE.index(r["evidence"]))
+            board.append({"metric": mid, "records": recs})
+        for r in th.get("records", []):
+            if r.get("metric") not in metrics:
+                warnings.append(f"sota/{topic_id}.json [{th.get('id')}]: record metric '{r.get('metric')}' is not defined")
+        th["scoreboard"] = board
+        linked = list(th.get("records", [])) + list(th.get("timeline", [])) + list(th.get("shipping_refs", []))
+        for a in th.get("approaches", []):
+            linked += a.get("refs", [])
+        for x in linked:
+            if x.get("entry") and x["entry"] not in entry_ids:
+                warnings.append(f"sota/{topic_id}.json [{th.get('id')}]: entry '{x['entry']}' does not exist")
+                x["entry"] = None
+            if not str(x.get("url", "")).startswith("http"):
+                warnings.append(f"sota/{topic_id}.json [{th.get('id')}]: an item has no url")
+    return doc
+
+
+
 def load_topic_narrative(data_root: Path,
                          topic_id: str) -> tuple[str, str, str]:
     """Read topics/<id>.md, return (en_md, zh_md, last_updated).
@@ -531,6 +592,7 @@ def aggregate_by_topic(records: list[dict[str, Any]],
     scope of the warning was already handled in build_entry_record.
     """
     out: dict[str, Any] = {}
+    _entry_ids = {r["id"] for r in records}
     for t in vocab.get("topics", []):
         narr_en, narr_zh, narr_updated = load_topic_narrative(data_root, t["id"])
         diagram_mmd_en = load_topic_diagram(data_root, t["id"], lang="en")
@@ -545,6 +607,7 @@ def aggregate_by_topic(records: list[dict[str, Any]],
             "narrative_html_en": md_block_to_html(narr_en) if narr_en else "",
             "narrative_html_zh": md_block_to_html(narr_zh) if narr_zh else "",
             "narrative_last_updated": narr_updated,
+            "sota": load_topic_sota(data_root, t["id"], _entry_ids, SOTA_WARNINGS),
             # diagram_mmd kept as an English alias for backward compatibility
             # with any consumer reading the field directly. Viewers should
             # prefer diagram_mmd_en / diagram_mmd_zh.
@@ -1151,6 +1214,7 @@ def main(argv: list[str]) -> int:
         f"{len(topic_counts)} legacy-tags · {image_count} images · "
         f"[{cat_summary}] · {src_n} sources"
     )
+    warnings = list(warnings) + SOTA_WARNINGS
     if warnings:
         print(f"  Warnings ({len(warnings)}):")
         for w in warnings:

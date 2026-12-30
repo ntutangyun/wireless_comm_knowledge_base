@@ -1,0 +1,1111 @@
+{
+  "schema_version": 1,
+  "topic": "session-continuity",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: the topic's 4 primary knowledge-base entries and 11 related entries filed under other topics, plus about 25 outside papers, vendor documents and project pages found by web search (KV-cache transfer and compression, live migration, handover of LLM sessions, failure recovery, resumable streams). Blind spots: almost no work measures session continuity over Wi-Fi, so cellular, wired and data-centre results fill the gap; several handover figures come from the authors' own re-runs of competing methods; Chinese-language sources and paywalled papers were not searched systematically; none of the figures has been independently confirmed.",
+  "coverage_zh": "已读：本主题的 4 篇主条目和归在其他主题下的 11 篇相关条目，另有经网络搜索找到的约 25 篇外部论文、厂商文档和项目页面（KV cache 传输与压缩、热迁移、LLM 会话切换、故障恢复、可续传的流）。已知盲区：几乎没有工作在 Wi-Fi 上实测会话连续性，因此以蜂窝、有线和数据中心结果补充；部分切换数据来自作者对竞争方法的自行复测；未系统检索中文来源和付费论文；所有数据均未经独立验证。",
+  "threads": [
+    {
+      "id": "active-session-handover",
+      "question_en": "How long does the token stream stop when a running generation moves to another provider?",
+      "question_zh": "生成进行到一半时换到另一台提供方，token 流会中断多久？",
+      "summary_en": "In a small physical test with a moving smartphone (three trials), Pallas reports a 285 ms average gap by preparing the target before the handover. In its wired two-server test at 300 Mbps with a 4K-token context, Pallas reports 295 ms, while the methods that begin recovery only after the handover, as run by the Pallas authors, pause for about 2 s, and copying the whole key-value (KV) cache takes 29 s. Data-centre live migration reaches 20-30 ms, but over 64 Gb/s networking. The other handover figures here are simulated or computed from measured parameters, and none of the sources names Wi-Fi as the link between providers.",
+      "summary_zh": "Pallas 用一部移动中的手机做了小规模实物测试（三次试验），通过在切换前先准备好目标侧，报告平均中断 285 ms。在其两台服务器有线互连的测试中（300 Mbps、4K token 上下文），Pallas 报告 295 ms；而由 Pallas 作者运行的、切换后才开始恢复的方法要停顿约 2 秒，整份复制键值缓存（KV cache）则需 29 秒。数据中心内的热迁移可做到 20-30 ms，但依赖 64 Gb/s 网络。这里其余的切换数据来自仿真或由实测参数推算，且没有任何来源说明提供方之间使用 Wi-Fi 链路。",
+      "metrics": [
+        {
+          "id": "interruption_ms",
+          "label_en": "Token-stream interruption",
+          "label_zh": "token 流中断时间",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "interruption_ms",
+          "value": 285.41,
+          "value_text": "285.41 ms average, standard deviation 3.53 ms, three trials",
+          "conditions_en": "Pallas, prepared before handover; Qwen3-14B, 588-token context; smartphone moving between two RTX A6000 servers 30 m apart acting as base stations; 300 Mbps between servers; radio technology not named in the text",
+          "conditions_zh": "Pallas，切换前预先准备；Qwen3-14B，588 token 上下文；手机在相距 30 m、充当基站的两台 RTX A6000 服务器之间移动；服务器间 300 Mbps；文中未说明无线制式",
+          "evidence": "testbed",
+          "who": "Pallas (Ding et al.)",
+          "date": "2026-12-26",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.16477"
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 295,
+          "value_text": "295 ms",
+          "conditions_en": "Pallas; Qwen3-32B, 4K-token context, 300 Mbps between two servers on Ethernet; controlled run with a correct target prediction and a 4.04 s preparation window before the handover",
+          "conditions_zh": "Pallas；Qwen3-32B，4K token 上下文，两台以太网互连服务器间限为 300 Mbps；受控实验，目标预测正确，切换前有 4.04 秒的准备窗口",
+          "evidence": "emulated",
+          "who": "Pallas (Ding et al.)",
+          "date": "2026-12-26",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.16477"
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 2058,
+          "value_text": "2,058 ms",
+          "conditions_en": "ctHO (part prefill, part cache transfer, started after handover) as re-run by the Pallas authors; same setting: Qwen3-32B, 4K tokens, 300 Mbps",
+          "conditions_zh": "ctHO（部分预填充加部分缓存传输，切换后才开始），由 Pallas 作者复测；同一设置：Qwen3-32B，4K token，300 Mbps",
+          "evidence": "emulated",
+          "who": "ctHO, measured by the Pallas authors",
+          "date": "2026-08-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.16477",
+          "baseline": true
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 2103,
+          "value_text": "2,103 ms",
+          "conditions_en": "Recomputing the whole context at the target; Qwen3-32B, 4K tokens, 300 Mbps",
+          "conditions_zh": "在目标侧重新计算全部上下文；Qwen3-32B，4K token，300 Mbps",
+          "evidence": "emulated",
+          "who": "Recompute baseline, measured by the Pallas authors",
+          "date": "2026-08-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.16477",
+          "baseline": true
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 29066,
+          "value_text": "29,066 ms",
+          "conditions_en": "Copying the full uncompressed KV cache after handover; Qwen3-32B, 4K tokens, 300 Mbps",
+          "conditions_zh": "切换后整份复制未压缩 KV cache；Qwen3-32B，4K token，300 Mbps",
+          "evidence": "emulated",
+          "who": "Full-copy baseline, measured by the Pallas authors",
+          "date": "2026-08-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.16477",
+          "baseline": true
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 30,
+          "value_text": "roughly 20-30 ms (upper end listed)",
+          "conditions_en": "Llumnix live migration, nearly constant with sequence length; LLaMA-7B and LLaMA-30B; cloud virtual machines with A10 GPUs and 64 Gb/s networking; no mobile user",
+          "conditions_zh": "Llumnix 热迁移，中断时间几乎不随序列长度变化；LLaMA-7B 与 LLaMA-30B；A10 GPU 云虚拟机，64 Gb/s 网络；不涉及移动用户",
+          "evidence": "testbed",
+          "who": "Llumnix (Sun et al.)",
+          "date": "2024-06-05",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.03243"
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 45.3,
+          "value_text": "45.3 ms median handover delay (Llama-3.1-8B); 169.0 ms for 70B",
+          "conditions_en": "cctHO, lossy compressed transfer plus prefix prefill; 8,192 tokens, 50 Gbps backhaul parameter; delay computed from prefill times measured on A100 GPUs, no real link",
+          "conditions_zh": "cctHO，有损压缩传输加前缀预填充；8,192 token，回传带宽参数 50 Gbps；时延由 A100 上实测的预填充时间推算，无真实链路",
+          "evidence": "simulated",
+          "who": "cctHO (Lee, Park, Zheng, Park)",
+          "date": "2026-12-21",
+          "entry": "2026-12-23_arxiv-cctho-compressed-kv-cache-handover",
+          "url": "https://arxiv.org/abs/2612.33777"
+        },
+        {
+          "metric": "interruption_ms",
+          "value": 353,
+          "value_text": "353 ms at 8K tokens (229 ms at 4K, 590 ms at 16K)",
+          "conditions_en": "ImpactHO, until enough cache has arrived for 99% of full accuracy; Qwen3-8B, 20 Gbps shared backhaul, Poisson arrivals; re-prefill on an RTX PRO 6000 takes 676 ms at 8K",
+          "conditions_zh": "ImpactHO，计到缓存足以达到完整精度的 99% 为止；Qwen3-8B，共享回传 20 Gbps，泊松到达；RTX PRO 6000 上重新预填充 8K 需 676 ms",
+          "evidence": "simulated",
+          "who": "ImpactHO (Kim et al.)",
+          "date": "2026-08-11",
+          "entry": "2026-08-14_arxiv-impactho-kv-cache-edge-llm-handover",
+          "url": "https://arxiv.org/abs/2608.10545"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Prepare the target before the handover",
+          "name_zh": "切换前预先准备目标侧",
+          "idea_en": "The predicted target rebuilds the stable part of the context by prefill while the source keeps generating and streams only the newly produced cache.",
+          "idea_zh": "预测出的目标侧用预填充重建上下文中已稳定的部分，源侧继续生成，只把新产生的缓存流式发过去。",
+          "strength_en": "Most of the recovery happens while tokens still flow; the gap grew only from 280 to 295 ms between 1K and 4K tokens in the Pallas test.",
+          "strength_zh": "大部分恢复工作在 token 仍在输出时完成；Pallas 测试中上下文从 1K 增到 4K，中断只从 280 ms 增到 295 ms。",
+          "limit_en": "Needs a correct prediction of target and time: with 50 m cells, 37.3% of predicted targets were wrong, and preparation was wasted.",
+          "limit_zh": "需要准确预测目标和时刻：小区边长 50 m 时，37.3% 的目标预测错误，准备工作作废。",
+          "refs": [
+            {
+              "label": "Pallas, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2608.16477"
+            }
+          ]
+        },
+        {
+          "name_en": "Split recovery: prefill part, transfer part",
+          "name_zh": "拆分恢复：一部分预填充，一部分传输",
+          "idea_en": "After the handover the target prefills the start of the context while the rest of the KV cache arrives over the network.",
+          "idea_zh": "切换后，目标侧预填充上下文的前段，其余 KV cache 同时经网络到达。",
+          "strength_en": "Uses compute and link in parallel; in the ctHO authors' simulations it has a shorter delay than either one alone, and no target has to be prepared in advance.",
+          "strength_zh": "计算与链路并行使用；在 ctHO 作者的仿真中，时延短于单独使用任一方式，且无需提前准备目标侧。",
+          "limit_en": "Starts late: at 300 Mbps with a 4K-token context it gave only 2.1% less interruption than plain recomputation in the Pallas authors' runs.",
+          "limit_zh": "启动太晚：在 Pallas 作者的测试中，300 Mbps、4K token 上下文下中断时间只比纯重算少 2.1%。",
+          "refs": [
+            {
+              "label": "ctHO, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2603.28018"
+            },
+            {
+              "label": "cctHO, 2026",
+              "entry": "2026-12-23_arxiv-cctho-compressed-kv-cache-handover",
+              "url": "https://arxiv.org/abs/2612.33777"
+            }
+          ]
+        },
+        {
+          "name_en": "Send the important cache entries first",
+          "name_zh": "优先发送重要的缓存条目",
+          "idea_en": "Rank cache entries by importance, send in that order, and let the target resume from a partial cache.",
+          "idea_zh": "按重要性给缓存条目排序并依次发送，目标侧用部分缓存即可继续。",
+          "strength_en": "Degrades gradually when the time window is short; several users can share the link by marginal accuracy gain.",
+          "strength_zh": "时间窗口短时精度逐步下降而非中断；多用户可按边际精度收益分享链路。",
+          "limit_en": "Lossy, and evaluated at multi-gigabit backhaul rates with simulated arrivals.",
+          "limit_zh": "有损，且只在数 Gbps 回传和仿真到达条件下评估。",
+          "refs": [
+            {
+              "label": "ImpactHO, 2026",
+              "entry": "2026-08-14_arxiv-impactho-kv-cache-edge-llm-handover",
+              "url": "https://arxiv.org/abs/2608.10545"
+            },
+            {
+              "label": "cctHO, 2026",
+              "entry": "2026-12-23_arxiv-cctho-compressed-kv-cache-handover",
+              "url": "https://arxiv.org/abs/2612.33777"
+            }
+          ]
+        },
+        {
+          "name_en": "Live copy in rounds, then switch",
+          "name_zh": "多轮热拷贝后切换",
+          "idea_en": "Copy the finished part of the cache while decoding continues, repeat for the new part, and pause only for the last block; a variant sends tokens and recomputes at the destination.",
+          "idea_zh": "解码不停，先拷贝已完成的缓存，再补拷新增部分，只在最后一块时暂停；另一变体只发 token，在目的端重算。",
+          "strength_en": "Pause is nearly independent of context length on fast networks; the token variant moves 10-100s of KB instead of 1-10s of GB.",
+          "strength_zh": "高速网络上暂停时间几乎与上下文长度无关；token 变体只传几十到几百 KB，而不是 1 至数十 GB。",
+          "limit_en": "The copy must outrun decoding, which holds in a data centre and is not shown on a home link.",
+          "limit_zh": "要求拷贝速度快于解码，数据中心内成立，家庭链路上未见验证。",
+          "refs": [
+            {
+              "label": "Llumnix, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2406.03243"
+            },
+            {
+              "label": "ServerlessLLM, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2401.14351"
+            }
+          ]
+        },
+        {
+          "name_en": "Hide the gap with a token buffer",
+          "name_zh": "用 token 缓冲掩盖中断",
+          "idea_en": "Move the generation only once enough generated tokens are buffered to keep the reader supplied during the switch.",
+          "idea_zh": "先攒够已生成的 token，再迁移生成任务，使用户在切换期间仍有内容可读。",
+          "strength_en": "Sends only token identifiers; in trace-driven tests between device and server, 3 to 17 tokens on average were delivered late per migrated request.",
+          "strength_zh": "只需发送 token 编号；在端与服务器之间的轨迹驱动测试中，每个迁移请求平均有 3 至 17 个 token 延后送达。",
+          "limit_en": "Works only when tokens are generated faster than the reader consumes them, and the move has to wait until the buffer is full.",
+          "limit_zh": "只有生成快于用户阅读速度时才有效，而且要等缓冲攒满后才能迁移。",
+          "refs": [
+            {
+              "label": "DiSCo, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2502.11417"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-01",
+          "event_en": "ServerlessLLM migrates a running generation by sending tokens and recomputing the cache at the destination.",
+          "event_zh": "ServerlessLLM 通过发送 token 并在目的端重算缓存来迁移正在进行的生成。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2401.14351"
+        },
+        {
+          "date": "2024-06",
+          "event_en": "Llumnix shows 20-30 ms interruptions by copying the cache while decoding continues, inside a data centre.",
+          "event_zh": "Llumnix 在数据中心内边解码边拷贝缓存，中断为 20-30 ms。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2406.03243"
+        },
+        {
+          "date": "2026-03",
+          "event_en": "ctHO formulates handover of an LLM session between base stations as a joint choice of prefill length and transfer rate (simulation).",
+          "event_zh": "ctHO 把基站间的 LLM 会话切换表述为预填充长度与传输速率的联合选择（仿真）。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.28018"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "ImpactHO resumes from a partial, importance-ordered cache (simulation).",
+          "event_zh": "ImpactHO 用按重要性排序的部分缓存恢复推理（仿真）。",
+          "entry": "2026-08-14_arxiv-impactho-kv-cache-edge-llm-handover",
+          "url": "https://arxiv.org/abs/2608.10545"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Pallas prepares the target before the handover and tests the idea on two wired servers.",
+          "event_zh": "Pallas 在切换前准备目标侧，并在两台有线互连的服务器上验证。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.16477"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "cctHO adds an explicit error bound to compressed transfer combined with prefill.",
+          "event_zh": "cctHO 为压缩传输与预填充的组合加入显式误差上界。",
+          "entry": "2026-12-23_arxiv-cctho-compressed-kv-cache-handover",
+          "url": "https://arxiv.org/abs/2612.33777"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A revised Pallas paper adds a physical test with a moving smartphone.",
+          "event_zh": "Pallas 论文修订版增加了手机移动的实物测试。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.16477"
+        }
+      ],
+      "shipping_en": "No product that moves a running generation between home or mobile providers was found. In servers, NVIDIA Dynamo documents request migration: the prompt and the tokens generated so far are re-sent to another worker; it is off by default and does not support structured (guided-decoding) output.",
+      "shipping_zh": "未找到能在家庭或移动提供方之间迁移进行中生成任务的产品。服务器侧，NVIDIA Dynamo 的文档给出请求迁移功能：把提示词和已生成的 token 重新发给另一个工作节点；该功能默认关闭，且不支持结构化输出（引导解码）。",
+      "shipping_refs": [
+        {
+          "label": "NVIDIA Dynamo request migration (docs v1.3.0)",
+          "entry": null,
+          "url": "https://docs.nvidia.com/dynamo/v1.3.0/user-guides/fault-tolerance/request-migration.md"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of a running generation moving between two providers connected over Wi-Fi.",
+          "zh": "没有在两台经 Wi-Fi 互连的提供方之间迁移进行中生成任务的实测。"
+        },
+        {
+          "en": "The only physical test with a moving device has three trials, one model and a 588-token context.",
+          "zh": "唯一有移动设备参与的实物测试只有三次试验、一个模型和 588 token 上下文。"
+        },
+        {
+          "en": "Handover studies assume the same model on both sides; none measures moving to a provider running a different model size or quantisation.",
+          "zh": "切换类研究都假定两侧模型相同，没有测量迁往不同规模或不同量化模型的提供方。"
+        },
+        {
+          "en": "Answer quality after a lossy cache transfer was measured only up to 1,024-token contexts in cctHO.",
+          "zh": "cctHO 有损缓存传输后的回答质量只在不超过 1,024 token 的上下文上测过。"
+        }
+      ]
+    },
+    {
+      "id": "move-or-recompute-context",
+      "question_en": "When a conversation continues on another device, is it faster to move the KV cache, send only the tokens, or recompute?",
+      "question_zh": "对话换到另一台设备继续时，搬 KV cache、只发 token 还是重新计算更快？",
+      "summary_en": "The answer depends on the ratio of link speed to prefill speed. In two tests on slow devices, fetching a stored cache over Wi-Fi was faster than local prefill: 2.1 s against 13.6 s on a phone, 0.87 s against 12.59 s on a Raspberry Pi Zero 2W. On a Raspberry Pi 5 with 2.4 GHz Wi-Fi 4 and a short prompt it was slightly slower than recomputing (2.89 s against 2.70 s). Combining both paths and scheduling them chunk by chunk gave 1.2-1.4 s on a Jetson over Wi-Fi 6. All of these fetch from a cache server or the cloud, not from a previous provider, and all are the authors' own figures.",
+      "summary_zh": "答案取决于链路速率与预填充速度之比。在两项针对低算力设备的测试中，经 Wi-Fi 取回已存缓存比本地预填充更快：手机上 2.1 秒对 13.6 秒，Raspberry Pi Zero 2W 上 0.87 秒对 12.59 秒。在 Raspberry Pi 5 上，用 2.4 GHz Wi-Fi 4 和短提示词时，则略慢于重算（2.89 秒对 2.70 秒）。把两条路径结合并按块调度，在 Jetson 上经 Wi-Fi 6 可达 1.2-1.4 秒。这些测试都是从缓存服务器或云端取回，而不是从上一台提供方迁移，且均为作者自己报告的数据。",
+      "metrics": [
+        {
+          "id": "resume_ttft_s",
+          "label_en": "Time to first token when resuming",
+          "label_zh": "恢复时的首 token 时延",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "resume_energy_j",
+          "label_en": "Device energy to restore the context",
+          "label_zh": "恢复上下文的设备能耗",
+          "unit": "J",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "resume_ttft_s",
+          "value": 2.1,
+          "value_text": "2.1 s by streaming the cache; 13.6 s by local prefill",
+          "conditions_en": "Redmi K80 Pro phone, Wi-Fi 7 network card, Qwen3-4B 4-bit, 8K-token context; cache fetched from a cloud store, 850 Mbps average; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+          "conditions_zh": "Redmi K80 Pro 手机，Wi-Fi 7 网卡，Qwen3-4B 4 比特，8K token 上下文；缓存取自云存储，平均 850 Mbps；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+          "evidence": "testbed",
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "resume_ttft_s",
+          "value": 2.6,
+          "value_text": "2.6 s by streaming; 3.4 s by local prefill",
+          "conditions_en": "RTX 5080 laptop, Intel BE200 Wi-Fi, Qwen3-4B 4-bit, 12K-token context; cache fetched from the cloud, 850 Mbps average; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+          "conditions_zh": "RTX 5080 笔记本，Intel BE200 Wi-Fi，Qwen3-4B 4 比特，12K token 上下文；缓存取自云端，平均 850 Mbps；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+          "evidence": "testbed",
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "resume_ttft_s",
+          "value": 6.1,
+          "value_text": "6.1 s by streaming; 13.3 s by local prefill",
+          "conditions_en": "Jetson AGX 64GB, Intel AX200 Wi-Fi, Llama-3.1-8B 4-bit, 24K-token context; cache fetched from the cloud, 850 Mbps average; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+          "conditions_zh": "Jetson AGX 64GB，Intel AX200 Wi-Fi，Llama-3.1-8B 4 比特，24K token 上下文；缓存取自云端，平均 850 Mbps；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+          "evidence": "testbed",
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "resume_ttft_s",
+          "value": 1.4,
+          "value_text": "1.2-1.4 s (upper end listed)",
+          "conditions_en": "SparKV, streaming and local prefill scheduled together; Jetson AGX 64GB, Llama-3.1-8B, the paper's representative datasets (its dataset table lists mean lengths of 10K-49K tokens); Wi-Fi 6 in a campus network, 0.64 Gbps average from the cloud",
+          "conditions_zh": "SparKV，流式传输与本地预填充联合调度；Jetson AGX 64GB，Llama-3.1-8B，论文选取的代表性数据集（其数据集表所列平均长度为 10K-49K token）；校园网 Wi-Fi 6，云端到设备平均 0.64 Gbps",
+          "evidence": "testbed",
+          "who": "SparKV (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "resume_ttft_s",
+          "value": 0.87,
+          "value_text": "0.87 s on a full cache hit; 12.59 s without",
+          "conditions_en": "Raspberry Pi Zero 2W, Gemma-3 270M, about 65-token prompts, 2.25 MB cache fetched from a Raspberry Pi 5 cache server over 2.4 GHz Wi-Fi 4",
+          "conditions_zh": "Raspberry Pi Zero 2W，Gemma-3 270M，约 65 token 提示词，经 2.4 GHz Wi-Fi 4 从 Raspberry Pi 5 缓存服务器取回 2.25 MB 缓存",
+          "evidence": "testbed",
+          "who": "Distributed prompt caching (Matsutani et al., Keio University)",
+          "date": "2026-02-26",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.22812"
+        },
+        {
+          "metric": "resume_ttft_s",
+          "value": 2.89,
+          "value_text": "2.89 s on a full cache hit; 2.70 s without",
+          "conditions_en": "Raspberry Pi 5 4GB, Gemma-3 1B, about 334-token prompts, 9.94 MB cache fetched from a Raspberry Pi 5 cache server over 2.4 GHz Wi-Fi 4; fetching is slower than recomputing here",
+          "conditions_zh": "Raspberry Pi 5 4GB，Gemma-3 1B，约 334 token 提示词，经 2.4 GHz Wi-Fi 4 从 Raspberry Pi 5 缓存服务器取回 9.94 MB 缓存；此时取回比重算更慢",
+          "evidence": "testbed",
+          "who": "Distributed prompt caching (Matsutani et al., Keio University)",
+          "date": "2026-02-26",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.22812"
+        },
+        {
+          "metric": "resume_ttft_s",
+          "value": 0.577,
+          "value_text": "577 ms from disk; 15.7 s by full prefill",
+          "conditions_en": "No network: 4-bit cache reloaded from the local SSD of an Apple M4 Pro; Gemma 3 12B, 4K-token context. Shows the floor when the state is already on the device",
+          "conditions_zh": "不经网络：Apple M4 Pro 从本机 SSD 重新加载 4 比特缓存；Gemma 3 12B，4K token 上下文。反映状态已在本机时的下限",
+          "evidence": "testbed",
+          "who": "Persistent Q4 KV cache (Shkolnikov)",
+          "date": "2026-02-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2603.04428"
+        },
+        {
+          "metric": "resume_ttft_s",
+          "value": 6.3,
+          "value_text": "6.3 s to move the cache; 1.54 s for a full prefill; 0.12 s if the cache stays in place",
+          "conditions_en": "Analytical model: 8B model in 16-bit precision, 6,000-token conversation plus a 300-token prompt, 1 Gb/s between roadside servers, GPU rate of an NVIDIA L4",
+          "conditions_zh": "解析模型：16 比特精度 8B 模型，6,000 token 对话加 300 token 提示词，路侧服务器间 1 Gb/s，按 NVIDIA L4 算力计算",
+          "evidence": "simulated",
+          "who": "HA-KVA (Le)",
+          "date": "2026-12-22",
+          "entry": "2026-12-24_arxiv-handover-aware-kv-cache-auction-vehicular",
+          "url": "https://arxiv.org/abs/2612.37445"
+        },
+        {
+          "metric": "resume_energy_j",
+          "value": 4.8,
+          "value_text": "4.8 J by streaming; 38.7 J by local prefill",
+          "conditions_en": "Redmi K80 Pro, Qwen3-4B 4-bit, 8K tokens, Wi-Fi 7; phone compute power estimated by subtracting idle power; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+          "conditions_zh": "Redmi K80 Pro，Qwen3-4B 4 比特，8K token，Wi-Fi 7；手机算力功耗由总功耗减去空闲功耗估计；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+          "evidence": "testbed",
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "metric": "resume_energy_j",
+          "value": 20.8,
+          "value_text": "20.8 J by streaming; 583.6 J by local prefill",
+          "conditions_en": "Jetson AGX 64GB, Llama-3.1-8B 4-bit, 24K tokens, Intel AX200 Wi-Fi; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+          "conditions_zh": "Jetson AGX 64GB，Llama-3.1-8B 4 比特，24K token，Intel AX200 Wi-Fi；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+          "evidence": "testbed",
+          "who": "SparKV measurement study (Liu et al.)",
+          "date": "2026-04-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Compress and stream the cache",
+          "name_zh": "压缩并流式传输缓存",
+          "idea_en": "Quantise and entropy-code the cache in chunks and pick a compression level for each chunk from the current bandwidth.",
+          "idea_zh": "把缓存分块量化并做熵编码，按当前带宽为每块选择压缩等级。",
+          "strength_en": "CacheGen reports caches 3.5-4.3 times smaller than plain quantisation with little quality loss, and falls back to sending text when bandwidth drops.",
+          "strength_zh": "CacheGen 报告缓存比普通量化小 3.5-4.3 倍且质量损失很小，带宽下降时可退回发送文本。",
+          "limit_en": "Bounded by link throughput; below about 1K tokens CacheGen itself reverts to sending text.",
+          "limit_zh": "受链路吞吐限制；约 1K token 以下时 CacheGen 自身也改为发送文本。",
+          "refs": [
+            {
+              "label": "CacheGen, 2023 (SIGCOMM 2024)",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2310.07240"
+            }
+          ]
+        },
+        {
+          "name_en": "Load and recompute in parallel",
+          "name_zh": "加载与重算并行",
+          "idea_en": "Compute some chunks locally while others arrive, and rebalance as link and processor load change.",
+          "idea_zh": "部分块在本地计算，其余块经网络到达，并随链路与处理器负载变化重新分配。",
+          "strength_en": "Avoids waiting on one bottleneck; SparKV reports up to 1.9 times lower time to first token than CacheGen on a Jetson over Wi-Fi.",
+          "strength_zh": "避免被单一瓶颈拖住；SparKV 报告在 Jetson 上经 Wi-Fi 的首 token 时延最多可降到 CacheGen 的 1/1.9。",
+          "limit_en": "Both ends must run the same model and cache format, and the local processor stays busy.",
+          "limit_zh": "两端必须运行相同模型和缓存格式，且本地处理器持续占用。",
+          "refs": [
+            {
+              "label": "Cake, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2410.03065"
+            },
+            {
+              "label": "SparKV, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2604.21231"
+            }
+          ]
+        },
+        {
+          "name_en": "Replicate tokens, recompute at the new device",
+          "name_zh": "复制 token，在新设备上重算",
+          "idea_en": "Keep the conversation as token sequences on every candidate provider and let the new one prefill.",
+          "idea_zh": "把对话以 token 序列形式复制到各候选提供方，由新的一方做预填充。",
+          "strength_en": "Very little traffic; DisCEdge cut client request size by a median 90% against sending the full history from the client.",
+          "strength_zh": "流量很小；与客户端每次发送完整历史相比，DisCEdge 的客户端请求大小中位数减少 90%。",
+          "limit_en": "Prefill cost returns at every move: the test used a 0.5B model, and larger models or longer contexts were not covered.",
+          "limit_zh": "每次迁移都要重付预填充代价：测试只用了 0.5B 模型，未覆盖更大模型或更长上下文。",
+          "refs": [
+            {
+              "label": "DisCEdge, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.22599"
+            }
+          ]
+        },
+        {
+          "name_en": "Move the cache during the idle time between turns",
+          "name_zh": "在两轮之间的空闲时间搬运缓存",
+          "idea_en": "Predict when and where the user will return, or take a hint such as the start of typing, and place the cache there in advance.",
+          "idea_zh": "预测用户何时、在哪台提供方返回，或利用开始输入等提示，提前把缓存放到那里。",
+          "strength_en": "Hides even slow transfers: SYMPHONY's analysis of ShareGPT found hints on average 11.3 s before the request.",
+          "strength_zh": "连较慢的传输也能掩盖：SYMPHONY 对 ShareGPT 的分析显示，提示平均比请求早 11.3 秒。",
+          "limit_en": "Wrong predictions waste traffic and memory; the mobility versions (satellite, roadside) are simulations.",
+          "limit_zh": "预测错误会浪费流量和内存；涉及移动性的版本（卫星、路侧）都是仿真。",
+          "refs": [
+            {
+              "label": "SYMPHONY, NSDI 2026",
+              "entry": null,
+              "url": "https://www.usenix.org/conference/nsdi26/presentation/agarwal"
+            },
+            {
+              "label": "RASP, 2026",
+              "entry": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+              "url": "https://arxiv.org/abs/2612.45497"
+            },
+            {
+              "label": "HA-KVA, 2026",
+              "entry": "2026-12-24_arxiv-handover-aware-kv-cache-auction-vehicular",
+              "url": "https://arxiv.org/abs/2612.37445"
+            }
+          ]
+        },
+        {
+          "name_en": "Send only the relevant part of the state",
+          "name_zh": "只发送相关部分的状态",
+          "idea_en": "Select the chunks that matter for the current question and send them in low precision within a bandwidth budget.",
+          "idea_zh": "选出与当前问题相关的块，在带宽预算内以低精度发送。",
+          "strength_en": "FaithKV reports tens to a few hundred KiB per request between different models, keeping raw text on the device.",
+          "strength_zh": "FaithKV 报告在不同模型之间每次请求只需几十到几百 KiB，原始文本留在设备上。",
+          "limit_en": "Needs a trained translator per model pair; transmission time was calculated, not measured on a radio.",
+          "limit_zh": "每对模型需训练一个转换器；传输时间为计算所得，未在无线链路上实测。",
+          "refs": [
+            {
+              "label": "FaithKV, 2026",
+              "entry": "2026-12-21_arxiv-faithkv-device-edge-kv-cache-collaboration-wireless-bandwidth",
+              "url": "https://arxiv.org/abs/2612.28330"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-10",
+          "event_en": "CacheGen shows that a KV cache can be compressed and streamed at an adaptive rate like video.",
+          "event_zh": "CacheGen 表明 KV cache 可以像视频一样压缩并按自适应码率流式传输。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2310.07240"
+        },
+        {
+          "date": "2024-10",
+          "event_en": "Cake loads and computes the cache from both ends at once.",
+          "event_zh": "Cake 同时从两端加载和计算缓存。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2410.03065"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "DisCEdge replicates tokenised context between edge nodes and tests a client that alternates between them.",
+          "event_zh": "DisCEdge 在边缘节点之间复制 token 化上下文，并测试在节点间交替的客户端。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.22599"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "A Raspberry Pi study over Wi-Fi 4 measures both a case where fetching the cache wins and one where it loses.",
+          "event_zh": "一项基于 Wi-Fi 4 的 Raspberry Pi 研究同时测得取回缓存更快和更慢的两种情况。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2602.22812"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "SparKV measures cache streaming against local prefill on a phone, a laptop and Jetson boards over Wi-Fi.",
+          "event_zh": "SparKV 在手机、笔记本和 Jetson 上实测经 Wi-Fi 流式取回缓存与本地预填充的对比。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2604.21231"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "RASP places a conversation's cache by predicted return time and future access node (satellite simulation).",
+          "event_zh": "RASP 按预测的返回时间和未来接入节点放置对话缓存（卫星仿真）。",
+          "entry": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+          "url": "https://arxiv.org/abs/2612.45497"
+        }
+      ],
+      "shipping_en": "Building blocks ship, but not cross-device resume. The llama.cpp server can save and restore a slot's cache to a file when a save path is set (disabled by default). LMCache stores and shares caches across engine instances for servers. LM Link (LM Studio with Tailscale, February 2026) lets a device use models that run on another device the user controls; its announcement does not mention moving a cache.",
+      "shipping_zh": "已有构件，但没有跨设备恢复的成品。llama.cpp server 在设置保存路径后可把某个槽位的缓存存成文件再恢复（默认关闭）。LMCache 面向服务器，在引擎实例之间存储和共享缓存。LM Link（LM Studio 与 Tailscale，2026 年 2 月）让一台设备使用用户掌控的另一台设备上运行的模型；其发布文章没有提到迁移缓存。",
+      "shipping_refs": [
+        {
+          "label": "llama.cpp server README",
+          "entry": null,
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md"
+        },
+        {
+          "label": "LMCache README",
+          "entry": null,
+          "url": "https://github.com/LMCache/LMCache"
+        },
+        {
+          "label": "LM Link announcement, 2026",
+          "entry": null,
+          "url": "https://tailscale.com/blog/lm-link-remote-llm-access"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No direct phone-to-laptop or laptop-to-laptop cache transfer over a home Wi-Fi network was measured; the Wi-Fi tests fetch from the cloud or a cache server.",
+          "zh": "没有实测家庭 Wi-Fi 内手机到笔记本或笔记本之间的直接缓存传输；现有 Wi-Fi 测试都从云端或缓存服务器取回。"
+        },
+        {
+          "en": "The break-even link rate as a function of model, context length and device is not mapped on real radios.",
+          "zh": "尚无在真实无线链路上按模型、上下文长度和设备给出的盈亏平衡速率图。"
+        },
+        {
+          "en": "Wi-Fi results use a stationary device; none restores a context while the device roams or its signal weakens.",
+          "zh": "Wi-Fi 结果都针对静止设备，没有在设备漫游或信号变弱时恢复上下文的测试。"
+        },
+        {
+          "en": "Moving a cache between different runtimes or quantisation formats is not evaluated in the sources read.",
+          "zh": "所读来源没有评估在不同运行时或不同量化格式之间搬运缓存。"
+        }
+      ]
+    },
+    {
+      "id": "provider-leaves-or-slows",
+      "question_en": "What happens to the session when a device that is computing it leaves, fails or slows down?",
+      "question_zh": "正在承担计算的设备离开、故障或变慢时，会话会怎样？",
+      "summary_en": "Three answers exist: keep spare state so nothing has to move, let the client replay what the lost device had received, or migrate before a planned exit. On an eight-node edge cluster with injected slowdowns, EdgeVisor needed about 6 to 7 s to detect a slowdown and switch; LinguaLinked, run by the EdgeVisor authors on the same cluster, stayed degraded for 224 s because it put off the change until the answer ended. Petals kept generating at 2.17 steps/s with 1% simulated failures per hop, where restarting from scratch did not finish within an hour. Two server systems report recovery in about 30 s, each by its own definition. None of these tests removes a home device from a Wi-Fi network in mid-answer.",
+      "summary_zh": "现有三类做法：预留冗余状态从而无需搬运；由客户端重放丢失设备曾收到的内容；在计划退出前先迁移。在注入变慢的八节点边缘集群上，EdgeVisor 检测到变慢并切换约需 6 至 7 秒；由 EdgeVisor 作者在同一集群上运行的 LinguaLinked 则有 224 秒处于降级状态，因为它把调整推迟到回答结束之后。Petals 在每跳 1% 的模拟故障率下仍以 2.17 步/秒生成，而从头重启的方式 1 小时内未能完成。两个服务器系统各按自己的定义报告约 30 秒恢复。这些测试都没有在回答进行到一半时让家庭设备离开 Wi-Fi 网络。",
+      "metrics": [
+        {
+          "id": "recovery_s",
+          "label_en": "Time until service recovers",
+          "label_zh": "服务恢复时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "steps_under_failure",
+          "label_en": "Generation speed under failures",
+          "label_zh": "故障下的生成速度",
+          "unit": "steps/s",
+          "better": "higher"
+        },
+        {
+          "id": "migration_cut_pct",
+          "label_en": "Migration time saved against copying the full cache",
+          "label_zh": "相对整份复制缓存节省的迁移时间",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "recovery_s",
+          "value": 6,
+          "value_text": "about 2,000 ms to detect plus about 4,000 ms to switch (6,000-7,000 ms combined)",
+          "conditions_en": "EdgeVisor, injected link and processor slowdowns, no device removed; Llama-3.2-3B and Llama-3.1-8B INT4, 8,192-token prefill; 4 Jetson and 3 Raspberry Pi boards on shaped Ethernet plus one phone on 2.4 GHz Wi-Fi 6",
+          "conditions_zh": "EdgeVisor，注入链路与处理器变慢，未移除设备；Llama-3.2-3B 与 Llama-3.1-8B INT4，8,192 token 预填充；4 块 Jetson 和 3 块 Raspberry Pi 接限速以太网，另有一部手机接 2.4 GHz Wi-Fi 6",
+          "evidence": "emulated",
+          "who": "EdgeVisor (Bian et al., UESTC)",
+          "date": "2026-12-05",
+          "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+          "url": "https://arxiv.org/abs/2612.08632"
+        },
+        {
+          "metric": "recovery_s",
+          "value": 224.4,
+          "value_text": "224,433 ms stall (8B model); 158,301 ms (3B model)",
+          "conditions_en": "LinguaLinked, same cluster and injected slowdowns, as measured by the EdgeVisor authors; it runs degraded for this long because it defers the change until the current answer ends",
+          "conditions_zh": "LinguaLinked，同一集群和同样的注入变慢，由 EdgeVisor 作者测得；它把调整推迟到当前回答结束之后，其间一直以降级状态运行",
+          "evidence": "emulated",
+          "who": "LinguaLinked, measured by the EdgeVisor authors",
+          "date": "2026-12-05",
+          "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+          "url": "https://arxiv.org/abs/2612.08632",
+          "baseline": true
+        },
+        {
+          "metric": "recovery_s",
+          "value": 35,
+          "value_text": "35 s with one node failed of 8; 30 s and 29 s with one and two nodes failed of 16",
+          "conditions_en": "KevlarFlow, cache copied to other nodes in the background; Llama-3.1-8B over 4 pipeline nodes, one A10 GPU each, 1 Gbps Ethernet, rented cloud nodes",
+          "conditions_zh": "KevlarFlow，后台把缓存复制到其他节点；Llama-3.1-8B 分布在 4 个流水线节点，每节点一块 A10 GPU，1 Gbps 以太网，租用云节点",
+          "evidence": "testbed",
+          "who": "KevlarFlow",
+          "date": "2026-01-30",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.22438"
+        },
+        {
+          "metric": "recovery_s",
+          "value": 29.9,
+          "value_text": "29.9 s; 83.3 s when interrupted requests restart from scratch",
+          "conditions_en": "LUMEN, one of eight workers failed; Qwen3-14B on data-centre A800 GPUs; time until latency returns to normal for the whole cluster",
+          "conditions_zh": "LUMEN，八个工作进程中一个失效；Qwen3-14B，数据中心 A800 GPU；计到整个集群时延恢复正常为止",
+          "evidence": "testbed",
+          "who": "LUMEN",
+          "date": "2026-06-16",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2606.17787"
+        },
+        {
+          "metric": "steps_under_failure",
+          "value": 2.17,
+          "value_text": "2.17 steps/s; 0.89 without any cache; restart from scratch did not finish within 1 hour",
+          "conditions_en": "Petals algorithm: client replays stored activations to a replacement server; BLOOM-7.1B, 1,024 tokens, 1% failure chance per hop, failures simulated by resetting stages",
+          "conditions_zh": "Petals 算法：客户端向替补服务器重放已保存的激活值；BLOOM-7.1B，1,024 token，每跳 1% 故障率，通过重置流水线阶段模拟故障",
+          "evidence": "emulated",
+          "who": "Petals (Borzunov et al.)",
+          "date": "2023-12-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.08361"
+        },
+        {
+          "metric": "steps_under_failure",
+          "value": 7.76,
+          "value_text": "7.76 steps/s; restart from scratch 0.48",
+          "conditions_en": "Same Petals test at 0.1% failure chance per hop; 10.7 steps/s without failures",
+          "conditions_zh": "同一 Petals 测试，每跳 0.1% 故障率；无故障时为 10.7 步/秒",
+          "evidence": "emulated",
+          "who": "Petals (Borzunov et al.)",
+          "date": "2023-12-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.08361"
+        },
+        {
+          "metric": "migration_cut_pct",
+          "value": 40,
+          "value_text": "40% less migration time than copying the full cache",
+          "conditions_en": "EdgeFlow, planned move of 30% of the hosting nodes; Llama-3.1-70B at 16-bit across 10 consumer and workstation GPU nodes, 512 tokens, 500 Mbps average with 30% variance",
+          "conditions_zh": "EdgeFlow，30% 的承载节点按计划迁出；Llama-3.1-70B 16 比特，分布在 10 个消费级和工作站 GPU 节点，512 token，平均 500 Mbps、波动 30%",
+          "evidence": "emulated",
+          "who": "EdgeFlow (Zhang et al.)",
+          "date": "2026-10-15",
+          "entry": "2026-10-19_arxiv-edgeflow-kv-cache-migration-collaborative-edge",
+          "url": "https://arxiv.org/abs/2610.22172"
+        },
+        {
+          "metric": "migration_cut_pct",
+          "value": 39,
+          "value_text": "39% less migration time than copying the full cache",
+          "conditions_en": "EdgeFlow; Qwen2.5-32B at 16-bit across 6 nodes, half of them moving out, 32 tokens, 900 Mbps average with 30% variance",
+          "conditions_zh": "EdgeFlow；Qwen2.5-32B 16 比特，分布在 6 个节点，其中一半迁出，32 token，平均 900 Mbps、波动 30%",
+          "evidence": "emulated",
+          "who": "EdgeFlow (Zhang et al.)",
+          "date": "2026-10-15",
+          "entry": "2026-10-19_arxiv-edgeflow-kv-cache-migration-collaborative-edge",
+          "url": "https://arxiv.org/abs/2610.22172"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Keep spare state on neighbours",
+          "name_zh": "在邻近设备上保留冗余状态",
+          "idea_en": "Devices hold cache for more of the model than they compute, or copy it in the background, so another device can take over without a transfer.",
+          "idea_zh": "各设备保存的缓存多于自己计算的部分，或在后台复制缓存，使其他设备无需传输即可接手。",
+          "strength_en": "No cache has to cross the network at takeover: EdgeVisor switched in about 6 to 7 s on links shaped to a few megabytes per second.",
+          "strength_zh": "接手时无需经网络搬运缓存：EdgeVisor 在限速到每秒几兆字节的链路上约 6 至 7 秒完成切换。",
+          "limit_en": "Costs memory and speed all the time: EdgeVisor reports 12.9-21.5% more memory and 7.8-15.7% more compute latency, and covers only devices in the same group.",
+          "limit_zh": "持续占用内存并降低速度：EdgeVisor 报告内存多用 12.9-21.5%，计算时延增加 7.8-15.7%，且只覆盖同组设备。",
+          "refs": [
+            {
+              "label": "EdgeVisor, 2026",
+              "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+              "url": "https://arxiv.org/abs/2612.08632"
+            },
+            {
+              "label": "KevlarFlow, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2601.22438"
+            },
+            {
+              "label": "LUMEN, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2606.17787"
+            }
+          ]
+        },
+        {
+          "name_en": "Client replays past inputs",
+          "name_zh": "客户端重放历史输入",
+          "idea_en": "The client stores what it sent to each stage and replays it to a replacement, which rebuilds the lost cache.",
+          "idea_zh": "客户端保存发给每个阶段的内容，在替补设备上重放以重建丢失的缓存。",
+          "strength_en": "Works for sudden, unannounced loss and for untrusted volunteers; no copies between providers.",
+          "strength_zh": "适用于突然且无预告的丢失，也适用于不受信任的志愿设备；提供方之间无需复制。",
+          "limit_en": "The replacement must already hold the same model layers; replay time grows with the length of the session.",
+          "limit_zh": "替补设备必须已有相同的模型层；重放时间随会话长度增长。",
+          "refs": [
+            {
+              "label": "Petals, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2312.08361"
+            }
+          ]
+        },
+        {
+          "name_en": "Hybrid migration before a planned exit",
+          "name_zh": "计划退出前的混合迁移",
+          "idea_en": "Copy the cache for some layers and rebuild others from intermediate activations, in parallel, while choosing target nodes jointly.",
+          "idea_zh": "一部分层直接复制缓存，另一部分用中间激活值重建，两者并行，并联合选择目标节点。",
+          "strength_en": "Less traffic than a full copy and less waiting than recomputing.",
+          "strength_zh": "流量少于整份复制，等待少于重新计算。",
+          "limit_en": "Needs warning before the exit; reported at only 32 to 512 tokens of context.",
+          "limit_zh": "需要提前得知退出；只报告了 32 至 512 token 的上下文。",
+          "refs": [
+            {
+              "label": "EdgeFlow, 2026",
+              "entry": "2026-10-19_arxiv-edgeflow-kv-cache-migration-collaborative-edge",
+              "url": "https://arxiv.org/abs/2610.22172"
+            }
+          ]
+        },
+        {
+          "name_en": "Rebuild missing layers from the ones that remain",
+          "name_zh": "用保留的层重建缺失的层",
+          "idea_en": "Small regressors predict the cache of omitted layers from exact cache on both sides.",
+          "idea_zh": "用小型回归器，根据两侧保留的精确缓存预测被省略层的缓存。",
+          "strength_en": "RISK-KV omits 18.2-33.3% of the history with under 0.5% change in perplexity on models of 0.5B to 1.5B.",
+          "strength_zh": "RISK-KV 在 0.5B 至 1.5B 模型上省略 18.2-33.3% 的历史缓存，困惑度变化低于 0.5%。",
+          "limit_en": "Tested locally with 512 tokens, without a cross-device transfer.",
+          "limit_zh": "只在本机以 512 token 测试，未做跨设备传输。",
+          "refs": [
+            {
+              "label": "RISK-KV, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2610.29544"
+            }
+          ]
+        },
+        {
+          "name_en": "Choose reliable providers and repair the path once",
+          "name_zh": "选择可靠提供方并对路径修复一次",
+          "idea_en": "Route by a trust score as well as speed, and swap a failed device for one that holds the same layers.",
+          "idea_zh": "路由时同时考虑信任分和速度，设备失效时换成持有相同层的另一台。",
+          "strength_en": "Avoids most breaks in advance; G-TRAC kept 100% success on short outputs where choosing by speed alone stayed below 20%.",
+          "strength_zh": "事先避开大多数中断；G-TRAC 在短输出上保持 100% 成功率，而只按速度选路不到 20%。",
+          "limit_en": "Failures were emulated with fixed probabilities, and outputs were at most 50 tokens.",
+          "limit_zh": "故障按固定概率模拟，输出最多 50 token。",
+          "refs": [
+            {
+              "label": "G-TRAC, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2603.28622"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-12",
+          "event_en": "The Petals paper describes generation that survives server loss by replaying client-side state.",
+          "event_zh": "Petals 论文描述了通过重放客户端状态、在服务器丢失后继续生成的方法。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.08361"
+        },
+        {
+          "date": "2026-01",
+          "event_en": "KevlarFlow reports recovery in about 30 s on GPU nodes joined by 1 Gbps Ethernet.",
+          "event_zh": "KevlarFlow 报告在 1 Gbps 以太网互连的 GPU 节点上约 30 秒恢复。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.22438"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "The current prima.cpp paper (version 3) describes neighbours in its home ring reconnecting when a device leaves, without a recovery-time figure.",
+          "event_zh": "prima.cpp 论文现行版本（第 3 版）描述了设备离开家庭环后相邻设备重新连接，但未给出恢复时间。",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "EdgeFlow treats a provider's planned exit as a joint choice of layers to copy and target nodes.",
+          "event_zh": "EdgeFlow 把提供方的计划退出表述为复制哪些层与选择哪些目标节点的联合问题。",
+          "entry": "2026-10-19_arxiv-edgeflow-kv-cache-migration-collaborative-edge",
+          "url": "https://arxiv.org/abs/2610.22172"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "EdgeVisor keeps redundant cache on phones and edge boards to avoid moving it.",
+          "event_zh": "EdgeVisor 在手机和边缘板卡上保留冗余缓存以避免搬运。",
+          "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+          "url": "https://arxiv.org/abs/2612.08632"
+        }
+      ],
+      "shipping_en": "Petals is open source and can run a private swarm. The prima.cpp paper lists device join, dropout and selection as features of its open-source system. NVIDIA Dynamo can re-send a broken request to another worker (off by default). No consumer product documenting takeover in mid-answer was found.",
+      "shipping_zh": "Petals 为开源软件，可搭建私有集群。prima.cpp 论文把设备加入、退出和选择列为其开源系统的功能。NVIDIA Dynamo 可把中断的请求重新发给另一个工作节点（默认关闭）。未找到在文档中说明回答进行到一半可由他机接手的消费级产品。",
+      "shipping_refs": [
+        {
+          "label": "Petals repository",
+          "entry": null,
+          "url": "https://github.com/bigscience-workshop/petals"
+        },
+        {
+          "label": "prima.cpp, 2025 (v3 2026)",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "label": "NVIDIA Dynamo request migration (docs v1.3.0)",
+          "entry": null,
+          "url": "https://docs.nvidia.com/dynamo/v1.3.0/user-guides/fault-tolerance/request-migration.md"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measured case of a phone or laptop leaving a home Wi-Fi network while it holds part of a running generation.",
+          "zh": "没有手机或笔记本在承担部分生成任务时离开家庭 Wi-Fi 网络的实测。"
+        },
+        {
+          "en": "EdgeVisor's tests slow devices down and shape wired links; behaviour after a device disappears is not reported separately.",
+          "zh": "EdgeVisor 的测试是让设备变慢并对有线链路限速，没有单独报告设备消失后的表现。"
+        },
+        {
+          "en": "Planned-exit migration has not been reported above 512 tokens of context, where the cache is far larger.",
+          "zh": "计划退出迁移没有报告 512 token 以上上下文的结果，而那时缓存大得多。"
+        },
+        {
+          "en": "Detection time is rarely separated from recovery time, so the cost of timeouts on a lossy wireless link is unknown.",
+          "zh": "很少把检测时间与恢复时间分开，因此有损无线链路上超时判定的代价不明。"
+        }
+      ]
+    },
+    {
+      "id": "link-change-same-provider",
+      "question_en": "What does the user see when the device changes network or access point but the provider stays the same?",
+      "question_zh": "设备换网络或换接入点、但提供方不变时，用户会看到什么？",
+      "summary_en": "If the provider stays put, no KV cache has to move; what is left is the radio gap, any longer path, and whether the stream can be resumed. No source read here measures an LLM token stream across a Wi-Fi access-point roam or a change from Wi-Fi to cellular. The only figures are from an emulated three-hop detour run by the Pallas authors, in which 90th-percentile token spacing reached about 127 to 131 ms. Measurements of leaving Wi-Fi exist for other applications such as video calls, not for LLM traffic, so they are not listed as records.",
+      "summary_zh": "提供方不变时无需搬运 KV cache，剩下的问题是无线中断、路径变长，以及 token 流能否续传。本次所读来源都没有实测 LLM token 流在 Wi-Fi 接入点漫游或从 Wi-Fi 切到蜂窝网时的表现。仅有的数据来自 Pallas 作者模拟的三跳绕行，其中 token 间隔的 90 分位达到约 127 至 131 ms。离开 Wi-Fi 的实测只见于视频通话等其他应用，而非 LLM 流量，因此未列为记录。",
+      "metrics": [
+        {
+          "id": "token_gap_p90_ms",
+          "label_en": "Token spacing, 90th percentile",
+          "label_zh": "token 间隔 90 分位",
+          "unit": "ms",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "token_gap_p90_ms",
+          "value": 126.68,
+          "value_text": "126.68 ms (99th percentile 263.54 ms)",
+          "conditions_en": "Generation stays at the source and tokens are forwarded over three hops; Qwen3-32B; path emulated with virtual Ethernet and Linux routers",
+          "conditions_zh": "生成留在源侧，token 经三跳转发；Qwen3-32B；路径用虚拟以太网和 Linux 路由器模拟",
+          "evidence": "emulated",
+          "who": "Detour forwarding, measured by the Pallas authors (Ding et al.)",
+          "date": "2026-08-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.16477"
+        },
+        {
+          "metric": "token_gap_p90_ms",
+          "value": 130.54,
+          "value_text": "130.54 ms",
+          "conditions_en": "Same three-hop forwarding test with Llama-3-8B",
+          "conditions_zh": "同一三跳转发测试，模型为 Llama-3-8B",
+          "evidence": "emulated",
+          "who": "Detour forwarding, measured by the Pallas authors (Ding et al.)",
+          "date": "2026-08-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.16477"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Keep the provider and forward tokens",
+          "name_zh": "保持提供方不变并转发 token",
+          "idea_en": "The provider continues to generate and the network carries tokens along a longer path to the device.",
+          "idea_zh": "提供方继续生成，由网络经更长的路径把 token 送到设备。",
+          "strength_en": "No state recovery; in a satellite simulation, keeping the cache in place and relaying tokens met the service target for about 99% of requests.",
+          "strength_zh": "无需恢复状态；在一项卫星仿真中，缓存留在原处并中继 token，约 99% 的请求满足服务目标。",
+          "limit_en": "Delay rises with every extra hop and stays for the rest of the session.",
+          "limit_zh": "每多一跳时延都会增加，并持续到会话结束。",
+          "refs": [
+            {
+              "label": "Pallas (Detour baseline), 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2608.16477"
+            },
+            {
+              "label": "RASP, 2026",
+              "entry": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+              "url": "https://arxiv.org/abs/2612.45497"
+            },
+            {
+              "label": "ctHO (no-handover case), 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2603.28018"
+            }
+          ]
+        },
+        {
+          "name_en": "Resume the stream by sequence number",
+          "name_zh": "按序号续传 token 流",
+          "idea_en": "The provider keeps generating and stores events; after reconnecting, the client asks for everything after the last number it received.",
+          "idea_zh": "提供方继续生成并保存事件；客户端重连后请求最后收到的序号之后的全部内容。",
+          "strength_en": "After a dropped connection the client fetches the events it missed; the answer is not generated again.",
+          "strength_zh": "连接断开后，客户端取回错过的事件，回答无需重新生成。",
+          "limit_en": "Repairs the content, not the pause; the provider must buffer output and keep running for an absent client.",
+          "limit_zh": "补齐的是内容而不是停顿；提供方必须缓存输出，并为暂时离线的客户端继续运行。",
+          "refs": [
+            {
+              "label": "OpenAI background mode docs",
+              "entry": null,
+              "url": "https://developers.openai.com/api/docs/guides/background"
+            }
+          ]
+        },
+        {
+          "name_en": "One tunnel across networks",
+          "name_zh": "跨网络的单一隧道",
+          "idea_en": "The application sees one inner address while the device changes from Wi-Fi to cellular underneath.",
+          "idea_zh": "设备在底层从 Wi-Fi 换到蜂窝，应用只看到一个内层地址。",
+          "strength_en": "The application keeps one address across the change and needs no modification.",
+          "strength_zh": "换网前后应用使用同一地址，无需改动。",
+          "limit_en": "Measured only with other applications, not an LLM stream: in a 2023 test of a live video call leaving Wi-Fi for a private cellular network, the authors report a gap that ranged from under 1 s to between 1 and 2 s.",
+          "limit_zh": "只在其他应用上测过，不是 LLM 流：2023 年一项测试中，实时视频通话从 Wi-Fi 切到专用蜂窝网，作者报告的中断从不到 1 秒到 1 至 2 秒不等。",
+          "refs": [
+            {
+              "label": "Sathya et al., 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2312.15108"
+            }
+          ]
+        },
+        {
+          "name_en": "Shrink the state so it fits the handover window",
+          "name_zh": "压缩状态以赶上切换窗口",
+          "idea_en": "In split inference the device keeps part of the model; only a compressed intermediate activation follows it to the next edge node.",
+          "idea_zh": "切分推理中设备保留部分模型，只有压缩后的中间激活值随它转到下一个边缘节点。",
+          "strength_en": "MAPLE-Sec sends 160 bytes instead of 1,024; without compression 38% of handovers failed to finish the transfer at 4 Mb/s.",
+          "strength_zh": "MAPLE-Sec 只发 160 字节而非 1,024 字节；不压缩时，4 Mb/s 下 38% 的切换来不及传完。",
+          "limit_en": "A small security classifier on an emulated 5G link, not a chat session with a growing cache.",
+          "limit_zh": "对象是模拟 5G 链路上的小型安全分类模型，而不是缓存不断增长的对话会话。",
+          "refs": [
+            {
+              "label": "MAPLE-Sec, 2026",
+              "entry": "2026-10-29_arxiv-maple-sec-mobility-aware-partitioned-language-model-roaming-iot",
+              "url": "https://arxiv.org/abs/2610.37147"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-08",
+          "event_en": "Pallas quantifies how each forwarding hop raises token spacing when the provider stays behind.",
+          "event_zh": "Pallas 量化了提供方不动时每增加一跳转发对 token 间隔的影响。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.16477"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "MAPLE-Sec moves a compressed split-inference state at each emulated handover.",
+          "event_zh": "MAPLE-Sec 在每次模拟切换时迁移压缩后的切分推理状态。",
+          "entry": "2026-10-29_arxiv-maple-sec-mobility-aware-partitioned-language-model-roaming-iot",
+          "url": "https://arxiv.org/abs/2610.37147"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "WifiRoam releases a simulator for access-point handover strategies; it fixes the gap at 200 ms as an input rather than measuring it.",
+          "event_zh": "WifiRoam 发布接入点切换策略仿真器；其中 200 ms 中断是设定的输入，而非测量结果。",
+          "entry": "2026-12-24_arxiv-wifiroam-industrial-handover-simulator",
+          "url": "https://arxiv.org/abs/2612.36973"
+        }
+      ],
+      "shipping_en": "OpenAI's background mode lets a client resume a dropped stream by passing the last sequence number, for responses created with streaming on. LM Link connects a user's own devices whatever network they are on; its announcement does not say what happens to a running answer when the network changes.",
+      "shipping_zh": "OpenAI 的后台模式允许客户端凭最后的序号续传断开的流，前提是创建响应时已开启流式。LM Link 可在任意网络下连接用户自己的设备，但其发布文章没有说明换网时正在生成的回答会怎样。",
+      "shipping_refs": [
+        {
+          "label": "OpenAI background mode docs",
+          "entry": null,
+          "url": "https://developers.openai.com/api/docs/guides/background"
+        },
+        {
+          "label": "LM Link announcement, 2026",
+          "entry": null,
+          "url": "https://tailscale.com/blog/lm-link-remote-llm-access"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement of token gaps while a phone or glasses roam between access points of one home or enterprise Wi-Fi network.",
+          "zh": "没有手机或眼镜在同一家庭或企业 Wi-Fi 网络的接入点之间漫游时 token 间隔的实测。"
+        },
+        {
+          "en": "No study separates the radio gap, transport recovery and stream resumption within one LLM session.",
+          "zh": "没有研究在同一 LLM 会话中区分无线中断、传输层恢复和流续传各自的时间。"
+        },
+        {
+          "en": "No result compares staying with the old provider against moving to one near the new access point on a real wireless LAN.",
+          "zh": "没有在真实无线局域网上比较继续使用原提供方与换到新接入点附近提供方的结果。"
+        },
+        {
+          "en": "The upload side is not covered: what happens to a long prompt or image that is in flight when the link changes.",
+          "zh": "未覆盖上行：链路切换时正在传输的长提示词或图像会怎样。"
+        }
+      ]
+    }
+  ]
+}

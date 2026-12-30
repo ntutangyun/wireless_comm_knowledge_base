@@ -843,6 +843,51 @@
     text-transform: uppercase; letter-spacing: 0.04em;
     margin-bottom: 8px; font-family: var(--mono);
   }
+  /* State-of-the-art page of a topic (sota/<id>.json): threads, each with a
+     results table per metric, approaches, timeline, what ships, open problems. */
+  .sota { margin: 10px 0 0; }
+  .sota-head {
+    font-size: 11px; color: var(--fg-2); text-transform: uppercase;
+    letter-spacing: 0.04em; font-family: var(--mono); margin-bottom: 6px;
+  }
+  .sota-coverage { font-size: 12.5px; color: var(--fg-2); margin: 0 0 10px; max-width: 980px; }
+  .sota-thread {
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 10px 14px; margin: 0 0 10px;
+  }
+  .sota-thread > summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--fg); }
+  .sota-thread > summary .n { font-weight: 400; font-size: 12px; color: var(--fg-2); margin-left: 8px; }
+  .sota-summary { font-size: 14px; color: var(--fg); margin: 10px 0 4px; max-width: 980px; }
+  .sota h4 {
+    font-size: 12px; color: var(--fg-2); text-transform: uppercase;
+    letter-spacing: 0.04em; margin: 16px 0 6px;
+  }
+  .sota h5 { font-size: 13px; color: var(--fg); margin: 10px 0 4px; }
+  .sota h5 .unit { font-weight: 400; color: var(--fg-2); }
+  .sota-table-wrap { overflow-x: auto; }
+  .sota table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .sota th {
+    text-align: left; font-weight: 600; color: var(--fg-2);
+    border-bottom: 1px solid var(--border); padding: 4px 10px 4px 0; white-space: nowrap;
+  }
+  .sota td { border-bottom: 1px solid var(--border); padding: 6px 10px 6px 0; vertical-align: top; color: var(--fg); }
+  .sota tr:last-child td { border-bottom: 0; }
+  .sota td.val { font-weight: 700; min-width: 150px; }
+  .sota td.who { white-space: nowrap; color: var(--fg-2); }
+  .sota .ev {
+    display: inline-block; font-size: 11px; font-weight: 700; font-family: var(--mono);
+    border: 1px solid var(--fg-2); color: var(--fg); border-radius: 3px; padding: 0 5px; white-space: nowrap;
+  }
+  .sota .ev.sim, .sota .ev.claim { border-style: dashed; font-weight: 400; color: var(--fg-2); }
+  .sota a { color: var(--accent, #0b4ea2); text-decoration: underline; }
+  .sota a.kb { font-size: 11px; font-family: var(--mono); margin-left: 6px; }
+  .sota ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .sota li { margin: 3px 0; }
+  .sota .tl-date { font-family: var(--mono); font-size: 12px; color: var(--fg-2); margin-right: 8px; }
+  .sota-badge {
+    font-size: 11px; font-weight: 700; font-family: var(--mono);
+    border: 1px solid var(--fg-2); color: var(--fg); border-radius: 3px; padding: 0 5px; margin-left: 6px;
+  }
   .topic-narrative.empty {
     background: transparent; border-style: dashed;
     color: var(--fg-3); font-style: italic;
@@ -967,8 +1012,8 @@
 </head>
 <body>
 
-<script src="kb.js?v=5232e903" onerror="window.__KB_JS_FAILED=true"></script>
-<script src="sources.js?v=efe6cb40" onerror="window.__SRC_JS_FAILED=true"></script>
+<script src="kb.js?v=605cc9b6" onerror="window.__KB_JS_FAILED=true"></script>
+<script src="sources.js?v=c3464d32" onerror="window.__SRC_JS_FAILED=true"></script>
 <script src="taxonomy.js?v=342b2242" onerror="window.__TAX_JS_FAILED=true"></script>
 <!-- Mermaid for per-topic mindmap rendering. Two scripts:
        1. A synchronous regular script defines window.mermaidReady as a
@@ -1684,7 +1729,8 @@ function renderTopicsLanding() {
     const desc  = state.lang === "zh" ? (t.description_zh || t.description_en) : t.description_en;
     const counts =
       `<span class="pri">${labels.topic_count_primary(nPri)}</span>` +
-      (nSec ? `<span class="sec">${labels.topic_count_secondary(nSec)}</span>` : "");
+      (nSec ? `<span class="sec">${labels.topic_count_secondary(nSec)}</span>` : "") +
+      (a.sota && (a.sota.threads || []).length ? `<span class="sota-badge" title="${state.lang === "zh" ? "本主题有技术前沿页" : "This topic has a state-of-the-art page"}">SOTA · ${a.sota.threads.length}</span>` : "");
     const mix = mixLine(t.id);
     return `<article class="topic-card${empty}" data-topic="${escAttr(t.id)}">
       <div class="topic-head">
@@ -1742,6 +1788,74 @@ function renderTopicsLanding() {
   });
 }
 
+function sotaL(o, k) {
+  return state.lang === "zh" ? (o[k + "_zh"] || o[k + "_en"] || "") : (o[k + "_en"] || o[k + "_zh"] || "");
+}
+function sotaLink(x, tid, label) {
+  const text = label || x.label || x.who || "source";
+  let h = x.url ? `<a href="${escAttr(x.url)}" target="_blank" rel="noopener">${escHTML(text)} ↗</a>` : escHTML(text);
+  if (x.entry) {
+    const lang = state.lang !== "en" ? `&lang=${state.lang}` : "";
+    h += `<a class="kb" href="#tab=all&entry=${encodeURIComponent(x.entry)}${lang}" target="_blank" rel="noopener">${state.lang === "zh" ? "条目" : "entry"}</a>`;
+  }
+  return h;
+}
+const SOTA_EV = {
+  "field":        ["实地实测", "field", ""],
+  "testbed":      ["真实设备测试", "testbed", ""],
+  "emulated":     ["仿真链路/设备", "emulated", ""],
+  "simulated":    ["纯仿真", "simulated", "sim"],
+  "vendor-claim": ["厂商/作者自述", "stated, no method", "claim"],
+};
+function renderSota(sota, tid) {
+  if (!sota || !(sota.threads || []).length) return "";
+  const zh = state.lang === "zh";
+  const L = zh
+    ? { head: "技术前沿", rev: "复核于", threads: "个问题", res: "已知结果", app: "技术路线", tl: "前沿变化", ship: "产品与开源现状", open: "尚未解决",
+        c_res: "结果", c_cond: "条件", c_ev: "证据", c_who: "来源", a_name: "路线", a_idea: "思路", a_plus: "长处", a_minus: "局限", a_ref: "代表工作",
+        note: "所列为本知识库覆盖范围内已读到的结果；条件不同的结果并列给出，不作排名。", nores: "该问题暂无可比的数值结果。", recs: "条结果" }
+    : { head: "State of the art", rev: "reviewed", threads: "questions", res: "Known results", app: "Approaches", tl: "How the frontier moved", ship: "Products and open source", open: "Not yet shown",
+        c_res: "Result", c_cond: "Conditions", c_ev: "Evidence", c_who: "Source", a_name: "Approach", a_idea: "Idea", a_plus: "Strength", a_minus: "Limit", a_ref: "Representative work",
+        note: "Results read within this knowledge base's coverage; results under different conditions are listed side by side and are not ranked.", nores: "No comparable numeric result for this question yet.", recs: "results" };
+  const threads = sota.threads.map((th, i) => {
+    const metrics = {}; (th.metrics || []).forEach(m => { metrics[m.id] = m; });
+    const boards = (th.scoreboard || []).filter(b => (b.records || []).length).map(b => {
+      const m = metrics[b.metric] || {};
+      const rows = b.records.map(r => {
+        const ev = SOTA_EV[r.evidence] || [r.evidence, r.evidence, ""];
+        return `<tr><td class="val">${escHTML(r.value_text || String(r.value))}${r.baseline ? ` <span class="ev claim">${zh ? "对照基线" : "baseline"}</span>` : ""}</td>
+          <td>${escHTML(sotaL(r, "conditions"))}</td>
+          <td><span class="ev ${ev[2]}">${escHTML(zh ? ev[0] : ev[1])}</span></td>
+          <td class="who">${sotaLink(r, tid, r.who)}<br>${escHTML(r.date || "")}</td></tr>`;
+      }).join("");
+      return `<h5>${escHTML(sotaL(m, "label") || b.metric)} <span class="unit">(${escHTML(m.unit || "")}${(m.better === "higher" || m.better === "lower") ? (zh ? (m.better === "higher" ? "，越高越好" : "，越低越好") : (m.better === "higher" ? ", higher is better" : ", lower is better")) : ""})</span></h5>
+        <div class="sota-table-wrap"><table><thead><tr><th>${L.c_res}</th><th>${L.c_cond}</th><th>${L.c_ev}</th><th>${L.c_who}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }).join("");
+    const apps = (th.approaches || []).map(a =>
+      `<tr><td class="val">${escHTML(sotaL(a, "name"))}</td><td>${escHTML(sotaL(a, "idea"))}</td><td>${escHTML(sotaL(a, "strength"))}</td><td>${escHTML(sotaL(a, "limit"))}</td>
+       <td>${(a.refs || []).map(x => sotaLink(x, tid)).join("<br>")}</td></tr>`).join("");
+    const tl = (th.timeline || []).map(e =>
+      `<li><span class="tl-date">${escHTML(e.date || "")}</span>${escHTML(sotaL(e, "event"))} ${sotaLink(e, tid, zh ? "来源" : "source")}</li>`).join("");
+    const open = (th.open_problems || []).map(o => `<li>${escHTML(zh ? (o.zh || o.en) : (o.en || o.zh))}</li>`).join("");
+    const ship = sotaL(th, "shipping");
+    const shipRefs = (th.shipping_refs || []).map(x => sotaLink(x, tid)).join(" · ");
+    const n = (th.records || []).length;
+    return `<details class="sota-thread"${i === 0 ? " open" : ""}>
+      <summary>${escHTML(sotaL(th, "question"))}<span class="n">${n} ${L.recs}</span></summary>
+      <p class="sota-summary">${escHTML(sotaL(th, "summary"))}</p>
+      <h4>${L.res}</h4>${boards || `<p class="sota-coverage">${L.nores}</p>`}
+      ${apps ? `<h4>${L.app}</h4><div class="sota-table-wrap"><table><thead><tr><th>${L.a_name}</th><th>${L.a_idea}</th><th>${L.a_plus}</th><th>${L.a_minus}</th><th>${L.a_ref}</th></tr></thead><tbody>${apps}</tbody></table></div>` : ""}
+      ${tl ? `<h4>${L.tl}</h4><ul>${tl}</ul>` : ""}
+      ${ship ? `<h4>${L.ship}</h4><p class="sota-summary">${escHTML(ship)}${shipRefs ? "<br>" + shipRefs : ""}</p>` : ""}
+      ${open ? `<h4>${L.open}</h4><ul>${open}</ul>` : ""}
+    </details>`;
+  }).join("");
+  return `<section class="sota">
+    <div class="sota-head">${L.head} · ${L.rev} ${escHTML(sota.last_reviewed || "")} · ${sota.threads.length} ${L.threads}</div>
+    <p class="sota-coverage">${L.note} ${escHTML(sotaL(sota, "coverage"))}</p>
+    ${threads}
+  </section>`;
+}
 function renderTopicBreadcrumb() {
   const labels = t();
   const bc = document.getElementById("topic-breadcrumb");
@@ -1804,6 +1918,7 @@ function renderTopicBreadcrumb() {
       <span class="topic-name">${escHTML(label)}</span>
     </div>
     <p class="topic-detail-desc">${escHTML(desc || "")}</p>
+    ${renderSota(agg.sota, tid)}
     ${narrativeBlock}
     ${diagramBlock}`;
   document.getElementById("topic-back-btn").addEventListener("click", () => {

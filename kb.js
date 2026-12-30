@@ -7084,6 +7084,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p><strong>Multi-Link Operation (MLO)</strong> is the headline 802.11be / Wi-Fi 7 feature: a single STA-AP association spans multiple radio links across 2.4 / 5 / 6 GHz, with the link-set negotiated at association time and traffic dynamically allocated across links. The KB tracks MLO from three angles — protocol mechanics (STR / NSTR / SLO modes, link-add / remove flows), traffic-allocation research (cross-layer DRL, MAB-driven channel selection), and deployment data. The topic explicitly covers 802.11bn's MLO extensions; mechanism work that's specific to coordinated multi-AP belongs in <code>mapc-cosr</code> instead.</p>\n<p>In 2026 MLO crossed from &quot;advertised feature&quot; to &quot;deployed feature.&quot; <code>2026-05-04_cisco-wifi7-breakout-year-2026</code> argues 2026 is the inflection year, citing 500 M certified Wi-Fi 7 devices shipped (<code>2026-05-01_wifi7-deployment-milestone-2026</code>) and Q1 2026 vendor revenue spikes (<code>2026-05-04_realtek-wifi7-revenue-surge-q1-2026</code>, Extreme's 37 % Q3 unit-share <code>2026-05-04_extreme-networks-wifi7-momentum-q3</code>). Enterprise rollouts are concrete and large — Cisco's 6 000-AP Georgetown deployment (<code>2026-05-04_cisco-georgetown-wifi7-deployment</code>), HPE Aruba's 730 Series UTB AP (<code>2026-05-04_hpe-aruba-730-utb-wifi7-ap</code>), RUCKUS / Nokia OLAN integration (<code>2026-05-04_ruckus-nokia-wifi7-fiber-olan</code>). Academic work has shifted from &quot;does MLO help&quot; to &quot;how to schedule across links&quot; — <code>2026-05-01_arxiv-mlo-drl-lstm-cross-layer</code> (DRL + LSTM cross-layer optimisation), <code>2026-05-02_arxiv-mab-llm-mlo-channel-allocation</code> (MAB + LLM channel allocation).</p>\n<p>Watch for: 802.11bn extensions of MLO (per-link MAC privacy); NSTR vs STR deployment patterns from real telemetry; MLO-roam mechanisms (the bridge into <code>roaming-mobility</code>); per-link energy-tradeoff measurements (bridge into <code>energy-power-save</code>).</p>",
       "narrative_html_zh": "<p><strong>多链路操作（MLO）</strong>是 802.11be / Wi-Fi 7 的旗舰特性：单一 STA-AP 关联可同时跨 2.4 / 5 / 6 GHz 上的多条射频链路，链路集合在关联时协商，流量按链路动态分配。本 KB 从三个角度追踪 MLO——协议机制（STR / NSTR / SLO 模式、链路增删流程）、流量分配研究（跨层 DRL、MAB 驱动的信道选择）、以及部署数据。主题明确覆盖 802.11bn 对 MLO 的扩展；与&quot;协调多 AP&quot;专属的机制工作归 <code>mapc-cosr</code>。</p>\n<p>2026 年 MLO 从&quot;宣传特性&quot;跨入&quot;部署特性&quot;。<code>2026-05-04_cisco-wifi7-breakout-year-2026</code> 主张 2026 是拐点之年，引用 5 亿台 Wi-Fi 7 认证设备出货量（<code>2026-05-01_wifi7-deployment-milestone-2026</code>）以及 2026 年 Q1 的厂商营收激增（<code>2026-05-04_realtek-wifi7-revenue-surge-q1-2026</code>、Extreme 在 Q3 的 37% 出货占比 <code>2026-05-04_extreme-networks-wifi7-momentum-q3</code>）。企业部署既具体又规模化——Cisco 在 Georgetown 的 6,000 AP 部署（<code>2026-05-04_cisco-georgetown-wifi7-deployment</code>）、HPE Aruba 730 系列 UTB AP（<code>2026-05-04_hpe-aruba-730-utb-wifi7-ap</code>）、RUCKUS / Nokia OLAN 整合（<code>2026-05-04_ruckus-nokia-wifi7-fiber-olan</code>）。学界工作已从&quot;MLO 有效吗&quot;转向&quot;跨链路如何调度&quot;——<code>2026-05-01_arxiv-mlo-drl-lstm-cross-layer</code>（DRL + LSTM 跨层优化）、<code>2026-05-02_arxiv-mab-llm-mlo-channel-allocation</code>（MAB + LLM 信道分配）。</p>\n<p>待关注：802.11bn 对 MLO 的扩展（每链路 MAC 隐私）；来自真实遥测的 NSTR vs STR 部署模式；MLO-roam 机制（与 <code>roaming-mobility</code> 的桥梁）；每链路能耗权衡的测量（与 <code>energy-power-save</code> 的桥梁）。</p>",
       "narrative_last_updated": "2026-05-05",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((MLO))\n    Modes\n      STR\n      NSTR\n      SLO\n    Mechanics\n      Link-add / link-remove\n      Per-link MAC privacy\n      Cross-link consistency\n    Research\n      DRL + LSTM cross-layer\n      MAB + LLM channel allocation\n      Traffic-allocation policies\n    Deployment 2026\n      500M certified Wi-Fi 7 devices\n      Cisco Georgetown 6000 APs\n      HPE Aruba 730 UTB\n      RUCKUS / Nokia OLAN\n    Bridges\n      mapc-cosr (multi-AP only)\n      roaming-mobility (MLO-roam)\n      energy-power-save (per-link cost)",
       "diagram_mmd_en": "mindmap\n  root((MLO))\n    Modes\n      STR\n      NSTR\n      SLO\n    Mechanics\n      Link-add / link-remove\n      Per-link MAC privacy\n      Cross-link consistency\n    Research\n      DRL + LSTM cross-layer\n      MAB + LLM channel allocation\n      Traffic-allocation policies\n    Deployment 2026\n      500M certified Wi-Fi 7 devices\n      Cisco Georgetown 6000 APs\n      HPE Aruba 730 UTB\n      RUCKUS / Nokia OLAN\n    Bridges\n      mapc-cosr (multi-AP only)\n      roaming-mobility (MLO-roam)\n      energy-power-save (per-link cost)",
       "diagram_mmd_zh": "mindmap\n  root((MLO 多链路操作))\n    模式\n      STR\n      NSTR\n      SLO\n    机制\n      链路增删\n      每链路 MAC 隐私\n      跨链路一致性\n    研究\n      DRL + LSTM 跨层\n      MAB + LLM 信道分配\n      流量分配策略\n    2026 部署\n      5 亿台已认证 Wi-Fi 7 设备\n      Cisco Georgetown 6000 AP\n      HPE Aruba 730 UTB\n      RUCKUS / Nokia OLAN\n    桥接\n      mapc-cosr（仅多 AP）\n      roaming-mobility（MLO-roam）\n      energy-power-save（每链路开销）",
@@ -7142,6 +7143,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin holds <strong>multi-AP coordination</strong> in 802.11bn — Coordinated Spatial Reuse (Co-SR), Coordinated Beamforming (Co-BF), Non-Primary Channel Access (NPCA), Distributed Resource Units (DRU) — and the older but related multi-user MIMO / OFDMA literature whose modern extensions live alongside Co-SR. MAPC is the central new bn mechanism: neighbouring APs that used to back-off-then-transmit now coordinate to transmit <em>together</em> under a controlled rule. The bin also covers MediaTek's DSO+ family and similar vendor extensions for legacy-client subchannel allocation.</p>\n<p>The KB's MAPC research is heavily ML / RL: hierarchical multi-armed bandits for Co-SR group selection (<code>2026-05-01_arxiv-hmab-co-sr</code>), coordinated bandits with reward-sharing (<code>2026-05-01_arxiv-ma-mab-spatial-reuse</code>), supervised ML for Co-SR scheduling (<code>2026-05-01_arxiv-ml-co-sr-scheduling</code>), and LLM-agents applied to MAPC (<code>2026-05-01_arxiv-mapc-llm-agents</code>). Performance work includes throughput analysis of Co-TDMA on bn (<code>2026-05-01_arxiv-co-tdma-802-11bn</code>), Co-SR latency analysis under Wi-Fi 8 constraints (<code>2026-05-01_arxiv-wifi8-latency-co-sr</code>), and NPCA modelling (<code>2026-05-04_arxiv-npca-802-11bn-modeling</code>). On the industry side, MediaTek's DSO+ shipped at WWC Mountain View 2026 (<code>2026-05-04_mediatek-wwc-dso-plus</code>) — bringing Wi-Fi 8 sub-channel allocation benefits to legacy Wi-Fi 6 / 7 clients via vendor IE.</p>\n<p>Watch for: standards-track resolution of Co-SR group-formation primitives in TGbn D2.0 (July 2026); how the &quot;limit to 2 simultaneous APs&quot; rule shifts as comments are addressed; cross-vendor MAPC interop testing (today the proposals are mostly intra-vendor); embodiments of the academic ML schemes in vendor silicon (which would land as products in the industry sub-axis of this bin).</p>",
       "narrative_html_zh": "<p>本桶覆盖 802.11bn 中的<strong>多 AP 协调</strong>——协调空间复用（Co-SR）、协调波束成形（Co-BF）、非主信道接入（NPCA）、分布式资源单元（DRU）——以及更早但相关的 MU-MIMO / OFDMA 文献，其现代延伸与 Co-SR 同处一线。MAPC 是 bn 的核心新机制：相邻 AP 由&quot;退避后发射&quot;转向受控规则下的&quot;协同发射&quot;。本桶亦覆盖 MediaTek DSO+ 等厂商面向遗留客户端子信道分配的扩展。</p>\n<p>本 KB 的 MAPC 研究偏 ML / RL：用于 Co-SR 组选择的层级 MAB（<code>2026-05-01_arxiv-hmab-co-sr</code>）、带奖励共享的协调 MAB（<code>2026-05-01_arxiv-ma-mab-spatial-reuse</code>）、有监督 ML 调度 Co-SR（<code>2026-05-01_arxiv-ml-co-sr-scheduling</code>）、应用于 MAPC 的 LLM 智能体（<code>2026-05-01_arxiv-mapc-llm-agents</code>）。性能工作涵盖 bn 上 Co-TDMA 的吞吐分析（<code>2026-05-01_arxiv-co-tdma-802-11bn</code>）、Wi-Fi 8 约束下 Co-SR 时延分析（<code>2026-05-01_arxiv-wifi8-latency-co-sr</code>）和 NPCA 建模（<code>2026-05-04_arxiv-npca-802-11bn-modeling</code>）。产业侧，MediaTek 的 DSO+ 在 2026 年 WWC Mountain View 落地（<code>2026-05-04_mediatek-wwc-dso-plus</code>）——通过厂商 IE 将 Wi-Fi 8 子信道分配收益带给遗留 Wi-Fi 6 / 7 客户端。</p>\n<p>待关注：TGbn D2.0（2026 年 7 月）中 Co-SR 组建立原语的标准化解决；&quot;同时最多 2 个 AP&quot;规则随评审推进的演变；跨厂商 MAPC 互操作测试（目前提案多为同厂商内部）；学界 ML 方案在厂商芯片中的具体实施（将以产品形式落入本桶的工业子轴）。</p>",
       "narrative_last_updated": "2026-05-05",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((MAPC / Co-SR))\n    Standards\n      Co-SR group formation\n      Co-BF coordinated beamforming\n      NPCA non-primary channel access\n      DRU distributed resource units\n      TGbn D2.0 ballot Jul 2026\n    ML / RL\n      Hierarchical MAB (hmab-co-sr)\n      Reward-sharing MAB\n      Supervised ML scheduling\n      LLM agents for MAPC\n    Performance models\n      Co-TDMA throughput on bn\n      Co-SR latency under Wi-Fi 8\n      NPCA modelling\n    Vendor extensions\n      MediaTek DSO+ at WWC 2026\n    Watch\n      Cross-vendor MAPC interop\n      Two-AP simultaneous limit",
       "diagram_mmd_en": "mindmap\n  root((MAPC / Co-SR))\n    Standards\n      Co-SR group formation\n      Co-BF coordinated beamforming\n      NPCA non-primary channel access\n      DRU distributed resource units\n      TGbn D2.0 ballot Jul 2026\n    ML / RL\n      Hierarchical MAB (hmab-co-sr)\n      Reward-sharing MAB\n      Supervised ML scheduling\n      LLM agents for MAPC\n    Performance models\n      Co-TDMA throughput on bn\n      Co-SR latency under Wi-Fi 8\n      NPCA modelling\n    Vendor extensions\n      MediaTek DSO+ at WWC 2026\n    Watch\n      Cross-vendor MAPC interop\n      Two-AP simultaneous limit",
       "diagram_mmd_zh": "mindmap\n  root((MAPC / Co-SR 多 AP 协调))\n    标准化\n      Co-SR 组建立\n      Co-BF 协调波束成形\n      NPCA 非主信道接入\n      DRU 分布式资源单元\n      TGbn D2.0 投票 2026-07\n    机器学习 / 强化学习\n      分层 MAB（hmab-co-sr）\n      奖励共享 MAB\n      有监督 ML 调度\n      LLM 智能体驱动 MAPC\n    性能模型\n      bn 下 Co-TDMA 吞吐\n      Wi-Fi 8 下 Co-SR 时延\n      NPCA 建模\n    厂商扩展\n      MediaTek DSO+（WWC 2026）\n    关注\n      跨厂商 MAPC 互操作\n      双 AP 同时上限",
@@ -7270,6 +7272,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin is the home for <strong>Restricted Target Wake Time (R-TWT)</strong> and the broader low-latency / deterministic-delivery research that orbits it. R-TWT — defined in 802.11be and extended in 802.11bn — gives an AP the ability to schedule protected airtime windows for specific traffic classes (XR, real-time video, agent traffic) inside which contention is suppressed. The bin also covers latency-bounded link-layer redesigns that aren't strictly TWT-based, like NSDI'26 &quot;Law&quot; (<code>2026-05-03_nsdi-law-802-11-low-latency-link-layer</code>), which targets the queueing / rate-adaptation / retry triad that bottlenecks ultra-low-latency video over Wi-Fi.</p>\n<p>KB coverage today is academic-heavy: R-TWT delay modelling for real-time apps (<code>2026-05-03_arxiv-rtwt-rta-delay-model</code>), backporting deterministic TWT to Wi-Fi 6 (<code>2026-05-03_arxiv-twt-deterministic-scheduling-wifi6</code>), and adaptive contention control for next-gen real-time (<code>2026-05-01_arxiv-blade-adaptive-contention</code>). The throughput-oriented side of Co-SR appears here as a secondary topic on <code>2026-05-01_arxiv-wifi8-latency-co-sr</code> (Wi-Fi 8 latency via Co-SR — primary <code>mapc-cosr</code>).</p>\n<p>Watch for: vendor measurements of XR / cloud-gaming latency under R-TWT (the gap between paper-level claims and shipping-product claims is still wide); scheduling-primitive proposals in TGbn that combine R-TWT with MLO link selection; how <code>wifi-for-ai</code> claims become measurable when papers carry AI-workload signatures rather than synthetic traffic.</p>",
       "narrative_html_zh": "<p>本桶是 <strong>受限目标唤醒时间（R-TWT）</strong> 及其周边低时延 / 确定性交付研究的归属。R-TWT 在 802.11be 中定义、在 802.11bn 中扩展，使 AP 能为特定业务类别（XR、实时视频、智能体流量）安排受保护的空口窗口，在窗口内抑制争用。本桶亦覆盖非纯 TWT 的有时延界链路层重设计，例如 NSDI'26 &quot;Law&quot;（<code>2026-05-03_nsdi-law-802-11-low-latency-link-layer</code>），其目标是 Wi-Fi 上限制超低时延视频的&quot;队列 / 速率自适应 / 重传&quot;三元组瓶颈。</p>\n<p>当前 KB 覆盖偏学术：实时应用的 R-TWT 时延建模（<code>2026-05-03_arxiv-rtwt-rta-delay-model</code>）、Wi-Fi 6 上的确定性 TWT 回植（<code>2026-05-03_arxiv-twt-deterministic-scheduling-wifi6</code>）、面向下一代实时应用的自适应争用控制（<code>2026-05-01_arxiv-blade-adaptive-contention</code>）。Co-SR 的吞吐侧以次属形式出现在 <code>2026-05-01_arxiv-wifi8-latency-co-sr</code>（Wi-Fi 8 通过 Co-SR 降时延——主属 <code>mapc-cosr</code>）。</p>\n<p>待关注：R-TWT 下 XR / 云游戏时延的厂商测量（论文级宣称与产品级宣称之间仍有较大落差）；TGbn 中将 R-TWT 与 MLO 链路选择联合的调度原语提案；当论文携带 AI 工作负载特征而非合成流量时，<code>wifi-for-ai</code> 的宣称如何变得可测量。</p>",
       "narrative_last_updated": "2026-05-05",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((R-TWT / Low latency))\n    Standards\n      R-TWT in 802.11be\n      R-TWT extensions in 802.11bn\n      Protected airtime windows\n    Research\n      RTA delay model (rtwt-rta)\n      Deterministic TWT on Wi-Fi 6\n      BLADE adaptive contention\n      NSDI'26 Law link-layer redesign\n    Co-SR axis\n      Wi-Fi 8 latency via Co-SR\n    Bridges\n      mapc-cosr (throughput side)\n      wifi-for-ai (XR / agent traffic)\n      energy-power-save (TWT energy)\n    Watch\n      Vendor XR / cloud-gaming latency\n      R-TWT + MLO link-selection primitives",
       "diagram_mmd_en": "mindmap\n  root((R-TWT / Low latency))\n    Standards\n      R-TWT in 802.11be\n      R-TWT extensions in 802.11bn\n      Protected airtime windows\n    Research\n      RTA delay model (rtwt-rta)\n      Deterministic TWT on Wi-Fi 6\n      BLADE adaptive contention\n      NSDI'26 Law link-layer redesign\n    Co-SR axis\n      Wi-Fi 8 latency via Co-SR\n    Bridges\n      mapc-cosr (throughput side)\n      wifi-for-ai (XR / agent traffic)\n      energy-power-save (TWT energy)\n    Watch\n      Vendor XR / cloud-gaming latency\n      R-TWT + MLO link-selection primitives",
       "diagram_mmd_zh": "mindmap\n  root((R-TWT 与低时延))\n    标准化\n      802.11be 中的 R-TWT\n      802.11bn 中的 R-TWT 扩展\n      受保护的空中时间窗\n    研究\n      RTA 时延模型（rtwt-rta）\n      Wi-Fi 6 上的确定性 TWT\n      BLADE 自适应竞争\n      NSDI'26 Law 链路层重构\n    Co-SR 轴\n      Wi-Fi 8 经 Co-SR 降时延\n    桥接\n      mapc-cosr（吞吐侧）\n      wifi-for-ai（XR / 智能体流量）\n      energy-power-save（TWT 能耗）\n    关注\n      厂商 XR / 云游戏时延\n      R-TWT + MLO 链路选择原语",
@@ -7353,6 +7356,2936 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This is the largest standards-track bin in the KB and covers everything that uses Wi-Fi signals to measure the <em>physical environment</em>: 802.11bf (the WLAN-sensing standard, ratified 2024), Channel State Information (CSI) processing, RF fingerprinting (RFF), and downstream applications. The 802.11bf standard defines four sensing configurations (monostatic / bistatic / multistatic / passive), guard-interval and signalling rules, and a sensing-procedure exchange. RFF — adjacent rather than 802.11bf-native — uses physical-layer hardware imperfections to identify a transmitter independent of MAC.</p>\n<p>KB coverage spans (a) protocol-side modelling — <code>2026-05-01_arxiv-bf-ax-coexistence-ns3</code> (bf-vs-ax coexistence in ns-3), <code>2026-05-01_arxiv-multiband-passive-sensing</code> (sub-7 GHz beacons + mmWave TRN fields together); (b) ML-pipeline research — <code>2026-05-01_arxiv-wukong-neuro-wideband-sensing</code> (Transformer + diffusion CSI synthesis), <code>2026-05-01_arxiv-rf-lego-deep-unrolling</code> (deep-unrolling SP+DL components), <code>2026-05-04_arxiv-am-fm-wifi-foundation-model</code> (foundation model on 9.2 M CSI samples), <code>2026-05-01_arxiv-ssl-wifi-sensing-tutorial</code> (self-supervised tutorial); (c) meta-learning + domain adaptation for fingerprint reuse across rooms — <code>2026-05-12_arxiv-mu-shot-fi-multiuser-sensing</code> (source-free unsupervised DA, Hungarian-matched permutation-invariant prediction) and <code>2026-05-14_arxiv-envcoloc-wifi-localization</code> (environment-conditioned latent diffusion that generates per-room parameter offsets from Fresnel-zone material descriptors extracted from LiDAR point clouds — closes the loop between geometric environment descriptors and meta-learned fingerprint adaptation with 10-sample support); (d) applications — respiratory monitoring (<code>2026-05-04_arxiv-respirfi-respiratory-wifi-csi</code>), bandwidth-constrained activity recognition (<code>2026-05-01_arxiv-ibis-csi-bandwidth-constrained</code>), multi-user activity counting (<code>2026-05-03_arxiv-multiuser-wifi-sensing-counting</code>), federated indoor localisation (<code>2026-05-01_arxiv-fedwiloc-federated-localization</code>), RSSI-only sensing (<code>2026-05-03_arxiv-wirssi-rssi-only-wifi-sensing</code>), fall detection (<code>2026-05-12_arxiv-wifi-fall-detection-physics-transformer</code>).</p>\n<p>Watch for: productisation milestones — the gap between published sensing accuracy (often 95-100 %) and what ships in commercial APs is the leading indicator of whether sensing becomes a real Wi-Fi 8 selling point; whether geometric-descriptor conditioning (à la EnvCoLoc) starts appearing in commercial site-survey tools; RFF-based device-fingerprint defenses (cross-references to <code>security-privacy</code>); regulatory developments around sensing privacy.</p>",
       "narrative_html_zh": "<p>这是本 KB 中最大的标准化方向桶，涵盖一切利用 Wi-Fi 信号测量<em>物理环境</em>的工作：802.11bf（WLAN 感知标准，2024 年通过）、信道状态信息（CSI）处理、射频指纹（RFF），以及下游应用。802.11bf 定义了四种感知配置（单 / 双 / 多 / 被动站点）、保护间隔与信令规则，以及感知过程交互。RFF 邻近而非 802.11bf 原生，利用物理层硬件不完美性识别发射机，与 MAC 无关。</p>\n<p>KB 覆盖跨越 (a) 协议侧建模——<code>2026-05-01_arxiv-bf-ax-coexistence-ns3</code>（bf 与 ax 在 ns-3 中的共存）、<code>2026-05-01_arxiv-multiband-passive-sensing</code>（sub-7 GHz 信标 + mmWave TRN 字段组合）；(b) ML 管线研究——<code>2026-05-01_arxiv-wukong-neuro-wideband-sensing</code>（Transformer + 扩散 CSI 合成）、<code>2026-05-01_arxiv-rf-lego-deep-unrolling</code>（深度展开 SP+DL 组件）、<code>2026-05-04_arxiv-am-fm-wifi-foundation-model</code>（9.2M CSI 样本的基础模型）、<code>2026-05-01_arxiv-ssl-wifi-sensing-tutorial</code>（自监督教程）；(c) 用于跨房间指纹复用的元学习 + 域适应——<code>2026-05-12_arxiv-mu-shot-fi-multiuser-sensing</code>（无源无监督 DA，匈牙利匹配的置换不变预测）与 <code>2026-05-14_arxiv-envcoloc-wifi-localization</code>（环境条件潜空间扩散，由 LiDAR 点云提取的菲涅尔区材料描述符生成针对房间的参数偏移量，在 10 样本支持下闭合了几何环境描述符与元学习指纹适配之间的回路）；(d) 应用——呼吸监测（<code>2026-05-04_arxiv-respirfi-respiratory-wifi-csi</code>）、带宽受限的活动识别（<code>2026-05-01_arxiv-ibis-csi-bandwidth-constrained</code>）、多用户活动计数（<code>2026-05-03_arxiv-multiuser-wifi-sensing-counting</code>）、联邦室内定位（<code>2026-05-01_arxiv-fedwiloc-federated-localization</code>）、纯 RSSI 感知（<code>2026-05-03_arxiv-wirssi-rssi-only-wifi-sensing</code>）、跌倒检测（<code>2026-05-12_arxiv-wifi-fall-detection-physics-transformer</code>）。</p>\n<p>待关注：产品化节点——已发表的感知精度（常 95–100%）与商用 AP 实装能力之间的差距，是判断感知能否成为 Wi-Fi 8 真实卖点的领先指标；几何描述符条件化（如 EnvCoLoc）是否会出现在商用现场勘测工具中；基于 RFF 的设备指纹防御（与 <code>security-privacy</code> 交叉）；感知隐私相关的监管动态。</p>",
       "narrative_last_updated": "2026-05-14",
+      "sota": {
+        "schema_version": 1,
+        "topic": "sensing-csi",
+        "last_reviewed": "2026-12-30",
+        "coverage_en": "Read: all 81 primary knowledge-base entries on Wi-Fi sensing and the secondary entries on attacks and localization, plus surveys, dataset papers, landmark systems from 2015 on, vendor pages and one regulatory filing. Numbers are the authors’ or vendors’ own and most have not been independently repeated. Blind spots: several older papers could be read only as abstracts or project pages; commercial Wi-Fi sensing vendors publish few measured results; Chinese-language products were not searched. Kinds of entries that got no thread: continual learning and shift detection after deployment; CSI simulation and the fidelity of synthetic data; how bandwidth, spectrum layout and report rate affect sensing; channel sounding and detection of transmit precoding in CSI; sensing with several stations or cooperating edge devices; Wi-Fi-guided navigation for robots; sensing of materials and objects (water conductivity, concealed objects, passive transponders); antenna hardware and visualization tools.",
+        "coverage_zh": "已阅读：知识库中全部 81 篇 Wi-Fi 感知主条目，以及涉及攻击与定位的次要条目；另有综述、数据集论文、2015 年以来的代表性系统、厂商页面和一份监管文件。数值均为作者或厂商自述，多数未经独立复现。盲区：部分较早论文只能读到摘要或项目页；商用 Wi-Fi 感知厂商很少公布实测结果；未检索中文市场产品。未单列主题的条目类型：部署后的持续学习与分布偏移检测；CSI 仿真与合成数据的保真度；带宽、频谱布局和上报速率对感知的影响；信道测量以及从 CSI 中检测发射预编码；多站点或多台边缘设备协同感知；面向机器人的 Wi-Fi 引导导航；材料与物体感知（水电导率、隐藏物品、无源应答器）；天线硬件与可视化工具。",
+        "threads": [
+          {
+            "id": "activity-new-room",
+            "question_en": "How well does activity or gesture recognition hold up in a room, or with a person, that was not in the training data?",
+            "question_zh": "换到训练数据中没有的房间或用户后，活动识别和手势识别还能保持多少准确率？",
+            "summary_en": "Within the training rooms, channel state information (CSI) and beamforming feedback classifiers report 88 to 98% on small activity sets. On a held-out room or user the same kind of model typically falls to roughly 25 to 65%, and the public in-the-wild benchmark CSI-Bench gives about 55% for five activities. Results of 70 to 95% in new conditions exist, but they come with known transmitter and receiver geometry, a handful of labelled samples from the new room, or a small gesture set. Language-aligned models now also recognise some activities that had no Wi-Fi training samples, though the sources read report no such test in a new room.",
+            "summary_zh": "在训练过的房间内，基于信道状态信息（CSI）和波束成形反馈的分类器在小规模活动集上报告 88%–98% 的准确率。换到未见过的房间或用户后，同类模型通常降到约 25%–65%；公开的真实环境基准 CSI-Bench 上，五类活动约为 55%。也有在新条件下达到 70%–95% 的结果，但前提是已知收发机几何位置、在新房间采集少量标注样本，或只识别少数几种手势。与语言对齐的模型已能识别部分没有 Wi-Fi 训练样本的活动，但所读资料中没有它们在新房间内的测试结果。",
+            "metrics": [
+              {
+                "id": "accuracy_new_domain",
+                "label_en": "Accuracy in a new room, user or geometry",
+                "label_zh": "新房间 / 新用户 / 新几何布局下的准确率",
+                "unit": "%",
+                "better": "higher"
+              },
+              {
+                "id": "accuracy_same_domain",
+                "label_en": "Accuracy in the training rooms",
+                "label_zh": "训练房间内的准确率",
+                "unit": "%",
+                "better": "higher"
+              },
+              {
+                "id": "accuracy_unseen_activity",
+                "label_en": "Accuracy on activities absent from training",
+                "label_zh": "训练中未出现的活动的准确率",
+                "unit": "%",
+                "better": "higher"
+              }
+            ],
+            "records": [
+              {
+                "metric": "accuracy_new_domain",
+                "value": 82.6,
+                "value_text": "82.6% to 92.4% cross-domain (lower end plotted); 92.7% in-domain",
+                "conditions_en": "Gestures; new environments, locations and body orientations, no retraining; commodity Wi-Fi; figures as given in the paper’s abstract",
+                "conditions_zh": "手势识别；新环境、新位置、新朝向，不重新训练；商用 Wi-Fi；数值取自论文摘要",
+                "evidence": "testbed",
+                "who": "Widar3.0 (Zheng et al.)",
+                "date": "2019-06-12",
+                "entry": null,
+                "url": "https://doi.org/10.1145/3307334.3326081"
+              },
+              {
+                "metric": "accuracy_new_domain",
+                "value": 90.51,
+                "value_text": "94.97%, 90.51% and 93.09% depending on the training room (lowest shown)",
+                "conditions_en": "20 activities, 3 subjects, 3 rooms; beamforming feedback at 5 GHz / 80 MHz; fine-tuned with 15 s of new data from the target room",
+                "conditions_zh": "20 种活动、3 名受试者、3 个房间；5 GHz / 80 MHz 波束成形反馈；用目标房间 15 秒新数据微调",
+                "evidence": "testbed",
+                "who": "BeamSense (Haque et al.)",
+                "date": "2023-03-16",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2303.09687"
+              },
+              {
+                "metric": "accuracy_new_domain",
+                "value": 54.92,
+                "value_text": "54.92% ± 0.98 cross-environment (88.06% in-distribution with multi-task training); 54.72% cross-user, 61.82% cross-device",
+                "conditions_en": "5 activities, Transformer baseline, no adaptation; commercial edge devices, CSI-Bench multi-task set",
+                "conditions_zh": "5 类活动，Transformer 基线，不做适配；商用边缘设备，CSI-Bench 多任务数据集",
+                "evidence": "testbed",
+                "who": "CSI-Bench (Zhu et al.)",
+                "date": "2025-05-28",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2505.21866"
+              },
+              {
+                "metric": "accuracy_new_domain",
+                "value": 56.0,
+                "value_text": "0.560 with 10 labels per class (0.812 with 40); baseline 0.408",
+                "conditions_en": "MM-Fi dataset, action recognition, one of four environments held out; nine-model ensemble; Wi-Fi CSI, offline",
+                "conditions_zh": "MM-Fi 数据集动作识别，四个环境留一；九模型集成；Wi-Fi CSI，离线评估",
+                "evidence": "testbed",
+                "who": "Dec-H (Lei Wang)",
+                "date": "2026-11-19",
+                "entry": "2026-11-23_arxiv-dec-h-whitening-ensembles-cross-environment-wifi-action-recognition",
+                "url": "https://arxiv.org/abs/2611.25831"
+              },
+              {
+                "metric": "accuracy_new_domain",
+                "value": 24.71,
+                "value_text": "0.2471 on the held-out environment (0.9386 within-domain)",
+                "conditions_en": "MM-Fi dataset, 27 activities, 40 subjects; strongest CSI pipeline in that paper, no target labels; offline",
+                "conditions_zh": "MM-Fi 数据集，27 类活动、40 名受试者；该文最强 CSI 流水线，不使用目标域标注；离线评估",
+                "evidence": "testbed",
+                "who": "Lei Wang (Dianchi College)",
+                "date": "2026-12-24",
+                "entry": "2026-12-25_arxiv-geometry-first-csi-pretraining-cross-env",
+                "url": "https://arxiv.org/abs/2612.41064"
+              },
+              {
+                "metric": "accuracy_new_domain",
+                "value": 28,
+                "value_text": "as low as 28% cross-environment; up to 65% cross-user; 88 to 98% in the same context",
+                "conditions_en": "5 classes, 3 users, 3 rooms; 802.11ax CSI, 1x4 antennas at 5 GHz; compact CNN",
+                "conditions_zh": "5 个类别、3 名用户、3 个房间；802.11ax CSI，5 GHz 1×4 天线；小型 CNN",
+                "evidence": "testbed",
+                "who": "XAI2CSI (Guarino et al.)",
+                "date": "2026-08-31",
+                "entry": "2026-09-02_arxiv-xai2csi-explainable-wifi-csi-har",
+                "url": "https://arxiv.org/abs/2608.31034"
+              },
+              {
+                "metric": "accuracy_new_domain",
+                "value": 72.14,
+                "value_text": "72.14% (62.20% for the convolutional baseline)",
+                "conditions_en": "Widar3.0 dataset, 6 gestures, six receivers, cross-room test; complex CSI tokenizer with ResNet18",
+                "conditions_zh": "Widar3.0 数据集，6 种手势、6 个接收机，跨房间测试；复数 CSI 分词器加 ResNet18",
+                "evidence": "testbed",
+                "who": "TGT (Ziyi Wang et al.)",
+                "date": "2026-10-05",
+                "entry": "2026-10-23_arxiv-trajectory-guided-tokenization-complex-csi-wifi-sensing",
+                "url": "https://arxiv.org/abs/2610.06288"
+              },
+              {
+                "metric": "accuracy_new_domain",
+                "value": 89.2,
+                "value_text": "89.2% averaged over six extrapolation settings (69.1% for WiGRUNT)",
+                "conditions_en": "Widar3.0 dataset, 6 gestures; six endpoint-extrapolation settings (unseen orientations and receiver combinations); transmitter and receiver coordinates known",
+                "conditions_zh": "Widar3.0 数据集，6 种手势；六种端点外推设置（未见过的朝向与接收机组合）；已知收发机坐标",
+                "evidence": "testbed",
+                "who": "MotionQ (Zhang et al.)",
+                "date": "2026-09-10",
+                "entry": "2026-09-15_arxiv-motionq-wifi-gesture-cross-observation",
+                "url": "https://arxiv.org/abs/2609.11818"
+              },
+              {
+                "metric": "accuracy_new_domain",
+                "value": 67.1,
+                "value_text": "67.1% averaged over three receivers (80.4% line of sight, 54.2% obstructed)",
+                "conditions_en": "4 similar gestures, 10 adults, leave-one-person-out, same office; 5 GHz / 80 MHz, ASUS RT-AC86U",
+                "conditions_zh": "4 种相近手势、10 名成人，留一人测试，同一办公室；5 GHz / 80 MHz，ASUS RT-AC86U",
+                "evidence": "testbed",
+                "who": "DoRF++ (Hasanzadeh and Valaee)",
+                "date": "2026-08-09",
+                "entry": "2026-08-19_arxiv-dorf-doppler-radiance-fields-wifi-sensing",
+                "url": "https://arxiv.org/abs/2608.08381"
+              },
+              {
+                "metric": "accuracy_same_domain",
+                "value": 97.99,
+                "value_text": "97.99% (98.27% macro-F1)",
+                "conditions_en": "11 activities, beamforming feedback, living room and kitchen; rooms and people shared between training and test; 10,319 parameters",
+                "conditions_zh": "11 类活动，波束成形反馈，客厅与厨房；训练与测试共用房间和人员；10,319 个参数",
+                "evidence": "testbed",
+                "who": "BeamMamba",
+                "date": "2026-12-09",
+                "entry": "2026-12-11_arxiv-beammamba-multiscale-state-space-wifi-bfi-activity-classification",
+                "url": "https://arxiv.org/abs/2612.14895"
+              },
+              {
+                "metric": "accuracy_same_domain",
+                "value": 90.16,
+                "value_text": "90.16% with a frozen backbone (91.06% fine-tuned)",
+                "conditions_en": "12 activities, 8 people, 3 environments; beamforming feedback from two links, 5 GHz / 80 MHz; split by recording",
+                "conditions_zh": "12 类活动、8 人、3 个环境；两条链路的波束成形反馈，5 GHz / 80 MHz；按录制划分",
+                "evidence": "testbed",
+                "who": "BeamLens (Zhang et al.)",
+                "date": "2026-11-12",
+                "entry": "2026-11-16_arxiv-beamlens-wifi-beamforming-feedback-human-sensing",
+                "url": "https://arxiv.org/abs/2611.16185"
+              },
+              {
+                "metric": "accuracy_unseen_activity",
+                "value": 69.58,
+                "value_text": "69.58% on seven held-out activities (26.79% for Wi-CLIP)",
+                "conditions_en": "Pooled Widar3.0 and XRF55, 75 classes; CSI aligned with text descriptions; no cross-room split reported",
+                "conditions_zh": "合并 Widar3.0 与 XRF55 共 75 类；CSI 与文本描述对齐；未报告跨房间划分",
+                "evidence": "testbed",
+                "who": "Zero-Fi (Shen et al.)",
+                "date": "2026-07-29",
+                "entry": "2026-08-29_arxiv-zero-fi-signal-language-zero-shot-har",
+                "url": "https://arxiv.org/abs/2607.26381"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Motion features with geometry",
+                "name_zh": "结合几何的运动特征",
+                "idea_en": "Convert CSI into body-velocity or Doppler descriptions that should not depend on the room, using known or estimated transmitter and receiver positions.",
+                "idea_zh": "利用已知或估计的收发机位置，把 CSI 转换为与房间无关的人体速度或多普勒描述。",
+                "strength_en": "Works on new rooms without labels when the geometry is covered.",
+                "strength_zh": "几何覆盖充分时，无需标注即可用于新房间。",
+                "limit_en": "Usually needs several receivers and known positions; accuracy still depends on line of sight.",
+                "limit_zh": "通常需要多个接收机且位置已知；准确率仍受视距条件影响。",
+                "refs": [
+                  {
+                    "label": "Widar3.0, 2019",
+                    "entry": null,
+                    "url": "https://doi.org/10.1145/3307334.3326081"
+                  },
+                  {
+                    "label": "MotionQ, 2026",
+                    "entry": "2026-09-15_arxiv-motionq-wifi-gesture-cross-observation",
+                    "url": "https://arxiv.org/abs/2609.11818"
+                  },
+                  {
+                    "label": "DoRF, 2026",
+                    "entry": "2026-08-19_arxiv-dorf-doppler-radiance-fields-wifi-sensing",
+                    "url": "https://arxiv.org/abs/2608.08381"
+                  }
+                ]
+              },
+              {
+                "name_en": "Few-shot adaptation in the target room",
+                "name_zh": "目标房间少样本适配",
+                "idea_en": "Keep a source model and adjust it with a few labelled samples or seconds of data from the new site; recent work adds rules or a language model to decide what to change.",
+                "idea_zh": "保留源模型，用新场地的少量标注样本或几秒数据调整；近期工作加入规则或大语言模型（LLM）来决定改哪些部分。",
+                "strength_en": "Large gains for little data; can be combined with any encoder.",
+                "strength_zh": "少量数据即可明显提升；可与任意编码器组合。",
+                "limit_en": "Needs someone to perform labelled activities on site; fixed recipes help some classes and hurt others.",
+                "limit_zh": "需要有人在现场做带标注的动作；固定做法对部分类别有益、对另一些有害。",
+                "refs": [
+                  {
+                    "label": "BeamSense, 2023",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2303.09687"
+                  },
+                  {
+                    "label": "Dec-H, 2026",
+                    "entry": "2026-11-23_arxiv-dec-h-whitening-ensembles-cross-environment-wifi-action-recognition",
+                    "url": "https://arxiv.org/abs/2611.25831"
+                  },
+                  {
+                    "label": "CSI-Agent, 2026",
+                    "entry": "2026-10-21_arxiv-csi-agent-llm-few-shot-cross-domain-wifi-sensing",
+                    "url": "https://arxiv.org/abs/2609.31990"
+                  },
+                  {
+                    "label": "RF-Repair, 2026",
+                    "entry": "2026-12-22_arxiv-rf-repair-evidence-qualified-soft-installation-wifi-csi-har",
+                    "url": "https://arxiv.org/abs/2612.30586"
+                  }
+                ]
+              },
+              {
+                "name_en": "Large-scale pretraining",
+                "name_zh": "大规模预训练",
+                "idea_en": "Learn an encoder from unlabelled CSI across many devices and sites, then attach small task heads.",
+                "idea_zh": "用大量设备和场地的无标注 CSI 训练编码器，再接上小型任务头。",
+                "strength_en": "Cuts label demand; one encoder serves several tasks and chipset formats.",
+                "strength_zh": "降低标注需求；一个编码器服务多种任务和芯片格式。",
+                "limit_en": "The gain in unseen rooms is still modest: UniCSI reports 32.5% macro-F1 on one unseen-environment benchmark.",
+                "limit_zh": "在未见房间中的提升仍有限：UniCSI 在一个未见环境基准上报告宏平均 F1 为 32.5%。",
+                "refs": [
+                  {
+                    "label": "AM-FM, 2026",
+                    "entry": "2026-05-04_arxiv-am-fm-wifi-foundation-model",
+                    "url": "https://arxiv.org/abs/2602.11200"
+                  },
+                  {
+                    "label": "CSI-JEPA, 2026",
+                    "entry": "2026-05-16_arxiv-csi-jepa",
+                    "url": "https://arxiv.org/abs/2605.14171"
+                  },
+                  {
+                    "label": "UniCSI, 2026",
+                    "entry": "2026-10-14_arxiv-unicsi-universal-wifi-csi-encoder",
+                    "url": "https://arxiv.org/abs/2610.09559"
+                  }
+                ]
+              },
+              {
+                "name_en": "Alignment with language",
+                "name_zh": "与语言对齐",
+                "idea_en": "Train CSI embeddings to match text descriptions so that a new activity can be named by its description.",
+                "idea_zh": "训练 CSI 嵌入与文本描述匹配，用描述即可指定新活动。",
+                "strength_en": "Adds activities without new Wi-Fi recordings.",
+                "strength_zh": "无需新的 Wi-Fi 录制即可增加活动类别。",
+                "limit_en": "Weak on fine-grained classes: 11.3% zero-shot on 76 held-out sign gestures in CSI-TextBench.",
+                "limit_zh": "细粒度类别效果弱：CSI-TextBench 中 76 个留出手语类别的零样本准确率仅 11.3%。",
+                "refs": [
+                  {
+                    "label": "Zero-Fi, 2026",
+                    "entry": "2026-08-29_arxiv-zero-fi-signal-language-zero-shot-har",
+                    "url": "https://arxiv.org/abs/2607.26381"
+                  },
+                  {
+                    "label": "CSI-TextBench, 2026",
+                    "entry": "2026-10-28_arxiv-csi-textbench-language-grounded-wifi-csi-sensing",
+                    "url": "https://arxiv.org/abs/2610.34616"
+                  },
+                  {
+                    "label": "WirelessSenseLLM, 2026",
+                    "entry": "2026-05-16_arxiv-wireless-sense-llm",
+                    "url": "https://arxiv.org/abs/2605.14070"
+                  }
+                ]
+              },
+              {
+                "name_en": "Beamforming feedback instead of CSI",
+                "name_zh": "用波束成形反馈代替 CSI",
+                "idea_en": "Read the compressed channel reports that Wi-Fi 5/6/7 clients already send to the access point (AP).",
+                "idea_zh": "读取 Wi-Fi 5/6/7 终端本来就会发给接入点（AP）的压缩信道报告。",
+                "strength_en": "No firmware change; can be captured with a monitor-mode laptop.",
+                "strength_zh": "无需改固件；用监听模式的笔记本即可采集。",
+                "limit_en": "Report rate depends on traffic; most results share rooms between training and test.",
+                "limit_zh": "报告速率取决于业务流量；多数结果的训练与测试共用房间。",
+                "refs": [
+                  {
+                    "label": "BeamSense, 2023",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2303.09687"
+                  },
+                  {
+                    "label": "BeamLens, 2026",
+                    "entry": "2026-11-16_arxiv-beamlens-wifi-beamforming-feedback-human-sensing",
+                    "url": "https://arxiv.org/abs/2611.16185"
+                  },
+                  {
+                    "label": "BeamMamba, 2026",
+                    "entry": "2026-12-11_arxiv-beammamba-multiscale-state-space-wifi-bfi-activity-classification",
+                    "url": "https://arxiv.org/abs/2612.14895"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2019-06",
+                "event_en": "Widar3.0 reports 82.6 to 92.4% gesture accuracy across rooms, positions and orientations without retraining; its dataset becomes a common test set.",
+                "event_zh": "Widar3.0 报告无需重新训练即可在不同房间、位置和朝向下达到 82.6%–92.4% 的手势准确率；其数据集成为常用测试集。",
+                "entry": null,
+                "url": "https://doi.org/10.1145/3307334.3326081"
+              },
+              {
+                "date": "2023-03",
+                "event_en": "BeamSense shows activity recognition from standard beamforming feedback, without CSI extraction firmware.",
+                "event_zh": "BeamSense 展示了用标准波束成形反馈做活动识别，不需要 CSI 提取固件。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2303.09687"
+              },
+              {
+                "date": "2023-05",
+                "event_en": "MM-Fi releases 320k synchronised frames from 40 people, later used for leave-one-room-out tests.",
+                "event_zh": "MM-Fi 发布 40 人、32 万帧同步数据，后来被用于留一房间测试。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2305.10345"
+              },
+              {
+                "date": "2025-05",
+                "event_en": "CSI-Bench publishes 461 hours from 26 environments and shows baseline accuracy falling from 88% to about 55% on new rooms or users.",
+                "event_zh": "CSI-Bench 发布 26 个环境、461 小时数据，基线准确率在新房间或新用户上从 88% 降到约 55%。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2505.21866"
+              },
+              {
+                "date": "2026-02",
+                "event_en": "AM-FM pretrains on 9.2 million CSI samples from 20 commercial device types.",
+                "event_zh": "AM-FM 用 20 种商用设备的 920 万个 CSI 样本做预训练。",
+                "entry": "2026-05-04_arxiv-am-fm-wifi-foundation-model",
+                "url": "https://arxiv.org/abs/2602.11200"
+              },
+              {
+                "date": "2026-07",
+                "event_en": "Zero-Fi reports 69.58% on activities with no Wi-Fi training samples.",
+                "event_zh": "Zero-Fi 报告在没有 Wi-Fi 训练样本的活动上达到 69.58%。",
+                "entry": "2026-08-29_arxiv-zero-fi-signal-language-zero-shot-har",
+                "url": "https://arxiv.org/abs/2607.26381"
+              },
+              {
+                "date": "2026-11",
+                "event_en": "A pre-registered MM-Fi study reports that every domain-alignment method it tested lowered cross-room accuracy.",
+                "event_zh": "一项预先登记实验方案的 MM-Fi 研究报告，所测试的各种域对齐方法都降低了跨房间准确率。",
+                "entry": "2026-11-23_arxiv-dec-h-whitening-ensembles-cross-environment-wifi-action-recognition",
+                "url": "https://arxiv.org/abs/2611.25831"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "The same author locates the cross-room failure in the CSI observation layer: 0.9386 within-domain against 0.2471 on a held-out room.",
+                "event_zh": "同一作者把跨房间失效定位在 CSI 观测层：域内 0.9386，留出房间 0.2471。",
+                "entry": "2026-12-25_arxiv-geometry-first-csi-pretraining-cross-env",
+                "url": "https://arxiv.org/abs/2612.41064"
+              }
+            ],
+            "shipping_en": "No consumer product offering activity or gesture recognition over Wi-Fi was found in the sources read; shipped features stop at motion and presence. Research tooling is available: VesperCSI for Intel AX200/AX210 capture and OctoSense for reproducible benchmarks are open source.",
+            "shipping_zh": "所读资料中没有发现提供 Wi-Fi 活动识别或手势识别的消费级产品；已上市功能只到运动和存在检测。研究工具已可用：VesperCSI（采集 Intel AX200/AX210 的 CSI）和 OctoSense（可复现基准）均已开源。",
+            "shipping_refs": [
+              {
+                "label": "VesperCSI, 2026",
+                "entry": "2026-10-19_arxiv-vespercsi-edge-wifi-csi-acquisition-framework",
+                "url": "https://arxiv.org/abs/2610.22581"
+              },
+              {
+                "label": "OctoSense, 2026",
+                "entry": "2026-10-16_arxiv-octosense-open-source-wireless-sensing-platform",
+                "url": "https://arxiv.org/abs/2610.12405"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No source read reports a zero-label test above 60% on CSI-Bench or MM-Fi with the whole room held out.",
+                "zh": "所读资料中，没有在 CSI-Bench 或 MM-Fi 上整间房留出、且不使用目标域标注时超过 60% 的结果。"
+              },
+              {
+                "en": "Zero-shot recognition of unseen activities has not been reported together with an unseen room and unseen people.",
+                "zh": "对未见活动的零样本识别，尚未与未见房间、未见人员同时测试。"
+              },
+              {
+                "en": "Several people at once in a new environment remains weak: MU-SHOT-Fi reports 41.97% slot-wise accuracy under combined shifts.",
+                "zh": "新环境中多人同时活动仍然困难：MU-SHOT-Fi 在组合域偏移下报告的逐槽位准确率为 41.97%。"
+              },
+              {
+                "en": "Random window-level splits inflate results: in KAN-WiFi, accuracy on the StanWiFi dataset saturates near 100% under such a split, and a split by recording removes the saturation.",
+                "zh": "按窗口随机划分会抬高结果：在 KAN-WiFi 中，StanWiFi 数据集在这种划分下准确率接近 100% 而饱和，改为按录制划分后饱和消失。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "accuracy_new_domain",
+                "records": [
+                  {
+                    "metric": "accuracy_new_domain",
+                    "value": 24.71,
+                    "value_text": "0.2471 on the held-out environment (0.9386 within-domain)",
+                    "conditions_en": "MM-Fi dataset, 27 activities, 40 subjects; strongest CSI pipeline in that paper, no target labels; offline",
+                    "conditions_zh": "MM-Fi 数据集，27 类活动、40 名受试者；该文最强 CSI 流水线，不使用目标域标注；离线评估",
+                    "evidence": "testbed",
+                    "who": "Lei Wang (Dianchi College)",
+                    "date": "2026-12-24",
+                    "entry": "2026-12-25_arxiv-geometry-first-csi-pretraining-cross-env",
+                    "url": "https://arxiv.org/abs/2612.41064"
+                  },
+                  {
+                    "metric": "accuracy_new_domain",
+                    "value": 56.0,
+                    "value_text": "0.560 with 10 labels per class (0.812 with 40); baseline 0.408",
+                    "conditions_en": "MM-Fi dataset, action recognition, one of four environments held out; nine-model ensemble; Wi-Fi CSI, offline",
+                    "conditions_zh": "MM-Fi 数据集动作识别，四个环境留一；九模型集成；Wi-Fi CSI，离线评估",
+                    "evidence": "testbed",
+                    "who": "Dec-H (Lei Wang)",
+                    "date": "2026-11-19",
+                    "entry": "2026-11-23_arxiv-dec-h-whitening-ensembles-cross-environment-wifi-action-recognition",
+                    "url": "https://arxiv.org/abs/2611.25831"
+                  },
+                  {
+                    "metric": "accuracy_new_domain",
+                    "value": 72.14,
+                    "value_text": "72.14% (62.20% for the convolutional baseline)",
+                    "conditions_en": "Widar3.0 dataset, 6 gestures, six receivers, cross-room test; complex CSI tokenizer with ResNet18",
+                    "conditions_zh": "Widar3.0 数据集，6 种手势、6 个接收机，跨房间测试；复数 CSI 分词器加 ResNet18",
+                    "evidence": "testbed",
+                    "who": "TGT (Ziyi Wang et al.)",
+                    "date": "2026-10-05",
+                    "entry": "2026-10-23_arxiv-trajectory-guided-tokenization-complex-csi-wifi-sensing",
+                    "url": "https://arxiv.org/abs/2610.06288"
+                  },
+                  {
+                    "metric": "accuracy_new_domain",
+                    "value": 89.2,
+                    "value_text": "89.2% averaged over six extrapolation settings (69.1% for WiGRUNT)",
+                    "conditions_en": "Widar3.0 dataset, 6 gestures; six endpoint-extrapolation settings (unseen orientations and receiver combinations); transmitter and receiver coordinates known",
+                    "conditions_zh": "Widar3.0 数据集，6 种手势；六种端点外推设置（未见过的朝向与接收机组合）；已知收发机坐标",
+                    "evidence": "testbed",
+                    "who": "MotionQ (Zhang et al.)",
+                    "date": "2026-09-10",
+                    "entry": "2026-09-15_arxiv-motionq-wifi-gesture-cross-observation",
+                    "url": "https://arxiv.org/abs/2609.11818"
+                  },
+                  {
+                    "metric": "accuracy_new_domain",
+                    "value": 28,
+                    "value_text": "as low as 28% cross-environment; up to 65% cross-user; 88 to 98% in the same context",
+                    "conditions_en": "5 classes, 3 users, 3 rooms; 802.11ax CSI, 1x4 antennas at 5 GHz; compact CNN",
+                    "conditions_zh": "5 个类别、3 名用户、3 个房间；802.11ax CSI，5 GHz 1×4 天线；小型 CNN",
+                    "evidence": "testbed",
+                    "who": "XAI2CSI (Guarino et al.)",
+                    "date": "2026-08-31",
+                    "entry": "2026-09-02_arxiv-xai2csi-explainable-wifi-csi-har",
+                    "url": "https://arxiv.org/abs/2608.31034"
+                  },
+                  {
+                    "metric": "accuracy_new_domain",
+                    "value": 67.1,
+                    "value_text": "67.1% averaged over three receivers (80.4% line of sight, 54.2% obstructed)",
+                    "conditions_en": "4 similar gestures, 10 adults, leave-one-person-out, same office; 5 GHz / 80 MHz, ASUS RT-AC86U",
+                    "conditions_zh": "4 种相近手势、10 名成人，留一人测试，同一办公室；5 GHz / 80 MHz，ASUS RT-AC86U",
+                    "evidence": "testbed",
+                    "who": "DoRF++ (Hasanzadeh and Valaee)",
+                    "date": "2026-08-09",
+                    "entry": "2026-08-19_arxiv-dorf-doppler-radiance-fields-wifi-sensing",
+                    "url": "https://arxiv.org/abs/2608.08381"
+                  },
+                  {
+                    "metric": "accuracy_new_domain",
+                    "value": 54.92,
+                    "value_text": "54.92% ± 0.98 cross-environment (88.06% in-distribution with multi-task training); 54.72% cross-user, 61.82% cross-device",
+                    "conditions_en": "5 activities, Transformer baseline, no adaptation; commercial edge devices, CSI-Bench multi-task set",
+                    "conditions_zh": "5 类活动，Transformer 基线，不做适配；商用边缘设备，CSI-Bench 多任务数据集",
+                    "evidence": "testbed",
+                    "who": "CSI-Bench (Zhu et al.)",
+                    "date": "2025-05-28",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2505.21866"
+                  },
+                  {
+                    "metric": "accuracy_new_domain",
+                    "value": 90.51,
+                    "value_text": "94.97%, 90.51% and 93.09% depending on the training room (lowest shown)",
+                    "conditions_en": "20 activities, 3 subjects, 3 rooms; beamforming feedback at 5 GHz / 80 MHz; fine-tuned with 15 s of new data from the target room",
+                    "conditions_zh": "20 种活动、3 名受试者、3 个房间；5 GHz / 80 MHz 波束成形反馈；用目标房间 15 秒新数据微调",
+                    "evidence": "testbed",
+                    "who": "BeamSense (Haque et al.)",
+                    "date": "2023-03-16",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2303.09687"
+                  },
+                  {
+                    "metric": "accuracy_new_domain",
+                    "value": 82.6,
+                    "value_text": "82.6% to 92.4% cross-domain (lower end plotted); 92.7% in-domain",
+                    "conditions_en": "Gestures; new environments, locations and body orientations, no retraining; commodity Wi-Fi; figures as given in the paper’s abstract",
+                    "conditions_zh": "手势识别；新环境、新位置、新朝向，不重新训练；商用 Wi-Fi；数值取自论文摘要",
+                    "evidence": "testbed",
+                    "who": "Widar3.0 (Zheng et al.)",
+                    "date": "2019-06-12",
+                    "entry": null,
+                    "url": "https://doi.org/10.1145/3307334.3326081"
+                  }
+                ]
+              },
+              {
+                "metric": "accuracy_same_domain",
+                "records": [
+                  {
+                    "metric": "accuracy_same_domain",
+                    "value": 97.99,
+                    "value_text": "97.99% (98.27% macro-F1)",
+                    "conditions_en": "11 activities, beamforming feedback, living room and kitchen; rooms and people shared between training and test; 10,319 parameters",
+                    "conditions_zh": "11 类活动，波束成形反馈，客厅与厨房；训练与测试共用房间和人员；10,319 个参数",
+                    "evidence": "testbed",
+                    "who": "BeamMamba",
+                    "date": "2026-12-09",
+                    "entry": "2026-12-11_arxiv-beammamba-multiscale-state-space-wifi-bfi-activity-classification",
+                    "url": "https://arxiv.org/abs/2612.14895"
+                  },
+                  {
+                    "metric": "accuracy_same_domain",
+                    "value": 90.16,
+                    "value_text": "90.16% with a frozen backbone (91.06% fine-tuned)",
+                    "conditions_en": "12 activities, 8 people, 3 environments; beamforming feedback from two links, 5 GHz / 80 MHz; split by recording",
+                    "conditions_zh": "12 类活动、8 人、3 个环境；两条链路的波束成形反馈，5 GHz / 80 MHz；按录制划分",
+                    "evidence": "testbed",
+                    "who": "BeamLens (Zhang et al.)",
+                    "date": "2026-11-12",
+                    "entry": "2026-11-16_arxiv-beamlens-wifi-beamforming-feedback-human-sensing",
+                    "url": "https://arxiv.org/abs/2611.16185"
+                  }
+                ]
+              },
+              {
+                "metric": "accuracy_unseen_activity",
+                "records": [
+                  {
+                    "metric": "accuracy_unseen_activity",
+                    "value": 69.58,
+                    "value_text": "69.58% on seven held-out activities (26.79% for Wi-CLIP)",
+                    "conditions_en": "Pooled Widar3.0 and XRF55, 75 classes; CSI aligned with text descriptions; no cross-room split reported",
+                    "conditions_zh": "合并 Widar3.0 与 XRF55 共 75 类；CSI 与文本描述对齐；未报告跨房间划分",
+                    "evidence": "testbed",
+                    "who": "Zero-Fi (Shen et al.)",
+                    "date": "2026-07-29",
+                    "entry": "2026-08-29_arxiv-zero-fi-signal-language-zero-shot-har",
+                    "url": "https://arxiv.org/abs/2607.26381"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "body-pose",
+            "question_en": "How accurately can Wi-Fi recover a person’s 3D body pose, and does it work in a new room?",
+            "question_zh": "Wi-Fi 能以多高精度恢复人体三维姿态？换到新房间还有效吗？",
+            "summary_en": "Inside the recording rooms, 3D joint error has come down from about 92 mm to about 49 mm for one person, and to about 82 mm for three people, on the Person-in-WiFi-3D dataset. In a held-out room of the MM-Fi dataset, error is still about 225 to 335 mm, which is too large to place the limbs; one paper finds the body shape is recovered better than its position. All results rely on several antennas or receivers, and labels come from cameras.",
+            "summary_zh": "在采集数据的房间内，Person-in-WiFi-3D 数据集上的三维关节误差已从约 92 mm 降到约 49 mm（单人），三人时约 82 mm。在 MM-Fi 数据集的留出房间中，误差仍约为 225–335 mm，不足以准确确定肢体位置；有论文指出，身体形态的恢复好于绝对位置。所有结果都依赖多根天线或多个接收机，标注来自摄像头。",
+            "metrics": [
+              {
+                "id": "mpjpe_same_room",
+                "label_en": "Mean joint error, rooms seen in training",
+                "label_zh": "平均关节误差（训练见过的房间）",
+                "unit": "mm",
+                "better": "lower"
+              },
+              {
+                "id": "mpjpe_new_room",
+                "label_en": "Mean joint error, new room",
+                "label_zh": "平均关节误差（新房间）",
+                "unit": "mm",
+                "better": "lower"
+              }
+            ],
+            "records": [
+              {
+                "metric": "mpjpe_same_room",
+                "value": 91.7,
+                "value_text": "91.7 mm for one person (108.1 mm for two)",
+                "conditions_en": "1 person, 4 m x 3.5 m area; 7 volunteers, over 97K frames; figures from the authors’ project page",
+                "conditions_zh": "1 人，4 m × 3.5 m 区域；7 名志愿者，超过 9.7 万帧；数值取自作者项目页",
+                "evidence": "testbed",
+                "who": "Person-in-WiFi 3D (Yan et al.)",
+                "date": "2024-06",
+                "entry": null,
+                "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+              },
+              {
+                "metric": "mpjpe_same_room",
+                "value": 125.3,
+                "value_text": "125.3 mm for three people",
+                "conditions_en": "3 people, same setup as above",
+                "conditions_zh": "3 人，设置同上",
+                "evidence": "testbed",
+                "who": "Person-in-WiFi 3D (Yan et al.)",
+                "date": "2024-06",
+                "entry": null,
+                "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+              },
+              {
+                "metric": "mpjpe_same_room",
+                "value": 90.0,
+                "value_text": "90.0 mm (58.7 mm after alignment)",
+                "conditions_en": "Person-in-WiFi-3D dataset, one-person subset",
+                "conditions_zh": "Person-in-WiFi-3D 数据集，单人子集",
+                "evidence": "testbed",
+                "who": "DT-Pose (Chen et al.)",
+                "date": "2025-01-16",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2501.09411"
+              },
+              {
+                "metric": "mpjpe_same_room",
+                "value": 84.98,
+                "value_text": "84.98 mm",
+                "conditions_en": "Person-in-WiFi-3D dataset; Intel 5300, 5.32 GHz, 9 links; 13.87M parameters",
+                "conditions_zh": "Person-in-WiFi-3D 数据集；Intel 5300，5.32 GHz，9 条链路；1387 万参数",
+                "evidence": "testbed",
+                "who": "Huang et al.",
+                "date": "2026-08-25",
+                "entry": "2026-08-28_arxiv-physics-informed-wifi-3d-pose",
+                "url": "https://arxiv.org/abs/2608.23995"
+              },
+              {
+                "metric": "mpjpe_same_room",
+                "value": 49.42,
+                "value_text": "49.42 mm for one person (63.72 mm over all frames)",
+                "conditions_en": "Person-in-WiFi-3D dataset, 1 person; training and test frames come from the same recordings; single run",
+                "conditions_zh": "Person-in-WiFi-3D 数据集，1 人；训练帧与测试帧来自同一批录制；单次运行",
+                "evidence": "testbed",
+                "who": "WiSPER (Lee et al.)",
+                "date": "2026-10-04",
+                "entry": "2026-10-26_arxiv-wisper-pose-supervised-residual-flow-multi-person-3d-pose-wifi-csi",
+                "url": "https://arxiv.org/abs/2610.07025"
+              },
+              {
+                "metric": "mpjpe_same_room",
+                "value": 81.65,
+                "value_text": "81.65 mm for three people",
+                "conditions_en": "Person-in-WiFi-3D dataset, 3 people; same caveats as above",
+                "conditions_zh": "Person-in-WiFi-3D 数据集，3 人；限制同上",
+                "evidence": "testbed",
+                "who": "WiSPER (Lee et al.)",
+                "date": "2026-10-04",
+                "entry": "2026-10-26_arxiv-wisper-pose-supervised-residual-flow-multi-person-3d-pose-wifi-csi",
+                "url": "https://arxiv.org/abs/2610.07025"
+              },
+              {
+                "metric": "mpjpe_same_room",
+                "value": 86.4,
+                "value_text": "8.64 cm (7.84 cm after fine-tuning)",
+                "conditions_en": "Beamforming feedback from two links, 5 GHz / 80 MHz; 8 people; camera-model reference poses; empty-room calibration needed",
+                "conditions_zh": "两条链路的波束成形反馈，5 GHz / 80 MHz；8 人；参考姿态来自视觉模型；需要空房校准",
+                "evidence": "testbed",
+                "who": "BeamLens (Zhang et al.)",
+                "date": "2026-11-12",
+                "entry": "2026-11-16_arxiv-beamlens-wifi-beamforming-feedback-human-sensing",
+                "url": "https://arxiv.org/abs/2611.16185"
+              },
+              {
+                "metric": "mpjpe_new_room",
+                "value": 302.7,
+                "value_text": "302.7 mm (103.0 mm after alignment); 160.6 mm on a random split",
+                "conditions_en": "MM-Fi dataset, protocol 1, one room held out, no adaptation",
+                "conditions_zh": "MM-Fi 数据集，协议 1，留出一个房间，不做适配",
+                "evidence": "testbed",
+                "who": "GraphPose-Fi (Chen et al.)",
+                "date": "2025-11-24",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2511.19105"
+              },
+              {
+                "metric": "mpjpe_new_room",
+                "value": 225.0,
+                "value_text": "225.0 mm averaged over four held-out rooms (256.0 mm before adaptation)",
+                "conditions_en": "MM-Fi dataset; adapted with unlabelled CSI from the new room; 493K parameters",
+                "conditions_zh": "MM-Fi 数据集；用新房间的无标注 CSI 适配；49.3 万参数",
+                "evidence": "testbed",
+                "who": "SemPose-Fi",
+                "date": "2026-12-14",
+                "entry": "2026-12-16_arxiv-sempose-fi-semantic-csi-transmission-label-free-wifi-pose",
+                "url": "https://arxiv.org/abs/2612.22460"
+              },
+              {
+                "metric": "mpjpe_new_room",
+                "value": 144.8,
+                "value_text": "144.8 mm (10.8% below the strongest baseline)",
+                "conditions_en": "Self-collected two-scenario deployment, 28,406 frames, no target-room training; Intel 5300",
+                "conditions_zh": "自采两场景部署，28,406 帧，不使用目标房间训练；Intel 5300",
+                "evidence": "testbed",
+                "who": "Huang et al.",
+                "date": "2026-08-25",
+                "entry": "2026-08-28_arxiv-physics-informed-wifi-3d-pose",
+                "url": "https://arxiv.org/abs/2608.23995"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "End-to-end pose set prediction",
+                "name_zh": "端到端姿态集合预测",
+                "idea_en": "A Transformer maps CSI from several links directly to a set of 3D skeletons, one slot per person.",
+                "idea_zh": "Transformer 把多条链路的 CSI 直接映射为一组三维骨架，每人一个槽位。",
+                "strength_en": "Handles several people without knowing how many.",
+                "strength_zh": "无需事先知道人数即可处理多人。",
+                "limit_en": "Trained and tested in the same rooms; error grows with the number of people.",
+                "limit_zh": "训练与测试在同一批房间；误差随人数增加。",
+                "refs": [
+                  {
+                    "label": "Person-in-WiFi 3D, 2024",
+                    "entry": null,
+                    "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+                  },
+                  {
+                    "label": "WiSPER, 2026",
+                    "entry": "2026-10-26_arxiv-wisper-pose-supervised-residual-flow-multi-person-3d-pose-wifi-csi",
+                    "url": "https://arxiv.org/abs/2610.07025"
+                  }
+                ]
+              },
+              {
+                "name_en": "Skeleton and physics priors",
+                "name_zh": "骨架与物理先验",
+                "idea_en": "Build joint topology, antenna geometry or the action class into the network.",
+                "idea_zh": "把关节拓扑、天线几何或动作类别写入网络结构。",
+                "strength_en": "More plausible body shapes; lower error after alignment in new rooms.",
+                "strength_zh": "身体形态更合理；新房间中对齐后的误差更低。",
+                "limit_en": "Absolute position in a new room stays wrong by about 0.3 m on MM-Fi.",
+                "limit_zh": "在 MM-Fi 新房间中，绝对位置仍偏差约 0.3 m。",
+                "refs": [
+                  {
+                    "label": "GraphPose-Fi, 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2511.19105"
+                  },
+                  {
+                    "label": "DT-Pose, 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2501.09411"
+                  },
+                  {
+                    "label": "Physics-informed pose, 2026",
+                    "entry": "2026-08-28_arxiv-physics-informed-wifi-3d-pose",
+                    "url": "https://arxiv.org/abs/2608.23995"
+                  }
+                ]
+              },
+              {
+                "name_en": "Label-free adaptation in the new room",
+                "name_zh": "新房间免标注适配",
+                "idea_en": "Separate pose from room information and update the encoder with unlabelled CSI from the new site.",
+                "idea_zh": "把姿态信息与房间信息分离，用新场地的无标注 CSI 更新编码器。",
+                "strength_en": "No camera needed at the new site; can run on a Raspberry Pi 4 at the edge.",
+                "strength_zh": "新场地无需摄像头；可在边缘的 Raspberry Pi 4 上运行。",
+                "limit_en": "Cuts error by about 12% on average, not to in-room levels.",
+                "limit_zh": "平均只降低约 12% 误差，达不到同房间水平。",
+                "refs": [
+                  {
+                    "label": "SemPose-Fi, 2026",
+                    "entry": "2026-12-16_arxiv-sempose-fi-semantic-csi-transmission-label-free-wifi-pose",
+                    "url": "https://arxiv.org/abs/2612.22460"
+                  }
+                ]
+              },
+              {
+                "name_en": "Dense output and motion forecasting",
+                "name_zh": "稠密输出与动作预测",
+                "idea_en": "Predict body surface, optical flow or future poses instead of current joints only.",
+                "idea_zh": "不只预测当前关节，还预测体表、光流或未来姿态。",
+                "strength_en": "Richer output for animation and fall anticipation.",
+                "strength_zh": "输出信息更丰富，可用于动画或跌倒预判。",
+                "limit_en": "Labels come from cameras or camera models; WiFlow is tested in one room, and KOALA’s authors list no zero-shot test at a new site among their limits.",
+                "limit_zh": "标注来自摄像头或视觉模型；WiFlow 只在一个房间测试，KOALA 的作者在局限中说明没有新场地的零样本验证。",
+                "refs": [
+                  {
+                    "label": "DensePose from WiFi, 2022",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2301.00250"
+                  },
+                  {
+                    "label": "WiFlow, 2026",
+                    "entry": "2026-09-10_arxiv-wiflow-csi-optical-flow",
+                    "url": "https://arxiv.org/abs/2609.02452"
+                  },
+                  {
+                    "label": "KOALA, 2026",
+                    "entry": "2026-08-18_arxiv-koala-koopman-csi-motion-forecast",
+                    "url": "https://arxiv.org/abs/2608.15815"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2022-12",
+                "event_en": "DensePose from WiFi estimates body-surface coordinates for several people from CSI.",
+                "event_zh": "DensePose from WiFi 用 CSI 估计多人的体表坐标。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2301.00250"
+              },
+              {
+                "date": "2023-05",
+                "event_en": "MM-Fi adds 3D pose labels for 40 people in four rooms.",
+                "event_zh": "MM-Fi 提供四个房间、40 人的三维姿态标注。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2305.10345"
+              },
+              {
+                "date": "2024-06",
+                "event_en": "Person-in-WiFi 3D reports 91.7 mm for one person and 125.3 mm for three.",
+                "event_zh": "Person-in-WiFi 3D 报告单人 91.7 mm、三人 125.3 mm。",
+                "entry": null,
+                "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+              },
+              {
+                "date": "2025-11",
+                "event_en": "GraphPose-Fi reports 302.7 mm on a held-out MM-Fi room against 160.6 mm on a random split.",
+                "event_zh": "GraphPose-Fi 在 MM-Fi 留出房间上为 302.7 mm，随机划分为 160.6 mm。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2511.19105"
+              },
+              {
+                "date": "2026-10",
+                "event_en": "WiSPER reports 49.42 mm for one person and 81.65 mm for three on the same dataset.",
+                "event_zh": "WiSPER 在同一数据集上报告单人 49.42 mm、三人 81.65 mm。",
+                "entry": "2026-10-26_arxiv-wisper-pose-supervised-residual-flow-multi-person-3d-pose-wifi-csi",
+                "url": "https://arxiv.org/abs/2610.07025"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "SemPose-Fi lowers the held-out-room average to 225.0 mm with unlabelled data only.",
+                "event_zh": "SemPose-Fi 仅用无标注数据把留出房间的平均误差降到 225.0 mm。",
+                "entry": "2026-12-16_arxiv-sempose-fi-semantic-csi-transmission-label-free-wifi-pose",
+                "url": "https://arxiv.org/abs/2612.22460"
+              }
+            ],
+            "shipping_en": "No shipping product that outputs body pose from Wi-Fi was found. Code is public for DT-Pose, GraphPose-Fi and SemPose-Fi, and the Person-in-WiFi 3D dataset can be downloaded.",
+            "shipping_zh": "没有发现从 Wi-Fi 输出人体姿态的上市产品。DT-Pose、GraphPose-Fi 和 SemPose-Fi 的代码已公开，Person-in-WiFi 3D 数据集可下载。",
+            "shipping_refs": [
+              {
+                "label": "Person-in-WiFi 3D project page",
+                "entry": null,
+                "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+              },
+              {
+                "label": "DT-Pose, 2025",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2501.09411"
+              },
+              {
+                "label": "GraphPose-Fi, 2025",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2511.19105"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No multi-person 3D pose result was found for a room that was not in training.",
+                "zh": "没有找到在未训练过的房间中进行多人三维姿态估计的结果。"
+              },
+              {
+                "en": "The four MM-Fi rooms are described by one author as layout changes within one laboratory floorplan, so tests across different buildings are missing.",
+                "zh": "有作者指出 MM-Fi 的四个环境是同一实验室平面内的布局变化，因此缺少跨建筑测试。"
+              },
+              {
+                "en": "Wrists stay about twice as wrong as the torso (about 239 mm against 130 mm in one study).",
+                "zh": "手腕误差约为躯干的两倍（某研究中约 239 mm 对 130 mm）。"
+              },
+              {
+                "en": "No pose result was found that uses only one AP and one single-antenna client.",
+                "zh": "没有找到仅用一个 AP 和一个单天线终端的姿态估计结果。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "mpjpe_same_room",
+                "records": [
+                  {
+                    "metric": "mpjpe_same_room",
+                    "value": 86.4,
+                    "value_text": "8.64 cm (7.84 cm after fine-tuning)",
+                    "conditions_en": "Beamforming feedback from two links, 5 GHz / 80 MHz; 8 people; camera-model reference poses; empty-room calibration needed",
+                    "conditions_zh": "两条链路的波束成形反馈，5 GHz / 80 MHz；8 人；参考姿态来自视觉模型；需要空房校准",
+                    "evidence": "testbed",
+                    "who": "BeamLens (Zhang et al.)",
+                    "date": "2026-11-12",
+                    "entry": "2026-11-16_arxiv-beamlens-wifi-beamforming-feedback-human-sensing",
+                    "url": "https://arxiv.org/abs/2611.16185"
+                  },
+                  {
+                    "metric": "mpjpe_same_room",
+                    "value": 49.42,
+                    "value_text": "49.42 mm for one person (63.72 mm over all frames)",
+                    "conditions_en": "Person-in-WiFi-3D dataset, 1 person; training and test frames come from the same recordings; single run",
+                    "conditions_zh": "Person-in-WiFi-3D 数据集，1 人；训练帧与测试帧来自同一批录制；单次运行",
+                    "evidence": "testbed",
+                    "who": "WiSPER (Lee et al.)",
+                    "date": "2026-10-04",
+                    "entry": "2026-10-26_arxiv-wisper-pose-supervised-residual-flow-multi-person-3d-pose-wifi-csi",
+                    "url": "https://arxiv.org/abs/2610.07025"
+                  },
+                  {
+                    "metric": "mpjpe_same_room",
+                    "value": 81.65,
+                    "value_text": "81.65 mm for three people",
+                    "conditions_en": "Person-in-WiFi-3D dataset, 3 people; same caveats as above",
+                    "conditions_zh": "Person-in-WiFi-3D 数据集，3 人；限制同上",
+                    "evidence": "testbed",
+                    "who": "WiSPER (Lee et al.)",
+                    "date": "2026-10-04",
+                    "entry": "2026-10-26_arxiv-wisper-pose-supervised-residual-flow-multi-person-3d-pose-wifi-csi",
+                    "url": "https://arxiv.org/abs/2610.07025"
+                  },
+                  {
+                    "metric": "mpjpe_same_room",
+                    "value": 84.98,
+                    "value_text": "84.98 mm",
+                    "conditions_en": "Person-in-WiFi-3D dataset; Intel 5300, 5.32 GHz, 9 links; 13.87M parameters",
+                    "conditions_zh": "Person-in-WiFi-3D 数据集；Intel 5300，5.32 GHz，9 条链路；1387 万参数",
+                    "evidence": "testbed",
+                    "who": "Huang et al.",
+                    "date": "2026-08-25",
+                    "entry": "2026-08-28_arxiv-physics-informed-wifi-3d-pose",
+                    "url": "https://arxiv.org/abs/2608.23995"
+                  },
+                  {
+                    "metric": "mpjpe_same_room",
+                    "value": 90.0,
+                    "value_text": "90.0 mm (58.7 mm after alignment)",
+                    "conditions_en": "Person-in-WiFi-3D dataset, one-person subset",
+                    "conditions_zh": "Person-in-WiFi-3D 数据集，单人子集",
+                    "evidence": "testbed",
+                    "who": "DT-Pose (Chen et al.)",
+                    "date": "2025-01-16",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2501.09411"
+                  },
+                  {
+                    "metric": "mpjpe_same_room",
+                    "value": 91.7,
+                    "value_text": "91.7 mm for one person (108.1 mm for two)",
+                    "conditions_en": "1 person, 4 m x 3.5 m area; 7 volunteers, over 97K frames; figures from the authors’ project page",
+                    "conditions_zh": "1 人，4 m × 3.5 m 区域；7 名志愿者，超过 9.7 万帧；数值取自作者项目页",
+                    "evidence": "testbed",
+                    "who": "Person-in-WiFi 3D (Yan et al.)",
+                    "date": "2024-06",
+                    "entry": null,
+                    "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+                  },
+                  {
+                    "metric": "mpjpe_same_room",
+                    "value": 125.3,
+                    "value_text": "125.3 mm for three people",
+                    "conditions_en": "3 people, same setup as above",
+                    "conditions_zh": "3 人，设置同上",
+                    "evidence": "testbed",
+                    "who": "Person-in-WiFi 3D (Yan et al.)",
+                    "date": "2024-06",
+                    "entry": null,
+                    "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+                  }
+                ]
+              },
+              {
+                "metric": "mpjpe_new_room",
+                "records": [
+                  {
+                    "metric": "mpjpe_new_room",
+                    "value": 225.0,
+                    "value_text": "225.0 mm averaged over four held-out rooms (256.0 mm before adaptation)",
+                    "conditions_en": "MM-Fi dataset; adapted with unlabelled CSI from the new room; 493K parameters",
+                    "conditions_zh": "MM-Fi 数据集；用新房间的无标注 CSI 适配；49.3 万参数",
+                    "evidence": "testbed",
+                    "who": "SemPose-Fi",
+                    "date": "2026-12-14",
+                    "entry": "2026-12-16_arxiv-sempose-fi-semantic-csi-transmission-label-free-wifi-pose",
+                    "url": "https://arxiv.org/abs/2612.22460"
+                  },
+                  {
+                    "metric": "mpjpe_new_room",
+                    "value": 144.8,
+                    "value_text": "144.8 mm (10.8% below the strongest baseline)",
+                    "conditions_en": "Self-collected two-scenario deployment, 28,406 frames, no target-room training; Intel 5300",
+                    "conditions_zh": "自采两场景部署，28,406 帧，不使用目标房间训练；Intel 5300",
+                    "evidence": "testbed",
+                    "who": "Huang et al.",
+                    "date": "2026-08-25",
+                    "entry": "2026-08-28_arxiv-physics-informed-wifi-3d-pose",
+                    "url": "https://arxiv.org/abs/2608.23995"
+                  },
+                  {
+                    "metric": "mpjpe_new_room",
+                    "value": 302.7,
+                    "value_text": "302.7 mm (103.0 mm after alignment); 160.6 mm on a random split",
+                    "conditions_en": "MM-Fi dataset, protocol 1, one room held out, no adaptation",
+                    "conditions_zh": "MM-Fi 数据集，协议 1，留出一个房间，不做适配",
+                    "evidence": "testbed",
+                    "who": "GraphPose-Fi (Chen et al.)",
+                    "date": "2025-11-24",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2511.19105"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "presence-counting-falls",
+            "question_en": "How reliably can Wi-Fi tell that someone is in the room, how many people there are, and whether someone fell?",
+            "question_zh": "Wi-Fi 能多可靠地判断房间里有没有人、有几个人、是否有人跌倒？",
+            "summary_en": "Motion detection is the part of Wi-Fi sensing that has reached homes: one deployed system reports 92.61% human motion detection in real homes, after cutting false alarms from pets and appliances from 63.1% to 8.4%. Lab detectors report 93 to 100%, but a model moved to a second site can drop sharply (balanced accuracy 0.73 in one 60 GHz test). Fall detectors report 94 to 99% on test sets of acted falls and 94% on 100 scripted events in a live test in one office; on the CSI-Bench fall set the same baseline that scores 94.93% overall scores 67 to 69% on the samples graded medium and hard. Counting is within about one person for seated groups of up to 13.",
+            "summary_zh": "运动检测是 Wi-Fi 感知中已进入家庭的部分：一个已部署的系统在真实家庭中报告 92.61% 的人体运动检测准确率，并把宠物和家电引起的误报从 63.1% 降到 8.4%。实验室检测器报告 93%–100%，但模型换到第二个场地后可能明显下降（某 60 GHz 测试中平衡准确率为 0.73）。跌倒检测在表演跌倒的测试集上报告 94%–99%，在一间办公室的实时测试中对 100 个预设事件为 94%；在 CSI-Bench 跌倒子集上，总体为 94.93% 的同一基线在中等和困难样本上为 67%–69%。对最多 13 人的静坐人群，计数误差约为 1 人。",
+            "metrics": [
+              {
+                "id": "detection_accuracy",
+                "label_en": "Presence or motion detection accuracy",
+                "label_zh": "存在 / 运动检测准确率",
+                "unit": "%",
+                "better": "higher"
+              },
+              {
+                "id": "fall_accuracy",
+                "label_en": "Fall detection accuracy",
+                "label_zh": "跌倒检测准确率",
+                "unit": "%",
+                "better": "higher"
+              },
+              {
+                "id": "count_error",
+                "label_en": "People-counting mean absolute error",
+                "label_zh": "人数统计平均绝对误差",
+                "unit": "people",
+                "better": "lower"
+              }
+            ],
+            "records": [
+              {
+                "metric": "detection_accuracy",
+                "value": 92.61,
+                "value_text": "92.61% human motion detection; non-human false alarms cut from 63.1% to 8.4%",
+                "conditions_en": "Real homes, 280 edge devices, two-year study, over 4 million motion samples; the paper’s 2026 revision gives 15 homes in 11 US states; false-alarm figures from a leave-one-environment-out test",
+                "conditions_zh": "真实家庭，280 台边缘设备，两年研究，超过 400 万个运动样本；论文 2026 年修订版给出美国 11 个州 15 户家庭；误报数值来自留一环境测试",
+                "evidence": "field",
+                "who": "Zhu et al.",
+                "date": "2025-06-04",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2506.04322"
+              },
+              {
+                "metric": "detection_accuracy",
+                "value": 92.83,
+                "value_text": "92.83% (86.65% for the convolutional baseline)",
+                "conditions_en": "Presence detection, rooms in the test set not used in training (4 test rooms); one device, 80 MHz, 1,024 subcarriers",
+                "conditions_zh": "存在检测，测试房间不在训练中（4 个测试房间）；单设备收发，80 MHz，1,024 个子载波",
+                "evidence": "testbed",
+                "who": "TGT (Ziyi Wang et al.)",
+                "date": "2026-10-05",
+                "entry": "2026-10-23_arxiv-trajectory-guided-tokenization-complex-csi-wifi-sensing",
+                "url": "https://arxiv.org/abs/2610.06288"
+              },
+              {
+                "metric": "detection_accuracy",
+                "value": 98,
+                "value_text": "balanced accuracy 0.98 at site A, leaving one session out",
+                "conditions_en": "One or two people on a 60 GHz link (MikroTik wAP 60G) under full traffic load",
+                "conditions_zh": "60 GHz 链路（MikroTik wAP 60G）满载业务下，1–2 人",
+                "evidence": "testbed",
+                "who": "Martinez Mendez et al.",
+                "date": "2026-11-20",
+                "entry": "2026-11-24_arxiv-path-aware-fusion-60ghz-wifi-5g-sensing-robot-digital-twin",
+                "url": "https://arxiv.org/abs/2611.27497"
+              },
+              {
+                "metric": "detection_accuracy",
+                "value": 73,
+                "value_text": "balanced accuracy 0.73 at site B with the site A model (47% of person reports detected); 0.95 after retraining",
+                "conditions_en": "Same system moved to a second site without retraining",
+                "conditions_zh": "同一系统移到第二个场地，不重新训练",
+                "evidence": "testbed",
+                "who": "Martinez Mendez et al.",
+                "date": "2026-11-20",
+                "entry": "2026-11-24_arxiv-path-aware-fusion-60ghz-wifi-5g-sensing-robot-digital-twin",
+                "url": "https://arxiv.org/abs/2611.27497"
+              },
+              {
+                "metric": "detection_accuracy",
+                "value": 100,
+                "value_text": "100% on cued 3 s trials; four extra alarms in continuous replay could not be judged",
+                "conditions_en": "One person crossing the link between an ASUS RT-AX2U and an iPhone 17 Pro Max; beamforming feedback, 80 MHz; 310 trials",
+                "conditions_zh": "一人穿越 ASUS RT-AX2U 与 iPhone 17 Pro Max 之间的链路；波束成形反馈，80 MHz；310 次试验",
+                "evidence": "testbed",
+                "who": "Wi-Fi Sentry (Anderson)",
+                "date": "2026-12-08",
+                "entry": "2026-12-10_arxiv-wifi-sentry-beamforming-feedback-person-crossing-detection",
+                "url": "https://arxiv.org/abs/2612.14048"
+              },
+              {
+                "metric": "detection_accuracy",
+                "value": 100,
+                "value_text": "100% in-room presence (89% with 5 GHz alone)",
+                "conditions_en": "Passive receiver combining 5 GHz beacons and 60 GHz beam-training frames",
+                "conditions_zh": "被动接收机，融合 5 GHz 信标与 60 GHz 波束训练帧",
+                "evidence": "testbed",
+                "who": "MilaGro (Picazo-Martinez et al.)",
+                "date": "2025-07-30",
+                "entry": "2026-05-01_arxiv-multiband-passive-sensing",
+                "url": "https://arxiv.org/html/2507.22591v1"
+              },
+              {
+                "metric": "fall_accuracy",
+                "value": 98.8,
+                "value_text": "98.8% in an unseen room; 97.6% without line of sight",
+                "conditions_en": "22 volunteers, 321 simulated falls and 436 other activities, four environments, no fine-tuning",
+                "conditions_zh": "22 名志愿者，321 次模拟跌倒与 436 次其他活动，四个环境，不微调",
+                "evidence": "testbed",
+                "who": "Yingzhe Wang et al.",
+                "date": "2026-04-23",
+                "entry": "2026-05-12_arxiv-wifi-fall-detection-physics-transformer",
+                "url": "https://arxiv.org/abs/2605.00869"
+              },
+              {
+                "metric": "fall_accuracy",
+                "value": 94,
+                "value_text": "94% on 100 scripted events in live operation",
+                "conditions_en": "Same system running live in an office not seen in training; 50 simulated falls and 50 everyday actions by several people; Intel 5300 adapters, edge computer",
+                "conditions_zh": "同一系统在训练中未见过的办公室实时运行；多人完成 50 次模拟跌倒和 50 次日常动作；Intel 5300 网卡，边缘计算机",
+                "evidence": "testbed",
+                "who": "Yingzhe Wang et al.",
+                "date": "2026-04-23",
+                "entry": "2026-05-12_arxiv-wifi-fall-detection-physics-transformer",
+                "url": "https://arxiv.org/abs/2605.00869"
+              },
+              {
+                "metric": "fall_accuracy",
+                "value": 94.93,
+                "value_text": "94.93% ± 0.51 overall (LSTM baseline); 97.62% on easy, 69.12% on medium and 67.12% on hard samples",
+                "conditions_en": "CSI-Bench fall set: 6.7k samples, 17 users, 6 environments, 2 device types; 70/15/15 split, test samples graded easy, medium or hard",
+                "conditions_zh": "CSI-Bench 跌倒子集：6.7k 样本，17 名用户，6 个环境，2 种设备；70/15/15 划分，测试样本分为简单、中等、困难三档",
+                "evidence": "testbed",
+                "who": "CSI-Bench (Zhu et al.)",
+                "date": "2025-05-28",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2505.21866"
+              },
+              {
+                "metric": "count_error",
+                "value": 1.04,
+                "value_text": "mean absolute error 1.04 people (0.66 office, 1.42 conference room); 51 s to converge",
+                "conditions_en": "Seated crowds up to 13 people, 42 experiments, two rooms; commodity Wi-Fi; counts from fidgeting",
+                "conditions_zh": "静坐人群，最多 13 人，42 次实验，两个房间；商用 Wi-Fi；利用坐姿小动作计数",
+                "evidence": "testbed",
+                "who": "Torun, Parsay and Mostofi",
+                "date": "2025-07-18",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2507.14309"
+              },
+              {
+                "metric": "count_error",
+                "value": 0.44,
+                "value_text": "mean absolute error 0.44 with 10 labelled samples per class",
+                "conditions_en": "Occupancy from entry and exit events; two ESP32 boards; 10 participants, laboratory and classroom",
+                "conditions_zh": "由进出事件推算在场人数；两块 ESP32；10 名参与者，实验室与教室",
+                "evidence": "testbed",
+                "who": "Custance et al.",
+                "date": "2026-01-05",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2601.02203"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Change detection on links to fixed devices",
+                "name_zh": "监测与固定设备之间链路的变化",
+                "idea_en": "The gateway watches for disturbances on its links to stationary clients and raises an alert.",
+                "idea_zh": "网关监测它与固定终端之间链路的扰动并触发告警。",
+                "strength_en": "Runs on installed hardware; no training by the user.",
+                "strength_zh": "在已安装的硬件上运行；用户无需训练。",
+                "limit_en": "A still person may be missed; pets, robots and fans cause false alarms.",
+                "limit_zh": "静止的人可能漏检；宠物、扫地机器人和风扇会引起误报。",
+                "refs": [
+                  {
+                    "label": "Zhu et al., 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2506.04322"
+                  },
+                  {
+                    "label": "Comcast WiFi Motion, 2026",
+                    "entry": "2026-08-20_comcast-xfinity-shield-wifi-motion",
+                    "url": "https://wifinowglobal.com/news-and-blog/comcast-relaunches-xfinity-shield-with-wi-fi-motion-sensing-security-parental-controls/"
+                  },
+                  {
+                    "label": "ESPectre",
+                    "entry": null,
+                    "url": "https://esphome.io/components/espectre/"
+                  }
+                ]
+              },
+              {
+                "name_en": "Learned presence and fall classifiers",
+                "name_zh": "学习型存在与跌倒分类器",
+                "idea_en": "Train a network on CSI windows, often with augmentation that imitates other rooms.",
+                "idea_zh": "在 CSI 窗口上训练网络，常用模拟其他房间的数据增强。",
+                "strength_en": "High accuracy on test sets, including some unseen rooms.",
+                "strength_zh": "测试集准确率高，包括部分未见房间。",
+                "limit_en": "Falls are acted by volunteers; continuous false-alarm rates are rarely given.",
+                "limit_zh": "跌倒由志愿者表演；很少给出连续运行的误报率。",
+                "refs": [
+                  {
+                    "label": "Physics-gated fall detector, 2026",
+                    "entry": "2026-05-12_arxiv-wifi-fall-detection-physics-transformer",
+                    "url": "https://arxiv.org/abs/2605.00869"
+                  },
+                  {
+                    "label": "ESP32 fall proof of concept, 2026",
+                    "entry": "2026-11-19_arxiv-esp32-csi-fall-detection-poc-wavelet-scattering-logitboost",
+                    "url": "https://arxiv.org/abs/2611.15532"
+                  },
+                  {
+                    "label": "TGT, 2026",
+                    "entry": "2026-10-23_arxiv-trajectory-guided-tokenization-complex-csi-wifi-sensing",
+                    "url": "https://arxiv.org/abs/2610.06288"
+                  }
+                ]
+              },
+              {
+                "name_en": "Beamforming feedback and passive frames",
+                "name_zh": "波束成形反馈与被动帧",
+                "idea_en": "Use reports and beacons that are already on the air, read by a separate receiver.",
+                "idea_zh": "由独立接收机读取空口中已有的报告和信标。",
+                "strength_en": "No change to the AP or client.",
+                "strength_zh": "无需改动 AP 或终端。",
+                "limit_en": "Needs steady traffic: one test saw reports fall from 9.32 to 0.26 per second when traffic paused.",
+                "limit_zh": "需要持续流量：某测试中业务暂停后，报告速率从 9.32 次/秒降到 0.26 次/秒。",
+                "refs": [
+                  {
+                    "label": "Wi-Fi Sentry, 2026",
+                    "entry": "2026-12-10_arxiv-wifi-sentry-beamforming-feedback-person-crossing-detection",
+                    "url": "https://arxiv.org/abs/2612.14048"
+                  },
+                  {
+                    "label": "MilaGro, 2025",
+                    "entry": "2026-05-01_arxiv-multiband-passive-sensing",
+                    "url": "https://arxiv.org/html/2507.22591v1"
+                  }
+                ]
+              },
+              {
+                "name_en": "Counting models",
+                "name_zh": "计数模型",
+                "idea_en": "Infer the number of people from entries and exits, from fidgeting, or by regressing counts per activity.",
+                "idea_zh": "通过进出事件、坐姿小动作，或按活动回归人数来估计人数。",
+                "strength_en": "Does not need to identify anyone; holds up better with new users.",
+                "strength_zh": "不需要识别身份；对新用户更稳健。",
+                "limit_en": "Tested with about a dozen people at most in the sources read.",
+                "limit_zh": "所读资料中最多只测到十几人。",
+                "refs": [
+                  {
+                    "label": "Seated crowd counting, 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2507.14309"
+                  },
+                  {
+                    "label": "Per-activity counting, 2026",
+                    "entry": "2026-05-03_arxiv-multiuser-wifi-sensing-counting",
+                    "url": "https://arxiv.org/abs/2604.16572"
+                  },
+                  {
+                    "label": "Adapter-based counting, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2601.02203"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2025-06",
+                "event_en": "An experience paper describes motion sensing on millions of routers and gives two years of measured results from real homes.",
+                "event_zh": "一篇经验论文介绍了在数百万台路由器上的运动感知部署，并给出真实家庭中两年的实测结果。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2506.04322"
+              },
+              {
+                "date": "2025-07",
+                "event_en": "Seated crowds of up to 13 are counted with a mean error of 1.04 people in under a minute on average.",
+                "event_zh": "对最多 13 人的静坐人群计数，平均误差 1.04 人，平均收敛时间不到一分钟。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2507.14309"
+              },
+              {
+                "date": "2026-02",
+                "event_en": "ADT announces the purchase of Origin, a Wi-Fi presence-detection company, for 170 million US dollars.",
+                "event_zh": "ADT 宣布以 1.7 亿美元收购 Wi-Fi 存在检测公司 Origin。",
+                "entry": null,
+                "url": "https://www.sec.gov/Archives/edgar/data/1703056/000170305626000005/exhibit991-originaiacquisi.htm"
+              },
+              {
+                "date": "2026-04",
+                "event_en": "A fall detector reports 98.8% in an unseen room and 94% on 100 scripted events in a live office test.",
+                "event_zh": "一种跌倒检测器报告未见房间 98.8%，办公室实时测试中对 100 个预设事件为 94%。",
+                "entry": "2026-05-12_arxiv-wifi-fall-detection-physics-transformer",
+                "url": "https://arxiv.org/abs/2605.00869"
+              },
+              {
+                "date": "2026-08",
+                "event_en": "Comcast launches Xfinity Shield with opt-in WiFi Motion on its existing gateways.",
+                "event_zh": "Comcast 推出 Xfinity Shield，在现有网关上提供需用户主动开启的 WiFi Motion。",
+                "entry": "2026-08-20_comcast-xfinity-shield-wifi-motion",
+                "url": "https://wifinowglobal.com/news-and-blog/comcast-relaunches-xfinity-shield-with-wi-fi-motion-sensing-security-parental-controls/"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "Wi-Fi Sentry detects a crossing from one angle of a phone’s beamforming feedback.",
+                "event_zh": "Wi-Fi Sentry 仅用手机波束成形反馈中的一个角度检测有人穿越。",
+                "entry": "2026-12-10_arxiv-wifi-sentry-beamforming-feedback-person-crossing-detection",
+                "url": "https://arxiv.org/abs/2612.14048"
+              }
+            ],
+            "shipping_en": "Comcast WiFi Motion runs on Xfinity XB7, XB8 and XB10 gateways and watches links to up to three fixed devices; it reports motion only. ADT expects offerings based on Origin’s presence detection in 2027. For makers, ESPectre (ESPHome) and Espressif’s esp-radar run on ESP32 boards; the ESPectre documentation says it cannot tell whether a still person is in the room. No shipping Wi-Fi fall detector was found.",
+            "shipping_zh": "Comcast WiFi Motion 运行在 Xfinity XB7、XB8、XB10 网关上，监测与最多三台固定设备之间的链路，只报告运动。ADT 预计 2027 年推出基于 Origin 存在检测技术的产品。面向开发者，ESPectre（ESPHome）和 Espressif 的 esp-radar 可在 ESP32 上运行；ESPectre 文档说明它无法判断房间里是否有静止的人。没有发现已上市的 Wi-Fi 跌倒检测产品。",
+            "shipping_refs": [
+              {
+                "label": "Comcast WiFi Motion, 2026",
+                "entry": "2026-08-20_comcast-xfinity-shield-wifi-motion",
+                "url": "https://wifinowglobal.com/news-and-blog/comcast-relaunches-xfinity-shield-with-wi-fi-motion-sensing-security-parental-controls/"
+              },
+              {
+                "label": "ADT announcement, 2026",
+                "entry": null,
+                "url": "https://www.sec.gov/Archives/edgar/data/1703056/000170305626000005/exhibit991-originaiacquisi.htm"
+              },
+              {
+                "label": "ESPectre documentation",
+                "entry": null,
+                "url": "https://esphome.io/components/espectre/"
+              },
+              {
+                "label": "Espressif esp-radar",
+                "entry": null,
+                "url": "https://components.espressif.com/components/espressif/esp-radar/versions/0.3.4/readme"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No source read gives false alarms per day or per week for a presence or fall detector running continuously in homes.",
+                "zh": "所读资料中，没有给出存在或跌倒检测器在家庭中连续运行时每天或每周的误报次数。"
+              },
+              {
+                "en": "No fall result was found that uses real falls of older people; the datasets use volunteers.",
+                "zh": "没有找到使用老年人真实跌倒的结果；数据集均由志愿者完成。"
+              },
+              {
+                "en": "Detection of a person who stays still, across several homes and without calibration, has no reported number in the sources read.",
+                "zh": "在多户家庭中、免校准地检测静止人员，所读资料中没有给出数值。"
+              },
+              {
+                "en": "No source read shows counting of more than a few walking people in a room absent from training.",
+                "zh": "所读资料中，没有在未训练过的房间中对多名走动人员计数的结果。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "detection_accuracy",
+                "records": [
+                  {
+                    "metric": "detection_accuracy",
+                    "value": 92.61,
+                    "value_text": "92.61% human motion detection; non-human false alarms cut from 63.1% to 8.4%",
+                    "conditions_en": "Real homes, 280 edge devices, two-year study, over 4 million motion samples; the paper’s 2026 revision gives 15 homes in 11 US states; false-alarm figures from a leave-one-environment-out test",
+                    "conditions_zh": "真实家庭，280 台边缘设备，两年研究，超过 400 万个运动样本；论文 2026 年修订版给出美国 11 个州 15 户家庭；误报数值来自留一环境测试",
+                    "evidence": "field",
+                    "who": "Zhu et al.",
+                    "date": "2025-06-04",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2506.04322"
+                  },
+                  {
+                    "metric": "detection_accuracy",
+                    "value": 100,
+                    "value_text": "100% on cued 3 s trials; four extra alarms in continuous replay could not be judged",
+                    "conditions_en": "One person crossing the link between an ASUS RT-AX2U and an iPhone 17 Pro Max; beamforming feedback, 80 MHz; 310 trials",
+                    "conditions_zh": "一人穿越 ASUS RT-AX2U 与 iPhone 17 Pro Max 之间的链路；波束成形反馈，80 MHz；310 次试验",
+                    "evidence": "testbed",
+                    "who": "Wi-Fi Sentry (Anderson)",
+                    "date": "2026-12-08",
+                    "entry": "2026-12-10_arxiv-wifi-sentry-beamforming-feedback-person-crossing-detection",
+                    "url": "https://arxiv.org/abs/2612.14048"
+                  },
+                  {
+                    "metric": "detection_accuracy",
+                    "value": 98,
+                    "value_text": "balanced accuracy 0.98 at site A, leaving one session out",
+                    "conditions_en": "One or two people on a 60 GHz link (MikroTik wAP 60G) under full traffic load",
+                    "conditions_zh": "60 GHz 链路（MikroTik wAP 60G）满载业务下，1–2 人",
+                    "evidence": "testbed",
+                    "who": "Martinez Mendez et al.",
+                    "date": "2026-11-20",
+                    "entry": "2026-11-24_arxiv-path-aware-fusion-60ghz-wifi-5g-sensing-robot-digital-twin",
+                    "url": "https://arxiv.org/abs/2611.27497"
+                  },
+                  {
+                    "metric": "detection_accuracy",
+                    "value": 73,
+                    "value_text": "balanced accuracy 0.73 at site B with the site A model (47% of person reports detected); 0.95 after retraining",
+                    "conditions_en": "Same system moved to a second site without retraining",
+                    "conditions_zh": "同一系统移到第二个场地，不重新训练",
+                    "evidence": "testbed",
+                    "who": "Martinez Mendez et al.",
+                    "date": "2026-11-20",
+                    "entry": "2026-11-24_arxiv-path-aware-fusion-60ghz-wifi-5g-sensing-robot-digital-twin",
+                    "url": "https://arxiv.org/abs/2611.27497"
+                  },
+                  {
+                    "metric": "detection_accuracy",
+                    "value": 92.83,
+                    "value_text": "92.83% (86.65% for the convolutional baseline)",
+                    "conditions_en": "Presence detection, rooms in the test set not used in training (4 test rooms); one device, 80 MHz, 1,024 subcarriers",
+                    "conditions_zh": "存在检测，测试房间不在训练中（4 个测试房间）；单设备收发，80 MHz，1,024 个子载波",
+                    "evidence": "testbed",
+                    "who": "TGT (Ziyi Wang et al.)",
+                    "date": "2026-10-05",
+                    "entry": "2026-10-23_arxiv-trajectory-guided-tokenization-complex-csi-wifi-sensing",
+                    "url": "https://arxiv.org/abs/2610.06288"
+                  },
+                  {
+                    "metric": "detection_accuracy",
+                    "value": 100,
+                    "value_text": "100% in-room presence (89% with 5 GHz alone)",
+                    "conditions_en": "Passive receiver combining 5 GHz beacons and 60 GHz beam-training frames",
+                    "conditions_zh": "被动接收机，融合 5 GHz 信标与 60 GHz 波束训练帧",
+                    "evidence": "testbed",
+                    "who": "MilaGro (Picazo-Martinez et al.)",
+                    "date": "2025-07-30",
+                    "entry": "2026-05-01_arxiv-multiband-passive-sensing",
+                    "url": "https://arxiv.org/html/2507.22591v1"
+                  }
+                ]
+              },
+              {
+                "metric": "fall_accuracy",
+                "records": [
+                  {
+                    "metric": "fall_accuracy",
+                    "value": 98.8,
+                    "value_text": "98.8% in an unseen room; 97.6% without line of sight",
+                    "conditions_en": "22 volunteers, 321 simulated falls and 436 other activities, four environments, no fine-tuning",
+                    "conditions_zh": "22 名志愿者，321 次模拟跌倒与 436 次其他活动，四个环境，不微调",
+                    "evidence": "testbed",
+                    "who": "Yingzhe Wang et al.",
+                    "date": "2026-04-23",
+                    "entry": "2026-05-12_arxiv-wifi-fall-detection-physics-transformer",
+                    "url": "https://arxiv.org/abs/2605.00869"
+                  },
+                  {
+                    "metric": "fall_accuracy",
+                    "value": 94,
+                    "value_text": "94% on 100 scripted events in live operation",
+                    "conditions_en": "Same system running live in an office not seen in training; 50 simulated falls and 50 everyday actions by several people; Intel 5300 adapters, edge computer",
+                    "conditions_zh": "同一系统在训练中未见过的办公室实时运行；多人完成 50 次模拟跌倒和 50 次日常动作；Intel 5300 网卡，边缘计算机",
+                    "evidence": "testbed",
+                    "who": "Yingzhe Wang et al.",
+                    "date": "2026-04-23",
+                    "entry": "2026-05-12_arxiv-wifi-fall-detection-physics-transformer",
+                    "url": "https://arxiv.org/abs/2605.00869"
+                  },
+                  {
+                    "metric": "fall_accuracy",
+                    "value": 94.93,
+                    "value_text": "94.93% ± 0.51 overall (LSTM baseline); 97.62% on easy, 69.12% on medium and 67.12% on hard samples",
+                    "conditions_en": "CSI-Bench fall set: 6.7k samples, 17 users, 6 environments, 2 device types; 70/15/15 split, test samples graded easy, medium or hard",
+                    "conditions_zh": "CSI-Bench 跌倒子集：6.7k 样本，17 名用户，6 个环境，2 种设备；70/15/15 划分，测试样本分为简单、中等、困难三档",
+                    "evidence": "testbed",
+                    "who": "CSI-Bench (Zhu et al.)",
+                    "date": "2025-05-28",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2505.21866"
+                  }
+                ]
+              },
+              {
+                "metric": "count_error",
+                "records": [
+                  {
+                    "metric": "count_error",
+                    "value": 0.44,
+                    "value_text": "mean absolute error 0.44 with 10 labelled samples per class",
+                    "conditions_en": "Occupancy from entry and exit events; two ESP32 boards; 10 participants, laboratory and classroom",
+                    "conditions_zh": "由进出事件推算在场人数；两块 ESP32；10 名参与者，实验室与教室",
+                    "evidence": "testbed",
+                    "who": "Custance et al.",
+                    "date": "2026-01-05",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2601.02203"
+                  },
+                  {
+                    "metric": "count_error",
+                    "value": 1.04,
+                    "value_text": "mean absolute error 1.04 people (0.66 office, 1.42 conference room); 51 s to converge",
+                    "conditions_en": "Seated crowds up to 13 people, 42 experiments, two rooms; commodity Wi-Fi; counts from fidgeting",
+                    "conditions_zh": "静坐人群，最多 13 人，42 次实验，两个房间；商用 Wi-Fi；利用坐姿小动作计数",
+                    "evidence": "testbed",
+                    "who": "Torun, Parsay and Mostofi",
+                    "date": "2025-07-18",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2507.14309"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "vital-signs",
+            "question_en": "How accurately can ordinary Wi-Fi measure breathing and heart rate, and at what distance?",
+            "question_zh": "普通 Wi-Fi 能以多高精度测量呼吸率和心率？能测多远？",
+            "summary_en": "For one person sitting or lying still, breathing-rate error is reported between 0.05 and about 1.2 breaths per minute in most studies read, at distances of 8 m and, in one beacon-based study, up to 20 m; one multi-sensor health system measured 2.7 from Wi-Fi alone. Heart rate is harder: machine-learning results of 0.27 to 0.50 beats per minute come from controlled rooms with training and test data drawn from the same people, while the multi-sensor system measured 4.2 beats per minute from Wi-Fi alone. Turning the body away or holding the breath raises the error several times. All results read are from volunteers, not patients.",
+            "summary_zh": "对静坐或静卧的单人，所读研究多数报告呼吸率误差在每分钟 0.05 到约 1.2 次之间，距离为 8 m，一项基于信标帧的研究最远到 20 m；一个多传感器健康系统仅用 Wi-Fi 时为每分钟 2.7 次。心率更难：机器学习方法报告的每分钟 0.27–0.50 次误差来自受控房间，且训练和测试数据取自同一批人；上述多传感器系统仅用 Wi-Fi 时心率误差为每分钟 4.2 次。身体转向或屏息会使误差增大数倍。所读结果都来自志愿者，而非患者。",
+            "metrics": [
+              {
+                "id": "breathing_error",
+                "label_en": "Breathing-rate mean absolute error",
+                "label_zh": "呼吸率平均绝对误差",
+                "unit": "breaths/min",
+                "better": "lower"
+              },
+              {
+                "id": "heart_error",
+                "label_en": "Heart-rate mean absolute error",
+                "label_zh": "心率平均绝对误差",
+                "unit": "beats/min",
+                "better": "lower"
+              },
+              {
+                "id": "breathing_range",
+                "label_en": "Reported breathing-sensing distance",
+                "label_zh": "呼吸感知报告距离",
+                "unit": "m",
+                "better": "higher"
+              }
+            ],
+            "records": [
+              {
+                "metric": "breathing_error",
+                "value": 0.05,
+                "value_text": "within 0.05 breaths/min in all three rooms; about 0.2 when the transmitter-receiver distance is varied from 1 to 7 m",
+                "conditions_en": "30 seated people; office, classroom, meeting room; two Intel AX210 laptops, 160 MHz Wi-Fi 6 near 6 GHz",
+                "conditions_zh": "30 人静坐；办公室、教室、会议室；两台 Intel AX210 笔记本，6 GHz 附近 160 MHz Wi-Fi 6",
+                "evidence": "testbed",
+                "who": "RespirFi (Wang et al.)",
+                "date": "2026-04-22",
+                "entry": "2026-05-04_arxiv-respirfi-respiratory-wifi-csi",
+                "url": "https://arxiv.org/abs/2604.20397"
+              },
+              {
+                "metric": "breathing_error",
+                "value": 0.48,
+                "value_text": "0.48 breaths/min, 97% accuracy",
+                "conditions_en": "Normal breathing, 4 people, 1 to 20 m, five postures; Raspberry Pi 4B reading beacons, 5 GHz / 80 MHz",
+                "conditions_zh": "正常呼吸，4 人，1–20 m，五种姿势；Raspberry Pi 4B 读取信标帧，5 GHz / 80 MHz",
+                "evidence": "testbed",
+                "who": "Tang et al. (PolyU)",
+                "date": "2026-08-26",
+                "entry": "2026-08-27_arxiv-subcarrier-aware-respiratory-csi",
+                "url": "https://arxiv.org/abs/2608.25612"
+              },
+              {
+                "metric": "breathing_error",
+                "value": 1.6,
+                "value_text": "1.6 breaths/min, 88% accuracy",
+                "conditions_en": "Same setup with deliberate breath-holds",
+                "conditions_zh": "同一设置，包含主动屏息",
+                "evidence": "testbed",
+                "who": "Tang et al. (PolyU)",
+                "date": "2026-08-26",
+                "entry": "2026-08-27_arxiv-subcarrier-aware-respiratory-csi",
+                "url": "https://arxiv.org/abs/2608.25612"
+              },
+              {
+                "metric": "breathing_error",
+                "value": 1.2,
+                "value_text": "1.20 breaths/min over 6 to 33 breaths/min",
+                "conditions_en": "15 university athletes, seated, 1 m; consumer access point and Raspberry Pi; nasal airflow reference",
+                "conditions_zh": "15 名大学运动员，静坐，距离 1 m；消费级 AP 与 Raspberry Pi；鼻气流参考",
+                "evidence": "testbed",
+                "who": "VitalCSI (Michaelis et al., Oxford)",
+                "date": "2025-12-29",
+                "entry": null,
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12788229/"
+              },
+              {
+                "metric": "breathing_error",
+                "value": 0.09,
+                "value_text": "0.09 breaths/min with a 20 s window (0.103 in ten-fold cross-validation, 15 s window)",
+                "conditions_en": "7 people, two single-antenna ESP32 boards, semi-controlled room; learned model; all data shuffled, then split 64/16/20, so the test data come from the same people as the training data",
+                "conditions_zh": "7 人，两块单天线 ESP32，半受控房间；学习模型；全部数据打乱后按 64/16/20 划分，测试数据与训练数据来自同一批人",
+                "evidence": "testbed",
+                "who": "PulseFi (Kocheta et al.)",
+                "date": "2025-10-15",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2510.24744"
+              },
+              {
+                "metric": "breathing_error",
+                "value": 2.689,
+                "value_text": "2.689 breaths/min from Wi-Fi alone (0.197 after fusion with mmWave radar and a thermal sensor)",
+                "conditions_en": "Beamforming feedback from a Comfast WU785AC access point; respiration belt reference",
+                "conditions_zh": "来自 Comfast WU785AC 接入点的波束成形反馈；呼吸带参考",
+                "evidence": "testbed",
+                "who": "SuperSenseDoctor (Zhang et al.)",
+                "date": "2026-08-27",
+                "entry": "2026-09-18_arxiv-supersensedoctor-multimodal-wifi-bfi-health-agent",
+                "url": "https://arxiv.org/abs/2609.16257"
+              },
+              {
+                "metric": "breathing_error",
+                "value": 3.6,
+                "value_text": "3.6 breaths/min over all recordings; 1.47 for normal breathing facing the antennas",
+                "conditions_en": "60 GHz 802.11ad testbed, 6 people at 1 m, three body orientations, 39 recordings of 30 s",
+                "conditions_zh": "60 GHz 802.11ad 试验平台，6 人，距离 1 m，三种身体朝向，39 段 30 秒录制",
+                "evidence": "testbed",
+                "who": "Noguera Oishi et al. (KU Leuven, imec)",
+                "date": "2026-09-14",
+                "entry": "2026-09-16_arxiv-802-11ad-cir-tracking-mmwave-sensing",
+                "url": "https://arxiv.org/abs/2609.15622"
+              },
+              {
+                "metric": "heart_error",
+                "value": 0.27,
+                "value_text": "0.27 beats/min with a 10 s window (0.17 with 30 s)",
+                "conditions_en": "118 people, 17 positions, one controlled room; Raspberry Pi 4B, 5 GHz; learned model; all data shuffled, then split 64/16/20, so the test data come from the same people as the training data",
+                "conditions_zh": "118 人，17 种姿势，一间受控房间；Raspberry Pi 4B，5 GHz；学习模型；全部数据打乱后按 64/16/20 划分，测试数据与训练数据来自同一批人",
+                "evidence": "testbed",
+                "who": "PulseFi (Kocheta et al.)",
+                "date": "2025-10-15",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2510.24744"
+              },
+              {
+                "metric": "heart_error",
+                "value": 0.5,
+                "value_text": "0.50 beats/min with a 5 s window",
+                "conditions_en": "7 people, 1 to 3 m, two single-antenna ESP32 boards; pulse oximeter reference; all data shuffled, then split 64/16/20, so the test data come from the same people as the training data",
+                "conditions_zh": "7 人，1–3 m，两块单天线 ESP32；脉搏血氧仪参考；全部数据打乱后按 64/16/20 划分，测试数据与训练数据来自同一批人",
+                "evidence": "testbed",
+                "who": "PulseFi (Kocheta et al.)",
+                "date": "2025-10-15",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2510.24744"
+              },
+              {
+                "metric": "heart_error",
+                "value": 4.237,
+                "value_text": "4.237 beats/min from Wi-Fi alone (1.994 after fusion)",
+                "conditions_en": "Beamforming feedback from a commodity access point; smartwatch reference",
+                "conditions_zh": "来自商用接入点的波束成形反馈；智能手表参考",
+                "evidence": "testbed",
+                "who": "SuperSenseDoctor (Zhang et al.)",
+                "date": "2026-08-27",
+                "entry": "2026-09-18_arxiv-supersensedoctor-multimodal-wifi-bfi-health-agent",
+                "url": "https://arxiv.org/abs/2609.16257"
+              },
+              {
+                "metric": "breathing_range",
+                "value": 8,
+                "value_text": "reliable at 8 m from the transceiver pair; also with one device in another room",
+                "conditions_en": "One person; ratio of CSI from two receive antennas; commodity Wi-Fi",
+                "conditions_zh": "单人；两根接收天线 CSI 之比；商用 Wi-Fi",
+                "evidence": "testbed",
+                "who": "FarSense (Zeng et al.)",
+                "date": "2019-07-09",
+                "entry": null,
+                "url": "https://arxiv.org/abs/1907.03994"
+              },
+              {
+                "metric": "breathing_range",
+                "value": 8,
+                "value_text": "91.2% detection rate up to 8.0 m",
+                "conditions_en": "One seated person; single-antenna ESP32 boards; ratio of CSI across subcarriers",
+                "conditions_zh": "单人静坐；单天线 ESP32；子载波间 CSI 之比",
+                "evidence": "testbed",
+                "who": "SA-WiSense (Liu et al.)",
+                "date": "2025-07-23",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2507.17623"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Ratio of CSI across antennas or subcarriers",
+                "name_zh": "天线间或子载波间的 CSI 比值",
+                "idea_en": "Divide two CSI streams so that shared hardware noise cancels, then read the breathing cycle from the result.",
+                "idea_zh": "把两路 CSI 相除以抵消共有的硬件噪声，再从结果中读取呼吸周期。",
+                "strength_en": "Long range on cheap hardware; no training data.",
+                "strength_zh": "低成本硬件即可达到较远距离；不需要训练数据。",
+                "limit_en": "One still person; other motion hides the chest movement.",
+                "limit_zh": "只适用于一名静止的人；其他运动会掩盖胸廓起伏。",
+                "refs": [
+                  {
+                    "label": "FarSense, 2019",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/1907.03994"
+                  },
+                  {
+                    "label": "SA-WiSense, 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2507.17623"
+                  }
+                ]
+              },
+              {
+                "name_en": "Subcarrier selection",
+                "name_zh": "子载波选择",
+                "idea_en": "Keep only the subcarriers that respond clearly to breathing at the current position.",
+                "idea_zh": "只保留在当前位置对呼吸响应明显的子载波。",
+                "strength_en": "Removes blind spots; works with one antenna and with beacons only.",
+                "strength_zh": "消除盲点；单天线、仅用信标帧也能工作。",
+                "limit_en": "Thresholds may need re-tuning per site.",
+                "limit_zh": "阈值可能需要按场地重新调整。",
+                "refs": [
+                  {
+                    "label": "RespirFi, 2026",
+                    "entry": "2026-05-04_arxiv-respirfi-respiratory-wifi-csi",
+                    "url": "https://arxiv.org/abs/2604.20397"
+                  },
+                  {
+                    "label": "Subcarrier-aware, 2026",
+                    "entry": "2026-08-27_arxiv-subcarrier-aware-respiratory-csi",
+                    "url": "https://arxiv.org/abs/2608.25612"
+                  }
+                ]
+              },
+              {
+                "name_en": "Learned regression",
+                "name_zh": "学习型回归",
+                "idea_en": "A small recurrent network maps filtered CSI to heart or breathing rate.",
+                "idea_zh": "小型循环网络把滤波后的 CSI 映射为心率或呼吸率。",
+                "strength_en": "Reaches heart rate with single-antenna boards.",
+                "strength_zh": "单天线开发板即可测心率。",
+                "limit_en": "Depends on the training population and room; PulseFi’s test data come from the same people as its training data, and tests outside them were not found.",
+                "limit_zh": "依赖训练人群和房间；PulseFi 的测试数据与训练数据来自同一批人，未找到训练范围之外的测试。",
+                "refs": [
+                  {
+                    "label": "PulseFi, 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2510.24744"
+                  }
+                ]
+              },
+              {
+                "name_en": "Fusion with other sensors or higher bands",
+                "name_zh": "与其他传感器或更高频段融合",
+                "idea_en": "Combine Wi-Fi with radar and thermal sensing, or use 60 GHz Wi-Fi packets.",
+                "idea_zh": "把 Wi-Fi 与雷达、热成像结合，或使用 60 GHz Wi-Fi 数据包。",
+                "strength_en": "Lower error than Wi-Fi alone: 0.197 against 2.689 breaths/min in one system.",
+                "strength_zh": "误差低于单独使用 Wi-Fi：某系统为每分钟 0.197 次对 2.689 次。",
+                "limit_en": "Adds hardware; 60 GHz is sensitive to body orientation.",
+                "limit_zh": "增加硬件；60 GHz 对身体朝向敏感。",
+                "refs": [
+                  {
+                    "label": "SuperSenseDoctor, 2026",
+                    "entry": "2026-09-18_arxiv-supersensedoctor-multimodal-wifi-bfi-health-agent",
+                    "url": "https://arxiv.org/abs/2609.16257"
+                  },
+                  {
+                    "label": "802.11ad tracking, 2026",
+                    "entry": "2026-09-16_arxiv-802-11ad-cir-tracking-mmwave-sensing",
+                    "url": "https://arxiv.org/abs/2609.15622"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2019-07",
+                "event_en": "FarSense reports breathing sensing at 8 m by dividing the CSI of two antennas.",
+                "event_zh": "FarSense 通过两根天线 CSI 相除，报告在 8 m 处感知呼吸。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/1907.03994"
+              },
+              {
+                "date": "2025-07",
+                "event_en": "SA-WiSense brings an 8 m range to single-antenna ESP32 boards.",
+                "event_zh": "SA-WiSense 在单天线 ESP32 上实现 8 m 距离。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2507.17623"
+              },
+              {
+                "date": "2025-10",
+                "event_en": "PulseFi reports heart rate from single-antenna boards on a 118-person dataset, with a random split of shuffled data.",
+                "event_zh": "PulseFi 在 118 人数据集上用单天线设备报告心率结果，数据打乱后随机划分。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2510.24744"
+              },
+              {
+                "date": "2025-12",
+                "event_en": "VitalCSI validates breathing rate from 6 to 33 breaths per minute on 15 athletes.",
+                "event_zh": "VitalCSI 在 15 名运动员上验证每分钟 6–33 次的呼吸率测量。",
+                "entry": null,
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12788229/"
+              },
+              {
+                "date": "2026-04",
+                "event_en": "RespirFi reports errors within 0.05 breaths per minute for 30 people.",
+                "event_zh": "RespirFi 在 30 人测试中报告误差在每分钟 0.05 次以内。",
+                "entry": "2026-05-04_arxiv-respirfi-respiratory-wifi-csi",
+                "url": "https://arxiv.org/abs/2604.20397"
+              },
+              {
+                "date": "2026-08",
+                "event_en": "A beacon-only method on a Raspberry Pi reports results with breath-holds as well as normal breathing.",
+                "event_zh": "一种仅用信标帧的 Raspberry Pi 方法同时报告正常呼吸和屏息结果。",
+                "entry": "2026-08-27_arxiv-subcarrier-aware-respiratory-csi",
+                "url": "https://arxiv.org/abs/2608.25612"
+              }
+            ],
+            "shipping_en": "No shipping product that reports breathing or heart rate over Wi-Fi was found, and no medical clearance for one. The hardware used in the papers is off the shelf (ESP32, Raspberry Pi, Intel AX210).",
+            "shipping_zh": "没有发现通过 Wi-Fi 报告呼吸率或心率的上市产品，也没有发现相关医疗许可。论文所用硬件均可直接买到（ESP32、Raspberry Pi、Intel AX210）。",
+            "shipping_refs": [],
+            "open_problems": [
+              {
+                "en": "No clinical trial with patients was found; participants in the sources read are volunteers.",
+                "zh": "没有找到以患者为对象的临床试验；所读资料中的参与者都是志愿者。"
+              },
+              {
+                "en": "No overnight home result with bed partners and normal movement was found.",
+                "zh": "没有找到有同床者和正常翻身活动的整夜家庭测试结果。"
+              },
+              {
+                "en": "Heart-rate results on people and rooms absent from training are not separated out in the papers read.",
+                "zh": "所读论文没有单独给出对训练中未出现的人员和房间的心率结果。"
+              },
+              {
+                "en": "Several people breathing at once is addressed by WUKONG, but the sources read give no error figure on ordinary 20 to 80 MHz channels.",
+                "zh": "WUKONG 涉及多人同时呼吸监测，但所读资料没有给出在普通 20–80 MHz 信道上的误差数值。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "breathing_error",
+                "records": [
+                  {
+                    "metric": "breathing_error",
+                    "value": 3.6,
+                    "value_text": "3.6 breaths/min over all recordings; 1.47 for normal breathing facing the antennas",
+                    "conditions_en": "60 GHz 802.11ad testbed, 6 people at 1 m, three body orientations, 39 recordings of 30 s",
+                    "conditions_zh": "60 GHz 802.11ad 试验平台，6 人，距离 1 m，三种身体朝向，39 段 30 秒录制",
+                    "evidence": "testbed",
+                    "who": "Noguera Oishi et al. (KU Leuven, imec)",
+                    "date": "2026-09-14",
+                    "entry": "2026-09-16_arxiv-802-11ad-cir-tracking-mmwave-sensing",
+                    "url": "https://arxiv.org/abs/2609.15622"
+                  },
+                  {
+                    "metric": "breathing_error",
+                    "value": 2.689,
+                    "value_text": "2.689 breaths/min from Wi-Fi alone (0.197 after fusion with mmWave radar and a thermal sensor)",
+                    "conditions_en": "Beamforming feedback from a Comfast WU785AC access point; respiration belt reference",
+                    "conditions_zh": "来自 Comfast WU785AC 接入点的波束成形反馈；呼吸带参考",
+                    "evidence": "testbed",
+                    "who": "SuperSenseDoctor (Zhang et al.)",
+                    "date": "2026-08-27",
+                    "entry": "2026-09-18_arxiv-supersensedoctor-multimodal-wifi-bfi-health-agent",
+                    "url": "https://arxiv.org/abs/2609.16257"
+                  },
+                  {
+                    "metric": "breathing_error",
+                    "value": 0.48,
+                    "value_text": "0.48 breaths/min, 97% accuracy",
+                    "conditions_en": "Normal breathing, 4 people, 1 to 20 m, five postures; Raspberry Pi 4B reading beacons, 5 GHz / 80 MHz",
+                    "conditions_zh": "正常呼吸，4 人，1–20 m，五种姿势；Raspberry Pi 4B 读取信标帧，5 GHz / 80 MHz",
+                    "evidence": "testbed",
+                    "who": "Tang et al. (PolyU)",
+                    "date": "2026-08-26",
+                    "entry": "2026-08-27_arxiv-subcarrier-aware-respiratory-csi",
+                    "url": "https://arxiv.org/abs/2608.25612"
+                  },
+                  {
+                    "metric": "breathing_error",
+                    "value": 1.6,
+                    "value_text": "1.6 breaths/min, 88% accuracy",
+                    "conditions_en": "Same setup with deliberate breath-holds",
+                    "conditions_zh": "同一设置，包含主动屏息",
+                    "evidence": "testbed",
+                    "who": "Tang et al. (PolyU)",
+                    "date": "2026-08-26",
+                    "entry": "2026-08-27_arxiv-subcarrier-aware-respiratory-csi",
+                    "url": "https://arxiv.org/abs/2608.25612"
+                  },
+                  {
+                    "metric": "breathing_error",
+                    "value": 0.05,
+                    "value_text": "within 0.05 breaths/min in all three rooms; about 0.2 when the transmitter-receiver distance is varied from 1 to 7 m",
+                    "conditions_en": "30 seated people; office, classroom, meeting room; two Intel AX210 laptops, 160 MHz Wi-Fi 6 near 6 GHz",
+                    "conditions_zh": "30 人静坐；办公室、教室、会议室；两台 Intel AX210 笔记本，6 GHz 附近 160 MHz Wi-Fi 6",
+                    "evidence": "testbed",
+                    "who": "RespirFi (Wang et al.)",
+                    "date": "2026-04-22",
+                    "entry": "2026-05-04_arxiv-respirfi-respiratory-wifi-csi",
+                    "url": "https://arxiv.org/abs/2604.20397"
+                  },
+                  {
+                    "metric": "breathing_error",
+                    "value": 1.2,
+                    "value_text": "1.20 breaths/min over 6 to 33 breaths/min",
+                    "conditions_en": "15 university athletes, seated, 1 m; consumer access point and Raspberry Pi; nasal airflow reference",
+                    "conditions_zh": "15 名大学运动员，静坐，距离 1 m；消费级 AP 与 Raspberry Pi；鼻气流参考",
+                    "evidence": "testbed",
+                    "who": "VitalCSI (Michaelis et al., Oxford)",
+                    "date": "2025-12-29",
+                    "entry": null,
+                    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12788229/"
+                  },
+                  {
+                    "metric": "breathing_error",
+                    "value": 0.09,
+                    "value_text": "0.09 breaths/min with a 20 s window (0.103 in ten-fold cross-validation, 15 s window)",
+                    "conditions_en": "7 people, two single-antenna ESP32 boards, semi-controlled room; learned model; all data shuffled, then split 64/16/20, so the test data come from the same people as the training data",
+                    "conditions_zh": "7 人，两块单天线 ESP32，半受控房间；学习模型；全部数据打乱后按 64/16/20 划分，测试数据与训练数据来自同一批人",
+                    "evidence": "testbed",
+                    "who": "PulseFi (Kocheta et al.)",
+                    "date": "2025-10-15",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2510.24744"
+                  }
+                ]
+              },
+              {
+                "metric": "heart_error",
+                "records": [
+                  {
+                    "metric": "heart_error",
+                    "value": 4.237,
+                    "value_text": "4.237 beats/min from Wi-Fi alone (1.994 after fusion)",
+                    "conditions_en": "Beamforming feedback from a commodity access point; smartwatch reference",
+                    "conditions_zh": "来自商用接入点的波束成形反馈；智能手表参考",
+                    "evidence": "testbed",
+                    "who": "SuperSenseDoctor (Zhang et al.)",
+                    "date": "2026-08-27",
+                    "entry": "2026-09-18_arxiv-supersensedoctor-multimodal-wifi-bfi-health-agent",
+                    "url": "https://arxiv.org/abs/2609.16257"
+                  },
+                  {
+                    "metric": "heart_error",
+                    "value": 0.27,
+                    "value_text": "0.27 beats/min with a 10 s window (0.17 with 30 s)",
+                    "conditions_en": "118 people, 17 positions, one controlled room; Raspberry Pi 4B, 5 GHz; learned model; all data shuffled, then split 64/16/20, so the test data come from the same people as the training data",
+                    "conditions_zh": "118 人，17 种姿势，一间受控房间；Raspberry Pi 4B，5 GHz；学习模型；全部数据打乱后按 64/16/20 划分，测试数据与训练数据来自同一批人",
+                    "evidence": "testbed",
+                    "who": "PulseFi (Kocheta et al.)",
+                    "date": "2025-10-15",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2510.24744"
+                  },
+                  {
+                    "metric": "heart_error",
+                    "value": 0.5,
+                    "value_text": "0.50 beats/min with a 5 s window",
+                    "conditions_en": "7 people, 1 to 3 m, two single-antenna ESP32 boards; pulse oximeter reference; all data shuffled, then split 64/16/20, so the test data come from the same people as the training data",
+                    "conditions_zh": "7 人，1–3 m，两块单天线 ESP32；脉搏血氧仪参考；全部数据打乱后按 64/16/20 划分，测试数据与训练数据来自同一批人",
+                    "evidence": "testbed",
+                    "who": "PulseFi (Kocheta et al.)",
+                    "date": "2025-10-15",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2510.24744"
+                  }
+                ]
+              },
+              {
+                "metric": "breathing_range",
+                "records": [
+                  {
+                    "metric": "breathing_range",
+                    "value": 8,
+                    "value_text": "91.2% detection rate up to 8.0 m",
+                    "conditions_en": "One seated person; single-antenna ESP32 boards; ratio of CSI across subcarriers",
+                    "conditions_zh": "单人静坐；单天线 ESP32；子载波间 CSI 之比",
+                    "evidence": "testbed",
+                    "who": "SA-WiSense (Liu et al.)",
+                    "date": "2025-07-23",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2507.17623"
+                  },
+                  {
+                    "metric": "breathing_range",
+                    "value": 8,
+                    "value_text": "reliable at 8 m from the transceiver pair; also with one device in another room",
+                    "conditions_en": "One person; ratio of CSI from two receive antennas; commodity Wi-Fi",
+                    "conditions_zh": "单人；两根接收天线 CSI 之比；商用 Wi-Fi",
+                    "evidence": "testbed",
+                    "who": "FarSense (Zeng et al.)",
+                    "date": "2019-07-09",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/1907.03994"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "localization-tracking",
+            "question_en": "How precisely can Wi-Fi CSI locate a device, or follow a person who carries nothing?",
+            "question_zh": "Wi-Fi CSI 能以多高精度定位终端，或跟踪不携带设备的人？",
+            "summary_en": "Locating a phone or client with several multi-antenna access points gives a median error of 0.4 to 0.65 m in mapped spaces, 0.7 to 1.05 m when the furniture changes, and more than 1 m when few labels are available. Following a person without a device gives 0.55 m mean to 0.9 m median error in tests with a known transmitter position, and a 1.14 m median over line-of-sight and through-wall runs with an unknown one. How the test set is chosen matters: one dataset gives a 1.27 m median on a separate time period but 0.06 m on randomly drawn samples.",
+            "summary_zh": "用多个多天线 AP 定位手机或终端，在已建图空间中的误差中位数为 0.4–0.65 m；家具变动后为 0.7–1.05 m；标注很少时超过 1 m。跟踪不带设备的人，在已知发射机位置的测试中误差为均值 0.55 m 到中位数 0.9 m；发射机位置未知时，视距与隔墙实验合计的中位数为 1.14 m。测试集的选法影响很大：同一数据集在另一时间段上中位数为 1.27 m，而随机抽样时仅 0.06 m。",
+            "metrics": [
+              {
+                "id": "device_error",
+                "label_en": "Device location error (mean or median, as stated in each row)",
+                "label_zh": "终端定位误差（均值或中位数，见各行说明）",
+                "unit": "m",
+                "better": "lower"
+              },
+              {
+                "id": "person_error",
+                "label_en": "Device-free person tracking error (mean or median, as stated in each row)",
+                "label_zh": "无设备人员跟踪误差（均值或中位数，见各行说明）",
+                "unit": "m",
+                "better": "lower"
+              }
+            ],
+            "records": [
+              {
+                "metric": "device_error",
+                "value": 0.4,
+                "value_text": "median 40 cm; 80th percentile 1.8 m",
+                "conditions_en": "Indoor office; Intel 5300 access points with 3 antennas; no training",
+                "conditions_zh": "室内办公区；3 天线 Intel 5300 AP；无需训练",
+                "evidence": "testbed",
+                "who": "SpotFi (Kotaru et al.)",
+                "date": "2015-08",
+                "entry": null,
+                "url": "https://courses.grainger.illinois.edu/CS598WSI/sp2021/Papers%5CSpotFi_SIGCOMM15.pdf"
+              },
+              {
+                "metric": "device_error",
+                "value": 0.65,
+                "value_text": "median 65 cm; 90th percentile 160 cm",
+                "conditions_en": "Neural network trained on data from the same two spaces (2,000 sq ft); 4-antenna access points",
+                "conditions_zh": "神经网络，用同样两个空间（2,000 平方英尺）的数据训练；4 天线 AP",
+                "evidence": "testbed",
+                "who": "DLoc (Ayyalasomayajula et al.)",
+                "date": "2020-09",
+                "entry": null,
+                "url": "https://wcsng.ucsd.edu/files/dloc.pdf"
+              },
+              {
+                "metric": "device_error",
+                "value": 1.05,
+                "value_text": "median 105 cm in the hardest layout (71 and 82 cm in two others); SpotFi 161 cm",
+                "conditions_en": "DLoc tested in a furniture layout not used for training, same space",
+                "conditions_zh": "DLoc 在同一空间、训练未用过的家具布局中测试",
+                "evidence": "testbed",
+                "who": "DLoc (Ayyalasomayajula et al.)",
+                "date": "2020-09",
+                "entry": null,
+                "url": "https://wcsng.ucsd.edu/files/dloc.pdf"
+              },
+              {
+                "metric": "device_error",
+                "value": 0.55,
+                "value_text": "median 55 cm; 90th percentile 155 cm (median 0.8 to 2 m when a whole environment is held out)",
+                "conditions_en": "Six environments, federated training on parts of each, tested on areas not in training",
+                "conditions_zh": "六个环境，在各环境的部分区域联邦训练，在未训练区域测试",
+                "evidence": "testbed",
+                "who": "FedWiLoc",
+                "date": "2025-12-22",
+                "entry": "2026-05-01_arxiv-fedwiloc-federated-localization",
+                "url": "https://arxiv.org/abs/2512.18207"
+              },
+              {
+                "metric": "device_error",
+                "value": 2.24,
+                "value_text": "mean 2.24 m without line of sight; 1.24 m with",
+                "conditions_en": "10 labelled samples per new room; five ASUS RT-AC86U, 5 GHz / 80 MHz; lidar scan of the room",
+                "conditions_zh": "每个新房间 10 个标注样本；五台 ASUS RT-AC86U，5 GHz / 80 MHz；需房间激光雷达扫描",
+                "evidence": "testbed",
+                "who": "EnvCoLoc",
+                "date": "2026-05-11",
+                "entry": "2026-05-14_arxiv-envcoloc-wifi-localization",
+                "url": "https://arxiv.org/abs/2605.10004"
+              },
+              {
+                "metric": "device_error",
+                "value": 1.27,
+                "value_text": "median 1.27 m, mean 2.64 m, 95th percentile 8.04 m",
+                "conditions_en": "iPhone 15 Pro, four 4-antenna receivers, 60 m x 30 m office floor; labels only from scanned QR codes; tested on a separate time period",
+                "conditions_zh": "iPhone 15 Pro，四个 4 天线接收机，60 m × 30 m 办公楼层；仅以扫描二维码作标注；用另一时间段测试",
+                "evidence": "testbed",
+                "who": "Zumegen et al.",
+                "date": "2026-12-02",
+                "entry": "2026-12-04_arxiv-wifi-based-positioning-channel-charting-app-qr-anchors",
+                "url": "https://arxiv.org/abs/2612.03925"
+              },
+              {
+                "metric": "person_error",
+                "value": 0.55,
+                "value_text": "mean 55 cm indoors; 38 cm in open areas and parking lots",
+                "conditions_en": "One to three people walking; one transmitter and three laptop receivers (Intel 5300) on one side; CSI magnitude only",
+                "conditions_zh": "1–3 人行走；单侧布置 1 个发射机和 3 台笔记本接收机（Intel 5300）；仅用 CSI 幅度",
+                "evidence": "testbed",
+                "who": "Karanam, Korany and Mostofi",
+                "date": "2019-04",
+                "entry": null,
+                "url": "https://bkorany.github.io/Papers/IPSN19_KaranamKoranyMostofi.pdf"
+              },
+              {
+                "metric": "person_error",
+                "value": 0.91,
+                "value_text": "median 0.78 to 0.91 m by trajectory (0.51 to 0.60 m for the CSI baseline)",
+                "conditions_en": "One person; 1 transmit and 3 receive antennas; signal strength only, no CSI",
+                "conditions_zh": "单人；1 发 3 收天线；仅用信号强度，不用 CSI",
+                "evidence": "testbed",
+                "who": "WiRSSI (Wang et al.)",
+                "date": "2026-02-15",
+                "entry": "2026-05-03_arxiv-wirssi-rssi-only-wifi-sensing",
+                "url": "https://arxiv.org/abs/2602.14004"
+              },
+              {
+                "metric": "person_error",
+                "value": 1.14,
+                "value_text": "median 1.14 m; 80th percentile 1.42 m",
+                "conditions_en": "One person; transmitter position unknown; line-of-sight and through-wall runs, about 9 m; Intel 5300; radar reference",
+                "conditions_zh": "单人；发射机位置未知；含视距与隔墙实验，约 9 m；Intel 5300；雷达参考",
+                "evidence": "testbed",
+                "who": "CoTrack",
+                "date": "2026-09-28",
+                "entry": "2026-10-12_arxiv-cotrack-cross-room-passive-wifi-tracking",
+                "url": "https://arxiv.org/abs/2609.34797"
+              },
+              {
+                "metric": "person_error",
+                "value": 0.85,
+                "value_text": "median 0.85 m from the walked path; 1.56 m from a timed reference",
+                "conditions_en": "One walker, 48 m² room, six ESP32-S3 boards and one router at 2.4 GHz; no training; one session",
+                "conditions_zh": "一人行走，48 m² 房间，六块 ESP32-S3 与一台路由器，2.4 GHz；无训练；仅一次实验",
+                "evidence": "testbed",
+                "who": "Ghostline (Cochinescu et al.)",
+                "date": "2026-10-13",
+                "entry": "2026-10-16_arxiv-ghostline-six-node-esp32-csi-motion-tracker",
+                "url": "https://arxiv.org/abs/2610.18764"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Angle and delay estimation",
+                "name_zh": "角度与时延估计",
+                "idea_en": "Estimate the arrival angle and travel time of each path from CSI, then intersect them across access points.",
+                "idea_zh": "从 CSI 估计各路径的到达角和传播时间，再在多个 AP 间求交。",
+                "strength_en": "No site survey and no training.",
+                "strength_zh": "无需现场采集，也无需训练。",
+                "limit_en": "Needs antenna arrays and known AP positions; blocked paths cause large errors.",
+                "limit_zh": "需要天线阵列和已知的 AP 位置；路径受阻时误差大。",
+                "refs": [
+                  {
+                    "label": "SpotFi, 2015",
+                    "entry": null,
+                    "url": "https://courses.grainger.illinois.edu/CS598WSI/sp2021/Papers%5CSpotFi_SIGCOMM15.pdf"
+                  },
+                  {
+                    "label": "Bistatic bounds, 2026",
+                    "entry": "2026-10-15_arxiv-bistatic-delay-doppler-3d-localization-distributed-wifi",
+                    "url": "https://arxiv.org/abs/2610.15641"
+                  }
+                ]
+              },
+              {
+                "name_en": "Learned maps of a site",
+                "name_zh": "学习型场地映射",
+                "idea_en": "Train a network from CSI to position in the target space, sometimes with federated or few-shot training.",
+                "idea_zh": "在目标空间训练从 CSI 到位置的网络，可结合联邦学习或少样本训练。",
+                "strength_en": "Handles reflections and obstructions better than geometry alone.",
+                "strength_zh": "比单纯几何方法更能应对反射和遮挡。",
+                "limit_en": "Needs location labels; error grows when the layout changes.",
+                "limit_zh": "需要位置标注；布局变化后误差增大。",
+                "refs": [
+                  {
+                    "label": "DLoc, 2020",
+                    "entry": null,
+                    "url": "https://wcsng.ucsd.edu/files/dloc.pdf"
+                  },
+                  {
+                    "label": "FedWiLoc, 2025",
+                    "entry": "2026-05-01_arxiv-fedwiloc-federated-localization",
+                    "url": "https://arxiv.org/abs/2512.18207"
+                  },
+                  {
+                    "label": "EnvCoLoc, 2026",
+                    "entry": "2026-05-14_arxiv-envcoloc-wifi-localization",
+                    "url": "https://arxiv.org/abs/2605.10004"
+                  }
+                ]
+              },
+              {
+                "name_en": "Channel charting",
+                "name_zh": "信道图谱",
+                "idea_en": "Learn a map from the similarity of CSI over time and pin it to the real floor with a few anchors.",
+                "idea_zh": "利用 CSI 随时间的相似性学习地图，再用少量锚点对应到真实平面。",
+                "strength_en": "Very few labels: users scan QR codes at known places.",
+                "strength_zh": "标注极少：用户在已知位置扫描二维码即可。",
+                "limit_en": "Long error tail: 8.04 m at the 95th percentile.",
+                "limit_zh": "误差长尾明显：95 分位为 8.04 m。",
+                "refs": [
+                  {
+                    "label": "QR-anchored charting, 2026",
+                    "entry": "2026-12-04_arxiv-wifi-based-positioning-channel-charting-app-qr-anchors",
+                    "url": "https://arxiv.org/abs/2612.03925"
+                  }
+                ]
+              },
+              {
+                "name_en": "Device-free tracking from Doppler and geometry",
+                "name_zh": "基于多普勒与几何的无设备跟踪",
+                "idea_en": "Track the reflection from a moving body using Doppler shift, angle and delay on one or more links.",
+                "idea_zh": "利用一条或多条链路上的多普勒频移、角度和时延跟踪人体反射。",
+                "strength_en": "The person carries nothing; one link can be enough.",
+                "strength_zh": "人员无需携带设备；单条链路也可工作。",
+                "limit_en": "People who stop are lost; close walkers are hard to separate.",
+                "limit_zh": "人停下后会丢失；相互靠近的行人难以区分。",
+                "refs": [
+                  {
+                    "label": "Widar2.0, 2018",
+                    "entry": null,
+                    "url": "https://doi.org/10.1145/3210240.3210314"
+                  },
+                  {
+                    "label": "Tracking from one side, 2019",
+                    "entry": null,
+                    "url": "https://bkorany.github.io/Papers/IPSN19_KaranamKoranyMostofi.pdf"
+                  },
+                  {
+                    "label": "CoTrack, 2026",
+                    "entry": "2026-10-12_arxiv-cotrack-cross-room-passive-wifi-tracking",
+                    "url": "https://arxiv.org/abs/2609.34797"
+                  },
+                  {
+                    "label": "Ghostline, 2026",
+                    "entry": "2026-10-16_arxiv-ghostline-six-node-esp32-csi-motion-tracker",
+                    "url": "https://arxiv.org/abs/2610.18764"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2015-08",
+                "event_en": "SpotFi reports a 40 cm median with three-antenna commodity access points.",
+                "event_zh": "SpotFi 用 3 天线商用 AP 报告 40 cm 的误差中位数。",
+                "entry": null,
+                "url": "https://courses.grainger.illinois.edu/CS598WSI/sp2021/Papers%5CSpotFi_SIGCOMM15.pdf"
+              },
+              {
+                "date": "2018-06",
+                "event_en": "Widar2.0 tracks a person without a device using a single commodity link.",
+                "event_zh": "Widar2.0 用单条商用链路跟踪不带设备的人。",
+                "entry": null,
+                "url": "https://doi.org/10.1145/3210240.3210314"
+              },
+              {
+                "date": "2019-04",
+                "event_en": "One-sided tracking of up to three people reports a 55 cm mean error indoors.",
+                "event_zh": "单侧布置的最多三人跟踪报告室内平均误差 55 cm。",
+                "entry": null,
+                "url": "https://bkorany.github.io/Papers/IPSN19_KaranamKoranyMostofi.pdf"
+              },
+              {
+                "date": "2020-09",
+                "event_en": "DLoc reports 65 cm median with a learned model and measures the loss after furniture moves.",
+                "event_zh": "DLoc 用学习模型报告 65 cm 中位误差，并测量家具移动后的退化。",
+                "entry": null,
+                "url": "https://wcsng.ucsd.edu/files/dloc.pdf"
+              },
+              {
+                "date": "2025-12",
+                "event_en": "FedWiLoc reports 55 cm median across six environments without sharing raw data.",
+                "event_zh": "FedWiLoc 在不共享原始数据的条件下，于六个环境报告 55 cm 中位误差。",
+                "entry": "2026-05-01_arxiv-fedwiloc-federated-localization",
+                "url": "https://arxiv.org/abs/2512.18207"
+              },
+              {
+                "date": "2026-09",
+                "event_en": "CoTrack follows a person across a wall without knowing where the transmitter is.",
+                "event_zh": "CoTrack 在不知道发射机位置的情况下隔墙跟踪人员。",
+                "entry": "2026-10-12_arxiv-cotrack-cross-room-passive-wifi-tracking",
+                "url": "https://arxiv.org/abs/2609.34797"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "A 60 m x 30 m office study shows random test sampling understates error compared with a separate time period.",
+                "event_zh": "一项 60 m × 30 m 办公楼层研究表明，与另一时间段的测试相比，随机抽样会低估误差。",
+                "entry": "2026-12-04_arxiv-wifi-based-positioning-channel-charting-app-qr-anchors",
+                "url": "https://arxiv.org/abs/2612.03925"
+              }
+            ],
+            "shipping_en": "No product that locates people or devices from Wi-Fi CSI was identified in this review; commercial indoor positioning based on ranging or signal strength was not searched. Open releases include the QR-anchored charting dataset, app and receiver code, and Ghostline’s data and scripts.",
+            "shipping_zh": "本次梳理没有找到用 Wi-Fi CSI 定位人员或终端的产品；未检索基于测距或信号强度的商用室内定位。已公开的内容包括二维码锚定信道图谱的数据集、应用与接收机代码，以及 Ghostline 的数据和脚本。",
+            "shipping_refs": [
+              {
+                "label": "QR-anchored charting, 2026",
+                "entry": "2026-12-04_arxiv-wifi-based-positioning-channel-charting-app-qr-anchors",
+                "url": "https://arxiv.org/abs/2612.03925"
+              },
+              {
+                "label": "Ghostline, 2026",
+                "entry": "2026-10-16_arxiv-ghostline-six-node-esp32-csi-motion-tracker",
+                "url": "https://arxiv.org/abs/2610.18764"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No source read tracks two or more people through a wall with commodity Wi-Fi and reports the error.",
+                "zh": "所读资料中，没有用商用 Wi-Fi 隔墙跟踪两人以上并给出误差的结果。"
+              },
+              {
+                "en": "Without labels from the new site the error stays higher: FedWiLoc reports a 0.8 to 2 m median on a held-out environment against 0.55 m when parts of every environment are in training, and no source read closes this gap.",
+                "zh": "没有新场地标注时误差仍然偏高：FedWiLoc 在留出环境上的中位数为 0.8–2 m，而各环境都有部分数据参与训练时为 0.55 m；所读资料中没有消除这一差距的结果。"
+              },
+              {
+                "en": "Stationary people are lost by motion-based trackers; Ghostline loses them within seconds.",
+                "zh": "基于运动的跟踪器会丢失静止人员；Ghostline 在数秒内丢失目标。"
+              },
+              {
+                "en": "The six-receiver and three-receiver limits for 3D tracking are theoretical bounds without a Wi-Fi experiment.",
+                "zh": "三维跟踪所需六个或三个接收机的条件是理论界，尚无 Wi-Fi 实验验证。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "device_error",
+                "records": [
+                  {
+                    "metric": "device_error",
+                    "value": 1.27,
+                    "value_text": "median 1.27 m, mean 2.64 m, 95th percentile 8.04 m",
+                    "conditions_en": "iPhone 15 Pro, four 4-antenna receivers, 60 m x 30 m office floor; labels only from scanned QR codes; tested on a separate time period",
+                    "conditions_zh": "iPhone 15 Pro，四个 4 天线接收机，60 m × 30 m 办公楼层；仅以扫描二维码作标注；用另一时间段测试",
+                    "evidence": "testbed",
+                    "who": "Zumegen et al.",
+                    "date": "2026-12-02",
+                    "entry": "2026-12-04_arxiv-wifi-based-positioning-channel-charting-app-qr-anchors",
+                    "url": "https://arxiv.org/abs/2612.03925"
+                  },
+                  {
+                    "metric": "device_error",
+                    "value": 2.24,
+                    "value_text": "mean 2.24 m without line of sight; 1.24 m with",
+                    "conditions_en": "10 labelled samples per new room; five ASUS RT-AC86U, 5 GHz / 80 MHz; lidar scan of the room",
+                    "conditions_zh": "每个新房间 10 个标注样本；五台 ASUS RT-AC86U，5 GHz / 80 MHz；需房间激光雷达扫描",
+                    "evidence": "testbed",
+                    "who": "EnvCoLoc",
+                    "date": "2026-05-11",
+                    "entry": "2026-05-14_arxiv-envcoloc-wifi-localization",
+                    "url": "https://arxiv.org/abs/2605.10004"
+                  },
+                  {
+                    "metric": "device_error",
+                    "value": 0.55,
+                    "value_text": "median 55 cm; 90th percentile 155 cm (median 0.8 to 2 m when a whole environment is held out)",
+                    "conditions_en": "Six environments, federated training on parts of each, tested on areas not in training",
+                    "conditions_zh": "六个环境，在各环境的部分区域联邦训练，在未训练区域测试",
+                    "evidence": "testbed",
+                    "who": "FedWiLoc",
+                    "date": "2025-12-22",
+                    "entry": "2026-05-01_arxiv-fedwiloc-federated-localization",
+                    "url": "https://arxiv.org/abs/2512.18207"
+                  },
+                  {
+                    "metric": "device_error",
+                    "value": 0.65,
+                    "value_text": "median 65 cm; 90th percentile 160 cm",
+                    "conditions_en": "Neural network trained on data from the same two spaces (2,000 sq ft); 4-antenna access points",
+                    "conditions_zh": "神经网络，用同样两个空间（2,000 平方英尺）的数据训练；4 天线 AP",
+                    "evidence": "testbed",
+                    "who": "DLoc (Ayyalasomayajula et al.)",
+                    "date": "2020-09",
+                    "entry": null,
+                    "url": "https://wcsng.ucsd.edu/files/dloc.pdf"
+                  },
+                  {
+                    "metric": "device_error",
+                    "value": 1.05,
+                    "value_text": "median 105 cm in the hardest layout (71 and 82 cm in two others); SpotFi 161 cm",
+                    "conditions_en": "DLoc tested in a furniture layout not used for training, same space",
+                    "conditions_zh": "DLoc 在同一空间、训练未用过的家具布局中测试",
+                    "evidence": "testbed",
+                    "who": "DLoc (Ayyalasomayajula et al.)",
+                    "date": "2020-09",
+                    "entry": null,
+                    "url": "https://wcsng.ucsd.edu/files/dloc.pdf"
+                  },
+                  {
+                    "metric": "device_error",
+                    "value": 0.4,
+                    "value_text": "median 40 cm; 80th percentile 1.8 m",
+                    "conditions_en": "Indoor office; Intel 5300 access points with 3 antennas; no training",
+                    "conditions_zh": "室内办公区；3 天线 Intel 5300 AP；无需训练",
+                    "evidence": "testbed",
+                    "who": "SpotFi (Kotaru et al.)",
+                    "date": "2015-08",
+                    "entry": null,
+                    "url": "https://courses.grainger.illinois.edu/CS598WSI/sp2021/Papers%5CSpotFi_SIGCOMM15.pdf"
+                  }
+                ]
+              },
+              {
+                "metric": "person_error",
+                "records": [
+                  {
+                    "metric": "person_error",
+                    "value": 0.85,
+                    "value_text": "median 0.85 m from the walked path; 1.56 m from a timed reference",
+                    "conditions_en": "One walker, 48 m² room, six ESP32-S3 boards and one router at 2.4 GHz; no training; one session",
+                    "conditions_zh": "一人行走，48 m² 房间，六块 ESP32-S3 与一台路由器，2.4 GHz；无训练；仅一次实验",
+                    "evidence": "testbed",
+                    "who": "Ghostline (Cochinescu et al.)",
+                    "date": "2026-10-13",
+                    "entry": "2026-10-16_arxiv-ghostline-six-node-esp32-csi-motion-tracker",
+                    "url": "https://arxiv.org/abs/2610.18764"
+                  },
+                  {
+                    "metric": "person_error",
+                    "value": 1.14,
+                    "value_text": "median 1.14 m; 80th percentile 1.42 m",
+                    "conditions_en": "One person; transmitter position unknown; line-of-sight and through-wall runs, about 9 m; Intel 5300; radar reference",
+                    "conditions_zh": "单人；发射机位置未知；含视距与隔墙实验，约 9 m；Intel 5300；雷达参考",
+                    "evidence": "testbed",
+                    "who": "CoTrack",
+                    "date": "2026-09-28",
+                    "entry": "2026-10-12_arxiv-cotrack-cross-room-passive-wifi-tracking",
+                    "url": "https://arxiv.org/abs/2609.34797"
+                  },
+                  {
+                    "metric": "person_error",
+                    "value": 0.91,
+                    "value_text": "median 0.78 to 0.91 m by trajectory (0.51 to 0.60 m for the CSI baseline)",
+                    "conditions_en": "One person; 1 transmit and 3 receive antennas; signal strength only, no CSI",
+                    "conditions_zh": "单人；1 发 3 收天线；仅用信号强度，不用 CSI",
+                    "evidence": "testbed",
+                    "who": "WiRSSI (Wang et al.)",
+                    "date": "2026-02-15",
+                    "entry": "2026-05-03_arxiv-wirssi-rssi-only-wifi-sensing",
+                    "url": "https://arxiv.org/abs/2602.14004"
+                  },
+                  {
+                    "metric": "person_error",
+                    "value": 0.55,
+                    "value_text": "mean 55 cm indoors; 38 cm in open areas and parking lots",
+                    "conditions_en": "One to three people walking; one transmitter and three laptop receivers (Intel 5300) on one side; CSI magnitude only",
+                    "conditions_zh": "1–3 人行走；单侧布置 1 个发射机和 3 台笔记本接收机（Intel 5300）；仅用 CSI 幅度",
+                    "evidence": "testbed",
+                    "who": "Karanam, Korany and Mostofi",
+                    "date": "2019-04",
+                    "entry": null,
+                    "url": "https://bkorany.github.io/Papers/IPSN19_KaranamKoranyMostofi.pdf"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "identity-privacy-attacks",
+            "question_en": "What can someone learn about people from Wi-Fi signals without permission, and can sensing be fooled or blocked?",
+            "question_zh": "未经许可的人能从 Wi-Fi 信号中获知哪些个人信息？感知结果能被欺骗或阻断吗？",
+            "summary_en": "Beamforming feedback is sent unencrypted, so a nearby listener can use it without joining the network. With it, researchers report identifying 197 walking people with 99.5% accuracy and detecting whether a home is occupied from 20 m away. Identification does not carry over to a new room without fresh data (14 to 28% for CSI-based identification in one test). Sensing can also be deceived: a programmable reflecting surface made three breathing estimators report a chosen rate. Proposed defences are research prototypes.",
+            "summary_zh": "波束成形反馈以明文发送，附近的监听者无需接入网络即可利用。研究者据此报告：对 197 名行走者的身份识别准确率为 99.5%，并可在 20 m 外判断住宅是否有人。若没有新数据，身份识别无法迁移到新房间（某项基于 CSI 的身份识别测试中为 14%–28%）。感知也可被欺骗：可编程反射面能让三种呼吸估计器输出指定的呼吸率。现有防御方案仍是研究原型。",
+            "metrics": [
+              {
+                "id": "identification_accuracy",
+                "label_en": "Person identification accuracy",
+                "label_zh": "人员身份识别准确率",
+                "unit": "%",
+                "better": "neutral"
+              },
+              {
+                "id": "occupancy_tpr",
+                "label_en": "Occupancy detected by an outside listener",
+                "label_zh": "外部监听者检出有人的比例",
+                "unit": "%",
+                "better": "neutral"
+              },
+              {
+                "id": "attack_success",
+                "label_en": "Attack success rate",
+                "label_zh": "攻击成功率",
+                "unit": "%",
+                "better": "neutral"
+              }
+            ],
+            "records": [
+              {
+                "metric": "identification_accuracy",
+                "value": 99.5,
+                "value_text": "99.5% ± 0.38 (82.4% ± 0.62 with CSI)",
+                "conditions_en": "197 people walking through one setup, five walking styles, four viewpoints; beamforming feedback; same people in training",
+                "conditions_zh": "197 人在同一场地行走，五种步态风格、四个视角；波束成形反馈；训练中包含同一批人",
+                "evidence": "testbed",
+                "who": "BFId (Todt et al., KIT)",
+                "date": "2025-10",
+                "entry": null,
+                "url": "https://publikationen.bibliothek.kit.edu/1000185756/168100988"
+              },
+              {
+                "metric": "identification_accuracy",
+                "value": 84.85,
+                "value_text": "84.85% over 60 s (78.88% over 6 s)",
+                "conditions_en": "154 people, 17 positions or activities, one 3 m x 4 m room; one Raspberry Pi 4B antenna",
+                "conditions_zh": "154 人，17 种姿势或活动，一间 3 m × 4 m 房间；一台单天线 Raspberry Pi 4B",
+                "evidence": "testbed",
+                "who": "Argus (Bhatia et al.)",
+                "date": "2026-08-02",
+                "entry": "2026-08-19_arxiv-argus-csi-statgram-person-id",
+                "url": "https://arxiv.org/abs/2608.14670"
+              },
+              {
+                "metric": "identification_accuracy",
+                "value": 28,
+                "value_text": "14 to 28% exact match without data from the new room",
+                "conditions_en": "Same method, WiMANS dataset, up to five people from six enrolled, moved to a new room",
+                "conditions_zh": "同一方法，WiMANS 数据集，六名注册用户中最多五人同时在场，换到新房间",
+                "evidence": "testbed",
+                "who": "Argus (Bhatia et al.)",
+                "date": "2026-08-02",
+                "entry": "2026-08-19_arxiv-argus-csi-statgram-person-id",
+                "url": "https://arxiv.org/abs/2608.14670"
+              },
+              {
+                "metric": "identification_accuracy",
+                "value": 95.5,
+                "value_text": "0.955 ± 0.013 rank-1",
+                "conditions_en": "14 people, short walks with different clothing; NTU-Fi dataset",
+                "conditions_zh": "14 人，不同着装下短距离行走；NTU-Fi 数据集",
+                "evidence": "testbed",
+                "who": "WhoFi (Avola et al.)",
+                "date": "2025-07-17",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2507.12869"
+              },
+              {
+                "metric": "occupancy_tpr",
+                "value": 82.7,
+                "value_text": "82.7% true positive and 96.7% true negative rate",
+                "conditions_en": "Listener 20 m away; beamforming feedback keeps movement information through walls and is unencrypted; authors’ real-world evaluation, figures from the paper’s abstract",
+                "conditions_zh": "监听者在 20 m 外；波束成形反馈隔墙后仍保留人员运动信息，且未加密；作者的实际环境评估，数值取自论文摘要",
+                "evidence": "testbed",
+                "who": "LeakyBeam (Xiao et al.)",
+                "date": "2025-02",
+                "entry": null,
+                "url": "https://ndss-symposium.org/ndss-paper/lend-me-your-beam-privacy-implications-of-plaintext-beamforming-feedback-in-wifi"
+              },
+              {
+                "metric": "attack_success",
+                "value": 95,
+                "value_text": "about 95% in one attempt (single antenna); about 76% within five attempts (several antennas)",
+                "conditions_en": "Defeating device authentication by rebuilding CSI from overheard beamforming feedback; three commodity access points",
+                "conditions_zh": "用截获的波束成形反馈重建 CSI，攻破设备认证；三款商用 AP",
+                "evidence": "testbed",
+                "who": "BFIAttack",
+                "date": "2026-04-05",
+                "entry": "2026-05-25_arxiv-bfi-attack-wifi-phy-security",
+                "url": "https://arxiv.org/abs/2604.04179"
+              },
+              {
+                "metric": "attack_success",
+                "value": 58,
+                "value_text": "58.0% (chance level 20%); 34.0% with a replica of the room",
+                "conditions_en": "Making a five-activity classifier report a chosen activity; reflecting surface in the room; ESP32-C5 devices, 20 MHz",
+                "conditions_zh": "让五类活动分类器输出指定活动；反射面置于室内；ESP32-C5 设备，20 MHz",
+                "evidence": "testbed",
+                "who": "Kortz et al. (MPI-SP)",
+                "date": "2026-11-24",
+                "entry": "2026-11-26_arxiv-metasurface-physical-deepfakes-spoof-wifi-sensing-bfi",
+                "url": "https://arxiv.org/abs/2611.32386"
+              },
+              {
+                "metric": "attack_success",
+                "value": 50,
+                "value_text": "over 50% while keeping 99.7% packet success",
+                "conditions_en": "Router-side protection that perturbs its preamble to defeat an unknown activity classifier; software-defined radios, 2x2 antennas",
+                "conditions_zh": "路由器侧防护：扰动前导码，使未知的活动分类器失效；软件无线电，2×2 天线",
+                "evidence": "testbed",
+                "who": "GRAW (Kim et al.)",
+                "date": "2026-09-21",
+                "entry": "2026-09-23_arxiv-graw-zero-knowledge-wifi-har-adversarial-attack",
+                "url": "https://arxiv.org/abs/2609.24173"
+              },
+              {
+                "metric": "attack_success",
+                "value": 69.4,
+                "value_text": "69.4% on CSI-Bench and 64.8% on NTU-Fi at the largest perturbation; 13.4 to 17.6% for identification",
+                "conditions_en": "Digital perturbation of activity classifiers with full model knowledge; not transmitted over the air",
+                "conditions_zh": "在完全了解模型的条件下，对活动分类器输入做数字扰动；未经空口发送",
+                "evidence": "emulated",
+                "who": "Gopalakrishnan and Hailes (UCL)",
+                "date": "2025-11-25",
+                "entry": "2026-08-17_arxiv-csi-sensing-adversarial-robustness",
+                "url": "https://arxiv.org/abs/2511.20456"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Listening to beamforming feedback",
+                "name_zh": "监听波束成形反馈",
+                "idea_en": "Capture the plaintext channel reports of other devices and infer identity, occupancy or CSI.",
+                "idea_zh": "截获其他设备的明文信道报告，推断身份、是否有人或 CSI。",
+                "strength_en": "Needs no network access and no device on the target.",
+                "strength_zh": "无需接入网络，目标也无需携带设备。",
+                "limit_en": "Depends on how often the network sounds the channel.",
+                "limit_zh": "取决于网络进行信道探测的频率。",
+                "refs": [
+                  {
+                    "label": "BFId, 2025",
+                    "entry": null,
+                    "url": "https://publikationen.bibliothek.kit.edu/1000185756/168100988"
+                  },
+                  {
+                    "label": "LeakyBeam, 2025",
+                    "entry": null,
+                    "url": "https://ndss-symposium.org/ndss-paper/lend-me-your-beam-privacy-implications-of-plaintext-beamforming-feedback-in-wifi"
+                  },
+                  {
+                    "label": "BFIAttack, 2026",
+                    "entry": "2026-05-25_arxiv-bfi-attack-wifi-phy-security",
+                    "url": "https://arxiv.org/abs/2604.04179"
+                  }
+                ]
+              },
+              {
+                "name_en": "Identification from CSI",
+                "name_zh": "基于 CSI 的身份识别",
+                "idea_en": "Learn a body or gait signature from CSI for identification or login.",
+                "idea_zh": "从 CSI 学习体态或步态特征，用于身份识别或登录。",
+                "strength_en": "Works with a single cheap receiver.",
+                "strength_zh": "单个低成本接收机即可工作。",
+                "limit_en": "Tied to the room; unknown people are rejected poorly (0.744 to 0.754 AUROC in Argus).",
+                "limit_zh": "与房间绑定；对陌生人的拒识能力弱（Argus 的 AUROC 为 0.744–0.754）。",
+                "refs": [
+                  {
+                    "label": "Argus, 2026",
+                    "entry": "2026-08-19_arxiv-argus-csi-statgram-person-id",
+                    "url": "https://arxiv.org/abs/2608.14670"
+                  },
+                  {
+                    "label": "WhoFi, 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2507.12869"
+                  },
+                  {
+                    "label": "Biometrics review, 2025",
+                    "entry": "2026-08-04_arxiv-sok-wifi-csi-biometrics-security",
+                    "url": "https://arxiv.org/abs/2511.11381"
+                  }
+                ]
+              },
+              {
+                "name_en": "Faking the channel",
+                "name_zh": "伪造信道",
+                "idea_en": "Reproduce the channel of a chosen event with a reflecting surface or forged frames.",
+                "idea_zh": "用反射面或伪造帧重现指定事件的信道。",
+                "strength_en": "Reproduces the raw channel instead of targeting one sensing algorithm.",
+                "strength_zh": "重现的是原始信道，而不是针对某一种感知算法。",
+                "limit_en": "Needs equipment on site and a static room.",
+                "limit_zh": "需要在现场放置设备，且环境保持静止。",
+                "refs": [
+                  {
+                    "label": "Physical deepfakes, 2026",
+                    "entry": "2026-11-26_arxiv-metasurface-physical-deepfakes-spoof-wifi-sensing-bfi",
+                    "url": "https://arxiv.org/abs/2611.32386"
+                  }
+                ]
+              },
+              {
+                "name_en": "Defences at the sender or in the frame",
+                "name_zh": "发送端或帧内防御",
+                "idea_en": "Perturb the preamble, obfuscate feedback, or add an authentication tag to sounding frames.",
+                "idea_zh": "扰动前导码、混淆反馈内容，或在探测帧中加入认证标签。",
+                "strength_en": "Can protect people who do not control the sensing device.",
+                "strength_zh": "可保护无法控制感知设备的人。",
+                "limit_en": "Prototype or simulation; needs changes at the AP or client.",
+                "limit_zh": "仍为原型或仿真；需要改动 AP 或终端。",
+                "refs": [
+                  {
+                    "label": "GRAW, 2026",
+                    "entry": "2026-09-23_arxiv-graw-zero-knowledge-wifi-har-adversarial-attack",
+                    "url": "https://arxiv.org/abs/2609.24173"
+                  },
+                  {
+                    "label": "Tag authentication, 2026",
+                    "entry": "2026-10-12_arxiv-tag-based-phy-auth-wlan-sensing",
+                    "url": "https://arxiv.org/abs/2609.33539"
+                  },
+                  {
+                    "label": "LeakyBeam defence, 2025",
+                    "entry": null,
+                    "url": "https://ndss-symposium.org/ndss-paper/lend-me-your-beam-privacy-implications-of-plaintext-beamforming-feedback-in-wifi"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2018-10",
+                "event_en": "A study tracks people inside 11 offices and apartments from outside, using one smartphone.",
+                "event_zh": "一项研究用一部智能手机从室外跟踪 11 处办公室和公寓内的人员活动。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/1810.10109"
+              },
+              {
+                "date": "2025-02",
+                "event_en": "LeakyBeam shows occupancy detection from plaintext beamforming feedback at 20 m.",
+                "event_zh": "LeakyBeam 展示在 20 m 外用明文波束成形反馈判断是否有人。",
+                "entry": null,
+                "url": "https://ndss-symposium.org/ndss-paper/lend-me-your-beam-privacy-implications-of-plaintext-beamforming-feedback-in-wifi"
+              },
+              {
+                "date": "2025-10",
+                "event_en": "BFId reports 99.5% identification among 197 people and releases the dataset to researchers.",
+                "event_zh": "BFId 报告在 197 人中识别准确率 99.5%，并向研究者提供数据集。",
+                "entry": null,
+                "url": "https://publikationen.bibliothek.kit.edu/1000185756/168100988"
+              },
+              {
+                "date": "2025-11",
+                "event_en": "A review of 16 CSI biometric systems finds that 62% report no security metric.",
+                "event_zh": "一项对 16 个 CSI 生物识别系统的综述发现，62% 未报告安全指标。",
+                "entry": "2026-08-04_arxiv-sok-wifi-csi-biometrics-security",
+                "url": "https://arxiv.org/abs/2511.11381"
+              },
+              {
+                "date": "2026-04",
+                "event_en": "BFIAttack rebuilds CSI from overheard feedback and defeats three link-security schemes.",
+                "event_zh": "BFIAttack 用截获的反馈重建 CSI，攻破三类链路安全方案。",
+                "entry": "2026-05-25_arxiv-bfi-attack-wifi-phy-security",
+                "url": "https://arxiv.org/abs/2604.04179"
+              },
+              {
+                "date": "2026-08",
+                "event_en": "Comcast’s WiFi Motion launch raises questions about stored household movement logs.",
+                "event_zh": "Comcast 推出 WiFi Motion，引发对家庭活动记录留存的质疑。",
+                "entry": "2026-08-20_comcast-xfinity-shield-wifi-motion",
+                "url": "https://wifinowglobal.com/news-and-blog/comcast-relaunches-xfinity-shield-with-wi-fi-motion-sensing-security-parental-controls/"
+              },
+              {
+                "date": "2026-11",
+                "event_en": "A reflecting surface makes three published breathing estimators report a chosen rate within 0.2 breaths per minute.",
+                "event_zh": "反射面使三种已发表的呼吸估计器输出指定呼吸率，偏差在每分钟 0.2 次以内。",
+                "entry": "2026-11-26_arxiv-metasurface-physical-deepfakes-spoof-wifi-sensing-bfi",
+                "url": "https://arxiv.org/abs/2611.32386"
+              }
+            ],
+            "shipping_en": "No product was found that protects beamforming feedback or lets residents block sensing by others. On the vendor side, Comcast makes WiFi Motion opt-in and says it does not identify individuals; its documentation says motion records may be disclosed to law enforcement or in litigation. GRAW’s source code is public.",
+            "shipping_zh": "没有发现能保护波束成形反馈、或让住户阻止他人感知的产品。厂商方面，Comcast 的 WiFi Motion 需用户主动开启，并称不识别个人；其文档说明运动记录可能提供给执法机关或用于诉讼。GRAW 的源代码已公开。",
+            "shipping_refs": [
+              {
+                "label": "Comcast WiFi Motion, 2026",
+                "entry": "2026-08-20_comcast-xfinity-shield-wifi-motion",
+                "url": "https://wifinowglobal.com/news-and-blog/comcast-relaunches-xfinity-shield-with-wi-fi-motion-sensing-security-parental-controls/"
+              },
+              {
+                "label": "GRAW, 2026",
+                "entry": "2026-09-23_arxiv-graw-zero-knowledge-wifi-har-adversarial-attack",
+                "url": "https://arxiv.org/abs/2609.24173"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "Identification of people who were never enrolled, in homes rather than one test site, has not been shown with beamforming feedback.",
+                "zh": "尚无用波束成形反馈在真实住宅（而非单一测试场地）中处理未注册人员的身份识别结果。"
+              },
+              {
+                "en": "BFId’s recordings come from one test site with generated traffic; its authors suggest that future work collect data closer to a real-world setting.",
+                "zh": "BFId 的数据来自单一测试场地，业务流量为人工生成；作者建议后续工作在更接近真实环境的条件下采集数据。"
+              },
+              {
+                "en": "The defences read (LeakyBeam’s feedback obfuscation, GRAW’s preamble perturbation, tag authentication of sounding frames) share no common test, so cost and coverage cannot be compared.",
+                "zh": "所读防御方案（LeakyBeam 的反馈混淆、GRAW 的前导码扰动、探测帧标签认证）缺少统一测试，无法比较代价和覆盖面。"
+              },
+              {
+                "en": "Tag-based authentication of sounding frames is evaluated in simulation only.",
+                "zh": "探测帧的标签认证仅有仿真评估。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "identification_accuracy",
+                "records": [
+                  {
+                    "metric": "identification_accuracy",
+                    "value": 84.85,
+                    "value_text": "84.85% over 60 s (78.88% over 6 s)",
+                    "conditions_en": "154 people, 17 positions or activities, one 3 m x 4 m room; one Raspberry Pi 4B antenna",
+                    "conditions_zh": "154 人，17 种姿势或活动，一间 3 m × 4 m 房间；一台单天线 Raspberry Pi 4B",
+                    "evidence": "testbed",
+                    "who": "Argus (Bhatia et al.)",
+                    "date": "2026-08-02",
+                    "entry": "2026-08-19_arxiv-argus-csi-statgram-person-id",
+                    "url": "https://arxiv.org/abs/2608.14670"
+                  },
+                  {
+                    "metric": "identification_accuracy",
+                    "value": 28,
+                    "value_text": "14 to 28% exact match without data from the new room",
+                    "conditions_en": "Same method, WiMANS dataset, up to five people from six enrolled, moved to a new room",
+                    "conditions_zh": "同一方法，WiMANS 数据集，六名注册用户中最多五人同时在场，换到新房间",
+                    "evidence": "testbed",
+                    "who": "Argus (Bhatia et al.)",
+                    "date": "2026-08-02",
+                    "entry": "2026-08-19_arxiv-argus-csi-statgram-person-id",
+                    "url": "https://arxiv.org/abs/2608.14670"
+                  },
+                  {
+                    "metric": "identification_accuracy",
+                    "value": 99.5,
+                    "value_text": "99.5% ± 0.38 (82.4% ± 0.62 with CSI)",
+                    "conditions_en": "197 people walking through one setup, five walking styles, four viewpoints; beamforming feedback; same people in training",
+                    "conditions_zh": "197 人在同一场地行走，五种步态风格、四个视角；波束成形反馈；训练中包含同一批人",
+                    "evidence": "testbed",
+                    "who": "BFId (Todt et al., KIT)",
+                    "date": "2025-10",
+                    "entry": null,
+                    "url": "https://publikationen.bibliothek.kit.edu/1000185756/168100988"
+                  },
+                  {
+                    "metric": "identification_accuracy",
+                    "value": 95.5,
+                    "value_text": "0.955 ± 0.013 rank-1",
+                    "conditions_en": "14 people, short walks with different clothing; NTU-Fi dataset",
+                    "conditions_zh": "14 人，不同着装下短距离行走；NTU-Fi 数据集",
+                    "evidence": "testbed",
+                    "who": "WhoFi (Avola et al.)",
+                    "date": "2025-07-17",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2507.12869"
+                  }
+                ]
+              },
+              {
+                "metric": "occupancy_tpr",
+                "records": [
+                  {
+                    "metric": "occupancy_tpr",
+                    "value": 82.7,
+                    "value_text": "82.7% true positive and 96.7% true negative rate",
+                    "conditions_en": "Listener 20 m away; beamforming feedback keeps movement information through walls and is unencrypted; authors’ real-world evaluation, figures from the paper’s abstract",
+                    "conditions_zh": "监听者在 20 m 外；波束成形反馈隔墙后仍保留人员运动信息，且未加密；作者的实际环境评估，数值取自论文摘要",
+                    "evidence": "testbed",
+                    "who": "LeakyBeam (Xiao et al.)",
+                    "date": "2025-02",
+                    "entry": null,
+                    "url": "https://ndss-symposium.org/ndss-paper/lend-me-your-beam-privacy-implications-of-plaintext-beamforming-feedback-in-wifi"
+                  }
+                ]
+              },
+              {
+                "metric": "attack_success",
+                "records": [
+                  {
+                    "metric": "attack_success",
+                    "value": 58,
+                    "value_text": "58.0% (chance level 20%); 34.0% with a replica of the room",
+                    "conditions_en": "Making a five-activity classifier report a chosen activity; reflecting surface in the room; ESP32-C5 devices, 20 MHz",
+                    "conditions_zh": "让五类活动分类器输出指定活动；反射面置于室内；ESP32-C5 设备，20 MHz",
+                    "evidence": "testbed",
+                    "who": "Kortz et al. (MPI-SP)",
+                    "date": "2026-11-24",
+                    "entry": "2026-11-26_arxiv-metasurface-physical-deepfakes-spoof-wifi-sensing-bfi",
+                    "url": "https://arxiv.org/abs/2611.32386"
+                  },
+                  {
+                    "metric": "attack_success",
+                    "value": 50,
+                    "value_text": "over 50% while keeping 99.7% packet success",
+                    "conditions_en": "Router-side protection that perturbs its preamble to defeat an unknown activity classifier; software-defined radios, 2x2 antennas",
+                    "conditions_zh": "路由器侧防护：扰动前导码，使未知的活动分类器失效；软件无线电，2×2 天线",
+                    "evidence": "testbed",
+                    "who": "GRAW (Kim et al.)",
+                    "date": "2026-09-21",
+                    "entry": "2026-09-23_arxiv-graw-zero-knowledge-wifi-har-adversarial-attack",
+                    "url": "https://arxiv.org/abs/2609.24173"
+                  },
+                  {
+                    "metric": "attack_success",
+                    "value": 95,
+                    "value_text": "about 95% in one attempt (single antenna); about 76% within five attempts (several antennas)",
+                    "conditions_en": "Defeating device authentication by rebuilding CSI from overheard beamforming feedback; three commodity access points",
+                    "conditions_zh": "用截获的波束成形反馈重建 CSI，攻破设备认证；三款商用 AP",
+                    "evidence": "testbed",
+                    "who": "BFIAttack",
+                    "date": "2026-04-05",
+                    "entry": "2026-05-25_arxiv-bfi-attack-wifi-phy-security",
+                    "url": "https://arxiv.org/abs/2604.04179"
+                  },
+                  {
+                    "metric": "attack_success",
+                    "value": 69.4,
+                    "value_text": "69.4% on CSI-Bench and 64.8% on NTU-Fi at the largest perturbation; 13.4 to 17.6% for identification",
+                    "conditions_en": "Digital perturbation of activity classifiers with full model knowledge; not transmitted over the air",
+                    "conditions_zh": "在完全了解模型的条件下，对活动分类器输入做数字扰动；未经空口发送",
+                    "evidence": "emulated",
+                    "who": "Gopalakrishnan and Hailes (UCL)",
+                    "date": "2025-11-25",
+                    "entry": "2026-08-17_arxiv-csi-sensing-adversarial-robustness",
+                    "url": "https://arxiv.org/abs/2511.20456"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "diagram_mmd": "mindmap\n  root((Sensing / CSI / RFF))\n    802.11bf standard\n      Monostatic\n      Bistatic\n      Multistatic\n      Passive\n    Protocol modelling\n      bf-vs-ax coexistence in ns-3\n      Multiband passive sensing\n    ML pipelines\n      WuKong neuro-wideband\n      RF-Lego deep unrolling\n      AM-FM CSI foundation model\n      Self-supervised sensing\n    Meta-learning / domain adaptation\n      MU-SHOT-Fi 2605.01369\n      EnvCoLoc 2605.10004\n    Applications\n      Respiratory monitoring\n      Activity recognition\n      Multi-user counting\n      Federated indoor localisation\n      RSSI-only sensing\n    RFF adjacency\n      CSI-RFF microsignals\n      FSM device fingerprinting\n    Watch\n      Productisation gap\n      Sensing-privacy regulation",
       "diagram_mmd_en": "mindmap\n  root((Sensing / CSI / RFF))\n    802.11bf standard\n      Monostatic\n      Bistatic\n      Multistatic\n      Passive\n    Protocol modelling\n      bf-vs-ax coexistence in ns-3\n      Multiband passive sensing\n    ML pipelines\n      WuKong neuro-wideband\n      RF-Lego deep unrolling\n      AM-FM CSI foundation model\n      Self-supervised sensing\n    Meta-learning / domain adaptation\n      MU-SHOT-Fi 2605.01369\n      EnvCoLoc 2605.10004\n    Applications\n      Respiratory monitoring\n      Activity recognition\n      Multi-user counting\n      Federated indoor localisation\n      RSSI-only sensing\n    RFF adjacency\n      CSI-RFF microsignals\n      FSM device fingerprinting\n    Watch\n      Productisation gap\n      Sensing-privacy regulation",
       "diagram_mmd_zh": "mindmap\n  root((感知 / CSI / RFF))\n    802.11bf 标准\n      单站\n      双站\n      多站\n      被动\n    协议建模\n      ns-3 中 bf-vs-ax 共存\n      多频段被动感知\n    ML 流水线\n      WuKong 神经宽带\n      RF-Lego 深度展开\n      AM-FM CSI 基础模型\n      自监督感知\n    应用\n      呼吸监测\n      行为识别\n      多用户计数\n      联邦室内定位\n      仅 RSSI 感知\n    RFF 邻接\n      CSI-RFF 微信号\n      FSM 设备指纹\n    关注\n      产品化差距\n      感知隐私监管",
@@ -7555,6 +10488,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin tracks <strong>Fine Timing Measurement (FTM)</strong> — the protocol family enabling sub-meter Wi-Fi ranging — across its three amendment generations: 802.11mc (the original FTM, 2016), 802.11az (next-generation positioning with security extensions, ratified 2022/23), and 802.11bk (further-ranging and increased-bandwidth modes). The standards are mature; current research is about real-world accuracy, security, and integration with non-Wi-Fi positioning sources.</p>\n<p>KB coverage today: a comprehensive 802.11mc/az/bk survey (<code>2026-05-01_arxiv-ftm-survey-2025</code>), a head-to-head 802.11mc-vs-az measurement study showing meter-level accuracy in LOS at 80/160 MHz and ~5 m in NLOS (<code>2026-05-01_arxiv-mc-az-performance-comparison</code>), a security-and-adoption study of 802.11az/bk (<code>2026-05-01_arxiv-secure-wifi-ranging-az-bk</code>), and a cross-technology ranging paper bridging indoor / outdoor for robot navigation (<code>2026-05-03_arxiv-cross-tech-ranging-robot-nav</code>).</p>\n<p>Watch for: anti-downgrade FTM IE proposals in TGbn (an open gap highlighted by the Antonijević et al. work); commercial indoor-positioning deployments citing 802.11az; the gap between secure-FTM specification and <em>deployed</em> secure-FTM (the security paper made clear that production stacks routinely downgrade); 802.11bk-specific bandwidth-mode research.</p>",
       "narrative_html_zh": "<p>本桶追踪 <strong>精细时间测量（FTM）</strong>——支持 Wi-Fi 亚米级测距的协议家族——的三代修订：802.11mc（最初的 FTM，2016）、802.11az（下一代定位，含安全扩展，2022/23 通过）、802.11bk（更远距离和增宽带模式）。标准已较成熟；当前研究聚焦真实精度、安全性以及与非 Wi-Fi 定位源的整合。</p>\n<p>当前 KB 覆盖：一份 802.11mc/az/bk 全面综述（<code>2026-05-01_arxiv-ftm-survey-2025</code>）；一项 mc 与 az 的对照测量研究——80/160 MHz LOS 下达米级精度、NLOS 下约 5 m（<code>2026-05-01_arxiv-mc-az-performance-comparison</code>）；一份 802.11az/bk 安全与采纳研究（<code>2026-05-01_arxiv-secure-wifi-ranging-az-bk</code>）；以及一项面向机器人导航、连接室内 / 室外定位的跨技术测距论文（<code>2026-05-03_arxiv-cross-tech-ranging-robot-nav</code>）。</p>\n<p>待关注：TGbn 中的抗降级 FTM IE 提案（Antonijević 等人工作指出的开放缺口）；引用 802.11az 的商用室内定位部署；安全 FTM 规范与<em>实装</em>安全 FTM 之间的落差（安全论文已表明生产协议栈普遍降级）；针对 802.11bk 带宽模式的专门研究。</p>",
       "narrative_last_updated": "2026-05-05",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((FTM ranging))\n    Generations\n      802.11mc (2016)\n      802.11az (2022/23)\n      802.11bk (further-ranging)\n    Research\n      mc/az/bk survey\n      mc-vs-az measurement\n      Secure ranging study\n      Cross-tech ranging for robots\n    Accuracy regimes\n      LOS 80/160 MHz - meter-level\n      NLOS - ~5 m\n    Security\n      Anti-downgrade FTM IE gap\n      Production stack downgrades\n    Watch\n      TGbn anti-downgrade IE proposals\n      Commercial 802.11az indoor positioning\n      802.11bk bandwidth-mode research",
       "diagram_mmd_en": "mindmap\n  root((FTM ranging))\n    Generations\n      802.11mc (2016)\n      802.11az (2022/23)\n      802.11bk (further-ranging)\n    Research\n      mc/az/bk survey\n      mc-vs-az measurement\n      Secure ranging study\n      Cross-tech ranging for robots\n    Accuracy regimes\n      LOS 80/160 MHz - meter-level\n      NLOS - ~5 m\n    Security\n      Anti-downgrade FTM IE gap\n      Production stack downgrades\n    Watch\n      TGbn anti-downgrade IE proposals\n      Commercial 802.11az indoor positioning\n      802.11bk bandwidth-mode research",
       "diagram_mmd_zh": "mindmap\n  root((FTM 测距))\n    代际\n      802.11mc (2016)\n      802.11az (2022/23)\n      802.11bk（扩展距离）\n    研究\n      mc / az / bk 综述\n      mc 与 az 实测对比\n      安全测距研究\n      面向机器人的跨技术测距\n    精度区间\n      LOS 80/160 MHz - 米级\n      NLOS - 约 5 m\n    安全\n      防降级 FTM IE 缺口\n      产品栈降级现状\n    关注\n      TGbn 防降级 IE 提案\n      商用 802.11az 室内定位\n      802.11bk 带宽模式研究",
@@ -7605,6 +10539,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin is the home for narrow-band Wi-Fi targeted at sensor-class devices: <strong>802.11bp Ambient Power IoT</strong> (battery-less devices powered by RF / light / vibration energy harvesting), and <strong>Wi-Fi CERTIFIED 7 at 20 MHz</strong> for low-power IoT clients. Both are responses to the same market gap — Wi-Fi has been chasing throughput while the IoT volume is in devices that just want low-rate, ultra-low-power, mesh-friendly connectivity, a space dominated until now by BLE / Thread / Zigbee.</p>\n<p>KB coverage today is small but pointed: <code>2026-05-01_wifi-alliance-20mhz-iot-cert</code> documents the January 2026 launch of the 20-MHz IoT cert (Wi-Fi 7 features at 20 MHz — improved reliability, MLO-lite, lower power); <code>2026-05-03_ieee-11bp-amp-ul-channel-access</code> is Qualcomm's pre-interim contribution on uplink channel access for non-AP AMP STAs (a TGbp foundational mechanism). The bin also picks up reflected mentions in the Mentor digest (<code>2026-05-03_ieee-mentor-may-2026-pre-interim-digest</code>) and the HPE Aruba 730 AP entry (<code>2026-05-04_hpe-aruba-730-utb-wifi7-ap</code>, which packs BLE 5.4 alongside Wi-Fi 7 — closer to the AMP-IoT story than to the MLO story per se).</p>\n<p>Watch for: TGbp draft progress (the cadence of Mentor contributions tells you which way the standard is moving); vendor reference designs that claim coin-cell or no-battery operation; certification rollouts that explicitly target AMP-IoT — the bin will populate fast once a major silicon vendor ships an AMP-aware Wi-Fi 8 chip.</p>",
       "narrative_html_zh": "<p>本桶覆盖面向传感器类设备的窄带 Wi-Fi：<strong>802.11bp 环境能量供电 IoT</strong>（依靠射频 / 光 / 振动能量采集供电的无电池设备）和<strong>面向低功耗 IoT 客户端的 20 MHz Wi-Fi CERTIFIED 7</strong>。两者回应同一个市场缺口——Wi-Fi 长期追逐吞吐，而 IoT 数量却集中在追求低速率、超低功耗、网状友好的设备上，迄今该空间由 BLE / Thread / Zigbee 主导。</p>\n<p>当前 KB 覆盖虽小但有针对性：<code>2026-05-01_wifi-alliance-20mhz-iot-cert</code> 记录 2026 年 1 月 20 MHz IoT 认证发布（Wi-Fi 7 特性在 20 MHz 上提供——更高可靠性、轻量 MLO、更低功耗）；<code>2026-05-03_ieee-11bp-amp-ul-channel-access</code> 是 Qualcomm 关于非 AP AMP STA 上行信道接入的中期前贡献（TGbp 基础机制之一）。本桶亦在 Mentor 摘要（<code>2026-05-03_ieee-mentor-may-2026-pre-interim-digest</code>）和 HPE Aruba 730 AP（<code>2026-05-04_hpe-aruba-730-utb-wifi7-ap</code>，同时集成 BLE 5.4，更贴近 AMP-IoT 而非 MLO 故事）中以反向提及形式出现。</p>\n<p>待关注：TGbp 草案进展（Mentor 贡献节奏揭示标准走向）；声称纽扣电池或无电池运行的厂商参考设计；明确瞄准 AMP-IoT 的认证落地——一旦主流芯片厂商推出 AMP 感知的 Wi-Fi 8 芯片，本桶将快速增长。</p>",
       "narrative_last_updated": "2026-05-05",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((AMP-IoT / 20MHz IoT))\n    Standards\n      802.11bp Ambient Power\n      Wi-Fi CERTIFIED 7 at 20MHz\n    Energy harvesting\n      RF\n      Light\n      Vibration\n    TGbp mechanisms\n      AMP UL channel access\n      AMP receive procedure\n      AMP transmit spec\n      AMP triggering\n      AMP WPT control\n    Coexistence\n      BLE / Thread / Zigbee market\n      HPE Aruba 730 BLE 5.4 + Wi-Fi 7\n    Watch\n      TGbp draft progress\n      Coin-cell / no-battery designs\n      AMP-aware Wi-Fi 8 silicon",
       "diagram_mmd_en": "mindmap\n  root((AMP-IoT / 20MHz IoT))\n    Standards\n      802.11bp Ambient Power\n      Wi-Fi CERTIFIED 7 at 20MHz\n    Energy harvesting\n      RF\n      Light\n      Vibration\n    TGbp mechanisms\n      AMP UL channel access\n      AMP receive procedure\n      AMP transmit spec\n      AMP triggering\n      AMP WPT control\n    Coexistence\n      BLE / Thread / Zigbee market\n      HPE Aruba 730 BLE 5.4 + Wi-Fi 7\n    Watch\n      TGbp draft progress\n      Coin-cell / no-battery designs\n      AMP-aware Wi-Fi 8 silicon",
       "diagram_mmd_zh": "mindmap\n  root((AMP-IoT / 20 MHz IoT))\n    标准化\n      802.11bp 环境取电\n      Wi-Fi CERTIFIED 7 20 MHz\n    能量收集\n      射频\n      光\n      振动\n    TGbp 机制\n      AMP 上行信道接入\n      AMP 接收过程\n      AMP 发送规范\n      AMP 触发\n      AMP WPT 控制\n    共存\n      BLE / Thread / Zigbee 市场\n      HPE Aruba 730 BLE 5.4 + Wi-Fi 7\n    关注\n      TGbp 草案进度\n      纽扣电池 / 无电池设计\n      AMP 感知的 Wi-Fi 8 硅片",
@@ -7732,6 +10667,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin is reserved for <strong>802.11bq Integrated mmWave</strong> work — 60 GHz Wi-Fi tightly coupled to a sub-7 GHz link for discovery, association, and scheduling. The bin's structure has so far been standards-side: the topic appears as a <em>secondary</em> topic on a handful of plenary readouts (<code>2026-05-01_ieee-january-2026-readout</code>, <code>2026-05-01_ieee-march-2026-readout</code>, <code>2026-05-03_ieee-mentor-may-2026-pre-interim-digest</code>) and on <code>2026-05-01_arxiv-multiband-passive-sensing</code> (which uses mmWave TRN fields for sensing).</p>\n<p>As of June 2026 the bin has its <strong>first primary entry, and it is an optimization algorithm rather than a standards readout</strong>: <code>2026-06-03_arxiv-cmab-802-11bq-multi-ap-mmwave-throughput</code> treats the sub-7 GHz↔mmWave split not as an architecture question but as a <em>joint configuration</em> problem. It models the two planes as coupled — sub-7 GHz contention parameters (CW_min, CCA threshold, RTS/CTS) decide channel access while mmWave beamwidth and MCS reservation margin decide payload delivery — and tunes all four per-AP with a grouped, feasibility-constrained combinatorial multi-armed bandit driven only by local throughput feedback (~47% higher aggregate throughput and ~49% faster convergence than a flat Thompson-sampling bandit at 10 APs). It is fully decentralized: no inter-AP coordination frame, no new IE. This connects <code>mmwave-bq</code> to <code>mapc-cosr</code> (the same coupled-plane CMAB framing generalizes to Co-SR / Co-BF parameter selection) and to <code>ai-for-wifi</code> (bandit/RL parameter tuning).</p>\n<p>The unresolved 802.11bq design question this KB has tracked is the <strong>mmWave beacon split</strong>: whether 60 GHz APs should advertise their own beacon frames (standalone-capable architecture, higher complexity) or rely entirely on sub-7 GHz coordination (lower power, faster time-to-market). The January 2026 interim closed without prohibition either way.</p>\n<p>Watch for: substantive 802.11bq draft progress; vendor silicon announcements (mmWave + Wi-Fi 7/8 dual-radio chips); more learning-based mmWave–sub-7 GHz scheduling/configuration work now that the first algorithmic entry has landed.</p>",
       "narrative_html_zh": "<p>本桶留给 <strong>802.11bq 融合 mmWave</strong> 工作——60 GHz Wi-Fi 通过 sub-7 GHz 链路紧耦合完成发现、关联与调度。该桶此前的结构偏标准侧：主题作为<em>次属</em>出现在数份全会综述中（<code>2026-05-01_ieee-january-2026-readout</code>、<code>2026-05-01_ieee-march-2026-readout</code>、<code>2026-05-03_ieee-mentor-may-2026-pre-interim-digest</code>），以及 <code>2026-05-01_arxiv-multiband-passive-sensing</code>（利用 mmWave TRN 字段做感知）。</p>\n<p>截至 2026 年 6 月，本桶迎来<strong>首个主属条目，且是一篇优化算法而非标准综述</strong>：<code>2026-06-03_arxiv-cmab-802-11bq-multi-ap-mmwave-throughput</code> 把 sub-7 GHz↔mmWave 的分工视为<em>联合配置</em>问题而非架构争议。它将两个平面建模为耦合关系——sub-7 GHz 竞争参数（CW_min、CCA 门限、RTS/CTS）决定信道接入，mmWave 波束宽度与 MCS 预留余量决定载荷送达——并用带可行性约束的分组组合多臂老虎机、仅凭本地吞吐反馈对四个参数逐 AP 调优（10 个 AP 时聚合吞吐高约 47%、收敛快约 49%，对比扁平汤普森采样老虎机）。其完全去中心化：无 AP 间协调帧、无新 IE。这将 <code>mmwave-bq</code> 与 <code>mapc-cosr</code>（同样的耦合面 CMAB 框架可推广到 Co-SR / Co-BF 参数选择）及 <code>ai-for-wifi</code>（老虎机/RL 参数调优）联系起来。</p>\n<p>本 KB 一直追踪的 802.11bq 关键设计争议是 <strong>mmWave 信标分裂</strong>：60 GHz AP 是否要自行发射信标帧（独立可运行架构、复杂度更高），还是完全依赖 sub-7 GHz 协调（功耗更低、上市更快）。2026 年 1 月中期会议未对二者做禁令。</p>\n<p>待关注：802.11bq 草案的实质性进展；厂商芯片公告（mmWave + Wi-Fi 7/8 双射频芯片）；在首个算法条目落地后，更多基于学习的 mmWave–sub-7 GHz 调度/配置工作。</p>",
       "narrative_last_updated": "2026-06-03",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((mmWave / 802.11bq))\n    Architecture question\n      Standalone 60 GHz beacons\n      Sub-7 GHz coordination only\n    Bands\n      60 GHz\n      Sub-7 GHz pairing\n    Coupled-plane optimization\n      Sub-7 GHz contention (CW/CCA/RTS-CTS)\n      mmWave delivery (beamwidth/MCS margin)\n      Grouped feasible CMAB\n      Decentralized, local feedback\n      arxiv-cmab-802-11bq-multi-ap-mmwave-throughput\n    Cross-references\n      Plenary readouts (secondary)\n      Multiband passive sensing (TRN)\n      Links to mapc-cosr (Co-SR/Co-BF)\n      Links to ai-for-wifi (bandit/RL tuning)\n    Watch\n      802.11bq draft progress\n      mmWave + Wi-Fi 7/8 dual-radio silicon\n      More learning-based mmWave/sub-7 config",
       "diagram_mmd_en": "mindmap\n  root((mmWave / 802.11bq))\n    Architecture question\n      Standalone 60 GHz beacons\n      Sub-7 GHz coordination only\n    Bands\n      60 GHz\n      Sub-7 GHz pairing\n    Coupled-plane optimization\n      Sub-7 GHz contention (CW/CCA/RTS-CTS)\n      mmWave delivery (beamwidth/MCS margin)\n      Grouped feasible CMAB\n      Decentralized, local feedback\n      arxiv-cmab-802-11bq-multi-ap-mmwave-throughput\n    Cross-references\n      Plenary readouts (secondary)\n      Multiband passive sensing (TRN)\n      Links to mapc-cosr (Co-SR/Co-BF)\n      Links to ai-for-wifi (bandit/RL tuning)\n    Watch\n      802.11bq draft progress\n      mmWave + Wi-Fi 7/8 dual-radio silicon\n      More learning-based mmWave/sub-7 config",
       "diagram_mmd_zh": "mindmap\n  root((毫米波 / 802.11bq))\n    架构争议\n      独立 60 GHz 信标\n      仅 sub-7 GHz 协调\n    频段\n      60 GHz\n      sub-7 GHz 配对\n    交叉引用\n      全会综述（次要）\n      多频段被动感知（TRN）\n    关注\n      802.11bq 草案进度\n      mmWave + Wi-Fi 7/8 双射频硅片\n      sub-7 / mmWave 调度原语",
@@ -7815,6 +10751,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This is the <strong>802.11bn / Wi-Fi 8 / UHR umbrella</strong> — work that touches the standard at a level not better described by a more specific bin (<code>mlo</code>, <code>mapc-cosr</code>, <code>rtwt-latency</code>, etc.). It absorbs draft-progress readouts, plenary / interim digests, vendor positioning announcements that are about &quot;Wi-Fi 8&quot; generically rather than a specific mechanism, and the AIML / WNG / AI Offload Study Group activity that does not yet have its own task group.</p>\n<p>The 2026 schedule is the load-bearing fact for this bin. As of May 2026: 802.11bn Draft 1.3 was approved at the January Victoria interim with ~60 % of LB291 comments resolved (<code>2026-05-01_ieee-january-2026-readout</code>); March 2026 plenary closed without ratifying D2.0 and stood up the AI Offload Study Group (<code>2026-05-01_ieee-march-2026-readout</code>); the <strong>D2.0 ballot has slipped from May to July 2026</strong> while the May 2028 ratification target remains intact (<code>2026-05-01_ieee-tgbn-d2-schedule</code>). The May 2026 Antwerp interim is in flight; the Mentor pre-interim digest (<code>2026-05-03_ieee-mentor-may-2026-pre-interim-digest</code>) lists the contributions to expect. Vendor positioning is dense: Qualcomm's MWC 2026 AI-native portfolio (<code>2026-05-01_qualcomm-wifi8-mwc2026</code>), Broadcom's CES 2026 unified platform (<code>2026-05-01_broadcom-wifi8-ces2026</code>), MediaTek's Filogic 8000 (<code>2026-05-01_mediatek-filogic8000-ces2026</code>), Intel's four-pillar WWC vision (<code>2026-05-04_intel-wwc-wifi8-vision</code>), Gemtek / Quectel's second-tier announcements (<code>2026-05-01_gemtek-quectel-wifi8-mwc2026</code>). Backbone reading: the comprehensive 25-year Wi-Fi tutorial that culminates in 802.11bn (<code>2026-05-01_arxiv-25-years-tutorial</code>), and the AIML CSI feedback compression survey (<code>2026-05-01_arxiv-aiml-csi-feedback-compression</code>) covering the IEEE 802.11 AIML TIG.</p>\n<p>Watch for: the July 2026 D2.0 ballot outcome (the next big inflection); how AI Offload Study Group's mandate shapes — whether it produces a new task group or stays exploratory; WNG / Wi-Fi 9 contributions starting to appear in Mentor with concrete mechanism proposals.</p>",
       "narrative_html_zh": "<p>这是 <strong>802.11bn / Wi-Fi 8 / UHR 总览</strong>——所有触及该标准、但更细桶（<code>mlo</code>、<code>mapc-cosr</code>、<code>rtwt-latency</code> 等）描述不准确的工作的归属。它吸纳草案进度综述、全会 / 中期会议摘要、关于&quot;Wi-Fi 8&quot;整体而非具体机制的厂商定位公告，以及尚无独立任务组的 AIML / WNG / AI Offload 研究组活动。</p>\n<p>2026 年的时间表是本桶的承重事实。截至 2026 年 5 月：802.11bn D1.3 在 1 月维多利亚中期会议获批，LB291 评审完成约 60%（<code>2026-05-01_ieee-january-2026-readout</code>）；3 月全会未通过 D2.0、并成立了 AI Offload 研究组（<code>2026-05-01_ieee-march-2026-readout</code>）；<strong>D2.0 投票已由 5 月推迟至 2026 年 7 月</strong>，而 2028 年 5 月的批准目标仍保留（<code>2026-05-01_ieee-tgbn-d2-schedule</code>）。2026 年 5 月安特卫普中期会议正在进行；Mentor 中期前摘要（<code>2026-05-03_ieee-mentor-may-2026-pre-interim-digest</code>）列出了将出现的贡献。厂商定位密集：Qualcomm 在 MWC 2026 的 AI-Native 产品组合（<code>2026-05-01_qualcomm-wifi8-mwc2026</code>）、Broadcom 在 CES 2026 的统一平台（<code>2026-05-01_broadcom-wifi8-ces2026</code>）、MediaTek Filogic 8000（<code>2026-05-01_mediatek-filogic8000-ces2026</code>）、Intel 在 WWC 的四支柱愿景（<code>2026-05-04_intel-wwc-wifi8-vision</code>）、Gemtek / Quectel 等二线公告（<code>2026-05-01_gemtek-quectel-wifi8-mwc2026</code>）。背景阅读：汇总至 802.11bn 的 25 年 Wi-Fi 综述（<code>2026-05-01_arxiv-25-years-tutorial</code>），以及覆盖 IEEE 802.11 AIML TIG 的 AIML CSI 反馈压缩综述（<code>2026-05-01_arxiv-aiml-csi-feedback-compression</code>）。</p>\n<p>待关注：2026 年 7 月 D2.0 投票结果（下一个重大拐点）；AI Offload 研究组的范围如何成形——是产生新任务组还是停留在探索阶段；WNG / Wi-Fi 9 贡献开始以具体机制提案形式出现在 Mentor 中。</p>",
       "narrative_last_updated": "2026-05-05",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((Wi-Fi 8 / 802.11bn / UHR))\n    Schedule 2026\n      D1.3 approved Jan Victoria\n      March plenary - no D2.0 ratify\n      D2.0 ballot slipped May to Jul\n      Ratify target May 2028\n    Study groups\n      AIML TIG/SC\n      AI Offload SG\n      WNG SC\n    Vendor positioning\n      Qualcomm AI-Native MWC 2026\n      Broadcom unified CES 2026\n      MediaTek Filogic 8000\n      Intel four-pillar WWC\n      Gemtek / Quectel\n    Background reading\n      25-year Wi-Fi tutorial\n      AIML CSI feedback survey\n    Watch\n      July 2026 D2.0 ballot\n      AI Offload SG charter\n      Wi-Fi 9 / WNG contributions",
       "diagram_mmd_en": "mindmap\n  root((Wi-Fi 8 / 802.11bn / UHR))\n    Schedule 2026\n      D1.3 approved Jan Victoria\n      March plenary - no D2.0 ratify\n      D2.0 ballot slipped May to Jul\n      Ratify target May 2028\n    Study groups\n      AIML TIG/SC\n      AI Offload SG\n      WNG SC\n    Vendor positioning\n      Qualcomm AI-Native MWC 2026\n      Broadcom unified CES 2026\n      MediaTek Filogic 8000\n      Intel four-pillar WWC\n      Gemtek / Quectel\n    Background reading\n      25-year Wi-Fi tutorial\n      AIML CSI feedback survey\n    Watch\n      July 2026 D2.0 ballot\n      AI Offload SG charter\n      Wi-Fi 9 / WNG contributions",
       "diagram_mmd_zh": "mindmap\n  root((Wi-Fi 8 / 802.11bn / UHR))\n    2026 进度\n      D1.3 于 Jan Victoria 批准\n      3 月全会未通过 D2.0\n      D2.0 投票从 5 月推迟至 7 月\n      批准目标 2028-05\n    研究组\n      AIML TIG/SC\n      AI Offload SG\n      WNG SC\n    厂商站位\n      Qualcomm AI-Native（MWC 2026）\n      Broadcom 统一栈（CES 2026）\n      MediaTek Filogic 8000\n      Intel 四支柱（WWC）\n      Gemtek / Quectel\n    背景阅读\n      Wi-Fi 25 年综述\n      AIML CSI 反馈综述\n    关注\n      2026-07 D2.0 投票\n      AI Offload SG 立项\n      Wi-Fi 9 / WNG 贡献",
@@ -8115,6 +11052,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -8289,6 +11227,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin covers the <strong>regulatory layer</strong> of Wi-Fi: 6 GHz unlicensed rollouts, the upper-6 GHz contention with mobile operators, AFC (Automated Frequency Coordination) deployments, and coexistence with other radio access technologies (NR-U, and now Bluetooth). Spectrum policy decisions are slow but irreversibly shape what Wi-Fi can do where — once a regulator carves a band for mobile-only or shared use, the radio side has to live with that for a generation.</p>\n<p>2026 has been an active regulatory year. In Europe, the <strong>EU RSPG decision</strong> on the upper 6 GHz band (<code>2026-05-04_eu-rspg-upper-6ghz-decision</code>) allocated 540 MHz to mobile and froze 160 MHz — a defeat for the &quot;all upper-6 to Wi-Fi&quot; position — while <strong>Ofcom's &quot;Better Together&quot; plan</strong> (<code>2026-05-04_ofcom-better-together-6ghz-uk</code>, <code>2026-05-28_wifinow-uk-eu-upper-6ghz-regulation</code>) takes a sharing approach. The Wi-Fi side has since escalated to the <em>legislative</em> arena: a 15-organization coalition open letter demands stronger Wi-Fi recognition in the EU <strong>Digital Networks Act</strong> (<code>2026-07-10_wifi-community-eu-dna-open-letter</code>). In the US, the <strong>FCC expanded 6 GHz rules</strong> (<code>2026-05-21_fcc-6ghz-rule-changes</code>). The regulatory map now extends beyond the usual markets: <strong>South Africa's ICASA is finalizing lower-6 GHz standard power under a government-run (CSIR), OpenAFC-based coordination system</strong> (<code>2026-07-10_south-africa-standard-power-6ghz-afc</code>) — the first African standard-power datapoint and the first reported government-operated OpenAFC. A third technology has also entered the band's coexistence conversation: <strong>Wi-Fi Alliance and the Bluetooth SIG launched formal joint 6 GHz coexistence work</strong> (<code>2026-07-10_wfa-bluetooth-sig-6ghz-coexistence</code>), anticipating Bluetooth's higher-band expansion. On the technical-coexistence side, the Notre Dame LPI/SP study (<code>2026-06-15_arxiv-wifi-6ghz-lpi-sp-self-coexistence</code>) quantified Wi-Fi-on-Wi-Fi power-class asymmetry (up to 18 dB, with OBSS-PD remedies backfiring), joining the earlier NR-U coexistence mechanism papers (<code>2026-05-04_arxiv-policy-driven-drl-nru-wifi-coexistence</code>, <code>2026-05-01_arxiv-llm-6ghz-wifi-nru-coexistence</code>).</p>\n<p>Watch for: the EU DNA text emerging from Parliament/Council (does Wi-Fi/unlicensed language survive?); ICASA's end-2026 signature and whether other African/developing-market regulators copy the CSIR OpenAFC model; Bluetooth SIG higher-band PHY parameters (the trigger that makes Wi-Fi/BT 6 GHz coexistence concrete); technical specifications of the Ofcom sharing rules; Asia-Pacific 6 GHz decisions, including Japan's AFC-controlled standard-power plan (800 MHz expected to be available by the beginning of Q2 2027, per Wi-Fi NOW, 2026-12-21_wifinow-japan-mic-standard-power-6ghz-afc-800mhz-2027).</p>",
       "narrative_html_zh": "<p>本桶覆盖 Wi-Fi 的<strong>监管层</strong>：6 GHz 免许可推行、Upper-6 GHz 与移动运营商的争用、AFC（自动频率协调）部署，以及与其他无线接入技术（NR-U，如今还有蓝牙）的共存。频谱政策决策缓慢但不可逆地塑造 Wi-Fi 能在何处做什么——监管者一旦把某个频段划为仅移动或共享使用，射频侧就要承受一代人的时间。</p>\n<p>2026 年是监管活跃年。欧洲方面，<strong>欧盟 RSPG 关于 upper 6 GHz 的决定</strong>（<code>2026-05-04_eu-rspg-upper-6ghz-decision</code>）将 540 MHz 分给移动业务、冻结 160 MHz——是&quot;upper-6 全归 Wi-Fi&quot;立场的失利；<strong>Ofcom 的 &quot;Better Together&quot; 计划</strong>（<code>2026-05-04_ofcom-better-together-6ghz-uk</code>、<code>2026-05-28_wifinow-uk-eu-upper-6ghz-regulation</code>）采取共享路线。Wi-Fi 阵营已将战线升级到<em>立法</em>层面：15 家组织联署公开信要求欧盟<strong>《数字网络法案》</strong>更充分承认 Wi-Fi（<code>2026-07-10_wifi-community-eu-dna-open-letter</code>）。美国方面，<strong>FCC 扩展了 6 GHz 规则</strong>（<code>2026-05-21_fcc-6ghz-rule-changes</code>）。监管地图正扩展到传统市场之外：<strong>南非 ICASA 正敲定低 6 GHz 标准功率，由政府机构（CSIR）基于 OpenAFC 运营协调系统</strong>（<code>2026-07-10_south-africa-standard-power-6ghz-afc</code>）——非洲首个标准功率数据点，也是首例政府运营的 OpenAFC。第三种技术也加入该频段的共存讨论：<strong>Wi-Fi 联盟与蓝牙 SIG 启动正式的 6 GHz 共存联合工作</strong>（<code>2026-07-10_wfa-bluetooth-sig-6ghz-coexistence</code>），为蓝牙向高频段扩展做准备。技术共存侧，圣母大学 LPI/SP 研究（<code>2026-06-15_arxiv-wifi-6ghz-lpi-sp-self-coexistence</code>）量化了 Wi-Fi 自身的功率等级不对称（最高 18 dB，且 OBSS-PD 补救适得其反），与此前的 NR-U 共存机制论文（<code>2026-05-04_arxiv-policy-driven-drl-nru-wifi-coexistence</code>、<code>2026-05-01_arxiv-llm-6ghz-wifi-nru-coexistence</code>）并列。</p>\n<p>待关注：欧洲议会/理事会谈判产出的 DNA 文本（Wi-Fi/免许可条款是否保留）；ICASA 2026 年底签署及其他非洲/发展中市场监管者是否复制 CSIR OpenAFC 模式；蓝牙 SIG 高频段 PHY 参数（使 Wi-Fi/蓝牙 6 GHz 共存具体化的触发点）；Ofcom 共享规则的技术规范；亚太地区的 6 GHz 决定，包括日本在 AFC 管控下开放标准功率的计划（据 Wi-Fi NOW，预计 2027 年第二季度初可用频谱达 800 MHz，见 2026-12-21_wifinow-japan-mic-standard-power-6ghz-afc-800mhz-2027）。</p>",
       "narrative_last_updated": "2026-07-10",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((Spectrum policy))\n    EU upper-6 GHz\n      RSPG decision - 540 MHz mobile\n      160 MHz frozen for sharing\n      DNA open letter (2026-07-10_wifi-community-eu-dna-open-letter)\n    UK Ofcom Better Together\n      Concurrent Wi-Fi + mobile\n      Sharing rules TBD\n    US FCC\n      6 GHz rule expansion (2026-05-21_fcc-6ghz-rule-changes)\n    Africa / developing markets\n      ICASA standard power + CSIR OpenAFC (2026-07-10_south-africa-standard-power-6ghz-afc)\n    Coexistence research\n      DRL Wi-Fi / NR-U\n      LLM alpha-fairness\n      LPI vs SP power-class asymmetry (2026-06-15_arxiv-wifi-6ghz-lpi-sp-self-coexistence)\n    Cross-technology 6 GHz\n      WFA x Bluetooth SIG joint work (2026-07-10_wfa-bluetooth-sig-6ghz-coexistence)\n    Mechanisms\n      AFC (Automated Frequency Coordination)\n      OpenAFC (TIP, open source)\n      LBT bypass debate (Mentor WNG)\n    Watch\n      EU DNA legislative text\n      ICASA end-2026 signature\n      Bluetooth SIG higher-band PHY params\n      Ofcom technical sharing rules\n      APAC / India 6 GHz decisions",
       "diagram_mmd_en": "mindmap\n  root((Spectrum policy))\n    EU upper-6 GHz\n      RSPG decision - 540 MHz mobile\n      160 MHz frozen for sharing\n      DNA open letter (2026-07-10_wifi-community-eu-dna-open-letter)\n    UK Ofcom Better Together\n      Concurrent Wi-Fi + mobile\n      Sharing rules TBD\n    US FCC\n      6 GHz rule expansion (2026-05-21_fcc-6ghz-rule-changes)\n    Africa / developing markets\n      ICASA standard power + CSIR OpenAFC (2026-07-10_south-africa-standard-power-6ghz-afc)\n    Coexistence research\n      DRL Wi-Fi / NR-U\n      LLM alpha-fairness\n      LPI vs SP power-class asymmetry (2026-06-15_arxiv-wifi-6ghz-lpi-sp-self-coexistence)\n    Cross-technology 6 GHz\n      WFA x Bluetooth SIG joint work (2026-07-10_wfa-bluetooth-sig-6ghz-coexistence)\n    Mechanisms\n      AFC (Automated Frequency Coordination)\n      OpenAFC (TIP, open source)\n      LBT bypass debate (Mentor WNG)\n    Watch\n      EU DNA legislative text\n      ICASA end-2026 signature\n      Bluetooth SIG higher-band PHY params\n      Ofcom technical sharing rules\n      APAC / India 6 GHz decisions",
       "diagram_mmd_zh": "mindmap\n  root((频谱与监管政策))\n    欧盟 upper-6 GHz\n      RSPG 决议 - 540 MHz 划给移动\n      160 MHz 暂留共享\n      DNA 公开信 (2026-07-10_wifi-community-eu-dna-open-letter)\n    英国 Ofcom Better Together\n      Wi-Fi 与移动并行使用\n      共享规则待定\n    美国 FCC\n      6 GHz 规则扩展 (2026-05-21_fcc-6ghz-rule-changes)\n    非洲 / 发展中市场\n      ICASA 标准功率 + CSIR OpenAFC (2026-07-10_south-africa-standard-power-6ghz-afc)\n    共存研究\n      DRL Wi-Fi / NR-U\n      LLM alpha 公平\n      LPI 与 SP 功率等级不对称 (2026-06-15_arxiv-wifi-6ghz-lpi-sp-self-coexistence)\n    跨技术 6 GHz\n      WFA 与蓝牙 SIG 联合工作 (2026-07-10_wfa-bluetooth-sig-6ghz-coexistence)\n    机制\n      AFC（自动频率协调）\n      OpenAFC（TIP 开源）\n      LBT 绕开之争（Mentor WNG）\n    关注\n      欧盟 DNA 立法文本\n      ICASA 2026 年底签署\n      蓝牙 SIG 高频段 PHY 参数\n      Ofcom 技术共享规则\n      亚太 / 印度 6 GHz 决策",
@@ -8412,6 +11351,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin covers <strong>machine learning, reinforcement learning, and LLM-driven optimisation of Wi-Fi PHY / MAC parameters</strong> — work where the <em>output</em> is a radio decision (CW selection, scheduling, spatial-reuse choice, power control, link adaptation, channel allocation) and the <em>input</em> is the network state. The bin is the home for &quot;ML/RL/LLM for Wi-Fi&quot; that doesn't sit in a more specific standards-track bin. By design it stays small: when a paper applies ML to a specific 802.11 mechanism (Co-SR / MLO / sensing), the standards-track topic wins as <code>topic_primary</code> and <code>ai-for-wifi</code> becomes a secondary tag.</p>\n<p>Two papers are primary here today. <code>2026-05-01_arxiv-llm-rl-wireless-optimization</code> proposes an LLM-enabled RL pipeline for wireless network optimisation — the LLM acts as a state-encoder front-end to a downstream RL policy. <code>2026-05-01_arxiv-aiml-csi-feedback-compression</code> is a survey of the IEEE 802.11 AIML TIG's CSI-feedback-compression line, sitting at the intersection of AIML and 802.11bn. Several other entries land here as <code>topics_secondary</code>: the MAB / DRL / LLM work in <code>mlo</code> and <code>mapc-cosr</code>, the ML-driven sensing pipelines in <code>sensing-csi</code>, etc.</p>\n<p>Watch for: ML-method papers without a 1-1 standards-track home (e.g. generic RL for joint CW + TXOP that doesn't claim a specific 802.11 amendment); benchmarks specifically designed for Wi-Fi optimisation (rather than generic wireless); transfer-learning work that lets a model trained in one BSS specialise in another. The <code>agentic-wifi</code> bin is adjacent — when the contribution is the <em>agent / orchestrator wrapper</em>, that bin wins; when it's the <em>learned policy</em>, this bin wins.</p>",
       "narrative_html_zh": "<p>本桶覆盖<strong>面向 Wi-Fi PHY / MAC 参数的机器学习、强化学习与 LLM 驱动优化</strong>——<em>输出</em>为射频侧决策（CW 选择、调度、空间复用选项、功率控制、链路自适应、信道分配），<em>输入</em>为网络状态的工作。本桶是不属于更具体标准化方向桶的&quot;Wi-Fi 上的 ML/RL/LLM&quot;归属。按设计本桶规模较小：当论文将 ML 应用于具体 802.11 机制（Co-SR / MLO / 感知）时，标准化桶胜出作为 <code>topic_primary</code>，而 <code>ai-for-wifi</code> 转为次属。</p>\n<p>当前主属两篇。<code>2026-05-01_arxiv-llm-rl-wireless-optimization</code> 提出 LLM 赋能 RL 的无线网络优化管线——LLM 作为下游 RL 策略的状态编码器前端。<code>2026-05-01_arxiv-aiml-csi-feedback-compression</code> 是 IEEE 802.11 AIML TIG 的 CSI 反馈压缩线综述，位于 AIML 与 802.11bn 交汇处。多条其他条目以 <code>topics_secondary</code> 落入本桶：<code>mlo</code> 与 <code>mapc-cosr</code> 中的 MAB / DRL / LLM 工作、<code>sensing-csi</code> 中的 ML 感知管线等。</p>\n<p>待关注：无 1-1 标准化归属的 ML 方法论文（如不绑定具体 802.11 修订的 CW + TXOP 联合 RL）；专为 Wi-Fi 优化设计的基准（而非通用无线）；让一个 BSS 训练的模型在另一个 BSS 中专门化的迁移学习工作。<code>agentic-wifi</code> 桶相邻——当贡献是<em>智能体 / 编排器包装</em>时该桶胜出；当贡献是<em>学习策略</em>时本桶胜出。</p>",
       "narrative_last_updated": "2026-05-05",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((AI for Wi-Fi))\n    Action surface\n      CW selection\n      Scheduling\n      Spatial-reuse choice\n      Power control\n      Link adaptation\n      Channel allocation\n    Methods\n      Reinforcement learning\n      Multi-armed bandits\n      Supervised ML\n      LLM-as-encoder\n      Foundation models\n    Direct primaries\n      LLM-RL wireless optimisation\n      AIML CSI feedback compression\n    Adjacency\n      mapc-cosr secondaries\n      mlo secondaries\n      sensing-csi pipelines\n    Watch\n      Wi-Fi-specific benchmarks\n      Cross-BSS transfer learning\n      Generic CW + TXOP RL",
       "diagram_mmd_en": "mindmap\n  root((AI for Wi-Fi))\n    Action surface\n      CW selection\n      Scheduling\n      Spatial-reuse choice\n      Power control\n      Link adaptation\n      Channel allocation\n    Methods\n      Reinforcement learning\n      Multi-armed bandits\n      Supervised ML\n      LLM-as-encoder\n      Foundation models\n    Direct primaries\n      LLM-RL wireless optimisation\n      AIML CSI feedback compression\n    Adjacency\n      mapc-cosr secondaries\n      mlo secondaries\n      sensing-csi pipelines\n    Watch\n      Wi-Fi-specific benchmarks\n      Cross-BSS transfer learning\n      Generic CW + TXOP RL",
       "diagram_mmd_zh": "mindmap\n  root((AI 优化 Wi-Fi))\n    动作空间\n      CW 选择\n      调度\n      空间复用决策\n      功率控制\n      链路自适应\n      信道分配\n    方法\n      强化学习\n      多臂老虎机\n      有监督 ML\n      LLM 作编码器\n      基础模型\n    直接主条目\n      LLM-RL 无线优化\n      AIML CSI 反馈压缩\n    邻接\n      mapc-cosr 次要\n      mlo 次要\n      sensing-csi 流水线\n    关注\n      Wi-Fi 专属基准\n      跨 BSS 迁移学习\n      通用 CW + TXOP RL",
@@ -8602,6 +11542,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin covers <strong>Wi-Fi as the access layer for AI / autonomous-system payloads</strong>: XR streams, on-device LLM coordination, agent traffic, and computation offloading from edge devices to LAN-side compute <em>when the offload hop is over Wi-Fi</em>. Cellular offload (5G MEC, NTN, NR-U) is out of scope. The defining question is: <strong>what does the radio need to deliver so that AI workloads stay within their latency / loss / throughput budget?</strong></p>\n<p>Several papers now put numbers on how Wi-Fi limits AI work. <code>2026-08-27_arxiv-wici-wireless-gpu-offload-llm</code> runs a Raspberry Pi 5 client's LLM on a GPU one Wi-Fi 6 hop away and finds round trips, not throughput, to be the main cost; it reaches 65–80% of native server-GPU performance. <code>2026-08-04_arxiv-wifi-broadcast-rate-edge-llm</code> shows that the low basic rate used for broadcast frames holds back LLM inference shared across devices. <code>2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents</code> measures agents that learn over one shared 802.11ac AP: ten agents learn only as fast as 6.9 would alone, and an AP-side scheduler recovers 80% of the loss. <code>2026-09-15_arxiv-802-11-contention-federated-learning-timecost</code> (simulated) finds that contention stretches federated-learning time far more than the number of rounds, and <code>2026-05-12_arxiv-ncsim-edge-wifi-interference</code> shows that Wi-Fi interference can reverse which edge scheduler is best. On the standards side, the AI Offload study group and the 802.11 working group approved the P802.11bu project text in November 2026 for the IEEE 802 agenda (<code>2026-11-30_ieee-mentor-ai-offload-sg-november-2026-plenary-minutes-par-csd-approval-dcn-2389</code>, <code>2026-12-08_ieee-mentor-ai-offload-sg-initial-csd-text-ai-offload-use-cases-dcn-979</code>). Its scope is MAC-level discovery, session setup, information exchange and teardown; the AI computation itself is outside it. <code>2026-11-11_ieee-mentor-ai-offload-sg-key-design-issues-aio-framework-dcn-2122</code> lists open design choices, and <code>2026-11-10_ieee-mentor-win-sg-ai-services-traffic-states-multi-flow-dcn-2054</code> describes how AI-service traffic changes with the state of the service.</p>\n<p>Watch for: offload and shared-inference results measured over Wi-Fi 7 or Wi-Fi 8 links with several clients; schedulers that use application hints from AI workloads; XR / VR streaming over MLO; measured traffic traces of AI services; and papers that model the radio as part of the offload budget. IEEE 802 process milestones after December 2026 are not tracked in this KB. <strong>Reject</strong> anything where the offload hop is cellular.</p>",
       "narrative_html_zh": "<p>本桶覆盖 <strong>Wi-Fi 作为 AI / 自治系统负载的接入层</strong>：XR 流、设备端 LLM 协调、智能体流量，以及边缘设备到 LAN 侧算力的计算卸载，<em>仅当卸载跳板为 Wi-Fi 时</em>。蜂窝卸载（5G MEC、NTN、NR-U）不在范围内。核心问题：<strong>为了让 AI 工作负载保持在其时延 / 丢包 / 吞吐预算内，射频侧需要交付什么？</strong></p>\n<p>已有多篇论文量化了 Wi-Fi 对 AI 工作的限制。<code>2026-08-27_arxiv-wici-wireless-gpu-offload-llm</code> 让树莓派 5 客户端的大模型运行在一个 Wi-Fi 6 跳之外的 GPU 上，发现主要开销是往返次数而不是吞吐，端到端性能达到服务器 GPU 原生性能的 65–80%。<code>2026-08-04_arxiv-wifi-broadcast-rate-edge-llm</code> 指出，广播帧只能使用较低的基本速率，拖慢了多设备协同的大模型推理。<code>2026-12-04_arxiv-demurrage-policy-drift-priced-ap-scheduler-self-improving-agents</code> 实测了共用一台 802.11ac AP 边用边学的智能体：十个智能体的学习速度只相当于 6.9 个单独运行时的水平，AP 侧调度器可挽回 80% 的损失。<code>2026-09-15_arxiv-802-11-contention-federated-learning-timecost</code>（仿真）发现，信道竞争拉长的主要是联邦学习的耗时，而不是轮数；<code>2026-05-12_arxiv-ncsim-edge-wifi-interference</code> 表明，计入 Wi-Fi 干扰后，边缘调度算法的优劣排序可能反转。标准方面，AI Offload 研究组和 802.11 工作组于 2026 年 11 月通过了 P802.11bu 立项文本，提交 IEEE 802 议程（<code>2026-11-30_ieee-mentor-ai-offload-sg-november-2026-plenary-minutes-par-csd-approval-dcn-2389</code>、<code>2026-12-08_ieee-mentor-ai-offload-sg-initial-csd-text-ai-offload-use-cases-dcn-979</code>）。其范围是 MAC 层的发现、会话建立、信息交换和拆除，AI 计算本身不在其中。<code>2026-11-11_ieee-mentor-ai-offload-sg-key-design-issues-aio-framework-dcn-2122</code> 列出了尚未确定的设计选项，<code>2026-11-10_ieee-mentor-win-sg-ai-services-traffic-states-multi-flow-dcn-2054</code> 描述了 AI 业务流量如何随业务状态变化。</p>\n<p>待关注：在 Wi-Fi 7 或 Wi-Fi 8 链路上、多客户端条件下实测的卸载与协同推理结果；利用 AI 负载应用提示的调度器；MLO 上的 XR / VR 流传输；AI 业务的实测流量数据；把射频纳入卸载预算的论文。2026 年 12 月之后的 IEEE 802 流程进展不在本知识库跟踪范围内。<strong>拒绝</strong>任何卸载跳板为蜂窝的内容。</p>",
       "narrative_last_updated": "2026-12-08",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((Wi-Fi for AI))\n    Workloads\n      XR streams\n      On-device LLM coordination\n      Agent traffic\n      Computation offload over Wi-Fi\n    Measured limits\n      Round trips: WiCi GPU offload\n      Broadcast basic rate: shared LLM inference\n      Shared AP slows learning agents: Demurrage\n    Simulated limits\n      Contention and federated learning time\n      Interference reorders schedulers: ncsim\n    Standards snapshot: Nov 2026\n      P802.11bu project text approved by the WG\n      MAC scope only\n      AI traffic states and multi-flow services\n    Out of scope\n      5G MEC offload\n      NTN offload\n      NR-U cellular offload\n    Watch\n      Multi-client results on Wi-Fi 7 and 8\n      Schedulers using AI workload hints\n      XR and VR over MLO\n      AI traffic traces",
       "diagram_mmd_en": "mindmap\n  root((Wi-Fi for AI))\n    Workloads\n      XR streams\n      On-device LLM coordination\n      Agent traffic\n      Computation offload over Wi-Fi\n    Measured limits\n      Round trips: WiCi GPU offload\n      Broadcast basic rate: shared LLM inference\n      Shared AP slows learning agents: Demurrage\n    Simulated limits\n      Contention and federated learning time\n      Interference reorders schedulers: ncsim\n    Standards snapshot: Nov 2026\n      P802.11bu project text approved by the WG\n      MAC scope only\n      AI traffic states and multi-flow services\n    Out of scope\n      5G MEC offload\n      NTN offload\n      NR-U cellular offload\n    Watch\n      Multi-client results on Wi-Fi 7 and 8\n      Schedulers using AI workload hints\n      XR and VR over MLO\n      AI traffic traces",
       "diagram_mmd_zh": "mindmap\n  root((Wi-Fi 承载 AI 负载))\n    工作负载\n      XR 流\n      端侧 LLM 协调\n      智能体流量\n      经 Wi-Fi 的算力卸载\n    实测瓶颈\n      往返次数（WiCi GPU 卸载）\n      广播基本速率（协同大模型推理）\n      共用 AP 拖慢智能体学习（Demurrage）\n    仿真瓶颈\n      信道竞争与联邦学习耗时\n      干扰改变调度排序（ncsim）\n    标准快照（2026-11）\n      P802.11bu 立项文本获工作组通过\n      仅限 MAC 层\n      AI 流量状态与多流业务\n    范围之外\n      5G MEC 卸载\n      NTN 卸载\n      NR-U 蜂窝卸载\n    关注\n      Wi-Fi 7 与 8 上的多客户端结果\n      利用 AI 负载提示的调度器\n      MLO 上的 XR 与 VR\n      AI 流量实测数据",
@@ -8684,6 +11625,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin covers <strong>LLM-based agents that perceive, plan, and act on the Wi-Fi network</strong>: orchestration agents (deciding what to configure), troubleshooting agents (deciding what to investigate), code-generating agents (writing the rules or algorithms the network will run), and multi-agent frameworks where specialised agents collaborate. The <em>network is the agent's environment</em> and the action space is <em>configuration / control</em>. Work on what the radio must deliver to AI workloads belongs in <code>wifi-for-ai</code>.</p>\n<p>The research entries cover benchmarks and frameworks: <code>2026-05-01_arxiv-wirelessbench-llm-agent</code> (a tolerance-aware benchmark for wireless agents), <code>2026-05-01_arxiv-wirelessagent-plus-plus</code> (automated workflow design with Monte Carlo Tree Search) and <code>2026-05-04_arxiv-comagent-multi-llm-wireless</code> (a multi-LLM pipeline). <code>2026-05-05_arxiv-iterate-ebpf-rate-control</code> has agents write and test in-kernel rate-control code on a 58-device testbed, <code>2026-05-19_arxiv-composable-agentic-nextg</code> argues for composable agents over one monolithic wireless model, and <code>2026-05-01_arxiv-intellicise-agentic-ai-security</code> covers security and privacy. On the product side, entries since August describe agents inside vendor platforms: <code>2026-08-14_celona-orion-converged-wireless-fabric</code> (one management layer for private 5G, Wi-Fi 7, public cellular and satellite), <code>2026-10-15_plume-console-agentic-ai-isp-operations-networkx</code> (an agent platform for ISP operations) and <code>2026-11-18_extreme-networks-agent-one-coworker-exchange-zones-ap-compute-pooling</code> (an assistant for administrators, with company-reported results). <code>2026-11-25_wifinow-gfiber-qualcomm-on-gateway-agentic-ai-wifi8</code> moves the agent into the home gateway, with inference on the gateway's own NPU. A separate line has agents on devices talk to each other: the OPPO contribution in <code>2026-12-08_ieee-mentor-win-sg-oppo-agent-to-agent-intent-aware-communication-dcn-2168</code> proposes that stations exchange intent, not only parameters. It is a proposal by its authors, with no frame format or measurements.</p>\n<p>Watch for: independent measurements of the vendor platforms (the published figures are the companies' own); the gFiber gateway rollout planned for the first half of 2027; Extreme's autonomous Operator mode (planned for Q1 2027) and its pooling of AP and switch compute (first half of 2027); benchmarks that score safety and wrong actions, not only task accuracy; and attacks on agents that control a network (see <code>security-privacy</code>). IEEE 802 process milestones after December 2026 are not tracked in this KB.</p>",
       "narrative_html_zh": "<p>本桶覆盖 <strong>在 Wi-Fi 网络上感知、规划、行动的 LLM 智能体</strong>：编排智能体（决定要配置什么）、排障智能体（决定要调查什么）、生成代码的智能体（写出网络要执行的规则或算法），以及由专项智能体协同的多智能体框架。<em>网络是智能体的环境</em>，动作空间是<em>配置 / 控制</em>。研究射频侧要为 AI 负载交付什么的工作，归入 <code>wifi-for-ai</code>。</p>\n<p>研究类条目覆盖基准与框架：<code>2026-05-01_arxiv-wirelessbench-llm-agent</code>（面向无线智能体的容忍度感知基准）、<code>2026-05-01_arxiv-wirelessagent-plus-plus</code>（用蒙特卡洛树搜索自动设计工作流）、<code>2026-05-04_arxiv-comagent-multi-llm-wireless</code>（多 LLM 管线）。<code>2026-05-05_arxiv-iterate-ebpf-rate-control</code> 让智能体编写内核速率控制代码，并在 58 台设备的测试床上验证；<code>2026-05-19_arxiv-composable-agentic-nextg</code> 主张用可组合的智能体，而不是单一的无线大模型；<code>2026-05-01_arxiv-intellicise-agentic-ai-security</code> 讨论安全与隐私。产品方面，8 月以来的条目描述了厂商平台内的智能体：<code>2026-08-14_celona-orion-converged-wireless-fabric</code>（用一个管理层统管专网 5G、Wi-Fi 7、公网蜂窝和卫星）、<code>2026-10-15_plume-console-agentic-ai-isp-operations-networkx</code>（面向运营商运维的智能体平台）、<code>2026-11-18_extreme-networks-agent-one-coworker-exchange-zones-ap-compute-pooling</code>（面向管理员的助手，效果数据由公司自报）。<code>2026-11-25_wifinow-gfiber-qualcomm-on-gateway-agentic-ai-wifi8</code> 把智能体放进家庭网关，推理在网关自带的 NPU 上完成。另一条线是设备上的智能体彼此对话：<code>2026-12-08_ieee-mentor-win-sg-oppo-agent-to-agent-intent-aware-communication-dcn-2168</code> 中 OPPO 的提案建议站点之间交换意图，而不只是参数。这是作者提案，没有帧格式，也没有实测。</p>\n<p>待关注：对厂商平台的独立测量（已公布的数字都来自公司自身）；计划于 2027 年上半年推出的 gFiber 网关；Extreme 的自主 Operator 模式（计划 2027 年第一季度）以及 AP 与交换机算力池化（2027 年上半年）；评估安全性和错误动作、而不只看任务正确率的基准；针对控制网络的智能体的攻击（见 <code>security-privacy</code>）。2026 年 12 月之后的 IEEE 802 流程进展不在本知识库跟踪范围内。</p>",
       "narrative_last_updated": "2026-12-08",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((Agentic Wi-Fi))\n    Agent shapes\n      Orchestration\n      Troubleshooting\n      Code generation\n      Multi-agent collaboration\n    Research\n      WirelessBench benchmark\n      WirelessAgent++: MCTS workflow\n      ComAgent multi-LLM\n      IteRate in-kernel rate control\n      Composable agents position paper\n      IntelliCISE security\n    Vendor platforms\n      HPE Aruba+Mist unified\n      Celona Orion\n      Plume Console for ISPs\n      Extreme Agent ONE Coworker\n    Agent on the gateway\n      gFiber and Qualcomm: H1 2027\n    Agent to agent\n      OPPO intent exchange proposal\n    Watch\n      Independent measurements\n      Safety and wrong-action benchmarks\n      Attacks on network agents",
       "diagram_mmd_en": "mindmap\n  root((Agentic Wi-Fi))\n    Agent shapes\n      Orchestration\n      Troubleshooting\n      Code generation\n      Multi-agent collaboration\n    Research\n      WirelessBench benchmark\n      WirelessAgent++: MCTS workflow\n      ComAgent multi-LLM\n      IteRate in-kernel rate control\n      Composable agents position paper\n      IntelliCISE security\n    Vendor platforms\n      HPE Aruba+Mist unified\n      Celona Orion\n      Plume Console for ISPs\n      Extreme Agent ONE Coworker\n    Agent on the gateway\n      gFiber and Qualcomm: H1 2027\n    Agent to agent\n      OPPO intent exchange proposal\n    Watch\n      Independent measurements\n      Safety and wrong-action benchmarks\n      Attacks on network agents",
       "diagram_mmd_zh": "mindmap\n  root((智能体 Wi-Fi))\n    智能体形态\n      编排\n      故障排查\n      代码生成\n      多智能体协作\n    研究\n      WirelessBench 基准\n      WirelessAgent++（MCTS 工作流）\n      ComAgent 多 LLM\n      IteRate 内核速率控制\n      可组合智能体立场论文\n      IntelliCISE 安全\n    厂商平台\n      HPE Aruba+Mist 统一\n      Celona Orion\n      Plume Console（运营商）\n      Extreme Agent ONE Coworker\n    网关上的智能体\n      gFiber 与高通（2027 上半年）\n    智能体对智能体\n      OPPO 意图交换提案\n    关注\n      独立测量\n      安全与错误动作基准\n      针对网络智能体的攻击",
@@ -8775,6 +11717,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin spans the full <strong>security and privacy stack</strong> of Wi-Fi: authentication weaknesses, MAC privacy, ranging-attack defenses, sensing privacy, formal protocol verification, and threat models for the agentic / sensing layers. The bin tilts academic — most contributions are individual attacks and individual defenses; vendor security responses tend to land in specific advisories rather than KB-shaped releases.</p>\n<p>The bin holds a balanced mix of attack and defense work. Attack-side: <code>2026-05-03_ndss-airsnitch-wifi-client-isolation</code> (NDSS'26 systematic break of client-isolation guarantees), <code>2026-05-04_arxiv-csi-rff-microsignals-fingerprinting</code> (CSI-based RF fingerprinting on commodity Wi-Fi), <code>2026-05-04_arxiv-statefi-fsm-device-fingerprinting</code> (FSM-state device fingerprinting at 94-98 % accuracy), <code>2026-05-01_arxiv-vwattacker-vowifi-security</code> (LLM-driven VoWiFi UE testing — INFOCOM'26), <code>2026-05-04_arxiv-rural-wifi-security-piso-pmwani</code> (open challenges in rural deployments). Defense-side: today's two new entries — <code>2026-05-05_arxiv-wifi6-ce-preamble-signature</code> (PHY-preamble signatures against relay / spoofing on connection establishment) and <code>2026-05-05_arxiv-mac-rerandomization-runtime</code> (runtime MAC re-randomization without disconnection). Other defenses are picked up here as secondary topics — <code>2026-05-01_arxiv-secure-wifi-ranging-az-bk</code> (secure-FTM, primary <code>ftm-ranging</code>).</p>\n<p>Watch for: 802.11bn-specific security mechanisms (the EPCS context-transfer work in <code>roaming-mobility</code> has security implications); PHY-preamble defense ports to UHR-SIG; WPA3 successor discussion at IETF / IEEE; sensing-privacy regulation (a sensor-class technology raises GDPR-shaped questions); RFF-rotation defenses that pair with MAC re-randomization for full layer-2 unlinkability.</p>",
       "narrative_html_zh": "<p>本桶涵盖 Wi-Fi 完整的<strong>安全与隐私栈</strong>：认证弱点、MAC 隐私、测距攻击防御、感知隐私、协议形式化验证，以及智能体 / 感知层威胁模型。本桶偏学术——大部分贡献是个别攻击与个别防御；厂商安全响应通常以具体公告而非 KB 形态发布。</p>\n<p>本桶的攻击与防御工作分布均衡。攻击侧：<code>2026-05-03_ndss-airsnitch-wifi-client-isolation</code>（NDSS'26 系统性破坏客户端隔离）、<code>2026-05-04_arxiv-csi-rff-microsignals-fingerprinting</code>（商用 Wi-Fi 上基于 CSI 的射频指纹）、<code>2026-05-04_arxiv-statefi-fsm-device-fingerprinting</code>（FSM 状态设备指纹，94–98% 准确率）、<code>2026-05-01_arxiv-vwattacker-vowifi-security</code>（LLM 驱动的 VoWiFi UE 测试——INFOCOM'26）、<code>2026-05-04_arxiv-rural-wifi-security-piso-pmwani</code>（农村部署的开放挑战）。防御侧：今日两条新条目——<code>2026-05-05_arxiv-wifi6-ce-preamble-signature</code>（针对连接建立阶段中继 / 伪装的 PHY 前导码签名）和 <code>2026-05-05_arxiv-mac-rerandomization-runtime</code>（不断链的运行时 MAC 再随机化）。其他防御工作以次属形式落入本桶——<code>2026-05-01_arxiv-secure-wifi-ranging-az-bk</code>（安全 FTM，主属 <code>ftm-ranging</code>）。</p>\n<p>待关注：802.11bn 专属安全机制（<code>roaming-mobility</code> 中的 EPCS 上下文转移含安全含义）；PHY 前导码防御移植到 UHR-SIG；IETF / IEEE 上 WPA3 后继讨论；感知隐私监管（传感器类技术带来 GDPR 形态的问题）；与 MAC 再随机化配套以实现完整二层不可链接性的 RFF 轮换防御。</p>",
       "narrative_last_updated": "2026-05-05",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((Security & privacy))\n    Attacks\n      AirSnitch client-isolation (NDSS'26)\n      CSI-RFF microsignals\n      StateFi FSM fingerprinting\n      VWattacker VoWiFi\n      Rural deployment surface\n    Defenses\n      PHY-preamble signatures (CE)\n      Runtime MAC re-randomization\n      Secure FTM (cross to ftm-ranging)\n    Standards activity\n      TGbi EPPKE\n      TGbt post-quantum / crypto agility\n    Watch\n      WPA3 successor at IETF/IEEE\n      Sensing-privacy regulation\n      RFF rotation + MAC re-randomization",
       "diagram_mmd_en": "mindmap\n  root((Security & privacy))\n    Attacks\n      AirSnitch client-isolation (NDSS'26)\n      CSI-RFF microsignals\n      StateFi FSM fingerprinting\n      VWattacker VoWiFi\n      Rural deployment surface\n    Defenses\n      PHY-preamble signatures (CE)\n      Runtime MAC re-randomization\n      Secure FTM (cross to ftm-ranging)\n    Standards activity\n      TGbi EPPKE\n      TGbt post-quantum / crypto agility\n    Watch\n      WPA3 successor at IETF/IEEE\n      Sensing-privacy regulation\n      RFF rotation + MAC re-randomization",
       "diagram_mmd_zh": "mindmap\n  root((安全与隐私))\n    攻击\n      AirSnitch 客户端隔离（NDSS'26）\n      CSI-RFF 微信号\n      StateFi FSM 指纹\n      VWattacker VoWiFi\n      乡村部署攻击面\n    防御\n      PHY 前导码签名（CE）\n      运行时 MAC 再随机化\n      安全 FTM（关联 ftm-ranging）\n    标准活动\n      TGbi EPPKE\n      TGbt 后量子 / 加密敏捷\n    关注\n      WPA3 后继在 IETF/IEEE\n      感知隐私监管\n      RFF 轮换 + MAC 再随机化",
@@ -9027,6 +11970,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin covers <strong>roaming and mobility</strong> in Wi-Fi: BSS-Transition (802.11k / v / r), MLO-roam, predictive / context-aware roaming, MLME extensions for roaming context, and mobility-relevant standards activity. Roaming has been a perennially under-served topic in research (most academic work treats associations as static), but 802.11bn is changing that — the bn EPCS work and the rise of agentic-AI predictive roaming are putting roaming back in the design centre.</p>\n<p>Two entries are primary here. <code>2026-05-01_arxiv-on-device-llm-roaming</code> proposes an on-device LLM that predicts the next-best AP from observed context — a concrete instance of <code>agentic-wifi</code> applied to roaming. <code>2026-05-03_ieee-11bn-epcs-context-transfer-seamless-roaming</code> is Samsung's May 2026 pre-interim contribution on <strong>EPCS (Emergency Preparedness Communications Service) context transfer between APs</strong>, which extends the 802.11bn roaming machinery to carry session / QoS / security state across a roam without requiring a fresh 4-way handshake. The <code>2026-05-04_rcr-mdu-wifi-msp-vs-carriers</code> deployment piece is in the bin as primary because the MDU multi-AP context is a roaming context (one client, many APs, daily handoffs), and the <code>2026-05-05_arxiv-mac-rerandomization-runtime</code> entry has roaming-mobility implications for cross-link MAC consistency (carried as secondary).</p>\n<p>Watch for: how EPCS context-transfer evolves through TGbn and which parts surface in observable IEs; MLO-roam mechanisms specifically (do you keep all setup links on roam, or only the primary?); ML / agent-driven predictive roaming benchmarked on real mobility traces; cross-references to <code>security-privacy</code> (the EPCS work touches authentication state and therefore has a security dimension too).</p>",
       "narrative_html_zh": "<p>本桶覆盖 Wi-Fi 中的<strong>漫游与移动性</strong>：BSS 切换（802.11k / v / r）、MLO 漫游、预测式 / 上下文感知漫游、面向漫游上下文的 MLME 扩展，以及与移动性相关的标准化活动。漫游在研究中长期是未被充分服务的主题（多数学术工作将关联视为静态），但 802.11bn 正在改变这一现状——bn 的 EPCS 工作和智能体 AI 预测式漫游的兴起，把漫游重新推回设计核心。</p>\n<p>本桶有两条主属。<code>2026-05-01_arxiv-on-device-llm-roaming</code> 提出基于设备端 LLM 的下一最佳 AP 预测——<code>agentic-wifi</code> 应用于漫游的具体实例。<code>2026-05-03_ieee-11bn-epcs-context-transfer-seamless-roaming</code> 是 Samsung 在 2026 年 5 月中期前的贡献，主题是 <strong>AP 间 EPCS（应急准备通信服务）上下文转移</strong>，把 802.11bn 漫游机制扩展为可在漫游中携带会话 / QoS / 安全状态、无需重做四次握手。<code>2026-05-04_rcr-mdu-wifi-msp-vs-carriers</code> 部署型条目作为主属在桶内，因为 MDU 多 AP 场景本质上是漫游场景（一客户、多 AP、每日切换）；<code>2026-05-05_arxiv-mac-rerandomization-runtime</code> 涉及跨链路 MAC 一致性，作为次属归入本桶。</p>\n<p>待关注：EPCS 上下文转移在 TGbn 中的演进——以及哪些部分会体现在可观察的 IE 中；专属 MLO 漫游机制（漫游时保留全部建立链路还是仅主链路？）；在真实移动轨迹上基准化的 ML / 智能体预测式漫游；与 <code>security-privacy</code> 的交叉（EPCS 工作触及认证状态，因此同时具有安全维度）。</p>",
       "narrative_last_updated": "2026-05-05",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((Roaming & mobility))\n    Standards\n      802.11k/v/r BSS-Transition\n      MLO-roam\n      EPCS context transfer (TGbn)\n      MLME extensions for roaming\n    Research\n      On-device LLM next-AP prediction\n    Deployment\n      MDU multi-AP MSP context\n    Bridges\n      security-privacy (EPCS auth state)\n      agentic-wifi (predictive roaming)\n    Watch\n      EPCS IE evolution in TGbn\n      Keep-all-links vs primary-only on roam\n      ML predictive roaming on real traces",
       "diagram_mmd_en": "mindmap\n  root((Roaming & mobility))\n    Standards\n      802.11k/v/r BSS-Transition\n      MLO-roam\n      EPCS context transfer (TGbn)\n      MLME extensions for roaming\n    Research\n      On-device LLM next-AP prediction\n    Deployment\n      MDU multi-AP MSP context\n    Bridges\n      security-privacy (EPCS auth state)\n      agentic-wifi (predictive roaming)\n    Watch\n      EPCS IE evolution in TGbn\n      Keep-all-links vs primary-only on roam\n      ML predictive roaming on real traces",
       "diagram_mmd_zh": "mindmap\n  root((漫游与移动性))\n    标准化\n      802.11k/v/r BSS 切换\n      MLO-roam\n      EPCS 上下文转移（TGbn）\n      面向漫游的 MLME 扩展\n    研究\n      端侧 LLM 下一 AP 预测\n    部署\n      MDU 多 AP MSP 场景\n    桥接\n      security-privacy（EPCS 认证状态）\n      agentic-wifi（预测式漫游）\n    关注\n      TGbn 中 EPCS IE 演化\n      漫游时保留所有链路 vs 仅主链路\n      真实轨迹上的 ML 预测式漫游",
@@ -9113,6 +12057,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin covers the <strong>energy-side</strong> of Wi-Fi — TWT / R-TWT energy budgets (the latency-side of R-TWT lives in <code>rtwt-latency</code>), AMP-IoT energy harvesting (<code>amp-iot</code> covers AMP from the protocol angle), deep-sleep schedules, battery-aware client behaviour, and the device-power story for Wi-Fi 7 / 8 IoT classes.</p>\n<p>As of May 2026 there are no entries with <code>energy-power-save</code> as their primary topic. The topic appears as <em>secondary</em> on <code>2026-05-03_arxiv-twt-deterministic-scheduling-wifi6</code> (deterministic scheduling via TWT — primary topic is <code>rtwt-latency</code>, but the energy-budget side of TWT is the same mechanism viewed from the other axis). The 20-MHz Wi-Fi 7 IoT certification (<code>2026-05-01_wifi-alliance-20mhz-iot-cert</code>, primary <code>amp-iot</code>) also has strong energy implications.</p>\n<p>Watch for: papers measuring per-class energy under MLO (does multi-link cost more than single-link? when does staggered listen save vs cost?); battery-life studies on AMP-IoT pilots; vendor specs that publish Wi-Fi 8 deep-sleep current draw. The split between this bin and the <code>rtwt-latency</code> / <code>amp-iot</code> bins should be <strong>side-of-the-tradeoff</strong> — when a paper's contribution is &quot;save N% energy,&quot; it's primary here; when it's &quot;deliver under M ms,&quot; primary is the latency bin.</p>",
       "narrative_html_zh": "<p>本桶覆盖 Wi-Fi 的<strong>能耗面</strong>——TWT / R-TWT 能量预算（R-TWT 的时延面归 <code>rtwt-latency</code>）、AMP-IoT 的能量采集（<code>amp-iot</code> 从协议角度覆盖 AMP）、深睡眠调度、电池感知的客户端行为，以及 Wi-Fi 7 / 8 IoT 类设备的功耗叙事。</p>\n<p>截至 2026 年 5 月，尚无以 <code>energy-power-save</code> 为主属的条目。该主题作为<em>次属</em>出现在 <code>2026-05-03_arxiv-twt-deterministic-scheduling-wifi6</code>（基于 TWT 的确定性调度——主属为 <code>rtwt-latency</code>，但 TWT 的能耗面是同一机制的另一侧观察）。20 MHz Wi-Fi 7 IoT 认证（<code>2026-05-01_wifi-alliance-20mhz-iot-cert</code>，主属 <code>amp-iot</code>）也有显著的能耗含义。</p>\n<p>待关注：测量 MLO 下每类设备能耗的论文（多链路是否比单链路更耗电？错相侦听何时节能、何时损耗？）；AMP-IoT 试点的电池寿命研究；公布 Wi-Fi 8 深睡眠电流的厂商规格。本桶与 <code>rtwt-latency</code> / <code>amp-iot</code> 的划分准则是<strong>权衡哪一侧</strong>——当论文贡献是&quot;节能 N%&quot;时主属此处；当贡献是&quot;M ms 内交付&quot;时主属时延桶。</p>",
       "narrative_last_updated": "2026-05-05",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((Energy / power save))\n    Mechanisms\n      TWT energy budgets\n      R-TWT energy side\n      Deep-sleep schedules\n      Battery-aware client behaviour\n    Cross-references\n      amp-iot harvesting\n      rtwt-latency latency side\n      mlo per-link cost\n    Today (secondary appearances)\n      TWT deterministic on Wi-Fi 6\n      20 MHz Wi-Fi 7 IoT cert\n    Splitting rule\n      Save N% energy - primary here\n      Deliver under M ms - primary in latency bin\n    Watch\n      Per-class MLO energy measurements\n      AMP-IoT battery-life pilots\n      Wi-Fi 8 deep-sleep current draw",
       "diagram_mmd_en": "mindmap\n  root((Energy / power save))\n    Mechanisms\n      TWT energy budgets\n      R-TWT energy side\n      Deep-sleep schedules\n      Battery-aware client behaviour\n    Cross-references\n      amp-iot harvesting\n      rtwt-latency latency side\n      mlo per-link cost\n    Today (secondary appearances)\n      TWT deterministic on Wi-Fi 6\n      20 MHz Wi-Fi 7 IoT cert\n    Splitting rule\n      Save N% energy - primary here\n      Deliver under M ms - primary in latency bin\n    Watch\n      Per-class MLO energy measurements\n      AMP-IoT battery-life pilots\n      Wi-Fi 8 deep-sleep current draw",
       "diagram_mmd_zh": "mindmap\n  root((能效与省电))\n    机制\n      TWT 能耗预算\n      R-TWT 能耗侧\n      深睡眠调度\n      电池感知客户端行为\n    交叉引用\n      amp-iot 能量收集\n      rtwt-latency 时延侧\n      mlo 每链路开销\n    今日（次要出现）\n      Wi-Fi 6 上的确定性 TWT\n      20 MHz Wi-Fi 7 IoT 认证\n    分桶规则\n      节省 N% 能耗 - 主在此\n      M ms 内交付 - 主在时延桶\n    关注\n      逐类 MLO 能耗测量\n      AMP-IoT 电池寿命试点\n      Wi-Fi 8 深睡眠电流",
@@ -9202,6 +12147,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -9545,6 +12491,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -9586,6 +12533,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -9896,6 +12844,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -10022,6 +12971,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -10135,6 +13085,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -10426,6 +13377,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -10544,6 +13496,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -10620,6 +13573,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -11023,6 +13977,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin covers <strong>where cellular gets its spectrum and under what rules</strong>: sub-1 GHz coverage layers, mid-band / C-band capacity bands, mmWave hotspots, the emerging FR3 / upper-mid-band (7–24 GHz) candidates, and the sharing frameworks — CBRS-style tiers, dynamic spectrum access, terrestrial/NTN coexistence — that decide how much of a band a network can actually use. It is the cellular counterpart of the Wi-Fi <code>spectrum-policy</code> bin: slow-moving regulatory and coexistence decisions that fix the envelope every later PHY/MAC feature must live inside.</p>\n<p>The 2026 storyline is dominated by the <strong>US federal-band 6G pipeline</strong>. NTIA has now cleared study plans for all four candidate bands — 1.6, 2.7, 4.4 (4400–4940 MHz) and 7 GHz — with the 4.4 GHz clearance (<code>2026-08-15_ntia-4-4ghz-study-cleared-four-band-6g-pipeline</code>) marking the first time the whole pipeline is under simultaneous study, alongside a 25-government 6G Call to Action. On the licensed side the FCC adopted the <strong>upper C-band auction rules</strong> (<code>2026-08-05_fcc-upper-cband-auction-rules-adopted</code>), the next large mid-band tranche. The research thread mirrors the policy one: Northeastern's <strong>AMRA / QGAA framework</strong> (<code>2026-08-15_arxiv-coordinated-federal-spectrum-coexistence-oran</code>) treats the crowded 2.7–3.7 GHz federal cluster as a single four-service allocation problem — cellular PRBs, RF sensing, radionavigation (with an explicit positioning-error bound) and radar — solved by an O-RAN Non-RT RIC rApp, and shows 50 MHz shared beating 20 MHz dedicated. Looking upward, the <strong>FR3 terrestrial/NTN sharing</strong> study (<code>2026-06-13_arxiv-fr3-terrestrial-ntn-spectrum-sharing</code>) frames the 7–24 GHz question as a satellite-coexistence problem from day one.</p>\n<p>Watch for: NTIA's Spectrum Reallocation Framework releases for the 1.6 / 2.7 / 4.4 / 7 GHz studies (60-day review after each clearance); the upper C-band auction timetable; WRC-27 agenda-item positions on 6G IMT candidates (especially 7.125–8.4 GHz) and their overlap with the Wi-Fi upper-6 GHz fight; whether federal-incumbent coexistence moves from static CBRS-style tiers toward the fine-grained, coordinator-driven sharing the AMRA/QGAA line proposes; and any 3GPP Rel-20 spectrum-agnostic FR3 numerology decisions.</p>",
       "narrative_html_zh": "<p>本桶覆盖<strong>蜂窝网络从哪里获得频谱、遵循什么规则</strong>：sub-1 GHz 覆盖层、中频 / C-band 容量频段、mmWave 热点、新兴的 FR3 / upper-mid-band（7–24 GHz）候选频段，以及决定一个频段实际可用多少的共享框架——CBRS 式分级、动态频谱接入、地面/NTN 共存。它是 Wi-Fi <code>spectrum-policy</code> 桶的蜂窝对应物：缓慢但不可逆的监管与共存决策，划定了之后所有 PHY/MAC 特性必须身处其中的包络。</p>\n<p>2026 年的主线是<strong>美国联邦频段 6G 管线</strong>。NTIA 已放行全部四个候选频段——1.6、2.7、4.4（4400–4940 MHz）与 7 GHz——的研究计划，其中 4.4 GHz 的放行（<code>2026-08-15_ntia-4-4ghz-study-cleared-four-band-6g-pipeline</code>）标志着整条管线首次同时处于研究状态，同周还有 25 国政府的 6G 联合行动倡议。许可频谱侧，FCC 通过了 <strong>upper C-band 拍卖规则</strong>（<code>2026-08-05_fcc-upper-cband-auction-rules-adopted</code>），即下一批大块中频。研究线与政策线互为镜像：东北大学的 <strong>AMRA / QGAA 框架</strong>（<code>2026-08-15_arxiv-coordinated-federal-spectrum-coexistence-oran</code>）把拥挤的 2.7–3.7 GHz 联邦频段簇当作单一的四业务分配问题——蜂窝 PRB、射频感知、无线电导航（带显式定位误差界）与雷达——由 O-RAN 非实时 RIC 上的 rApp 求解，并证明 50 MHz 共享优于 20 MHz 专用。向上看，<strong>FR3 地面/NTN 共享</strong>研究（<code>2026-06-13_arxiv-fr3-terrestrial-ntn-spectrum-sharing</code>）从第一天起就把 7–24 GHz 问题框定为卫星共存问题。</p>\n<p>待关注：NTIA 针对 1.6 / 2.7 / 4.4 / 7 GHz 研究的频谱再分配框架发布（每次放行后 60 天审查）；upper C-band 拍卖时间表；WRC-27 议题中 6G IMT 候选频段（尤其 7.125–8.4 GHz）的立场及其与 Wi-Fi upper-6 GHz 之争的重叠；联邦在位业务的共存是否从静态 CBRS 式分级走向 AMRA/QGAA 一线提出的细粒度、协调器驱动的共享；以及 3GPP Rel-20 关于 FR3 频谱无关参数集的任何决定。</p>",
       "narrative_last_updated": "2026-08-15",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((Cellular spectrum & policy))\n    US federal-band 6G pipeline\n      1.6 / 2.7 / 4.4 / 7 GHz studies (2026-08-15_ntia-4-4ghz-study-cleared-four-band-6g-pipeline)\n      25-government 6G Call to Action\n    Licensed mid-band\n      Upper C-band auction rules (2026-08-05_fcc-upper-cband-auction-rules-adopted)\n    Federal coexistence research\n      AMRA / QGAA four-service sharing, O-RAN rApp (2026-08-15_arxiv-coordinated-federal-spectrum-coexistence-oran)\n      CBRS-style tiers vs coordinator-driven sharing\n    FR3 / upper mid-band 7-24 GHz\n      Terrestrial-NTN sharing (2026-06-13_arxiv-fr3-terrestrial-ntn-spectrum-sharing)\n      WRC-27 IMT candidates\n    Watch\n      NTIA reallocation frameworks\n      Overlap with Wi-Fi upper-6 GHz",
       "diagram_mmd_en": "mindmap\n  root((Cellular spectrum & policy))\n    US federal-band 6G pipeline\n      1.6 / 2.7 / 4.4 / 7 GHz studies (2026-08-15_ntia-4-4ghz-study-cleared-four-band-6g-pipeline)\n      25-government 6G Call to Action\n    Licensed mid-band\n      Upper C-band auction rules (2026-08-05_fcc-upper-cband-auction-rules-adopted)\n    Federal coexistence research\n      AMRA / QGAA four-service sharing, O-RAN rApp (2026-08-15_arxiv-coordinated-federal-spectrum-coexistence-oran)\n      CBRS-style tiers vs coordinator-driven sharing\n    FR3 / upper mid-band 7-24 GHz\n      Terrestrial-NTN sharing (2026-06-13_arxiv-fr3-terrestrial-ntn-spectrum-sharing)\n      WRC-27 IMT candidates\n    Watch\n      NTIA reallocation frameworks\n      Overlap with Wi-Fi upper-6 GHz",
       "diagram_mmd_zh": "mindmap\n  root((蜂窝频谱与政策))\n    美国联邦频段 6G 管线\n      1.6 / 2.7 / 4.4 / 7 GHz 研究 (2026-08-15_ntia-4-4ghz-study-cleared-four-band-6g-pipeline)\n      25 国政府 6G 联合行动倡议\n    许可中频\n      Upper C-band 拍卖规则 (2026-08-05_fcc-upper-cband-auction-rules-adopted)\n    联邦频段共存研究\n      AMRA / QGAA 四业务共享, O-RAN rApp (2026-08-15_arxiv-coordinated-federal-spectrum-coexistence-oran)\n      CBRS 式分级 vs 协调器驱动共享\n    FR3 / upper mid-band 7-24 GHz\n      地面-NTN 共享 (2026-06-13_arxiv-fr3-terrestrial-ntn-spectrum-sharing)\n      WRC-27 IMT 候选频段\n    待关注\n      NTIA 频谱再分配框架\n      与 Wi-Fi upper-6 GHz 之争的重叠",
@@ -11117,6 +14072,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -11300,6 +14256,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -11341,6 +14298,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -11487,6 +14445,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -12015,6 +14974,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -12091,6 +15051,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin tracks <strong>direct-to-device (D2D) satellite connectivity</strong> — connecting unmodified smartphones straight to satellites: Starlink direct-to-cell, AST SpaceMobile, and the Apple/Globalstar emergency-SOS lineage. The regulatory and strategic picture moved sharply in 2026. The year opened with the FCC authorizing 7,500 more Gen2 Starlink satellites while <em>denying</em> SpaceX's new direct-to-cell spectrum bid (<code>2026-05-30_fcc-starlink-gen2-authorization-spectrum</code>) — a posture of &quot;coverage supplement, not carrier.&quot; By mid-year that posture had inverted: the FCC approved SpaceX's $17B acquisition of EchoStar's 65 MHz of mid-band spectrum (AWS-4 / AWS-3 / H-Block), and at the June IPO roadshow SpaceX signaled retail Starlink Mobile carrier ambitions with a possible terrestrial network of its own (<code>2026-07-03_starlink-mobile-retail-carrier-plans</code>).</p>\n<p>The competing architecture is AST SpaceMobile's large-aperture approach: the Block 2 BlueBird launches (satellites 8/9/10, 2,400 sq ft arrays — the largest commercial LEO satellites) and an FCC commercial SpaceMobile US authorization, with 989 Mbps peak D2D measured and a 45–60 satellite year-end target (<code>2026-06-18_ast-spacemobile-bluebird-block2-launch</code>, <code>2026-05-24_ast-spacemobile-q1-2026-45-bluebirds</code>).</p>\n<p>Watch for: completion of the EchoStar spectrum transfer (~Nov 2027) and whether &quot;Starlink Mobile&quot; ships as retail MNO service or reverts to wholesale; whether the &gt;100× Gen2 D2D capacity claim survives contact with deployment; AST's year-end constellation count vs. its 45–60 target; and 3GPP NTN handset-side support broadening beyond emergency messaging into mainstream broadband expectations.</p>",
       "narrative_html_zh": "<p>本桶追踪<strong>卫星直连手机（D2D）</strong>——让未改装智能手机直接连接卫星：Starlink 直连蜂窝、AST SpaceMobile，以及 Apple/Globalstar 紧急求救一脉。2026 年监管与战略格局急剧变化。年初 FCC 在批准 7,500 颗 Gen2 Starlink 卫星的同时<em>否决</em>了 SpaceX 新的直连频谱申请（<code>2026-05-30_fcc-starlink-gen2-authorization-spectrum</code>）——当时的态势是&quot;覆盖补充，而非运营商&quot;。到年中态势逆转：FCC 批准 SpaceX 以 170 亿美元收购 EchoStar 的 65 MHz 中频段频谱（AWS-4 / AWS-3 / H-Block），SpaceX 在 6 月 IPO 路演上释放 Starlink Mobile 零售运营商野心，并可能自建地面网络（<code>2026-07-03_starlink-mobile-retail-carrier-plans</code>）。</p>\n<p>与之竞争的是 AST SpaceMobile 的大口径架构：Block 2 BlueBird 发射（8/9/10 号星，2,400 平方英尺阵列——最大的商业 LEO 卫星）与 FCC 商用 SpaceMobile 美国授权，实测 989 Mbps 峰值 D2D，年底目标 45–60 颗（<code>2026-06-18_ast-spacemobile-bluebird-block2-launch</code>、<code>2026-05-24_ast-spacemobile-q1-2026-45-bluebirds</code>）。</p>\n<p>待关注：EchoStar 频谱转让完成（约 2027 年 11 月）以及&quot;Starlink Mobile&quot;最终以零售 MNO 形态落地还是回归批发；Gen2 D2D 容量提升 100 倍以上的宣称能否经受部署检验；AST 年底星座规模与 45–60 颗目标的差距；3GPP NTN 终端侧支持从紧急短消息向主流宽带预期的扩展。</p>",
       "narrative_last_updated": "2026-07-03",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((Satellite direct-to-device))\n    Operators\n      Starlink direct-to-cell\n      AST SpaceMobile BlueBird\n      Apple / Globalstar SOS\n    Spectrum\n      EchoStar 65 MHz mid-band (AWS-3/4, H-Block)\n      Earlier FCC D2C spectrum denial\n    Strategy shift 2026\n      Retail Starlink Mobile ambitions\n      Possible terrestrial buildout\n    Hardware\n      Block 2 BlueBird 2,400 sq ft arrays\n      989 Mbps peak D2D measured\n    Watch\n      EchoStar transfer ~Nov 2027\n      Gen2 100x capacity claim\n      AST 45-60 satellites by end-2026\n      3GPP NTN handset support",
       "diagram_mmd_en": "mindmap\n  root((Satellite direct-to-device))\n    Operators\n      Starlink direct-to-cell\n      AST SpaceMobile BlueBird\n      Apple / Globalstar SOS\n    Spectrum\n      EchoStar 65 MHz mid-band (AWS-3/4, H-Block)\n      Earlier FCC D2C spectrum denial\n    Strategy shift 2026\n      Retail Starlink Mobile ambitions\n      Possible terrestrial buildout\n    Hardware\n      Block 2 BlueBird 2,400 sq ft arrays\n      989 Mbps peak D2D measured\n    Watch\n      EchoStar transfer ~Nov 2027\n      Gen2 100x capacity claim\n      AST 45-60 satellites by end-2026\n      3GPP NTN handset support",
       "diagram_mmd_zh": "mindmap\n  root((卫星直连手机))\n    运营方\n      Starlink 直连蜂窝\n      AST SpaceMobile BlueBird\n      Apple / Globalstar 紧急求救\n    频谱\n      EchoStar 65 MHz 中频段（AWS-3/4、H-Block）\n      此前 FCC 否决 D2C 频谱申请\n    2026 战略转向\n      Starlink Mobile 零售野心\n      可能自建地面网络\n    硬件\n      Block 2 BlueBird 2,400 平方英尺阵列\n      实测 989 Mbps 峰值 D2D\n    待关注\n      EchoStar 转让 ~2027 年 11 月\n      Gen2 百倍容量宣称\n      AST 年底 45-60 颗\n      3GPP NTN 终端支持",
@@ -12313,6 +15274,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -12526,6 +15488,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -12700,6 +15663,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -12785,6 +15749,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -12907,6 +15872,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -12963,6 +15929,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -12999,6 +15966,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -13061,6 +16029,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -13151,6 +16120,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -13204,6 +16174,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -13465,6 +16436,7 @@ window.KB_DATA = {
       "narrative_html_en": "<p>This bin tracks the <strong>FiRa Consortium</strong> — the application-layer and certification ecosystem built on IEEE 802.15.4z (and, going forward, 802.15.4ab) that makes UWB services interoperable across vendors: digital key (with CCC), hands-free access, point-and-trigger, and indoor positioning profiles. Where the <code>uwb-ranging</code> bin follows the PHY/MAC standards and silicon, this bin follows who certifies against them and which application families converge onto the consortium.</p>\n<p>KB coverage today: the bin's first industry entry, SPARK Microsystems joining FiRa as an associate member (<code>2026-07-03_spark-microsystems-joins-fira</code>) — notable because SPARK is a low-latency UWB <em>data-communications</em> vendor (LE-UWB) entering a ranging-first consortium, a concrete signal of the &quot;one UWB radio for both ranging and data&quot; convergence that 802.15.4ab also encodes. Adjacent context: STMicroelectronics joined the FiRa board with an automotive digital-key focus, and FiRa has been searching for a host for its first Plugfest in Asia — both signs of the certification ecosystem widening in membership and geography.</p>\n<p>Watch for: the first Asia Plugfest (host call closed June 15, 2026); FiRa releases aligning with IEEE 802.15.4ab as it stabilizes; whether data-comms profiles appear in FiRa's release scope; and automotive digital-key volume milestones flowing through FiRa/CCC certification.</p>",
       "narrative_html_zh": "<p>本桶追踪 <strong>FiRa 联盟</strong>——构建于 IEEE 802.15.4z（以及未来的 802.15.4ab）之上的应用层与认证生态，使 UWB 服务实现跨厂商互操作：数字钥匙（与 CCC 协作）、免操作门禁、指向触发、室内定位等应用规范。<code>uwb-ranging</code> 桶跟踪 PHY/MAC 标准与芯片，本桶则跟踪谁在对标认证、哪些应用族在向联盟汇聚。</p>\n<p>当前 KB 覆盖：本桶首条产业条目——SPARK Microsystems 以准会员身份加入 FiRa（<code>2026-07-03_spark-microsystems-joins-fira</code>）。其意义在于 SPARK 是低时延 UWB <em>数据通信</em>厂商（LE-UWB），进入以测距为先的联盟，是&quot;一颗 UWB 射频同时承载测距与数据&quot;汇合趋势（802.15.4ab 同样编码了该方向）的具体信号。相邻背景：意法半导体已加入 FiRa 董事会（聚焦汽车数字钥匙），FiRa 正在为首次亚洲 Plugfest 征集主办方——认证生态在成员与地域两个维度扩张。</p>\n<p>待关注：首次亚洲 Plugfest（主办方征集 2026 年 6 月 15 日截止）；FiRa 版本与逐步稳定的 IEEE 802.15.4ab 的对齐；数据通信规范是否进入 FiRa 发布范围；经由 FiRa/CCC 认证的汽车数字钥匙出货里程碑。</p>",
       "narrative_last_updated": "2026-07-03",
+      "sota": null,
       "diagram_mmd": "mindmap\n  root((FiRa ecosystem))\n    Role\n      Interop certification on 802.15.4z\n      Application profiles (digital key, access, positioning)\n    Membership moves\n      SPARK Microsystems (LE-UWB data comms)\n      ST on the board (automotive digital key)\n    Convergence\n      Ranging + data on one radio\n      802.15.4ab alignment\n    Watch\n      First Asia Plugfest\n      Data-comms profiles in release scope\n      Automotive digital-key volumes",
       "diagram_mmd_en": "mindmap\n  root((FiRa ecosystem))\n    Role\n      Interop certification on 802.15.4z\n      Application profiles (digital key, access, positioning)\n    Membership moves\n      SPARK Microsystems (LE-UWB data comms)\n      ST on the board (automotive digital key)\n    Convergence\n      Ranging + data on one radio\n      802.15.4ab alignment\n    Watch\n      First Asia Plugfest\n      Data-comms profiles in release scope\n      Automotive digital-key volumes",
       "diagram_mmd_zh": "mindmap\n  root((FiRa 生态))\n    角色\n      基于 802.15.4z 的互操作认证\n      应用规范（数字钥匙、门禁、定位）\n    成员动向\n      SPARK Microsystems（LE-UWB 数据通信）\n      意法半导体进入董事会（汽车数字钥匙）\n    汇合趋势\n      测距与数据共用一颗射频\n      与 802.15.4ab 对齐\n    待关注\n      首次亚洲 Plugfest\n      数据通信规范是否纳入发布\n      汽车数字钥匙出货量",
@@ -13550,6 +16522,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -13600,6 +16573,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -13681,6 +16655,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -13830,6 +16805,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14036,6 +17012,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14067,6 +17044,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14143,6 +17121,1949 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": {
+        "schema_version": 1,
+        "topic": "distributed-inference",
+        "last_reviewed": "2026-12-30",
+        "coverage_en": "Read: 9 knowledge-base entries (8 primary, 1 secondary) and about 20 outside sources, namely arXiv papers, project READMEs and measurement notes, one vendor blog, two hardware blogs and one trade-press report. Blind spots: few sources measure over real Wi-Fi, and most of those are by the system's own authors or single users; work published only behind paywalls or on Chinese-language sites was not searched; papers whose links are only simulated radio channels were left out. One primary entry, SplitFT, is about training rather than inference and is not used in a thread.",
+        "coverage_zh": "已读：9 条知识库条目（8 条主要、1 条次要）和约 20 个外部来源，包括 arXiv 论文、项目 README 与测量笔记、一篇厂商博客、两篇硬件博客文章和一篇行业媒体报道。盲区：在真实 Wi-Fi 上测量的来源很少，且多为系统作者自测或单个用户测试；未检索仅在付费渠道或中文网站发表的工作；链路仅为仿真无线信道的论文未纳入。主要条目之一 SplitFT 研究的是训练而非推理，未用于任何线索。",
+        "threads": [
+          {
+            "id": "large-model-speed-home-wifi",
+            "question_en": "How fast can several home devices joined by Wi-Fi run one large model that none of them holds comfortably alone?",
+            "question_zh": "几台家用设备经 Wi-Fi 互联，合跑一个单机装不下或勉强装下的大模型，能跑多快？",
+            "summary_en": "Published Wi-Fi results for 4-bit 70B dense models are 1.5 tokens/s on four mixed home devices and 6.8 tokens/s when the scheduler picks three GPU PCs from a pool of ten, both from the Prima.cpp authors. A mixture-of-experts (MoE) model reads far fewer weights per token: one user measured 28.3 tokens/s for a 35B MoE model on two home machines over Wi-Fi. Clusters wired with Gigabit Ethernet or Thunderbolt are listed separately for scale. Over Wi-Fi the gain is mainly memory capacity: a model that fits on one good device usually runs faster there.",
+            "summary_zh": "4 比特量化的 70B 稠密模型在 Wi-Fi 上的已发表结果：四台混合家用设备约 1.5 token/s；从十台候选设备中由调度器选出三台带 GPU 的 PC 时约 6.8 token/s，两者均来自 Prima.cpp 作者。混合专家（MoE）模型每个 token 读取的权重少得多：一位用户在两台家用电脑上经 Wi-Fi 测得 35B MoE 模型 28.3 token/s。用千兆以太网或雷雳连接的集群单独列出，供对照量级。在 Wi-Fi 上，收益主要来自内存容量：单台较强设备装得下的模型，通常单机跑更快。",
+            "metrics": [
+              {
+                "id": "gen_speed_wifi",
+                "label_en": "Generation speed over Wi-Fi",
+                "label_zh": "Wi-Fi 互联下的生成速度",
+                "unit": "tokens/s",
+                "better": "higher"
+              },
+              {
+                "id": "gen_speed_wired",
+                "label_en": "Generation speed over a wired link (for scale)",
+                "label_zh": "有线互联下的生成速度（对照）",
+                "unit": "tokens/s",
+                "better": "higher"
+              }
+            ],
+            "records": [
+              {
+                "metric": "gen_speed_wifi",
+                "value": 1.48,
+                "value_text": "674 ms per token (about 1.5 tokens/s)",
+                "conditions_en": "Llama 3 70B, 4-bit; Mac M1, laptop with RTX 3070, desktop with RTX 2080 Ti, Mate40 Pro phone; 37 GiB RAM+VRAM in total; local Wi-Fi router, 320-610 Mbps and 3-7 ms between devices",
+                "conditions_zh": "Llama 3 70B，4 比特；Mac M1、RTX 3070 笔记本、RTX 2080 Ti 台式机、Mate40 Pro 手机；内存加显存共 37 GiB；本地 Wi-Fi 路由器，设备间 320-610 Mbps、3-7 ms",
+                "evidence": "testbed",
+                "who": "Prima.cpp (Li et al.)",
+                "date": "2025-04-07",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "metric": "gen_speed_wifi",
+                "value": 6.85,
+                "value_text": "146 ms per token (about 6.8 tokens/s)",
+                "conditions_en": "Llama 3.3 70B, 4-bit; pool of ten PCs and laptops, of which the scheduler used three with RTX 3090, 4060 Ti and 2080 Ti GPUs; Wi-Fi ring; appendix added in version 3 of the paper",
+                "conditions_zh": "Llama 3.3 70B，4 比特；十台 PC 与笔记本的候选池，调度器实际使用三台（RTX 3090、4060 Ti、2080 Ti）；Wi-Fi 环形连接；论文第 3 版新增附录",
+                "evidence": "testbed",
+                "who": "Prima.cpp (Li et al.)",
+                "date": "2026-07-04",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "metric": "gen_speed_wifi",
+                "value": 28.3,
+                "value_text": "28.3 tokens/s",
+                "conditions_en": "Qwen3.6-35B-A3B MoE, 18.3 GiB; 16 GB M4 Mac mini plus Windows PC with 12 GB Arc B580, 50/50 layer split, llama.cpp RPC; home Wi-Fi, 8.2 ms connection latency; one user, repeat count not given",
+                "conditions_zh": "Qwen3.6-35B-A3B MoE，18.3 GiB；16 GB M4 Mac mini 加 12 GB Arc B580 的 Windows PC，层数 50/50 切分，llama.cpp RPC；家用 Wi-Fi，连接时延 8.2 ms；单个用户测试，未说明重复次数",
+                "evidence": "testbed",
+                "who": "balpars (blog)",
+                "date": "2026-11-01",
+                "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                "url": "https://balpars.com/posts/one-model-two-machines/"
+              },
+              {
+                "metric": "gen_speed_wifi",
+                "value": 8.5,
+                "value_text": "8.5 tokens/s",
+                "conditions_en": "Qwen3.8-27B dense, 15.3 GiB, 65/35 split; same two machines and Wi-Fi as the row above",
+                "conditions_zh": "Qwen3.8-27B 稠密模型，15.3 GiB，65/35 切分；设备与 Wi-Fi 同上一行",
+                "evidence": "testbed",
+                "who": "balpars (blog)",
+                "date": "2026-11-01",
+                "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                "url": "https://balpars.com/posts/one-model-two-machines/"
+              },
+              {
+                "metric": "gen_speed_wifi",
+                "value": 0.125,
+                "value_text": "8 s per token (about 0.13 tokens/s)",
+                "conditions_en": "Llama 3.1 8B in full 32-bit precision, CPU only; four laptops with 8-16 GB memory; tensor parallel; local Wi-Fi router, 320-610 Mbps and 3-7 ms",
+                "conditions_zh": "Llama 3.1 8B，32 位全精度，仅 CPU；四台 8-16 GB 内存的笔记本；张量并行；本地 Wi-Fi 路由器，320-610 Mbps、3-7 ms",
+                "evidence": "testbed",
+                "who": "TPI-LLM (Li et al.)",
+                "date": "2024-10-01",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2410.00531"
+              },
+              {
+                "metric": "gen_speed_wired",
+                "value": 15.143,
+                "value_text": "15.143 tokens/s (mean of 20 runs)",
+                "conditions_en": "Qwen3-30B-A3B MoE, Q40 quantisation; four 16 GB Raspberry Pi 5 boards, CPU only; Gigabit Ethernet; tuned distributed-llama (tensor parallel); not independently reproduced, according to its authors",
+                "conditions_zh": "Qwen3-30B-A3B MoE，Q40 量化；四块 16 GB 树莓派 5，仅 CPU；千兆以太网；经调优的 distributed-llama（张量并行）；作者称尚无独立复现",
+                "evidence": "testbed",
+                "who": "Hellomatik, reported by LinuxGizmos",
+                "date": "2026-10-06",
+                "entry": null,
+                "url": "https://linuxgizmos.com/raspberry-pi-5-cluster-runs-qwen3-30b-a3b-at-15-tokens-s-on-cpu/"
+              },
+              {
+                "metric": "gen_speed_wired",
+                "value": 32,
+                "value_text": "32 tokens/s (31.9 in the chart)",
+                "conditions_en": "Qwen3 235B A22B, a mixture-of-experts model; four M3 Ultra Mac Studio machines; exo 1.0 with remote direct memory access (RDMA) over Thunderbolt 5; the exo README labels this run 8-bit and tensor parallel; llama.cpp RPC over TCP gave 15.2 tokens/s on the same four machines",
+                "conditions_zh": "Qwen3 235B A22B，混合专家模型；四台 M3 Ultra Mac Studio；exo 1.0，经雷雳 5 的远程直接内存访问（RDMA）；exo 的 README 标注该测试为 8 比特、张量并行；同样四台机器上 llama.cpp RPC 经 TCP 为 15.2 token/s",
+                "evidence": "testbed",
+                "who": "Jeff Geerling",
+                "date": "2025-12-18",
+                "entry": null,
+                "url": "https://www.jeffgeerling.com/blog/2025/15-tb-vram-on-mac-studio-rdma-over-thunderbolt-5"
+              },
+              {
+                "metric": "gen_speed_wired",
+                "value": 0.85,
+                "value_text": "0.85 tokens/s",
+                "conditions_en": "Llama 3.3 70B; eight Raspberry Pi CM5 modules with 16 GB each, CPU only; wired cluster on a 2.5 Gbps switch; distributed-llama; the tester saw some garbled output",
+                "conditions_zh": "Llama 3.3 70B；八块 16 GB 树莓派 CM5，仅 CPU；经 2.5 Gbps 交换机的有线集群；distributed-llama；测试者观察到部分输出为乱码",
+                "evidence": "testbed",
+                "who": "Jeff Geerling",
+                "date": "2025-09-19",
+                "entry": null,
+                "url": "https://www.jeffgeerling.com/blog/2025/i-regret-building-3000-pi-ai-cluster/"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Pipelined ring with disk offload",
+                "name_zh": "带磁盘卸载的流水线环",
+                "idea_en": "Layers are cut into small windows that pass round the devices several times per token, so that loading weights from disk overlaps with other devices computing.",
+                "idea_zh": "把层切成小窗口，每个 token 在设备环上多轮传递，使从磁盘加载权重与其他设备的计算重叠。",
+                "strength_en": "Runs a 70B model when total memory is below the model size; the authors report under 6% memory pressure on each device.",
+                "strength_zh": "总内存小于模型时仍能运行 70B；作者报告各设备内存压力低于 6%。",
+                "limit_en": "Speed depends on disk speed and on which devices are chosen; the reported numbers come from the authors' own testbeds.",
+                "limit_zh": "速度取决于磁盘和所选设备；数据来自作者自己的测试床。",
+                "refs": [
+                  {
+                    "label": "Prima.cpp, 2025",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  }
+                ]
+              },
+              {
+                "name_en": "Plain layer split through a remote backend",
+                "name_zh": "经远程后端的普通按层切分",
+                "idea_en": "One host sends work for some layers to another machine over TCP, as llama.cpp does with its remote procedure call (RPC) backend.",
+                "idea_zh": "主机把部分层的计算经 TCP 交给另一台机器，如 llama.cpp 的远程过程调用（RPC）后端。",
+                "strength_en": "Works with mixed GPUs and operating systems; only about 10 KB per token crosses the link in the two-machine test.",
+                "strength_zh": "可混用不同 GPU 与操作系统；两机测试中每个 token 只需跨链路传约 10 KB。",
+                "limit_en": "Devices work one after another, so it adds memory, not speed; the project calls the backend a fragile, insecure proof of concept.",
+                "limit_zh": "各设备依次工作，只增加内存而不增加速度；项目方称该后端是脆弱且不安全的概念验证。",
+                "refs": [
+                  {
+                    "label": "Two-machine test, 2026",
+                    "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                    "url": "https://balpars.com/posts/one-model-two-machines/"
+                  },
+                  {
+                    "label": "llama.cpp RPC README",
+                    "entry": null,
+                    "url": "https://github.com/ggml-org/llama.cpp/blob/HEAD/tools/rpc/README.md"
+                  }
+                ]
+              },
+              {
+                "name_en": "Tensor parallel",
+                "name_zh": "张量并行",
+                "idea_en": "Every layer is split across all devices, which compute at the same time and then merge results.",
+                "idea_zh": "每一层都切到所有设备上同时计算，再合并结果。",
+                "strength_en": "Can raise speed as devices are added on a wired low-latency link; memory per device falls.",
+                "strength_zh": "在低时延有线链路上可随设备数增加而提速；单机内存占用下降。",
+                "limit_en": "distributed-llama needs two merges per layer, 160 per token for a 70B model. The Prima.cpp authors measured about 150 ms per merge on their Wi-Fi testbed and estimate 24 s per token from merges alone for a 70B model.",
+                "limit_zh": "distributed-llama 每层需要两次合并，70B 模型每 token 共 160 次。Prima.cpp 作者在其 Wi-Fi 测试床上测得一次合并约 150 ms，据此估算 70B 模型仅合并就需每 token 约 24 s。",
+                "refs": [
+                  {
+                    "label": "TPI-LLM, 2024",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2410.00531"
+                  },
+                  {
+                    "label": "distributed-llama",
+                    "entry": null,
+                    "url": "https://github.com/b4rtaz/distributed-llama"
+                  },
+                  {
+                    "label": "exo",
+                    "entry": null,
+                    "url": "https://github.com/exo-explore/exo"
+                  },
+                  {
+                    "label": "Prima.cpp, 2025",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  }
+                ]
+              },
+              {
+                "name_en": "Speculative decoding on top of a split model",
+                "name_zh": "在切分模型上叠加投机解码",
+                "idea_en": "A small draft model on the head device proposes several tokens, and the split large model checks them in one pass round the ring.",
+                "idea_zh": "主设备上的小草稿模型一次提出多个 token，由切分的大模型绕环一次完成校验。",
+                "strength_en": "Prima.cpp reports 55 to 38 ms per token for Qwen 2.5-32B and 803 to 442 ms for Llama 3.3-70B on four Linux nodes, two with a memory-limited RTX 4090.",
+                "strength_zh": "Prima.cpp 在四台 Linux 节点（两台配限制显存的 RTX 4090）上报告：Qwen 2.5-32B 从 55 降到 38 ms/token，Llama 3.3-70B 从 803 降到 442 ms/token。",
+                "limit_en": "The draft model takes memory on the head device, and the paper does not restate the link type for this testbed.",
+                "limit_zh": "草稿模型占用主设备内存；论文未重申该测试床的链路类型。",
+                "refs": [
+                  {
+                    "label": "Prima.cpp, 2025",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2022-09",
+                "event_en": "Petals shows a 176B model served across volunteers' consumer GPUs over the Internet at about one step per second.",
+                "event_zh": "Petals 展示了经互联网在志愿者的消费级 GPU 上运行 176B 模型，约每秒 1 步。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2209.01188"
+              },
+              {
+                "date": "2024-10",
+                "event_en": "TPI-LLM reports tensor-parallel inference on four laptops over a Wi-Fi router, and identifies link latency, not bandwidth, as the main issue.",
+                "event_zh": "TPI-LLM 报告四台笔记本经 Wi-Fi 路由器做张量并行推理，并指出主要问题是链路时延而非带宽。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2410.00531"
+              },
+              {
+                "date": "2025-04",
+                "event_en": "Prima.cpp reports a 4-bit 70B model at 674 ms per token on four home devices over Wi-Fi.",
+                "event_zh": "Prima.cpp 报告四台家用设备经 Wi-Fi 运行 4 比特 70B 模型，每 token 674 ms。",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "date": "2025-12",
+                "event_en": "exo 1.0 ships RDMA over Thunderbolt 5; in one tester's Qwen3 235B runs a four-Mac cluster gains speed as nodes are added, while llama.cpp's layer split over TCP loses speed.",
+                "event_zh": "exo 1.0 支持雷雳 5 上的 RDMA；在一位测试者的 Qwen3 235B 测试中，四台 Mac 的集群随节点增加而提速，而 llama.cpp 经 TCP 的按层切分随节点增加而变慢。",
+                "entry": null,
+                "url": "https://www.jeffgeerling.com/blog/2025/15-tb-vram-on-mac-studio-rdma-over-thunderbolt-5"
+              },
+              {
+                "date": "2026-07",
+                "event_en": "Version 3 of the Prima.cpp paper adds a ten-device pool where three chosen devices give 146 ms per token for a 70B model.",
+                "event_zh": "Prima.cpp 论文第 3 版新增十台设备的候选池，选用其中三台时 70B 模型每 token 146 ms。",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "date": "2026-11",
+                "event_en": "A user runs a 35B mixture-of-experts model at 28.3 tokens/s on two home machines over Wi-Fi.",
+                "event_zh": "一位用户在两台家用电脑上经 Wi-Fi 以 28.3 token/s 运行 35B 混合专家模型。",
+                "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                "url": "https://balpars.com/posts/one-model-two-machines/"
+              }
+            ],
+            "shipping_en": "Open-source software, not packaged consumer products: llama.cpp (RPC backend, labelled proof of concept), exo (v1.0.71, April 2026; Macs with a GPU, Linux on CPU only), distributed-llama (v0.17.3, December 2026; aimed at Ethernet, with experimental RDMA) and prima.cpp (macOS, Linux, and Android or HarmonyOS through Termux). No router, phone or PC vendor product that splits one LLM across home devices was found.",
+            "shipping_zh": "目前是开源软件而非成品消费产品：llama.cpp（RPC 后端，标注为概念验证）、exo（v1.0.71，2026 年 4 月；Mac 可用 GPU，Linux 仅 CPU）、distributed-llama（v0.17.3，2026 年 12 月；面向以太网，RDMA 为实验功能）、prima.cpp（macOS、Linux，以及经 Termux 的 Android 或 HarmonyOS）。未发现路由器、手机或 PC 厂商推出把一个 LLM 切分到多台家用设备的产品。",
+            "shipping_refs": [
+              {
+                "label": "llama.cpp RPC README",
+                "entry": null,
+                "url": "https://github.com/ggml-org/llama.cpp/blob/HEAD/tools/rpc/README.md"
+              },
+              {
+                "label": "exo",
+                "entry": null,
+                "url": "https://github.com/exo-explore/exo"
+              },
+              {
+                "label": "distributed-llama",
+                "entry": null,
+                "url": "https://github.com/b4rtaz/distributed-llama"
+              },
+              {
+                "label": "prima.cpp",
+                "entry": null,
+                "url": "https://github.com/OpenCPIL/prima.cpp"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No independent reproduction of the Prima.cpp 70B-over-Wi-Fi figures was found; one Raspberry Pi 5 team reported that prima.cpp failed at topology start-up on its boards.",
+                "zh": "未找到对 Prima.cpp 70B Wi-Fi 数据的独立复现；一个树莓派 5 团队称 prima.cpp 在其板卡上于拓扑初始化阶段失败。"
+              },
+              {
+                "en": "No source measures a mixture-of-experts model above 35B split over Wi-Fi.",
+                "zh": "没有来源测量过 35B 以上混合专家模型在 Wi-Fi 上的切分运行。"
+              },
+              {
+                "en": "The Wi-Fi results use short prompts or do not report long ones; behaviour with agent-sized prompts of tens of thousands of tokens over Wi-Fi is not shown.",
+                "zh": "Wi-Fi 结果使用短提示或未报告长提示；数万 token 的智能体级提示在 Wi-Fi 上的表现尚无数据。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "gen_speed_wifi",
+                "records": [
+                  {
+                    "metric": "gen_speed_wifi",
+                    "value": 28.3,
+                    "value_text": "28.3 tokens/s",
+                    "conditions_en": "Qwen3.6-35B-A3B MoE, 18.3 GiB; 16 GB M4 Mac mini plus Windows PC with 12 GB Arc B580, 50/50 layer split, llama.cpp RPC; home Wi-Fi, 8.2 ms connection latency; one user, repeat count not given",
+                    "conditions_zh": "Qwen3.6-35B-A3B MoE，18.3 GiB；16 GB M4 Mac mini 加 12 GB Arc B580 的 Windows PC，层数 50/50 切分，llama.cpp RPC；家用 Wi-Fi，连接时延 8.2 ms；单个用户测试，未说明重复次数",
+                    "evidence": "testbed",
+                    "who": "balpars (blog)",
+                    "date": "2026-11-01",
+                    "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                    "url": "https://balpars.com/posts/one-model-two-machines/"
+                  },
+                  {
+                    "metric": "gen_speed_wifi",
+                    "value": 8.5,
+                    "value_text": "8.5 tokens/s",
+                    "conditions_en": "Qwen3.8-27B dense, 15.3 GiB, 65/35 split; same two machines and Wi-Fi as the row above",
+                    "conditions_zh": "Qwen3.8-27B 稠密模型，15.3 GiB，65/35 切分；设备与 Wi-Fi 同上一行",
+                    "evidence": "testbed",
+                    "who": "balpars (blog)",
+                    "date": "2026-11-01",
+                    "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                    "url": "https://balpars.com/posts/one-model-two-machines/"
+                  },
+                  {
+                    "metric": "gen_speed_wifi",
+                    "value": 6.85,
+                    "value_text": "146 ms per token (about 6.8 tokens/s)",
+                    "conditions_en": "Llama 3.3 70B, 4-bit; pool of ten PCs and laptops, of which the scheduler used three with RTX 3090, 4060 Ti and 2080 Ti GPUs; Wi-Fi ring; appendix added in version 3 of the paper",
+                    "conditions_zh": "Llama 3.3 70B，4 比特；十台 PC 与笔记本的候选池，调度器实际使用三台（RTX 3090、4060 Ti、2080 Ti）；Wi-Fi 环形连接；论文第 3 版新增附录",
+                    "evidence": "testbed",
+                    "who": "Prima.cpp (Li et al.)",
+                    "date": "2026-07-04",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  },
+                  {
+                    "metric": "gen_speed_wifi",
+                    "value": 1.48,
+                    "value_text": "674 ms per token (about 1.5 tokens/s)",
+                    "conditions_en": "Llama 3 70B, 4-bit; Mac M1, laptop with RTX 3070, desktop with RTX 2080 Ti, Mate40 Pro phone; 37 GiB RAM+VRAM in total; local Wi-Fi router, 320-610 Mbps and 3-7 ms between devices",
+                    "conditions_zh": "Llama 3 70B，4 比特；Mac M1、RTX 3070 笔记本、RTX 2080 Ti 台式机、Mate40 Pro 手机；内存加显存共 37 GiB；本地 Wi-Fi 路由器，设备间 320-610 Mbps、3-7 ms",
+                    "evidence": "testbed",
+                    "who": "Prima.cpp (Li et al.)",
+                    "date": "2025-04-07",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  },
+                  {
+                    "metric": "gen_speed_wifi",
+                    "value": 0.125,
+                    "value_text": "8 s per token (about 0.13 tokens/s)",
+                    "conditions_en": "Llama 3.1 8B in full 32-bit precision, CPU only; four laptops with 8-16 GB memory; tensor parallel; local Wi-Fi router, 320-610 Mbps and 3-7 ms",
+                    "conditions_zh": "Llama 3.1 8B，32 位全精度，仅 CPU；四台 8-16 GB 内存的笔记本；张量并行；本地 Wi-Fi 路由器，320-610 Mbps、3-7 ms",
+                    "evidence": "testbed",
+                    "who": "TPI-LLM (Li et al.)",
+                    "date": "2024-10-01",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2410.00531"
+                  }
+                ]
+              },
+              {
+                "metric": "gen_speed_wired",
+                "records": [
+                  {
+                    "metric": "gen_speed_wired",
+                    "value": 15.143,
+                    "value_text": "15.143 tokens/s (mean of 20 runs)",
+                    "conditions_en": "Qwen3-30B-A3B MoE, Q40 quantisation; four 16 GB Raspberry Pi 5 boards, CPU only; Gigabit Ethernet; tuned distributed-llama (tensor parallel); not independently reproduced, according to its authors",
+                    "conditions_zh": "Qwen3-30B-A3B MoE，Q40 量化；四块 16 GB 树莓派 5，仅 CPU；千兆以太网；经调优的 distributed-llama（张量并行）；作者称尚无独立复现",
+                    "evidence": "testbed",
+                    "who": "Hellomatik, reported by LinuxGizmos",
+                    "date": "2026-10-06",
+                    "entry": null,
+                    "url": "https://linuxgizmos.com/raspberry-pi-5-cluster-runs-qwen3-30b-a3b-at-15-tokens-s-on-cpu/"
+                  },
+                  {
+                    "metric": "gen_speed_wired",
+                    "value": 32,
+                    "value_text": "32 tokens/s (31.9 in the chart)",
+                    "conditions_en": "Qwen3 235B A22B, a mixture-of-experts model; four M3 Ultra Mac Studio machines; exo 1.0 with remote direct memory access (RDMA) over Thunderbolt 5; the exo README labels this run 8-bit and tensor parallel; llama.cpp RPC over TCP gave 15.2 tokens/s on the same four machines",
+                    "conditions_zh": "Qwen3 235B A22B，混合专家模型；四台 M3 Ultra Mac Studio；exo 1.0，经雷雳 5 的远程直接内存访问（RDMA）；exo 的 README 标注该测试为 8 比特、张量并行；同样四台机器上 llama.cpp RPC 经 TCP 为 15.2 token/s",
+                    "evidence": "testbed",
+                    "who": "Jeff Geerling",
+                    "date": "2025-12-18",
+                    "entry": null,
+                    "url": "https://www.jeffgeerling.com/blog/2025/15-tb-vram-on-mac-studio-rdma-over-thunderbolt-5"
+                  },
+                  {
+                    "metric": "gen_speed_wired",
+                    "value": 0.85,
+                    "value_text": "0.85 tokens/s",
+                    "conditions_en": "Llama 3.3 70B; eight Raspberry Pi CM5 modules with 16 GB each, CPU only; wired cluster on a 2.5 Gbps switch; distributed-llama; the tester saw some garbled output",
+                    "conditions_zh": "Llama 3.3 70B；八块 16 GB 树莓派 CM5，仅 CPU；经 2.5 Gbps 交换机的有线集群；distributed-llama；测试者观察到部分输出为乱码",
+                    "evidence": "testbed",
+                    "who": "Jeff Geerling",
+                    "date": "2025-09-19",
+                    "entry": null,
+                    "url": "https://www.jeffgeerling.com/blog/2025/i-regret-building-3000-pi-ai-cluster/"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "link-limits-on-split-model",
+            "question_en": "How do latency, bandwidth, packet loss and Wi-Fi power save limit a model split across devices?",
+            "question_zh": "时延、带宽、丢包和 Wi-Fi 省电如何限制跨设备切分的模型？",
+            "summary_en": "For layer splits, the sources point to latency as the limit on generation speed. One two-machine test also shows bandwidth limiting prompt processing: moving from Wi-Fi to a cable raised generation by 11% (dense) and 39% (mixture of experts), but prompt speed by 53% and 79%. Power save on idle phones added tens to a few hundred milliseconds of latency in two projects, and a small keepalive removed most of it. Loss is damaging: in one test, time per token rose from 356 ms at 1% loss to 4,664 ms at 10%. Prima.cpp and FlowSpec report that splits exchanging data at every layer suffer far more from a slow link than layer splits.",
+            "summary_zh": "对按层切分，各来源都指出生成速度受时延限制。一项两机测试还显示提示处理受带宽限制：从 Wi-Fi 换成网线后，生成速度提高 11%（稠密）和 39%（混合专家），提示处理速度则提高 53% 和 79%。在两个项目中，空闲手机的省电模式带来数十到数百毫秒的额外时延，少量保活包可消除大部分。丢包影响很大：在一项测试中，丢包率从 1% 升到 10%，每 token 时间从 356 ms 升到 4,664 ms。Prima.cpp 与 FlowSpec 报告，每层都要交换数据的切分方式受慢链路的影响远大于按层切分。",
+            "metrics": [
+              {
+                "id": "gen_speed",
+                "label_en": "Generation speed, same machines",
+                "label_zh": "同一套机器的生成速度",
+                "unit": "tokens/s",
+                "better": "higher"
+              },
+              {
+                "id": "prompt_speed",
+                "label_en": "Prompt processing speed, same machines",
+                "label_zh": "同一套机器的提示处理速度",
+                "unit": "tokens/s",
+                "better": "higher"
+              },
+              {
+                "id": "time_per_token",
+                "label_en": "Time per token on an impaired link",
+                "label_zh": "受损链路下的每 token 时间",
+                "unit": "ms/token",
+                "better": "lower"
+              },
+              {
+                "id": "idle_latency",
+                "label_en": "Latency to a phone with an idle link",
+                "label_zh": "空闲链路手机的响应时延",
+                "unit": "ms",
+                "better": "lower"
+              },
+              {
+                "id": "slowdown",
+                "label_en": "Slowdown caused by the link",
+                "label_zh": "链路造成的变慢倍数",
+                "unit": "x",
+                "better": "lower"
+              }
+            ],
+            "records": [
+              {
+                "metric": "gen_speed",
+                "value": 28.3,
+                "value_text": "28.3 tokens/s",
+                "conditions_en": "Wi-Fi, 8.2 ms connection latency; Qwen3.6-35B-A3B MoE, Mac mini M4 plus Arc B580 PC, llama.cpp RPC layer split",
+                "conditions_zh": "Wi-Fi，连接时延 8.2 ms；Qwen3.6-35B-A3B MoE，Mac mini M4 加 Arc B580 PC，llama.cpp RPC 按层切分",
+                "evidence": "testbed",
+                "who": "balpars (blog)",
+                "date": "2026-11-01",
+                "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                "url": "https://balpars.com/posts/one-model-two-machines/"
+              },
+              {
+                "metric": "gen_speed",
+                "value": 39.4,
+                "value_text": "39.4 tokens/s",
+                "conditions_en": "Comparison: direct Ethernet cable, 1.2 ms connection latency; otherwise the same as the Wi-Fi row",
+                "conditions_zh": "对照：直连网线，连接时延 1.2 ms；其余与 Wi-Fi 行相同",
+                "evidence": "testbed",
+                "baseline": true,
+                "who": "balpars (blog)",
+                "date": "2026-11-01",
+                "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                "url": "https://balpars.com/posts/one-model-two-machines/"
+              },
+              {
+                "metric": "prompt_speed",
+                "value": 319.6,
+                "value_text": "319.6 tokens/s",
+                "conditions_en": "Wi-Fi moving 12-21 MB/s; 512-token prompt; same MoE model and machines",
+                "conditions_zh": "Wi-Fi 实际传输 12-21 MB/s；512 token 提示；同一 MoE 模型与机器",
+                "evidence": "testbed",
+                "who": "balpars (blog)",
+                "date": "2026-11-01",
+                "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                "url": "https://balpars.com/posts/one-model-two-machines/"
+              },
+              {
+                "metric": "prompt_speed",
+                "value": 571.7,
+                "value_text": "571.7 tokens/s",
+                "conditions_en": "Comparison: direct Ethernet cable; 512-token prompt; same MoE model and machines",
+                "conditions_zh": "对照：直连网线；512 token 提示；同一 MoE 模型与机器",
+                "evidence": "testbed",
+                "baseline": true,
+                "who": "balpars (blog)",
+                "date": "2026-11-01",
+                "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                "url": "https://balpars.com/posts/one-model-two-machines/"
+              },
+              {
+                "metric": "time_per_token",
+                "value": 1089,
+                "value_text": "1089 ms per token (376 ms at 20 Mbps)",
+                "conditions_en": "Llama 3.1 8B run distributed (devices not listed for this table); bandwidth held to 5 Mbps; same setup gives 325.3 ms at a stable 30 Mbps and 402.7 ms on one device",
+                "conditions_zh": "Llama 3.1 8B 分布式运行（该表未列出设备）；带宽限为 5 Mbps；同一设置在稳定 30 Mbps 下为 325.3 ms，单机为 402.7 ms",
+                "evidence": "emulated",
+                "who": "EdgeVisor authors",
+                "date": "2026-12-05",
+                "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                "url": "https://arxiv.org/abs/2612.08632"
+              },
+              {
+                "metric": "time_per_token",
+                "value": 356,
+                "value_text": "356 ms per token",
+                "conditions_en": "Llama 3.1 8B run distributed (devices not listed for this table); 1% packet loss",
+                "conditions_zh": "Llama 3.1 8B 分布式运行（该表未列出设备）；丢包率 1%",
+                "evidence": "emulated",
+                "who": "EdgeVisor authors",
+                "date": "2026-12-05",
+                "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                "url": "https://arxiv.org/abs/2612.08632"
+              },
+              {
+                "metric": "time_per_token",
+                "value": 4664,
+                "value_text": "4664 ms per token (about 63 s at 20% loss)",
+                "conditions_en": "Llama 3.1 8B run distributed (devices not listed for this table); 10% packet loss, the paper attributes the rise at high loss to TCP retransmission",
+                "conditions_zh": "Llama 3.1 8B 分布式运行（该表未列出设备）；丢包率 10%，论文把高丢包下的上升归因于 TCP 重传",
+                "evidence": "emulated",
+                "who": "EdgeVisor authors",
+                "date": "2026-12-05",
+                "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                "url": "https://arxiv.org/abs/2612.08632"
+              },
+              {
+                "metric": "idle_latency",
+                "value": 268,
+                "value_text": "124 to 268 ms median (range over runs)",
+                "conditions_en": "Comparison, no keepalive: Blackview BL8800 Pro phone, dark screen, idle 5 GHz home Wi-Fi, power save active; two other phones 31-74 ms, the rest 6-10 ms",
+                "conditions_zh": "对照，无保活：Blackview BL8800 Pro 手机，熄屏，空闲的 5 GHz 家用 Wi-Fi，省电生效；另两部手机为 31-74 ms，其余 6-10 ms",
+                "evidence": "testbed",
+                "baseline": true,
+                "who": "The Geek Freaks",
+                "date": "2026-12-04",
+                "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+              },
+              {
+                "metric": "idle_latency",
+                "value": 11,
+                "value_text": "8 to 11 ms median",
+                "conditions_en": "Same phones and router with a keepalive of 20 small packets per second",
+                "conditions_zh": "同一批手机与路由器，每秒发送 20 个小保活包",
+                "evidence": "testbed",
+                "who": "The Geek Freaks",
+                "date": "2026-12-04",
+                "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+              },
+              {
+                "metric": "idle_latency",
+                "value": 5.6,
+                "value_text": "5.6 ms mean (205 ms without heartbeat)",
+                "conditions_en": "Huawei Mate 10 Pro, Android 10, Wi-Fi; two-way 1-byte UDP heartbeat every 100 ms",
+                "conditions_zh": "华为 Mate 10 Pro，Android 10，Wi-Fi；每 100 ms 一次双向 1 字节 UDP 心跳",
+                "evidence": "testbed",
+                "who": "DistAI project",
+                "date": "2026-10-16",
+                "entry": null,
+                "url": "https://github.com/alex8819/DistAi/blob/HEAD/NOTES.md"
+              },
+              {
+                "metric": "slowdown",
+                "value": 1.68,
+                "value_text": "time per token rises by 68%",
+                "conditions_en": "Llama 3 70B, 4-bit, pipelined ring; two Macs, a Linux laptop with an RTX 4090 and an Honor Pad, all on Wi-Fi, with delay added by link-shaping tools; round trip raised from 100 to 200 ms",
+                "conditions_zh": "Llama 3 70B，4 比特，流水线环；两台 Mac、一台带 RTX 4090 的 Linux 笔记本和一台荣耀平板，均经 Wi-Fi，并用链路整形工具增加时延；往返时延从 100 升到 200 ms",
+                "evidence": "emulated",
+                "who": "Prima.cpp (Li et al.)",
+                "date": "2026-07-04",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "metric": "slowdown",
+                "value": 12.5,
+                "value_text": "12.5x penalty against the wired run",
+                "conditions_en": "Expert dispatch by UDP broadcast for Qwen3-30B-A3B; eight RTX 3090 workers about 1 m from a Wi-Fi 7 router (6 GHz, 320 MHz) versus 10 Gbps wired; authors blame broadcast frames sent at 54 Mbps or less",
+                "conditions_zh": "Qwen3-30B-A3B 用 UDP 广播分发专家输入；八台 RTX 3090 工作机距 Wi-Fi 7 路由器（6 GHz、320 MHz）约 1 m，对比 10 Gbps 有线；作者归因于广播帧速率不超过 54 Mbps",
+                "evidence": "testbed",
+                "who": "Broadcast Rate Limits in Wi-Fi authors",
+                "date": "2026-08-03",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.02341"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Cut by layers, few hops",
+                "name_zh": "按层切分并减少跳数",
+                "idea_en": "Send only the hidden state between devices once per hop, and keep the chain short.",
+                "idea_zh": "设备之间每跳只传一次隐藏状态，并尽量缩短链条。",
+                "strength_en": "Little data per token. Prima.cpp reports low sensitivity to bandwidth above about 50 Mbps; FlowSpec reports that pipeline methods keep over 90% of speed from 1000 down to 125 Mbps.",
+                "strength_zh": "每 token 数据量小。Prima.cpp 报告带宽高于约 50 Mbps 时不敏感；FlowSpec 报告带宽从 1000 降到 125 Mbps 时流水线方法保留 90% 以上速度。",
+                "limit_en": "Every added device adds a round trip per token.",
+                "limit_zh": "每增加一台设备，每个 token 就多一次往返。",
+                "refs": [
+                  {
+                    "label": "Prima.cpp, 2025",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  },
+                  {
+                    "label": "FlowSpec, 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2507.02620"
+                  },
+                  {
+                    "label": "Two-machine test, 2026",
+                    "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                    "url": "https://balpars.com/posts/one-model-two-machines/"
+                  }
+                ]
+              },
+              {
+                "name_en": "Split every layer, then merge",
+                "name_zh": "逐层切分再合并",
+                "idea_en": "Tensor or sequence parallelism: all devices work on the same layer and exchange results at each layer.",
+                "idea_zh": "张量并行或序列并行：所有设备同时处理同一层，每层交换结果。",
+                "strength_en": "Uses all devices at once; star-shaped merging (TPI-LLM) and overlapping transfers with compute (Galaxy) cut the waiting.",
+                "strength_zh": "所有设备同时工作；星形合并（TPI-LLM）和传输与计算重叠（Galaxy）可减少等待。",
+                "limit_en": "Dozens to more than a hundred exchanges per token. FlowSpec reports that tensor-parallel methods fall to about 40% of their speed from 1000 to 125 Mbps.",
+                "limit_zh": "每 token 需要数十到上百次交换。FlowSpec 报告带宽从 1000 降到 125 Mbps 时张量并行方法降到约 40%。",
+                "refs": [
+                  {
+                    "label": "TPI-LLM, 2024",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2410.00531"
+                  },
+                  {
+                    "label": "Galaxy, 2024",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2405.17245"
+                  },
+                  {
+                    "label": "FlowSpec, 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2507.02620"
+                  }
+                ]
+              },
+              {
+                "name_en": "Keep the radio awake",
+                "name_zh": "保持射频唤醒",
+                "idea_en": "Send small periodic packets so that phones do not enter Wi-Fi power save between tokens.",
+                "idea_zh": "周期性发送小包，避免手机在 token 间隙进入 Wi-Fi 省电状态。",
+                "strength_en": "Works from the app on unrooted phones; two phone projects, the second built on the first one's app, each measured a large drop in latency.",
+                "strength_zh": "在未 root 的手机上由应用完成；两个手机项目（后者基于前者的应用）各自测到时延大幅下降。",
+                "limit_en": "The nine-phone project did not measure power draw, and the DistAI notes give no battery figure.",
+                "limit_zh": "九手机项目没有测量功耗，DistAI 的笔记也没有给出耗电数据。",
+                "refs": [
+                  {
+                    "label": "Nine-phone cluster, 2026",
+                    "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                    "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+                  },
+                  {
+                    "label": "DistAI notes, 2026",
+                    "entry": null,
+                    "url": "https://github.com/alex8819/DistAi/blob/HEAD/NOTES.md"
+                  }
+                ]
+              },
+              {
+                "name_en": "Send fewer bytes",
+                "name_zh": "减少传输字节",
+                "idea_en": "Encode exchanged activations as codebook indices, lower their precision, or send only the key/value (KV) entries the receiver needs.",
+                "idea_zh": "把交换的激活值编码为码本索引、降低其精度，或只发送接收方需要的键/值（KV）条目。",
+                "strength_en": "TRACE reports up to 1.27x end-to-end speedup over an earlier codebook method; FedVLA uses 29.1% of the traffic of full KV exchange at 20 clients.",
+                "strength_zh": "TRACE 报告相对此前码本方法端到端加速最高 1.27 倍；FedVLA 在 20 个客户端时流量为完整 KV 交换的 29.1%。",
+                "limit_en": "Helps where bytes matter, not where round trips dominate; TRACE was tested on vision models, and its two variants trade accuracy against efficiency.",
+                "limit_zh": "对字节受限的情形有效，对往返时延为主的情形帮助有限；TRACE 只在视觉模型上测试，其两个变体在精度与效率之间取舍。",
+                "refs": [
+                  {
+                    "label": "TRACE, 2026",
+                    "entry": "2026-10-19_arxiv-trace-codebook-encoding-distributed-edge-inference",
+                    "url": "https://arxiv.org/abs/2610.22435"
+                  },
+                  {
+                    "label": "FedVLA, 2026",
+                    "entry": "2026-12-14_arxiv-fedvla-resource-aware-sparse-attention-distributed-vla",
+                    "url": "https://arxiv.org/abs/2612.16070"
+                  },
+                  {
+                    "label": "Voltron, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2607.07046"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2024-05",
+                "event_en": "Galaxy overlaps communication with compute to soften bandwidth limits between edge devices.",
+                "event_zh": "Galaxy 用通信与计算重叠来缓解边缘设备间的带宽限制。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2405.17245"
+              },
+              {
+                "date": "2024-10",
+                "event_en": "TPI-LLM reports that link latency, not bandwidth, is the main issue for tensor parallelism on edge devices.",
+                "event_zh": "TPI-LLM 报告边缘设备张量并行的主要问题是链路时延而非带宽。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2410.00531"
+              },
+              {
+                "date": "2026-08",
+                "event_en": "A Wi-Fi 7 testbed shows that broadcast, efficient on a wire, becomes 12.5 times slower because routers send broadcast frames at a low rate.",
+                "event_zh": "一个 Wi-Fi 7 测试床显示，有线上高效的广播在无线上慢 12.5 倍，因为路由器以低速率发送广播帧。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.02341"
+              },
+              {
+                "date": "2026-10",
+                "event_en": "DistAI publishes phone measurements of Wi-Fi power save and a heartbeat that cuts mean latency from 205 to 5.6 ms.",
+                "event_zh": "DistAI 公布手机 Wi-Fi 省电实测，并用心跳把平均时延从 205 ms 降到 5.6 ms。",
+                "entry": null,
+                "url": "https://github.com/alex8819/DistAi/blob/HEAD/NOTES.md"
+              },
+              {
+                "date": "2026-11",
+                "event_en": "A same-hardware test separates the Wi-Fi and Ethernet shares of generation and prompt time.",
+                "event_zh": "一次同硬件测试分清了 Wi-Fi 与以太网在生成和提示处理中的时间占比。",
+                "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                "url": "https://balpars.com/posts/one-model-two-machines/"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "EdgeVisor tabulates time per token against bandwidth and loss; the nine-phone project estimates 18-54% of token time is network waiting.",
+                "event_zh": "EdgeVisor 列出每 token 时间随带宽与丢包的变化；九手机项目估算 18-54% 的 token 时间在等待网络。",
+                "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                "url": "https://arxiv.org/abs/2612.08632"
+              }
+            ],
+            "shipping_en": "The phone projects DistAI and smartphone-llm-cluster ship a Wi-Fi keepalive. The exo README says its planner takes latency and bandwidth between devices into account. distributed-llama is documented for Ethernet, and Backburner requires a 10 Gb/s USB-C cable for its split. No released software was found that asks the access point for special treatment of this traffic.",
+            "shipping_zh": "手机项目 DistAI 与 smartphone-llm-cluster 已内置 Wi-Fi 保活。exo 的 README 称其规划器会考虑设备间时延与带宽。distributed-llama 的文档面向以太网，Backburner 的切分需要 10 Gb/s USB-C 线。未发现有已发布软件会向 AP 请求对这类流量做特殊处理。",
+            "shipping_refs": [
+              {
+                "label": "DistAI",
+                "entry": null,
+                "url": "https://github.com/alex8819/DistAi"
+              },
+              {
+                "label": "smartphone-llm-cluster",
+                "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+              },
+              {
+                "label": "exo",
+                "entry": null,
+                "url": "https://github.com/exo-explore/exo"
+              },
+              {
+                "label": "distributed-llama",
+                "entry": null,
+                "url": "https://github.com/b4rtaz/distributed-llama"
+              },
+              {
+                "label": "Backburner",
+                "entry": null,
+                "url": "https://github.com/StayLameBro/backburner"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No measurement with more than one access point, or with a device roaming between access points during generation.",
+                "zh": "没有使用多于一个 AP 的测量，也没有设备在生成过程中于 AP 之间漫游的测量。"
+              },
+              {
+                "en": "No source isolates competing Wi-Fi traffic from another client. Prima.cpp reports 5-18% higher time per token with video streaming, a video call or a download running on the head device, a test that also loads that device's processor, memory and disk.",
+                "zh": "没有来源单独考察其他终端的竞争 Wi-Fi 流量。Prima.cpp 报告主设备同时运行视频流、视频会议或下载时每 token 时间增加 5-18%，但该测试同时占用了主设备的处理器、内存和磁盘。"
+              },
+              {
+                "en": "Loss and bandwidth sweeps use shaped links; per-token delay traces tied to real Wi-Fi retransmissions are not published in the sources read.",
+                "zh": "丢包与带宽扫描都用整形链路；所读来源未公布与真实 Wi-Fi 重传对应的逐 token 时延记录。"
+              },
+              {
+                "en": "The energy cost of keeping phone radios awake for split inference is not reported in the sources read.",
+                "zh": "所读来源没有报告为切分推理保持手机射频唤醒的能耗代价。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "gen_speed",
+                "records": [
+                  {
+                    "metric": "gen_speed",
+                    "value": 28.3,
+                    "value_text": "28.3 tokens/s",
+                    "conditions_en": "Wi-Fi, 8.2 ms connection latency; Qwen3.6-35B-A3B MoE, Mac mini M4 plus Arc B580 PC, llama.cpp RPC layer split",
+                    "conditions_zh": "Wi-Fi，连接时延 8.2 ms；Qwen3.6-35B-A3B MoE，Mac mini M4 加 Arc B580 PC，llama.cpp RPC 按层切分",
+                    "evidence": "testbed",
+                    "who": "balpars (blog)",
+                    "date": "2026-11-01",
+                    "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                    "url": "https://balpars.com/posts/one-model-two-machines/"
+                  },
+                  {
+                    "metric": "gen_speed",
+                    "value": 39.4,
+                    "value_text": "39.4 tokens/s",
+                    "conditions_en": "Comparison: direct Ethernet cable, 1.2 ms connection latency; otherwise the same as the Wi-Fi row",
+                    "conditions_zh": "对照：直连网线，连接时延 1.2 ms；其余与 Wi-Fi 行相同",
+                    "evidence": "testbed",
+                    "baseline": true,
+                    "who": "balpars (blog)",
+                    "date": "2026-11-01",
+                    "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                    "url": "https://balpars.com/posts/one-model-two-machines/"
+                  }
+                ]
+              },
+              {
+                "metric": "prompt_speed",
+                "records": [
+                  {
+                    "metric": "prompt_speed",
+                    "value": 319.6,
+                    "value_text": "319.6 tokens/s",
+                    "conditions_en": "Wi-Fi moving 12-21 MB/s; 512-token prompt; same MoE model and machines",
+                    "conditions_zh": "Wi-Fi 实际传输 12-21 MB/s；512 token 提示；同一 MoE 模型与机器",
+                    "evidence": "testbed",
+                    "who": "balpars (blog)",
+                    "date": "2026-11-01",
+                    "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                    "url": "https://balpars.com/posts/one-model-two-machines/"
+                  },
+                  {
+                    "metric": "prompt_speed",
+                    "value": 571.7,
+                    "value_text": "571.7 tokens/s",
+                    "conditions_en": "Comparison: direct Ethernet cable; 512-token prompt; same MoE model and machines",
+                    "conditions_zh": "对照：直连网线；512 token 提示；同一 MoE 模型与机器",
+                    "evidence": "testbed",
+                    "baseline": true,
+                    "who": "balpars (blog)",
+                    "date": "2026-11-01",
+                    "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+                    "url": "https://balpars.com/posts/one-model-two-machines/"
+                  }
+                ]
+              },
+              {
+                "metric": "time_per_token",
+                "records": [
+                  {
+                    "metric": "time_per_token",
+                    "value": 1089,
+                    "value_text": "1089 ms per token (376 ms at 20 Mbps)",
+                    "conditions_en": "Llama 3.1 8B run distributed (devices not listed for this table); bandwidth held to 5 Mbps; same setup gives 325.3 ms at a stable 30 Mbps and 402.7 ms on one device",
+                    "conditions_zh": "Llama 3.1 8B 分布式运行（该表未列出设备）；带宽限为 5 Mbps；同一设置在稳定 30 Mbps 下为 325.3 ms，单机为 402.7 ms",
+                    "evidence": "emulated",
+                    "who": "EdgeVisor authors",
+                    "date": "2026-12-05",
+                    "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                    "url": "https://arxiv.org/abs/2612.08632"
+                  },
+                  {
+                    "metric": "time_per_token",
+                    "value": 356,
+                    "value_text": "356 ms per token",
+                    "conditions_en": "Llama 3.1 8B run distributed (devices not listed for this table); 1% packet loss",
+                    "conditions_zh": "Llama 3.1 8B 分布式运行（该表未列出设备）；丢包率 1%",
+                    "evidence": "emulated",
+                    "who": "EdgeVisor authors",
+                    "date": "2026-12-05",
+                    "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                    "url": "https://arxiv.org/abs/2612.08632"
+                  },
+                  {
+                    "metric": "time_per_token",
+                    "value": 4664,
+                    "value_text": "4664 ms per token (about 63 s at 20% loss)",
+                    "conditions_en": "Llama 3.1 8B run distributed (devices not listed for this table); 10% packet loss, the paper attributes the rise at high loss to TCP retransmission",
+                    "conditions_zh": "Llama 3.1 8B 分布式运行（该表未列出设备）；丢包率 10%，论文把高丢包下的上升归因于 TCP 重传",
+                    "evidence": "emulated",
+                    "who": "EdgeVisor authors",
+                    "date": "2026-12-05",
+                    "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                    "url": "https://arxiv.org/abs/2612.08632"
+                  }
+                ]
+              },
+              {
+                "metric": "idle_latency",
+                "records": [
+                  {
+                    "metric": "idle_latency",
+                    "value": 268,
+                    "value_text": "124 to 268 ms median (range over runs)",
+                    "conditions_en": "Comparison, no keepalive: Blackview BL8800 Pro phone, dark screen, idle 5 GHz home Wi-Fi, power save active; two other phones 31-74 ms, the rest 6-10 ms",
+                    "conditions_zh": "对照，无保活：Blackview BL8800 Pro 手机，熄屏，空闲的 5 GHz 家用 Wi-Fi，省电生效；另两部手机为 31-74 ms，其余 6-10 ms",
+                    "evidence": "testbed",
+                    "baseline": true,
+                    "who": "The Geek Freaks",
+                    "date": "2026-12-04",
+                    "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                    "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+                  },
+                  {
+                    "metric": "idle_latency",
+                    "value": 11,
+                    "value_text": "8 to 11 ms median",
+                    "conditions_en": "Same phones and router with a keepalive of 20 small packets per second",
+                    "conditions_zh": "同一批手机与路由器，每秒发送 20 个小保活包",
+                    "evidence": "testbed",
+                    "who": "The Geek Freaks",
+                    "date": "2026-12-04",
+                    "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                    "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+                  },
+                  {
+                    "metric": "idle_latency",
+                    "value": 5.6,
+                    "value_text": "5.6 ms mean (205 ms without heartbeat)",
+                    "conditions_en": "Huawei Mate 10 Pro, Android 10, Wi-Fi; two-way 1-byte UDP heartbeat every 100 ms",
+                    "conditions_zh": "华为 Mate 10 Pro，Android 10，Wi-Fi；每 100 ms 一次双向 1 字节 UDP 心跳",
+                    "evidence": "testbed",
+                    "who": "DistAI project",
+                    "date": "2026-10-16",
+                    "entry": null,
+                    "url": "https://github.com/alex8819/DistAi/blob/HEAD/NOTES.md"
+                  }
+                ]
+              },
+              {
+                "metric": "slowdown",
+                "records": [
+                  {
+                    "metric": "slowdown",
+                    "value": 12.5,
+                    "value_text": "12.5x penalty against the wired run",
+                    "conditions_en": "Expert dispatch by UDP broadcast for Qwen3-30B-A3B; eight RTX 3090 workers about 1 m from a Wi-Fi 7 router (6 GHz, 320 MHz) versus 10 Gbps wired; authors blame broadcast frames sent at 54 Mbps or less",
+                    "conditions_zh": "Qwen3-30B-A3B 用 UDP 广播分发专家输入；八台 RTX 3090 工作机距 Wi-Fi 7 路由器（6 GHz、320 MHz）约 1 m，对比 10 Gbps 有线；作者归因于广播帧速率不超过 54 Mbps",
+                    "evidence": "testbed",
+                    "who": "Broadcast Rate Limits in Wi-Fi authors",
+                    "date": "2026-08-03",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2608.02341"
+                  },
+                  {
+                    "metric": "slowdown",
+                    "value": 1.68,
+                    "value_text": "time per token rises by 68%",
+                    "conditions_en": "Llama 3 70B, 4-bit, pipelined ring; two Macs, a Linux laptop with an RTX 4090 and an Honor Pad, all on Wi-Fi, with delay added by link-shaping tools; round trip raised from 100 to 200 ms",
+                    "conditions_zh": "Llama 3 70B，4 比特，流水线环；两台 Mac、一台带 RTX 4090 的 Linux 笔记本和一台荣耀平板，均经 Wi-Fi，并用链路整形工具增加时延；往返时延从 100 升到 200 ms",
+                    "evidence": "emulated",
+                    "who": "Prima.cpp (Li et al.)",
+                    "date": "2026-07-04",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "placement-on-unequal-devices",
+            "question_en": "How should layers be placed and rebalanced when the devices differ in speed, memory and link quality?",
+            "question_zh": "当设备在算力、内存和链路质量上各不相同时，层应如何放置与再平衡？",
+            "summary_en": "In the Prima.cpp results, placement matters more than device count: replacing a memory-proportional split with its scheduler cut time per token for a 70B model from 20,848 to 674 ms, and in a ten-device pool it kept only three devices; the authors explain that a further GPU would add a Wi-Fi round trip costing more than it gains. Newer work handles change at run time: EdgeVisor reports about 2 s to detect a disturbance and about 4 s to switch plans, against a stall of about 224 s that its authors measured for an earlier system. Most run-time results use Jetson boards with shaped wired links, not home Wi-Fi.",
+            "summary_zh": "在 Prima.cpp 的结果中，放置方式比设备数量更重要：用自己的调度器取代按内存比例切分后，70B 模型每 token 时间从 20,848 ms 降到 674 ms；在十台设备的候选池中它只保留三台；作者解释说，再加一块 GPU 会多一次 Wi-Fi 往返，代价大于收益。较新的工作处理运行时变化：EdgeVisor 报告约 2 s 检测到扰动、约 4 s 完成策略切换，而其作者测得此前一个系统停滞约 224 s。多数运行时结果使用 Jetson 开发板和整形的有线链路，而非家庭 Wi-Fi。",
+            "metrics": [
+              {
+                "id": "time_per_token",
+                "label_en": "Time per token",
+                "label_zh": "每 token 时间",
+                "unit": "ms/token",
+                "better": "lower"
+              },
+              {
+                "id": "speedup",
+                "label_en": "Speedup over the comparison named in the conditions",
+                "label_zh": "相对条件中所述对照的加速比",
+                "unit": "x",
+                "better": "higher"
+              },
+              {
+                "id": "recovery_time",
+                "label_en": "Time lost after a disturbance",
+                "label_zh": "扰动后的恢复耗时",
+                "unit": "s",
+                "better": "lower"
+              }
+            ],
+            "records": [
+              {
+                "metric": "time_per_token",
+                "value": 674,
+                "value_text": "674 ms per token",
+                "conditions_en": "Llama 3 70B, 4-bit; Prima.cpp scheduler (Halda); Mac M1, two GPU PCs and a phone over Wi-Fi",
+                "conditions_zh": "Llama 3 70B，4 比特；Prima.cpp 调度器（Halda）；Mac M1、两台 GPU PC 与一部手机，经 Wi-Fi",
+                "evidence": "testbed",
+                "who": "Prima.cpp (Li et al.)",
+                "date": "2025-04-07",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "metric": "time_per_token",
+                "value": 20848,
+                "value_text": "20848 ms per token",
+                "conditions_en": "Comparison: same model, devices and Wi-Fi, but layers split in proportion to memory, as exo does",
+                "conditions_zh": "对照：相同模型、设备与 Wi-Fi，但像 exo 那样按内存比例切分层",
+                "evidence": "testbed",
+                "baseline": true,
+                "who": "Prima.cpp (Li et al.)",
+                "date": "2025-04-07",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "metric": "time_per_token",
+                "value": 146,
+                "value_text": "146 ms per token (156 ms with a fill-the-fastest-GPU rule)",
+                "conditions_en": "Llama 3.3 70B, 4-bit; scheduler keeps three of ten devices; Wi-Fi ring",
+                "conditions_zh": "Llama 3.3 70B，4 比特；调度器从十台设备中保留三台；Wi-Fi 环",
+                "evidence": "testbed",
+                "who": "Prima.cpp (Li et al.)",
+                "date": "2026-07-04",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "metric": "time_per_token",
+                "value": 1533.9,
+                "value_text": "1533.9 ms per token (1939.8 ms with uniform allocation)",
+                "conditions_en": "Llama 3.3 70B without model compression; four Jetson boards (AGX Orin 64, 64 and 32 GB, Xavier NX 16 GB), one request at a time; wired 1000 Mbps network that the authors shape for their constrained-bandwidth tests, rate not stated for this test",
+                "conditions_zh": "Llama 3.3 70B，不做模型压缩；四块 Jetson（AGX Orin 64、64、32 GB 与 Xavier NX 16 GB），单请求；1000 Mbps 有线网络，作者在限带宽测试中对其整形，该测试未注明速率",
+                "evidence": "emulated",
+                "who": "LOIP authors (Sun et al.)",
+                "date": "2026-09-22",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2512.21835"
+              },
+              {
+                "metric": "time_per_token",
+                "value": 3086.43,
+                "value_text": "3086.43 ms per token",
+                "conditions_en": "Llama 2 70B at full precision, about 280 GB; devices drawn from a testbed of 12 Jetson AGX Orin, 2 Orin NX and one RTX 3090 server; wired links shaped to 50 Mbps between devices and 1 Mbps to the server",
+                "conditions_zh": "Llama 2 70B 全精度，约 280 GB；设备取自由 12 块 Jetson AGX Orin、2 块 Orin NX 与一台 RTX 3090 服务器组成的测试床；有线链路整形为设备间 50 Mbps、到服务器 1 Mbps",
+                "evidence": "emulated",
+                "who": "EdgeShard (Zhang et al.)",
+                "date": "2024-05-23",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2405.14371"
+              },
+              {
+                "metric": "speedup",
+                "value": 1.61,
+                "value_text": "1.61x throughput",
+                "conditions_en": "Against an equal-share assignment; BLOOM 3B, 8-bit; two Pixel 7 Pro phones and one Cubot X30; link type not stated",
+                "conditions_zh": "对照为平均分配；BLOOM 3B，8 比特；两部 Pixel 7 Pro 与一部 Cubot X30；未说明链路类型",
+                "evidence": "testbed",
+                "who": "LinguaLinked (Zhao et al.)",
+                "date": "2023-12-01",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2312.00388"
+              },
+              {
+                "metric": "speedup",
+                "value": 1.73,
+                "value_text": "up to 1.73x",
+                "conditions_en": "Pipelined speculative decoding against a chunked pipeline baseline, highest task average; LLaMA2-Chat and Vicuna 7B-13B models; five Jetson Orin Nano boards; wired local network up to 1000 Mbps; figure as in version 3 of the paper",
+                "conditions_zh": "流水线投机解码，对照为分块流水线基线，取各任务平均值中的最高者；LLaMA2-Chat 与 Vicuna 7B-13B 模型；五块 Jetson Orin Nano；最高 1000 Mbps 的有线局域网；数据取自论文第 3 版",
+                "evidence": "testbed",
+                "who": "FlowSpec authors",
+                "date": "2026-01-10",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2507.02620"
+              },
+              {
+                "metric": "speedup",
+                "value": 2.8,
+                "value_text": "2.8x total time (2.32 s against 6.42 s)",
+                "conditions_en": "Prompt processed on a DGX Spark, generation on an M3 Ultra Mac Studio, against the Mac alone; Llama 3.1 8B FP16, 8,192-token prompt, 32 output tokens; the vendor's analysis assumes 10 Gbps Ethernet; vendor's own figures with no test method given, and the combined time equals the Spark's prompt time plus the Mac's generation time",
+                "conditions_zh": "提示处理放在 DGX Spark、生成放在 M3 Ultra Mac Studio，对照为单台 Mac；Llama 3.1 8B FP16，8,192 token 提示、32 token 输出；厂商的分析以 10 Gbps 以太网为前提；厂商自报数据，未说明测试方法，合计时间等于 Spark 的提示处理时间加 Mac 的生成时间",
+                "evidence": "vendor-claim",
+                "who": "EXO Labs (vendor)",
+                "date": "2025-10",
+                "entry": null,
+                "url": "https://blog.exolabs.net/nvidia-dgx-spark/"
+              },
+              {
+                "metric": "recovery_time",
+                "value": 4,
+                "value_text": "about 4 s to switch strategy, after about 2 s to detect",
+                "conditions_en": "Injected disturbance; Llama 3.1 8B or 3.2 3B, 4-bit; four Jetsons and three Raspberry Pi 4B on shaped Gigabit links plus a Xiaomi 13 on 2.4 GHz Wi-Fi 6",
+                "conditions_zh": "注入扰动；Llama 3.1 8B 或 3.2 3B，4 比特；四块 Jetson 与三块树莓派 4B 走整形的千兆链路，另有一部小米 13 走 2.4 GHz Wi-Fi 6",
+                "evidence": "emulated",
+                "who": "EdgeVisor authors",
+                "date": "2026-12-05",
+                "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                "url": "https://arxiv.org/abs/2612.08632"
+              },
+              {
+                "metric": "recovery_time",
+                "value": 224,
+                "value_text": "about 224 s stall",
+                "conditions_en": "Comparison: LinguaLinked on the same cluster with the 8B model, as measured by the EdgeVisor authors",
+                "conditions_zh": "对照：LinguaLinked 在同一集群上运行 8B 模型，由 EdgeVisor 作者测得",
+                "evidence": "emulated",
+                "baseline": true,
+                "who": "EdgeVisor authors (testing LinguaLinked)",
+                "date": "2026-12-05",
+                "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                "url": "https://arxiv.org/abs/2612.08632"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Split in proportion to memory",
+                "name_zh": "按内存比例切分",
+                "idea_en": "Give each device layers according to its memory. This is the default in llama.cpp RPC and was used by the exo version Prima.cpp tested.",
+                "idea_zh": "按各设备内存分配层数。llama.cpp RPC 默认如此，Prima.cpp 测试的 exo 版本也采用该方式。",
+                "strength_en": "Simple, needs no profiling.",
+                "strength_zh": "简单，无需性能测量。",
+                "limit_en": "Overloads slow devices that have much memory.",
+                "limit_zh": "会让内存大但速度慢的设备过载。",
+                "refs": [
+                  {
+                    "label": "llama.cpp RPC README",
+                    "entry": null,
+                    "url": "https://github.com/ggml-org/llama.cpp/blob/HEAD/tools/rpc/README.md"
+                  },
+                  {
+                    "label": "Prima.cpp, 2025",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  }
+                ]
+              },
+              {
+                "name_en": "Measured optimisation, including device selection",
+                "name_zh": "基于测量的优化与设备选择",
+                "idea_en": "Profile compute, memory, disk and link, then solve for the layer split; drop devices that slow the ring.",
+                "idea_zh": "测量算力、内存、磁盘与链路后求解层分配，并剔除拖慢环路的设备。",
+                "strength_en": "Large gains when devices are unequal; EdgeShard uses dynamic programming, LinguaLinked linear optimisation, Prima.cpp an integer program with disk modelled.",
+                "strength_zh": "设备差异大时收益明显；EdgeShard 用动态规划，LinguaLinked 用线性优化，Prima.cpp 用包含磁盘建模的整数规划。",
+                "limit_en": "EdgeShard and Prima.cpp plan from profiles taken before the run.",
+                "limit_zh": "EdgeShard 与 Prima.cpp 依据运行前测得的数据制定方案。",
+                "refs": [
+                  {
+                    "label": "EdgeShard, 2024",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2405.14371"
+                  },
+                  {
+                    "label": "LinguaLinked, 2023",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2312.00388"
+                  },
+                  {
+                    "label": "Prima.cpp, 2025",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  }
+                ]
+              },
+              {
+                "name_en": "Rebalance while running",
+                "name_zh": "运行中再平衡",
+                "idea_en": "Watch each device and move work when one slows down. EdgeVisor keeps spare copies of the KV cache so that a small shift moves no cache over the network.",
+                "idea_zh": "监测各设备并在变慢时迁移工作。EdgeVisor 预存冗余 KV cache，小幅调整时无需在网络上搬移缓存。",
+                "strength_en": "Keeps generation going through heat throttling or link changes.",
+                "strength_zh": "在热降频或链路变化时维持生成。",
+                "limit_en": "EdgeVisor reports 7.8-15.7% more compute latency and 12.9-21.5% more memory, and ranks behind Prima.cpp when conditions are steady.",
+                "limit_zh": "EdgeVisor 报告计算时延增加 7.8-15.7%、内存增加 12.9-21.5%，在稳定条件下吞吐低于 Prima.cpp。",
+                "refs": [
+                  {
+                    "label": "EdgeVisor, 2026",
+                    "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                    "url": "https://arxiv.org/abs/2612.08632"
+                  },
+                  {
+                    "label": "LinguaLinked, 2023",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2312.00388"
+                  },
+                  {
+                    "label": "LOIP, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2512.21835"
+                  }
+                ]
+              },
+              {
+                "name_en": "Choose the split per layer or per phase",
+                "name_zh": "按层或按阶段选择切分方式",
+                "idea_en": "Give prompt processing and generation to different devices, or choose layer or tensor splitting for each layer.",
+                "idea_zh": "把提示处理与生成分给不同设备，或为每层选择按层或张量切分。",
+                "strength_en": "Matches each step to the hardware that suits it; Jupiter and Voltron apply this on Jetson boards and phones.",
+                "strength_zh": "让每一步使用合适的硬件；Jupiter 与 Voltron 分别在 Jetson 与手机上采用。",
+                "limit_en": "Moving the KV cache needs bandwidth: EXO's analysis assumes 10 Gbps Ethernet and prompts of thousands of tokens.",
+                "limit_zh": "搬移 KV cache 需要带宽：EXO 的分析以 10 Gbps 以太网和数千 token 的提示为前提。",
+                "refs": [
+                  {
+                    "label": "EXO, 2025",
+                    "entry": null,
+                    "url": "https://blog.exolabs.net/nvidia-dgx-spark/"
+                  },
+                  {
+                    "label": "Jupiter, 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2504.08242"
+                  },
+                  {
+                    "label": "Voltron, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2607.07046"
+                  }
+                ]
+              },
+              {
+                "name_en": "Place spare copies against device loss",
+                "name_zh": "为设备失效放置副本",
+                "idea_en": "Plan where copies of model segments go so that inference resumes after a device fails.",
+                "idea_zh": "规划模型段副本的位置，使设备失效后能恢复推理。",
+                "strength_en": "Chooses host device and radio (Wi-Fi, BLE or ESP-NOW) together; modelled latency is 18.3% below random placement at 15 devices with link rates cut by up to 75%.",
+                "strength_zh": "联合选择承载设备与无线方式（Wi-Fi、BLE 或 ESP-NOW）；15 台设备、链路速率最多降低 75% 时，建模时延比随机放置低 18.3%。",
+                "limit_en": "Simulated, for a small vision network on microcontrollers, not for an LLM.",
+                "limit_zh": "仅为仿真，对象是微控制器上的小型视觉网络，而非 LLM。",
+                "refs": [
+                  {
+                    "label": "Replica-aware split inference, 2026",
+                    "entry": "2026-11-05_arxiv-replica-aware-split-inference-edge-iot-wifi-ble-esp-now",
+                    "url": "https://arxiv.org/abs/2611.04779"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2023-12",
+                "event_en": "LinguaLinked optimises segment assignment across Android phones and moves load at run time.",
+                "event_zh": "LinguaLinked 在安卓手机间优化模型段分配，并在运行时迁移负载。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2312.00388"
+              },
+              {
+                "date": "2024-05",
+                "event_en": "EdgeShard formulates device selection and layer split as one problem and tests it on 15 devices.",
+                "event_zh": "EdgeShard 把设备选择与层切分合为一个问题，并在 15 台设备上测试。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2405.14371"
+              },
+              {
+                "date": "2025-04",
+                "event_en": "Prima.cpp adds disk speed and operating-system memory behaviour to the placement model.",
+                "event_zh": "Prima.cpp 把磁盘速度与操作系统内存行为纳入放置模型。",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "date": "2025-10",
+                "event_en": "EXO Labs describes prompt processing and generation on two different machines, with the KV cache streamed between them over 10 Gbps Ethernet.",
+                "event_zh": "EXO Labs 介绍把提示处理与生成放在两台不同机器上，其间经 10 Gbps 以太网流式传输 KV cache。",
+                "entry": null,
+                "url": "https://blog.exolabs.net/nvidia-dgx-spark/"
+              },
+              {
+                "date": "2026-07",
+                "event_en": "Voltron chooses layer or tensor splitting per layer on phones linked by Wi-Fi Direct and adapts to signal strength.",
+                "event_zh": "Voltron 在 Wi-Fi Direct 相连的手机上逐层选择按层或张量切分，并随信号强度调整。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2607.07046"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "EdgeVisor reports a switch of plan in about 4 s, after about 2 s to detect, by holding spare KV cache.",
+                "event_zh": "EdgeVisor 通过预存冗余 KV cache，报告约 2 s 检测后约 4 s 完成策略切换。",
+                "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                "url": "https://arxiv.org/abs/2612.08632"
+              }
+            ],
+            "shipping_en": "exo profiles devices and links and plans the split automatically. prima.cpp includes its scheduler and removes unhelpful devices. llama.cpp splits by free memory unless the user sets proportions by hand. The smartphone-llm-cluster controller includes a layer planner; its fastest published three-phone split set layers by phone speed. EdgeVisor, Voltron and LOIP were read as papers; no packaged release was found for them.",
+            "shipping_zh": "exo 会自动测量设备与链路并规划切分。prima.cpp 自带调度器并剔除无益设备。llama.cpp 默认按可用内存切分，用户可手动设定比例。smartphone-llm-cluster 的控制器带有层规划器；其公布的最快三机切分按手机速度分配层数。EdgeVisor、Voltron 与 LOIP 仅读到论文，未发现打包发布版本。",
+            "shipping_refs": [
+              {
+                "label": "exo",
+                "entry": null,
+                "url": "https://github.com/exo-explore/exo"
+              },
+              {
+                "label": "prima.cpp",
+                "entry": null,
+                "url": "https://github.com/OpenCPIL/prima.cpp"
+              },
+              {
+                "label": "llama.cpp RPC README",
+                "entry": null,
+                "url": "https://github.com/ggml-org/llama.cpp/blob/HEAD/tools/rpc/README.md"
+              },
+              {
+                "label": "smartphone-llm-cluster",
+                "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No run-time rebalancing result where every link is real Wi-Fi: EdgeVisor has one phone on Wi-Fi and shapes the other links.",
+                "zh": "没有所有链路均为真实 Wi-Fi 的运行时再平衡结果：EdgeVisor 只有一部手机走 Wi-Fi，其余链路为整形。"
+              },
+              {
+                "en": "No LLM result was found for a device leaving a home cluster in the middle of a reply and the reply continuing.",
+                "zh": "未找到家庭集群中设备在回答中途离开而回答继续进行的 LLM 实测。"
+              },
+              {
+                "en": "Placement methods treat the link as a fixed bandwidth and delay per pair; none of the sources models devices sharing one Wi-Fi channel.",
+                "zh": "放置方法把链路视为每对设备固定的带宽与时延；所读来源没有对多设备共享同一 Wi-Fi 信道建模。"
+              },
+              {
+                "en": "The systems are compared by their own authors on different clusters; no shared benchmark was found.",
+                "zh": "各系统由各自作者在不同集群上比较；未找到公共基准。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "time_per_token",
+                "records": [
+                  {
+                    "metric": "time_per_token",
+                    "value": 146,
+                    "value_text": "146 ms per token (156 ms with a fill-the-fastest-GPU rule)",
+                    "conditions_en": "Llama 3.3 70B, 4-bit; scheduler keeps three of ten devices; Wi-Fi ring",
+                    "conditions_zh": "Llama 3.3 70B，4 比特；调度器从十台设备中保留三台；Wi-Fi 环",
+                    "evidence": "testbed",
+                    "who": "Prima.cpp (Li et al.)",
+                    "date": "2026-07-04",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  },
+                  {
+                    "metric": "time_per_token",
+                    "value": 674,
+                    "value_text": "674 ms per token",
+                    "conditions_en": "Llama 3 70B, 4-bit; Prima.cpp scheduler (Halda); Mac M1, two GPU PCs and a phone over Wi-Fi",
+                    "conditions_zh": "Llama 3 70B，4 比特；Prima.cpp 调度器（Halda）；Mac M1、两台 GPU PC 与一部手机，经 Wi-Fi",
+                    "evidence": "testbed",
+                    "who": "Prima.cpp (Li et al.)",
+                    "date": "2025-04-07",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  },
+                  {
+                    "metric": "time_per_token",
+                    "value": 20848,
+                    "value_text": "20848 ms per token",
+                    "conditions_en": "Comparison: same model, devices and Wi-Fi, but layers split in proportion to memory, as exo does",
+                    "conditions_zh": "对照：相同模型、设备与 Wi-Fi，但像 exo 那样按内存比例切分层",
+                    "evidence": "testbed",
+                    "baseline": true,
+                    "who": "Prima.cpp (Li et al.)",
+                    "date": "2025-04-07",
+                    "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                    "url": "https://arxiv.org/abs/2504.08791"
+                  },
+                  {
+                    "metric": "time_per_token",
+                    "value": 1533.9,
+                    "value_text": "1533.9 ms per token (1939.8 ms with uniform allocation)",
+                    "conditions_en": "Llama 3.3 70B without model compression; four Jetson boards (AGX Orin 64, 64 and 32 GB, Xavier NX 16 GB), one request at a time; wired 1000 Mbps network that the authors shape for their constrained-bandwidth tests, rate not stated for this test",
+                    "conditions_zh": "Llama 3.3 70B，不做模型压缩；四块 Jetson（AGX Orin 64、64、32 GB 与 Xavier NX 16 GB），单请求；1000 Mbps 有线网络，作者在限带宽测试中对其整形，该测试未注明速率",
+                    "evidence": "emulated",
+                    "who": "LOIP authors (Sun et al.)",
+                    "date": "2026-09-22",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2512.21835"
+                  },
+                  {
+                    "metric": "time_per_token",
+                    "value": 3086.43,
+                    "value_text": "3086.43 ms per token",
+                    "conditions_en": "Llama 2 70B at full precision, about 280 GB; devices drawn from a testbed of 12 Jetson AGX Orin, 2 Orin NX and one RTX 3090 server; wired links shaped to 50 Mbps between devices and 1 Mbps to the server",
+                    "conditions_zh": "Llama 2 70B 全精度，约 280 GB；设备取自由 12 块 Jetson AGX Orin、2 块 Orin NX 与一台 RTX 3090 服务器组成的测试床；有线链路整形为设备间 50 Mbps、到服务器 1 Mbps",
+                    "evidence": "emulated",
+                    "who": "EdgeShard (Zhang et al.)",
+                    "date": "2024-05-23",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2405.14371"
+                  }
+                ]
+              },
+              {
+                "metric": "speedup",
+                "records": [
+                  {
+                    "metric": "speedup",
+                    "value": 1.73,
+                    "value_text": "up to 1.73x",
+                    "conditions_en": "Pipelined speculative decoding against a chunked pipeline baseline, highest task average; LLaMA2-Chat and Vicuna 7B-13B models; five Jetson Orin Nano boards; wired local network up to 1000 Mbps; figure as in version 3 of the paper",
+                    "conditions_zh": "流水线投机解码，对照为分块流水线基线，取各任务平均值中的最高者；LLaMA2-Chat 与 Vicuna 7B-13B 模型；五块 Jetson Orin Nano；最高 1000 Mbps 的有线局域网；数据取自论文第 3 版",
+                    "evidence": "testbed",
+                    "who": "FlowSpec authors",
+                    "date": "2026-01-10",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2507.02620"
+                  },
+                  {
+                    "metric": "speedup",
+                    "value": 1.61,
+                    "value_text": "1.61x throughput",
+                    "conditions_en": "Against an equal-share assignment; BLOOM 3B, 8-bit; two Pixel 7 Pro phones and one Cubot X30; link type not stated",
+                    "conditions_zh": "对照为平均分配；BLOOM 3B，8 比特；两部 Pixel 7 Pro 与一部 Cubot X30；未说明链路类型",
+                    "evidence": "testbed",
+                    "who": "LinguaLinked (Zhao et al.)",
+                    "date": "2023-12-01",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2312.00388"
+                  },
+                  {
+                    "metric": "speedup",
+                    "value": 2.8,
+                    "value_text": "2.8x total time (2.32 s against 6.42 s)",
+                    "conditions_en": "Prompt processed on a DGX Spark, generation on an M3 Ultra Mac Studio, against the Mac alone; Llama 3.1 8B FP16, 8,192-token prompt, 32 output tokens; the vendor's analysis assumes 10 Gbps Ethernet; vendor's own figures with no test method given, and the combined time equals the Spark's prompt time plus the Mac's generation time",
+                    "conditions_zh": "提示处理放在 DGX Spark、生成放在 M3 Ultra Mac Studio，对照为单台 Mac；Llama 3.1 8B FP16，8,192 token 提示、32 token 输出；厂商的分析以 10 Gbps 以太网为前提；厂商自报数据，未说明测试方法，合计时间等于 Spark 的提示处理时间加 Mac 的生成时间",
+                    "evidence": "vendor-claim",
+                    "who": "EXO Labs (vendor)",
+                    "date": "2025-10",
+                    "entry": null,
+                    "url": "https://blog.exolabs.net/nvidia-dgx-spark/"
+                  }
+                ]
+              },
+              {
+                "metric": "recovery_time",
+                "records": [
+                  {
+                    "metric": "recovery_time",
+                    "value": 4,
+                    "value_text": "about 4 s to switch strategy, after about 2 s to detect",
+                    "conditions_en": "Injected disturbance; Llama 3.1 8B or 3.2 3B, 4-bit; four Jetsons and three Raspberry Pi 4B on shaped Gigabit links plus a Xiaomi 13 on 2.4 GHz Wi-Fi 6",
+                    "conditions_zh": "注入扰动；Llama 3.1 8B 或 3.2 3B，4 比特；四块 Jetson 与三块树莓派 4B 走整形的千兆链路，另有一部小米 13 走 2.4 GHz Wi-Fi 6",
+                    "evidence": "emulated",
+                    "who": "EdgeVisor authors",
+                    "date": "2026-12-05",
+                    "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                    "url": "https://arxiv.org/abs/2612.08632"
+                  },
+                  {
+                    "metric": "recovery_time",
+                    "value": 224,
+                    "value_text": "about 224 s stall",
+                    "conditions_en": "Comparison: LinguaLinked on the same cluster with the 8B model, as measured by the EdgeVisor authors",
+                    "conditions_zh": "对照：LinguaLinked 在同一集群上运行 8B 模型，由 EdgeVisor 作者测得",
+                    "evidence": "emulated",
+                    "baseline": true,
+                    "who": "EdgeVisor authors (testing LinguaLinked)",
+                    "date": "2026-12-05",
+                    "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                    "url": "https://arxiv.org/abs/2612.08632"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phones-as-members",
+            "question_en": "What can phones contribute as members of a group that runs one model together?",
+            "question_zh": "手机作为合跑一个模型的成员，能贡献什么？",
+            "summary_en": "Phones add memory, seldom speed. Three phones over Wi-Fi ran a 7B model at about 3.1 tokens/s, while a single Pixel 9 Pro holding the same model did about 3.5 in the app and up to 5.6 outside it. Keeping radios awake moved one three-phone split from 1.0 to 1.4 tokens/s; the 3.1 figure comes from a different set of three phones, with the app in front when the model loaded and layers set by phone speed. Two other uses look more productive in the sources: whole copies on several phones for many small requests, and a phone on a fast cable helping a laptop read long prompts.",
+            "summary_zh": "手机增加的是内存，很少能增加速度。三部手机经 Wi-Fi 合跑 7B 模型约 3.1 token/s，而单部 Pixel 9 Pro 装下同一模型时在应用内约 3.5，在应用外最高 5.6。保持射频唤醒使一组三机切分从 1.0 升到 1.4 token/s；3.1 来自另一组三部手机，加载模型时应用处于前台，并按手机速度分配层。从所读来源看，另有两种用法更有效：在多部手机上各放完整副本来处理大量小请求，以及用高速线缆让手机帮助笔记本读取长提示。",
+            "metrics": [
+              {
+                "id": "gen_speed",
+                "label_en": "Generation speed, one request",
+                "label_zh": "单请求生成速度",
+                "unit": "tokens/s",
+                "better": "higher"
+              },
+              {
+                "id": "total_speed",
+                "label_en": "Total generation speed, many requests",
+                "label_zh": "多请求总生成速度",
+                "unit": "tokens/s",
+                "better": "higher"
+              },
+              {
+                "id": "prompt_speed",
+                "label_en": "Prompt processing speed",
+                "label_zh": "提示处理速度",
+                "unit": "tokens/s",
+                "better": "higher"
+              }
+            ],
+            "records": [
+              {
+                "metric": "gen_speed",
+                "value": 1.01,
+                "value_text": "1.01 tokens/s (run notes, four runs)",
+                "conditions_en": "Mistral 7B, 4-bit; layers over Pixel 9 Pro, Blackview BL8800 Pro and REDMAGIC 6; CPU only; home Wi-Fi, dark screens",
+                "conditions_zh": "Mistral 7B，4 比特；层分布在 Pixel 9 Pro、Blackview BL8800 Pro 与 REDMAGIC 6；仅 CPU；家用 Wi-Fi，熄屏",
+                "evidence": "testbed",
+                "who": "The Geek Freaks",
+                "date": "2026-12-04",
+                "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+              },
+              {
+                "metric": "gen_speed",
+                "value": 1.42,
+                "value_text": "1.42 tokens/s (run notes, four runs)",
+                "conditions_en": "Same phones and split, Wi-Fi radios kept awake",
+                "conditions_zh": "相同手机与切分，保持 Wi-Fi 射频唤醒",
+                "evidence": "testbed",
+                "who": "The Geek Freaks",
+                "date": "2026-12-04",
+                "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+              },
+              {
+                "metric": "gen_speed",
+                "value": 3.15,
+                "value_text": "3.15 / 3.07 / 3.18 tokens/s (three short probes)",
+                "conditions_en": "Mistral 7B, 4-bit; OnePlus 8 Pro, BL8800 Pro and Galaxy Z Flip4; app in front at load, layers weighted by phone speed; home Wi-Fi",
+                "conditions_zh": "Mistral 7B，4 比特；OnePlus 8 Pro、BL8800 Pro 与 Galaxy Z Flip4；加载时应用在前台，按手机速度分配层；家用 Wi-Fi",
+                "evidence": "testbed",
+                "who": "The Geek Freaks",
+                "date": "2026-12-04",
+                "entry": null,
+                "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster/blob/HEAD/docs/BENCHMARKS.md"
+              },
+              {
+                "metric": "gen_speed",
+                "value": 3.56,
+                "value_text": "3.56 / 3.35 tokens/s (two probes)",
+                "conditions_en": "For comparison, no split: the same Mistral 7B on one Pixel 9 Pro, inside the app, cool phone",
+                "conditions_zh": "对照，不切分：同一 Mistral 7B 在单部 Pixel 9 Pro 应用内运行，手机未发热",
+                "evidence": "testbed",
+                "baseline": true,
+                "who": "The Geek Freaks",
+                "date": "2026-12-04",
+                "entry": null,
+                "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster/blob/HEAD/docs/BENCHMARKS.md"
+              },
+              {
+                "metric": "gen_speed",
+                "value": 0.8,
+                "value_text": "0.8 tokens/s",
+                "conditions_en": "7B model at 6-bit (6.3 GB), too large for either phone; Galaxy Note 10 plus Huawei Mate 10 Pro; CPU only; link not stated for this row",
+                "conditions_zh": "7B 模型 6 比特（6.3 GB），任一手机都装不下；Galaxy Note 10 加华为 Mate 10 Pro；仅 CPU；该行未注明链路",
+                "evidence": "testbed",
+                "who": "DistAI project",
+                "date": "2026-10-16",
+                "entry": null,
+                "url": "https://github.com/alex8819/DistAi/blob/HEAD/NOTES.md"
+              },
+              {
+                "metric": "gen_speed",
+                "value": 0.48,
+                "value_text": "2.087 s per token (about 0.48 tokens/s); 2.756 s before load balancing",
+                "conditions_en": "BLOOM 1.7B, 8-bit; two high-end phones and one low-end phone, CPU; link type not stated",
+                "conditions_zh": "BLOOM 1.7B，8 比特；两部高端与一部低端手机，CPU；未说明链路类型",
+                "evidence": "testbed",
+                "who": "LinguaLinked (Zhao et al.)",
+                "date": "2023-12-01",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2312.00388"
+              },
+              {
+                "metric": "gen_speed",
+                "value": 0.034,
+                "value_text": "0.034 tokens/s (0.020 on the Mac alone while swapping)",
+                "conditions_en": "Qwen 2.5 7B at 16-bit; M1 Pro MacBook 16 GB plus iPhone 13 Pro holding six layers; Wi-Fi, band not stated; the 4-bit model that fits the Mac runs at about 29 tokens/s",
+                "conditions_zh": "Qwen 2.5 7B，16 位；16 GB M1 Pro MacBook 加承载六层的 iPhone 13 Pro；Wi-Fi，未说明频段；Mac 能装下的 4 比特版本约 29 token/s",
+                "evidence": "testbed",
+                "who": "DIM (dannydyl)",
+                "date": "2026-04-27",
+                "entry": null,
+                "url": "https://github.com/dannydyl/DIM/blob/HEAD/PAPER.md"
+              },
+              {
+                "metric": "total_speed",
+                "value": 465,
+                "value_text": "439 to 465 tokens/s in total",
+                "conditions_en": "SmolLM2 135M, 4-bit; five phones each with a whole copy, five or six requests at once; home Wi-Fi; run notes",
+                "conditions_zh": "SmolLM2 135M，4 比特；五部手机各有完整副本，同时五到六个请求；家用 Wi-Fi；来自运行笔记",
+                "evidence": "testbed",
+                "who": "The Geek Freaks",
+                "date": "2026-12-04",
+                "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+              },
+              {
+                "metric": "prompt_speed",
+                "value": 157,
+                "value_text": "157 tokens/s (13.1 s for a 2,000-token read)",
+                "conditions_en": "Qwen3.8-27B, 4-bit, 16k tokens already in context; M4 Pro MacBook Pro 24 GB runs layers 1-40, iPhone 17 Pro Max layers 41-64; 10 Gb/s USB-C cable, not wireless",
+                "conditions_zh": "Qwen3.8-27B，4 比特，上下文已有 16k token；24 GB M4 Pro MacBook Pro 运行 1-40 层，iPhone 17 Pro Max 运行 41-64 层；10 Gb/s USB-C 线，非无线",
+                "evidence": "testbed",
+                "who": "Backburner (StayLameBro)",
+                "date": "2026-10-01",
+                "entry": null,
+                "url": "https://github.com/StayLameBro/backburner"
+              },
+              {
+                "metric": "prompt_speed",
+                "value": 109,
+                "value_text": "109 tokens/s (18.8 s for 2,000 tokens)",
+                "conditions_en": "For comparison: the same MacBook, model and software without the iPhone",
+                "conditions_zh": "对照：同一 MacBook、模型与软件，不接 iPhone",
+                "evidence": "testbed",
+                "baseline": true,
+                "who": "Backburner (StayLameBro)",
+                "date": "2026-10-01",
+                "entry": null,
+                "url": "https://github.com/StayLameBro/backburner"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Layer split over phones",
+                "name_zh": "跨手机按层切分",
+                "idea_en": "Each phone holds some layers and passes the hidden state on over Wi-Fi.",
+                "idea_zh": "每部手机持有若干层，经 Wi-Fi 传递隐藏状态。",
+                "strength_en": "Runs a model no single phone can hold, on unmodified Android phones.",
+                "strength_zh": "在未改动的安卓手机上运行单机装不下的模型。",
+                "limit_en": "Phones work in turn. In the nine-phone project a fourth phone made the split slower.",
+                "limit_zh": "手机轮流工作。在九手机项目中加入第四部手机反而更慢。",
+                "refs": [
+                  {
+                    "label": "Nine-phone cluster, 2026",
+                    "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                    "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+                  },
+                  {
+                    "label": "DistAI, 2026",
+                    "entry": null,
+                    "url": "https://github.com/alex8819/DistAi"
+                  },
+                  {
+                    "label": "LinguaLinked, 2023",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2312.00388"
+                  }
+                ]
+              },
+              {
+                "name_en": "Mixed layer and tensor split over Wi-Fi Direct",
+                "name_zh": "经 Wi-Fi Direct 混合按层与张量切分",
+                "idea_en": "Voltron chooses the split type and precision for each layer, and lowers the precision of transfers when the signal weakens.",
+                "idea_zh": "Voltron 为每层选择切分方式与精度，信号变弱时降低传输精度。",
+                "strength_en": "The authors report meeting a 400 ms per-token target on three clusters of Android devices with models up to 14B, and up to 16.5% higher accuracy than one device.",
+                "strength_zh": "作者报告在三组安卓设备上、最大 14B 模型时满足每 token 400 ms 目标，精度比单设备最高提升 16.5%。",
+                "limit_en": "Speeds are shown relative to the target, not as absolute numbers; a lost link removes part of the model and lowers accuracy.",
+                "limit_zh": "速度以相对目标值给出，未列绝对值；链路中断会丢失部分模型并降低精度。",
+                "refs": [
+                  {
+                    "label": "Voltron, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2607.07046"
+                  }
+                ]
+              },
+              {
+                "name_en": "Whole copies behind a load balancer",
+                "name_zh": "完整副本加负载均衡",
+                "idea_en": "Each phone runs the full small model and takes separate requests.",
+                "idea_zh": "每部手机运行完整小模型，各自处理不同请求。",
+                "strength_en": "Total speed grows with the number of phones, and no per-token traffic crosses between phones.",
+                "strength_zh": "总速度随手机数量增长，手机之间没有逐 token 流量。",
+                "limit_en": "Does nothing for one conversation or for a model that does not fit a phone.",
+                "limit_zh": "对单个会话或单机装不下的模型没有帮助。",
+                "refs": [
+                  {
+                    "label": "Nine-phone cluster, 2026",
+                    "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                    "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+                  },
+                  {
+                    "label": "DistAI, 2026",
+                    "entry": null,
+                    "url": "https://github.com/alex8819/DistAi"
+                  }
+                ]
+              },
+              {
+                "name_en": "Phone as a helper to a laptop",
+                "name_zh": "手机作为笔记本的协处理器",
+                "idea_en": "The phone runs some layers during prompt reading, or holds older context; the laptop does the rest.",
+                "idea_zh": "手机在读取提示时运行部分层，或保存较旧的上下文，其余由笔记本完成。",
+                "strength_en": "Backburner reports 29-44% faster prompt reading at 16k-48k context, with identical output.",
+                "strength_zh": "Backburner 报告上下文 16k-48k 时提示读取快 29-44%，输出一致。",
+                "limit_en": "Generation speed is unchanged below 64k context, and it needs a 10 Gb/s cable; the DIM test over Wi-Fi helped only when the laptop was swapping.",
+                "limit_zh": "上下文低于 64k 时生成速度不变，且需要 10 Gb/s 线缆；DIM 的 Wi-Fi 测试仅在笔记本频繁换页时有收益。",
+                "refs": [
+                  {
+                    "label": "Backburner, 2026",
+                    "entry": null,
+                    "url": "https://github.com/StayLameBro/backburner"
+                  },
+                  {
+                    "label": "DIM, 2026",
+                    "entry": null,
+                    "url": "https://github.com/dannydyl/DIM"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2023-12",
+                "event_en": "LinguaLinked runs BLOOM models of 1.1B to 3B split across Android phones.",
+                "event_zh": "LinguaLinked 在多部安卓手机上切分运行 1.1B 至 3B 的 BLOOM 模型。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2312.00388"
+              },
+              {
+                "date": "2025-04",
+                "event_en": "Prima.cpp includes a Mate40 Pro phone as one of four devices running a 70B model over Wi-Fi.",
+                "event_zh": "Prima.cpp 把一部 Mate40 Pro 手机纳入经 Wi-Fi 运行 70B 模型的四台设备中。",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "date": "2026-04",
+                "event_en": "DIM splits a 7B model between a MacBook and an iPhone over Wi-Fi and documents when this helps.",
+                "event_zh": "DIM 经 Wi-Fi 在 MacBook 与 iPhone 间切分 7B 模型，并说明何时有益。",
+                "entry": null,
+                "url": "https://github.com/dannydyl/DIM"
+              },
+              {
+                "date": "2026-07",
+                "event_en": "Voltron measures layer and tensor splits on Android devices over Wi-Fi Direct, including a scenario where the user walks away from one device.",
+                "event_zh": "Voltron 测量安卓设备经 Wi-Fi Direct 的按层与张量切分，包括用户走离其中一台设备的场景。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2607.07046"
+              },
+              {
+                "date": "2026-10",
+                "event_en": "Backburner uses an iPhone GPU over a USB-C cable to speed up prompt reading on a MacBook.",
+                "event_zh": "Backburner 经 USB-C 线用 iPhone GPU 加快 MacBook 的提示读取。",
+                "entry": null,
+                "url": "https://github.com/StayLameBro/backburner"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "The nine-phone project publishes its measurements of a 7B split over Wi-Fi: 1.0 tokens/s at the start, about 3.1 with a different set of three phones and settings.",
+                "event_zh": "九手机项目公布 7B 模型经 Wi-Fi 切分的实测：起初 1.0 token/s，换用另一组三部手机和设置后约 3.1。",
+                "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+              }
+            ],
+            "shipping_en": "Open-source apps and prototypes only: DistAI (Android app, llama.cpp RPC), smartphone-llm-cluster (controller plus patched DistAI builds), Backburner (iPhone with a Mac, cable only) and prima.cpp through Termux. The llama.cpp RPC link used by the Android projects has no authentication. No phone maker was found offering split inference across phones as a product feature.",
+            "shipping_zh": "只有开源应用与原型：DistAI（安卓应用，基于 llama.cpp RPC）、smartphone-llm-cluster（控制器加修改版 DistAI）、Backburner（iPhone 配合 Mac，仅支持线缆），以及经 Termux 运行的 prima.cpp。安卓项目使用的 llama.cpp RPC 链路没有认证。未发现有手机厂商把跨手机切分推理作为产品功能提供。",
+            "shipping_refs": [
+              {
+                "label": "DistAI",
+                "entry": null,
+                "url": "https://github.com/alex8819/DistAi"
+              },
+              {
+                "label": "smartphone-llm-cluster",
+                "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+              },
+              {
+                "label": "Backburner",
+                "entry": null,
+                "url": "https://github.com/StayLameBro/backburner"
+              },
+              {
+                "label": "prima.cpp",
+                "entry": null,
+                "url": "https://github.com/OpenCPIL/prima.cpp"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No multi-phone layer split using phone GPUs or neural processing units (NPUs) over Wi-Fi with absolute speeds was found; the Android figures here are CPU only.",
+                "zh": "未找到用手机 GPU 或神经网络处理器（NPU）经 Wi-Fi 多机按层切分并给出绝对速度的结果；此处安卓数据均仅用 CPU。"
+              },
+              {
+                "en": "Battery drain and heat over long split sessions are not reported: the nine-phone authors ran for minutes and did not measure power.",
+                "zh": "长时间切分运行的耗电与发热没有报告：九手机项目只运行数分钟且未测功耗。"
+              },
+              {
+                "en": "Trust between members is open: a simulation shows that a holder of one layer can change outputs while avoiding activation checks, and no phone project read here verifies this case.",
+                "zh": "成员间的信任仍未解决：一项仿真表明仅持有一层的节点可在避开激活检查的同时改变输出，所读手机项目都没有验证过这种情况。"
+              },
+              {
+                "en": "No measurement shows phones joining a split over Wi-Fi 7 multi-link operation.",
+                "zh": "没有手机经 Wi-Fi 7 多链路操作参与切分的测量。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "gen_speed",
+                "records": [
+                  {
+                    "metric": "gen_speed",
+                    "value": 1.01,
+                    "value_text": "1.01 tokens/s (run notes, four runs)",
+                    "conditions_en": "Mistral 7B, 4-bit; layers over Pixel 9 Pro, Blackview BL8800 Pro and REDMAGIC 6; CPU only; home Wi-Fi, dark screens",
+                    "conditions_zh": "Mistral 7B，4 比特；层分布在 Pixel 9 Pro、Blackview BL8800 Pro 与 REDMAGIC 6；仅 CPU；家用 Wi-Fi，熄屏",
+                    "evidence": "testbed",
+                    "who": "The Geek Freaks",
+                    "date": "2026-12-04",
+                    "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                    "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+                  },
+                  {
+                    "metric": "gen_speed",
+                    "value": 1.42,
+                    "value_text": "1.42 tokens/s (run notes, four runs)",
+                    "conditions_en": "Same phones and split, Wi-Fi radios kept awake",
+                    "conditions_zh": "相同手机与切分，保持 Wi-Fi 射频唤醒",
+                    "evidence": "testbed",
+                    "who": "The Geek Freaks",
+                    "date": "2026-12-04",
+                    "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                    "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+                  },
+                  {
+                    "metric": "gen_speed",
+                    "value": 3.15,
+                    "value_text": "3.15 / 3.07 / 3.18 tokens/s (three short probes)",
+                    "conditions_en": "Mistral 7B, 4-bit; OnePlus 8 Pro, BL8800 Pro and Galaxy Z Flip4; app in front at load, layers weighted by phone speed; home Wi-Fi",
+                    "conditions_zh": "Mistral 7B，4 比特；OnePlus 8 Pro、BL8800 Pro 与 Galaxy Z Flip4；加载时应用在前台，按手机速度分配层；家用 Wi-Fi",
+                    "evidence": "testbed",
+                    "who": "The Geek Freaks",
+                    "date": "2026-12-04",
+                    "entry": null,
+                    "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster/blob/HEAD/docs/BENCHMARKS.md"
+                  },
+                  {
+                    "metric": "gen_speed",
+                    "value": 3.56,
+                    "value_text": "3.56 / 3.35 tokens/s (two probes)",
+                    "conditions_en": "For comparison, no split: the same Mistral 7B on one Pixel 9 Pro, inside the app, cool phone",
+                    "conditions_zh": "对照，不切分：同一 Mistral 7B 在单部 Pixel 9 Pro 应用内运行，手机未发热",
+                    "evidence": "testbed",
+                    "baseline": true,
+                    "who": "The Geek Freaks",
+                    "date": "2026-12-04",
+                    "entry": null,
+                    "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster/blob/HEAD/docs/BENCHMARKS.md"
+                  },
+                  {
+                    "metric": "gen_speed",
+                    "value": 0.8,
+                    "value_text": "0.8 tokens/s",
+                    "conditions_en": "7B model at 6-bit (6.3 GB), too large for either phone; Galaxy Note 10 plus Huawei Mate 10 Pro; CPU only; link not stated for this row",
+                    "conditions_zh": "7B 模型 6 比特（6.3 GB），任一手机都装不下；Galaxy Note 10 加华为 Mate 10 Pro；仅 CPU；该行未注明链路",
+                    "evidence": "testbed",
+                    "who": "DistAI project",
+                    "date": "2026-10-16",
+                    "entry": null,
+                    "url": "https://github.com/alex8819/DistAi/blob/HEAD/NOTES.md"
+                  },
+                  {
+                    "metric": "gen_speed",
+                    "value": 0.034,
+                    "value_text": "0.034 tokens/s (0.020 on the Mac alone while swapping)",
+                    "conditions_en": "Qwen 2.5 7B at 16-bit; M1 Pro MacBook 16 GB plus iPhone 13 Pro holding six layers; Wi-Fi, band not stated; the 4-bit model that fits the Mac runs at about 29 tokens/s",
+                    "conditions_zh": "Qwen 2.5 7B，16 位；16 GB M1 Pro MacBook 加承载六层的 iPhone 13 Pro；Wi-Fi，未说明频段；Mac 能装下的 4 比特版本约 29 token/s",
+                    "evidence": "testbed",
+                    "who": "DIM (dannydyl)",
+                    "date": "2026-04-27",
+                    "entry": null,
+                    "url": "https://github.com/dannydyl/DIM/blob/HEAD/PAPER.md"
+                  },
+                  {
+                    "metric": "gen_speed",
+                    "value": 0.48,
+                    "value_text": "2.087 s per token (about 0.48 tokens/s); 2.756 s before load balancing",
+                    "conditions_en": "BLOOM 1.7B, 8-bit; two high-end phones and one low-end phone, CPU; link type not stated",
+                    "conditions_zh": "BLOOM 1.7B，8 比特；两部高端与一部低端手机，CPU；未说明链路类型",
+                    "evidence": "testbed",
+                    "who": "LinguaLinked (Zhao et al.)",
+                    "date": "2023-12-01",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2312.00388"
+                  }
+                ]
+              },
+              {
+                "metric": "total_speed",
+                "records": [
+                  {
+                    "metric": "total_speed",
+                    "value": 465,
+                    "value_text": "439 to 465 tokens/s in total",
+                    "conditions_en": "SmolLM2 135M, 4-bit; five phones each with a whole copy, five or six requests at once; home Wi-Fi; run notes",
+                    "conditions_zh": "SmolLM2 135M，4 比特；五部手机各有完整副本，同时五到六个请求；家用 Wi-Fi；来自运行笔记",
+                    "evidence": "testbed",
+                    "who": "The Geek Freaks",
+                    "date": "2026-12-04",
+                    "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+                    "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+                  }
+                ]
+              },
+              {
+                "metric": "prompt_speed",
+                "records": [
+                  {
+                    "metric": "prompt_speed",
+                    "value": 157,
+                    "value_text": "157 tokens/s (13.1 s for a 2,000-token read)",
+                    "conditions_en": "Qwen3.8-27B, 4-bit, 16k tokens already in context; M4 Pro MacBook Pro 24 GB runs layers 1-40, iPhone 17 Pro Max layers 41-64; 10 Gb/s USB-C cable, not wireless",
+                    "conditions_zh": "Qwen3.8-27B，4 比特，上下文已有 16k token；24 GB M4 Pro MacBook Pro 运行 1-40 层，iPhone 17 Pro Max 运行 41-64 层；10 Gb/s USB-C 线，非无线",
+                    "evidence": "testbed",
+                    "who": "Backburner (StayLameBro)",
+                    "date": "2026-10-01",
+                    "entry": null,
+                    "url": "https://github.com/StayLameBro/backburner"
+                  },
+                  {
+                    "metric": "prompt_speed",
+                    "value": 109,
+                    "value_text": "109 tokens/s (18.8 s for 2,000 tokens)",
+                    "conditions_en": "For comparison: the same MacBook, model and software without the iPhone",
+                    "conditions_zh": "对照：同一 MacBook、模型与软件，不接 iPhone",
+                    "evidence": "testbed",
+                    "baseline": true,
+                    "who": "Backburner (StayLameBro)",
+                    "date": "2026-10-01",
+                    "entry": null,
+                    "url": "https://github.com/StayLameBro/backburner"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14184,6 +19105,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14279,6 +19201,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14318,6 +19241,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14351,6 +19275,1500 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": {
+        "schema_version": 1,
+        "topic": "session-continuity",
+        "last_reviewed": "2026-12-30",
+        "coverage_en": "Read: the topic's 4 primary knowledge-base entries and 11 related entries filed under other topics, plus about 25 outside papers, vendor documents and project pages found by web search (KV-cache transfer and compression, live migration, handover of LLM sessions, failure recovery, resumable streams). Blind spots: almost no work measures session continuity over Wi-Fi, so cellular, wired and data-centre results fill the gap; several handover figures come from the authors' own re-runs of competing methods; Chinese-language sources and paywalled papers were not searched systematically; none of the figures has been independently confirmed.",
+        "coverage_zh": "已读：本主题的 4 篇主条目和归在其他主题下的 11 篇相关条目，另有经网络搜索找到的约 25 篇外部论文、厂商文档和项目页面（KV cache 传输与压缩、热迁移、LLM 会话切换、故障恢复、可续传的流）。已知盲区：几乎没有工作在 Wi-Fi 上实测会话连续性，因此以蜂窝、有线和数据中心结果补充；部分切换数据来自作者对竞争方法的自行复测；未系统检索中文来源和付费论文；所有数据均未经独立验证。",
+        "threads": [
+          {
+            "id": "active-session-handover",
+            "question_en": "How long does the token stream stop when a running generation moves to another provider?",
+            "question_zh": "生成进行到一半时换到另一台提供方，token 流会中断多久？",
+            "summary_en": "In a small physical test with a moving smartphone (three trials), Pallas reports a 285 ms average gap by preparing the target before the handover. In its wired two-server test at 300 Mbps with a 4K-token context, Pallas reports 295 ms, while the methods that begin recovery only after the handover, as run by the Pallas authors, pause for about 2 s, and copying the whole key-value (KV) cache takes 29 s. Data-centre live migration reaches 20-30 ms, but over 64 Gb/s networking. The other handover figures here are simulated or computed from measured parameters, and none of the sources names Wi-Fi as the link between providers.",
+            "summary_zh": "Pallas 用一部移动中的手机做了小规模实物测试（三次试验），通过在切换前先准备好目标侧，报告平均中断 285 ms。在其两台服务器有线互连的测试中（300 Mbps、4K token 上下文），Pallas 报告 295 ms；而由 Pallas 作者运行的、切换后才开始恢复的方法要停顿约 2 秒，整份复制键值缓存（KV cache）则需 29 秒。数据中心内的热迁移可做到 20-30 ms，但依赖 64 Gb/s 网络。这里其余的切换数据来自仿真或由实测参数推算，且没有任何来源说明提供方之间使用 Wi-Fi 链路。",
+            "metrics": [
+              {
+                "id": "interruption_ms",
+                "label_en": "Token-stream interruption",
+                "label_zh": "token 流中断时间",
+                "unit": "ms",
+                "better": "lower"
+              }
+            ],
+            "records": [
+              {
+                "metric": "interruption_ms",
+                "value": 285.41,
+                "value_text": "285.41 ms average, standard deviation 3.53 ms, three trials",
+                "conditions_en": "Pallas, prepared before handover; Qwen3-14B, 588-token context; smartphone moving between two RTX A6000 servers 30 m apart acting as base stations; 300 Mbps between servers; radio technology not named in the text",
+                "conditions_zh": "Pallas，切换前预先准备；Qwen3-14B，588 token 上下文；手机在相距 30 m、充当基站的两台 RTX A6000 服务器之间移动；服务器间 300 Mbps；文中未说明无线制式",
+                "evidence": "testbed",
+                "who": "Pallas (Ding et al.)",
+                "date": "2026-12-26",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.16477"
+              },
+              {
+                "metric": "interruption_ms",
+                "value": 295,
+                "value_text": "295 ms",
+                "conditions_en": "Pallas; Qwen3-32B, 4K-token context, 300 Mbps between two servers on Ethernet; controlled run with a correct target prediction and a 4.04 s preparation window before the handover",
+                "conditions_zh": "Pallas；Qwen3-32B，4K token 上下文，两台以太网互连服务器间限为 300 Mbps；受控实验，目标预测正确，切换前有 4.04 秒的准备窗口",
+                "evidence": "emulated",
+                "who": "Pallas (Ding et al.)",
+                "date": "2026-12-26",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.16477"
+              },
+              {
+                "metric": "interruption_ms",
+                "value": 2058,
+                "value_text": "2,058 ms",
+                "conditions_en": "ctHO (part prefill, part cache transfer, started after handover) as re-run by the Pallas authors; same setting: Qwen3-32B, 4K tokens, 300 Mbps",
+                "conditions_zh": "ctHO（部分预填充加部分缓存传输，切换后才开始），由 Pallas 作者复测；同一设置：Qwen3-32B，4K token，300 Mbps",
+                "evidence": "emulated",
+                "who": "ctHO, measured by the Pallas authors",
+                "date": "2026-08-17",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.16477",
+                "baseline": true
+              },
+              {
+                "metric": "interruption_ms",
+                "value": 2103,
+                "value_text": "2,103 ms",
+                "conditions_en": "Recomputing the whole context at the target; Qwen3-32B, 4K tokens, 300 Mbps",
+                "conditions_zh": "在目标侧重新计算全部上下文；Qwen3-32B，4K token，300 Mbps",
+                "evidence": "emulated",
+                "who": "Recompute baseline, measured by the Pallas authors",
+                "date": "2026-08-17",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.16477",
+                "baseline": true
+              },
+              {
+                "metric": "interruption_ms",
+                "value": 29066,
+                "value_text": "29,066 ms",
+                "conditions_en": "Copying the full uncompressed KV cache after handover; Qwen3-32B, 4K tokens, 300 Mbps",
+                "conditions_zh": "切换后整份复制未压缩 KV cache；Qwen3-32B，4K token，300 Mbps",
+                "evidence": "emulated",
+                "who": "Full-copy baseline, measured by the Pallas authors",
+                "date": "2026-08-17",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.16477",
+                "baseline": true
+              },
+              {
+                "metric": "interruption_ms",
+                "value": 30,
+                "value_text": "roughly 20-30 ms (upper end listed)",
+                "conditions_en": "Llumnix live migration, nearly constant with sequence length; LLaMA-7B and LLaMA-30B; cloud virtual machines with A10 GPUs and 64 Gb/s networking; no mobile user",
+                "conditions_zh": "Llumnix 热迁移，中断时间几乎不随序列长度变化；LLaMA-7B 与 LLaMA-30B；A10 GPU 云虚拟机，64 Gb/s 网络；不涉及移动用户",
+                "evidence": "testbed",
+                "who": "Llumnix (Sun et al.)",
+                "date": "2024-06-05",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2406.03243"
+              },
+              {
+                "metric": "interruption_ms",
+                "value": 45.3,
+                "value_text": "45.3 ms median handover delay (Llama-3.1-8B); 169.0 ms for 70B",
+                "conditions_en": "cctHO, lossy compressed transfer plus prefix prefill; 8,192 tokens, 50 Gbps backhaul parameter; delay computed from prefill times measured on A100 GPUs, no real link",
+                "conditions_zh": "cctHO，有损压缩传输加前缀预填充；8,192 token，回传带宽参数 50 Gbps；时延由 A100 上实测的预填充时间推算，无真实链路",
+                "evidence": "simulated",
+                "who": "cctHO (Lee, Park, Zheng, Park)",
+                "date": "2026-12-21",
+                "entry": "2026-12-23_arxiv-cctho-compressed-kv-cache-handover",
+                "url": "https://arxiv.org/abs/2612.33777"
+              },
+              {
+                "metric": "interruption_ms",
+                "value": 353,
+                "value_text": "353 ms at 8K tokens (229 ms at 4K, 590 ms at 16K)",
+                "conditions_en": "ImpactHO, until enough cache has arrived for 99% of full accuracy; Qwen3-8B, 20 Gbps shared backhaul, Poisson arrivals; re-prefill on an RTX PRO 6000 takes 676 ms at 8K",
+                "conditions_zh": "ImpactHO，计到缓存足以达到完整精度的 99% 为止；Qwen3-8B，共享回传 20 Gbps，泊松到达；RTX PRO 6000 上重新预填充 8K 需 676 ms",
+                "evidence": "simulated",
+                "who": "ImpactHO (Kim et al.)",
+                "date": "2026-08-11",
+                "entry": "2026-08-14_arxiv-impactho-kv-cache-edge-llm-handover",
+                "url": "https://arxiv.org/abs/2608.10545"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Prepare the target before the handover",
+                "name_zh": "切换前预先准备目标侧",
+                "idea_en": "The predicted target rebuilds the stable part of the context by prefill while the source keeps generating and streams only the newly produced cache.",
+                "idea_zh": "预测出的目标侧用预填充重建上下文中已稳定的部分，源侧继续生成，只把新产生的缓存流式发过去。",
+                "strength_en": "Most of the recovery happens while tokens still flow; the gap grew only from 280 to 295 ms between 1K and 4K tokens in the Pallas test.",
+                "strength_zh": "大部分恢复工作在 token 仍在输出时完成；Pallas 测试中上下文从 1K 增到 4K，中断只从 280 ms 增到 295 ms。",
+                "limit_en": "Needs a correct prediction of target and time: with 50 m cells, 37.3% of predicted targets were wrong, and preparation was wasted.",
+                "limit_zh": "需要准确预测目标和时刻：小区边长 50 m 时，37.3% 的目标预测错误，准备工作作废。",
+                "refs": [
+                  {
+                    "label": "Pallas, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2608.16477"
+                  }
+                ]
+              },
+              {
+                "name_en": "Split recovery: prefill part, transfer part",
+                "name_zh": "拆分恢复：一部分预填充，一部分传输",
+                "idea_en": "After the handover the target prefills the start of the context while the rest of the KV cache arrives over the network.",
+                "idea_zh": "切换后，目标侧预填充上下文的前段，其余 KV cache 同时经网络到达。",
+                "strength_en": "Uses compute and link in parallel; in the ctHO authors' simulations it has a shorter delay than either one alone, and no target has to be prepared in advance.",
+                "strength_zh": "计算与链路并行使用；在 ctHO 作者的仿真中，时延短于单独使用任一方式，且无需提前准备目标侧。",
+                "limit_en": "Starts late: at 300 Mbps with a 4K-token context it gave only 2.1% less interruption than plain recomputation in the Pallas authors' runs.",
+                "limit_zh": "启动太晚：在 Pallas 作者的测试中，300 Mbps、4K token 上下文下中断时间只比纯重算少 2.1%。",
+                "refs": [
+                  {
+                    "label": "ctHO, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2603.28018"
+                  },
+                  {
+                    "label": "cctHO, 2026",
+                    "entry": "2026-12-23_arxiv-cctho-compressed-kv-cache-handover",
+                    "url": "https://arxiv.org/abs/2612.33777"
+                  }
+                ]
+              },
+              {
+                "name_en": "Send the important cache entries first",
+                "name_zh": "优先发送重要的缓存条目",
+                "idea_en": "Rank cache entries by importance, send in that order, and let the target resume from a partial cache.",
+                "idea_zh": "按重要性给缓存条目排序并依次发送，目标侧用部分缓存即可继续。",
+                "strength_en": "Degrades gradually when the time window is short; several users can share the link by marginal accuracy gain.",
+                "strength_zh": "时间窗口短时精度逐步下降而非中断；多用户可按边际精度收益分享链路。",
+                "limit_en": "Lossy, and evaluated at multi-gigabit backhaul rates with simulated arrivals.",
+                "limit_zh": "有损，且只在数 Gbps 回传和仿真到达条件下评估。",
+                "refs": [
+                  {
+                    "label": "ImpactHO, 2026",
+                    "entry": "2026-08-14_arxiv-impactho-kv-cache-edge-llm-handover",
+                    "url": "https://arxiv.org/abs/2608.10545"
+                  },
+                  {
+                    "label": "cctHO, 2026",
+                    "entry": "2026-12-23_arxiv-cctho-compressed-kv-cache-handover",
+                    "url": "https://arxiv.org/abs/2612.33777"
+                  }
+                ]
+              },
+              {
+                "name_en": "Live copy in rounds, then switch",
+                "name_zh": "多轮热拷贝后切换",
+                "idea_en": "Copy the finished part of the cache while decoding continues, repeat for the new part, and pause only for the last block; a variant sends tokens and recomputes at the destination.",
+                "idea_zh": "解码不停，先拷贝已完成的缓存，再补拷新增部分，只在最后一块时暂停；另一变体只发 token，在目的端重算。",
+                "strength_en": "Pause is nearly independent of context length on fast networks; the token variant moves 10-100s of KB instead of 1-10s of GB.",
+                "strength_zh": "高速网络上暂停时间几乎与上下文长度无关；token 变体只传几十到几百 KB，而不是 1 至数十 GB。",
+                "limit_en": "The copy must outrun decoding, which holds in a data centre and is not shown on a home link.",
+                "limit_zh": "要求拷贝速度快于解码，数据中心内成立，家庭链路上未见验证。",
+                "refs": [
+                  {
+                    "label": "Llumnix, 2024",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2406.03243"
+                  },
+                  {
+                    "label": "ServerlessLLM, 2024",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2401.14351"
+                  }
+                ]
+              },
+              {
+                "name_en": "Hide the gap with a token buffer",
+                "name_zh": "用 token 缓冲掩盖中断",
+                "idea_en": "Move the generation only once enough generated tokens are buffered to keep the reader supplied during the switch.",
+                "idea_zh": "先攒够已生成的 token，再迁移生成任务，使用户在切换期间仍有内容可读。",
+                "strength_en": "Sends only token identifiers; in trace-driven tests between device and server, 3 to 17 tokens on average were delivered late per migrated request.",
+                "strength_zh": "只需发送 token 编号；在端与服务器之间的轨迹驱动测试中，每个迁移请求平均有 3 至 17 个 token 延后送达。",
+                "limit_en": "Works only when tokens are generated faster than the reader consumes them, and the move has to wait until the buffer is full.",
+                "limit_zh": "只有生成快于用户阅读速度时才有效，而且要等缓冲攒满后才能迁移。",
+                "refs": [
+                  {
+                    "label": "DiSCo, 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2502.11417"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2024-01",
+                "event_en": "ServerlessLLM migrates a running generation by sending tokens and recomputing the cache at the destination.",
+                "event_zh": "ServerlessLLM 通过发送 token 并在目的端重算缓存来迁移正在进行的生成。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2401.14351"
+              },
+              {
+                "date": "2024-06",
+                "event_en": "Llumnix shows 20-30 ms interruptions by copying the cache while decoding continues, inside a data centre.",
+                "event_zh": "Llumnix 在数据中心内边解码边拷贝缓存，中断为 20-30 ms。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2406.03243"
+              },
+              {
+                "date": "2026-03",
+                "event_en": "ctHO formulates handover of an LLM session between base stations as a joint choice of prefill length and transfer rate (simulation).",
+                "event_zh": "ctHO 把基站间的 LLM 会话切换表述为预填充长度与传输速率的联合选择（仿真）。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2603.28018"
+              },
+              {
+                "date": "2026-08",
+                "event_en": "ImpactHO resumes from a partial, importance-ordered cache (simulation).",
+                "event_zh": "ImpactHO 用按重要性排序的部分缓存恢复推理（仿真）。",
+                "entry": "2026-08-14_arxiv-impactho-kv-cache-edge-llm-handover",
+                "url": "https://arxiv.org/abs/2608.10545"
+              },
+              {
+                "date": "2026-08",
+                "event_en": "Pallas prepares the target before the handover and tests the idea on two wired servers.",
+                "event_zh": "Pallas 在切换前准备目标侧，并在两台有线互连的服务器上验证。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.16477"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "cctHO adds an explicit error bound to compressed transfer combined with prefill.",
+                "event_zh": "cctHO 为压缩传输与预填充的组合加入显式误差上界。",
+                "entry": "2026-12-23_arxiv-cctho-compressed-kv-cache-handover",
+                "url": "https://arxiv.org/abs/2612.33777"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "A revised Pallas paper adds a physical test with a moving smartphone.",
+                "event_zh": "Pallas 论文修订版增加了手机移动的实物测试。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.16477"
+              }
+            ],
+            "shipping_en": "No product that moves a running generation between home or mobile providers was found. In servers, NVIDIA Dynamo documents request migration: the prompt and the tokens generated so far are re-sent to another worker; it is off by default and does not support structured (guided-decoding) output.",
+            "shipping_zh": "未找到能在家庭或移动提供方之间迁移进行中生成任务的产品。服务器侧，NVIDIA Dynamo 的文档给出请求迁移功能：把提示词和已生成的 token 重新发给另一个工作节点；该功能默认关闭，且不支持结构化输出（引导解码）。",
+            "shipping_refs": [
+              {
+                "label": "NVIDIA Dynamo request migration (docs v1.3.0)",
+                "entry": null,
+                "url": "https://docs.nvidia.com/dynamo/v1.3.0/user-guides/fault-tolerance/request-migration.md"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No measurement of a running generation moving between two providers connected over Wi-Fi.",
+                "zh": "没有在两台经 Wi-Fi 互连的提供方之间迁移进行中生成任务的实测。"
+              },
+              {
+                "en": "The only physical test with a moving device has three trials, one model and a 588-token context.",
+                "zh": "唯一有移动设备参与的实物测试只有三次试验、一个模型和 588 token 上下文。"
+              },
+              {
+                "en": "Handover studies assume the same model on both sides; none measures moving to a provider running a different model size or quantisation.",
+                "zh": "切换类研究都假定两侧模型相同，没有测量迁往不同规模或不同量化模型的提供方。"
+              },
+              {
+                "en": "Answer quality after a lossy cache transfer was measured only up to 1,024-token contexts in cctHO.",
+                "zh": "cctHO 有损缓存传输后的回答质量只在不超过 1,024 token 的上下文上测过。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "interruption_ms",
+                "records": [
+                  {
+                    "metric": "interruption_ms",
+                    "value": 285.41,
+                    "value_text": "285.41 ms average, standard deviation 3.53 ms, three trials",
+                    "conditions_en": "Pallas, prepared before handover; Qwen3-14B, 588-token context; smartphone moving between two RTX A6000 servers 30 m apart acting as base stations; 300 Mbps between servers; radio technology not named in the text",
+                    "conditions_zh": "Pallas，切换前预先准备；Qwen3-14B，588 token 上下文；手机在相距 30 m、充当基站的两台 RTX A6000 服务器之间移动；服务器间 300 Mbps；文中未说明无线制式",
+                    "evidence": "testbed",
+                    "who": "Pallas (Ding et al.)",
+                    "date": "2026-12-26",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2608.16477"
+                  },
+                  {
+                    "metric": "interruption_ms",
+                    "value": 30,
+                    "value_text": "roughly 20-30 ms (upper end listed)",
+                    "conditions_en": "Llumnix live migration, nearly constant with sequence length; LLaMA-7B and LLaMA-30B; cloud virtual machines with A10 GPUs and 64 Gb/s networking; no mobile user",
+                    "conditions_zh": "Llumnix 热迁移，中断时间几乎不随序列长度变化；LLaMA-7B 与 LLaMA-30B；A10 GPU 云虚拟机，64 Gb/s 网络；不涉及移动用户",
+                    "evidence": "testbed",
+                    "who": "Llumnix (Sun et al.)",
+                    "date": "2024-06-05",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2406.03243"
+                  },
+                  {
+                    "metric": "interruption_ms",
+                    "value": 295,
+                    "value_text": "295 ms",
+                    "conditions_en": "Pallas; Qwen3-32B, 4K-token context, 300 Mbps between two servers on Ethernet; controlled run with a correct target prediction and a 4.04 s preparation window before the handover",
+                    "conditions_zh": "Pallas；Qwen3-32B，4K token 上下文，两台以太网互连服务器间限为 300 Mbps；受控实验，目标预测正确，切换前有 4.04 秒的准备窗口",
+                    "evidence": "emulated",
+                    "who": "Pallas (Ding et al.)",
+                    "date": "2026-12-26",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2608.16477"
+                  },
+                  {
+                    "metric": "interruption_ms",
+                    "value": 2058,
+                    "value_text": "2,058 ms",
+                    "conditions_en": "ctHO (part prefill, part cache transfer, started after handover) as re-run by the Pallas authors; same setting: Qwen3-32B, 4K tokens, 300 Mbps",
+                    "conditions_zh": "ctHO（部分预填充加部分缓存传输，切换后才开始），由 Pallas 作者复测；同一设置：Qwen3-32B，4K token，300 Mbps",
+                    "evidence": "emulated",
+                    "who": "ctHO, measured by the Pallas authors",
+                    "date": "2026-08-17",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2608.16477",
+                    "baseline": true
+                  },
+                  {
+                    "metric": "interruption_ms",
+                    "value": 2103,
+                    "value_text": "2,103 ms",
+                    "conditions_en": "Recomputing the whole context at the target; Qwen3-32B, 4K tokens, 300 Mbps",
+                    "conditions_zh": "在目标侧重新计算全部上下文；Qwen3-32B，4K token，300 Mbps",
+                    "evidence": "emulated",
+                    "who": "Recompute baseline, measured by the Pallas authors",
+                    "date": "2026-08-17",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2608.16477",
+                    "baseline": true
+                  },
+                  {
+                    "metric": "interruption_ms",
+                    "value": 29066,
+                    "value_text": "29,066 ms",
+                    "conditions_en": "Copying the full uncompressed KV cache after handover; Qwen3-32B, 4K tokens, 300 Mbps",
+                    "conditions_zh": "切换后整份复制未压缩 KV cache；Qwen3-32B，4K token，300 Mbps",
+                    "evidence": "emulated",
+                    "who": "Full-copy baseline, measured by the Pallas authors",
+                    "date": "2026-08-17",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2608.16477",
+                    "baseline": true
+                  },
+                  {
+                    "metric": "interruption_ms",
+                    "value": 45.3,
+                    "value_text": "45.3 ms median handover delay (Llama-3.1-8B); 169.0 ms for 70B",
+                    "conditions_en": "cctHO, lossy compressed transfer plus prefix prefill; 8,192 tokens, 50 Gbps backhaul parameter; delay computed from prefill times measured on A100 GPUs, no real link",
+                    "conditions_zh": "cctHO，有损压缩传输加前缀预填充；8,192 token，回传带宽参数 50 Gbps；时延由 A100 上实测的预填充时间推算，无真实链路",
+                    "evidence": "simulated",
+                    "who": "cctHO (Lee, Park, Zheng, Park)",
+                    "date": "2026-12-21",
+                    "entry": "2026-12-23_arxiv-cctho-compressed-kv-cache-handover",
+                    "url": "https://arxiv.org/abs/2612.33777"
+                  },
+                  {
+                    "metric": "interruption_ms",
+                    "value": 353,
+                    "value_text": "353 ms at 8K tokens (229 ms at 4K, 590 ms at 16K)",
+                    "conditions_en": "ImpactHO, until enough cache has arrived for 99% of full accuracy; Qwen3-8B, 20 Gbps shared backhaul, Poisson arrivals; re-prefill on an RTX PRO 6000 takes 676 ms at 8K",
+                    "conditions_zh": "ImpactHO，计到缓存足以达到完整精度的 99% 为止；Qwen3-8B，共享回传 20 Gbps，泊松到达；RTX PRO 6000 上重新预填充 8K 需 676 ms",
+                    "evidence": "simulated",
+                    "who": "ImpactHO (Kim et al.)",
+                    "date": "2026-08-11",
+                    "entry": "2026-08-14_arxiv-impactho-kv-cache-edge-llm-handover",
+                    "url": "https://arxiv.org/abs/2608.10545"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "move-or-recompute-context",
+            "question_en": "When a conversation continues on another device, is it faster to move the KV cache, send only the tokens, or recompute?",
+            "question_zh": "对话换到另一台设备继续时，搬 KV cache、只发 token 还是重新计算更快？",
+            "summary_en": "The answer depends on the ratio of link speed to prefill speed. In two tests on slow devices, fetching a stored cache over Wi-Fi was faster than local prefill: 2.1 s against 13.6 s on a phone, 0.87 s against 12.59 s on a Raspberry Pi Zero 2W. On a Raspberry Pi 5 with 2.4 GHz Wi-Fi 4 and a short prompt it was slightly slower than recomputing (2.89 s against 2.70 s). Combining both paths and scheduling them chunk by chunk gave 1.2-1.4 s on a Jetson over Wi-Fi 6. All of these fetch from a cache server or the cloud, not from a previous provider, and all are the authors' own figures.",
+            "summary_zh": "答案取决于链路速率与预填充速度之比。在两项针对低算力设备的测试中，经 Wi-Fi 取回已存缓存比本地预填充更快：手机上 2.1 秒对 13.6 秒，Raspberry Pi Zero 2W 上 0.87 秒对 12.59 秒。在 Raspberry Pi 5 上，用 2.4 GHz Wi-Fi 4 和短提示词时，则略慢于重算（2.89 秒对 2.70 秒）。把两条路径结合并按块调度，在 Jetson 上经 Wi-Fi 6 可达 1.2-1.4 秒。这些测试都是从缓存服务器或云端取回，而不是从上一台提供方迁移，且均为作者自己报告的数据。",
+            "metrics": [
+              {
+                "id": "resume_ttft_s",
+                "label_en": "Time to first token when resuming",
+                "label_zh": "恢复时的首 token 时延",
+                "unit": "s",
+                "better": "lower"
+              },
+              {
+                "id": "resume_energy_j",
+                "label_en": "Device energy to restore the context",
+                "label_zh": "恢复上下文的设备能耗",
+                "unit": "J",
+                "better": "lower"
+              }
+            ],
+            "records": [
+              {
+                "metric": "resume_ttft_s",
+                "value": 2.1,
+                "value_text": "2.1 s by streaming the cache; 13.6 s by local prefill",
+                "conditions_en": "Redmi K80 Pro phone, Wi-Fi 7 network card, Qwen3-4B 4-bit, 8K-token context; cache fetched from a cloud store, 850 Mbps average; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+                "conditions_zh": "Redmi K80 Pro 手机，Wi-Fi 7 网卡，Qwen3-4B 4 比特，8K token 上下文；缓存取自云存储，平均 850 Mbps；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+                "evidence": "testbed",
+                "who": "SparKV measurement study (Liu et al.)",
+                "date": "2026-04-23",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2604.21231"
+              },
+              {
+                "metric": "resume_ttft_s",
+                "value": 2.6,
+                "value_text": "2.6 s by streaming; 3.4 s by local prefill",
+                "conditions_en": "RTX 5080 laptop, Intel BE200 Wi-Fi, Qwen3-4B 4-bit, 12K-token context; cache fetched from the cloud, 850 Mbps average; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+                "conditions_zh": "RTX 5080 笔记本，Intel BE200 Wi-Fi，Qwen3-4B 4 比特，12K token 上下文；缓存取自云端，平均 850 Mbps；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+                "evidence": "testbed",
+                "who": "SparKV measurement study (Liu et al.)",
+                "date": "2026-04-23",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2604.21231"
+              },
+              {
+                "metric": "resume_ttft_s",
+                "value": 6.1,
+                "value_text": "6.1 s by streaming; 13.3 s by local prefill",
+                "conditions_en": "Jetson AGX 64GB, Intel AX200 Wi-Fi, Llama-3.1-8B 4-bit, 24K-token context; cache fetched from the cloud, 850 Mbps average; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+                "conditions_zh": "Jetson AGX 64GB，Intel AX200 Wi-Fi，Llama-3.1-8B 4 比特，24K token 上下文；缓存取自云端，平均 850 Mbps；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+                "evidence": "testbed",
+                "who": "SparKV measurement study (Liu et al.)",
+                "date": "2026-04-23",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2604.21231"
+              },
+              {
+                "metric": "resume_ttft_s",
+                "value": 1.4,
+                "value_text": "1.2-1.4 s (upper end listed)",
+                "conditions_en": "SparKV, streaming and local prefill scheduled together; Jetson AGX 64GB, Llama-3.1-8B, the paper's representative datasets (its dataset table lists mean lengths of 10K-49K tokens); Wi-Fi 6 in a campus network, 0.64 Gbps average from the cloud",
+                "conditions_zh": "SparKV，流式传输与本地预填充联合调度；Jetson AGX 64GB，Llama-3.1-8B，论文选取的代表性数据集（其数据集表所列平均长度为 10K-49K token）；校园网 Wi-Fi 6，云端到设备平均 0.64 Gbps",
+                "evidence": "testbed",
+                "who": "SparKV (Liu et al.)",
+                "date": "2026-04-23",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2604.21231"
+              },
+              {
+                "metric": "resume_ttft_s",
+                "value": 0.87,
+                "value_text": "0.87 s on a full cache hit; 12.59 s without",
+                "conditions_en": "Raspberry Pi Zero 2W, Gemma-3 270M, about 65-token prompts, 2.25 MB cache fetched from a Raspberry Pi 5 cache server over 2.4 GHz Wi-Fi 4",
+                "conditions_zh": "Raspberry Pi Zero 2W，Gemma-3 270M，约 65 token 提示词，经 2.4 GHz Wi-Fi 4 从 Raspberry Pi 5 缓存服务器取回 2.25 MB 缓存",
+                "evidence": "testbed",
+                "who": "Distributed prompt caching (Matsutani et al., Keio University)",
+                "date": "2026-02-26",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2602.22812"
+              },
+              {
+                "metric": "resume_ttft_s",
+                "value": 2.89,
+                "value_text": "2.89 s on a full cache hit; 2.70 s without",
+                "conditions_en": "Raspberry Pi 5 4GB, Gemma-3 1B, about 334-token prompts, 9.94 MB cache fetched from a Raspberry Pi 5 cache server over 2.4 GHz Wi-Fi 4; fetching is slower than recomputing here",
+                "conditions_zh": "Raspberry Pi 5 4GB，Gemma-3 1B，约 334 token 提示词，经 2.4 GHz Wi-Fi 4 从 Raspberry Pi 5 缓存服务器取回 9.94 MB 缓存；此时取回比重算更慢",
+                "evidence": "testbed",
+                "who": "Distributed prompt caching (Matsutani et al., Keio University)",
+                "date": "2026-02-26",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2602.22812"
+              },
+              {
+                "metric": "resume_ttft_s",
+                "value": 0.577,
+                "value_text": "577 ms from disk; 15.7 s by full prefill",
+                "conditions_en": "No network: 4-bit cache reloaded from the local SSD of an Apple M4 Pro; Gemma 3 12B, 4K-token context. Shows the floor when the state is already on the device",
+                "conditions_zh": "不经网络：Apple M4 Pro 从本机 SSD 重新加载 4 比特缓存；Gemma 3 12B，4K token 上下文。反映状态已在本机时的下限",
+                "evidence": "testbed",
+                "who": "Persistent Q4 KV cache (Shkolnikov)",
+                "date": "2026-02-17",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2603.04428"
+              },
+              {
+                "metric": "resume_ttft_s",
+                "value": 6.3,
+                "value_text": "6.3 s to move the cache; 1.54 s for a full prefill; 0.12 s if the cache stays in place",
+                "conditions_en": "Analytical model: 8B model in 16-bit precision, 6,000-token conversation plus a 300-token prompt, 1 Gb/s between roadside servers, GPU rate of an NVIDIA L4",
+                "conditions_zh": "解析模型：16 比特精度 8B 模型，6,000 token 对话加 300 token 提示词，路侧服务器间 1 Gb/s，按 NVIDIA L4 算力计算",
+                "evidence": "simulated",
+                "who": "HA-KVA (Le)",
+                "date": "2026-12-22",
+                "entry": "2026-12-24_arxiv-handover-aware-kv-cache-auction-vehicular",
+                "url": "https://arxiv.org/abs/2612.37445"
+              },
+              {
+                "metric": "resume_energy_j",
+                "value": 4.8,
+                "value_text": "4.8 J by streaming; 38.7 J by local prefill",
+                "conditions_en": "Redmi K80 Pro, Qwen3-4B 4-bit, 8K tokens, Wi-Fi 7; phone compute power estimated by subtracting idle power; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+                "conditions_zh": "Redmi K80 Pro，Qwen3-4B 4 比特，8K token，Wi-Fi 7；手机算力功耗由总功耗减去空闲功耗估计；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+                "evidence": "testbed",
+                "who": "SparKV measurement study (Liu et al.)",
+                "date": "2026-04-23",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2604.21231"
+              },
+              {
+                "metric": "resume_energy_j",
+                "value": 20.8,
+                "value_text": "20.8 J by streaming; 583.6 J by local prefill",
+                "conditions_en": "Jetson AGX 64GB, Llama-3.1-8B 4-bit, 24K tokens, Intel AX200 Wi-Fi; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+                "conditions_zh": "Jetson AGX 64GB，Llama-3.1-8B 4 比特，24K token，Intel AX200 Wi-Fi；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+                "evidence": "testbed",
+                "who": "SparKV measurement study (Liu et al.)",
+                "date": "2026-04-23",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2604.21231"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Compress and stream the cache",
+                "name_zh": "压缩并流式传输缓存",
+                "idea_en": "Quantise and entropy-code the cache in chunks and pick a compression level for each chunk from the current bandwidth.",
+                "idea_zh": "把缓存分块量化并做熵编码，按当前带宽为每块选择压缩等级。",
+                "strength_en": "CacheGen reports caches 3.5-4.3 times smaller than plain quantisation with little quality loss, and falls back to sending text when bandwidth drops.",
+                "strength_zh": "CacheGen 报告缓存比普通量化小 3.5-4.3 倍且质量损失很小，带宽下降时可退回发送文本。",
+                "limit_en": "Bounded by link throughput; below about 1K tokens CacheGen itself reverts to sending text.",
+                "limit_zh": "受链路吞吐限制；约 1K token 以下时 CacheGen 自身也改为发送文本。",
+                "refs": [
+                  {
+                    "label": "CacheGen, 2023 (SIGCOMM 2024)",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2310.07240"
+                  }
+                ]
+              },
+              {
+                "name_en": "Load and recompute in parallel",
+                "name_zh": "加载与重算并行",
+                "idea_en": "Compute some chunks locally while others arrive, and rebalance as link and processor load change.",
+                "idea_zh": "部分块在本地计算，其余块经网络到达，并随链路与处理器负载变化重新分配。",
+                "strength_en": "Avoids waiting on one bottleneck; SparKV reports up to 1.9 times lower time to first token than CacheGen on a Jetson over Wi-Fi.",
+                "strength_zh": "避免被单一瓶颈拖住；SparKV 报告在 Jetson 上经 Wi-Fi 的首 token 时延最多可降到 CacheGen 的 1/1.9。",
+                "limit_en": "Both ends must run the same model and cache format, and the local processor stays busy.",
+                "limit_zh": "两端必须运行相同模型和缓存格式，且本地处理器持续占用。",
+                "refs": [
+                  {
+                    "label": "Cake, 2024",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2410.03065"
+                  },
+                  {
+                    "label": "SparKV, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2604.21231"
+                  }
+                ]
+              },
+              {
+                "name_en": "Replicate tokens, recompute at the new device",
+                "name_zh": "复制 token，在新设备上重算",
+                "idea_en": "Keep the conversation as token sequences on every candidate provider and let the new one prefill.",
+                "idea_zh": "把对话以 token 序列形式复制到各候选提供方，由新的一方做预填充。",
+                "strength_en": "Very little traffic; DisCEdge cut client request size by a median 90% against sending the full history from the client.",
+                "strength_zh": "流量很小；与客户端每次发送完整历史相比，DisCEdge 的客户端请求大小中位数减少 90%。",
+                "limit_en": "Prefill cost returns at every move: the test used a 0.5B model, and larger models or longer contexts were not covered.",
+                "limit_zh": "每次迁移都要重付预填充代价：测试只用了 0.5B 模型，未覆盖更大模型或更长上下文。",
+                "refs": [
+                  {
+                    "label": "DisCEdge, 2025",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2511.22599"
+                  }
+                ]
+              },
+              {
+                "name_en": "Move the cache during the idle time between turns",
+                "name_zh": "在两轮之间的空闲时间搬运缓存",
+                "idea_en": "Predict when and where the user will return, or take a hint such as the start of typing, and place the cache there in advance.",
+                "idea_zh": "预测用户何时、在哪台提供方返回，或利用开始输入等提示，提前把缓存放到那里。",
+                "strength_en": "Hides even slow transfers: SYMPHONY's analysis of ShareGPT found hints on average 11.3 s before the request.",
+                "strength_zh": "连较慢的传输也能掩盖：SYMPHONY 对 ShareGPT 的分析显示，提示平均比请求早 11.3 秒。",
+                "limit_en": "Wrong predictions waste traffic and memory; the mobility versions (satellite, roadside) are simulations.",
+                "limit_zh": "预测错误会浪费流量和内存；涉及移动性的版本（卫星、路侧）都是仿真。",
+                "refs": [
+                  {
+                    "label": "SYMPHONY, NSDI 2026",
+                    "entry": null,
+                    "url": "https://www.usenix.org/conference/nsdi26/presentation/agarwal"
+                  },
+                  {
+                    "label": "RASP, 2026",
+                    "entry": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+                    "url": "https://arxiv.org/abs/2612.45497"
+                  },
+                  {
+                    "label": "HA-KVA, 2026",
+                    "entry": "2026-12-24_arxiv-handover-aware-kv-cache-auction-vehicular",
+                    "url": "https://arxiv.org/abs/2612.37445"
+                  }
+                ]
+              },
+              {
+                "name_en": "Send only the relevant part of the state",
+                "name_zh": "只发送相关部分的状态",
+                "idea_en": "Select the chunks that matter for the current question and send them in low precision within a bandwidth budget.",
+                "idea_zh": "选出与当前问题相关的块，在带宽预算内以低精度发送。",
+                "strength_en": "FaithKV reports tens to a few hundred KiB per request between different models, keeping raw text on the device.",
+                "strength_zh": "FaithKV 报告在不同模型之间每次请求只需几十到几百 KiB，原始文本留在设备上。",
+                "limit_en": "Needs a trained translator per model pair; transmission time was calculated, not measured on a radio.",
+                "limit_zh": "每对模型需训练一个转换器；传输时间为计算所得，未在无线链路上实测。",
+                "refs": [
+                  {
+                    "label": "FaithKV, 2026",
+                    "entry": "2026-12-21_arxiv-faithkv-device-edge-kv-cache-collaboration-wireless-bandwidth",
+                    "url": "https://arxiv.org/abs/2612.28330"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2023-10",
+                "event_en": "CacheGen shows that a KV cache can be compressed and streamed at an adaptive rate like video.",
+                "event_zh": "CacheGen 表明 KV cache 可以像视频一样压缩并按自适应码率流式传输。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2310.07240"
+              },
+              {
+                "date": "2024-10",
+                "event_en": "Cake loads and computes the cache from both ends at once.",
+                "event_zh": "Cake 同时从两端加载和计算缓存。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2410.03065"
+              },
+              {
+                "date": "2025-11",
+                "event_en": "DisCEdge replicates tokenised context between edge nodes and tests a client that alternates between them.",
+                "event_zh": "DisCEdge 在边缘节点之间复制 token 化上下文，并测试在节点间交替的客户端。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2511.22599"
+              },
+              {
+                "date": "2026-02",
+                "event_en": "A Raspberry Pi study over Wi-Fi 4 measures both a case where fetching the cache wins and one where it loses.",
+                "event_zh": "一项基于 Wi-Fi 4 的 Raspberry Pi 研究同时测得取回缓存更快和更慢的两种情况。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2602.22812"
+              },
+              {
+                "date": "2026-04",
+                "event_en": "SparKV measures cache streaming against local prefill on a phone, a laptop and Jetson boards over Wi-Fi.",
+                "event_zh": "SparKV 在手机、笔记本和 Jetson 上实测经 Wi-Fi 流式取回缓存与本地预填充的对比。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2604.21231"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "RASP places a conversation's cache by predicted return time and future access node (satellite simulation).",
+                "event_zh": "RASP 按预测的返回时间和未来接入节点放置对话缓存（卫星仿真）。",
+                "entry": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+                "url": "https://arxiv.org/abs/2612.45497"
+              }
+            ],
+            "shipping_en": "Building blocks ship, but not cross-device resume. The llama.cpp server can save and restore a slot's cache to a file when a save path is set (disabled by default). LMCache stores and shares caches across engine instances for servers. LM Link (LM Studio with Tailscale, February 2026) lets a device use models that run on another device the user controls; its announcement does not mention moving a cache.",
+            "shipping_zh": "已有构件，但没有跨设备恢复的成品。llama.cpp server 在设置保存路径后可把某个槽位的缓存存成文件再恢复（默认关闭）。LMCache 面向服务器，在引擎实例之间存储和共享缓存。LM Link（LM Studio 与 Tailscale，2026 年 2 月）让一台设备使用用户掌控的另一台设备上运行的模型；其发布文章没有提到迁移缓存。",
+            "shipping_refs": [
+              {
+                "label": "llama.cpp server README",
+                "entry": null,
+                "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md"
+              },
+              {
+                "label": "LMCache README",
+                "entry": null,
+                "url": "https://github.com/LMCache/LMCache"
+              },
+              {
+                "label": "LM Link announcement, 2026",
+                "entry": null,
+                "url": "https://tailscale.com/blog/lm-link-remote-llm-access"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No direct phone-to-laptop or laptop-to-laptop cache transfer over a home Wi-Fi network was measured; the Wi-Fi tests fetch from the cloud or a cache server.",
+                "zh": "没有实测家庭 Wi-Fi 内手机到笔记本或笔记本之间的直接缓存传输；现有 Wi-Fi 测试都从云端或缓存服务器取回。"
+              },
+              {
+                "en": "The break-even link rate as a function of model, context length and device is not mapped on real radios.",
+                "zh": "尚无在真实无线链路上按模型、上下文长度和设备给出的盈亏平衡速率图。"
+              },
+              {
+                "en": "Wi-Fi results use a stationary device; none restores a context while the device roams or its signal weakens.",
+                "zh": "Wi-Fi 结果都针对静止设备，没有在设备漫游或信号变弱时恢复上下文的测试。"
+              },
+              {
+                "en": "Moving a cache between different runtimes or quantisation formats is not evaluated in the sources read.",
+                "zh": "所读来源没有评估在不同运行时或不同量化格式之间搬运缓存。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "resume_ttft_s",
+                "records": [
+                  {
+                    "metric": "resume_ttft_s",
+                    "value": 2.1,
+                    "value_text": "2.1 s by streaming the cache; 13.6 s by local prefill",
+                    "conditions_en": "Redmi K80 Pro phone, Wi-Fi 7 network card, Qwen3-4B 4-bit, 8K-token context; cache fetched from a cloud store, 850 Mbps average; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+                    "conditions_zh": "Redmi K80 Pro 手机，Wi-Fi 7 网卡，Qwen3-4B 4 比特，8K token 上下文；缓存取自云存储，平均 850 Mbps；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+                    "evidence": "testbed",
+                    "who": "SparKV measurement study (Liu et al.)",
+                    "date": "2026-04-23",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2604.21231"
+                  },
+                  {
+                    "metric": "resume_ttft_s",
+                    "value": 2.6,
+                    "value_text": "2.6 s by streaming; 3.4 s by local prefill",
+                    "conditions_en": "RTX 5080 laptop, Intel BE200 Wi-Fi, Qwen3-4B 4-bit, 12K-token context; cache fetched from the cloud, 850 Mbps average; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+                    "conditions_zh": "RTX 5080 笔记本，Intel BE200 Wi-Fi，Qwen3-4B 4 比特，12K token 上下文；缓存取自云端，平均 850 Mbps；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+                    "evidence": "testbed",
+                    "who": "SparKV measurement study (Liu et al.)",
+                    "date": "2026-04-23",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2604.21231"
+                  },
+                  {
+                    "metric": "resume_ttft_s",
+                    "value": 6.1,
+                    "value_text": "6.1 s by streaming; 13.3 s by local prefill",
+                    "conditions_en": "Jetson AGX 64GB, Intel AX200 Wi-Fi, Llama-3.1-8B 4-bit, 24K-token context; cache fetched from the cloud, 850 Mbps average; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+                    "conditions_zh": "Jetson AGX 64GB，Intel AX200 Wi-Fi，Llama-3.1-8B 4 比特，24K token 上下文；缓存取自云端，平均 850 Mbps；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+                    "evidence": "testbed",
+                    "who": "SparKV measurement study (Liu et al.)",
+                    "date": "2026-04-23",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2604.21231"
+                  },
+                  {
+                    "metric": "resume_ttft_s",
+                    "value": 1.4,
+                    "value_text": "1.2-1.4 s (upper end listed)",
+                    "conditions_en": "SparKV, streaming and local prefill scheduled together; Jetson AGX 64GB, Llama-3.1-8B, the paper's representative datasets (its dataset table lists mean lengths of 10K-49K tokens); Wi-Fi 6 in a campus network, 0.64 Gbps average from the cloud",
+                    "conditions_zh": "SparKV，流式传输与本地预填充联合调度；Jetson AGX 64GB，Llama-3.1-8B，论文选取的代表性数据集（其数据集表所列平均长度为 10K-49K token）；校园网 Wi-Fi 6，云端到设备平均 0.64 Gbps",
+                    "evidence": "testbed",
+                    "who": "SparKV (Liu et al.)",
+                    "date": "2026-04-23",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2604.21231"
+                  },
+                  {
+                    "metric": "resume_ttft_s",
+                    "value": 0.87,
+                    "value_text": "0.87 s on a full cache hit; 12.59 s without",
+                    "conditions_en": "Raspberry Pi Zero 2W, Gemma-3 270M, about 65-token prompts, 2.25 MB cache fetched from a Raspberry Pi 5 cache server over 2.4 GHz Wi-Fi 4",
+                    "conditions_zh": "Raspberry Pi Zero 2W，Gemma-3 270M，约 65 token 提示词，经 2.4 GHz Wi-Fi 4 从 Raspberry Pi 5 缓存服务器取回 2.25 MB 缓存",
+                    "evidence": "testbed",
+                    "who": "Distributed prompt caching (Matsutani et al., Keio University)",
+                    "date": "2026-02-26",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2602.22812"
+                  },
+                  {
+                    "metric": "resume_ttft_s",
+                    "value": 2.89,
+                    "value_text": "2.89 s on a full cache hit; 2.70 s without",
+                    "conditions_en": "Raspberry Pi 5 4GB, Gemma-3 1B, about 334-token prompts, 9.94 MB cache fetched from a Raspberry Pi 5 cache server over 2.4 GHz Wi-Fi 4; fetching is slower than recomputing here",
+                    "conditions_zh": "Raspberry Pi 5 4GB，Gemma-3 1B，约 334 token 提示词，经 2.4 GHz Wi-Fi 4 从 Raspberry Pi 5 缓存服务器取回 9.94 MB 缓存；此时取回比重算更慢",
+                    "evidence": "testbed",
+                    "who": "Distributed prompt caching (Matsutani et al., Keio University)",
+                    "date": "2026-02-26",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2602.22812"
+                  },
+                  {
+                    "metric": "resume_ttft_s",
+                    "value": 0.577,
+                    "value_text": "577 ms from disk; 15.7 s by full prefill",
+                    "conditions_en": "No network: 4-bit cache reloaded from the local SSD of an Apple M4 Pro; Gemma 3 12B, 4K-token context. Shows the floor when the state is already on the device",
+                    "conditions_zh": "不经网络：Apple M4 Pro 从本机 SSD 重新加载 4 比特缓存；Gemma 3 12B，4K token 上下文。反映状态已在本机时的下限",
+                    "evidence": "testbed",
+                    "who": "Persistent Q4 KV cache (Shkolnikov)",
+                    "date": "2026-02-17",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2603.04428"
+                  },
+                  {
+                    "metric": "resume_ttft_s",
+                    "value": 6.3,
+                    "value_text": "6.3 s to move the cache; 1.54 s for a full prefill; 0.12 s if the cache stays in place",
+                    "conditions_en": "Analytical model: 8B model in 16-bit precision, 6,000-token conversation plus a 300-token prompt, 1 Gb/s between roadside servers, GPU rate of an NVIDIA L4",
+                    "conditions_zh": "解析模型：16 比特精度 8B 模型，6,000 token 对话加 300 token 提示词，路侧服务器间 1 Gb/s，按 NVIDIA L4 算力计算",
+                    "evidence": "simulated",
+                    "who": "HA-KVA (Le)",
+                    "date": "2026-12-22",
+                    "entry": "2026-12-24_arxiv-handover-aware-kv-cache-auction-vehicular",
+                    "url": "https://arxiv.org/abs/2612.37445"
+                  }
+                ]
+              },
+              {
+                "metric": "resume_energy_j",
+                "records": [
+                  {
+                    "metric": "resume_energy_j",
+                    "value": 4.8,
+                    "value_text": "4.8 J by streaming; 38.7 J by local prefill",
+                    "conditions_en": "Redmi K80 Pro, Qwen3-4B 4-bit, 8K tokens, Wi-Fi 7; phone compute power estimated by subtracting idle power; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+                    "conditions_zh": "Redmi K80 Pro，Qwen3-4B 4 比特，8K token，Wi-Fi 7；手机算力功耗由总功耗减去空闲功耗估计；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+                    "evidence": "testbed",
+                    "who": "SparKV measurement study (Liu et al.)",
+                    "date": "2026-04-23",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2604.21231"
+                  },
+                  {
+                    "metric": "resume_energy_j",
+                    "value": 20.8,
+                    "value_text": "20.8 J by streaming; 583.6 J by local prefill",
+                    "conditions_en": "Jetson AGX 64GB, Llama-3.1-8B 4-bit, 24K tokens, Intel AX200 Wi-Fi; the local prefill it is compared with uses sparse attention (SpargeAttention)",
+                    "conditions_zh": "Jetson AGX 64GB，Llama-3.1-8B 4 比特，24K token，Intel AX200 Wi-Fi；作为对比的本地预填充已用稀疏注意力（SpargeAttention）加速",
+                    "evidence": "testbed",
+                    "who": "SparKV measurement study (Liu et al.)",
+                    "date": "2026-04-23",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2604.21231"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "provider-leaves-or-slows",
+            "question_en": "What happens to the session when a device that is computing it leaves, fails or slows down?",
+            "question_zh": "正在承担计算的设备离开、故障或变慢时，会话会怎样？",
+            "summary_en": "Three answers exist: keep spare state so nothing has to move, let the client replay what the lost device had received, or migrate before a planned exit. On an eight-node edge cluster with injected slowdowns, EdgeVisor needed about 6 to 7 s to detect a slowdown and switch; LinguaLinked, run by the EdgeVisor authors on the same cluster, stayed degraded for 224 s because it put off the change until the answer ended. Petals kept generating at 2.17 steps/s with 1% simulated failures per hop, where restarting from scratch did not finish within an hour. Two server systems report recovery in about 30 s, each by its own definition. None of these tests removes a home device from a Wi-Fi network in mid-answer.",
+            "summary_zh": "现有三类做法：预留冗余状态从而无需搬运；由客户端重放丢失设备曾收到的内容；在计划退出前先迁移。在注入变慢的八节点边缘集群上，EdgeVisor 检测到变慢并切换约需 6 至 7 秒；由 EdgeVisor 作者在同一集群上运行的 LinguaLinked 则有 224 秒处于降级状态，因为它把调整推迟到回答结束之后。Petals 在每跳 1% 的模拟故障率下仍以 2.17 步/秒生成，而从头重启的方式 1 小时内未能完成。两个服务器系统各按自己的定义报告约 30 秒恢复。这些测试都没有在回答进行到一半时让家庭设备离开 Wi-Fi 网络。",
+            "metrics": [
+              {
+                "id": "recovery_s",
+                "label_en": "Time until service recovers",
+                "label_zh": "服务恢复时间",
+                "unit": "s",
+                "better": "lower"
+              },
+              {
+                "id": "steps_under_failure",
+                "label_en": "Generation speed under failures",
+                "label_zh": "故障下的生成速度",
+                "unit": "steps/s",
+                "better": "higher"
+              },
+              {
+                "id": "migration_cut_pct",
+                "label_en": "Migration time saved against copying the full cache",
+                "label_zh": "相对整份复制缓存节省的迁移时间",
+                "unit": "%",
+                "better": "higher"
+              }
+            ],
+            "records": [
+              {
+                "metric": "recovery_s",
+                "value": 6,
+                "value_text": "about 2,000 ms to detect plus about 4,000 ms to switch (6,000-7,000 ms combined)",
+                "conditions_en": "EdgeVisor, injected link and processor slowdowns, no device removed; Llama-3.2-3B and Llama-3.1-8B INT4, 8,192-token prefill; 4 Jetson and 3 Raspberry Pi boards on shaped Ethernet plus one phone on 2.4 GHz Wi-Fi 6",
+                "conditions_zh": "EdgeVisor，注入链路与处理器变慢，未移除设备；Llama-3.2-3B 与 Llama-3.1-8B INT4，8,192 token 预填充；4 块 Jetson 和 3 块 Raspberry Pi 接限速以太网，另有一部手机接 2.4 GHz Wi-Fi 6",
+                "evidence": "emulated",
+                "who": "EdgeVisor (Bian et al., UESTC)",
+                "date": "2026-12-05",
+                "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                "url": "https://arxiv.org/abs/2612.08632"
+              },
+              {
+                "metric": "recovery_s",
+                "value": 224.4,
+                "value_text": "224,433 ms stall (8B model); 158,301 ms (3B model)",
+                "conditions_en": "LinguaLinked, same cluster and injected slowdowns, as measured by the EdgeVisor authors; it runs degraded for this long because it defers the change until the current answer ends",
+                "conditions_zh": "LinguaLinked，同一集群和同样的注入变慢，由 EdgeVisor 作者测得；它把调整推迟到当前回答结束之后，其间一直以降级状态运行",
+                "evidence": "emulated",
+                "who": "LinguaLinked, measured by the EdgeVisor authors",
+                "date": "2026-12-05",
+                "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                "url": "https://arxiv.org/abs/2612.08632",
+                "baseline": true
+              },
+              {
+                "metric": "recovery_s",
+                "value": 35,
+                "value_text": "35 s with one node failed of 8; 30 s and 29 s with one and two nodes failed of 16",
+                "conditions_en": "KevlarFlow, cache copied to other nodes in the background; Llama-3.1-8B over 4 pipeline nodes, one A10 GPU each, 1 Gbps Ethernet, rented cloud nodes",
+                "conditions_zh": "KevlarFlow，后台把缓存复制到其他节点；Llama-3.1-8B 分布在 4 个流水线节点，每节点一块 A10 GPU，1 Gbps 以太网，租用云节点",
+                "evidence": "testbed",
+                "who": "KevlarFlow",
+                "date": "2026-01-30",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2601.22438"
+              },
+              {
+                "metric": "recovery_s",
+                "value": 29.9,
+                "value_text": "29.9 s; 83.3 s when interrupted requests restart from scratch",
+                "conditions_en": "LUMEN, one of eight workers failed; Qwen3-14B on data-centre A800 GPUs; time until latency returns to normal for the whole cluster",
+                "conditions_zh": "LUMEN，八个工作进程中一个失效；Qwen3-14B，数据中心 A800 GPU；计到整个集群时延恢复正常为止",
+                "evidence": "testbed",
+                "who": "LUMEN",
+                "date": "2026-06-16",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2606.17787"
+              },
+              {
+                "metric": "steps_under_failure",
+                "value": 2.17,
+                "value_text": "2.17 steps/s; 0.89 without any cache; restart from scratch did not finish within 1 hour",
+                "conditions_en": "Petals algorithm: client replays stored activations to a replacement server; BLOOM-7.1B, 1,024 tokens, 1% failure chance per hop, failures simulated by resetting stages",
+                "conditions_zh": "Petals 算法：客户端向替补服务器重放已保存的激活值；BLOOM-7.1B，1,024 token，每跳 1% 故障率，通过重置流水线阶段模拟故障",
+                "evidence": "emulated",
+                "who": "Petals (Borzunov et al.)",
+                "date": "2023-12-13",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2312.08361"
+              },
+              {
+                "metric": "steps_under_failure",
+                "value": 7.76,
+                "value_text": "7.76 steps/s; restart from scratch 0.48",
+                "conditions_en": "Same Petals test at 0.1% failure chance per hop; 10.7 steps/s without failures",
+                "conditions_zh": "同一 Petals 测试，每跳 0.1% 故障率；无故障时为 10.7 步/秒",
+                "evidence": "emulated",
+                "who": "Petals (Borzunov et al.)",
+                "date": "2023-12-13",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2312.08361"
+              },
+              {
+                "metric": "migration_cut_pct",
+                "value": 40,
+                "value_text": "40% less migration time than copying the full cache",
+                "conditions_en": "EdgeFlow, planned move of 30% of the hosting nodes; Llama-3.1-70B at 16-bit across 10 consumer and workstation GPU nodes, 512 tokens, 500 Mbps average with 30% variance",
+                "conditions_zh": "EdgeFlow，30% 的承载节点按计划迁出；Llama-3.1-70B 16 比特，分布在 10 个消费级和工作站 GPU 节点，512 token，平均 500 Mbps、波动 30%",
+                "evidence": "emulated",
+                "who": "EdgeFlow (Zhang et al.)",
+                "date": "2026-10-15",
+                "entry": "2026-10-19_arxiv-edgeflow-kv-cache-migration-collaborative-edge",
+                "url": "https://arxiv.org/abs/2610.22172"
+              },
+              {
+                "metric": "migration_cut_pct",
+                "value": 39,
+                "value_text": "39% less migration time than copying the full cache",
+                "conditions_en": "EdgeFlow; Qwen2.5-32B at 16-bit across 6 nodes, half of them moving out, 32 tokens, 900 Mbps average with 30% variance",
+                "conditions_zh": "EdgeFlow；Qwen2.5-32B 16 比特，分布在 6 个节点，其中一半迁出，32 token，平均 900 Mbps、波动 30%",
+                "evidence": "emulated",
+                "who": "EdgeFlow (Zhang et al.)",
+                "date": "2026-10-15",
+                "entry": "2026-10-19_arxiv-edgeflow-kv-cache-migration-collaborative-edge",
+                "url": "https://arxiv.org/abs/2610.22172"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Keep spare state on neighbours",
+                "name_zh": "在邻近设备上保留冗余状态",
+                "idea_en": "Devices hold cache for more of the model than they compute, or copy it in the background, so another device can take over without a transfer.",
+                "idea_zh": "各设备保存的缓存多于自己计算的部分，或在后台复制缓存，使其他设备无需传输即可接手。",
+                "strength_en": "No cache has to cross the network at takeover: EdgeVisor switched in about 6 to 7 s on links shaped to a few megabytes per second.",
+                "strength_zh": "接手时无需经网络搬运缓存：EdgeVisor 在限速到每秒几兆字节的链路上约 6 至 7 秒完成切换。",
+                "limit_en": "Costs memory and speed all the time: EdgeVisor reports 12.9-21.5% more memory and 7.8-15.7% more compute latency, and covers only devices in the same group.",
+                "limit_zh": "持续占用内存并降低速度：EdgeVisor 报告内存多用 12.9-21.5%，计算时延增加 7.8-15.7%，且只覆盖同组设备。",
+                "refs": [
+                  {
+                    "label": "EdgeVisor, 2026",
+                    "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                    "url": "https://arxiv.org/abs/2612.08632"
+                  },
+                  {
+                    "label": "KevlarFlow, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2601.22438"
+                  },
+                  {
+                    "label": "LUMEN, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2606.17787"
+                  }
+                ]
+              },
+              {
+                "name_en": "Client replays past inputs",
+                "name_zh": "客户端重放历史输入",
+                "idea_en": "The client stores what it sent to each stage and replays it to a replacement, which rebuilds the lost cache.",
+                "idea_zh": "客户端保存发给每个阶段的内容，在替补设备上重放以重建丢失的缓存。",
+                "strength_en": "Works for sudden, unannounced loss and for untrusted volunteers; no copies between providers.",
+                "strength_zh": "适用于突然且无预告的丢失，也适用于不受信任的志愿设备；提供方之间无需复制。",
+                "limit_en": "The replacement must already hold the same model layers; replay time grows with the length of the session.",
+                "limit_zh": "替补设备必须已有相同的模型层；重放时间随会话长度增长。",
+                "refs": [
+                  {
+                    "label": "Petals, 2023",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2312.08361"
+                  }
+                ]
+              },
+              {
+                "name_en": "Hybrid migration before a planned exit",
+                "name_zh": "计划退出前的混合迁移",
+                "idea_en": "Copy the cache for some layers and rebuild others from intermediate activations, in parallel, while choosing target nodes jointly.",
+                "idea_zh": "一部分层直接复制缓存，另一部分用中间激活值重建，两者并行，并联合选择目标节点。",
+                "strength_en": "Less traffic than a full copy and less waiting than recomputing.",
+                "strength_zh": "流量少于整份复制，等待少于重新计算。",
+                "limit_en": "Needs warning before the exit; reported at only 32 to 512 tokens of context.",
+                "limit_zh": "需要提前得知退出；只报告了 32 至 512 token 的上下文。",
+                "refs": [
+                  {
+                    "label": "EdgeFlow, 2026",
+                    "entry": "2026-10-19_arxiv-edgeflow-kv-cache-migration-collaborative-edge",
+                    "url": "https://arxiv.org/abs/2610.22172"
+                  }
+                ]
+              },
+              {
+                "name_en": "Rebuild missing layers from the ones that remain",
+                "name_zh": "用保留的层重建缺失的层",
+                "idea_en": "Small regressors predict the cache of omitted layers from exact cache on both sides.",
+                "idea_zh": "用小型回归器，根据两侧保留的精确缓存预测被省略层的缓存。",
+                "strength_en": "RISK-KV omits 18.2-33.3% of the history with under 0.5% change in perplexity on models of 0.5B to 1.5B.",
+                "strength_zh": "RISK-KV 在 0.5B 至 1.5B 模型上省略 18.2-33.3% 的历史缓存，困惑度变化低于 0.5%。",
+                "limit_en": "Tested locally with 512 tokens, without a cross-device transfer.",
+                "limit_zh": "只在本机以 512 token 测试，未做跨设备传输。",
+                "refs": [
+                  {
+                    "label": "RISK-KV, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2610.29544"
+                  }
+                ]
+              },
+              {
+                "name_en": "Choose reliable providers and repair the path once",
+                "name_zh": "选择可靠提供方并对路径修复一次",
+                "idea_en": "Route by a trust score as well as speed, and swap a failed device for one that holds the same layers.",
+                "idea_zh": "路由时同时考虑信任分和速度，设备失效时换成持有相同层的另一台。",
+                "strength_en": "Avoids most breaks in advance; G-TRAC kept 100% success on short outputs where choosing by speed alone stayed below 20%.",
+                "strength_zh": "事先避开大多数中断；G-TRAC 在短输出上保持 100% 成功率，而只按速度选路不到 20%。",
+                "limit_en": "Failures were emulated with fixed probabilities, and outputs were at most 50 tokens.",
+                "limit_zh": "故障按固定概率模拟，输出最多 50 token。",
+                "refs": [
+                  {
+                    "label": "G-TRAC, 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2603.28622"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2023-12",
+                "event_en": "The Petals paper describes generation that survives server loss by replaying client-side state.",
+                "event_zh": "Petals 论文描述了通过重放客户端状态、在服务器丢失后继续生成的方法。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2312.08361"
+              },
+              {
+                "date": "2026-01",
+                "event_en": "KevlarFlow reports recovery in about 30 s on GPU nodes joined by 1 Gbps Ethernet.",
+                "event_zh": "KevlarFlow 报告在 1 Gbps 以太网互连的 GPU 节点上约 30 秒恢复。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2601.22438"
+              },
+              {
+                "date": "2026-07",
+                "event_en": "The current prima.cpp paper (version 3) describes neighbours in its home ring reconnecting when a device leaves, without a recovery-time figure.",
+                "event_zh": "prima.cpp 论文现行版本（第 3 版）描述了设备离开家庭环后相邻设备重新连接，但未给出恢复时间。",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "date": "2026-10",
+                "event_en": "EdgeFlow treats a provider's planned exit as a joint choice of layers to copy and target nodes.",
+                "event_zh": "EdgeFlow 把提供方的计划退出表述为复制哪些层与选择哪些目标节点的联合问题。",
+                "entry": "2026-10-19_arxiv-edgeflow-kv-cache-migration-collaborative-edge",
+                "url": "https://arxiv.org/abs/2610.22172"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "EdgeVisor keeps redundant cache on phones and edge boards to avoid moving it.",
+                "event_zh": "EdgeVisor 在手机和边缘板卡上保留冗余缓存以避免搬运。",
+                "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                "url": "https://arxiv.org/abs/2612.08632"
+              }
+            ],
+            "shipping_en": "Petals is open source and can run a private swarm. The prima.cpp paper lists device join, dropout and selection as features of its open-source system. NVIDIA Dynamo can re-send a broken request to another worker (off by default). No consumer product documenting takeover in mid-answer was found.",
+            "shipping_zh": "Petals 为开源软件，可搭建私有集群。prima.cpp 论文把设备加入、退出和选择列为其开源系统的功能。NVIDIA Dynamo 可把中断的请求重新发给另一个工作节点（默认关闭）。未找到在文档中说明回答进行到一半可由他机接手的消费级产品。",
+            "shipping_refs": [
+              {
+                "label": "Petals repository",
+                "entry": null,
+                "url": "https://github.com/bigscience-workshop/petals"
+              },
+              {
+                "label": "prima.cpp, 2025 (v3 2026)",
+                "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+                "url": "https://arxiv.org/abs/2504.08791"
+              },
+              {
+                "label": "NVIDIA Dynamo request migration (docs v1.3.0)",
+                "entry": null,
+                "url": "https://docs.nvidia.com/dynamo/v1.3.0/user-guides/fault-tolerance/request-migration.md"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No measured case of a phone or laptop leaving a home Wi-Fi network while it holds part of a running generation.",
+                "zh": "没有手机或笔记本在承担部分生成任务时离开家庭 Wi-Fi 网络的实测。"
+              },
+              {
+                "en": "EdgeVisor's tests slow devices down and shape wired links; behaviour after a device disappears is not reported separately.",
+                "zh": "EdgeVisor 的测试是让设备变慢并对有线链路限速，没有单独报告设备消失后的表现。"
+              },
+              {
+                "en": "Planned-exit migration has not been reported above 512 tokens of context, where the cache is far larger.",
+                "zh": "计划退出迁移没有报告 512 token 以上上下文的结果，而那时缓存大得多。"
+              },
+              {
+                "en": "Detection time is rarely separated from recovery time, so the cost of timeouts on a lossy wireless link is unknown.",
+                "zh": "很少把检测时间与恢复时间分开，因此有损无线链路上超时判定的代价不明。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "recovery_s",
+                "records": [
+                  {
+                    "metric": "recovery_s",
+                    "value": 29.9,
+                    "value_text": "29.9 s; 83.3 s when interrupted requests restart from scratch",
+                    "conditions_en": "LUMEN, one of eight workers failed; Qwen3-14B on data-centre A800 GPUs; time until latency returns to normal for the whole cluster",
+                    "conditions_zh": "LUMEN，八个工作进程中一个失效；Qwen3-14B，数据中心 A800 GPU；计到整个集群时延恢复正常为止",
+                    "evidence": "testbed",
+                    "who": "LUMEN",
+                    "date": "2026-06-16",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2606.17787"
+                  },
+                  {
+                    "metric": "recovery_s",
+                    "value": 35,
+                    "value_text": "35 s with one node failed of 8; 30 s and 29 s with one and two nodes failed of 16",
+                    "conditions_en": "KevlarFlow, cache copied to other nodes in the background; Llama-3.1-8B over 4 pipeline nodes, one A10 GPU each, 1 Gbps Ethernet, rented cloud nodes",
+                    "conditions_zh": "KevlarFlow，后台把缓存复制到其他节点；Llama-3.1-8B 分布在 4 个流水线节点，每节点一块 A10 GPU，1 Gbps 以太网，租用云节点",
+                    "evidence": "testbed",
+                    "who": "KevlarFlow",
+                    "date": "2026-01-30",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2601.22438"
+                  },
+                  {
+                    "metric": "recovery_s",
+                    "value": 6,
+                    "value_text": "about 2,000 ms to detect plus about 4,000 ms to switch (6,000-7,000 ms combined)",
+                    "conditions_en": "EdgeVisor, injected link and processor slowdowns, no device removed; Llama-3.2-3B and Llama-3.1-8B INT4, 8,192-token prefill; 4 Jetson and 3 Raspberry Pi boards on shaped Ethernet plus one phone on 2.4 GHz Wi-Fi 6",
+                    "conditions_zh": "EdgeVisor，注入链路与处理器变慢，未移除设备；Llama-3.2-3B 与 Llama-3.1-8B INT4，8,192 token 预填充；4 块 Jetson 和 3 块 Raspberry Pi 接限速以太网，另有一部手机接 2.4 GHz Wi-Fi 6",
+                    "evidence": "emulated",
+                    "who": "EdgeVisor (Bian et al., UESTC)",
+                    "date": "2026-12-05",
+                    "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                    "url": "https://arxiv.org/abs/2612.08632"
+                  },
+                  {
+                    "metric": "recovery_s",
+                    "value": 224.4,
+                    "value_text": "224,433 ms stall (8B model); 158,301 ms (3B model)",
+                    "conditions_en": "LinguaLinked, same cluster and injected slowdowns, as measured by the EdgeVisor authors; it runs degraded for this long because it defers the change until the current answer ends",
+                    "conditions_zh": "LinguaLinked，同一集群和同样的注入变慢，由 EdgeVisor 作者测得；它把调整推迟到当前回答结束之后，其间一直以降级状态运行",
+                    "evidence": "emulated",
+                    "who": "LinguaLinked, measured by the EdgeVisor authors",
+                    "date": "2026-12-05",
+                    "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+                    "url": "https://arxiv.org/abs/2612.08632",
+                    "baseline": true
+                  }
+                ]
+              },
+              {
+                "metric": "steps_under_failure",
+                "records": [
+                  {
+                    "metric": "steps_under_failure",
+                    "value": 2.17,
+                    "value_text": "2.17 steps/s; 0.89 without any cache; restart from scratch did not finish within 1 hour",
+                    "conditions_en": "Petals algorithm: client replays stored activations to a replacement server; BLOOM-7.1B, 1,024 tokens, 1% failure chance per hop, failures simulated by resetting stages",
+                    "conditions_zh": "Petals 算法：客户端向替补服务器重放已保存的激活值；BLOOM-7.1B，1,024 token，每跳 1% 故障率，通过重置流水线阶段模拟故障",
+                    "evidence": "emulated",
+                    "who": "Petals (Borzunov et al.)",
+                    "date": "2023-12-13",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2312.08361"
+                  },
+                  {
+                    "metric": "steps_under_failure",
+                    "value": 7.76,
+                    "value_text": "7.76 steps/s; restart from scratch 0.48",
+                    "conditions_en": "Same Petals test at 0.1% failure chance per hop; 10.7 steps/s without failures",
+                    "conditions_zh": "同一 Petals 测试，每跳 0.1% 故障率；无故障时为 10.7 步/秒",
+                    "evidence": "emulated",
+                    "who": "Petals (Borzunov et al.)",
+                    "date": "2023-12-13",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2312.08361"
+                  }
+                ]
+              },
+              {
+                "metric": "migration_cut_pct",
+                "records": [
+                  {
+                    "metric": "migration_cut_pct",
+                    "value": 40,
+                    "value_text": "40% less migration time than copying the full cache",
+                    "conditions_en": "EdgeFlow, planned move of 30% of the hosting nodes; Llama-3.1-70B at 16-bit across 10 consumer and workstation GPU nodes, 512 tokens, 500 Mbps average with 30% variance",
+                    "conditions_zh": "EdgeFlow，30% 的承载节点按计划迁出；Llama-3.1-70B 16 比特，分布在 10 个消费级和工作站 GPU 节点，512 token，平均 500 Mbps、波动 30%",
+                    "evidence": "emulated",
+                    "who": "EdgeFlow (Zhang et al.)",
+                    "date": "2026-10-15",
+                    "entry": "2026-10-19_arxiv-edgeflow-kv-cache-migration-collaborative-edge",
+                    "url": "https://arxiv.org/abs/2610.22172"
+                  },
+                  {
+                    "metric": "migration_cut_pct",
+                    "value": 39,
+                    "value_text": "39% less migration time than copying the full cache",
+                    "conditions_en": "EdgeFlow; Qwen2.5-32B at 16-bit across 6 nodes, half of them moving out, 32 tokens, 900 Mbps average with 30% variance",
+                    "conditions_zh": "EdgeFlow；Qwen2.5-32B 16 比特，分布在 6 个节点，其中一半迁出，32 token，平均 900 Mbps、波动 30%",
+                    "evidence": "emulated",
+                    "who": "EdgeFlow (Zhang et al.)",
+                    "date": "2026-10-15",
+                    "entry": "2026-10-19_arxiv-edgeflow-kv-cache-migration-collaborative-edge",
+                    "url": "https://arxiv.org/abs/2610.22172"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "link-change-same-provider",
+            "question_en": "What does the user see when the device changes network or access point but the provider stays the same?",
+            "question_zh": "设备换网络或换接入点、但提供方不变时，用户会看到什么？",
+            "summary_en": "If the provider stays put, no KV cache has to move; what is left is the radio gap, any longer path, and whether the stream can be resumed. No source read here measures an LLM token stream across a Wi-Fi access-point roam or a change from Wi-Fi to cellular. The only figures are from an emulated three-hop detour run by the Pallas authors, in which 90th-percentile token spacing reached about 127 to 131 ms. Measurements of leaving Wi-Fi exist for other applications such as video calls, not for LLM traffic, so they are not listed as records.",
+            "summary_zh": "提供方不变时无需搬运 KV cache，剩下的问题是无线中断、路径变长，以及 token 流能否续传。本次所读来源都没有实测 LLM token 流在 Wi-Fi 接入点漫游或从 Wi-Fi 切到蜂窝网时的表现。仅有的数据来自 Pallas 作者模拟的三跳绕行，其中 token 间隔的 90 分位达到约 127 至 131 ms。离开 Wi-Fi 的实测只见于视频通话等其他应用，而非 LLM 流量，因此未列为记录。",
+            "metrics": [
+              {
+                "id": "token_gap_p90_ms",
+                "label_en": "Token spacing, 90th percentile",
+                "label_zh": "token 间隔 90 分位",
+                "unit": "ms",
+                "better": "lower"
+              }
+            ],
+            "records": [
+              {
+                "metric": "token_gap_p90_ms",
+                "value": 126.68,
+                "value_text": "126.68 ms (99th percentile 263.54 ms)",
+                "conditions_en": "Generation stays at the source and tokens are forwarded over three hops; Qwen3-32B; path emulated with virtual Ethernet and Linux routers",
+                "conditions_zh": "生成留在源侧，token 经三跳转发；Qwen3-32B；路径用虚拟以太网和 Linux 路由器模拟",
+                "evidence": "emulated",
+                "who": "Detour forwarding, measured by the Pallas authors (Ding et al.)",
+                "date": "2026-08-17",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.16477"
+              },
+              {
+                "metric": "token_gap_p90_ms",
+                "value": 130.54,
+                "value_text": "130.54 ms",
+                "conditions_en": "Same three-hop forwarding test with Llama-3-8B",
+                "conditions_zh": "同一三跳转发测试，模型为 Llama-3-8B",
+                "evidence": "emulated",
+                "who": "Detour forwarding, measured by the Pallas authors (Ding et al.)",
+                "date": "2026-08-17",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.16477"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Keep the provider and forward tokens",
+                "name_zh": "保持提供方不变并转发 token",
+                "idea_en": "The provider continues to generate and the network carries tokens along a longer path to the device.",
+                "idea_zh": "提供方继续生成，由网络经更长的路径把 token 送到设备。",
+                "strength_en": "No state recovery; in a satellite simulation, keeping the cache in place and relaying tokens met the service target for about 99% of requests.",
+                "strength_zh": "无需恢复状态；在一项卫星仿真中，缓存留在原处并中继 token，约 99% 的请求满足服务目标。",
+                "limit_en": "Delay rises with every extra hop and stays for the rest of the session.",
+                "limit_zh": "每多一跳时延都会增加，并持续到会话结束。",
+                "refs": [
+                  {
+                    "label": "Pallas (Detour baseline), 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2608.16477"
+                  },
+                  {
+                    "label": "RASP, 2026",
+                    "entry": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+                    "url": "https://arxiv.org/abs/2612.45497"
+                  },
+                  {
+                    "label": "ctHO (no-handover case), 2026",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2603.28018"
+                  }
+                ]
+              },
+              {
+                "name_en": "Resume the stream by sequence number",
+                "name_zh": "按序号续传 token 流",
+                "idea_en": "The provider keeps generating and stores events; after reconnecting, the client asks for everything after the last number it received.",
+                "idea_zh": "提供方继续生成并保存事件；客户端重连后请求最后收到的序号之后的全部内容。",
+                "strength_en": "After a dropped connection the client fetches the events it missed; the answer is not generated again.",
+                "strength_zh": "连接断开后，客户端取回错过的事件，回答无需重新生成。",
+                "limit_en": "Repairs the content, not the pause; the provider must buffer output and keep running for an absent client.",
+                "limit_zh": "补齐的是内容而不是停顿；提供方必须缓存输出，并为暂时离线的客户端继续运行。",
+                "refs": [
+                  {
+                    "label": "OpenAI background mode docs",
+                    "entry": null,
+                    "url": "https://developers.openai.com/api/docs/guides/background"
+                  }
+                ]
+              },
+              {
+                "name_en": "One tunnel across networks",
+                "name_zh": "跨网络的单一隧道",
+                "idea_en": "The application sees one inner address while the device changes from Wi-Fi to cellular underneath.",
+                "idea_zh": "设备在底层从 Wi-Fi 换到蜂窝，应用只看到一个内层地址。",
+                "strength_en": "The application keeps one address across the change and needs no modification.",
+                "strength_zh": "换网前后应用使用同一地址，无需改动。",
+                "limit_en": "Measured only with other applications, not an LLM stream: in a 2023 test of a live video call leaving Wi-Fi for a private cellular network, the authors report a gap that ranged from under 1 s to between 1 and 2 s.",
+                "limit_zh": "只在其他应用上测过，不是 LLM 流：2023 年一项测试中，实时视频通话从 Wi-Fi 切到专用蜂窝网，作者报告的中断从不到 1 秒到 1 至 2 秒不等。",
+                "refs": [
+                  {
+                    "label": "Sathya et al., 2023",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2312.15108"
+                  }
+                ]
+              },
+              {
+                "name_en": "Shrink the state so it fits the handover window",
+                "name_zh": "压缩状态以赶上切换窗口",
+                "idea_en": "In split inference the device keeps part of the model; only a compressed intermediate activation follows it to the next edge node.",
+                "idea_zh": "切分推理中设备保留部分模型，只有压缩后的中间激活值随它转到下一个边缘节点。",
+                "strength_en": "MAPLE-Sec sends 160 bytes instead of 1,024; without compression 38% of handovers failed to finish the transfer at 4 Mb/s.",
+                "strength_zh": "MAPLE-Sec 只发 160 字节而非 1,024 字节；不压缩时，4 Mb/s 下 38% 的切换来不及传完。",
+                "limit_en": "A small security classifier on an emulated 5G link, not a chat session with a growing cache.",
+                "limit_zh": "对象是模拟 5G 链路上的小型安全分类模型，而不是缓存不断增长的对话会话。",
+                "refs": [
+                  {
+                    "label": "MAPLE-Sec, 2026",
+                    "entry": "2026-10-29_arxiv-maple-sec-mobility-aware-partitioned-language-model-roaming-iot",
+                    "url": "https://arxiv.org/abs/2610.37147"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2026-08",
+                "event_en": "Pallas quantifies how each forwarding hop raises token spacing when the provider stays behind.",
+                "event_zh": "Pallas 量化了提供方不动时每增加一跳转发对 token 间隔的影响。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2608.16477"
+              },
+              {
+                "date": "2026-10",
+                "event_en": "MAPLE-Sec moves a compressed split-inference state at each emulated handover.",
+                "event_zh": "MAPLE-Sec 在每次模拟切换时迁移压缩后的切分推理状态。",
+                "entry": "2026-10-29_arxiv-maple-sec-mobility-aware-partitioned-language-model-roaming-iot",
+                "url": "https://arxiv.org/abs/2610.37147"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "WifiRoam releases a simulator for access-point handover strategies; it fixes the gap at 200 ms as an input rather than measuring it.",
+                "event_zh": "WifiRoam 发布接入点切换策略仿真器；其中 200 ms 中断是设定的输入，而非测量结果。",
+                "entry": "2026-12-24_arxiv-wifiroam-industrial-handover-simulator",
+                "url": "https://arxiv.org/abs/2612.36973"
+              }
+            ],
+            "shipping_en": "OpenAI's background mode lets a client resume a dropped stream by passing the last sequence number, for responses created with streaming on. LM Link connects a user's own devices whatever network they are on; its announcement does not say what happens to a running answer when the network changes.",
+            "shipping_zh": "OpenAI 的后台模式允许客户端凭最后的序号续传断开的流，前提是创建响应时已开启流式。LM Link 可在任意网络下连接用户自己的设备，但其发布文章没有说明换网时正在生成的回答会怎样。",
+            "shipping_refs": [
+              {
+                "label": "OpenAI background mode docs",
+                "entry": null,
+                "url": "https://developers.openai.com/api/docs/guides/background"
+              },
+              {
+                "label": "LM Link announcement, 2026",
+                "entry": null,
+                "url": "https://tailscale.com/blog/lm-link-remote-llm-access"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No measurement of token gaps while a phone or glasses roam between access points of one home or enterprise Wi-Fi network.",
+                "zh": "没有手机或眼镜在同一家庭或企业 Wi-Fi 网络的接入点之间漫游时 token 间隔的实测。"
+              },
+              {
+                "en": "No study separates the radio gap, transport recovery and stream resumption within one LLM session.",
+                "zh": "没有研究在同一 LLM 会话中区分无线中断、传输层恢复和流续传各自的时间。"
+              },
+              {
+                "en": "No result compares staying with the old provider against moving to one near the new access point on a real wireless LAN.",
+                "zh": "没有在真实无线局域网上比较继续使用原提供方与换到新接入点附近提供方的结果。"
+              },
+              {
+                "en": "The upload side is not covered: what happens to a long prompt or image that is in flight when the link changes.",
+                "zh": "未覆盖上行：链路切换时正在传输的长提示词或图像会怎样。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "token_gap_p90_ms",
+                "records": [
+                  {
+                    "metric": "token_gap_p90_ms",
+                    "value": 126.68,
+                    "value_text": "126.68 ms (99th percentile 263.54 ms)",
+                    "conditions_en": "Generation stays at the source and tokens are forwarded over three hops; Qwen3-32B; path emulated with virtual Ethernet and Linux routers",
+                    "conditions_zh": "生成留在源侧，token 经三跳转发；Qwen3-32B；路径用虚拟以太网和 Linux 路由器模拟",
+                    "evidence": "emulated",
+                    "who": "Detour forwarding, measured by the Pallas authors (Ding et al.)",
+                    "date": "2026-08-17",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2608.16477"
+                  },
+                  {
+                    "metric": "token_gap_p90_ms",
+                    "value": 130.54,
+                    "value_text": "130.54 ms",
+                    "conditions_en": "Same three-hop forwarding test with Llama-3-8B",
+                    "conditions_zh": "同一三跳转发测试，模型为 Llama-3-8B",
+                    "evidence": "emulated",
+                    "who": "Detour forwarding, measured by the Pallas authors (Ding et al.)",
+                    "date": "2026-08-17",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2608.16477"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14380,6 +20798,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14452,6 +20871,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14479,6 +20899,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14524,6 +20945,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14559,6 +20981,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14584,6 +21007,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14613,6 +21037,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14638,6 +21063,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14655,6 +21081,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14672,6 +21099,1853 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": {
+        "schema_version": 1,
+        "topic": "cross-medium-links",
+        "last_reviewed": "2026-12-30",
+        "coverage_en": "Read: the 2 knowledge-base entries on this topic and about 50 outside sources (journal and conference papers, two reviews of cross-medium work, vendor pages and trade press), found by web search and the OpenAlex index in English and Chinese. Many IEEE, Optica, SPIE and IOP papers were read as abstracts only, so some records lack a rate, a depth or a height. Blind spots: Chinese journals outside open indexes, theses, work published before 2017 apart from one item, and airborne reception of sound without a radar or laser, which is not covered as a thread.",
+        "coverage_zh": "已读：本主题在知识库中的 2 篇条目，以及约 50 个外部来源（期刊与会议论文、两篇跨介质方向综述、厂商页面与行业媒体），通过中英文网页搜索和 OpenAlex 索引查得。许多 IEEE、Optica、SPIE、IOP 论文只读到摘要，因此部分记录缺少速率、深度或高度。盲区：未被开放索引收录的中文期刊、学位论文、2017 年以前的工作（仅收录一项），以及不使用雷达或激光、直接在空中接收水下声音的方案（未单列问题）。",
+        "threads": [
+          {
+            "id": "water-to-air-acoustic-uplink",
+            "question_en": "How fast, how deep and through what waves can an airborne radar or laser read data from an underwater sound source, with no relay on the surface?",
+            "question_zh": "不设水面中继时，空中的雷达或激光读取水下声源所发数据，速率能到多少、声源能放多深、能承受多大的波浪？",
+            "summary_en": "Sound from the underwater transmitter makes the surface vibrate by micrometres, and a millimetre-wave radar or a laser Doppler vibrometer (LDV) in the air reads the vibration. Reported rates stay between a few and a few hundred bit/s, and the highest one opened here (400 bps) dates from 2018. More recent work moved outdoors: a 2026 laser-vibrometer system reports bit-error-free communication in Qiandao Lake, in trials at depths up to 62 m, but its abstract gives no data rate. Waves are the main limit: the 2018 radar system decoded up to 16 cm peak-to-peak and got nothing through at 22 cm.",
+            "summary_zh": "水下声源让水面产生微米级振动，空中的毫米波雷达或激光多普勒测振仪（LDV）读取该振动。已报道的速率在几 bit/s 到几百 bit/s 之间，本页读到的最高值（400 bps）出自 2018 年。近年的进展在于走向户外：2026 年一套激光测振系统报告在千岛湖实现无误码通信，试验深度最大 62 米，但摘要未给出速率。波浪是主要限制：2018 年的雷达系统在峰峰值 16 厘米以内可以解码，到 22 厘米时吞吐降为零。",
+            "metrics": [
+              {
+                "id": "data_rate",
+                "label_en": "Data rate",
+                "label_zh": "数据速率",
+                "unit": "bit/s",
+                "better": "higher"
+              },
+              {
+                "id": "source_depth",
+                "label_en": "Depth of the underwater source",
+                "label_zh": "水下声源深度",
+                "unit": "m",
+                "better": "higher"
+              },
+              {
+                "id": "receiver_height",
+                "label_en": "Receiver height above the water",
+                "label_zh": "接收端距水面高度",
+                "unit": "m",
+                "better": "higher"
+              },
+              {
+                "id": "wave_height",
+                "label_en": "Surface wave tolerated (peak to peak)",
+                "label_zh": "可承受的水面波高（峰峰值）",
+                "unit": "cm",
+                "better": "higher"
+              }
+            ],
+            "records": [
+              {
+                "metric": "data_rate",
+                "value": 400,
+                "value_text": "400 bps (16-QAM); 200 bps with QPSK, 100 bps with BPSK",
+                "conditions_en": "Millimetre-wave FMCW radar, 100 Hz of acoustic bandwidth (100 to 200 Hz), OFDM; water tank and a swimming pool",
+                "conditions_zh": "毫米波 FMCW 雷达，声学带宽 100 Hz（100–200 Hz），OFDM；水箱与游泳池",
+                "evidence": "testbed",
+                "who": "TARF (Tonolini and Adib, MIT)",
+                "date": "2018-08-07",
+                "entry": null,
+                "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos563/papers/waterair.pdf"
+              },
+              {
+                "metric": "data_rate",
+                "value": 200,
+                "value_text": "200 bps with four 2FSK channels, bit error rate below 3.2%",
+                "conditions_en": "Millimetre-wave radar, four parallel 2FSK channels under a noisy sea-like setting; the abstract does not separate experiment from simulation and gives no depth or height",
+                "conditions_zh": "毫米波雷达，四路并行 2FSK，类海面噪声环境；摘要未区分实验与仿真部分，也未给出深度和高度",
+                "evidence": "simulated",
+                "who": "Cui et al.",
+                "date": "2026-03-10",
+                "entry": null,
+                "url": "https://doi.org/10.1109/jiot.2026.3672713"
+              },
+              {
+                "metric": "data_rate",
+                "value": 75,
+                "value_text": "75 bps: the paper describes low bit error rates for FSK and PSK at 50 and 75 bps; errors rise clearly at 100 bps",
+                "conditions_en": "77 GHz commercial radar reading a transmitter that does not cooperate; natural lake, speaker 20 cm deep",
+                "conditions_zh": "77 GHz 商用雷达读取非合作发射机；天然湖泊，扬声器深 20 厘米",
+                "evidence": "field",
+                "who": "SURF (Mollahosseini et al., Princeton and MIT)",
+                "date": "2024-12-04",
+                "entry": null,
+                "url": "https://par.nsf.gov/servlets/purl/10599660"
+              },
+              {
+                "metric": "data_rate",
+                "value": 3,
+                "value_text": "3 bps, bit error rate 0 at -8 dB signal-to-noise ratio",
+                "conditions_en": "77–81 GHz radar 0.35 m above the water, source 0.3 m deep, BFSK; 1.2 m by 0.8 m tank",
+                "conditions_zh": "77–81 GHz 雷达距水面 0.35 米，声源深 0.3 米，BFSK；1.2 米 × 0.8 米水箱",
+                "evidence": "testbed",
+                "who": "Du et al. (Shandong University of Science and Technology)",
+                "date": "2024-11-04",
+                "entry": null,
+                "url": "https://www.mdpi.com/2077-1312/12/11/1989"
+              },
+              {
+                "metric": "source_depth",
+                "value": 62,
+                "value_text": "Trials at depths up to 62 m; bit-error-free communication reported",
+                "conditions_en": "Laser Doppler vibrometer; Qiandao Lake, deep-water and near-shore sites, horizontal offset up to 5.2 m; the abstract says \"depth (up to 62 m)\" without naming what sits at that depth, taken here as the underwater transducer; data rate and laser height not in the abstract",
+                "conditions_zh": "激光多普勒测振仪；千岛湖深水与近岸试验，水平偏移最大 5.2 米；摘要只写“深度（最大 62 米）”，未说明是何物的深度，本页按水下换能器深度记录；摘要未给出速率和激光高度",
+                "evidence": "field",
+                "who": "Qian et al.",
+                "date": "2026-05",
+                "entry": null,
+                "url": "https://doi.org/10.1109/oceans66983.2026.11617185"
+              },
+              {
+                "metric": "source_depth",
+                "value": 5,
+                "value_text": "5 m, sound pressure level 170 dB",
+                "conditions_en": "FMCW millimetre-wave radar, multi-carrier (OFDM) with on-off keying; water tank; data rate not in the abstract",
+                "conditions_zh": "FMCW 毫米波雷达，多载波（OFDM）加 OOK；水池；摘要未给出速率",
+                "evidence": "testbed",
+                "who": "Tan et al.",
+                "date": "2025-02-25",
+                "entry": null,
+                "url": "https://doi.org/10.1117/12.3056073"
+              },
+              {
+                "metric": "source_depth",
+                "value": 3.5,
+                "value_text": "3.5 m under water, together with 10.8 m above it",
+                "conditions_en": "Laser Doppler vibrometer; anechoic tank; data rate not in the abstract",
+                "conditions_zh": "激光多普勒测振仪；消声水池；摘要未给出速率",
+                "evidence": "testbed",
+                "who": "LACMC (Qian et al.)",
+                "date": "2024-12-17",
+                "entry": null,
+                "url": "https://doi.org/10.1109/joe.2024.3487240"
+              },
+              {
+                "metric": "source_depth",
+                "value": 2.7,
+                "value_text": "95% of coded data bits decoded at 2.7 m; 93.6% of uncoded bits at 1 m",
+                "conditions_en": "77 GHz radar, BFSK at 50 bps, code rate 0.1; swimming pool",
+                "conditions_zh": "77 GHz 雷达，BFSK 50 bps，码率 0.1；游泳池",
+                "evidence": "testbed",
+                "who": "SURF (Mollahosseini et al., Princeton and MIT)",
+                "date": "2024-12-04",
+                "entry": null,
+                "url": "https://par.nsf.gov/servlets/purl/10599660"
+              },
+              {
+                "metric": "receiver_height",
+                "value": 10.8,
+                "value_text": "10.8 m above the water, source 3.5 m deep",
+                "conditions_en": "Laser Doppler vibrometer; anechoic tank; the authors put millimetre-wave radar schemes at about 1 m above the water",
+                "conditions_zh": "激光多普勒测振仪；消声水池；作者称毫米波雷达方案约为水面上方 1 米",
+                "evidence": "testbed",
+                "who": "LACMC (Qian et al.)",
+                "date": "2024-12-17",
+                "entry": null,
+                "url": "https://doi.org/10.1109/joe.2024.3487240"
+              },
+              {
+                "metric": "receiver_height",
+                "value": 0.3,
+                "value_text": "30 cm above the water, source 30 cm deep",
+                "conditions_en": "Millimetre-wave radar in the wave test; water tank, BPSK",
+                "conditions_zh": "毫米波雷达，波浪测试时的布置；水箱，BPSK",
+                "evidence": "testbed",
+                "who": "TARF (Tonolini and Adib, MIT)",
+                "date": "2018-08-07",
+                "entry": null,
+                "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos563/papers/waterair.pdf"
+              },
+              {
+                "metric": "wave_height",
+                "value": 16,
+                "value_text": "Decodes up to 16 cm peak to peak; little loss up to 6 cm; zero throughput at 22 cm",
+                "conditions_en": "Hand-made 2–3 Hz waves, radar 30 cm above and speaker 30 cm below the surface, BPSK; water tank",
+                "conditions_zh": "人工造波 2–3 Hz，雷达距水面 30 厘米，扬声器深 30 厘米，BPSK；水箱",
+                "evidence": "testbed",
+                "who": "TARF (Tonolini and Adib, MIT)",
+                "date": "2018-08-07",
+                "entry": null,
+                "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos563/papers/waterair.pdf"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Millimetre-wave radar on the surface vibration",
+                "name_zh": "毫米波雷达读取水面振动",
+                "idea_en": "An FMCW radar tracks the phase of the surface reflection; filtering and phase unwrapping separate the acoustic vibration from the slower waves.",
+                "idea_zh": "FMCW 雷达跟踪水面回波相位，通过滤波和相位解缠把声致振动与较慢的波浪分开。",
+                "strength_en": "Uses commercial radar chips; a drone-carried version detected a single tone from an inflatable pool.",
+                "strength_zh": "可用商用雷达芯片；已有无人机搭载版本在充气水池上检出单音信号。",
+                "limit_en": "Reported heights are about 1 m or less above the water, and TARF's throughput falls quickly when the two ends are not vertically aligned. Tan et al. note that the radar's low sampling rate limits the usable bandwidth.",
+                "limit_zh": "已报道的雷达高度约为水面上方 1 米或更低；TARF 中收发两端在垂直方向未对准时吞吐迅速下降。Tan 等指出雷达采样率低，限制了可用带宽。",
+                "refs": [
+                  {
+                    "label": "TARF, 2018",
+                    "entry": null,
+                    "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos563/papers/waterair.pdf"
+                  },
+                  {
+                    "label": "SURF, 2024",
+                    "entry": null,
+                    "url": "https://par.nsf.gov/servlets/purl/10599660"
+                  },
+                  {
+                    "label": "Qu et al., 2021",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/joe.2021.3120373"
+                  },
+                  {
+                    "label": "LACMC, 2024",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/joe.2024.3487240"
+                  },
+                  {
+                    "label": "Tan et al., 2025",
+                    "entry": null,
+                    "url": "https://doi.org/10.1117/12.3056073"
+                  }
+                ]
+              },
+              {
+                "name_en": "Laser Doppler vibrometry",
+                "name_zh": "激光多普勒测振",
+                "idea_en": "A laser beam replaces the radar and measures the same vibration with finer resolution.",
+                "idea_zh": "用激光束代替雷达测量同一振动，分辨率更高。",
+                "strength_en": "Longer stand-off: 10.8 m above the water in a tank, where the same authors put radar schemes at about 1 m and millimetre-level resolution.",
+                "strength_zh": "工作高度更大：水池中达到水面上方 10.8 米；同一作者称雷达方案约为 1 米、分辨率为毫米级。",
+                "limit_en": "Needs beam alignment; speckle noise appears when the laser and the water move relative to each other.",
+                "limit_zh": "需要光束对准；激光与水面相对运动时会出现散斑噪声。",
+                "refs": [
+                  {
+                    "label": "LACMC, 2024",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/joe.2024.3487240"
+                  },
+                  {
+                    "label": "Lake trial, 2026",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/oceans66983.2026.11617185"
+                  },
+                  {
+                    "label": "Speckle suppression, 2026",
+                    "entry": null,
+                    "url": "https://doi.org/10.1088/1742-6596/3265/1/012019"
+                  }
+                ]
+              },
+              {
+                "name_en": "Diversity and multi-carrier signalling",
+                "name_zh": "分集与多载波传输",
+                "idea_en": "Several radar channels are merged, or several narrow carriers are sent at once, to survive waves and use the small bandwidth.",
+                "idea_zh": "合并多个雷达通道，或同时发送多个窄带载波，以对抗波浪并用好有限带宽。",
+                "strength_en": "Authors report better results on wavy water without a new sensor; a four-channel 2FSK scheme is reported at 200 bps with a bit error rate below 3.2%.",
+                "strength_zh": "作者报告无需新传感器即可改善波动水面上的性能；四路 2FSK 方案报告速率 200 bps、误码率低于 3.2%。",
+                "limit_en": "The results come from tanks, a field experiment without figures in its abstract, and a study whose abstract does not separate experiment from simulation.",
+                "limit_zh": "结果来自水池、一次摘要未给数字的外场试验，以及一项摘要未区分实验与仿真的研究。",
+                "refs": [
+                  {
+                    "label": "Zeng et al., 2025",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/joe.2024.3503769"
+                  },
+                  {
+                    "label": "Cui et al., 2026",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/jiot.2026.3672713"
+                  },
+                  {
+                    "label": "Tan et al., 2025",
+                    "entry": null,
+                    "url": "https://doi.org/10.1117/12.3056073"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2018-08",
+                "event_en": "TARF shows an underwater speaker read by an airborne radar at up to 400 bps in a tank and a swimming pool.",
+                "event_zh": "TARF 在水箱和游泳池中演示空中雷达读取水下扬声器信号，速率最高 400 bps。",
+                "entry": null,
+                "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos563/papers/waterair.pdf"
+              },
+              {
+                "date": "2021-12",
+                "event_en": "A closed-form end-to-end channel model is published with experiments; signals at 3.6 to 4.4 kHz are detected.",
+                "event_zh": "端到端信道的闭式模型连同实验发表，检测到 3.6–4.4 kHz 信号。",
+                "entry": null,
+                "url": "https://doi.org/10.1109/joe.2021.3120373"
+              },
+              {
+                "date": "2024-12",
+                "event_en": "SURF decodes a transmitter that does not cooperate, in a pool and a lake, turning the link into an eavesdropping question as well.",
+                "event_zh": "SURF 在泳池和湖中解出非合作发射机的数据，使该链路同时成为窃听问题。",
+                "entry": null,
+                "url": "https://par.nsf.gov/servlets/purl/10599660"
+              },
+              {
+                "date": "2024-12",
+                "event_en": "A laser vibrometer replaces the radar and reaches 10.8 m above the water in a tank.",
+                "event_zh": "以激光测振仪取代雷达，在水池中工作高度达到水面上方 10.8 米。",
+                "entry": null,
+                "url": "https://doi.org/10.1109/joe.2024.3487240"
+              },
+              {
+                "date": "2026-05",
+                "event_en": "The laser system is tested outdoors in Qiandao Lake at depths up to 62 m.",
+                "event_zh": "激光测振系统在千岛湖开展户外试验，深度最大 62 米。",
+                "entry": null,
+                "url": "https://doi.org/10.1109/oceans66983.2026.11617185"
+              }
+            ],
+            "shipping_en": "No product was found that reads underwater sound through surface vibration. The published systems are laboratory prototypes built from commercial radar modules or laser vibrometers.",
+            "shipping_zh": "未发现通过水面振动读取水下声信号的产品。已发表的系统都是用商用雷达模块或激光测振仪搭建的实验样机。",
+            "shipping_refs": [
+              {
+                "label": "SURF prototype with a commercial radar, 2024",
+                "entry": null,
+                "url": "https://par.nsf.gov/servlets/purl/10599660"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No open-sea trial with a data rate, a depth and a sea state reported together.",
+                "zh": "没有同时给出速率、深度和海况的开阔海域试验。"
+              },
+              {
+                "en": "No data link measured from a flying drone: the SURF drone test detected a single tone over an inflatable pool.",
+                "zh": "没有从飞行中的无人机上实测的数据链路：SURF 的无人机试验只在充气水池上检出单音信号。"
+              },
+              {
+                "en": "No decoding shown in waves of 22 cm peak to peak or more.",
+                "zh": "没有在峰峰值 22 厘米及以上的波浪中解码的结果。"
+              },
+              {
+                "en": "The deep results (62 m lake, 5 m tank) do not state the data rate in the text that could be read, so rate against depth is unknown.",
+                "zh": "深度较大的结果（湖中 62 米、水池 5 米）在可读到的文本中均未给出速率，因此速率随深度的变化尚不清楚。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "data_rate",
+                "records": [
+                  {
+                    "metric": "data_rate",
+                    "value": 75,
+                    "value_text": "75 bps: the paper describes low bit error rates for FSK and PSK at 50 and 75 bps; errors rise clearly at 100 bps",
+                    "conditions_en": "77 GHz commercial radar reading a transmitter that does not cooperate; natural lake, speaker 20 cm deep",
+                    "conditions_zh": "77 GHz 商用雷达读取非合作发射机；天然湖泊，扬声器深 20 厘米",
+                    "evidence": "field",
+                    "who": "SURF (Mollahosseini et al., Princeton and MIT)",
+                    "date": "2024-12-04",
+                    "entry": null,
+                    "url": "https://par.nsf.gov/servlets/purl/10599660"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 3,
+                    "value_text": "3 bps, bit error rate 0 at -8 dB signal-to-noise ratio",
+                    "conditions_en": "77–81 GHz radar 0.35 m above the water, source 0.3 m deep, BFSK; 1.2 m by 0.8 m tank",
+                    "conditions_zh": "77–81 GHz 雷达距水面 0.35 米，声源深 0.3 米，BFSK；1.2 米 × 0.8 米水箱",
+                    "evidence": "testbed",
+                    "who": "Du et al. (Shandong University of Science and Technology)",
+                    "date": "2024-11-04",
+                    "entry": null,
+                    "url": "https://www.mdpi.com/2077-1312/12/11/1989"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 400,
+                    "value_text": "400 bps (16-QAM); 200 bps with QPSK, 100 bps with BPSK",
+                    "conditions_en": "Millimetre-wave FMCW radar, 100 Hz of acoustic bandwidth (100 to 200 Hz), OFDM; water tank and a swimming pool",
+                    "conditions_zh": "毫米波 FMCW 雷达，声学带宽 100 Hz（100–200 Hz），OFDM；水箱与游泳池",
+                    "evidence": "testbed",
+                    "who": "TARF (Tonolini and Adib, MIT)",
+                    "date": "2018-08-07",
+                    "entry": null,
+                    "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos563/papers/waterair.pdf"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 200,
+                    "value_text": "200 bps with four 2FSK channels, bit error rate below 3.2%",
+                    "conditions_en": "Millimetre-wave radar, four parallel 2FSK channels under a noisy sea-like setting; the abstract does not separate experiment from simulation and gives no depth or height",
+                    "conditions_zh": "毫米波雷达，四路并行 2FSK，类海面噪声环境；摘要未区分实验与仿真部分，也未给出深度和高度",
+                    "evidence": "simulated",
+                    "who": "Cui et al.",
+                    "date": "2026-03-10",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/jiot.2026.3672713"
+                  }
+                ]
+              },
+              {
+                "metric": "source_depth",
+                "records": [
+                  {
+                    "metric": "source_depth",
+                    "value": 62,
+                    "value_text": "Trials at depths up to 62 m; bit-error-free communication reported",
+                    "conditions_en": "Laser Doppler vibrometer; Qiandao Lake, deep-water and near-shore sites, horizontal offset up to 5.2 m; the abstract says \"depth (up to 62 m)\" without naming what sits at that depth, taken here as the underwater transducer; data rate and laser height not in the abstract",
+                    "conditions_zh": "激光多普勒测振仪；千岛湖深水与近岸试验，水平偏移最大 5.2 米；摘要只写“深度（最大 62 米）”，未说明是何物的深度，本页按水下换能器深度记录；摘要未给出速率和激光高度",
+                    "evidence": "field",
+                    "who": "Qian et al.",
+                    "date": "2026-05",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/oceans66983.2026.11617185"
+                  },
+                  {
+                    "metric": "source_depth",
+                    "value": 5,
+                    "value_text": "5 m, sound pressure level 170 dB",
+                    "conditions_en": "FMCW millimetre-wave radar, multi-carrier (OFDM) with on-off keying; water tank; data rate not in the abstract",
+                    "conditions_zh": "FMCW 毫米波雷达，多载波（OFDM）加 OOK；水池；摘要未给出速率",
+                    "evidence": "testbed",
+                    "who": "Tan et al.",
+                    "date": "2025-02-25",
+                    "entry": null,
+                    "url": "https://doi.org/10.1117/12.3056073"
+                  },
+                  {
+                    "metric": "source_depth",
+                    "value": 3.5,
+                    "value_text": "3.5 m under water, together with 10.8 m above it",
+                    "conditions_en": "Laser Doppler vibrometer; anechoic tank; data rate not in the abstract",
+                    "conditions_zh": "激光多普勒测振仪；消声水池；摘要未给出速率",
+                    "evidence": "testbed",
+                    "who": "LACMC (Qian et al.)",
+                    "date": "2024-12-17",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/joe.2024.3487240"
+                  },
+                  {
+                    "metric": "source_depth",
+                    "value": 2.7,
+                    "value_text": "95% of coded data bits decoded at 2.7 m; 93.6% of uncoded bits at 1 m",
+                    "conditions_en": "77 GHz radar, BFSK at 50 bps, code rate 0.1; swimming pool",
+                    "conditions_zh": "77 GHz 雷达，BFSK 50 bps，码率 0.1；游泳池",
+                    "evidence": "testbed",
+                    "who": "SURF (Mollahosseini et al., Princeton and MIT)",
+                    "date": "2024-12-04",
+                    "entry": null,
+                    "url": "https://par.nsf.gov/servlets/purl/10599660"
+                  }
+                ]
+              },
+              {
+                "metric": "receiver_height",
+                "records": [
+                  {
+                    "metric": "receiver_height",
+                    "value": 10.8,
+                    "value_text": "10.8 m above the water, source 3.5 m deep",
+                    "conditions_en": "Laser Doppler vibrometer; anechoic tank; the authors put millimetre-wave radar schemes at about 1 m above the water",
+                    "conditions_zh": "激光多普勒测振仪；消声水池；作者称毫米波雷达方案约为水面上方 1 米",
+                    "evidence": "testbed",
+                    "who": "LACMC (Qian et al.)",
+                    "date": "2024-12-17",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/joe.2024.3487240"
+                  },
+                  {
+                    "metric": "receiver_height",
+                    "value": 0.3,
+                    "value_text": "30 cm above the water, source 30 cm deep",
+                    "conditions_en": "Millimetre-wave radar in the wave test; water tank, BPSK",
+                    "conditions_zh": "毫米波雷达，波浪测试时的布置；水箱，BPSK",
+                    "evidence": "testbed",
+                    "who": "TARF (Tonolini and Adib, MIT)",
+                    "date": "2018-08-07",
+                    "entry": null,
+                    "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos563/papers/waterair.pdf"
+                  }
+                ]
+              },
+              {
+                "metric": "wave_height",
+                "records": [
+                  {
+                    "metric": "wave_height",
+                    "value": 16,
+                    "value_text": "Decodes up to 16 cm peak to peak; little loss up to 6 cm; zero throughput at 22 cm",
+                    "conditions_en": "Hand-made 2–3 Hz waves, radar 30 cm above and speaker 30 cm below the surface, BPSK; water tank",
+                    "conditions_zh": "人工造波 2–3 Hz，雷达距水面 30 厘米，扬声器深 30 厘米，BPSK；水箱",
+                    "evidence": "testbed",
+                    "who": "TARF (Tonolini and Adib, MIT)",
+                    "date": "2018-08-07",
+                    "entry": null,
+                    "url": "https://www.cs.princeton.edu/courses/archive/spring21/cos563/papers/waterair.pdf"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "air-to-water-laser-acoustic-downlink",
+            "question_en": "How much data can an aircraft send to a deep underwater receiver by using a laser to make sound in the water?",
+            "question_zh": "飞行平台用激光在水中激发声波，能向深处的水下接收机传多少数据？",
+            "summary_en": "A pulsed laser heats or breaks down the water at the surface and the resulting sound carries the data down. Two laboratory experiments report 8 bit/s; a third sent one bit per laser pulse at 10 pulses per second, which this page counts as 10 bit/s. Figures above 1 kbit/s are calculated, not measured. The laser cannot fire faster on one spot because a vapour cloud blocks the next pulse (above 16 Hz in one laboratory setup). A fluctuating surface is a serious problem: one 2026 experiment measured raw bit error rates of 0.15 to 0.39. The field result found, 140 m in a lake, measured sound propagation and reported no data transfer.",
+            "summary_zh": "脉冲激光在水面处加热或击穿水体，由此产生的声波把数据带到水下。两项实验室实验报告 8 bit/s；另一项以每秒 10 个激光脉冲、每脉冲 1 比特发送，本页折算为 10 bit/s。超过 1 kbit/s 的数字是计算值，不是实测。激光不能在同一点上打得更快，因为汽泡云会阻挡下一个脉冲（某实验装置中的门限为 16 Hz）。波动水面影响很大：2026 年一项实验测得原始误码率为 0.15–0.39。找到的外场结果（湖中 140 米）测的是声传播，没有报告数据传输。",
+            "metrics": [
+              {
+                "id": "data_rate",
+                "label_en": "Data rate",
+                "label_zh": "数据速率",
+                "unit": "bit/s",
+                "better": "higher"
+              },
+              {
+                "id": "raw_ber",
+                "label_en": "Raw bit error rate",
+                "label_zh": "原始误码率",
+                "unit": "ratio",
+                "better": "lower"
+              },
+              {
+                "id": "sound_range",
+                "label_en": "Underwater range of the laser-made sound",
+                "label_zh": "激光致声的水下传播距离",
+                "unit": "m",
+                "better": "higher"
+              }
+            ],
+            "records": [
+              {
+                "metric": "data_rate",
+                "value": 10,
+                "value_text": "10 bit/s, derived here: the paper sends a bit pattern at a 10 Hz pulse repetition rate with one bit per pulse period, and states no bit rate itself",
+                "conditions_en": "Nd:YAG laser, on-off keying with peak detection, hydrophone at most 30 cm from the focus; glass tank 0.8 m high; the 10 bit/s is derived on this page (the paper sends a bit pattern at a 10 Hz pulse repetition rate with one bit per pulse period and states no bit rate itself); no measured error rate given for this test",
+                "conditions_zh": "Nd:YAG 激光，OOK 加峰值检测，水听器距焦点不超过 30 厘米；高 0.8 米的玻璃水箱；10 bit/s 为本页推算值（论文以 10 Hz 脉冲重复频率、每个脉冲周期 1 比特发送比特序列，自身未给出比特率），该测试未给出实测误码率",
+                "evidence": "testbed",
+                "who": "PDOOK (Islam et al., UMBC)",
+                "date": "2022-10-21",
+                "entry": null,
+                "url": "https://par.nsf.gov/servlets/purl/10418122"
+              },
+              {
+                "metric": "data_rate",
+                "value": 8,
+                "value_text": "8 bit/s; error rate below 1e-5 when 25 mJ reaches the surface",
+                "conditions_en": "1064 nm laser, time-slot-hopping pulse-position modulation, 10 ms slots; still water in a laboratory tank",
+                "conditions_zh": "1064 nm 激光，跳时隙脉冲位置调制，时隙 10 ms；实验室水池，静水",
+                "evidence": "testbed",
+                "who": "He et al. (Guilin University of Electronic Technology)",
+                "date": "2022-09",
+                "entry": null,
+                "url": "https://www.researching.cn/ArticlePdf/m00001/2022/49/18/1806002.pdf"
+              },
+              {
+                "metric": "data_rate",
+                "value": 8,
+                "value_text": "8 bps with zero bit errors",
+                "conditions_en": "Optical breakdown, laser energy modulated; range within a metre, laboratory",
+                "conditions_zh": "光击穿机制，调制激光能量；距离在 1 米以内，实验室",
+                "evidence": "testbed",
+                "who": "Zhang et al.",
+                "date": "2025-02-03",
+                "entry": null,
+                "url": "https://doi.org/10.1088/1402-4896/adad1b"
+              },
+              {
+                "metric": "data_rate",
+                "value": 1409.8,
+                "value_text": "1409.8 bit/s for OFAM-3D (moving focus, e = 4 and n = 2); 95.55 bit/s for OFAM-1D with a fixed focus (n = 2)",
+                "conditions_en": "Simulated text transmission (7-bit characters) at a 320 Hz pulse rate; the laboratory laser ran at up to 40 Hz",
+                "conditions_zh": "按 320 Hz 脉冲重复频率对文本传输（7 比特字符）仿真得出；实验所用激光器最高 40 Hz",
+                "evidence": "simulated",
+                "who": "OFAM (Mahmud et al., UMBC)",
+                "date": "2024-02-08",
+                "entry": null,
+                "url": "https://par.nsf.gov/servlets/purl/10530993"
+              },
+              {
+                "metric": "raw_ber",
+                "value": 0.2813,
+                "value_text": "0.1538 to 0.3942, average about 0.2813, over a 104-bit payload",
+                "conditions_en": "1064 nm Q-switched laser, on-off keying, no coding; fluctuating water surface under laboratory control",
+                "conditions_zh": "1064 nm 调 Q 激光，OOK，无编码；实验室可控的波动水面",
+                "evidence": "testbed",
+                "who": "Xie et al.",
+                "date": "2026-07",
+                "entry": null,
+                "url": "https://doi.org/10.1109/iscit70453.2026.11695364"
+              },
+              {
+                "metric": "sound_range",
+                "value": 140,
+                "value_text": "About 190 dB sound pressure level, measured at up to 140 m; no data sent",
+                "conditions_en": "532 nm laser on a floating platform, boat-mounted hydrophones; Lake Glendora, United States; from the laboratory's news release as carried by phys.org; a 2022 review by Mahmud et al. cites up to 300 m for the same 2010 to 2011 tests",
+                "conditions_zh": "532 nm 激光器置于浮动平台，船载水听器接收；美国 Glendora 湖；数据出自该实验室的新闻稿（由 phys.org 转载）；Mahmud 等 2022 年的综述对 2010–2011 年同一批试验给出的距离为最远 300 米",
+                "evidence": "field",
+                "who": "U.S. Naval Research Laboratory",
+                "date": "2011-01-12",
+                "entry": null,
+                "url": "https://phys.org/news/2011-01-nrl-field-laser-acoustic-propagation.html"
+              },
+              {
+                "metric": "sound_range",
+                "value": 300,
+                "value_text": "Low bit error rate reported at 300 m depth with 50 and 60 mJ pulses",
+                "conditions_en": "Simulated from source levels measured in a tank, with ambient ocean noise added",
+                "conditions_zh": "以水箱实测声源级为输入并加入海洋环境噪声的仿真",
+                "evidence": "simulated",
+                "who": "OFAM (Mahmud et al., UMBC)",
+                "date": "2024-02-08",
+                "entry": null,
+                "url": "https://par.nsf.gov/servlets/purl/10530993"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Optical breakdown (nonlinear)",
+                "name_zh": "光击穿（非线性）",
+                "idea_en": "A focused high-energy pulse turns a small volume of water into plasma; its expansion makes a loud, broadband click.",
+                "idea_zh": "聚焦的高能脉冲把小块水体变成等离子体，其膨胀产生响亮的宽带声脉冲。",
+                "strength_en": "Loud: a review puts its energy conversion at up to 10%, against 0.1% for heating.",
+                "strength_zh": "声源级高：综述给出的能量转换效率最高 10%，热膨胀方式为 0.1%。",
+                "limit_en": "Vapour clouds cap the repetition rate; the focus must sit at the right depth, which waves disturb.",
+                "limit_zh": "汽泡云限制重复频率；焦点须落在合适深度，波浪会破坏这一条件。",
+                "refs": [
+                  {
+                    "label": "Photoacoustic review (Mahmud et al.)",
+                    "entry": null,
+                    "url": "https://par.nsf.gov/servlets/purl/10333730"
+                  },
+                  {
+                    "label": "He et al., 2022",
+                    "entry": null,
+                    "url": "https://www.researching.cn/ArticlePdf/m00001/2022/49/18/1806002.pdf"
+                  },
+                  {
+                    "label": "Xie et al., 2026",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/iscit70453.2026.11695364"
+                  }
+                ]
+              },
+              {
+                "name_en": "Heating without breakdown (linear)",
+                "name_zh": "热膨胀（线性）",
+                "idea_en": "A weaker, fast-repeating laser heats the surface so that it expands and contracts at the modulation rate.",
+                "idea_zh": "用能量较低、重复频率高的激光加热水面，使其按调制频率胀缩。",
+                "strength_en": "Allows ordinary modulation: the entry's tank setup uses a 10 to 50 kHz laser with pulse-width modulation and polar codes.",
+                "strength_zh": "可使用常规调制：本库条目的水箱装置采用 10–50 kHz 激光，配合脉宽调制与极化码。",
+                "limit_en": "Weak sound; the coding gains in that work are simulated over an additive-noise channel.",
+                "limit_zh": "声音弱；该工作的编码增益来自加性噪声信道仿真。",
+                "refs": [
+                  {
+                    "label": "Polar code with PWM, 2026",
+                    "entry": "2026-12-30_uwa-laser-acoustic-polar-pwm-air-water",
+                    "url": "https://doi.org/10.13682/j.issn.2095-6533.2026.06.002"
+                  },
+                  {
+                    "label": "Photoacoustic review (Mahmud et al.)",
+                    "entry": null,
+                    "url": "https://par.nsf.gov/servlets/purl/10333730"
+                  }
+                ]
+              },
+              {
+                "name_en": "Moving the focus or spacing the pulses",
+                "name_zh": "移动焦点或拉开脉冲间隔",
+                "idea_en": "The laser focus is scanned to fresh water, or the code leaves empty slots so the vapour cloud can clear.",
+                "idea_zh": "让焦点扫描到新的水体，或在编码中留出空时隙，等汽泡云消散。",
+                "strength_en": "By its authors' analysis a pulse-position scheme gives 3.2 times the bit rate of on-off keying; in another experiment scanning gave 7.4 times the signal of a fixed spot.",
+                "strength_zh": "据作者分析，脉冲位置方案的比特率为 OOK 的 3.2 倍；另一项实验中，扫描方式的信号幅度为固定点的 7.4 倍。",
+                "limit_en": "Still starts from tens of pulses per second in the setups measured.",
+                "limit_zh": "实测装置的起点仍是每秒几十个脉冲。",
+                "refs": [
+                  {
+                    "label": "Pulse-position scheme (Islam et al.)",
+                    "entry": null,
+                    "url": "https://par.nsf.gov/servlets/purl/10530996"
+                  },
+                  {
+                    "label": "OFAM, 2024",
+                    "entry": null,
+                    "url": "https://par.nsf.gov/servlets/purl/10530993"
+                  },
+                  {
+                    "label": "Scanning focus, 2026",
+                    "entry": null,
+                    "url": "https://doi.org/10.3390/opt7030044"
+                  }
+                ]
+              },
+              {
+                "name_en": "Passive converters and sub-terahertz waves",
+                "name_zh": "无源转换器与亚太赫兹波",
+                "idea_en": "Cheap absorbers placed at the water turn light into sound, or a sub-terahertz beam replaces the laser because water absorbs it strongly.",
+                "idea_zh": "在水中布放廉价吸收体把光转成声，或利用水对亚太赫兹波的强吸收，以其代替激光。",
+                "strength_en": "The passive relay needed 27 microjoules where direct generation needed 25 joules, by its authors' figures.",
+                "strength_zh": "据作者数据，无源中继所需激光能量为 27 微焦，直接致声为 25 焦。",
+                "limit_en": "The first needs hardware in the water; the second has models and preliminary results only.",
+                "limit_zh": "前者需要在水中布放器件；后者目前只有模型和初步结果。",
+                "refs": [
+                  {
+                    "label": "Passive relay (Ji et al., 2021)",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/mcom.001.2000607"
+                  },
+                  {
+                    "label": "AquaTera, 2026",
+                    "entry": null,
+                    "url": "https://doi.org/10.1145/3789514.3792056"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2011-01",
+                "event_en": "The U.S. Naval Research Laboratory reports laser-made sound measured at 140 m in a lake, after about 3 m in the laboratory.",
+                "event_zh": "美国海军研究实验室报告在湖中 140 米处测到激光致声，此前实验室距离约 3 米。",
+                "entry": null,
+                "url": "https://phys.org/news/2011-01-nrl-field-laser-acoustic-propagation.html"
+              },
+              {
+                "date": "2022-09",
+                "event_en": "An 8 bit/s tank link with slot hopping and FPGA coding is reported from Guilin.",
+                "event_zh": "桂林电子科技大学报道采用跳时隙与 FPGA 编解码的 8 bit/s 水池链路。",
+                "entry": null,
+                "url": "https://www.researching.cn/ArticlePdf/m00001/2022/49/18/1806002.pdf"
+              },
+              {
+                "date": "2024-02",
+                "event_en": "OFAM changes focus and energy to get around the vapour cloud; its 1.4 kbit/s figure is calculated.",
+                "event_zh": "OFAM 通过改变焦点和能量规避汽泡云；其 1.4 kbit/s 为计算值。",
+                "entry": null,
+                "url": "https://par.nsf.gov/servlets/purl/10530993"
+              },
+              {
+                "date": "2026-07",
+                "event_en": "A controlled test puts numbers on the effect of a moving surface: average raw bit error rate about 0.28.",
+                "event_zh": "受控实验量化了水面波动的影响：平均原始误码率约 0.28。",
+                "entry": null,
+                "url": "https://doi.org/10.1109/iscit70453.2026.11695364"
+              },
+              {
+                "date": "2026-11",
+                "event_en": "Polar codes are combined with pulse-width modulation on a 10 to 50 kHz laser; the gain is simulated.",
+                "event_zh": "极化码与脉宽调制结合，用于 10–50 kHz 激光；增益为仿真结果。",
+                "entry": "2026-12-30_uwa-laser-acoustic-polar-pwm-air-water",
+                "url": "https://doi.org/10.13682/j.issn.2095-6533.2026.06.002"
+              }
+            ],
+            "shipping_en": "No product was found. The systems are laboratory benches, most with pulsed lasers at 1064 nm.",
+            "shipping_zh": "未发现产品。现有系统均为实验室装置，多使用 1064 nm 脉冲激光器。",
+            "shipping_refs": [
+              {
+                "label": "Photoacoustic review, on field testing",
+                "entry": null,
+                "url": "https://par.nsf.gov/servlets/purl/10333730"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No data transfer reported from a laser on an aircraft or drone; the lake test fired from a floating platform.",
+                "zh": "没有激光器装在飞机或无人机上的数据传输报道；湖试是从浮动平台发射。"
+              },
+              {
+                "en": "No measured bit rate above about 10 bit/s with an error rate and a range in the sources read.",
+                "zh": "所读资料中没有同时给出误码率和距离、且实测速率高于约 10 bit/s 的结果。"
+              },
+              {
+                "en": "No measured link beyond metre-scale tanks that carries data; the 300 m figure is simulated.",
+                "zh": "没有超出米级水箱的实测数据链路；300 米为仿真结果。"
+              },
+              {
+                "en": "No coded transmission tested over a moving surface: the coding gains read here were simulated without waves.",
+                "zh": "没有在波动水面上测试过编码传输：所读到的编码增益均为不含波浪的仿真。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "data_rate",
+                "records": [
+                  {
+                    "metric": "data_rate",
+                    "value": 8,
+                    "value_text": "8 bps with zero bit errors",
+                    "conditions_en": "Optical breakdown, laser energy modulated; range within a metre, laboratory",
+                    "conditions_zh": "光击穿机制，调制激光能量；距离在 1 米以内，实验室",
+                    "evidence": "testbed",
+                    "who": "Zhang et al.",
+                    "date": "2025-02-03",
+                    "entry": null,
+                    "url": "https://doi.org/10.1088/1402-4896/adad1b"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 10,
+                    "value_text": "10 bit/s, derived here: the paper sends a bit pattern at a 10 Hz pulse repetition rate with one bit per pulse period, and states no bit rate itself",
+                    "conditions_en": "Nd:YAG laser, on-off keying with peak detection, hydrophone at most 30 cm from the focus; glass tank 0.8 m high; the 10 bit/s is derived on this page (the paper sends a bit pattern at a 10 Hz pulse repetition rate with one bit per pulse period and states no bit rate itself); no measured error rate given for this test",
+                    "conditions_zh": "Nd:YAG 激光，OOK 加峰值检测，水听器距焦点不超过 30 厘米；高 0.8 米的玻璃水箱；10 bit/s 为本页推算值（论文以 10 Hz 脉冲重复频率、每个脉冲周期 1 比特发送比特序列，自身未给出比特率），该测试未给出实测误码率",
+                    "evidence": "testbed",
+                    "who": "PDOOK (Islam et al., UMBC)",
+                    "date": "2022-10-21",
+                    "entry": null,
+                    "url": "https://par.nsf.gov/servlets/purl/10418122"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 8,
+                    "value_text": "8 bit/s; error rate below 1e-5 when 25 mJ reaches the surface",
+                    "conditions_en": "1064 nm laser, time-slot-hopping pulse-position modulation, 10 ms slots; still water in a laboratory tank",
+                    "conditions_zh": "1064 nm 激光，跳时隙脉冲位置调制，时隙 10 ms；实验室水池，静水",
+                    "evidence": "testbed",
+                    "who": "He et al. (Guilin University of Electronic Technology)",
+                    "date": "2022-09",
+                    "entry": null,
+                    "url": "https://www.researching.cn/ArticlePdf/m00001/2022/49/18/1806002.pdf"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 1409.8,
+                    "value_text": "1409.8 bit/s for OFAM-3D (moving focus, e = 4 and n = 2); 95.55 bit/s for OFAM-1D with a fixed focus (n = 2)",
+                    "conditions_en": "Simulated text transmission (7-bit characters) at a 320 Hz pulse rate; the laboratory laser ran at up to 40 Hz",
+                    "conditions_zh": "按 320 Hz 脉冲重复频率对文本传输（7 比特字符）仿真得出；实验所用激光器最高 40 Hz",
+                    "evidence": "simulated",
+                    "who": "OFAM (Mahmud et al., UMBC)",
+                    "date": "2024-02-08",
+                    "entry": null,
+                    "url": "https://par.nsf.gov/servlets/purl/10530993"
+                  }
+                ]
+              },
+              {
+                "metric": "raw_ber",
+                "records": [
+                  {
+                    "metric": "raw_ber",
+                    "value": 0.2813,
+                    "value_text": "0.1538 to 0.3942, average about 0.2813, over a 104-bit payload",
+                    "conditions_en": "1064 nm Q-switched laser, on-off keying, no coding; fluctuating water surface under laboratory control",
+                    "conditions_zh": "1064 nm 调 Q 激光，OOK，无编码；实验室可控的波动水面",
+                    "evidence": "testbed",
+                    "who": "Xie et al.",
+                    "date": "2026-07",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/iscit70453.2026.11695364"
+                  }
+                ]
+              },
+              {
+                "metric": "sound_range",
+                "records": [
+                  {
+                    "metric": "sound_range",
+                    "value": 140,
+                    "value_text": "About 190 dB sound pressure level, measured at up to 140 m; no data sent",
+                    "conditions_en": "532 nm laser on a floating platform, boat-mounted hydrophones; Lake Glendora, United States; from the laboratory's news release as carried by phys.org; a 2022 review by Mahmud et al. cites up to 300 m for the same 2010 to 2011 tests",
+                    "conditions_zh": "532 nm 激光器置于浮动平台，船载水听器接收；美国 Glendora 湖；数据出自该实验室的新闻稿（由 phys.org 转载）；Mahmud 等 2022 年的综述对 2010–2011 年同一批试验给出的距离为最远 300 米",
+                    "evidence": "field",
+                    "who": "U.S. Naval Research Laboratory",
+                    "date": "2011-01-12",
+                    "entry": null,
+                    "url": "https://phys.org/news/2011-01-nrl-field-laser-acoustic-propagation.html"
+                  },
+                  {
+                    "metric": "sound_range",
+                    "value": 300,
+                    "value_text": "Low bit error rate reported at 300 m depth with 50 and 60 mJ pulses",
+                    "conditions_en": "Simulated from source levels measured in a tank, with ambient ocean noise added",
+                    "conditions_zh": "以水箱实测声源级为输入并加入海洋环境噪声的仿真",
+                    "evidence": "simulated",
+                    "who": "OFAM (Mahmud et al., UMBC)",
+                    "date": "2024-02-08",
+                    "entry": null,
+                    "url": "https://par.nsf.gov/servlets/purl/10530993"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "optical-through-surface",
+            "question_en": "What data rate can a light beam hold straight through a moving water surface, and over what water and air distance?",
+            "question_zh": "光束直接穿过起伏的水面能维持多高的速率？水中和空气中的距离各是多少？",
+            "summary_en": "The optical results on this page run from megabits to gigabits per second. Reported demonstrations include 5.5 Gbps over 21 m of water and 5 m of air (2017) and, with beam tracking through generated waves, 850 Mbit/s to 1.25 Gb/s over 0.14 m of water. Outdoors the figures are 87 Mbit/s for a pre-aligned link in a Red Sea canal and 10 Mbit/s between a moving underwater vehicle and a tracking drone in a river. The surface bends the beam, so recent work is mostly about tracking or widening it. The rates come with water paths from 14 cm to 21 m, so rate alone is not a fair comparison.",
+            "summary_zh": "本页的光链路结果在每秒兆比特到吉比特量级。已报道的演示包括：穿过 21 米水和 5 米空气的 5.5 Gbps（2017 年）；在人工造波下采用光束跟踪、水中路径 0.14 米时的 850 Mbit/s 至 1.25 Gb/s。到了户外，红海水道中预先对准的链路为 87 Mbit/s，河流中移动水下机器人与跟踪无人机之间为 10 Mbit/s。水面会使光束偏折，因此近年工作主要围绕光束跟踪或扩束。各结果的水中路径从 14 厘米到 21 米不等，不能只看速率。",
+            "metrics": [
+              {
+                "id": "data_rate",
+                "label_en": "Data rate",
+                "label_zh": "数据速率",
+                "unit": "Mbit/s",
+                "better": "higher"
+              },
+              {
+                "id": "water_path",
+                "label_en": "Path length in water",
+                "label_zh": "水中路径长度",
+                "unit": "m",
+                "better": "higher"
+              }
+            ],
+            "records": [
+              {
+                "metric": "data_rate",
+                "value": 5500,
+                "value_text": "5.5 Gbps, bit error rate 2.47e-3 downlink and 2.92e-3 uplink",
+                "conditions_en": "520 nm laser diode, 32-QAM OFDM with power loading; 5 m air and 21 m water; the abstract does not describe the site, the water surface or the alignment",
+                "conditions_zh": "520 nm 激光二极管，32-QAM OFDM 加功率加载；空气 5 米、水 21 米；摘要未说明试验场所、水面状态和对准方式",
+                "evidence": "testbed",
+                "who": "Chen et al.",
+                "date": "2017-06-19",
+                "entry": null,
+                "url": "https://doi.org/10.1364/oe.25.014760"
+              },
+              {
+                "metric": "data_rate",
+                "value": 2200,
+                "value_text": "2.2 Gbit/s in real time, carrying four 4K video streams",
+                "conditions_en": "OFDM optical link; 3.6 m water and 8 m air; the abstract does not describe the site or the water surface",
+                "conditions_zh": "OFDM 光链路；水 3.6 米、空气 8 米；摘要未说明试验场所和水面状态",
+                "evidence": "testbed",
+                "who": "Shao et al.",
+                "date": "2020-06-12",
+                "entry": null,
+                "url": "https://doi.org/10.1109/jlt.2020.3001864"
+              },
+              {
+                "metric": "data_rate",
+                "value": 1250,
+                "value_text": "Up to 1.25 Gb/s with PAM4; packet loss falls from 75% to 11% with beam tracking",
+                "conditions_en": "Laser diode with a MEMS steering mirror, generated waves; 0.14 m water and 1.2 m air, laboratory tank",
+                "conditions_zh": "激光二极管加 MEMS 转向镜，人工造波；水 0.14 米、空气 1.2 米，实验室水箱",
+                "evidence": "testbed",
+                "who": "Di et al. (Chinese University of Hong Kong)",
+                "date": "2021-10-16",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2110.13001"
+              },
+              {
+                "metric": "data_rate",
+                "value": 850,
+                "value_text": "850 Mbit/s with tracking, 50 Mbit/s without",
+                "conditions_en": "Image-based beam tracking, waves and a moving receiver; 0.14 m water and 1.83 m air, laboratory tank",
+                "conditions_zh": "图像式光束跟踪，有波浪且接收端移动；水 0.14 米、空气 1.83 米，实验室水箱",
+                "evidence": "testbed",
+                "who": "Di et al. (Chinese University of Hong Kong)",
+                "date": "2024-04-09",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2404.15334"
+              },
+              {
+                "metric": "data_rate",
+                "value": 87,
+                "value_text": "87 Mbit/s in real time over 50 minutes",
+                "conditions_en": "Wide-beam laser, aligned beforehand; turbid water in a canal of the Red Sea",
+                "conditions_zh": "宽光束激光，预先对准；红海水道浑浊水体",
+                "evidence": "field",
+                "who": "Sun et al. (KAUST)",
+                "date": "2020-09",
+                "entry": null,
+                "url": "https://doi.org/10.1109/access.2020.3020878"
+              },
+              {
+                "metric": "data_rate",
+                "value": 44,
+                "value_text": "44 Mbit/s net",
+                "conditions_en": "Drone carrying a photodetector, 4-QAM OFDM, no alignment structure; 2.3 m water and 3.5 m air, diving pool",
+                "conditions_zh": "无人机携带光电探测器，4-QAM OFDM，无对准结构；水 2.3 米、空气 3.5 米，潜水池",
+                "evidence": "testbed",
+                "who": "Sun et al. (KAUST)",
+                "date": "2020-09",
+                "entry": null,
+                "url": "https://doi.org/10.1109/access.2020.3020878"
+              },
+              {
+                "metric": "data_rate",
+                "value": 17.1,
+                "value_text": "17.1 Mbit/s when aligned under 12 mm wave amplitude; 17.4 Mbit/s in still water with 5 cm lateral offset",
+                "conditions_en": "Ultraviolet (UVA) diffuse line-of-sight uplink, NRZ on-off keying; site not described in the abstract",
+                "conditions_zh": "紫外（UVA）漫射视距上行链路，NRZ-OOK；摘要未说明试验场所",
+                "evidence": "testbed",
+                "who": "Guo et al.",
+                "date": "2024-08",
+                "entry": null,
+                "url": "https://doi.org/10.1109/access.2024.3438107"
+              },
+              {
+                "metric": "data_rate",
+                "value": 10,
+                "value_text": "10 Mbps held for 146 s",
+                "conditions_en": "Moving underwater vehicle to a drone that follows it by camera, 31 Hz control loop; river; distances not in the abstract",
+                "conditions_zh": "移动水下机器人（ROV）对视觉跟踪无人机，控制环 31 Hz；河流；摘要未给出距离",
+                "evidence": "field",
+                "who": "Liao et al.",
+                "date": "2026-07-20",
+                "entry": null,
+                "url": "https://doi.org/10.1364/ol.605490"
+              },
+              {
+                "metric": "data_rate",
+                "value": 5.04,
+                "value_text": "5.04 Mbps both ways, bit error rate below 1e-3",
+                "conditions_en": "AmphiLight: 520 nm laser diode with a MEMS steering mirror and ultrasonic wave sensing; swimming pool and water tank; reach of 6.5 m in air and 2.5 m in water measured separately",
+                "conditions_zh": "AmphiLight：520 nm 激光二极管加 MEMS 转向镜和超声测波；游泳池与水箱；空气 6.5 米与水中 2.5 米的距离为分别测得",
+                "evidence": "testbed",
+                "who": "AmphiLight (Carver et al., Dartmouth)",
+                "date": "2020-02",
+                "entry": null,
+                "url": "https://www.cs.columbia.edu/~xia/publication/nsdi20-amphilight/nsdi20-amphilight.pdf"
+              },
+              {
+                "metric": "data_rate",
+                "value": 1,
+                "value_text": "1 Mbit/s over 1 MHz, both directions",
+                "conditions_en": "Blue LED modems held in line by aluminium rods; coastal ocean water",
+                "conditions_zh": "蓝光 LED 调制解调器，用铝杆固定对准；近岸海水",
+                "evidence": "field",
+                "who": "Enhos et al. (Northeastern University)",
+                "date": "2022-12",
+                "entry": null,
+                "url": "https://par.nsf.gov/servlets/purl/10392896"
+              },
+              {
+                "metric": "water_path",
+                "value": 21,
+                "value_text": "21 m of water plus 5 m of air at 5.5 Gbps",
+                "conditions_en": "520 nm laser diode, 32-QAM OFDM; the abstract does not describe the site, the water surface or the alignment",
+                "conditions_zh": "520 nm 激光二极管，32-QAM OFDM；摘要未说明试验场所、水面状态和对准方式",
+                "evidence": "testbed",
+                "who": "Chen et al.",
+                "date": "2017-06-19",
+                "entry": null,
+                "url": "https://doi.org/10.1364/oe.25.014760"
+              },
+              {
+                "metric": "water_path",
+                "value": 47,
+                "value_text": "Transmitter at 47 m, 1 Mbps at a bit error rate of 1e-3, wind up to 13 m/s",
+                "conditions_en": "Model of an underwater-to-drone link with sea surface, bubbles and drone sway; simulation",
+                "conditions_zh": "水下对无人机链路模型，含海面、气泡与无人机晃动；仿真",
+                "evidence": "simulated",
+                "who": "Nennouche et al.",
+                "date": "2026-05-08",
+                "entry": null,
+                "url": "https://doi.org/10.1109/jphot.2026.3691676"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Narrow laser without tracking",
+                "name_zh": "窄光束激光，无跟踪",
+                "idea_en": "A laser diode is aimed at the receiver and carries a wideband OFDM signal.",
+                "idea_zh": "激光二极管对准接收端，承载宽带 OFDM 信号。",
+                "strength_en": "Gigabit rates over metres of water.",
+                "strength_zh": "可在数米水程上达到吉比特速率。",
+                "limit_en": "The abstracts of these two works do not mention waves or tracking; waves throw a narrow beam off the receiver, as the tracking papers measure.",
+                "limit_zh": "这两项工作的摘要均未提及波浪或跟踪；波浪会使窄光束偏离接收端，后面的跟踪类论文对此有实测。",
+                "refs": [
+                  {
+                    "label": "Chen et al., 2017",
+                    "entry": null,
+                    "url": "https://doi.org/10.1364/oe.25.014760"
+                  },
+                  {
+                    "label": "Shao et al., 2020",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/jlt.2020.3001864"
+                  }
+                ]
+              },
+              {
+                "name_en": "Beam tracking",
+                "name_zh": "光束跟踪",
+                "idea_en": "A mirror, camera or ultrasonic wave sensor measures the shift and steers the beam or the vehicle.",
+                "idea_zh": "用反射镜、相机或超声测波感知偏移，再调整光束或平台。",
+                "strength_en": "Kept high rates with waves: 850 against 50 Mbit/s in one tank test; also shown between an underwater vehicle and a drone.",
+                "strength_zh": "有波浪时仍保持较高速率：某水箱测试中为 850 对 50 Mbit/s；也已用于水下机器人与无人机之间。",
+                "limit_en": "Adds a control loop and hardware; the 850 Mbit/s and 1.25 Gb/s results had 0.14 m of water and under 2 m of air.",
+                "limit_zh": "需要额外的控制环和硬件；850 Mbit/s 与 1.25 Gb/s 两项结果的水中路径为 0.14 米，空气路径不足 2 米。",
+                "refs": [
+                  {
+                    "label": "Di et al., 2021",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2110.13001"
+                  },
+                  {
+                    "label": "Di et al., 2024",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2404.15334"
+                  },
+                  {
+                    "label": "AmphiLight, 2020",
+                    "entry": null,
+                    "url": "https://www.cs.columbia.edu/~xia/publication/nsdi20-amphilight/nsdi20-amphilight.pdf"
+                  },
+                  {
+                    "label": "Liao et al., 2026",
+                    "entry": null,
+                    "url": "https://doi.org/10.1364/ol.605490"
+                  }
+                ]
+              },
+              {
+                "name_en": "Wide or diffuse beams and arrays",
+                "name_zh": "宽光束、漫射光与阵列",
+                "idea_en": "The light is spread, or several LEDs and detectors run in parallel, so that some light arrives whatever the surface does.",
+                "idea_zh": "把光扩散开，或用多个 LED 与探测器并行，使水面无论如何变化总有部分光到达。",
+                "strength_en": "Little alignment needed: 9 Mbit/s over a 1963 square-centimetre spot at 10 m in one test.",
+                "strength_zh": "对准要求低：某测试在 10 米处覆盖 1963 平方厘米，速率 9 Mbit/s。",
+                "limit_en": "Rate is traded for coverage: the same system gave 850 Mbit/s when perfectly aligned and 9 Mbit/s with the wide coverage.",
+                "limit_zh": "以速率换覆盖：同一系统在完全对准时为 850 Mbit/s，大覆盖范围下为 9 Mbit/s。",
+                "refs": [
+                  {
+                    "label": "Sun et al. (KAUST), 2020",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/access.2020.3020878"
+                  },
+                  {
+                    "label": "LED array prototype, 2024",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2411.11866"
+                  },
+                  {
+                    "label": "Ultraviolet link, 2019",
+                    "entry": null,
+                    "url": "https://doi.org/10.1364/oe.27.019635"
+                  }
+                ]
+              },
+              {
+                "name_en": "Optical hop to a surface vehicle, then radio",
+                "name_zh": "光链路到水面艇，再转无线电",
+                "idea_en": "The light stays under water; an unmanned surface vehicle follows the underwater vehicle and relays by radio.",
+                "idea_zh": "光只在水下传输，水面无人艇跟随水下机器人并用无线电中继。",
+                "strength_en": "Avoids the surface: 20 Mbps in a field test, bit error rate below 1e-3 over 5.5 m.",
+                "strength_zh": "避开水面影响：外场测试 20 Mbps，5.5 米内误码率低于 1e-3。",
+                "limit_en": "Needs a vehicle on the surface, which the direct links are meant to remove.",
+                "limit_zh": "需要水面平台，而直接链路正是为了省去它。",
+                "refs": [
+                  {
+                    "label": "Feng et al., 2026",
+                    "entry": null,
+                    "url": "https://doi.org/10.1364/ol.611509"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2017-06",
+                "event_en": "5.5 Gbps is reported through 21 m of water and 5 m of air.",
+                "event_zh": "报道穿过 21 米水和 5 米空气的 5.5 Gbps 链路。",
+                "entry": null,
+                "url": "https://doi.org/10.1364/oe.25.014760"
+              },
+              {
+                "date": "2020-02",
+                "event_en": "AmphiLight adds wave sensing and beam steering to a portable two-way laser link.",
+                "event_zh": "AmphiLight 为便携式双向激光链路加入测波与光束转向。",
+                "entry": null,
+                "url": "https://www.cs.columbia.edu/~xia/publication/nsdi20-amphilight/nsdi20-amphilight.pdf"
+              },
+              {
+                "date": "2020-09",
+                "event_en": "Field work in a Red Sea canal (87 Mbit/s) and a drone over a diving pool (44 Mbit/s).",
+                "event_zh": "红海水道外场试验（87 Mbit/s）与潜水池上空无人机试验（44 Mbit/s）。",
+                "entry": null,
+                "url": "https://doi.org/10.1109/access.2020.3020878"
+              },
+              {
+                "date": "2021-11",
+                "event_en": "400 Gb/s is reported over 200 m of free space with a water–air–water section, the water being 8.8 m in pipes or 6.5 m of turbid water.",
+                "event_zh": "报道 400 Gb/s 链路：200 米自由空间加一段水—空—水路径，其中水为 8.8 米管道水或 6.5 米浑水。",
+                "entry": null,
+                "url": "https://doi.org/10.1038/s41598-021-01006-x"
+              },
+              {
+                "date": "2024-04",
+                "event_en": "Tracking handles waves and a moving receiver together at up to 850 Mbit/s in a tank.",
+                "event_zh": "跟踪系统在水箱中同时应对波浪与移动接收端，最高 850 Mbit/s。",
+                "entry": null,
+                "url": "https://arxiv.org/abs/2404.15334"
+              },
+              {
+                "date": "2026-07",
+                "event_en": "A moving underwater vehicle and a tracking drone hold 10 Mbps for 146 s in a river.",
+                "event_zh": "河流中移动 ROV 与跟踪无人机保持 10 Mbps 达 146 秒。",
+                "entry": null,
+                "url": "https://doi.org/10.1364/ol.605490"
+              },
+              {
+                "date": "2026-11",
+                "event_en": "Air-to-water tests in a real lake report reliable transmission at 15.68 attenuation lengths; the abstract gives no rate.",
+                "event_zh": "空对水真实湖试报告在 15.68 个衰减长度下可靠传输；摘要未给出速率。",
+                "entry": null,
+                "url": "https://doi.org/10.1109/jlt.2026.3755850"
+              }
+            ],
+            "shipping_en": "No product sold for light links through the surface was found. The published systems are prototypes from university groups.",
+            "shipping_zh": "未发现面向穿水面光链路的在售产品。已发表的系统均为高校团队样机。",
+            "shipping_refs": [
+              {
+                "label": "Software-defined visible-light modem prototype, 2022",
+                "entry": null,
+                "url": "https://par.nsf.gov/servlets/purl/10392896"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "No open-sea result in natural waves without a rigid structure holding the two ends in line.",
+                "zh": "没有在自然波浪的开阔海域、且两端不靠刚性结构对准的结果。"
+              },
+              {
+                "en": "The outdoor results read here do not report rate against water clarity, depth and wave height together.",
+                "zh": "所读的户外结果没有同时给出速率与水质、深度、波高的关系。"
+              },
+              {
+                "en": "No gigabit link shown through waves with a long water path: the tracked wave tests (850 Mbit/s and 1.25 Gb/s) had 14 cm of water, and the 21 m result does not mention waves.",
+                "zh": "没有在水中路径较长且有波浪时的吉比特链路：带跟踪的波浪测试（850 Mbit/s 与 1.25 Gb/s）水深仅 14 厘米，21 米的结果未提及波浪。"
+              },
+              {
+                "en": "The deepest drone-link figure (47 m) is a model result with no measurement behind it at that depth.",
+                "zh": "无人机链路中最深的数字（47 米）为模型结果，该深度没有实测支撑。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "data_rate",
+                "records": [
+                  {
+                    "metric": "data_rate",
+                    "value": 10,
+                    "value_text": "10 Mbps held for 146 s",
+                    "conditions_en": "Moving underwater vehicle to a drone that follows it by camera, 31 Hz control loop; river; distances not in the abstract",
+                    "conditions_zh": "移动水下机器人（ROV）对视觉跟踪无人机，控制环 31 Hz；河流；摘要未给出距离",
+                    "evidence": "field",
+                    "who": "Liao et al.",
+                    "date": "2026-07-20",
+                    "entry": null,
+                    "url": "https://doi.org/10.1364/ol.605490"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 1,
+                    "value_text": "1 Mbit/s over 1 MHz, both directions",
+                    "conditions_en": "Blue LED modems held in line by aluminium rods; coastal ocean water",
+                    "conditions_zh": "蓝光 LED 调制解调器，用铝杆固定对准；近岸海水",
+                    "evidence": "field",
+                    "who": "Enhos et al. (Northeastern University)",
+                    "date": "2022-12",
+                    "entry": null,
+                    "url": "https://par.nsf.gov/servlets/purl/10392896"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 87,
+                    "value_text": "87 Mbit/s in real time over 50 minutes",
+                    "conditions_en": "Wide-beam laser, aligned beforehand; turbid water in a canal of the Red Sea",
+                    "conditions_zh": "宽光束激光，预先对准；红海水道浑浊水体",
+                    "evidence": "field",
+                    "who": "Sun et al. (KAUST)",
+                    "date": "2020-09",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/access.2020.3020878"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 17.1,
+                    "value_text": "17.1 Mbit/s when aligned under 12 mm wave amplitude; 17.4 Mbit/s in still water with 5 cm lateral offset",
+                    "conditions_en": "Ultraviolet (UVA) diffuse line-of-sight uplink, NRZ on-off keying; site not described in the abstract",
+                    "conditions_zh": "紫外（UVA）漫射视距上行链路，NRZ-OOK；摘要未说明试验场所",
+                    "evidence": "testbed",
+                    "who": "Guo et al.",
+                    "date": "2024-08",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/access.2024.3438107"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 850,
+                    "value_text": "850 Mbit/s with tracking, 50 Mbit/s without",
+                    "conditions_en": "Image-based beam tracking, waves and a moving receiver; 0.14 m water and 1.83 m air, laboratory tank",
+                    "conditions_zh": "图像式光束跟踪，有波浪且接收端移动；水 0.14 米、空气 1.83 米，实验室水箱",
+                    "evidence": "testbed",
+                    "who": "Di et al. (Chinese University of Hong Kong)",
+                    "date": "2024-04-09",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2404.15334"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 1250,
+                    "value_text": "Up to 1.25 Gb/s with PAM4; packet loss falls from 75% to 11% with beam tracking",
+                    "conditions_en": "Laser diode with a MEMS steering mirror, generated waves; 0.14 m water and 1.2 m air, laboratory tank",
+                    "conditions_zh": "激光二极管加 MEMS 转向镜，人工造波；水 0.14 米、空气 1.2 米，实验室水箱",
+                    "evidence": "testbed",
+                    "who": "Di et al. (Chinese University of Hong Kong)",
+                    "date": "2021-10-16",
+                    "entry": null,
+                    "url": "https://arxiv.org/abs/2110.13001"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 44,
+                    "value_text": "44 Mbit/s net",
+                    "conditions_en": "Drone carrying a photodetector, 4-QAM OFDM, no alignment structure; 2.3 m water and 3.5 m air, diving pool",
+                    "conditions_zh": "无人机携带光电探测器，4-QAM OFDM，无对准结构；水 2.3 米、空气 3.5 米，潜水池",
+                    "evidence": "testbed",
+                    "who": "Sun et al. (KAUST)",
+                    "date": "2020-09",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/access.2020.3020878"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 2200,
+                    "value_text": "2.2 Gbit/s in real time, carrying four 4K video streams",
+                    "conditions_en": "OFDM optical link; 3.6 m water and 8 m air; the abstract does not describe the site or the water surface",
+                    "conditions_zh": "OFDM 光链路；水 3.6 米、空气 8 米；摘要未说明试验场所和水面状态",
+                    "evidence": "testbed",
+                    "who": "Shao et al.",
+                    "date": "2020-06-12",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/jlt.2020.3001864"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 5.04,
+                    "value_text": "5.04 Mbps both ways, bit error rate below 1e-3",
+                    "conditions_en": "AmphiLight: 520 nm laser diode with a MEMS steering mirror and ultrasonic wave sensing; swimming pool and water tank; reach of 6.5 m in air and 2.5 m in water measured separately",
+                    "conditions_zh": "AmphiLight：520 nm 激光二极管加 MEMS 转向镜和超声测波；游泳池与水箱；空气 6.5 米与水中 2.5 米的距离为分别测得",
+                    "evidence": "testbed",
+                    "who": "AmphiLight (Carver et al., Dartmouth)",
+                    "date": "2020-02",
+                    "entry": null,
+                    "url": "https://www.cs.columbia.edu/~xia/publication/nsdi20-amphilight/nsdi20-amphilight.pdf"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 5500,
+                    "value_text": "5.5 Gbps, bit error rate 2.47e-3 downlink and 2.92e-3 uplink",
+                    "conditions_en": "520 nm laser diode, 32-QAM OFDM with power loading; 5 m air and 21 m water; the abstract does not describe the site, the water surface or the alignment",
+                    "conditions_zh": "520 nm 激光二极管，32-QAM OFDM 加功率加载；空气 5 米、水 21 米；摘要未说明试验场所、水面状态和对准方式",
+                    "evidence": "testbed",
+                    "who": "Chen et al.",
+                    "date": "2017-06-19",
+                    "entry": null,
+                    "url": "https://doi.org/10.1364/oe.25.014760"
+                  }
+                ]
+              },
+              {
+                "metric": "water_path",
+                "records": [
+                  {
+                    "metric": "water_path",
+                    "value": 21,
+                    "value_text": "21 m of water plus 5 m of air at 5.5 Gbps",
+                    "conditions_en": "520 nm laser diode, 32-QAM OFDM; the abstract does not describe the site, the water surface or the alignment",
+                    "conditions_zh": "520 nm 激光二极管，32-QAM OFDM；摘要未说明试验场所、水面状态和对准方式",
+                    "evidence": "testbed",
+                    "who": "Chen et al.",
+                    "date": "2017-06-19",
+                    "entry": null,
+                    "url": "https://doi.org/10.1364/oe.25.014760"
+                  },
+                  {
+                    "metric": "water_path",
+                    "value": 47,
+                    "value_text": "Transmitter at 47 m, 1 Mbps at a bit error rate of 1e-3, wind up to 13 m/s",
+                    "conditions_en": "Model of an underwater-to-drone link with sea surface, bubbles and drone sway; simulation",
+                    "conditions_zh": "水下对无人机链路模型，含海面、气泡与无人机晃动；仿真",
+                    "evidence": "simulated",
+                    "who": "Nennouche et al.",
+                    "date": "2026-05-08",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/jphot.2026.3691676"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "magnetic-through-surface",
+            "question_en": "What range and data rate do magnetic or low-frequency links reach across the water surface?",
+            "question_zh": "磁感应或低频链路穿过水面能达到多远、多快？",
+            "summary_en": "A magnetic field is little attenuated at the surface because air and water have similar magnetic permeability, and this is the thread in which a product on sale was found. Measured rates run from about 130 bit/s to 8.7 kbit/s. The longest distances found are 35 m of sea water in 2018 and an author-stated 200 m across air and sea water with an extremely-low-frequency antenna in 2024, both without a data rate in the abstract. Newer designs replace large coils with small vibrating transmitters, including an ordinary piezoelectric hydrophone.",
+            "summary_zh": "空气与水的磁导率相近，磁场穿过水面时衰减很小；本页四个问题中只有这一类找到了在售产品。实测速率约为 130 bit/s 到 8.7 kbit/s。找到的最远距离是 2018 年穿透 35 米海水，以及 2024 年作者称用极低频天线跨空气与海水达到的 200 米，两者摘要均未给出速率。较新的设计用小型振动式发射器取代大线圈，其中包括普通压电水听器。",
+            "metrics": [
+              {
+                "id": "data_rate",
+                "label_en": "Data rate",
+                "label_zh": "数据速率",
+                "unit": "bit/s",
+                "better": "higher"
+              },
+              {
+                "id": "link_range",
+                "label_en": "Link distance",
+                "label_zh": "链路距离",
+                "unit": "m",
+                "better": "higher"
+              }
+            ],
+            "records": [
+              {
+                "metric": "data_rate",
+                "value": 8700,
+                "value_text": "8.7 kbps throughput",
+                "conditions_en": "Piezoelectric mechanical antenna, medium-frequency radio; tests across air, water, soil and concrete, with a stated penetration depth of up to 10 m; the abstract does not say at which distance or medium this rate was reached",
+                "conditions_zh": "压电机械天线，中频无线电；在空气、水、土壤、混凝土等介质中测试，称穿透深度最大 10 米；摘要未说明该速率对应的距离和介质",
+                "evidence": "testbed",
+                "who": "MeAnt (Gong et al.)",
+                "date": "2024-05-29",
+                "entry": null,
+                "url": "https://doi.org/10.1145/3636534.3649387"
+              },
+              {
+                "metric": "data_rate",
+                "value": 200,
+                "value_text": "200 bps, two-way",
+                "conditions_en": "HydroFi electromagnetic modem on a Triton autonomous vehicle; vendor article, 22 m water-to-air shown in trials",
+                "conditions_zh": "HydroFi 电磁调制解调器，装于 Triton 自主航行器；厂商文章，试验中水—空距离 22 米",
+                "evidence": "vendor-claim",
+                "who": "CSignum",
+                "date": "2023-03-01",
+                "entry": null,
+                "url": "https://oceannews.com/frontline/check-the-tech/first-wireless-communications-across-the-water-air-boundary"
+              },
+              {
+                "metric": "data_rate",
+                "value": 200,
+                "value_text": "200 bps, text received without errors",
+                "conditions_en": "Magnetoelectric mechanical antenna at 14.1 kHz, 2ASK; 0.7 m air and 0.3 m water",
+                "conditions_zh": "磁电机械天线，14.1 kHz，2ASK；空气 0.7 米、水 0.3 米",
+                "evidence": "testbed",
+                "who": "Liu et al.",
+                "date": "2025-04",
+                "entry": null,
+                "url": "https://doi.org/10.1088/1742-6596/2991/1/012026"
+              },
+              {
+                "metric": "data_rate",
+                "value": 149,
+                "value_text": "149 bps peak goodput at 5 m",
+                "conditions_en": "Commercial piezoelectric hydrophone as magnetic transmitter, coil receiver; river; depth and carrier not in the abstract",
+                "conditions_zh": "商用压电水听器作磁发射端，线圈接收；河流；摘要未给出深度和载频",
+                "evidence": "field",
+                "who": "HydroMag (Zhao et al., BUPT)",
+                "date": "2026-12-25",
+                "entry": "2026-12-30_uwa-hydromag-water-to-air-magnetic",
+                "url": "https://doi.org/10.1109/icpads70961.2026.00154"
+              },
+              {
+                "metric": "data_rate",
+                "value": 132,
+                "value_text": "132 bps goodput at 14 m",
+                "conditions_en": "Same system and river as the 149 bps result",
+                "conditions_zh": "与 149 bps 结果为同一系统、同一河流",
+                "evidence": "field",
+                "who": "HydroMag (Zhao et al., BUPT)",
+                "date": "2026-12-25",
+                "entry": "2026-12-30_uwa-hydromag-water-to-air-magnetic",
+                "url": "https://doi.org/10.1109/icpads70961.2026.00154"
+              },
+              {
+                "metric": "data_rate",
+                "value": 300000,
+                "value_text": "40 to 300 kbps predicted; the upper end is listed",
+                "conditions_en": "Small low-power coil in sea water 1 to 3 m deep, receiver 1 m above; channel-capacity model, not a link test",
+                "conditions_zh": "海水中 1–3 米深的小型低功率线圈，接收端在水面上方 1 米；信道容量模型，非链路实测",
+                "evidence": "simulated",
+                "who": "Watson et al.",
+                "date": "2021-08-31",
+                "entry": null,
+                "url": "https://doi.org/10.1109/ucomms50339.2021.9598118"
+              },
+              {
+                "metric": "link_range",
+                "value": 200,
+                "value_text": "200 m across air and sea water, as stated by the authors",
+                "conditions_en": "Permanent-magnet mechanical antenna at extremely low frequency, binary coding; the abstract says the distance was reached \"in the experiment\" but gives no test site, no method, no data rate and no split between air and water, so it is listed as an author-stated figure",
+                "conditions_zh": "极低频永磁机械天线，二进制编码；摘要称该距离“在实验中”达到，但未给出试验地点、方法、速率以及空气与海水各占多少，因此按作者自述数字列出",
+                "evidence": "vendor-claim",
+                "who": "Zhang et al.",
+                "date": "2024-11-13",
+                "entry": null,
+                "url": "https://doi.org/10.1088/1402-4896/ad8e99"
+              },
+              {
+                "metric": "link_range",
+                "value": 170,
+                "value_text": "Up to 170 m, 230 m with an external antenna",
+                "conditions_en": "CSignum EM-2 product page, salt or fresh water; the page is undated, and the date here is the month it was read (December 2026); no rate or test method given on the page",
+                "conditions_zh": "CSignum EM-2 产品页，咸水或淡水；该页面未标注日期，此处日期为读取月份（2026 年 12 月）；页面未给出速率和测试方法",
+                "evidence": "vendor-claim",
+                "who": "CSignum",
+                "date": "2026-12",
+                "entry": null,
+                "url": "https://www.csignum.com/em2/"
+              },
+              {
+                "metric": "link_range",
+                "value": 40,
+                "value_text": "Up to 40 m",
+                "conditions_en": "20 kHz, QPSK, differential magnetic receiver; several media including air to fresh water; the abstract does not say which medium gave 40 m",
+                "conditions_zh": "20 kHz，QPSK，差分磁接收机；含空气—淡水等多种介质；摘要未说明 40 米对应哪种介质",
+                "evidence": "testbed",
+                "who": "Kim et al.",
+                "date": "2024-09-30",
+                "entry": null,
+                "url": "https://doi.org/10.4283/jmag.2024.29.3.338"
+              },
+              {
+                "metric": "link_range",
+                "value": 37,
+                "value_text": "From 2 m above the surface to 35 m below it (37 m in total, summed here), error-free after processing",
+                "conditions_en": "Air-to-sea magnetic induction, frequency-shift keying, fluxgate sensor receiver; the 37 m is the sum, made on this page, of 2 m above and 35 m below the surface; data rate not in the abstract",
+                "conditions_zh": "空对海磁感应，FSK，磁通门传感器接收；37 米为本页由水面上方 2 米与水面下 35 米相加得出；摘要未给出速率",
+                "evidence": "field",
+                "who": "Chai et al.",
+                "date": "2018-05",
+                "entry": null,
+                "url": "https://doi.org/10.1109/oceanskobe.2018.8559464"
+              },
+              {
+                "metric": "link_range",
+                "value": 4.6,
+                "value_text": "4.6 m, transmitter 1.6 m deep; bit errors settle to zero",
+                "conditions_en": "20 kHz, QPSK at 1000 symbols per second, coils of 10 cm radius; Songhua River",
+                "conditions_zh": "20 kHz，QPSK，1000 符号/秒，线圈半径 10 厘米；松花江",
+                "evidence": "field",
+                "who": "Ullah et al. (Harbin Engineering University)",
+                "date": "2026-11-17",
+                "entry": null,
+                "url": "https://www.mdpi.com/2077-1312/14/22/2177"
+              }
+            ],
+            "approaches": [
+              {
+                "name_en": "Coil transmitters (magnetic induction)",
+                "name_zh": "线圈发射（磁感应）",
+                "idea_en": "A coil carrying the modulated current makes a magnetic near field, picked up by a second tuned coil or by a magnetic sensor; two of the works read use 20 kHz.",
+                "idea_zh": "载有调制电流的线圈产生磁近场，由另一个调谐线圈或磁传感器接收；所读工作中有两项使用 20 kHz。",
+                "strength_en": "The field crosses the surface with little loss, which the authors attribute to the similar magnetic permeability of air and water.",
+                "strength_zh": "磁场穿过水面时损耗很小，作者将其归因于空气与水的磁导率相近。",
+                "limit_en": "Field strength falls quickly with distance; 10 cm coils reached 4.6 m in a river.",
+                "limit_zh": "场强随距离快速下降；半径 10 厘米的线圈在河中达到 4.6 米。",
+                "refs": [
+                  {
+                    "label": "Ullah et al., 2026",
+                    "entry": null,
+                    "url": "https://www.mdpi.com/2077-1312/14/22/2177"
+                  },
+                  {
+                    "label": "Chai et al., 2018",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/oceanskobe.2018.8559464"
+                  },
+                  {
+                    "label": "Kim et al., 2024",
+                    "entry": null,
+                    "url": "https://doi.org/10.4283/jmag.2024.29.3.338"
+                  }
+                ]
+              },
+              {
+                "name_en": "Mechanical antennas",
+                "name_zh": "机械天线",
+                "idea_en": "A vibrating piezoelectric or magnetoelectric part, or a moving magnet, radiates a low-frequency field from a small body.",
+                "idea_zh": "用振动的压电或磁电器件，或运动磁体，从小尺寸结构辐射低频场。",
+                "strength_en": "Small for its frequency; reported from 200 bps at 1 m to 8.7 kbps, and an author-stated 200 m at extremely low frequency.",
+                "strength_zh": "相对其频率而言体积小；已报道从 1 米 200 bps 到 8.7 kbps，另有作者自述极低频下达到 200 米。",
+                "limit_en": "Piezoelectric mechanical antennas transmit one way by nature and face interference from AM broadcasts, as MeAnt's authors note.",
+                "limit_zh": "MeAnt 作者指出，压电机械天线本身只能单向发射，且受调幅广播干扰。",
+                "refs": [
+                  {
+                    "label": "MeAnt, 2024",
+                    "entry": null,
+                    "url": "https://doi.org/10.1145/3636534.3649387"
+                  },
+                  {
+                    "label": "Zhang et al., 2024",
+                    "entry": null,
+                    "url": "https://doi.org/10.1088/1402-4896/ad8e99"
+                  },
+                  {
+                    "label": "Liu et al., 2025",
+                    "entry": null,
+                    "url": "https://doi.org/10.1088/1742-6596/2991/1/012026"
+                  }
+                ]
+              },
+              {
+                "name_en": "Reusing the hydrophone",
+                "name_zh": "复用水听器",
+                "idea_en": "A standard piezoelectric hydrophone also gives off magnetic signals at its resonances; several bands are used together.",
+                "idea_zh": "标准压电水听器在谐振频率上也会产生磁信号，可多频段联合使用。",
+                "strength_en": "No extra transmitter: the same part does acoustic communication under water.",
+                "strength_zh": "无需额外发射器：同一器件兼作水下声通信。",
+                "limit_en": "About 130 to 150 bps so far, one river, and AM broadcast interference must be filtered.",
+                "limit_zh": "目前约 130–150 bps，仅在一条河流中测试，且需滤除调幅广播干扰。",
+                "refs": [
+                  {
+                    "label": "HydroMag, 2026",
+                    "entry": "2026-12-30_uwa-hydromag-water-to-air-magnetic",
+                    "url": "https://doi.org/10.1109/icpads70961.2026.00154"
+                  }
+                ]
+              },
+              {
+                "name_en": "Radio with a matching surface",
+                "name_zh": "射频加匹配表面",
+                "idea_en": "A 3D-printed metasurface reduces the loss of a radio wave at the boundary.",
+                "idea_zh": "用 3D 打印超表面降低射频在界面处的损耗。",
+                "strength_en": "More than 35 dB better signal-to-noise ratio with Wi-Fi modulation at 14 ft in a pool, by the authors' figures.",
+                "strength_zh": "据作者数据，泳池中 14 英尺处采用 Wi-Fi 调制，信噪比改善超过 35 dB。",
+                "limit_en": "Needs a structure at the boundary; the reported test is in a pool, not in sea water.",
+                "limit_zh": "需要在界面处布放结构；所报道的测试在泳池中进行，不是海水。",
+                "refs": [
+                  {
+                    "label": "MetaLink, 2024",
+                    "entry": null,
+                    "url": "https://doi.org/10.1145/3666025.3699329"
+                  }
+                ]
+              }
+            ],
+            "timeline": [
+              {
+                "date": "2018-05",
+                "event_en": "An air-to-sea test reaches 35 m below the surface without errors after processing.",
+                "event_zh": "空对海试验在水面下 35 米处经处理后无误码接收。",
+                "entry": null,
+                "url": "https://doi.org/10.1109/oceanskobe.2018.8559464"
+              },
+              {
+                "date": "2023-03",
+                "event_en": "CSignum describes its HydroFi modem crossing the surface at 200 bps, with 22 m shown in trials.",
+                "event_zh": "CSignum 介绍 HydroFi 调制解调器以 200 bps 穿过水面，试验距离 22 米。",
+                "entry": null,
+                "url": "https://oceannews.com/frontline/check-the-tech/first-wireless-communications-across-the-water-air-boundary"
+              },
+              {
+                "date": "2024-05",
+                "event_en": "CSignum launches EM-2; in the same month MeAnt reports 8.7 kbps from a small mechanical antenna.",
+                "event_zh": "CSignum 发布 EM-2；同月 MeAnt 报道小型机械天线达到 8.7 kbps。",
+                "entry": null,
+                "url": "https://www.marinetechnologynews.com/news/csignum-launches-wireless-underwater-636797"
+              },
+              {
+                "date": "2024-11",
+                "event_en": "A permanent-magnet antenna at extremely low frequency reports 200 m across air and sea water.",
+                "event_zh": "极低频永磁机械天线报道跨空气与海水 200 米。",
+                "entry": null,
+                "url": "https://doi.org/10.1088/1402-4896/ad8e99"
+              },
+              {
+                "date": "2026-11",
+                "event_en": "River tests in the Songhua River follow a QPSK link from depth to air, with error counts over time.",
+                "event_zh": "松花江试验测量水下到空中的 QPSK 链路，并给出误码随时间的变化。",
+                "entry": null,
+                "url": "https://www.mdpi.com/2077-1312/14/22/2177"
+              },
+              {
+                "date": "2026-12",
+                "event_en": "HydroMag shows an ordinary hydrophone as the magnetic transmitter: 132 bps at 14 m in a river.",
+                "event_zh": "HydroMag 以普通水听器作磁发射端：河流中 14 米处 132 bps。",
+                "entry": "2026-12-30_uwa-hydromag-water-to-air-magnetic",
+                "url": "https://doi.org/10.1109/icpads70961.2026.00154"
+              }
+            ],
+            "shipping_en": "CSignum sells EM-2, which uses electromagnetic fields to send sensor data from under water to above the surface or directly to land. The maker states up to 170 m, or 230 m with an external antenna. Its earlier HydroFi modem was described at 200 bit/s and 28 to 35 m. No independent measurement of either was found.",
+            "shipping_zh": "CSignum 在售 EM-2，用电磁场把传感器数据从水下送到水面以上或直接送到陆上。厂商称距离最远 170 米，外接天线时 230 米。其早期的 HydroFi 调制解调器标称 200 bit/s、28–35 米。未找到对两者的独立测量。",
+            "shipping_refs": [
+              {
+                "label": "CSignum EM-2 product page",
+                "entry": null,
+                "url": "https://www.csignum.com/em2/"
+              },
+              {
+                "label": "EM-2 launch, May 2024",
+                "entry": null,
+                "url": "https://www.marinetechnologynews.com/news/csignum-launches-wireless-underwater-636797"
+              },
+              {
+                "label": "HydroFi modem, March 2023",
+                "entry": null,
+                "url": "https://oceannews.com/frontline/check-the-tech/first-wireless-communications-across-the-water-air-boundary"
+              }
+            ],
+            "open_problems": [
+              {
+                "en": "The long-range results (35 m of sea water, and the author-stated 200 m overall) give no data rate in the text that could be read, so range against rate is unknown.",
+                "zh": "远距离结果（35 米海水，以及作者自述的总长 200 米）在可读到的文本中未给出速率，速率与距离的关系不明。"
+              },
+              {
+                "en": "No independent test of the commercial system's stated range or rate was found.",
+                "zh": "未找到对商用系统标称距离或速率的独立测试。"
+              },
+              {
+                "en": "River and fresh-water results dominate; HydroMag and the Songhua River work do not report sea water, where conductivity adds loss.",
+                "zh": "结果以河水和淡水为主；HydroMag 与松花江试验均未报告海水结果，而海水电导率会带来额外损耗。"
+              },
+              {
+                "en": "No measured data link across the water surface with the receiver flying on a drone.",
+                "zh": "没有接收端随无人机飞行时穿过水面的实测数据链路。"
+              }
+            ],
+            "scoreboard": [
+              {
+                "metric": "data_rate",
+                "records": [
+                  {
+                    "metric": "data_rate",
+                    "value": 149,
+                    "value_text": "149 bps peak goodput at 5 m",
+                    "conditions_en": "Commercial piezoelectric hydrophone as magnetic transmitter, coil receiver; river; depth and carrier not in the abstract",
+                    "conditions_zh": "商用压电水听器作磁发射端，线圈接收；河流；摘要未给出深度和载频",
+                    "evidence": "field",
+                    "who": "HydroMag (Zhao et al., BUPT)",
+                    "date": "2026-12-25",
+                    "entry": "2026-12-30_uwa-hydromag-water-to-air-magnetic",
+                    "url": "https://doi.org/10.1109/icpads70961.2026.00154"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 132,
+                    "value_text": "132 bps goodput at 14 m",
+                    "conditions_en": "Same system and river as the 149 bps result",
+                    "conditions_zh": "与 149 bps 结果为同一系统、同一河流",
+                    "evidence": "field",
+                    "who": "HydroMag (Zhao et al., BUPT)",
+                    "date": "2026-12-25",
+                    "entry": "2026-12-30_uwa-hydromag-water-to-air-magnetic",
+                    "url": "https://doi.org/10.1109/icpads70961.2026.00154"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 200,
+                    "value_text": "200 bps, text received without errors",
+                    "conditions_en": "Magnetoelectric mechanical antenna at 14.1 kHz, 2ASK; 0.7 m air and 0.3 m water",
+                    "conditions_zh": "磁电机械天线，14.1 kHz，2ASK；空气 0.7 米、水 0.3 米",
+                    "evidence": "testbed",
+                    "who": "Liu et al.",
+                    "date": "2025-04",
+                    "entry": null,
+                    "url": "https://doi.org/10.1088/1742-6596/2991/1/012026"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 8700,
+                    "value_text": "8.7 kbps throughput",
+                    "conditions_en": "Piezoelectric mechanical antenna, medium-frequency radio; tests across air, water, soil and concrete, with a stated penetration depth of up to 10 m; the abstract does not say at which distance or medium this rate was reached",
+                    "conditions_zh": "压电机械天线，中频无线电；在空气、水、土壤、混凝土等介质中测试，称穿透深度最大 10 米；摘要未说明该速率对应的距离和介质",
+                    "evidence": "testbed",
+                    "who": "MeAnt (Gong et al.)",
+                    "date": "2024-05-29",
+                    "entry": null,
+                    "url": "https://doi.org/10.1145/3636534.3649387"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 300000,
+                    "value_text": "40 to 300 kbps predicted; the upper end is listed",
+                    "conditions_en": "Small low-power coil in sea water 1 to 3 m deep, receiver 1 m above; channel-capacity model, not a link test",
+                    "conditions_zh": "海水中 1–3 米深的小型低功率线圈，接收端在水面上方 1 米；信道容量模型，非链路实测",
+                    "evidence": "simulated",
+                    "who": "Watson et al.",
+                    "date": "2021-08-31",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/ucomms50339.2021.9598118"
+                  },
+                  {
+                    "metric": "data_rate",
+                    "value": 200,
+                    "value_text": "200 bps, two-way",
+                    "conditions_en": "HydroFi electromagnetic modem on a Triton autonomous vehicle; vendor article, 22 m water-to-air shown in trials",
+                    "conditions_zh": "HydroFi 电磁调制解调器，装于 Triton 自主航行器；厂商文章，试验中水—空距离 22 米",
+                    "evidence": "vendor-claim",
+                    "who": "CSignum",
+                    "date": "2023-03-01",
+                    "entry": null,
+                    "url": "https://oceannews.com/frontline/check-the-tech/first-wireless-communications-across-the-water-air-boundary"
+                  }
+                ]
+              },
+              {
+                "metric": "link_range",
+                "records": [
+                  {
+                    "metric": "link_range",
+                    "value": 4.6,
+                    "value_text": "4.6 m, transmitter 1.6 m deep; bit errors settle to zero",
+                    "conditions_en": "20 kHz, QPSK at 1000 symbols per second, coils of 10 cm radius; Songhua River",
+                    "conditions_zh": "20 kHz，QPSK，1000 符号/秒，线圈半径 10 厘米；松花江",
+                    "evidence": "field",
+                    "who": "Ullah et al. (Harbin Engineering University)",
+                    "date": "2026-11-17",
+                    "entry": null,
+                    "url": "https://www.mdpi.com/2077-1312/14/22/2177"
+                  },
+                  {
+                    "metric": "link_range",
+                    "value": 37,
+                    "value_text": "From 2 m above the surface to 35 m below it (37 m in total, summed here), error-free after processing",
+                    "conditions_en": "Air-to-sea magnetic induction, frequency-shift keying, fluxgate sensor receiver; the 37 m is the sum, made on this page, of 2 m above and 35 m below the surface; data rate not in the abstract",
+                    "conditions_zh": "空对海磁感应，FSK，磁通门传感器接收；37 米为本页由水面上方 2 米与水面下 35 米相加得出；摘要未给出速率",
+                    "evidence": "field",
+                    "who": "Chai et al.",
+                    "date": "2018-05",
+                    "entry": null,
+                    "url": "https://doi.org/10.1109/oceanskobe.2018.8559464"
+                  },
+                  {
+                    "metric": "link_range",
+                    "value": 40,
+                    "value_text": "Up to 40 m",
+                    "conditions_en": "20 kHz, QPSK, differential magnetic receiver; several media including air to fresh water; the abstract does not say which medium gave 40 m",
+                    "conditions_zh": "20 kHz，QPSK，差分磁接收机；含空气—淡水等多种介质；摘要未说明 40 米对应哪种介质",
+                    "evidence": "testbed",
+                    "who": "Kim et al.",
+                    "date": "2024-09-30",
+                    "entry": null,
+                    "url": "https://doi.org/10.4283/jmag.2024.29.3.338"
+                  },
+                  {
+                    "metric": "link_range",
+                    "value": 170,
+                    "value_text": "Up to 170 m, 230 m with an external antenna",
+                    "conditions_en": "CSignum EM-2 product page, salt or fresh water; the page is undated, and the date here is the month it was read (December 2026); no rate or test method given on the page",
+                    "conditions_zh": "CSignum EM-2 产品页，咸水或淡水；该页面未标注日期，此处日期为读取月份（2026 年 12 月）；页面未给出速率和测试方法",
+                    "evidence": "vendor-claim",
+                    "who": "CSignum",
+                    "date": "2026-12",
+                    "entry": null,
+                    "url": "https://www.csignum.com/em2/"
+                  },
+                  {
+                    "metric": "link_range",
+                    "value": 200,
+                    "value_text": "200 m across air and sea water, as stated by the authors",
+                    "conditions_en": "Permanent-magnet mechanical antenna at extremely low frequency, binary coding; the abstract says the distance was reached \"in the experiment\" but gives no test site, no method, no data rate and no split between air and water, so it is listed as an author-stated figure",
+                    "conditions_zh": "极低频永磁机械天线，二进制编码；摘要称该距离“在实验中”达到，但未给出试验地点、方法、速率以及空气与海水各占多少，因此按作者自述数字列出",
+                    "evidence": "vendor-claim",
+                    "who": "Zhang et al.",
+                    "date": "2024-11-13",
+                    "entry": null,
+                    "url": "https://doi.org/10.1088/1402-4896/ad8e99"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
@@ -14697,6 +22971,7 @@ window.KB_DATA = {
       "narrative_html_en": "",
       "narrative_html_zh": "",
       "narrative_last_updated": "",
+      "sota": null,
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",

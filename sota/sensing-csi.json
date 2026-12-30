@@ -1,0 +1,2070 @@
+{
+  "schema_version": 1,
+  "topic": "sensing-csi",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: all 81 primary knowledge-base entries on Wi-Fi sensing and the secondary entries on attacks and localization, plus surveys, dataset papers, landmark systems from 2015 on, vendor pages and one regulatory filing. Numbers are the authors’ or vendors’ own and most have not been independently repeated. Blind spots: several older papers could be read only as abstracts or project pages; commercial Wi-Fi sensing vendors publish few measured results; Chinese-language products were not searched. Kinds of entries that got no thread: continual learning and shift detection after deployment; CSI simulation and the fidelity of synthetic data; how bandwidth, spectrum layout and report rate affect sensing; channel sounding and detection of transmit precoding in CSI; sensing with several stations or cooperating edge devices; Wi-Fi-guided navigation for robots; sensing of materials and objects (water conductivity, concealed objects, passive transponders); antenna hardware and visualization tools.",
+  "coverage_zh": "已阅读：知识库中全部 81 篇 Wi-Fi 感知主条目，以及涉及攻击与定位的次要条目；另有综述、数据集论文、2015 年以来的代表性系统、厂商页面和一份监管文件。数值均为作者或厂商自述，多数未经独立复现。盲区：部分较早论文只能读到摘要或项目页；商用 Wi-Fi 感知厂商很少公布实测结果；未检索中文市场产品。未单列主题的条目类型：部署后的持续学习与分布偏移检测；CSI 仿真与合成数据的保真度；带宽、频谱布局和上报速率对感知的影响；信道测量以及从 CSI 中检测发射预编码；多站点或多台边缘设备协同感知；面向机器人的 Wi-Fi 引导导航；材料与物体感知（水电导率、隐藏物品、无源应答器）；天线硬件与可视化工具。",
+  "threads": [
+    {
+      "id": "activity-new-room",
+      "question_en": "How well does activity or gesture recognition hold up in a room, or with a person, that was not in the training data?",
+      "question_zh": "换到训练数据中没有的房间或用户后，活动识别和手势识别还能保持多少准确率？",
+      "summary_en": "Within the training rooms, channel state information (CSI) and beamforming feedback classifiers report 88 to 98% on small activity sets. On a held-out room or user the same kind of model typically falls to roughly 25 to 65%, and the public in-the-wild benchmark CSI-Bench gives about 55% for five activities. Results of 70 to 95% in new conditions exist, but they come with known transmitter and receiver geometry, a handful of labelled samples from the new room, or a small gesture set. Language-aligned models now also recognise some activities that had no Wi-Fi training samples, though the sources read report no such test in a new room.",
+      "summary_zh": "在训练过的房间内，基于信道状态信息（CSI）和波束成形反馈的分类器在小规模活动集上报告 88%–98% 的准确率。换到未见过的房间或用户后，同类模型通常降到约 25%–65%；公开的真实环境基准 CSI-Bench 上，五类活动约为 55%。也有在新条件下达到 70%–95% 的结果，但前提是已知收发机几何位置、在新房间采集少量标注样本，或只识别少数几种手势。与语言对齐的模型已能识别部分没有 Wi-Fi 训练样本的活动，但所读资料中没有它们在新房间内的测试结果。",
+      "metrics": [
+        {
+          "id": "accuracy_new_domain",
+          "label_en": "Accuracy in a new room, user or geometry",
+          "label_zh": "新房间 / 新用户 / 新几何布局下的准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "accuracy_same_domain",
+          "label_en": "Accuracy in the training rooms",
+          "label_zh": "训练房间内的准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "accuracy_unseen_activity",
+          "label_en": "Accuracy on activities absent from training",
+          "label_zh": "训练中未出现的活动的准确率",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "accuracy_new_domain",
+          "value": 82.6,
+          "value_text": "82.6% to 92.4% cross-domain (lower end plotted); 92.7% in-domain",
+          "conditions_en": "Gestures; new environments, locations and body orientations, no retraining; commodity Wi-Fi; figures as given in the paper’s abstract",
+          "conditions_zh": "手势识别；新环境、新位置、新朝向，不重新训练；商用 Wi-Fi；数值取自论文摘要",
+          "evidence": "testbed",
+          "who": "Widar3.0 (Zheng et al.)",
+          "date": "2019-06-12",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3307334.3326081"
+        },
+        {
+          "metric": "accuracy_new_domain",
+          "value": 90.51,
+          "value_text": "94.97%, 90.51% and 93.09% depending on the training room (lowest shown)",
+          "conditions_en": "20 activities, 3 subjects, 3 rooms; beamforming feedback at 5 GHz / 80 MHz; fine-tuned with 15 s of new data from the target room",
+          "conditions_zh": "20 种活动、3 名受试者、3 个房间；5 GHz / 80 MHz 波束成形反馈；用目标房间 15 秒新数据微调",
+          "evidence": "testbed",
+          "who": "BeamSense (Haque et al.)",
+          "date": "2023-03-16",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.09687"
+        },
+        {
+          "metric": "accuracy_new_domain",
+          "value": 54.92,
+          "value_text": "54.92% ± 0.98 cross-environment (88.06% in-distribution with multi-task training); 54.72% cross-user, 61.82% cross-device",
+          "conditions_en": "5 activities, Transformer baseline, no adaptation; commercial edge devices, CSI-Bench multi-task set",
+          "conditions_zh": "5 类活动，Transformer 基线，不做适配；商用边缘设备，CSI-Bench 多任务数据集",
+          "evidence": "testbed",
+          "who": "CSI-Bench (Zhu et al.)",
+          "date": "2025-05-28",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.21866"
+        },
+        {
+          "metric": "accuracy_new_domain",
+          "value": 56.0,
+          "value_text": "0.560 with 10 labels per class (0.812 with 40); baseline 0.408",
+          "conditions_en": "MM-Fi dataset, action recognition, one of four environments held out; nine-model ensemble; Wi-Fi CSI, offline",
+          "conditions_zh": "MM-Fi 数据集动作识别，四个环境留一；九模型集成；Wi-Fi CSI，离线评估",
+          "evidence": "testbed",
+          "who": "Dec-H (Lei Wang)",
+          "date": "2026-11-19",
+          "entry": "2026-11-23_arxiv-dec-h-whitening-ensembles-cross-environment-wifi-action-recognition",
+          "url": "https://arxiv.org/abs/2611.25831"
+        },
+        {
+          "metric": "accuracy_new_domain",
+          "value": 24.71,
+          "value_text": "0.2471 on the held-out environment (0.9386 within-domain)",
+          "conditions_en": "MM-Fi dataset, 27 activities, 40 subjects; strongest CSI pipeline in that paper, no target labels; offline",
+          "conditions_zh": "MM-Fi 数据集，27 类活动、40 名受试者；该文最强 CSI 流水线，不使用目标域标注；离线评估",
+          "evidence": "testbed",
+          "who": "Lei Wang (Dianchi College)",
+          "date": "2026-12-24",
+          "entry": "2026-12-25_arxiv-geometry-first-csi-pretraining-cross-env",
+          "url": "https://arxiv.org/abs/2612.41064"
+        },
+        {
+          "metric": "accuracy_new_domain",
+          "value": 28,
+          "value_text": "as low as 28% cross-environment; up to 65% cross-user; 88 to 98% in the same context",
+          "conditions_en": "5 classes, 3 users, 3 rooms; 802.11ax CSI, 1x4 antennas at 5 GHz; compact CNN",
+          "conditions_zh": "5 个类别、3 名用户、3 个房间；802.11ax CSI，5 GHz 1×4 天线；小型 CNN",
+          "evidence": "testbed",
+          "who": "XAI2CSI (Guarino et al.)",
+          "date": "2026-08-31",
+          "entry": "2026-09-02_arxiv-xai2csi-explainable-wifi-csi-har",
+          "url": "https://arxiv.org/abs/2608.31034"
+        },
+        {
+          "metric": "accuracy_new_domain",
+          "value": 72.14,
+          "value_text": "72.14% (62.20% for the convolutional baseline)",
+          "conditions_en": "Widar3.0 dataset, 6 gestures, six receivers, cross-room test; complex CSI tokenizer with ResNet18",
+          "conditions_zh": "Widar3.0 数据集，6 种手势、6 个接收机，跨房间测试；复数 CSI 分词器加 ResNet18",
+          "evidence": "testbed",
+          "who": "TGT (Ziyi Wang et al.)",
+          "date": "2026-10-05",
+          "entry": "2026-10-23_arxiv-trajectory-guided-tokenization-complex-csi-wifi-sensing",
+          "url": "https://arxiv.org/abs/2610.06288"
+        },
+        {
+          "metric": "accuracy_new_domain",
+          "value": 89.2,
+          "value_text": "89.2% averaged over six extrapolation settings (69.1% for WiGRUNT)",
+          "conditions_en": "Widar3.0 dataset, 6 gestures; six endpoint-extrapolation settings (unseen orientations and receiver combinations); transmitter and receiver coordinates known",
+          "conditions_zh": "Widar3.0 数据集，6 种手势；六种端点外推设置（未见过的朝向与接收机组合）；已知收发机坐标",
+          "evidence": "testbed",
+          "who": "MotionQ (Zhang et al.)",
+          "date": "2026-09-10",
+          "entry": "2026-09-15_arxiv-motionq-wifi-gesture-cross-observation",
+          "url": "https://arxiv.org/abs/2609.11818"
+        },
+        {
+          "metric": "accuracy_new_domain",
+          "value": 67.1,
+          "value_text": "67.1% averaged over three receivers (80.4% line of sight, 54.2% obstructed)",
+          "conditions_en": "4 similar gestures, 10 adults, leave-one-person-out, same office; 5 GHz / 80 MHz, ASUS RT-AC86U",
+          "conditions_zh": "4 种相近手势、10 名成人，留一人测试，同一办公室；5 GHz / 80 MHz，ASUS RT-AC86U",
+          "evidence": "testbed",
+          "who": "DoRF++ (Hasanzadeh and Valaee)",
+          "date": "2026-08-09",
+          "entry": "2026-08-19_arxiv-dorf-doppler-radiance-fields-wifi-sensing",
+          "url": "https://arxiv.org/abs/2608.08381"
+        },
+        {
+          "metric": "accuracy_same_domain",
+          "value": 97.99,
+          "value_text": "97.99% (98.27% macro-F1)",
+          "conditions_en": "11 activities, beamforming feedback, living room and kitchen; rooms and people shared between training and test; 10,319 parameters",
+          "conditions_zh": "11 类活动，波束成形反馈，客厅与厨房；训练与测试共用房间和人员；10,319 个参数",
+          "evidence": "testbed",
+          "who": "BeamMamba",
+          "date": "2026-12-09",
+          "entry": "2026-12-11_arxiv-beammamba-multiscale-state-space-wifi-bfi-activity-classification",
+          "url": "https://arxiv.org/abs/2612.14895"
+        },
+        {
+          "metric": "accuracy_same_domain",
+          "value": 90.16,
+          "value_text": "90.16% with a frozen backbone (91.06% fine-tuned)",
+          "conditions_en": "12 activities, 8 people, 3 environments; beamforming feedback from two links, 5 GHz / 80 MHz; split by recording",
+          "conditions_zh": "12 类活动、8 人、3 个环境；两条链路的波束成形反馈，5 GHz / 80 MHz；按录制划分",
+          "evidence": "testbed",
+          "who": "BeamLens (Zhang et al.)",
+          "date": "2026-11-12",
+          "entry": "2026-11-16_arxiv-beamlens-wifi-beamforming-feedback-human-sensing",
+          "url": "https://arxiv.org/abs/2611.16185"
+        },
+        {
+          "metric": "accuracy_unseen_activity",
+          "value": 69.58,
+          "value_text": "69.58% on seven held-out activities (26.79% for Wi-CLIP)",
+          "conditions_en": "Pooled Widar3.0 and XRF55, 75 classes; CSI aligned with text descriptions; no cross-room split reported",
+          "conditions_zh": "合并 Widar3.0 与 XRF55 共 75 类；CSI 与文本描述对齐；未报告跨房间划分",
+          "evidence": "testbed",
+          "who": "Zero-Fi (Shen et al.)",
+          "date": "2026-07-29",
+          "entry": "2026-08-29_arxiv-zero-fi-signal-language-zero-shot-har",
+          "url": "https://arxiv.org/abs/2607.26381"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Motion features with geometry",
+          "name_zh": "结合几何的运动特征",
+          "idea_en": "Convert CSI into body-velocity or Doppler descriptions that should not depend on the room, using known or estimated transmitter and receiver positions.",
+          "idea_zh": "利用已知或估计的收发机位置，把 CSI 转换为与房间无关的人体速度或多普勒描述。",
+          "strength_en": "Works on new rooms without labels when the geometry is covered.",
+          "strength_zh": "几何覆盖充分时，无需标注即可用于新房间。",
+          "limit_en": "Usually needs several receivers and known positions; accuracy still depends on line of sight.",
+          "limit_zh": "通常需要多个接收机且位置已知；准确率仍受视距条件影响。",
+          "refs": [
+            {
+              "label": "Widar3.0, 2019",
+              "entry": null,
+              "url": "https://doi.org/10.1145/3307334.3326081"
+            },
+            {
+              "label": "MotionQ, 2026",
+              "entry": "2026-09-15_arxiv-motionq-wifi-gesture-cross-observation",
+              "url": "https://arxiv.org/abs/2609.11818"
+            },
+            {
+              "label": "DoRF, 2026",
+              "entry": "2026-08-19_arxiv-dorf-doppler-radiance-fields-wifi-sensing",
+              "url": "https://arxiv.org/abs/2608.08381"
+            }
+          ]
+        },
+        {
+          "name_en": "Few-shot adaptation in the target room",
+          "name_zh": "目标房间少样本适配",
+          "idea_en": "Keep a source model and adjust it with a few labelled samples or seconds of data from the new site; recent work adds rules or a language model to decide what to change.",
+          "idea_zh": "保留源模型，用新场地的少量标注样本或几秒数据调整；近期工作加入规则或大语言模型（LLM）来决定改哪些部分。",
+          "strength_en": "Large gains for little data; can be combined with any encoder.",
+          "strength_zh": "少量数据即可明显提升；可与任意编码器组合。",
+          "limit_en": "Needs someone to perform labelled activities on site; fixed recipes help some classes and hurt others.",
+          "limit_zh": "需要有人在现场做带标注的动作；固定做法对部分类别有益、对另一些有害。",
+          "refs": [
+            {
+              "label": "BeamSense, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2303.09687"
+            },
+            {
+              "label": "Dec-H, 2026",
+              "entry": "2026-11-23_arxiv-dec-h-whitening-ensembles-cross-environment-wifi-action-recognition",
+              "url": "https://arxiv.org/abs/2611.25831"
+            },
+            {
+              "label": "CSI-Agent, 2026",
+              "entry": "2026-10-21_arxiv-csi-agent-llm-few-shot-cross-domain-wifi-sensing",
+              "url": "https://arxiv.org/abs/2609.31990"
+            },
+            {
+              "label": "RF-Repair, 2026",
+              "entry": "2026-12-22_arxiv-rf-repair-evidence-qualified-soft-installation-wifi-csi-har",
+              "url": "https://arxiv.org/abs/2612.30586"
+            }
+          ]
+        },
+        {
+          "name_en": "Large-scale pretraining",
+          "name_zh": "大规模预训练",
+          "idea_en": "Learn an encoder from unlabelled CSI across many devices and sites, then attach small task heads.",
+          "idea_zh": "用大量设备和场地的无标注 CSI 训练编码器，再接上小型任务头。",
+          "strength_en": "Cuts label demand; one encoder serves several tasks and chipset formats.",
+          "strength_zh": "降低标注需求；一个编码器服务多种任务和芯片格式。",
+          "limit_en": "The gain in unseen rooms is still modest: UniCSI reports 32.5% macro-F1 on one unseen-environment benchmark.",
+          "limit_zh": "在未见房间中的提升仍有限：UniCSI 在一个未见环境基准上报告宏平均 F1 为 32.5%。",
+          "refs": [
+            {
+              "label": "AM-FM, 2026",
+              "entry": "2026-05-04_arxiv-am-fm-wifi-foundation-model",
+              "url": "https://arxiv.org/abs/2602.11200"
+            },
+            {
+              "label": "CSI-JEPA, 2026",
+              "entry": "2026-05-16_arxiv-csi-jepa",
+              "url": "https://arxiv.org/abs/2605.14171"
+            },
+            {
+              "label": "UniCSI, 2026",
+              "entry": "2026-10-14_arxiv-unicsi-universal-wifi-csi-encoder",
+              "url": "https://arxiv.org/abs/2610.09559"
+            }
+          ]
+        },
+        {
+          "name_en": "Alignment with language",
+          "name_zh": "与语言对齐",
+          "idea_en": "Train CSI embeddings to match text descriptions so that a new activity can be named by its description.",
+          "idea_zh": "训练 CSI 嵌入与文本描述匹配，用描述即可指定新活动。",
+          "strength_en": "Adds activities without new Wi-Fi recordings.",
+          "strength_zh": "无需新的 Wi-Fi 录制即可增加活动类别。",
+          "limit_en": "Weak on fine-grained classes: 11.3% zero-shot on 76 held-out sign gestures in CSI-TextBench.",
+          "limit_zh": "细粒度类别效果弱：CSI-TextBench 中 76 个留出手语类别的零样本准确率仅 11.3%。",
+          "refs": [
+            {
+              "label": "Zero-Fi, 2026",
+              "entry": "2026-08-29_arxiv-zero-fi-signal-language-zero-shot-har",
+              "url": "https://arxiv.org/abs/2607.26381"
+            },
+            {
+              "label": "CSI-TextBench, 2026",
+              "entry": "2026-10-28_arxiv-csi-textbench-language-grounded-wifi-csi-sensing",
+              "url": "https://arxiv.org/abs/2610.34616"
+            },
+            {
+              "label": "WirelessSenseLLM, 2026",
+              "entry": "2026-05-16_arxiv-wireless-sense-llm",
+              "url": "https://arxiv.org/abs/2605.14070"
+            }
+          ]
+        },
+        {
+          "name_en": "Beamforming feedback instead of CSI",
+          "name_zh": "用波束成形反馈代替 CSI",
+          "idea_en": "Read the compressed channel reports that Wi-Fi 5/6/7 clients already send to the access point (AP).",
+          "idea_zh": "读取 Wi-Fi 5/6/7 终端本来就会发给接入点（AP）的压缩信道报告。",
+          "strength_en": "No firmware change; can be captured with a monitor-mode laptop.",
+          "strength_zh": "无需改固件；用监听模式的笔记本即可采集。",
+          "limit_en": "Report rate depends on traffic; most results share rooms between training and test.",
+          "limit_zh": "报告速率取决于业务流量；多数结果的训练与测试共用房间。",
+          "refs": [
+            {
+              "label": "BeamSense, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2303.09687"
+            },
+            {
+              "label": "BeamLens, 2026",
+              "entry": "2026-11-16_arxiv-beamlens-wifi-beamforming-feedback-human-sensing",
+              "url": "https://arxiv.org/abs/2611.16185"
+            },
+            {
+              "label": "BeamMamba, 2026",
+              "entry": "2026-12-11_arxiv-beammamba-multiscale-state-space-wifi-bfi-activity-classification",
+              "url": "https://arxiv.org/abs/2612.14895"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-06",
+          "event_en": "Widar3.0 reports 82.6 to 92.4% gesture accuracy across rooms, positions and orientations without retraining; its dataset becomes a common test set.",
+          "event_zh": "Widar3.0 报告无需重新训练即可在不同房间、位置和朝向下达到 82.6%–92.4% 的手势准确率；其数据集成为常用测试集。",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3307334.3326081"
+        },
+        {
+          "date": "2023-03",
+          "event_en": "BeamSense shows activity recognition from standard beamforming feedback, without CSI extraction firmware.",
+          "event_zh": "BeamSense 展示了用标准波束成形反馈做活动识别，不需要 CSI 提取固件。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2303.09687"
+        },
+        {
+          "date": "2023-05",
+          "event_en": "MM-Fi releases 320k synchronised frames from 40 people, later used for leave-one-room-out tests.",
+          "event_zh": "MM-Fi 发布 40 人、32 万帧同步数据，后来被用于留一房间测试。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2305.10345"
+        },
+        {
+          "date": "2025-05",
+          "event_en": "CSI-Bench publishes 461 hours from 26 environments and shows baseline accuracy falling from 88% to about 55% on new rooms or users.",
+          "event_zh": "CSI-Bench 发布 26 个环境、461 小时数据，基线准确率在新房间或新用户上从 88% 降到约 55%。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.21866"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "AM-FM pretrains on 9.2 million CSI samples from 20 commercial device types.",
+          "event_zh": "AM-FM 用 20 种商用设备的 920 万个 CSI 样本做预训练。",
+          "entry": "2026-05-04_arxiv-am-fm-wifi-foundation-model",
+          "url": "https://arxiv.org/abs/2602.11200"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "Zero-Fi reports 69.58% on activities with no Wi-Fi training samples.",
+          "event_zh": "Zero-Fi 报告在没有 Wi-Fi 训练样本的活动上达到 69.58%。",
+          "entry": "2026-08-29_arxiv-zero-fi-signal-language-zero-shot-har",
+          "url": "https://arxiv.org/abs/2607.26381"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A pre-registered MM-Fi study reports that every domain-alignment method it tested lowered cross-room accuracy.",
+          "event_zh": "一项预先登记实验方案的 MM-Fi 研究报告，所测试的各种域对齐方法都降低了跨房间准确率。",
+          "entry": "2026-11-23_arxiv-dec-h-whitening-ensembles-cross-environment-wifi-action-recognition",
+          "url": "https://arxiv.org/abs/2611.25831"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "The same author locates the cross-room failure in the CSI observation layer: 0.9386 within-domain against 0.2471 on a held-out room.",
+          "event_zh": "同一作者把跨房间失效定位在 CSI 观测层：域内 0.9386，留出房间 0.2471。",
+          "entry": "2026-12-25_arxiv-geometry-first-csi-pretraining-cross-env",
+          "url": "https://arxiv.org/abs/2612.41064"
+        }
+      ],
+      "shipping_en": "No consumer product offering activity or gesture recognition over Wi-Fi was found in the sources read; shipped features stop at motion and presence. Research tooling is available: VesperCSI for Intel AX200/AX210 capture and OctoSense for reproducible benchmarks are open source.",
+      "shipping_zh": "所读资料中没有发现提供 Wi-Fi 活动识别或手势识别的消费级产品；已上市功能只到运动和存在检测。研究工具已可用：VesperCSI（采集 Intel AX200/AX210 的 CSI）和 OctoSense（可复现基准）均已开源。",
+      "shipping_refs": [
+        {
+          "label": "VesperCSI, 2026",
+          "entry": "2026-10-19_arxiv-vespercsi-edge-wifi-csi-acquisition-framework",
+          "url": "https://arxiv.org/abs/2610.22581"
+        },
+        {
+          "label": "OctoSense, 2026",
+          "entry": "2026-10-16_arxiv-octosense-open-source-wireless-sensing-platform",
+          "url": "https://arxiv.org/abs/2610.12405"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source read reports a zero-label test above 60% on CSI-Bench or MM-Fi with the whole room held out.",
+          "zh": "所读资料中，没有在 CSI-Bench 或 MM-Fi 上整间房留出、且不使用目标域标注时超过 60% 的结果。"
+        },
+        {
+          "en": "Zero-shot recognition of unseen activities has not been reported together with an unseen room and unseen people.",
+          "zh": "对未见活动的零样本识别，尚未与未见房间、未见人员同时测试。"
+        },
+        {
+          "en": "Several people at once in a new environment remains weak: MU-SHOT-Fi reports 41.97% slot-wise accuracy under combined shifts.",
+          "zh": "新环境中多人同时活动仍然困难：MU-SHOT-Fi 在组合域偏移下报告的逐槽位准确率为 41.97%。"
+        },
+        {
+          "en": "Random window-level splits inflate results: in KAN-WiFi, accuracy on the StanWiFi dataset saturates near 100% under such a split, and a split by recording removes the saturation.",
+          "zh": "按窗口随机划分会抬高结果：在 KAN-WiFi 中，StanWiFi 数据集在这种划分下准确率接近 100% 而饱和，改为按录制划分后饱和消失。"
+        }
+      ]
+    },
+    {
+      "id": "body-pose",
+      "question_en": "How accurately can Wi-Fi recover a person’s 3D body pose, and does it work in a new room?",
+      "question_zh": "Wi-Fi 能以多高精度恢复人体三维姿态？换到新房间还有效吗？",
+      "summary_en": "Inside the recording rooms, 3D joint error has come down from about 92 mm to about 49 mm for one person, and to about 82 mm for three people, on the Person-in-WiFi-3D dataset. In a held-out room of the MM-Fi dataset, error is still about 225 to 335 mm, which is too large to place the limbs; one paper finds the body shape is recovered better than its position. All results rely on several antennas or receivers, and labels come from cameras.",
+      "summary_zh": "在采集数据的房间内，Person-in-WiFi-3D 数据集上的三维关节误差已从约 92 mm 降到约 49 mm（单人），三人时约 82 mm。在 MM-Fi 数据集的留出房间中，误差仍约为 225–335 mm，不足以准确确定肢体位置；有论文指出，身体形态的恢复好于绝对位置。所有结果都依赖多根天线或多个接收机，标注来自摄像头。",
+      "metrics": [
+        {
+          "id": "mpjpe_same_room",
+          "label_en": "Mean joint error, rooms seen in training",
+          "label_zh": "平均关节误差（训练见过的房间）",
+          "unit": "mm",
+          "better": "lower"
+        },
+        {
+          "id": "mpjpe_new_room",
+          "label_en": "Mean joint error, new room",
+          "label_zh": "平均关节误差（新房间）",
+          "unit": "mm",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "mpjpe_same_room",
+          "value": 91.7,
+          "value_text": "91.7 mm for one person (108.1 mm for two)",
+          "conditions_en": "1 person, 4 m x 3.5 m area; 7 volunteers, over 97K frames; figures from the authors’ project page",
+          "conditions_zh": "1 人，4 m × 3.5 m 区域；7 名志愿者，超过 9.7 万帧；数值取自作者项目页",
+          "evidence": "testbed",
+          "who": "Person-in-WiFi 3D (Yan et al.)",
+          "date": "2024-06",
+          "entry": null,
+          "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+        },
+        {
+          "metric": "mpjpe_same_room",
+          "value": 125.3,
+          "value_text": "125.3 mm for three people",
+          "conditions_en": "3 people, same setup as above",
+          "conditions_zh": "3 人，设置同上",
+          "evidence": "testbed",
+          "who": "Person-in-WiFi 3D (Yan et al.)",
+          "date": "2024-06",
+          "entry": null,
+          "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+        },
+        {
+          "metric": "mpjpe_same_room",
+          "value": 90.0,
+          "value_text": "90.0 mm (58.7 mm after alignment)",
+          "conditions_en": "Person-in-WiFi-3D dataset, one-person subset",
+          "conditions_zh": "Person-in-WiFi-3D 数据集，单人子集",
+          "evidence": "testbed",
+          "who": "DT-Pose (Chen et al.)",
+          "date": "2025-01-16",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.09411"
+        },
+        {
+          "metric": "mpjpe_same_room",
+          "value": 84.98,
+          "value_text": "84.98 mm",
+          "conditions_en": "Person-in-WiFi-3D dataset; Intel 5300, 5.32 GHz, 9 links; 13.87M parameters",
+          "conditions_zh": "Person-in-WiFi-3D 数据集；Intel 5300，5.32 GHz，9 条链路；1387 万参数",
+          "evidence": "testbed",
+          "who": "Huang et al.",
+          "date": "2026-08-25",
+          "entry": "2026-08-28_arxiv-physics-informed-wifi-3d-pose",
+          "url": "https://arxiv.org/abs/2608.23995"
+        },
+        {
+          "metric": "mpjpe_same_room",
+          "value": 49.42,
+          "value_text": "49.42 mm for one person (63.72 mm over all frames)",
+          "conditions_en": "Person-in-WiFi-3D dataset, 1 person; training and test frames come from the same recordings; single run",
+          "conditions_zh": "Person-in-WiFi-3D 数据集，1 人；训练帧与测试帧来自同一批录制；单次运行",
+          "evidence": "testbed",
+          "who": "WiSPER (Lee et al.)",
+          "date": "2026-10-04",
+          "entry": "2026-10-26_arxiv-wisper-pose-supervised-residual-flow-multi-person-3d-pose-wifi-csi",
+          "url": "https://arxiv.org/abs/2610.07025"
+        },
+        {
+          "metric": "mpjpe_same_room",
+          "value": 81.65,
+          "value_text": "81.65 mm for three people",
+          "conditions_en": "Person-in-WiFi-3D dataset, 3 people; same caveats as above",
+          "conditions_zh": "Person-in-WiFi-3D 数据集，3 人；限制同上",
+          "evidence": "testbed",
+          "who": "WiSPER (Lee et al.)",
+          "date": "2026-10-04",
+          "entry": "2026-10-26_arxiv-wisper-pose-supervised-residual-flow-multi-person-3d-pose-wifi-csi",
+          "url": "https://arxiv.org/abs/2610.07025"
+        },
+        {
+          "metric": "mpjpe_same_room",
+          "value": 86.4,
+          "value_text": "8.64 cm (7.84 cm after fine-tuning)",
+          "conditions_en": "Beamforming feedback from two links, 5 GHz / 80 MHz; 8 people; camera-model reference poses; empty-room calibration needed",
+          "conditions_zh": "两条链路的波束成形反馈，5 GHz / 80 MHz；8 人；参考姿态来自视觉模型；需要空房校准",
+          "evidence": "testbed",
+          "who": "BeamLens (Zhang et al.)",
+          "date": "2026-11-12",
+          "entry": "2026-11-16_arxiv-beamlens-wifi-beamforming-feedback-human-sensing",
+          "url": "https://arxiv.org/abs/2611.16185"
+        },
+        {
+          "metric": "mpjpe_new_room",
+          "value": 302.7,
+          "value_text": "302.7 mm (103.0 mm after alignment); 160.6 mm on a random split",
+          "conditions_en": "MM-Fi dataset, protocol 1, one room held out, no adaptation",
+          "conditions_zh": "MM-Fi 数据集，协议 1，留出一个房间，不做适配",
+          "evidence": "testbed",
+          "who": "GraphPose-Fi (Chen et al.)",
+          "date": "2025-11-24",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.19105"
+        },
+        {
+          "metric": "mpjpe_new_room",
+          "value": 225.0,
+          "value_text": "225.0 mm averaged over four held-out rooms (256.0 mm before adaptation)",
+          "conditions_en": "MM-Fi dataset; adapted with unlabelled CSI from the new room; 493K parameters",
+          "conditions_zh": "MM-Fi 数据集；用新房间的无标注 CSI 适配；49.3 万参数",
+          "evidence": "testbed",
+          "who": "SemPose-Fi",
+          "date": "2026-12-14",
+          "entry": "2026-12-16_arxiv-sempose-fi-semantic-csi-transmission-label-free-wifi-pose",
+          "url": "https://arxiv.org/abs/2612.22460"
+        },
+        {
+          "metric": "mpjpe_new_room",
+          "value": 144.8,
+          "value_text": "144.8 mm (10.8% below the strongest baseline)",
+          "conditions_en": "Self-collected two-scenario deployment, 28,406 frames, no target-room training; Intel 5300",
+          "conditions_zh": "自采两场景部署，28,406 帧，不使用目标房间训练；Intel 5300",
+          "evidence": "testbed",
+          "who": "Huang et al.",
+          "date": "2026-08-25",
+          "entry": "2026-08-28_arxiv-physics-informed-wifi-3d-pose",
+          "url": "https://arxiv.org/abs/2608.23995"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "End-to-end pose set prediction",
+          "name_zh": "端到端姿态集合预测",
+          "idea_en": "A Transformer maps CSI from several links directly to a set of 3D skeletons, one slot per person.",
+          "idea_zh": "Transformer 把多条链路的 CSI 直接映射为一组三维骨架，每人一个槽位。",
+          "strength_en": "Handles several people without knowing how many.",
+          "strength_zh": "无需事先知道人数即可处理多人。",
+          "limit_en": "Trained and tested in the same rooms; error grows with the number of people.",
+          "limit_zh": "训练与测试在同一批房间；误差随人数增加。",
+          "refs": [
+            {
+              "label": "Person-in-WiFi 3D, 2024",
+              "entry": null,
+              "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+            },
+            {
+              "label": "WiSPER, 2026",
+              "entry": "2026-10-26_arxiv-wisper-pose-supervised-residual-flow-multi-person-3d-pose-wifi-csi",
+              "url": "https://arxiv.org/abs/2610.07025"
+            }
+          ]
+        },
+        {
+          "name_en": "Skeleton and physics priors",
+          "name_zh": "骨架与物理先验",
+          "idea_en": "Build joint topology, antenna geometry or the action class into the network.",
+          "idea_zh": "把关节拓扑、天线几何或动作类别写入网络结构。",
+          "strength_en": "More plausible body shapes; lower error after alignment in new rooms.",
+          "strength_zh": "身体形态更合理；新房间中对齐后的误差更低。",
+          "limit_en": "Absolute position in a new room stays wrong by about 0.3 m on MM-Fi.",
+          "limit_zh": "在 MM-Fi 新房间中，绝对位置仍偏差约 0.3 m。",
+          "refs": [
+            {
+              "label": "GraphPose-Fi, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2511.19105"
+            },
+            {
+              "label": "DT-Pose, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2501.09411"
+            },
+            {
+              "label": "Physics-informed pose, 2026",
+              "entry": "2026-08-28_arxiv-physics-informed-wifi-3d-pose",
+              "url": "https://arxiv.org/abs/2608.23995"
+            }
+          ]
+        },
+        {
+          "name_en": "Label-free adaptation in the new room",
+          "name_zh": "新房间免标注适配",
+          "idea_en": "Separate pose from room information and update the encoder with unlabelled CSI from the new site.",
+          "idea_zh": "把姿态信息与房间信息分离，用新场地的无标注 CSI 更新编码器。",
+          "strength_en": "No camera needed at the new site; can run on a Raspberry Pi 4 at the edge.",
+          "strength_zh": "新场地无需摄像头；可在边缘的 Raspberry Pi 4 上运行。",
+          "limit_en": "Cuts error by about 12% on average, not to in-room levels.",
+          "limit_zh": "平均只降低约 12% 误差，达不到同房间水平。",
+          "refs": [
+            {
+              "label": "SemPose-Fi, 2026",
+              "entry": "2026-12-16_arxiv-sempose-fi-semantic-csi-transmission-label-free-wifi-pose",
+              "url": "https://arxiv.org/abs/2612.22460"
+            }
+          ]
+        },
+        {
+          "name_en": "Dense output and motion forecasting",
+          "name_zh": "稠密输出与动作预测",
+          "idea_en": "Predict body surface, optical flow or future poses instead of current joints only.",
+          "idea_zh": "不只预测当前关节，还预测体表、光流或未来姿态。",
+          "strength_en": "Richer output for animation and fall anticipation.",
+          "strength_zh": "输出信息更丰富，可用于动画或跌倒预判。",
+          "limit_en": "Labels come from cameras or camera models; WiFlow is tested in one room, and KOALA’s authors list no zero-shot test at a new site among their limits.",
+          "limit_zh": "标注来自摄像头或视觉模型；WiFlow 只在一个房间测试，KOALA 的作者在局限中说明没有新场地的零样本验证。",
+          "refs": [
+            {
+              "label": "DensePose from WiFi, 2022",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2301.00250"
+            },
+            {
+              "label": "WiFlow, 2026",
+              "entry": "2026-09-10_arxiv-wiflow-csi-optical-flow",
+              "url": "https://arxiv.org/abs/2609.02452"
+            },
+            {
+              "label": "KOALA, 2026",
+              "entry": "2026-08-18_arxiv-koala-koopman-csi-motion-forecast",
+              "url": "https://arxiv.org/abs/2608.15815"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-12",
+          "event_en": "DensePose from WiFi estimates body-surface coordinates for several people from CSI.",
+          "event_zh": "DensePose from WiFi 用 CSI 估计多人的体表坐标。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2301.00250"
+        },
+        {
+          "date": "2023-05",
+          "event_en": "MM-Fi adds 3D pose labels for 40 people in four rooms.",
+          "event_zh": "MM-Fi 提供四个房间、40 人的三维姿态标注。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2305.10345"
+        },
+        {
+          "date": "2024-06",
+          "event_en": "Person-in-WiFi 3D reports 91.7 mm for one person and 125.3 mm for three.",
+          "event_zh": "Person-in-WiFi 3D 报告单人 91.7 mm、三人 125.3 mm。",
+          "entry": null,
+          "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "GraphPose-Fi reports 302.7 mm on a held-out MM-Fi room against 160.6 mm on a random split.",
+          "event_zh": "GraphPose-Fi 在 MM-Fi 留出房间上为 302.7 mm，随机划分为 160.6 mm。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.19105"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "WiSPER reports 49.42 mm for one person and 81.65 mm for three on the same dataset.",
+          "event_zh": "WiSPER 在同一数据集上报告单人 49.42 mm、三人 81.65 mm。",
+          "entry": "2026-10-26_arxiv-wisper-pose-supervised-residual-flow-multi-person-3d-pose-wifi-csi",
+          "url": "https://arxiv.org/abs/2610.07025"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "SemPose-Fi lowers the held-out-room average to 225.0 mm with unlabelled data only.",
+          "event_zh": "SemPose-Fi 仅用无标注数据把留出房间的平均误差降到 225.0 mm。",
+          "entry": "2026-12-16_arxiv-sempose-fi-semantic-csi-transmission-label-free-wifi-pose",
+          "url": "https://arxiv.org/abs/2612.22460"
+        }
+      ],
+      "shipping_en": "No shipping product that outputs body pose from Wi-Fi was found. Code is public for DT-Pose, GraphPose-Fi and SemPose-Fi, and the Person-in-WiFi 3D dataset can be downloaded.",
+      "shipping_zh": "没有发现从 Wi-Fi 输出人体姿态的上市产品。DT-Pose、GraphPose-Fi 和 SemPose-Fi 的代码已公开，Person-in-WiFi 3D 数据集可下载。",
+      "shipping_refs": [
+        {
+          "label": "Person-in-WiFi 3D project page",
+          "entry": null,
+          "url": "https://aiotgroup.github.io/Person-in-WiFi-3D"
+        },
+        {
+          "label": "DT-Pose, 2025",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2501.09411"
+        },
+        {
+          "label": "GraphPose-Fi, 2025",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2511.19105"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No multi-person 3D pose result was found for a room that was not in training.",
+          "zh": "没有找到在未训练过的房间中进行多人三维姿态估计的结果。"
+        },
+        {
+          "en": "The four MM-Fi rooms are described by one author as layout changes within one laboratory floorplan, so tests across different buildings are missing.",
+          "zh": "有作者指出 MM-Fi 的四个环境是同一实验室平面内的布局变化，因此缺少跨建筑测试。"
+        },
+        {
+          "en": "Wrists stay about twice as wrong as the torso (about 239 mm against 130 mm in one study).",
+          "zh": "手腕误差约为躯干的两倍（某研究中约 239 mm 对 130 mm）。"
+        },
+        {
+          "en": "No pose result was found that uses only one AP and one single-antenna client.",
+          "zh": "没有找到仅用一个 AP 和一个单天线终端的姿态估计结果。"
+        }
+      ]
+    },
+    {
+      "id": "presence-counting-falls",
+      "question_en": "How reliably can Wi-Fi tell that someone is in the room, how many people there are, and whether someone fell?",
+      "question_zh": "Wi-Fi 能多可靠地判断房间里有没有人、有几个人、是否有人跌倒？",
+      "summary_en": "Motion detection is the part of Wi-Fi sensing that has reached homes: one deployed system reports 92.61% human motion detection in real homes, after cutting false alarms from pets and appliances from 63.1% to 8.4%. Lab detectors report 93 to 100%, but a model moved to a second site can drop sharply (balanced accuracy 0.73 in one 60 GHz test). Fall detectors report 94 to 99% on test sets of acted falls and 94% on 100 scripted events in a live test in one office; on the CSI-Bench fall set the same baseline that scores 94.93% overall scores 67 to 69% on the samples graded medium and hard. Counting is within about one person for seated groups of up to 13.",
+      "summary_zh": "运动检测是 Wi-Fi 感知中已进入家庭的部分：一个已部署的系统在真实家庭中报告 92.61% 的人体运动检测准确率，并把宠物和家电引起的误报从 63.1% 降到 8.4%。实验室检测器报告 93%–100%，但模型换到第二个场地后可能明显下降（某 60 GHz 测试中平衡准确率为 0.73）。跌倒检测在表演跌倒的测试集上报告 94%–99%，在一间办公室的实时测试中对 100 个预设事件为 94%；在 CSI-Bench 跌倒子集上，总体为 94.93% 的同一基线在中等和困难样本上为 67%–69%。对最多 13 人的静坐人群，计数误差约为 1 人。",
+      "metrics": [
+        {
+          "id": "detection_accuracy",
+          "label_en": "Presence or motion detection accuracy",
+          "label_zh": "存在 / 运动检测准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "fall_accuracy",
+          "label_en": "Fall detection accuracy",
+          "label_zh": "跌倒检测准确率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "count_error",
+          "label_en": "People-counting mean absolute error",
+          "label_zh": "人数统计平均绝对误差",
+          "unit": "people",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "detection_accuracy",
+          "value": 92.61,
+          "value_text": "92.61% human motion detection; non-human false alarms cut from 63.1% to 8.4%",
+          "conditions_en": "Real homes, 280 edge devices, two-year study, over 4 million motion samples; the paper’s 2026 revision gives 15 homes in 11 US states; false-alarm figures from a leave-one-environment-out test",
+          "conditions_zh": "真实家庭，280 台边缘设备，两年研究，超过 400 万个运动样本；论文 2026 年修订版给出美国 11 个州 15 户家庭；误报数值来自留一环境测试",
+          "evidence": "field",
+          "who": "Zhu et al.",
+          "date": "2025-06-04",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2506.04322"
+        },
+        {
+          "metric": "detection_accuracy",
+          "value": 92.83,
+          "value_text": "92.83% (86.65% for the convolutional baseline)",
+          "conditions_en": "Presence detection, rooms in the test set not used in training (4 test rooms); one device, 80 MHz, 1,024 subcarriers",
+          "conditions_zh": "存在检测，测试房间不在训练中（4 个测试房间）；单设备收发，80 MHz，1,024 个子载波",
+          "evidence": "testbed",
+          "who": "TGT (Ziyi Wang et al.)",
+          "date": "2026-10-05",
+          "entry": "2026-10-23_arxiv-trajectory-guided-tokenization-complex-csi-wifi-sensing",
+          "url": "https://arxiv.org/abs/2610.06288"
+        },
+        {
+          "metric": "detection_accuracy",
+          "value": 98,
+          "value_text": "balanced accuracy 0.98 at site A, leaving one session out",
+          "conditions_en": "One or two people on a 60 GHz link (MikroTik wAP 60G) under full traffic load",
+          "conditions_zh": "60 GHz 链路（MikroTik wAP 60G）满载业务下，1–2 人",
+          "evidence": "testbed",
+          "who": "Martinez Mendez et al.",
+          "date": "2026-11-20",
+          "entry": "2026-11-24_arxiv-path-aware-fusion-60ghz-wifi-5g-sensing-robot-digital-twin",
+          "url": "https://arxiv.org/abs/2611.27497"
+        },
+        {
+          "metric": "detection_accuracy",
+          "value": 73,
+          "value_text": "balanced accuracy 0.73 at site B with the site A model (47% of person reports detected); 0.95 after retraining",
+          "conditions_en": "Same system moved to a second site without retraining",
+          "conditions_zh": "同一系统移到第二个场地，不重新训练",
+          "evidence": "testbed",
+          "who": "Martinez Mendez et al.",
+          "date": "2026-11-20",
+          "entry": "2026-11-24_arxiv-path-aware-fusion-60ghz-wifi-5g-sensing-robot-digital-twin",
+          "url": "https://arxiv.org/abs/2611.27497"
+        },
+        {
+          "metric": "detection_accuracy",
+          "value": 100,
+          "value_text": "100% on cued 3 s trials; four extra alarms in continuous replay could not be judged",
+          "conditions_en": "One person crossing the link between an ASUS RT-AX2U and an iPhone 17 Pro Max; beamforming feedback, 80 MHz; 310 trials",
+          "conditions_zh": "一人穿越 ASUS RT-AX2U 与 iPhone 17 Pro Max 之间的链路；波束成形反馈，80 MHz；310 次试验",
+          "evidence": "testbed",
+          "who": "Wi-Fi Sentry (Anderson)",
+          "date": "2026-12-08",
+          "entry": "2026-12-10_arxiv-wifi-sentry-beamforming-feedback-person-crossing-detection",
+          "url": "https://arxiv.org/abs/2612.14048"
+        },
+        {
+          "metric": "detection_accuracy",
+          "value": 100,
+          "value_text": "100% in-room presence (89% with 5 GHz alone)",
+          "conditions_en": "Passive receiver combining 5 GHz beacons and 60 GHz beam-training frames",
+          "conditions_zh": "被动接收机，融合 5 GHz 信标与 60 GHz 波束训练帧",
+          "evidence": "testbed",
+          "who": "MilaGro (Picazo-Martinez et al.)",
+          "date": "2025-07-30",
+          "entry": "2026-05-01_arxiv-multiband-passive-sensing",
+          "url": "https://arxiv.org/html/2507.22591v1"
+        },
+        {
+          "metric": "fall_accuracy",
+          "value": 98.8,
+          "value_text": "98.8% in an unseen room; 97.6% without line of sight",
+          "conditions_en": "22 volunteers, 321 simulated falls and 436 other activities, four environments, no fine-tuning",
+          "conditions_zh": "22 名志愿者，321 次模拟跌倒与 436 次其他活动，四个环境，不微调",
+          "evidence": "testbed",
+          "who": "Yingzhe Wang et al.",
+          "date": "2026-04-23",
+          "entry": "2026-05-12_arxiv-wifi-fall-detection-physics-transformer",
+          "url": "https://arxiv.org/abs/2605.00869"
+        },
+        {
+          "metric": "fall_accuracy",
+          "value": 94,
+          "value_text": "94% on 100 scripted events in live operation",
+          "conditions_en": "Same system running live in an office not seen in training; 50 simulated falls and 50 everyday actions by several people; Intel 5300 adapters, edge computer",
+          "conditions_zh": "同一系统在训练中未见过的办公室实时运行；多人完成 50 次模拟跌倒和 50 次日常动作；Intel 5300 网卡，边缘计算机",
+          "evidence": "testbed",
+          "who": "Yingzhe Wang et al.",
+          "date": "2026-04-23",
+          "entry": "2026-05-12_arxiv-wifi-fall-detection-physics-transformer",
+          "url": "https://arxiv.org/abs/2605.00869"
+        },
+        {
+          "metric": "fall_accuracy",
+          "value": 94.93,
+          "value_text": "94.93% ± 0.51 overall (LSTM baseline); 97.62% on easy, 69.12% on medium and 67.12% on hard samples",
+          "conditions_en": "CSI-Bench fall set: 6.7k samples, 17 users, 6 environments, 2 device types; 70/15/15 split, test samples graded easy, medium or hard",
+          "conditions_zh": "CSI-Bench 跌倒子集：6.7k 样本，17 名用户，6 个环境，2 种设备；70/15/15 划分，测试样本分为简单、中等、困难三档",
+          "evidence": "testbed",
+          "who": "CSI-Bench (Zhu et al.)",
+          "date": "2025-05-28",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2505.21866"
+        },
+        {
+          "metric": "count_error",
+          "value": 1.04,
+          "value_text": "mean absolute error 1.04 people (0.66 office, 1.42 conference room); 51 s to converge",
+          "conditions_en": "Seated crowds up to 13 people, 42 experiments, two rooms; commodity Wi-Fi; counts from fidgeting",
+          "conditions_zh": "静坐人群，最多 13 人，42 次实验，两个房间；商用 Wi-Fi；利用坐姿小动作计数",
+          "evidence": "testbed",
+          "who": "Torun, Parsay and Mostofi",
+          "date": "2025-07-18",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.14309"
+        },
+        {
+          "metric": "count_error",
+          "value": 0.44,
+          "value_text": "mean absolute error 0.44 with 10 labelled samples per class",
+          "conditions_en": "Occupancy from entry and exit events; two ESP32 boards; 10 participants, laboratory and classroom",
+          "conditions_zh": "由进出事件推算在场人数；两块 ESP32；10 名参与者，实验室与教室",
+          "evidence": "testbed",
+          "who": "Custance et al.",
+          "date": "2026-01-05",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.02203"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Change detection on links to fixed devices",
+          "name_zh": "监测与固定设备之间链路的变化",
+          "idea_en": "The gateway watches for disturbances on its links to stationary clients and raises an alert.",
+          "idea_zh": "网关监测它与固定终端之间链路的扰动并触发告警。",
+          "strength_en": "Runs on installed hardware; no training by the user.",
+          "strength_zh": "在已安装的硬件上运行；用户无需训练。",
+          "limit_en": "A still person may be missed; pets, robots and fans cause false alarms.",
+          "limit_zh": "静止的人可能漏检；宠物、扫地机器人和风扇会引起误报。",
+          "refs": [
+            {
+              "label": "Zhu et al., 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2506.04322"
+            },
+            {
+              "label": "Comcast WiFi Motion, 2026",
+              "entry": "2026-08-20_comcast-xfinity-shield-wifi-motion",
+              "url": "https://wifinowglobal.com/news-and-blog/comcast-relaunches-xfinity-shield-with-wi-fi-motion-sensing-security-parental-controls/"
+            },
+            {
+              "label": "ESPectre",
+              "entry": null,
+              "url": "https://esphome.io/components/espectre/"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned presence and fall classifiers",
+          "name_zh": "学习型存在与跌倒分类器",
+          "idea_en": "Train a network on CSI windows, often with augmentation that imitates other rooms.",
+          "idea_zh": "在 CSI 窗口上训练网络，常用模拟其他房间的数据增强。",
+          "strength_en": "High accuracy on test sets, including some unseen rooms.",
+          "strength_zh": "测试集准确率高，包括部分未见房间。",
+          "limit_en": "Falls are acted by volunteers; continuous false-alarm rates are rarely given.",
+          "limit_zh": "跌倒由志愿者表演；很少给出连续运行的误报率。",
+          "refs": [
+            {
+              "label": "Physics-gated fall detector, 2026",
+              "entry": "2026-05-12_arxiv-wifi-fall-detection-physics-transformer",
+              "url": "https://arxiv.org/abs/2605.00869"
+            },
+            {
+              "label": "ESP32 fall proof of concept, 2026",
+              "entry": "2026-11-19_arxiv-esp32-csi-fall-detection-poc-wavelet-scattering-logitboost",
+              "url": "https://arxiv.org/abs/2611.15532"
+            },
+            {
+              "label": "TGT, 2026",
+              "entry": "2026-10-23_arxiv-trajectory-guided-tokenization-complex-csi-wifi-sensing",
+              "url": "https://arxiv.org/abs/2610.06288"
+            }
+          ]
+        },
+        {
+          "name_en": "Beamforming feedback and passive frames",
+          "name_zh": "波束成形反馈与被动帧",
+          "idea_en": "Use reports and beacons that are already on the air, read by a separate receiver.",
+          "idea_zh": "由独立接收机读取空口中已有的报告和信标。",
+          "strength_en": "No change to the AP or client.",
+          "strength_zh": "无需改动 AP 或终端。",
+          "limit_en": "Needs steady traffic: one test saw reports fall from 9.32 to 0.26 per second when traffic paused.",
+          "limit_zh": "需要持续流量：某测试中业务暂停后，报告速率从 9.32 次/秒降到 0.26 次/秒。",
+          "refs": [
+            {
+              "label": "Wi-Fi Sentry, 2026",
+              "entry": "2026-12-10_arxiv-wifi-sentry-beamforming-feedback-person-crossing-detection",
+              "url": "https://arxiv.org/abs/2612.14048"
+            },
+            {
+              "label": "MilaGro, 2025",
+              "entry": "2026-05-01_arxiv-multiband-passive-sensing",
+              "url": "https://arxiv.org/html/2507.22591v1"
+            }
+          ]
+        },
+        {
+          "name_en": "Counting models",
+          "name_zh": "计数模型",
+          "idea_en": "Infer the number of people from entries and exits, from fidgeting, or by regressing counts per activity.",
+          "idea_zh": "通过进出事件、坐姿小动作，或按活动回归人数来估计人数。",
+          "strength_en": "Does not need to identify anyone; holds up better with new users.",
+          "strength_zh": "不需要识别身份；对新用户更稳健。",
+          "limit_en": "Tested with about a dozen people at most in the sources read.",
+          "limit_zh": "所读资料中最多只测到十几人。",
+          "refs": [
+            {
+              "label": "Seated crowd counting, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2507.14309"
+            },
+            {
+              "label": "Per-activity counting, 2026",
+              "entry": "2026-05-03_arxiv-multiuser-wifi-sensing-counting",
+              "url": "https://arxiv.org/abs/2604.16572"
+            },
+            {
+              "label": "Adapter-based counting, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2601.02203"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-06",
+          "event_en": "An experience paper describes motion sensing on millions of routers and gives two years of measured results from real homes.",
+          "event_zh": "一篇经验论文介绍了在数百万台路由器上的运动感知部署，并给出真实家庭中两年的实测结果。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2506.04322"
+        },
+        {
+          "date": "2025-07",
+          "event_en": "Seated crowds of up to 13 are counted with a mean error of 1.04 people in under a minute on average.",
+          "event_zh": "对最多 13 人的静坐人群计数，平均误差 1.04 人，平均收敛时间不到一分钟。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.14309"
+        },
+        {
+          "date": "2026-02",
+          "event_en": "ADT announces the purchase of Origin, a Wi-Fi presence-detection company, for 170 million US dollars.",
+          "event_zh": "ADT 宣布以 1.7 亿美元收购 Wi-Fi 存在检测公司 Origin。",
+          "entry": null,
+          "url": "https://www.sec.gov/Archives/edgar/data/1703056/000170305626000005/exhibit991-originaiacquisi.htm"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "A fall detector reports 98.8% in an unseen room and 94% on 100 scripted events in a live office test.",
+          "event_zh": "一种跌倒检测器报告未见房间 98.8%，办公室实时测试中对 100 个预设事件为 94%。",
+          "entry": "2026-05-12_arxiv-wifi-fall-detection-physics-transformer",
+          "url": "https://arxiv.org/abs/2605.00869"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Comcast launches Xfinity Shield with opt-in WiFi Motion on its existing gateways.",
+          "event_zh": "Comcast 推出 Xfinity Shield，在现有网关上提供需用户主动开启的 WiFi Motion。",
+          "entry": "2026-08-20_comcast-xfinity-shield-wifi-motion",
+          "url": "https://wifinowglobal.com/news-and-blog/comcast-relaunches-xfinity-shield-with-wi-fi-motion-sensing-security-parental-controls/"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "Wi-Fi Sentry detects a crossing from one angle of a phone’s beamforming feedback.",
+          "event_zh": "Wi-Fi Sentry 仅用手机波束成形反馈中的一个角度检测有人穿越。",
+          "entry": "2026-12-10_arxiv-wifi-sentry-beamforming-feedback-person-crossing-detection",
+          "url": "https://arxiv.org/abs/2612.14048"
+        }
+      ],
+      "shipping_en": "Comcast WiFi Motion runs on Xfinity XB7, XB8 and XB10 gateways and watches links to up to three fixed devices; it reports motion only. ADT expects offerings based on Origin’s presence detection in 2027. For makers, ESPectre (ESPHome) and Espressif’s esp-radar run on ESP32 boards; the ESPectre documentation says it cannot tell whether a still person is in the room. No shipping Wi-Fi fall detector was found.",
+      "shipping_zh": "Comcast WiFi Motion 运行在 Xfinity XB7、XB8、XB10 网关上，监测与最多三台固定设备之间的链路，只报告运动。ADT 预计 2027 年推出基于 Origin 存在检测技术的产品。面向开发者，ESPectre（ESPHome）和 Espressif 的 esp-radar 可在 ESP32 上运行；ESPectre 文档说明它无法判断房间里是否有静止的人。没有发现已上市的 Wi-Fi 跌倒检测产品。",
+      "shipping_refs": [
+        {
+          "label": "Comcast WiFi Motion, 2026",
+          "entry": "2026-08-20_comcast-xfinity-shield-wifi-motion",
+          "url": "https://wifinowglobal.com/news-and-blog/comcast-relaunches-xfinity-shield-with-wi-fi-motion-sensing-security-parental-controls/"
+        },
+        {
+          "label": "ADT announcement, 2026",
+          "entry": null,
+          "url": "https://www.sec.gov/Archives/edgar/data/1703056/000170305626000005/exhibit991-originaiacquisi.htm"
+        },
+        {
+          "label": "ESPectre documentation",
+          "entry": null,
+          "url": "https://esphome.io/components/espectre/"
+        },
+        {
+          "label": "Espressif esp-radar",
+          "entry": null,
+          "url": "https://components.espressif.com/components/espressif/esp-radar/versions/0.3.4/readme"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source read gives false alarms per day or per week for a presence or fall detector running continuously in homes.",
+          "zh": "所读资料中，没有给出存在或跌倒检测器在家庭中连续运行时每天或每周的误报次数。"
+        },
+        {
+          "en": "No fall result was found that uses real falls of older people; the datasets use volunteers.",
+          "zh": "没有找到使用老年人真实跌倒的结果；数据集均由志愿者完成。"
+        },
+        {
+          "en": "Detection of a person who stays still, across several homes and without calibration, has no reported number in the sources read.",
+          "zh": "在多户家庭中、免校准地检测静止人员，所读资料中没有给出数值。"
+        },
+        {
+          "en": "No source read shows counting of more than a few walking people in a room absent from training.",
+          "zh": "所读资料中，没有在未训练过的房间中对多名走动人员计数的结果。"
+        }
+      ]
+    },
+    {
+      "id": "vital-signs",
+      "question_en": "How accurately can ordinary Wi-Fi measure breathing and heart rate, and at what distance?",
+      "question_zh": "普通 Wi-Fi 能以多高精度测量呼吸率和心率？能测多远？",
+      "summary_en": "For one person sitting or lying still, breathing-rate error is reported between 0.05 and about 1.2 breaths per minute in most studies read, at distances of 8 m and, in one beacon-based study, up to 20 m; one multi-sensor health system measured 2.7 from Wi-Fi alone. Heart rate is harder: machine-learning results of 0.27 to 0.50 beats per minute come from controlled rooms with training and test data drawn from the same people, while the multi-sensor system measured 4.2 beats per minute from Wi-Fi alone. Turning the body away or holding the breath raises the error several times. All results read are from volunteers, not patients.",
+      "summary_zh": "对静坐或静卧的单人，所读研究多数报告呼吸率误差在每分钟 0.05 到约 1.2 次之间，距离为 8 m，一项基于信标帧的研究最远到 20 m；一个多传感器健康系统仅用 Wi-Fi 时为每分钟 2.7 次。心率更难：机器学习方法报告的每分钟 0.27–0.50 次误差来自受控房间，且训练和测试数据取自同一批人；上述多传感器系统仅用 Wi-Fi 时心率误差为每分钟 4.2 次。身体转向或屏息会使误差增大数倍。所读结果都来自志愿者，而非患者。",
+      "metrics": [
+        {
+          "id": "breathing_error",
+          "label_en": "Breathing-rate mean absolute error",
+          "label_zh": "呼吸率平均绝对误差",
+          "unit": "breaths/min",
+          "better": "lower"
+        },
+        {
+          "id": "heart_error",
+          "label_en": "Heart-rate mean absolute error",
+          "label_zh": "心率平均绝对误差",
+          "unit": "beats/min",
+          "better": "lower"
+        },
+        {
+          "id": "breathing_range",
+          "label_en": "Reported breathing-sensing distance",
+          "label_zh": "呼吸感知报告距离",
+          "unit": "m",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "breathing_error",
+          "value": 0.05,
+          "value_text": "within 0.05 breaths/min in all three rooms; about 0.2 when the transmitter-receiver distance is varied from 1 to 7 m",
+          "conditions_en": "30 seated people; office, classroom, meeting room; two Intel AX210 laptops, 160 MHz Wi-Fi 6 near 6 GHz",
+          "conditions_zh": "30 人静坐；办公室、教室、会议室；两台 Intel AX210 笔记本，6 GHz 附近 160 MHz Wi-Fi 6",
+          "evidence": "testbed",
+          "who": "RespirFi (Wang et al.)",
+          "date": "2026-04-22",
+          "entry": "2026-05-04_arxiv-respirfi-respiratory-wifi-csi",
+          "url": "https://arxiv.org/abs/2604.20397"
+        },
+        {
+          "metric": "breathing_error",
+          "value": 0.48,
+          "value_text": "0.48 breaths/min, 97% accuracy",
+          "conditions_en": "Normal breathing, 4 people, 1 to 20 m, five postures; Raspberry Pi 4B reading beacons, 5 GHz / 80 MHz",
+          "conditions_zh": "正常呼吸，4 人，1–20 m，五种姿势；Raspberry Pi 4B 读取信标帧，5 GHz / 80 MHz",
+          "evidence": "testbed",
+          "who": "Tang et al. (PolyU)",
+          "date": "2026-08-26",
+          "entry": "2026-08-27_arxiv-subcarrier-aware-respiratory-csi",
+          "url": "https://arxiv.org/abs/2608.25612"
+        },
+        {
+          "metric": "breathing_error",
+          "value": 1.6,
+          "value_text": "1.6 breaths/min, 88% accuracy",
+          "conditions_en": "Same setup with deliberate breath-holds",
+          "conditions_zh": "同一设置，包含主动屏息",
+          "evidence": "testbed",
+          "who": "Tang et al. (PolyU)",
+          "date": "2026-08-26",
+          "entry": "2026-08-27_arxiv-subcarrier-aware-respiratory-csi",
+          "url": "https://arxiv.org/abs/2608.25612"
+        },
+        {
+          "metric": "breathing_error",
+          "value": 1.2,
+          "value_text": "1.20 breaths/min over 6 to 33 breaths/min",
+          "conditions_en": "15 university athletes, seated, 1 m; consumer access point and Raspberry Pi; nasal airflow reference",
+          "conditions_zh": "15 名大学运动员，静坐，距离 1 m；消费级 AP 与 Raspberry Pi；鼻气流参考",
+          "evidence": "testbed",
+          "who": "VitalCSI (Michaelis et al., Oxford)",
+          "date": "2025-12-29",
+          "entry": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12788229/"
+        },
+        {
+          "metric": "breathing_error",
+          "value": 0.09,
+          "value_text": "0.09 breaths/min with a 20 s window (0.103 in ten-fold cross-validation, 15 s window)",
+          "conditions_en": "7 people, two single-antenna ESP32 boards, semi-controlled room; learned model; all data shuffled, then split 64/16/20, so the test data come from the same people as the training data",
+          "conditions_zh": "7 人，两块单天线 ESP32，半受控房间；学习模型；全部数据打乱后按 64/16/20 划分，测试数据与训练数据来自同一批人",
+          "evidence": "testbed",
+          "who": "PulseFi (Kocheta et al.)",
+          "date": "2025-10-15",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.24744"
+        },
+        {
+          "metric": "breathing_error",
+          "value": 2.689,
+          "value_text": "2.689 breaths/min from Wi-Fi alone (0.197 after fusion with mmWave radar and a thermal sensor)",
+          "conditions_en": "Beamforming feedback from a Comfast WU785AC access point; respiration belt reference",
+          "conditions_zh": "来自 Comfast WU785AC 接入点的波束成形反馈；呼吸带参考",
+          "evidence": "testbed",
+          "who": "SuperSenseDoctor (Zhang et al.)",
+          "date": "2026-08-27",
+          "entry": "2026-09-18_arxiv-supersensedoctor-multimodal-wifi-bfi-health-agent",
+          "url": "https://arxiv.org/abs/2609.16257"
+        },
+        {
+          "metric": "breathing_error",
+          "value": 3.6,
+          "value_text": "3.6 breaths/min over all recordings; 1.47 for normal breathing facing the antennas",
+          "conditions_en": "60 GHz 802.11ad testbed, 6 people at 1 m, three body orientations, 39 recordings of 30 s",
+          "conditions_zh": "60 GHz 802.11ad 试验平台，6 人，距离 1 m，三种身体朝向，39 段 30 秒录制",
+          "evidence": "testbed",
+          "who": "Noguera Oishi et al. (KU Leuven, imec)",
+          "date": "2026-09-14",
+          "entry": "2026-09-16_arxiv-802-11ad-cir-tracking-mmwave-sensing",
+          "url": "https://arxiv.org/abs/2609.15622"
+        },
+        {
+          "metric": "heart_error",
+          "value": 0.27,
+          "value_text": "0.27 beats/min with a 10 s window (0.17 with 30 s)",
+          "conditions_en": "118 people, 17 positions, one controlled room; Raspberry Pi 4B, 5 GHz; learned model; all data shuffled, then split 64/16/20, so the test data come from the same people as the training data",
+          "conditions_zh": "118 人，17 种姿势，一间受控房间；Raspberry Pi 4B，5 GHz；学习模型；全部数据打乱后按 64/16/20 划分，测试数据与训练数据来自同一批人",
+          "evidence": "testbed",
+          "who": "PulseFi (Kocheta et al.)",
+          "date": "2025-10-15",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.24744"
+        },
+        {
+          "metric": "heart_error",
+          "value": 0.5,
+          "value_text": "0.50 beats/min with a 5 s window",
+          "conditions_en": "7 people, 1 to 3 m, two single-antenna ESP32 boards; pulse oximeter reference; all data shuffled, then split 64/16/20, so the test data come from the same people as the training data",
+          "conditions_zh": "7 人，1–3 m，两块单天线 ESP32；脉搏血氧仪参考；全部数据打乱后按 64/16/20 划分，测试数据与训练数据来自同一批人",
+          "evidence": "testbed",
+          "who": "PulseFi (Kocheta et al.)",
+          "date": "2025-10-15",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.24744"
+        },
+        {
+          "metric": "heart_error",
+          "value": 4.237,
+          "value_text": "4.237 beats/min from Wi-Fi alone (1.994 after fusion)",
+          "conditions_en": "Beamforming feedback from a commodity access point; smartwatch reference",
+          "conditions_zh": "来自商用接入点的波束成形反馈；智能手表参考",
+          "evidence": "testbed",
+          "who": "SuperSenseDoctor (Zhang et al.)",
+          "date": "2026-08-27",
+          "entry": "2026-09-18_arxiv-supersensedoctor-multimodal-wifi-bfi-health-agent",
+          "url": "https://arxiv.org/abs/2609.16257"
+        },
+        {
+          "metric": "breathing_range",
+          "value": 8,
+          "value_text": "reliable at 8 m from the transceiver pair; also with one device in another room",
+          "conditions_en": "One person; ratio of CSI from two receive antennas; commodity Wi-Fi",
+          "conditions_zh": "单人；两根接收天线 CSI 之比；商用 Wi-Fi",
+          "evidence": "testbed",
+          "who": "FarSense (Zeng et al.)",
+          "date": "2019-07-09",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1907.03994"
+        },
+        {
+          "metric": "breathing_range",
+          "value": 8,
+          "value_text": "91.2% detection rate up to 8.0 m",
+          "conditions_en": "One seated person; single-antenna ESP32 boards; ratio of CSI across subcarriers",
+          "conditions_zh": "单人静坐；单天线 ESP32；子载波间 CSI 之比",
+          "evidence": "testbed",
+          "who": "SA-WiSense (Liu et al.)",
+          "date": "2025-07-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.17623"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Ratio of CSI across antennas or subcarriers",
+          "name_zh": "天线间或子载波间的 CSI 比值",
+          "idea_en": "Divide two CSI streams so that shared hardware noise cancels, then read the breathing cycle from the result.",
+          "idea_zh": "把两路 CSI 相除以抵消共有的硬件噪声，再从结果中读取呼吸周期。",
+          "strength_en": "Long range on cheap hardware; no training data.",
+          "strength_zh": "低成本硬件即可达到较远距离；不需要训练数据。",
+          "limit_en": "One still person; other motion hides the chest movement.",
+          "limit_zh": "只适用于一名静止的人；其他运动会掩盖胸廓起伏。",
+          "refs": [
+            {
+              "label": "FarSense, 2019",
+              "entry": null,
+              "url": "https://arxiv.org/abs/1907.03994"
+            },
+            {
+              "label": "SA-WiSense, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2507.17623"
+            }
+          ]
+        },
+        {
+          "name_en": "Subcarrier selection",
+          "name_zh": "子载波选择",
+          "idea_en": "Keep only the subcarriers that respond clearly to breathing at the current position.",
+          "idea_zh": "只保留在当前位置对呼吸响应明显的子载波。",
+          "strength_en": "Removes blind spots; works with one antenna and with beacons only.",
+          "strength_zh": "消除盲点；单天线、仅用信标帧也能工作。",
+          "limit_en": "Thresholds may need re-tuning per site.",
+          "limit_zh": "阈值可能需要按场地重新调整。",
+          "refs": [
+            {
+              "label": "RespirFi, 2026",
+              "entry": "2026-05-04_arxiv-respirfi-respiratory-wifi-csi",
+              "url": "https://arxiv.org/abs/2604.20397"
+            },
+            {
+              "label": "Subcarrier-aware, 2026",
+              "entry": "2026-08-27_arxiv-subcarrier-aware-respiratory-csi",
+              "url": "https://arxiv.org/abs/2608.25612"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned regression",
+          "name_zh": "学习型回归",
+          "idea_en": "A small recurrent network maps filtered CSI to heart or breathing rate.",
+          "idea_zh": "小型循环网络把滤波后的 CSI 映射为心率或呼吸率。",
+          "strength_en": "Reaches heart rate with single-antenna boards.",
+          "strength_zh": "单天线开发板即可测心率。",
+          "limit_en": "Depends on the training population and room; PulseFi’s test data come from the same people as its training data, and tests outside them were not found.",
+          "limit_zh": "依赖训练人群和房间；PulseFi 的测试数据与训练数据来自同一批人，未找到训练范围之外的测试。",
+          "refs": [
+            {
+              "label": "PulseFi, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2510.24744"
+            }
+          ]
+        },
+        {
+          "name_en": "Fusion with other sensors or higher bands",
+          "name_zh": "与其他传感器或更高频段融合",
+          "idea_en": "Combine Wi-Fi with radar and thermal sensing, or use 60 GHz Wi-Fi packets.",
+          "idea_zh": "把 Wi-Fi 与雷达、热成像结合，或使用 60 GHz Wi-Fi 数据包。",
+          "strength_en": "Lower error than Wi-Fi alone: 0.197 against 2.689 breaths/min in one system.",
+          "strength_zh": "误差低于单独使用 Wi-Fi：某系统为每分钟 0.197 次对 2.689 次。",
+          "limit_en": "Adds hardware; 60 GHz is sensitive to body orientation.",
+          "limit_zh": "增加硬件；60 GHz 对身体朝向敏感。",
+          "refs": [
+            {
+              "label": "SuperSenseDoctor, 2026",
+              "entry": "2026-09-18_arxiv-supersensedoctor-multimodal-wifi-bfi-health-agent",
+              "url": "https://arxiv.org/abs/2609.16257"
+            },
+            {
+              "label": "802.11ad tracking, 2026",
+              "entry": "2026-09-16_arxiv-802-11ad-cir-tracking-mmwave-sensing",
+              "url": "https://arxiv.org/abs/2609.15622"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-07",
+          "event_en": "FarSense reports breathing sensing at 8 m by dividing the CSI of two antennas.",
+          "event_zh": "FarSense 通过两根天线 CSI 相除，报告在 8 m 处感知呼吸。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1907.03994"
+        },
+        {
+          "date": "2025-07",
+          "event_en": "SA-WiSense brings an 8 m range to single-antenna ESP32 boards.",
+          "event_zh": "SA-WiSense 在单天线 ESP32 上实现 8 m 距离。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.17623"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "PulseFi reports heart rate from single-antenna boards on a 118-person dataset, with a random split of shuffled data.",
+          "event_zh": "PulseFi 在 118 人数据集上用单天线设备报告心率结果，数据打乱后随机划分。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2510.24744"
+        },
+        {
+          "date": "2025-12",
+          "event_en": "VitalCSI validates breathing rate from 6 to 33 breaths per minute on 15 athletes.",
+          "event_zh": "VitalCSI 在 15 名运动员上验证每分钟 6–33 次的呼吸率测量。",
+          "entry": null,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12788229/"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "RespirFi reports errors within 0.05 breaths per minute for 30 people.",
+          "event_zh": "RespirFi 在 30 人测试中报告误差在每分钟 0.05 次以内。",
+          "entry": "2026-05-04_arxiv-respirfi-respiratory-wifi-csi",
+          "url": "https://arxiv.org/abs/2604.20397"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "A beacon-only method on a Raspberry Pi reports results with breath-holds as well as normal breathing.",
+          "event_zh": "一种仅用信标帧的 Raspberry Pi 方法同时报告正常呼吸和屏息结果。",
+          "entry": "2026-08-27_arxiv-subcarrier-aware-respiratory-csi",
+          "url": "https://arxiv.org/abs/2608.25612"
+        }
+      ],
+      "shipping_en": "No shipping product that reports breathing or heart rate over Wi-Fi was found, and no medical clearance for one. The hardware used in the papers is off the shelf (ESP32, Raspberry Pi, Intel AX210).",
+      "shipping_zh": "没有发现通过 Wi-Fi 报告呼吸率或心率的上市产品，也没有发现相关医疗许可。论文所用硬件均可直接买到（ESP32、Raspberry Pi、Intel AX210）。",
+      "shipping_refs": [],
+      "open_problems": [
+        {
+          "en": "No clinical trial with patients was found; participants in the sources read are volunteers.",
+          "zh": "没有找到以患者为对象的临床试验；所读资料中的参与者都是志愿者。"
+        },
+        {
+          "en": "No overnight home result with bed partners and normal movement was found.",
+          "zh": "没有找到有同床者和正常翻身活动的整夜家庭测试结果。"
+        },
+        {
+          "en": "Heart-rate results on people and rooms absent from training are not separated out in the papers read.",
+          "zh": "所读论文没有单独给出对训练中未出现的人员和房间的心率结果。"
+        },
+        {
+          "en": "Several people breathing at once is addressed by WUKONG, but the sources read give no error figure on ordinary 20 to 80 MHz channels.",
+          "zh": "WUKONG 涉及多人同时呼吸监测，但所读资料没有给出在普通 20–80 MHz 信道上的误差数值。"
+        }
+      ]
+    },
+    {
+      "id": "localization-tracking",
+      "question_en": "How precisely can Wi-Fi CSI locate a device, or follow a person who carries nothing?",
+      "question_zh": "Wi-Fi CSI 能以多高精度定位终端，或跟踪不携带设备的人？",
+      "summary_en": "Locating a phone or client with several multi-antenna access points gives a median error of 0.4 to 0.65 m in mapped spaces, 0.7 to 1.05 m when the furniture changes, and more than 1 m when few labels are available. Following a person without a device gives 0.55 m mean to 0.9 m median error in tests with a known transmitter position, and a 1.14 m median over line-of-sight and through-wall runs with an unknown one. How the test set is chosen matters: one dataset gives a 1.27 m median on a separate time period but 0.06 m on randomly drawn samples.",
+      "summary_zh": "用多个多天线 AP 定位手机或终端，在已建图空间中的误差中位数为 0.4–0.65 m；家具变动后为 0.7–1.05 m；标注很少时超过 1 m。跟踪不带设备的人，在已知发射机位置的测试中误差为均值 0.55 m 到中位数 0.9 m；发射机位置未知时，视距与隔墙实验合计的中位数为 1.14 m。测试集的选法影响很大：同一数据集在另一时间段上中位数为 1.27 m，而随机抽样时仅 0.06 m。",
+      "metrics": [
+        {
+          "id": "device_error",
+          "label_en": "Device location error (mean or median, as stated in each row)",
+          "label_zh": "终端定位误差（均值或中位数，见各行说明）",
+          "unit": "m",
+          "better": "lower"
+        },
+        {
+          "id": "person_error",
+          "label_en": "Device-free person tracking error (mean or median, as stated in each row)",
+          "label_zh": "无设备人员跟踪误差（均值或中位数，见各行说明）",
+          "unit": "m",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "device_error",
+          "value": 0.4,
+          "value_text": "median 40 cm; 80th percentile 1.8 m",
+          "conditions_en": "Indoor office; Intel 5300 access points with 3 antennas; no training",
+          "conditions_zh": "室内办公区；3 天线 Intel 5300 AP；无需训练",
+          "evidence": "testbed",
+          "who": "SpotFi (Kotaru et al.)",
+          "date": "2015-08",
+          "entry": null,
+          "url": "https://courses.grainger.illinois.edu/CS598WSI/sp2021/Papers%5CSpotFi_SIGCOMM15.pdf"
+        },
+        {
+          "metric": "device_error",
+          "value": 0.65,
+          "value_text": "median 65 cm; 90th percentile 160 cm",
+          "conditions_en": "Neural network trained on data from the same two spaces (2,000 sq ft); 4-antenna access points",
+          "conditions_zh": "神经网络，用同样两个空间（2,000 平方英尺）的数据训练；4 天线 AP",
+          "evidence": "testbed",
+          "who": "DLoc (Ayyalasomayajula et al.)",
+          "date": "2020-09",
+          "entry": null,
+          "url": "https://wcsng.ucsd.edu/files/dloc.pdf"
+        },
+        {
+          "metric": "device_error",
+          "value": 1.05,
+          "value_text": "median 105 cm in the hardest layout (71 and 82 cm in two others); SpotFi 161 cm",
+          "conditions_en": "DLoc tested in a furniture layout not used for training, same space",
+          "conditions_zh": "DLoc 在同一空间、训练未用过的家具布局中测试",
+          "evidence": "testbed",
+          "who": "DLoc (Ayyalasomayajula et al.)",
+          "date": "2020-09",
+          "entry": null,
+          "url": "https://wcsng.ucsd.edu/files/dloc.pdf"
+        },
+        {
+          "metric": "device_error",
+          "value": 0.55,
+          "value_text": "median 55 cm; 90th percentile 155 cm (median 0.8 to 2 m when a whole environment is held out)",
+          "conditions_en": "Six environments, federated training on parts of each, tested on areas not in training",
+          "conditions_zh": "六个环境，在各环境的部分区域联邦训练，在未训练区域测试",
+          "evidence": "testbed",
+          "who": "FedWiLoc",
+          "date": "2025-12-22",
+          "entry": "2026-05-01_arxiv-fedwiloc-federated-localization",
+          "url": "https://arxiv.org/abs/2512.18207"
+        },
+        {
+          "metric": "device_error",
+          "value": 2.24,
+          "value_text": "mean 2.24 m without line of sight; 1.24 m with",
+          "conditions_en": "10 labelled samples per new room; five ASUS RT-AC86U, 5 GHz / 80 MHz; lidar scan of the room",
+          "conditions_zh": "每个新房间 10 个标注样本；五台 ASUS RT-AC86U，5 GHz / 80 MHz；需房间激光雷达扫描",
+          "evidence": "testbed",
+          "who": "EnvCoLoc",
+          "date": "2026-05-11",
+          "entry": "2026-05-14_arxiv-envcoloc-wifi-localization",
+          "url": "https://arxiv.org/abs/2605.10004"
+        },
+        {
+          "metric": "device_error",
+          "value": 1.27,
+          "value_text": "median 1.27 m, mean 2.64 m, 95th percentile 8.04 m",
+          "conditions_en": "iPhone 15 Pro, four 4-antenna receivers, 60 m x 30 m office floor; labels only from scanned QR codes; tested on a separate time period",
+          "conditions_zh": "iPhone 15 Pro，四个 4 天线接收机，60 m × 30 m 办公楼层；仅以扫描二维码作标注；用另一时间段测试",
+          "evidence": "testbed",
+          "who": "Zumegen et al.",
+          "date": "2026-12-02",
+          "entry": "2026-12-04_arxiv-wifi-based-positioning-channel-charting-app-qr-anchors",
+          "url": "https://arxiv.org/abs/2612.03925"
+        },
+        {
+          "metric": "person_error",
+          "value": 0.55,
+          "value_text": "mean 55 cm indoors; 38 cm in open areas and parking lots",
+          "conditions_en": "One to three people walking; one transmitter and three laptop receivers (Intel 5300) on one side; CSI magnitude only",
+          "conditions_zh": "1–3 人行走；单侧布置 1 个发射机和 3 台笔记本接收机（Intel 5300）；仅用 CSI 幅度",
+          "evidence": "testbed",
+          "who": "Karanam, Korany and Mostofi",
+          "date": "2019-04",
+          "entry": null,
+          "url": "https://bkorany.github.io/Papers/IPSN19_KaranamKoranyMostofi.pdf"
+        },
+        {
+          "metric": "person_error",
+          "value": 0.91,
+          "value_text": "median 0.78 to 0.91 m by trajectory (0.51 to 0.60 m for the CSI baseline)",
+          "conditions_en": "One person; 1 transmit and 3 receive antennas; signal strength only, no CSI",
+          "conditions_zh": "单人；1 发 3 收天线；仅用信号强度，不用 CSI",
+          "evidence": "testbed",
+          "who": "WiRSSI (Wang et al.)",
+          "date": "2026-02-15",
+          "entry": "2026-05-03_arxiv-wirssi-rssi-only-wifi-sensing",
+          "url": "https://arxiv.org/abs/2602.14004"
+        },
+        {
+          "metric": "person_error",
+          "value": 1.14,
+          "value_text": "median 1.14 m; 80th percentile 1.42 m",
+          "conditions_en": "One person; transmitter position unknown; line-of-sight and through-wall runs, about 9 m; Intel 5300; radar reference",
+          "conditions_zh": "单人；发射机位置未知；含视距与隔墙实验，约 9 m；Intel 5300；雷达参考",
+          "evidence": "testbed",
+          "who": "CoTrack",
+          "date": "2026-09-28",
+          "entry": "2026-10-12_arxiv-cotrack-cross-room-passive-wifi-tracking",
+          "url": "https://arxiv.org/abs/2609.34797"
+        },
+        {
+          "metric": "person_error",
+          "value": 0.85,
+          "value_text": "median 0.85 m from the walked path; 1.56 m from a timed reference",
+          "conditions_en": "One walker, 48 m² room, six ESP32-S3 boards and one router at 2.4 GHz; no training; one session",
+          "conditions_zh": "一人行走，48 m² 房间，六块 ESP32-S3 与一台路由器，2.4 GHz；无训练；仅一次实验",
+          "evidence": "testbed",
+          "who": "Ghostline (Cochinescu et al.)",
+          "date": "2026-10-13",
+          "entry": "2026-10-16_arxiv-ghostline-six-node-esp32-csi-motion-tracker",
+          "url": "https://arxiv.org/abs/2610.18764"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Angle and delay estimation",
+          "name_zh": "角度与时延估计",
+          "idea_en": "Estimate the arrival angle and travel time of each path from CSI, then intersect them across access points.",
+          "idea_zh": "从 CSI 估计各路径的到达角和传播时间，再在多个 AP 间求交。",
+          "strength_en": "No site survey and no training.",
+          "strength_zh": "无需现场采集，也无需训练。",
+          "limit_en": "Needs antenna arrays and known AP positions; blocked paths cause large errors.",
+          "limit_zh": "需要天线阵列和已知的 AP 位置；路径受阻时误差大。",
+          "refs": [
+            {
+              "label": "SpotFi, 2015",
+              "entry": null,
+              "url": "https://courses.grainger.illinois.edu/CS598WSI/sp2021/Papers%5CSpotFi_SIGCOMM15.pdf"
+            },
+            {
+              "label": "Bistatic bounds, 2026",
+              "entry": "2026-10-15_arxiv-bistatic-delay-doppler-3d-localization-distributed-wifi",
+              "url": "https://arxiv.org/abs/2610.15641"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned maps of a site",
+          "name_zh": "学习型场地映射",
+          "idea_en": "Train a network from CSI to position in the target space, sometimes with federated or few-shot training.",
+          "idea_zh": "在目标空间训练从 CSI 到位置的网络，可结合联邦学习或少样本训练。",
+          "strength_en": "Handles reflections and obstructions better than geometry alone.",
+          "strength_zh": "比单纯几何方法更能应对反射和遮挡。",
+          "limit_en": "Needs location labels; error grows when the layout changes.",
+          "limit_zh": "需要位置标注；布局变化后误差增大。",
+          "refs": [
+            {
+              "label": "DLoc, 2020",
+              "entry": null,
+              "url": "https://wcsng.ucsd.edu/files/dloc.pdf"
+            },
+            {
+              "label": "FedWiLoc, 2025",
+              "entry": "2026-05-01_arxiv-fedwiloc-federated-localization",
+              "url": "https://arxiv.org/abs/2512.18207"
+            },
+            {
+              "label": "EnvCoLoc, 2026",
+              "entry": "2026-05-14_arxiv-envcoloc-wifi-localization",
+              "url": "https://arxiv.org/abs/2605.10004"
+            }
+          ]
+        },
+        {
+          "name_en": "Channel charting",
+          "name_zh": "信道图谱",
+          "idea_en": "Learn a map from the similarity of CSI over time and pin it to the real floor with a few anchors.",
+          "idea_zh": "利用 CSI 随时间的相似性学习地图，再用少量锚点对应到真实平面。",
+          "strength_en": "Very few labels: users scan QR codes at known places.",
+          "strength_zh": "标注极少：用户在已知位置扫描二维码即可。",
+          "limit_en": "Long error tail: 8.04 m at the 95th percentile.",
+          "limit_zh": "误差长尾明显：95 分位为 8.04 m。",
+          "refs": [
+            {
+              "label": "QR-anchored charting, 2026",
+              "entry": "2026-12-04_arxiv-wifi-based-positioning-channel-charting-app-qr-anchors",
+              "url": "https://arxiv.org/abs/2612.03925"
+            }
+          ]
+        },
+        {
+          "name_en": "Device-free tracking from Doppler and geometry",
+          "name_zh": "基于多普勒与几何的无设备跟踪",
+          "idea_en": "Track the reflection from a moving body using Doppler shift, angle and delay on one or more links.",
+          "idea_zh": "利用一条或多条链路上的多普勒频移、角度和时延跟踪人体反射。",
+          "strength_en": "The person carries nothing; one link can be enough.",
+          "strength_zh": "人员无需携带设备；单条链路也可工作。",
+          "limit_en": "People who stop are lost; close walkers are hard to separate.",
+          "limit_zh": "人停下后会丢失；相互靠近的行人难以区分。",
+          "refs": [
+            {
+              "label": "Widar2.0, 2018",
+              "entry": null,
+              "url": "https://doi.org/10.1145/3210240.3210314"
+            },
+            {
+              "label": "Tracking from one side, 2019",
+              "entry": null,
+              "url": "https://bkorany.github.io/Papers/IPSN19_KaranamKoranyMostofi.pdf"
+            },
+            {
+              "label": "CoTrack, 2026",
+              "entry": "2026-10-12_arxiv-cotrack-cross-room-passive-wifi-tracking",
+              "url": "https://arxiv.org/abs/2609.34797"
+            },
+            {
+              "label": "Ghostline, 2026",
+              "entry": "2026-10-16_arxiv-ghostline-six-node-esp32-csi-motion-tracker",
+              "url": "https://arxiv.org/abs/2610.18764"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2015-08",
+          "event_en": "SpotFi reports a 40 cm median with three-antenna commodity access points.",
+          "event_zh": "SpotFi 用 3 天线商用 AP 报告 40 cm 的误差中位数。",
+          "entry": null,
+          "url": "https://courses.grainger.illinois.edu/CS598WSI/sp2021/Papers%5CSpotFi_SIGCOMM15.pdf"
+        },
+        {
+          "date": "2018-06",
+          "event_en": "Widar2.0 tracks a person without a device using a single commodity link.",
+          "event_zh": "Widar2.0 用单条商用链路跟踪不带设备的人。",
+          "entry": null,
+          "url": "https://doi.org/10.1145/3210240.3210314"
+        },
+        {
+          "date": "2019-04",
+          "event_en": "One-sided tracking of up to three people reports a 55 cm mean error indoors.",
+          "event_zh": "单侧布置的最多三人跟踪报告室内平均误差 55 cm。",
+          "entry": null,
+          "url": "https://bkorany.github.io/Papers/IPSN19_KaranamKoranyMostofi.pdf"
+        },
+        {
+          "date": "2020-09",
+          "event_en": "DLoc reports 65 cm median with a learned model and measures the loss after furniture moves.",
+          "event_zh": "DLoc 用学习模型报告 65 cm 中位误差，并测量家具移动后的退化。",
+          "entry": null,
+          "url": "https://wcsng.ucsd.edu/files/dloc.pdf"
+        },
+        {
+          "date": "2025-12",
+          "event_en": "FedWiLoc reports 55 cm median across six environments without sharing raw data.",
+          "event_zh": "FedWiLoc 在不共享原始数据的条件下，于六个环境报告 55 cm 中位误差。",
+          "entry": "2026-05-01_arxiv-fedwiloc-federated-localization",
+          "url": "https://arxiv.org/abs/2512.18207"
+        },
+        {
+          "date": "2026-09",
+          "event_en": "CoTrack follows a person across a wall without knowing where the transmitter is.",
+          "event_zh": "CoTrack 在不知道发射机位置的情况下隔墙跟踪人员。",
+          "entry": "2026-10-12_arxiv-cotrack-cross-room-passive-wifi-tracking",
+          "url": "https://arxiv.org/abs/2609.34797"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "A 60 m x 30 m office study shows random test sampling understates error compared with a separate time period.",
+          "event_zh": "一项 60 m × 30 m 办公楼层研究表明，与另一时间段的测试相比，随机抽样会低估误差。",
+          "entry": "2026-12-04_arxiv-wifi-based-positioning-channel-charting-app-qr-anchors",
+          "url": "https://arxiv.org/abs/2612.03925"
+        }
+      ],
+      "shipping_en": "No product that locates people or devices from Wi-Fi CSI was identified in this review; commercial indoor positioning based on ranging or signal strength was not searched. Open releases include the QR-anchored charting dataset, app and receiver code, and Ghostline’s data and scripts.",
+      "shipping_zh": "本次梳理没有找到用 Wi-Fi CSI 定位人员或终端的产品；未检索基于测距或信号强度的商用室内定位。已公开的内容包括二维码锚定信道图谱的数据集、应用与接收机代码，以及 Ghostline 的数据和脚本。",
+      "shipping_refs": [
+        {
+          "label": "QR-anchored charting, 2026",
+          "entry": "2026-12-04_arxiv-wifi-based-positioning-channel-charting-app-qr-anchors",
+          "url": "https://arxiv.org/abs/2612.03925"
+        },
+        {
+          "label": "Ghostline, 2026",
+          "entry": "2026-10-16_arxiv-ghostline-six-node-esp32-csi-motion-tracker",
+          "url": "https://arxiv.org/abs/2610.18764"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No source read tracks two or more people through a wall with commodity Wi-Fi and reports the error.",
+          "zh": "所读资料中，没有用商用 Wi-Fi 隔墙跟踪两人以上并给出误差的结果。"
+        },
+        {
+          "en": "Without labels from the new site the error stays higher: FedWiLoc reports a 0.8 to 2 m median on a held-out environment against 0.55 m when parts of every environment are in training, and no source read closes this gap.",
+          "zh": "没有新场地标注时误差仍然偏高：FedWiLoc 在留出环境上的中位数为 0.8–2 m，而各环境都有部分数据参与训练时为 0.55 m；所读资料中没有消除这一差距的结果。"
+        },
+        {
+          "en": "Stationary people are lost by motion-based trackers; Ghostline loses them within seconds.",
+          "zh": "基于运动的跟踪器会丢失静止人员；Ghostline 在数秒内丢失目标。"
+        },
+        {
+          "en": "The six-receiver and three-receiver limits for 3D tracking are theoretical bounds without a Wi-Fi experiment.",
+          "zh": "三维跟踪所需六个或三个接收机的条件是理论界，尚无 Wi-Fi 实验验证。"
+        }
+      ]
+    },
+    {
+      "id": "identity-privacy-attacks",
+      "question_en": "What can someone learn about people from Wi-Fi signals without permission, and can sensing be fooled or blocked?",
+      "question_zh": "未经许可的人能从 Wi-Fi 信号中获知哪些个人信息？感知结果能被欺骗或阻断吗？",
+      "summary_en": "Beamforming feedback is sent unencrypted, so a nearby listener can use it without joining the network. With it, researchers report identifying 197 walking people with 99.5% accuracy and detecting whether a home is occupied from 20 m away. Identification does not carry over to a new room without fresh data (14 to 28% for CSI-based identification in one test). Sensing can also be deceived: a programmable reflecting surface made three breathing estimators report a chosen rate. Proposed defences are research prototypes.",
+      "summary_zh": "波束成形反馈以明文发送，附近的监听者无需接入网络即可利用。研究者据此报告：对 197 名行走者的身份识别准确率为 99.5%，并可在 20 m 外判断住宅是否有人。若没有新数据，身份识别无法迁移到新房间（某项基于 CSI 的身份识别测试中为 14%–28%）。感知也可被欺骗：可编程反射面能让三种呼吸估计器输出指定的呼吸率。现有防御方案仍是研究原型。",
+      "metrics": [
+        {
+          "id": "identification_accuracy",
+          "label_en": "Person identification accuracy",
+          "label_zh": "人员身份识别准确率",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "occupancy_tpr",
+          "label_en": "Occupancy detected by an outside listener",
+          "label_zh": "外部监听者检出有人的比例",
+          "unit": "%",
+          "better": "neutral"
+        },
+        {
+          "id": "attack_success",
+          "label_en": "Attack success rate",
+          "label_zh": "攻击成功率",
+          "unit": "%",
+          "better": "neutral"
+        }
+      ],
+      "records": [
+        {
+          "metric": "identification_accuracy",
+          "value": 99.5,
+          "value_text": "99.5% ± 0.38 (82.4% ± 0.62 with CSI)",
+          "conditions_en": "197 people walking through one setup, five walking styles, four viewpoints; beamforming feedback; same people in training",
+          "conditions_zh": "197 人在同一场地行走，五种步态风格、四个视角；波束成形反馈；训练中包含同一批人",
+          "evidence": "testbed",
+          "who": "BFId (Todt et al., KIT)",
+          "date": "2025-10",
+          "entry": null,
+          "url": "https://publikationen.bibliothek.kit.edu/1000185756/168100988"
+        },
+        {
+          "metric": "identification_accuracy",
+          "value": 84.85,
+          "value_text": "84.85% over 60 s (78.88% over 6 s)",
+          "conditions_en": "154 people, 17 positions or activities, one 3 m x 4 m room; one Raspberry Pi 4B antenna",
+          "conditions_zh": "154 人，17 种姿势或活动，一间 3 m × 4 m 房间；一台单天线 Raspberry Pi 4B",
+          "evidence": "testbed",
+          "who": "Argus (Bhatia et al.)",
+          "date": "2026-08-02",
+          "entry": "2026-08-19_arxiv-argus-csi-statgram-person-id",
+          "url": "https://arxiv.org/abs/2608.14670"
+        },
+        {
+          "metric": "identification_accuracy",
+          "value": 28,
+          "value_text": "14 to 28% exact match without data from the new room",
+          "conditions_en": "Same method, WiMANS dataset, up to five people from six enrolled, moved to a new room",
+          "conditions_zh": "同一方法，WiMANS 数据集，六名注册用户中最多五人同时在场，换到新房间",
+          "evidence": "testbed",
+          "who": "Argus (Bhatia et al.)",
+          "date": "2026-08-02",
+          "entry": "2026-08-19_arxiv-argus-csi-statgram-person-id",
+          "url": "https://arxiv.org/abs/2608.14670"
+        },
+        {
+          "metric": "identification_accuracy",
+          "value": 95.5,
+          "value_text": "0.955 ± 0.013 rank-1",
+          "conditions_en": "14 people, short walks with different clothing; NTU-Fi dataset",
+          "conditions_zh": "14 人，不同着装下短距离行走；NTU-Fi 数据集",
+          "evidence": "testbed",
+          "who": "WhoFi (Avola et al.)",
+          "date": "2025-07-17",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.12869"
+        },
+        {
+          "metric": "occupancy_tpr",
+          "value": 82.7,
+          "value_text": "82.7% true positive and 96.7% true negative rate",
+          "conditions_en": "Listener 20 m away; beamforming feedback keeps movement information through walls and is unencrypted; authors’ real-world evaluation, figures from the paper’s abstract",
+          "conditions_zh": "监听者在 20 m 外；波束成形反馈隔墙后仍保留人员运动信息，且未加密；作者的实际环境评估，数值取自论文摘要",
+          "evidence": "testbed",
+          "who": "LeakyBeam (Xiao et al.)",
+          "date": "2025-02",
+          "entry": null,
+          "url": "https://ndss-symposium.org/ndss-paper/lend-me-your-beam-privacy-implications-of-plaintext-beamforming-feedback-in-wifi"
+        },
+        {
+          "metric": "attack_success",
+          "value": 95,
+          "value_text": "about 95% in one attempt (single antenna); about 76% within five attempts (several antennas)",
+          "conditions_en": "Defeating device authentication by rebuilding CSI from overheard beamforming feedback; three commodity access points",
+          "conditions_zh": "用截获的波束成形反馈重建 CSI，攻破设备认证；三款商用 AP",
+          "evidence": "testbed",
+          "who": "BFIAttack",
+          "date": "2026-04-05",
+          "entry": "2026-05-25_arxiv-bfi-attack-wifi-phy-security",
+          "url": "https://arxiv.org/abs/2604.04179"
+        },
+        {
+          "metric": "attack_success",
+          "value": 58,
+          "value_text": "58.0% (chance level 20%); 34.0% with a replica of the room",
+          "conditions_en": "Making a five-activity classifier report a chosen activity; reflecting surface in the room; ESP32-C5 devices, 20 MHz",
+          "conditions_zh": "让五类活动分类器输出指定活动；反射面置于室内；ESP32-C5 设备，20 MHz",
+          "evidence": "testbed",
+          "who": "Kortz et al. (MPI-SP)",
+          "date": "2026-11-24",
+          "entry": "2026-11-26_arxiv-metasurface-physical-deepfakes-spoof-wifi-sensing-bfi",
+          "url": "https://arxiv.org/abs/2611.32386"
+        },
+        {
+          "metric": "attack_success",
+          "value": 50,
+          "value_text": "over 50% while keeping 99.7% packet success",
+          "conditions_en": "Router-side protection that perturbs its preamble to defeat an unknown activity classifier; software-defined radios, 2x2 antennas",
+          "conditions_zh": "路由器侧防护：扰动前导码，使未知的活动分类器失效；软件无线电，2×2 天线",
+          "evidence": "testbed",
+          "who": "GRAW (Kim et al.)",
+          "date": "2026-09-21",
+          "entry": "2026-09-23_arxiv-graw-zero-knowledge-wifi-har-adversarial-attack",
+          "url": "https://arxiv.org/abs/2609.24173"
+        },
+        {
+          "metric": "attack_success",
+          "value": 69.4,
+          "value_text": "69.4% on CSI-Bench and 64.8% on NTU-Fi at the largest perturbation; 13.4 to 17.6% for identification",
+          "conditions_en": "Digital perturbation of activity classifiers with full model knowledge; not transmitted over the air",
+          "conditions_zh": "在完全了解模型的条件下，对活动分类器输入做数字扰动；未经空口发送",
+          "evidence": "emulated",
+          "who": "Gopalakrishnan and Hailes (UCL)",
+          "date": "2025-11-25",
+          "entry": "2026-08-17_arxiv-csi-sensing-adversarial-robustness",
+          "url": "https://arxiv.org/abs/2511.20456"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Listening to beamforming feedback",
+          "name_zh": "监听波束成形反馈",
+          "idea_en": "Capture the plaintext channel reports of other devices and infer identity, occupancy or CSI.",
+          "idea_zh": "截获其他设备的明文信道报告，推断身份、是否有人或 CSI。",
+          "strength_en": "Needs no network access and no device on the target.",
+          "strength_zh": "无需接入网络，目标也无需携带设备。",
+          "limit_en": "Depends on how often the network sounds the channel.",
+          "limit_zh": "取决于网络进行信道探测的频率。",
+          "refs": [
+            {
+              "label": "BFId, 2025",
+              "entry": null,
+              "url": "https://publikationen.bibliothek.kit.edu/1000185756/168100988"
+            },
+            {
+              "label": "LeakyBeam, 2025",
+              "entry": null,
+              "url": "https://ndss-symposium.org/ndss-paper/lend-me-your-beam-privacy-implications-of-plaintext-beamforming-feedback-in-wifi"
+            },
+            {
+              "label": "BFIAttack, 2026",
+              "entry": "2026-05-25_arxiv-bfi-attack-wifi-phy-security",
+              "url": "https://arxiv.org/abs/2604.04179"
+            }
+          ]
+        },
+        {
+          "name_en": "Identification from CSI",
+          "name_zh": "基于 CSI 的身份识别",
+          "idea_en": "Learn a body or gait signature from CSI for identification or login.",
+          "idea_zh": "从 CSI 学习体态或步态特征，用于身份识别或登录。",
+          "strength_en": "Works with a single cheap receiver.",
+          "strength_zh": "单个低成本接收机即可工作。",
+          "limit_en": "Tied to the room; unknown people are rejected poorly (0.744 to 0.754 AUROC in Argus).",
+          "limit_zh": "与房间绑定；对陌生人的拒识能力弱（Argus 的 AUROC 为 0.744–0.754）。",
+          "refs": [
+            {
+              "label": "Argus, 2026",
+              "entry": "2026-08-19_arxiv-argus-csi-statgram-person-id",
+              "url": "https://arxiv.org/abs/2608.14670"
+            },
+            {
+              "label": "WhoFi, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2507.12869"
+            },
+            {
+              "label": "Biometrics review, 2025",
+              "entry": "2026-08-04_arxiv-sok-wifi-csi-biometrics-security",
+              "url": "https://arxiv.org/abs/2511.11381"
+            }
+          ]
+        },
+        {
+          "name_en": "Faking the channel",
+          "name_zh": "伪造信道",
+          "idea_en": "Reproduce the channel of a chosen event with a reflecting surface or forged frames.",
+          "idea_zh": "用反射面或伪造帧重现指定事件的信道。",
+          "strength_en": "Reproduces the raw channel instead of targeting one sensing algorithm.",
+          "strength_zh": "重现的是原始信道，而不是针对某一种感知算法。",
+          "limit_en": "Needs equipment on site and a static room.",
+          "limit_zh": "需要在现场放置设备，且环境保持静止。",
+          "refs": [
+            {
+              "label": "Physical deepfakes, 2026",
+              "entry": "2026-11-26_arxiv-metasurface-physical-deepfakes-spoof-wifi-sensing-bfi",
+              "url": "https://arxiv.org/abs/2611.32386"
+            }
+          ]
+        },
+        {
+          "name_en": "Defences at the sender or in the frame",
+          "name_zh": "发送端或帧内防御",
+          "idea_en": "Perturb the preamble, obfuscate feedback, or add an authentication tag to sounding frames.",
+          "idea_zh": "扰动前导码、混淆反馈内容，或在探测帧中加入认证标签。",
+          "strength_en": "Can protect people who do not control the sensing device.",
+          "strength_zh": "可保护无法控制感知设备的人。",
+          "limit_en": "Prototype or simulation; needs changes at the AP or client.",
+          "limit_zh": "仍为原型或仿真；需要改动 AP 或终端。",
+          "refs": [
+            {
+              "label": "GRAW, 2026",
+              "entry": "2026-09-23_arxiv-graw-zero-knowledge-wifi-har-adversarial-attack",
+              "url": "https://arxiv.org/abs/2609.24173"
+            },
+            {
+              "label": "Tag authentication, 2026",
+              "entry": "2026-10-12_arxiv-tag-based-phy-auth-wlan-sensing",
+              "url": "https://arxiv.org/abs/2609.33539"
+            },
+            {
+              "label": "LeakyBeam defence, 2025",
+              "entry": null,
+              "url": "https://ndss-symposium.org/ndss-paper/lend-me-your-beam-privacy-implications-of-plaintext-beamforming-feedback-in-wifi"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018-10",
+          "event_en": "A study tracks people inside 11 offices and apartments from outside, using one smartphone.",
+          "event_zh": "一项研究用一部智能手机从室外跟踪 11 处办公室和公寓内的人员活动。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/1810.10109"
+        },
+        {
+          "date": "2025-02",
+          "event_en": "LeakyBeam shows occupancy detection from plaintext beamforming feedback at 20 m.",
+          "event_zh": "LeakyBeam 展示在 20 m 外用明文波束成形反馈判断是否有人。",
+          "entry": null,
+          "url": "https://ndss-symposium.org/ndss-paper/lend-me-your-beam-privacy-implications-of-plaintext-beamforming-feedback-in-wifi"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "BFId reports 99.5% identification among 197 people and releases the dataset to researchers.",
+          "event_zh": "BFId 报告在 197 人中识别准确率 99.5%，并向研究者提供数据集。",
+          "entry": null,
+          "url": "https://publikationen.bibliothek.kit.edu/1000185756/168100988"
+        },
+        {
+          "date": "2025-11",
+          "event_en": "A review of 16 CSI biometric systems finds that 62% report no security metric.",
+          "event_zh": "一项对 16 个 CSI 生物识别系统的综述发现，62% 未报告安全指标。",
+          "entry": "2026-08-04_arxiv-sok-wifi-csi-biometrics-security",
+          "url": "https://arxiv.org/abs/2511.11381"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "BFIAttack rebuilds CSI from overheard feedback and defeats three link-security schemes.",
+          "event_zh": "BFIAttack 用截获的反馈重建 CSI，攻破三类链路安全方案。",
+          "entry": "2026-05-25_arxiv-bfi-attack-wifi-phy-security",
+          "url": "https://arxiv.org/abs/2604.04179"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "Comcast’s WiFi Motion launch raises questions about stored household movement logs.",
+          "event_zh": "Comcast 推出 WiFi Motion，引发对家庭活动记录留存的质疑。",
+          "entry": "2026-08-20_comcast-xfinity-shield-wifi-motion",
+          "url": "https://wifinowglobal.com/news-and-blog/comcast-relaunches-xfinity-shield-with-wi-fi-motion-sensing-security-parental-controls/"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A reflecting surface makes three published breathing estimators report a chosen rate within 0.2 breaths per minute.",
+          "event_zh": "反射面使三种已发表的呼吸估计器输出指定呼吸率，偏差在每分钟 0.2 次以内。",
+          "entry": "2026-11-26_arxiv-metasurface-physical-deepfakes-spoof-wifi-sensing-bfi",
+          "url": "https://arxiv.org/abs/2611.32386"
+        }
+      ],
+      "shipping_en": "No product was found that protects beamforming feedback or lets residents block sensing by others. On the vendor side, Comcast makes WiFi Motion opt-in and says it does not identify individuals; its documentation says motion records may be disclosed to law enforcement or in litigation. GRAW’s source code is public.",
+      "shipping_zh": "没有发现能保护波束成形反馈、或让住户阻止他人感知的产品。厂商方面，Comcast 的 WiFi Motion 需用户主动开启，并称不识别个人；其文档说明运动记录可能提供给执法机关或用于诉讼。GRAW 的源代码已公开。",
+      "shipping_refs": [
+        {
+          "label": "Comcast WiFi Motion, 2026",
+          "entry": "2026-08-20_comcast-xfinity-shield-wifi-motion",
+          "url": "https://wifinowglobal.com/news-and-blog/comcast-relaunches-xfinity-shield-with-wi-fi-motion-sensing-security-parental-controls/"
+        },
+        {
+          "label": "GRAW, 2026",
+          "entry": "2026-09-23_arxiv-graw-zero-knowledge-wifi-har-adversarial-attack",
+          "url": "https://arxiv.org/abs/2609.24173"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Identification of people who were never enrolled, in homes rather than one test site, has not been shown with beamforming feedback.",
+          "zh": "尚无用波束成形反馈在真实住宅（而非单一测试场地）中处理未注册人员的身份识别结果。"
+        },
+        {
+          "en": "BFId’s recordings come from one test site with generated traffic; its authors suggest that future work collect data closer to a real-world setting.",
+          "zh": "BFId 的数据来自单一测试场地，业务流量为人工生成；作者建议后续工作在更接近真实环境的条件下采集数据。"
+        },
+        {
+          "en": "The defences read (LeakyBeam’s feedback obfuscation, GRAW’s preamble perturbation, tag authentication of sounding frames) share no common test, so cost and coverage cannot be compared.",
+          "zh": "所读防御方案（LeakyBeam 的反馈混淆、GRAW 的前导码扰动、探测帧标签认证）缺少统一测试，无法比较代价和覆盖面。"
+        },
+        {
+          "en": "Tag-based authentication of sounding frames is evaluated in simulation only.",
+          "zh": "探测帧的标签认证仅有仿真评估。"
+        }
+      ]
+    }
+  ]
+}

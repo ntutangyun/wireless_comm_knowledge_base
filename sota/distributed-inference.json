@@ -1,0 +1,1383 @@
+{
+  "schema_version": 1,
+  "topic": "distributed-inference",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Read: 9 knowledge-base entries (8 primary, 1 secondary) and about 20 outside sources, namely arXiv papers, project READMEs and measurement notes, one vendor blog, two hardware blogs and one trade-press report. Blind spots: few sources measure over real Wi-Fi, and most of those are by the system's own authors or single users; work published only behind paywalls or on Chinese-language sites was not searched; papers whose links are only simulated radio channels were left out. One primary entry, SplitFT, is about training rather than inference and is not used in a thread.",
+  "coverage_zh": "已读：9 条知识库条目（8 条主要、1 条次要）和约 20 个外部来源，包括 arXiv 论文、项目 README 与测量笔记、一篇厂商博客、两篇硬件博客文章和一篇行业媒体报道。盲区：在真实 Wi-Fi 上测量的来源很少，且多为系统作者自测或单个用户测试；未检索仅在付费渠道或中文网站发表的工作；链路仅为仿真无线信道的论文未纳入。主要条目之一 SplitFT 研究的是训练而非推理，未用于任何线索。",
+  "threads": [
+    {
+      "id": "large-model-speed-home-wifi",
+      "question_en": "How fast can several home devices joined by Wi-Fi run one large model that none of them holds comfortably alone?",
+      "question_zh": "几台家用设备经 Wi-Fi 互联，合跑一个单机装不下或勉强装下的大模型，能跑多快？",
+      "summary_en": "Published Wi-Fi results for 4-bit 70B dense models are 1.5 tokens/s on four mixed home devices and 6.8 tokens/s when the scheduler picks three GPU PCs from a pool of ten, both from the Prima.cpp authors. A mixture-of-experts (MoE) model reads far fewer weights per token: one user measured 28.3 tokens/s for a 35B MoE model on two home machines over Wi-Fi. Clusters wired with Gigabit Ethernet or Thunderbolt are listed separately for scale. Over Wi-Fi the gain is mainly memory capacity: a model that fits on one good device usually runs faster there.",
+      "summary_zh": "4 比特量化的 70B 稠密模型在 Wi-Fi 上的已发表结果：四台混合家用设备约 1.5 token/s；从十台候选设备中由调度器选出三台带 GPU 的 PC 时约 6.8 token/s，两者均来自 Prima.cpp 作者。混合专家（MoE）模型每个 token 读取的权重少得多：一位用户在两台家用电脑上经 Wi-Fi 测得 35B MoE 模型 28.3 token/s。用千兆以太网或雷雳连接的集群单独列出，供对照量级。在 Wi-Fi 上，收益主要来自内存容量：单台较强设备装得下的模型，通常单机跑更快。",
+      "metrics": [
+        {
+          "id": "gen_speed_wifi",
+          "label_en": "Generation speed over Wi-Fi",
+          "label_zh": "Wi-Fi 互联下的生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        {
+          "id": "gen_speed_wired",
+          "label_en": "Generation speed over a wired link (for scale)",
+          "label_zh": "有线互联下的生成速度（对照）",
+          "unit": "tokens/s",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "gen_speed_wifi",
+          "value": 1.48,
+          "value_text": "674 ms per token (about 1.5 tokens/s)",
+          "conditions_en": "Llama 3 70B, 4-bit; Mac M1, laptop with RTX 3070, desktop with RTX 2080 Ti, Mate40 Pro phone; 37 GiB RAM+VRAM in total; local Wi-Fi router, 320-610 Mbps and 3-7 ms between devices",
+          "conditions_zh": "Llama 3 70B，4 比特；Mac M1、RTX 3070 笔记本、RTX 2080 Ti 台式机、Mate40 Pro 手机；内存加显存共 37 GiB；本地 Wi-Fi 路由器，设备间 320-610 Mbps、3-7 ms",
+          "evidence": "testbed",
+          "who": "Prima.cpp (Li et al.)",
+          "date": "2025-04-07",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "metric": "gen_speed_wifi",
+          "value": 6.85,
+          "value_text": "146 ms per token (about 6.8 tokens/s)",
+          "conditions_en": "Llama 3.3 70B, 4-bit; pool of ten PCs and laptops, of which the scheduler used three with RTX 3090, 4060 Ti and 2080 Ti GPUs; Wi-Fi ring; appendix added in version 3 of the paper",
+          "conditions_zh": "Llama 3.3 70B，4 比特；十台 PC 与笔记本的候选池，调度器实际使用三台（RTX 3090、4060 Ti、2080 Ti）；Wi-Fi 环形连接；论文第 3 版新增附录",
+          "evidence": "testbed",
+          "who": "Prima.cpp (Li et al.)",
+          "date": "2026-07-04",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "metric": "gen_speed_wifi",
+          "value": 28.3,
+          "value_text": "28.3 tokens/s",
+          "conditions_en": "Qwen3.6-35B-A3B MoE, 18.3 GiB; 16 GB M4 Mac mini plus Windows PC with 12 GB Arc B580, 50/50 layer split, llama.cpp RPC; home Wi-Fi, 8.2 ms connection latency; one user, repeat count not given",
+          "conditions_zh": "Qwen3.6-35B-A3B MoE，18.3 GiB；16 GB M4 Mac mini 加 12 GB Arc B580 的 Windows PC，层数 50/50 切分，llama.cpp RPC；家用 Wi-Fi，连接时延 8.2 ms；单个用户测试，未说明重复次数",
+          "evidence": "testbed",
+          "who": "balpars (blog)",
+          "date": "2026-11-01",
+          "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+          "url": "https://balpars.com/posts/one-model-two-machines/"
+        },
+        {
+          "metric": "gen_speed_wifi",
+          "value": 8.5,
+          "value_text": "8.5 tokens/s",
+          "conditions_en": "Qwen3.8-27B dense, 15.3 GiB, 65/35 split; same two machines and Wi-Fi as the row above",
+          "conditions_zh": "Qwen3.8-27B 稠密模型，15.3 GiB，65/35 切分；设备与 Wi-Fi 同上一行",
+          "evidence": "testbed",
+          "who": "balpars (blog)",
+          "date": "2026-11-01",
+          "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+          "url": "https://balpars.com/posts/one-model-two-machines/"
+        },
+        {
+          "metric": "gen_speed_wifi",
+          "value": 0.125,
+          "value_text": "8 s per token (about 0.13 tokens/s)",
+          "conditions_en": "Llama 3.1 8B in full 32-bit precision, CPU only; four laptops with 8-16 GB memory; tensor parallel; local Wi-Fi router, 320-610 Mbps and 3-7 ms",
+          "conditions_zh": "Llama 3.1 8B，32 位全精度，仅 CPU；四台 8-16 GB 内存的笔记本；张量并行；本地 Wi-Fi 路由器，320-610 Mbps、3-7 ms",
+          "evidence": "testbed",
+          "who": "TPI-LLM (Li et al.)",
+          "date": "2024-10-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2410.00531"
+        },
+        {
+          "metric": "gen_speed_wired",
+          "value": 15.143,
+          "value_text": "15.143 tokens/s (mean of 20 runs)",
+          "conditions_en": "Qwen3-30B-A3B MoE, Q40 quantisation; four 16 GB Raspberry Pi 5 boards, CPU only; Gigabit Ethernet; tuned distributed-llama (tensor parallel); not independently reproduced, according to its authors",
+          "conditions_zh": "Qwen3-30B-A3B MoE，Q40 量化；四块 16 GB 树莓派 5，仅 CPU；千兆以太网；经调优的 distributed-llama（张量并行）；作者称尚无独立复现",
+          "evidence": "testbed",
+          "who": "Hellomatik, reported by LinuxGizmos",
+          "date": "2026-10-06",
+          "entry": null,
+          "url": "https://linuxgizmos.com/raspberry-pi-5-cluster-runs-qwen3-30b-a3b-at-15-tokens-s-on-cpu/"
+        },
+        {
+          "metric": "gen_speed_wired",
+          "value": 32,
+          "value_text": "32 tokens/s (31.9 in the chart)",
+          "conditions_en": "Qwen3 235B A22B, a mixture-of-experts model; four M3 Ultra Mac Studio machines; exo 1.0 with remote direct memory access (RDMA) over Thunderbolt 5; the exo README labels this run 8-bit and tensor parallel; llama.cpp RPC over TCP gave 15.2 tokens/s on the same four machines",
+          "conditions_zh": "Qwen3 235B A22B，混合专家模型；四台 M3 Ultra Mac Studio；exo 1.0，经雷雳 5 的远程直接内存访问（RDMA）；exo 的 README 标注该测试为 8 比特、张量并行；同样四台机器上 llama.cpp RPC 经 TCP 为 15.2 token/s",
+          "evidence": "testbed",
+          "who": "Jeff Geerling",
+          "date": "2025-12-18",
+          "entry": null,
+          "url": "https://www.jeffgeerling.com/blog/2025/15-tb-vram-on-mac-studio-rdma-over-thunderbolt-5"
+        },
+        {
+          "metric": "gen_speed_wired",
+          "value": 0.85,
+          "value_text": "0.85 tokens/s",
+          "conditions_en": "Llama 3.3 70B; eight Raspberry Pi CM5 modules with 16 GB each, CPU only; wired cluster on a 2.5 Gbps switch; distributed-llama; the tester saw some garbled output",
+          "conditions_zh": "Llama 3.3 70B；八块 16 GB 树莓派 CM5，仅 CPU；经 2.5 Gbps 交换机的有线集群；distributed-llama；测试者观察到部分输出为乱码",
+          "evidence": "testbed",
+          "who": "Jeff Geerling",
+          "date": "2025-09-19",
+          "entry": null,
+          "url": "https://www.jeffgeerling.com/blog/2025/i-regret-building-3000-pi-ai-cluster/"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Pipelined ring with disk offload",
+          "name_zh": "带磁盘卸载的流水线环",
+          "idea_en": "Layers are cut into small windows that pass round the devices several times per token, so that loading weights from disk overlaps with other devices computing.",
+          "idea_zh": "把层切成小窗口，每个 token 在设备环上多轮传递，使从磁盘加载权重与其他设备的计算重叠。",
+          "strength_en": "Runs a 70B model when total memory is below the model size; the authors report under 6% memory pressure on each device.",
+          "strength_zh": "总内存小于模型时仍能运行 70B；作者报告各设备内存压力低于 6%。",
+          "limit_en": "Speed depends on disk speed and on which devices are chosen; the reported numbers come from the authors' own testbeds.",
+          "limit_zh": "速度取决于磁盘和所选设备；数据来自作者自己的测试床。",
+          "refs": [
+            {
+              "label": "Prima.cpp, 2025",
+              "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+              "url": "https://arxiv.org/abs/2504.08791"
+            }
+          ]
+        },
+        {
+          "name_en": "Plain layer split through a remote backend",
+          "name_zh": "经远程后端的普通按层切分",
+          "idea_en": "One host sends work for some layers to another machine over TCP, as llama.cpp does with its remote procedure call (RPC) backend.",
+          "idea_zh": "主机把部分层的计算经 TCP 交给另一台机器，如 llama.cpp 的远程过程调用（RPC）后端。",
+          "strength_en": "Works with mixed GPUs and operating systems; only about 10 KB per token crosses the link in the two-machine test.",
+          "strength_zh": "可混用不同 GPU 与操作系统；两机测试中每个 token 只需跨链路传约 10 KB。",
+          "limit_en": "Devices work one after another, so it adds memory, not speed; the project calls the backend a fragile, insecure proof of concept.",
+          "limit_zh": "各设备依次工作，只增加内存而不增加速度；项目方称该后端是脆弱且不安全的概念验证。",
+          "refs": [
+            {
+              "label": "Two-machine test, 2026",
+              "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+              "url": "https://balpars.com/posts/one-model-two-machines/"
+            },
+            {
+              "label": "llama.cpp RPC README",
+              "entry": null,
+              "url": "https://github.com/ggml-org/llama.cpp/blob/HEAD/tools/rpc/README.md"
+            }
+          ]
+        },
+        {
+          "name_en": "Tensor parallel",
+          "name_zh": "张量并行",
+          "idea_en": "Every layer is split across all devices, which compute at the same time and then merge results.",
+          "idea_zh": "每一层都切到所有设备上同时计算，再合并结果。",
+          "strength_en": "Can raise speed as devices are added on a wired low-latency link; memory per device falls.",
+          "strength_zh": "在低时延有线链路上可随设备数增加而提速；单机内存占用下降。",
+          "limit_en": "distributed-llama needs two merges per layer, 160 per token for a 70B model. The Prima.cpp authors measured about 150 ms per merge on their Wi-Fi testbed and estimate 24 s per token from merges alone for a 70B model.",
+          "limit_zh": "distributed-llama 每层需要两次合并，70B 模型每 token 共 160 次。Prima.cpp 作者在其 Wi-Fi 测试床上测得一次合并约 150 ms，据此估算 70B 模型仅合并就需每 token 约 24 s。",
+          "refs": [
+            {
+              "label": "TPI-LLM, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2410.00531"
+            },
+            {
+              "label": "distributed-llama",
+              "entry": null,
+              "url": "https://github.com/b4rtaz/distributed-llama"
+            },
+            {
+              "label": "exo",
+              "entry": null,
+              "url": "https://github.com/exo-explore/exo"
+            },
+            {
+              "label": "Prima.cpp, 2025",
+              "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+              "url": "https://arxiv.org/abs/2504.08791"
+            }
+          ]
+        },
+        {
+          "name_en": "Speculative decoding on top of a split model",
+          "name_zh": "在切分模型上叠加投机解码",
+          "idea_en": "A small draft model on the head device proposes several tokens, and the split large model checks them in one pass round the ring.",
+          "idea_zh": "主设备上的小草稿模型一次提出多个 token，由切分的大模型绕环一次完成校验。",
+          "strength_en": "Prima.cpp reports 55 to 38 ms per token for Qwen 2.5-32B and 803 to 442 ms for Llama 3.3-70B on four Linux nodes, two with a memory-limited RTX 4090.",
+          "strength_zh": "Prima.cpp 在四台 Linux 节点（两台配限制显存的 RTX 4090）上报告：Qwen 2.5-32B 从 55 降到 38 ms/token，Llama 3.3-70B 从 803 降到 442 ms/token。",
+          "limit_en": "The draft model takes memory on the head device, and the paper does not restate the link type for this testbed.",
+          "limit_zh": "草稿模型占用主设备内存；论文未重申该测试床的链路类型。",
+          "refs": [
+            {
+              "label": "Prima.cpp, 2025",
+              "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+              "url": "https://arxiv.org/abs/2504.08791"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-09",
+          "event_en": "Petals shows a 176B model served across volunteers' consumer GPUs over the Internet at about one step per second.",
+          "event_zh": "Petals 展示了经互联网在志愿者的消费级 GPU 上运行 176B 模型，约每秒 1 步。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2209.01188"
+        },
+        {
+          "date": "2024-10",
+          "event_en": "TPI-LLM reports tensor-parallel inference on four laptops over a Wi-Fi router, and identifies link latency, not bandwidth, as the main issue.",
+          "event_zh": "TPI-LLM 报告四台笔记本经 Wi-Fi 路由器做张量并行推理，并指出主要问题是链路时延而非带宽。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2410.00531"
+        },
+        {
+          "date": "2025-04",
+          "event_en": "Prima.cpp reports a 4-bit 70B model at 674 ms per token on four home devices over Wi-Fi.",
+          "event_zh": "Prima.cpp 报告四台家用设备经 Wi-Fi 运行 4 比特 70B 模型，每 token 674 ms。",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "date": "2025-12",
+          "event_en": "exo 1.0 ships RDMA over Thunderbolt 5; in one tester's Qwen3 235B runs a four-Mac cluster gains speed as nodes are added, while llama.cpp's layer split over TCP loses speed.",
+          "event_zh": "exo 1.0 支持雷雳 5 上的 RDMA；在一位测试者的 Qwen3 235B 测试中，四台 Mac 的集群随节点增加而提速，而 llama.cpp 经 TCP 的按层切分随节点增加而变慢。",
+          "entry": null,
+          "url": "https://www.jeffgeerling.com/blog/2025/15-tb-vram-on-mac-studio-rdma-over-thunderbolt-5"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "Version 3 of the Prima.cpp paper adds a ten-device pool where three chosen devices give 146 ms per token for a 70B model.",
+          "event_zh": "Prima.cpp 论文第 3 版新增十台设备的候选池，选用其中三台时 70B 模型每 token 146 ms。",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A user runs a 35B mixture-of-experts model at 28.3 tokens/s on two home machines over Wi-Fi.",
+          "event_zh": "一位用户在两台家用电脑上经 Wi-Fi 以 28.3 token/s 运行 35B 混合专家模型。",
+          "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+          "url": "https://balpars.com/posts/one-model-two-machines/"
+        }
+      ],
+      "shipping_en": "Open-source software, not packaged consumer products: llama.cpp (RPC backend, labelled proof of concept), exo (v1.0.71, April 2026; Macs with a GPU, Linux on CPU only), distributed-llama (v0.17.3, December 2026; aimed at Ethernet, with experimental RDMA) and prima.cpp (macOS, Linux, and Android or HarmonyOS through Termux). No router, phone or PC vendor product that splits one LLM across home devices was found.",
+      "shipping_zh": "目前是开源软件而非成品消费产品：llama.cpp（RPC 后端，标注为概念验证）、exo（v1.0.71，2026 年 4 月；Mac 可用 GPU，Linux 仅 CPU）、distributed-llama（v0.17.3，2026 年 12 月；面向以太网，RDMA 为实验功能）、prima.cpp（macOS、Linux，以及经 Termux 的 Android 或 HarmonyOS）。未发现路由器、手机或 PC 厂商推出把一个 LLM 切分到多台家用设备的产品。",
+      "shipping_refs": [
+        {
+          "label": "llama.cpp RPC README",
+          "entry": null,
+          "url": "https://github.com/ggml-org/llama.cpp/blob/HEAD/tools/rpc/README.md"
+        },
+        {
+          "label": "exo",
+          "entry": null,
+          "url": "https://github.com/exo-explore/exo"
+        },
+        {
+          "label": "distributed-llama",
+          "entry": null,
+          "url": "https://github.com/b4rtaz/distributed-llama"
+        },
+        {
+          "label": "prima.cpp",
+          "entry": null,
+          "url": "https://github.com/OpenCPIL/prima.cpp"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No independent reproduction of the Prima.cpp 70B-over-Wi-Fi figures was found; one Raspberry Pi 5 team reported that prima.cpp failed at topology start-up on its boards.",
+          "zh": "未找到对 Prima.cpp 70B Wi-Fi 数据的独立复现；一个树莓派 5 团队称 prima.cpp 在其板卡上于拓扑初始化阶段失败。"
+        },
+        {
+          "en": "No source measures a mixture-of-experts model above 35B split over Wi-Fi.",
+          "zh": "没有来源测量过 35B 以上混合专家模型在 Wi-Fi 上的切分运行。"
+        },
+        {
+          "en": "The Wi-Fi results use short prompts or do not report long ones; behaviour with agent-sized prompts of tens of thousands of tokens over Wi-Fi is not shown.",
+          "zh": "Wi-Fi 结果使用短提示或未报告长提示；数万 token 的智能体级提示在 Wi-Fi 上的表现尚无数据。"
+        }
+      ]
+    },
+    {
+      "id": "link-limits-on-split-model",
+      "question_en": "How do latency, bandwidth, packet loss and Wi-Fi power save limit a model split across devices?",
+      "question_zh": "时延、带宽、丢包和 Wi-Fi 省电如何限制跨设备切分的模型？",
+      "summary_en": "For layer splits, the sources point to latency as the limit on generation speed. One two-machine test also shows bandwidth limiting prompt processing: moving from Wi-Fi to a cable raised generation by 11% (dense) and 39% (mixture of experts), but prompt speed by 53% and 79%. Power save on idle phones added tens to a few hundred milliseconds of latency in two projects, and a small keepalive removed most of it. Loss is damaging: in one test, time per token rose from 356 ms at 1% loss to 4,664 ms at 10%. Prima.cpp and FlowSpec report that splits exchanging data at every layer suffer far more from a slow link than layer splits.",
+      "summary_zh": "对按层切分，各来源都指出生成速度受时延限制。一项两机测试还显示提示处理受带宽限制：从 Wi-Fi 换成网线后，生成速度提高 11%（稠密）和 39%（混合专家），提示处理速度则提高 53% 和 79%。在两个项目中，空闲手机的省电模式带来数十到数百毫秒的额外时延，少量保活包可消除大部分。丢包影响很大：在一项测试中，丢包率从 1% 升到 10%，每 token 时间从 356 ms 升到 4,664 ms。Prima.cpp 与 FlowSpec 报告，每层都要交换数据的切分方式受慢链路的影响远大于按层切分。",
+      "metrics": [
+        {
+          "id": "gen_speed",
+          "label_en": "Generation speed, same machines",
+          "label_zh": "同一套机器的生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        {
+          "id": "prompt_speed",
+          "label_en": "Prompt processing speed, same machines",
+          "label_zh": "同一套机器的提示处理速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        {
+          "id": "time_per_token",
+          "label_en": "Time per token on an impaired link",
+          "label_zh": "受损链路下的每 token 时间",
+          "unit": "ms/token",
+          "better": "lower"
+        },
+        {
+          "id": "idle_latency",
+          "label_en": "Latency to a phone with an idle link",
+          "label_zh": "空闲链路手机的响应时延",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "slowdown",
+          "label_en": "Slowdown caused by the link",
+          "label_zh": "链路造成的变慢倍数",
+          "unit": "x",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "gen_speed",
+          "value": 28.3,
+          "value_text": "28.3 tokens/s",
+          "conditions_en": "Wi-Fi, 8.2 ms connection latency; Qwen3.6-35B-A3B MoE, Mac mini M4 plus Arc B580 PC, llama.cpp RPC layer split",
+          "conditions_zh": "Wi-Fi，连接时延 8.2 ms；Qwen3.6-35B-A3B MoE，Mac mini M4 加 Arc B580 PC，llama.cpp RPC 按层切分",
+          "evidence": "testbed",
+          "who": "balpars (blog)",
+          "date": "2026-11-01",
+          "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+          "url": "https://balpars.com/posts/one-model-two-machines/"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 39.4,
+          "value_text": "39.4 tokens/s",
+          "conditions_en": "Comparison: direct Ethernet cable, 1.2 ms connection latency; otherwise the same as the Wi-Fi row",
+          "conditions_zh": "对照：直连网线，连接时延 1.2 ms；其余与 Wi-Fi 行相同",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "balpars (blog)",
+          "date": "2026-11-01",
+          "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+          "url": "https://balpars.com/posts/one-model-two-machines/"
+        },
+        {
+          "metric": "prompt_speed",
+          "value": 319.6,
+          "value_text": "319.6 tokens/s",
+          "conditions_en": "Wi-Fi moving 12-21 MB/s; 512-token prompt; same MoE model and machines",
+          "conditions_zh": "Wi-Fi 实际传输 12-21 MB/s；512 token 提示；同一 MoE 模型与机器",
+          "evidence": "testbed",
+          "who": "balpars (blog)",
+          "date": "2026-11-01",
+          "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+          "url": "https://balpars.com/posts/one-model-two-machines/"
+        },
+        {
+          "metric": "prompt_speed",
+          "value": 571.7,
+          "value_text": "571.7 tokens/s",
+          "conditions_en": "Comparison: direct Ethernet cable; 512-token prompt; same MoE model and machines",
+          "conditions_zh": "对照：直连网线；512 token 提示；同一 MoE 模型与机器",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "balpars (blog)",
+          "date": "2026-11-01",
+          "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+          "url": "https://balpars.com/posts/one-model-two-machines/"
+        },
+        {
+          "metric": "time_per_token",
+          "value": 1089,
+          "value_text": "1089 ms per token (376 ms at 20 Mbps)",
+          "conditions_en": "Llama 3.1 8B run distributed (devices not listed for this table); bandwidth held to 5 Mbps; same setup gives 325.3 ms at a stable 30 Mbps and 402.7 ms on one device",
+          "conditions_zh": "Llama 3.1 8B 分布式运行（该表未列出设备）；带宽限为 5 Mbps；同一设置在稳定 30 Mbps 下为 325.3 ms，单机为 402.7 ms",
+          "evidence": "emulated",
+          "who": "EdgeVisor authors",
+          "date": "2026-12-05",
+          "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+          "url": "https://arxiv.org/abs/2612.08632"
+        },
+        {
+          "metric": "time_per_token",
+          "value": 356,
+          "value_text": "356 ms per token",
+          "conditions_en": "Llama 3.1 8B run distributed (devices not listed for this table); 1% packet loss",
+          "conditions_zh": "Llama 3.1 8B 分布式运行（该表未列出设备）；丢包率 1%",
+          "evidence": "emulated",
+          "who": "EdgeVisor authors",
+          "date": "2026-12-05",
+          "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+          "url": "https://arxiv.org/abs/2612.08632"
+        },
+        {
+          "metric": "time_per_token",
+          "value": 4664,
+          "value_text": "4664 ms per token (about 63 s at 20% loss)",
+          "conditions_en": "Llama 3.1 8B run distributed (devices not listed for this table); 10% packet loss, the paper attributes the rise at high loss to TCP retransmission",
+          "conditions_zh": "Llama 3.1 8B 分布式运行（该表未列出设备）；丢包率 10%，论文把高丢包下的上升归因于 TCP 重传",
+          "evidence": "emulated",
+          "who": "EdgeVisor authors",
+          "date": "2026-12-05",
+          "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+          "url": "https://arxiv.org/abs/2612.08632"
+        },
+        {
+          "metric": "idle_latency",
+          "value": 268,
+          "value_text": "124 to 268 ms median (range over runs)",
+          "conditions_en": "Comparison, no keepalive: Blackview BL8800 Pro phone, dark screen, idle 5 GHz home Wi-Fi, power save active; two other phones 31-74 ms, the rest 6-10 ms",
+          "conditions_zh": "对照，无保活：Blackview BL8800 Pro 手机，熄屏，空闲的 5 GHz 家用 Wi-Fi，省电生效；另两部手机为 31-74 ms，其余 6-10 ms",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "The Geek Freaks",
+          "date": "2026-12-04",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        },
+        {
+          "metric": "idle_latency",
+          "value": 11,
+          "value_text": "8 to 11 ms median",
+          "conditions_en": "Same phones and router with a keepalive of 20 small packets per second",
+          "conditions_zh": "同一批手机与路由器，每秒发送 20 个小保活包",
+          "evidence": "testbed",
+          "who": "The Geek Freaks",
+          "date": "2026-12-04",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        },
+        {
+          "metric": "idle_latency",
+          "value": 5.6,
+          "value_text": "5.6 ms mean (205 ms without heartbeat)",
+          "conditions_en": "Huawei Mate 10 Pro, Android 10, Wi-Fi; two-way 1-byte UDP heartbeat every 100 ms",
+          "conditions_zh": "华为 Mate 10 Pro，Android 10，Wi-Fi；每 100 ms 一次双向 1 字节 UDP 心跳",
+          "evidence": "testbed",
+          "who": "DistAI project",
+          "date": "2026-10-16",
+          "entry": null,
+          "url": "https://github.com/alex8819/DistAi/blob/HEAD/NOTES.md"
+        },
+        {
+          "metric": "slowdown",
+          "value": 1.68,
+          "value_text": "time per token rises by 68%",
+          "conditions_en": "Llama 3 70B, 4-bit, pipelined ring; two Macs, a Linux laptop with an RTX 4090 and an Honor Pad, all on Wi-Fi, with delay added by link-shaping tools; round trip raised from 100 to 200 ms",
+          "conditions_zh": "Llama 3 70B，4 比特，流水线环；两台 Mac、一台带 RTX 4090 的 Linux 笔记本和一台荣耀平板，均经 Wi-Fi，并用链路整形工具增加时延；往返时延从 100 升到 200 ms",
+          "evidence": "emulated",
+          "who": "Prima.cpp (Li et al.)",
+          "date": "2026-07-04",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "metric": "slowdown",
+          "value": 12.5,
+          "value_text": "12.5x penalty against the wired run",
+          "conditions_en": "Expert dispatch by UDP broadcast for Qwen3-30B-A3B; eight RTX 3090 workers about 1 m from a Wi-Fi 7 router (6 GHz, 320 MHz) versus 10 Gbps wired; authors blame broadcast frames sent at 54 Mbps or less",
+          "conditions_zh": "Qwen3-30B-A3B 用 UDP 广播分发专家输入；八台 RTX 3090 工作机距 Wi-Fi 7 路由器（6 GHz、320 MHz）约 1 m，对比 10 Gbps 有线；作者归因于广播帧速率不超过 54 Mbps",
+          "evidence": "testbed",
+          "who": "Broadcast Rate Limits in Wi-Fi authors",
+          "date": "2026-08-03",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.02341"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Cut by layers, few hops",
+          "name_zh": "按层切分并减少跳数",
+          "idea_en": "Send only the hidden state between devices once per hop, and keep the chain short.",
+          "idea_zh": "设备之间每跳只传一次隐藏状态，并尽量缩短链条。",
+          "strength_en": "Little data per token. Prima.cpp reports low sensitivity to bandwidth above about 50 Mbps; FlowSpec reports that pipeline methods keep over 90% of speed from 1000 down to 125 Mbps.",
+          "strength_zh": "每 token 数据量小。Prima.cpp 报告带宽高于约 50 Mbps 时不敏感；FlowSpec 报告带宽从 1000 降到 125 Mbps 时流水线方法保留 90% 以上速度。",
+          "limit_en": "Every added device adds a round trip per token.",
+          "limit_zh": "每增加一台设备，每个 token 就多一次往返。",
+          "refs": [
+            {
+              "label": "Prima.cpp, 2025",
+              "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+              "url": "https://arxiv.org/abs/2504.08791"
+            },
+            {
+              "label": "FlowSpec, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2507.02620"
+            },
+            {
+              "label": "Two-machine test, 2026",
+              "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+              "url": "https://balpars.com/posts/one-model-two-machines/"
+            }
+          ]
+        },
+        {
+          "name_en": "Split every layer, then merge",
+          "name_zh": "逐层切分再合并",
+          "idea_en": "Tensor or sequence parallelism: all devices work on the same layer and exchange results at each layer.",
+          "idea_zh": "张量并行或序列并行：所有设备同时处理同一层，每层交换结果。",
+          "strength_en": "Uses all devices at once; star-shaped merging (TPI-LLM) and overlapping transfers with compute (Galaxy) cut the waiting.",
+          "strength_zh": "所有设备同时工作；星形合并（TPI-LLM）和传输与计算重叠（Galaxy）可减少等待。",
+          "limit_en": "Dozens to more than a hundred exchanges per token. FlowSpec reports that tensor-parallel methods fall to about 40% of their speed from 1000 to 125 Mbps.",
+          "limit_zh": "每 token 需要数十到上百次交换。FlowSpec 报告带宽从 1000 降到 125 Mbps 时张量并行方法降到约 40%。",
+          "refs": [
+            {
+              "label": "TPI-LLM, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2410.00531"
+            },
+            {
+              "label": "Galaxy, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2405.17245"
+            },
+            {
+              "label": "FlowSpec, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2507.02620"
+            }
+          ]
+        },
+        {
+          "name_en": "Keep the radio awake",
+          "name_zh": "保持射频唤醒",
+          "idea_en": "Send small periodic packets so that phones do not enter Wi-Fi power save between tokens.",
+          "idea_zh": "周期性发送小包，避免手机在 token 间隙进入 Wi-Fi 省电状态。",
+          "strength_en": "Works from the app on unrooted phones; two phone projects, the second built on the first one's app, each measured a large drop in latency.",
+          "strength_zh": "在未 root 的手机上由应用完成；两个手机项目（后者基于前者的应用）各自测到时延大幅下降。",
+          "limit_en": "The nine-phone project did not measure power draw, and the DistAI notes give no battery figure.",
+          "limit_zh": "九手机项目没有测量功耗，DistAI 的笔记也没有给出耗电数据。",
+          "refs": [
+            {
+              "label": "Nine-phone cluster, 2026",
+              "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+              "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+            },
+            {
+              "label": "DistAI notes, 2026",
+              "entry": null,
+              "url": "https://github.com/alex8819/DistAi/blob/HEAD/NOTES.md"
+            }
+          ]
+        },
+        {
+          "name_en": "Send fewer bytes",
+          "name_zh": "减少传输字节",
+          "idea_en": "Encode exchanged activations as codebook indices, lower their precision, or send only the key/value (KV) entries the receiver needs.",
+          "idea_zh": "把交换的激活值编码为码本索引、降低其精度，或只发送接收方需要的键/值（KV）条目。",
+          "strength_en": "TRACE reports up to 1.27x end-to-end speedup over an earlier codebook method; FedVLA uses 29.1% of the traffic of full KV exchange at 20 clients.",
+          "strength_zh": "TRACE 报告相对此前码本方法端到端加速最高 1.27 倍；FedVLA 在 20 个客户端时流量为完整 KV 交换的 29.1%。",
+          "limit_en": "Helps where bytes matter, not where round trips dominate; TRACE was tested on vision models, and its two variants trade accuracy against efficiency.",
+          "limit_zh": "对字节受限的情形有效，对往返时延为主的情形帮助有限；TRACE 只在视觉模型上测试，其两个变体在精度与效率之间取舍。",
+          "refs": [
+            {
+              "label": "TRACE, 2026",
+              "entry": "2026-10-19_arxiv-trace-codebook-encoding-distributed-edge-inference",
+              "url": "https://arxiv.org/abs/2610.22435"
+            },
+            {
+              "label": "FedVLA, 2026",
+              "entry": "2026-12-14_arxiv-fedvla-resource-aware-sparse-attention-distributed-vla",
+              "url": "https://arxiv.org/abs/2612.16070"
+            },
+            {
+              "label": "Voltron, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.07046"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-05",
+          "event_en": "Galaxy overlaps communication with compute to soften bandwidth limits between edge devices.",
+          "event_zh": "Galaxy 用通信与计算重叠来缓解边缘设备间的带宽限制。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.17245"
+        },
+        {
+          "date": "2024-10",
+          "event_en": "TPI-LLM reports that link latency, not bandwidth, is the main issue for tensor parallelism on edge devices.",
+          "event_zh": "TPI-LLM 报告边缘设备张量并行的主要问题是链路时延而非带宽。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2410.00531"
+        },
+        {
+          "date": "2026-08",
+          "event_en": "A Wi-Fi 7 testbed shows that broadcast, efficient on a wire, becomes 12.5 times slower because routers send broadcast frames at a low rate.",
+          "event_zh": "一个 Wi-Fi 7 测试床显示，有线上高效的广播在无线上慢 12.5 倍，因为路由器以低速率发送广播帧。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2608.02341"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "DistAI publishes phone measurements of Wi-Fi power save and a heartbeat that cuts mean latency from 205 to 5.6 ms.",
+          "event_zh": "DistAI 公布手机 Wi-Fi 省电实测，并用心跳把平均时延从 205 ms 降到 5.6 ms。",
+          "entry": null,
+          "url": "https://github.com/alex8819/DistAi/blob/HEAD/NOTES.md"
+        },
+        {
+          "date": "2026-11",
+          "event_en": "A same-hardware test separates the Wi-Fi and Ethernet shares of generation and prompt time.",
+          "event_zh": "一次同硬件测试分清了 Wi-Fi 与以太网在生成和提示处理中的时间占比。",
+          "entry": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+          "url": "https://balpars.com/posts/one-model-two-machines/"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "EdgeVisor tabulates time per token against bandwidth and loss; the nine-phone project estimates 18-54% of token time is network waiting.",
+          "event_zh": "EdgeVisor 列出每 token 时间随带宽与丢包的变化；九手机项目估算 18-54% 的 token 时间在等待网络。",
+          "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+          "url": "https://arxiv.org/abs/2612.08632"
+        }
+      ],
+      "shipping_en": "The phone projects DistAI and smartphone-llm-cluster ship a Wi-Fi keepalive. The exo README says its planner takes latency and bandwidth between devices into account. distributed-llama is documented for Ethernet, and Backburner requires a 10 Gb/s USB-C cable for its split. No released software was found that asks the access point for special treatment of this traffic.",
+      "shipping_zh": "手机项目 DistAI 与 smartphone-llm-cluster 已内置 Wi-Fi 保活。exo 的 README 称其规划器会考虑设备间时延与带宽。distributed-llama 的文档面向以太网，Backburner 的切分需要 10 Gb/s USB-C 线。未发现有已发布软件会向 AP 请求对这类流量做特殊处理。",
+      "shipping_refs": [
+        {
+          "label": "DistAI",
+          "entry": null,
+          "url": "https://github.com/alex8819/DistAi"
+        },
+        {
+          "label": "smartphone-llm-cluster",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        },
+        {
+          "label": "exo",
+          "entry": null,
+          "url": "https://github.com/exo-explore/exo"
+        },
+        {
+          "label": "distributed-llama",
+          "entry": null,
+          "url": "https://github.com/b4rtaz/distributed-llama"
+        },
+        {
+          "label": "Backburner",
+          "entry": null,
+          "url": "https://github.com/StayLameBro/backburner"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No measurement with more than one access point, or with a device roaming between access points during generation.",
+          "zh": "没有使用多于一个 AP 的测量，也没有设备在生成过程中于 AP 之间漫游的测量。"
+        },
+        {
+          "en": "No source isolates competing Wi-Fi traffic from another client. Prima.cpp reports 5-18% higher time per token with video streaming, a video call or a download running on the head device, a test that also loads that device's processor, memory and disk.",
+          "zh": "没有来源单独考察其他终端的竞争 Wi-Fi 流量。Prima.cpp 报告主设备同时运行视频流、视频会议或下载时每 token 时间增加 5-18%，但该测试同时占用了主设备的处理器、内存和磁盘。"
+        },
+        {
+          "en": "Loss and bandwidth sweeps use shaped links; per-token delay traces tied to real Wi-Fi retransmissions are not published in the sources read.",
+          "zh": "丢包与带宽扫描都用整形链路；所读来源未公布与真实 Wi-Fi 重传对应的逐 token 时延记录。"
+        },
+        {
+          "en": "The energy cost of keeping phone radios awake for split inference is not reported in the sources read.",
+          "zh": "所读来源没有报告为切分推理保持手机射频唤醒的能耗代价。"
+        }
+      ]
+    },
+    {
+      "id": "placement-on-unequal-devices",
+      "question_en": "How should layers be placed and rebalanced when the devices differ in speed, memory and link quality?",
+      "question_zh": "当设备在算力、内存和链路质量上各不相同时，层应如何放置与再平衡？",
+      "summary_en": "In the Prima.cpp results, placement matters more than device count: replacing a memory-proportional split with its scheduler cut time per token for a 70B model from 20,848 to 674 ms, and in a ten-device pool it kept only three devices; the authors explain that a further GPU would add a Wi-Fi round trip costing more than it gains. Newer work handles change at run time: EdgeVisor reports about 2 s to detect a disturbance and about 4 s to switch plans, against a stall of about 224 s that its authors measured for an earlier system. Most run-time results use Jetson boards with shaped wired links, not home Wi-Fi.",
+      "summary_zh": "在 Prima.cpp 的结果中，放置方式比设备数量更重要：用自己的调度器取代按内存比例切分后，70B 模型每 token 时间从 20,848 ms 降到 674 ms；在十台设备的候选池中它只保留三台；作者解释说，再加一块 GPU 会多一次 Wi-Fi 往返，代价大于收益。较新的工作处理运行时变化：EdgeVisor 报告约 2 s 检测到扰动、约 4 s 完成策略切换，而其作者测得此前一个系统停滞约 224 s。多数运行时结果使用 Jetson 开发板和整形的有线链路，而非家庭 Wi-Fi。",
+      "metrics": [
+        {
+          "id": "time_per_token",
+          "label_en": "Time per token",
+          "label_zh": "每 token 时间",
+          "unit": "ms/token",
+          "better": "lower"
+        },
+        {
+          "id": "speedup",
+          "label_en": "Speedup over the comparison named in the conditions",
+          "label_zh": "相对条件中所述对照的加速比",
+          "unit": "x",
+          "better": "higher"
+        },
+        {
+          "id": "recovery_time",
+          "label_en": "Time lost after a disturbance",
+          "label_zh": "扰动后的恢复耗时",
+          "unit": "s",
+          "better": "lower"
+        }
+      ],
+      "records": [
+        {
+          "metric": "time_per_token",
+          "value": 674,
+          "value_text": "674 ms per token",
+          "conditions_en": "Llama 3 70B, 4-bit; Prima.cpp scheduler (Halda); Mac M1, two GPU PCs and a phone over Wi-Fi",
+          "conditions_zh": "Llama 3 70B，4 比特；Prima.cpp 调度器（Halda）；Mac M1、两台 GPU PC 与一部手机，经 Wi-Fi",
+          "evidence": "testbed",
+          "who": "Prima.cpp (Li et al.)",
+          "date": "2025-04-07",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "metric": "time_per_token",
+          "value": 20848,
+          "value_text": "20848 ms per token",
+          "conditions_en": "Comparison: same model, devices and Wi-Fi, but layers split in proportion to memory, as exo does",
+          "conditions_zh": "对照：相同模型、设备与 Wi-Fi，但像 exo 那样按内存比例切分层",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Prima.cpp (Li et al.)",
+          "date": "2025-04-07",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "metric": "time_per_token",
+          "value": 146,
+          "value_text": "146 ms per token (156 ms with a fill-the-fastest-GPU rule)",
+          "conditions_en": "Llama 3.3 70B, 4-bit; scheduler keeps three of ten devices; Wi-Fi ring",
+          "conditions_zh": "Llama 3.3 70B，4 比特；调度器从十台设备中保留三台；Wi-Fi 环",
+          "evidence": "testbed",
+          "who": "Prima.cpp (Li et al.)",
+          "date": "2026-07-04",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "metric": "time_per_token",
+          "value": 1533.9,
+          "value_text": "1533.9 ms per token (1939.8 ms with uniform allocation)",
+          "conditions_en": "Llama 3.3 70B without model compression; four Jetson boards (AGX Orin 64, 64 and 32 GB, Xavier NX 16 GB), one request at a time; wired 1000 Mbps network that the authors shape for their constrained-bandwidth tests, rate not stated for this test",
+          "conditions_zh": "Llama 3.3 70B，不做模型压缩；四块 Jetson（AGX Orin 64、64、32 GB 与 Xavier NX 16 GB），单请求；1000 Mbps 有线网络，作者在限带宽测试中对其整形，该测试未注明速率",
+          "evidence": "emulated",
+          "who": "LOIP authors (Sun et al.)",
+          "date": "2026-09-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2512.21835"
+        },
+        {
+          "metric": "time_per_token",
+          "value": 3086.43,
+          "value_text": "3086.43 ms per token",
+          "conditions_en": "Llama 2 70B at full precision, about 280 GB; devices drawn from a testbed of 12 Jetson AGX Orin, 2 Orin NX and one RTX 3090 server; wired links shaped to 50 Mbps between devices and 1 Mbps to the server",
+          "conditions_zh": "Llama 2 70B 全精度，约 280 GB；设备取自由 12 块 Jetson AGX Orin、2 块 Orin NX 与一台 RTX 3090 服务器组成的测试床；有线链路整形为设备间 50 Mbps、到服务器 1 Mbps",
+          "evidence": "emulated",
+          "who": "EdgeShard (Zhang et al.)",
+          "date": "2024-05-23",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.14371"
+        },
+        {
+          "metric": "speedup",
+          "value": 1.61,
+          "value_text": "1.61x throughput",
+          "conditions_en": "Against an equal-share assignment; BLOOM 3B, 8-bit; two Pixel 7 Pro phones and one Cubot X30; link type not stated",
+          "conditions_zh": "对照为平均分配；BLOOM 3B，8 比特；两部 Pixel 7 Pro 与一部 Cubot X30；未说明链路类型",
+          "evidence": "testbed",
+          "who": "LinguaLinked (Zhao et al.)",
+          "date": "2023-12-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.00388"
+        },
+        {
+          "metric": "speedup",
+          "value": 1.73,
+          "value_text": "up to 1.73x",
+          "conditions_en": "Pipelined speculative decoding against a chunked pipeline baseline, highest task average; LLaMA2-Chat and Vicuna 7B-13B models; five Jetson Orin Nano boards; wired local network up to 1000 Mbps; figure as in version 3 of the paper",
+          "conditions_zh": "流水线投机解码，对照为分块流水线基线，取各任务平均值中的最高者；LLaMA2-Chat 与 Vicuna 7B-13B 模型；五块 Jetson Orin Nano；最高 1000 Mbps 的有线局域网；数据取自论文第 3 版",
+          "evidence": "testbed",
+          "who": "FlowSpec authors",
+          "date": "2026-01-10",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2507.02620"
+        },
+        {
+          "metric": "speedup",
+          "value": 2.8,
+          "value_text": "2.8x total time (2.32 s against 6.42 s)",
+          "conditions_en": "Prompt processed on a DGX Spark, generation on an M3 Ultra Mac Studio, against the Mac alone; Llama 3.1 8B FP16, 8,192-token prompt, 32 output tokens; the vendor's analysis assumes 10 Gbps Ethernet; vendor's own figures with no test method given, and the combined time equals the Spark's prompt time plus the Mac's generation time",
+          "conditions_zh": "提示处理放在 DGX Spark、生成放在 M3 Ultra Mac Studio，对照为单台 Mac；Llama 3.1 8B FP16，8,192 token 提示、32 token 输出；厂商的分析以 10 Gbps 以太网为前提；厂商自报数据，未说明测试方法，合计时间等于 Spark 的提示处理时间加 Mac 的生成时间",
+          "evidence": "vendor-claim",
+          "who": "EXO Labs (vendor)",
+          "date": "2025-10",
+          "entry": null,
+          "url": "https://blog.exolabs.net/nvidia-dgx-spark/"
+        },
+        {
+          "metric": "recovery_time",
+          "value": 4,
+          "value_text": "about 4 s to switch strategy, after about 2 s to detect",
+          "conditions_en": "Injected disturbance; Llama 3.1 8B or 3.2 3B, 4-bit; four Jetsons and three Raspberry Pi 4B on shaped Gigabit links plus a Xiaomi 13 on 2.4 GHz Wi-Fi 6",
+          "conditions_zh": "注入扰动；Llama 3.1 8B 或 3.2 3B，4 比特；四块 Jetson 与三块树莓派 4B 走整形的千兆链路，另有一部小米 13 走 2.4 GHz Wi-Fi 6",
+          "evidence": "emulated",
+          "who": "EdgeVisor authors",
+          "date": "2026-12-05",
+          "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+          "url": "https://arxiv.org/abs/2612.08632"
+        },
+        {
+          "metric": "recovery_time",
+          "value": 224,
+          "value_text": "about 224 s stall",
+          "conditions_en": "Comparison: LinguaLinked on the same cluster with the 8B model, as measured by the EdgeVisor authors",
+          "conditions_zh": "对照：LinguaLinked 在同一集群上运行 8B 模型，由 EdgeVisor 作者测得",
+          "evidence": "emulated",
+          "baseline": true,
+          "who": "EdgeVisor authors (testing LinguaLinked)",
+          "date": "2026-12-05",
+          "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+          "url": "https://arxiv.org/abs/2612.08632"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Split in proportion to memory",
+          "name_zh": "按内存比例切分",
+          "idea_en": "Give each device layers according to its memory. This is the default in llama.cpp RPC and was used by the exo version Prima.cpp tested.",
+          "idea_zh": "按各设备内存分配层数。llama.cpp RPC 默认如此，Prima.cpp 测试的 exo 版本也采用该方式。",
+          "strength_en": "Simple, needs no profiling.",
+          "strength_zh": "简单，无需性能测量。",
+          "limit_en": "Overloads slow devices that have much memory.",
+          "limit_zh": "会让内存大但速度慢的设备过载。",
+          "refs": [
+            {
+              "label": "llama.cpp RPC README",
+              "entry": null,
+              "url": "https://github.com/ggml-org/llama.cpp/blob/HEAD/tools/rpc/README.md"
+            },
+            {
+              "label": "Prima.cpp, 2025",
+              "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+              "url": "https://arxiv.org/abs/2504.08791"
+            }
+          ]
+        },
+        {
+          "name_en": "Measured optimisation, including device selection",
+          "name_zh": "基于测量的优化与设备选择",
+          "idea_en": "Profile compute, memory, disk and link, then solve for the layer split; drop devices that slow the ring.",
+          "idea_zh": "测量算力、内存、磁盘与链路后求解层分配，并剔除拖慢环路的设备。",
+          "strength_en": "Large gains when devices are unequal; EdgeShard uses dynamic programming, LinguaLinked linear optimisation, Prima.cpp an integer program with disk modelled.",
+          "strength_zh": "设备差异大时收益明显；EdgeShard 用动态规划，LinguaLinked 用线性优化，Prima.cpp 用包含磁盘建模的整数规划。",
+          "limit_en": "EdgeShard and Prima.cpp plan from profiles taken before the run.",
+          "limit_zh": "EdgeShard 与 Prima.cpp 依据运行前测得的数据制定方案。",
+          "refs": [
+            {
+              "label": "EdgeShard, 2024",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2405.14371"
+            },
+            {
+              "label": "LinguaLinked, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2312.00388"
+            },
+            {
+              "label": "Prima.cpp, 2025",
+              "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+              "url": "https://arxiv.org/abs/2504.08791"
+            }
+          ]
+        },
+        {
+          "name_en": "Rebalance while running",
+          "name_zh": "运行中再平衡",
+          "idea_en": "Watch each device and move work when one slows down. EdgeVisor keeps spare copies of the KV cache so that a small shift moves no cache over the network.",
+          "idea_zh": "监测各设备并在变慢时迁移工作。EdgeVisor 预存冗余 KV cache，小幅调整时无需在网络上搬移缓存。",
+          "strength_en": "Keeps generation going through heat throttling or link changes.",
+          "strength_zh": "在热降频或链路变化时维持生成。",
+          "limit_en": "EdgeVisor reports 7.8-15.7% more compute latency and 12.9-21.5% more memory, and ranks behind Prima.cpp when conditions are steady.",
+          "limit_zh": "EdgeVisor 报告计算时延增加 7.8-15.7%、内存增加 12.9-21.5%，在稳定条件下吞吐低于 Prima.cpp。",
+          "refs": [
+            {
+              "label": "EdgeVisor, 2026",
+              "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+              "url": "https://arxiv.org/abs/2612.08632"
+            },
+            {
+              "label": "LinguaLinked, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2312.00388"
+            },
+            {
+              "label": "LOIP, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2512.21835"
+            }
+          ]
+        },
+        {
+          "name_en": "Choose the split per layer or per phase",
+          "name_zh": "按层或按阶段选择切分方式",
+          "idea_en": "Give prompt processing and generation to different devices, or choose layer or tensor splitting for each layer.",
+          "idea_zh": "把提示处理与生成分给不同设备，或为每层选择按层或张量切分。",
+          "strength_en": "Matches each step to the hardware that suits it; Jupiter and Voltron apply this on Jetson boards and phones.",
+          "strength_zh": "让每一步使用合适的硬件；Jupiter 与 Voltron 分别在 Jetson 与手机上采用。",
+          "limit_en": "Moving the KV cache needs bandwidth: EXO's analysis assumes 10 Gbps Ethernet and prompts of thousands of tokens.",
+          "limit_zh": "搬移 KV cache 需要带宽：EXO 的分析以 10 Gbps 以太网和数千 token 的提示为前提。",
+          "refs": [
+            {
+              "label": "EXO, 2025",
+              "entry": null,
+              "url": "https://blog.exolabs.net/nvidia-dgx-spark/"
+            },
+            {
+              "label": "Jupiter, 2025",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2504.08242"
+            },
+            {
+              "label": "Voltron, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.07046"
+            }
+          ]
+        },
+        {
+          "name_en": "Place spare copies against device loss",
+          "name_zh": "为设备失效放置副本",
+          "idea_en": "Plan where copies of model segments go so that inference resumes after a device fails.",
+          "idea_zh": "规划模型段副本的位置，使设备失效后能恢复推理。",
+          "strength_en": "Chooses host device and radio (Wi-Fi, BLE or ESP-NOW) together; modelled latency is 18.3% below random placement at 15 devices with link rates cut by up to 75%.",
+          "strength_zh": "联合选择承载设备与无线方式（Wi-Fi、BLE 或 ESP-NOW）；15 台设备、链路速率最多降低 75% 时，建模时延比随机放置低 18.3%。",
+          "limit_en": "Simulated, for a small vision network on microcontrollers, not for an LLM.",
+          "limit_zh": "仅为仿真，对象是微控制器上的小型视觉网络，而非 LLM。",
+          "refs": [
+            {
+              "label": "Replica-aware split inference, 2026",
+              "entry": "2026-11-05_arxiv-replica-aware-split-inference-edge-iot-wifi-ble-esp-now",
+              "url": "https://arxiv.org/abs/2611.04779"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-12",
+          "event_en": "LinguaLinked optimises segment assignment across Android phones and moves load at run time.",
+          "event_zh": "LinguaLinked 在安卓手机间优化模型段分配，并在运行时迁移负载。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.00388"
+        },
+        {
+          "date": "2024-05",
+          "event_en": "EdgeShard formulates device selection and layer split as one problem and tests it on 15 devices.",
+          "event_zh": "EdgeShard 把设备选择与层切分合为一个问题，并在 15 台设备上测试。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2405.14371"
+        },
+        {
+          "date": "2025-04",
+          "event_en": "Prima.cpp adds disk speed and operating-system memory behaviour to the placement model.",
+          "event_zh": "Prima.cpp 把磁盘速度与操作系统内存行为纳入放置模型。",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "date": "2025-10",
+          "event_en": "EXO Labs describes prompt processing and generation on two different machines, with the KV cache streamed between them over 10 Gbps Ethernet.",
+          "event_zh": "EXO Labs 介绍把提示处理与生成放在两台不同机器上，其间经 10 Gbps 以太网流式传输 KV cache。",
+          "entry": null,
+          "url": "https://blog.exolabs.net/nvidia-dgx-spark/"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "Voltron chooses layer or tensor splitting per layer on phones linked by Wi-Fi Direct and adapts to signal strength.",
+          "event_zh": "Voltron 在 Wi-Fi Direct 相连的手机上逐层选择按层或张量切分，并随信号强度调整。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.07046"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "EdgeVisor reports a switch of plan in about 4 s, after about 2 s to detect, by holding spare KV cache.",
+          "event_zh": "EdgeVisor 通过预存冗余 KV cache，报告约 2 s 检测后约 4 s 完成策略切换。",
+          "entry": "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+          "url": "https://arxiv.org/abs/2612.08632"
+        }
+      ],
+      "shipping_en": "exo profiles devices and links and plans the split automatically. prima.cpp includes its scheduler and removes unhelpful devices. llama.cpp splits by free memory unless the user sets proportions by hand. The smartphone-llm-cluster controller includes a layer planner; its fastest published three-phone split set layers by phone speed. EdgeVisor, Voltron and LOIP were read as papers; no packaged release was found for them.",
+      "shipping_zh": "exo 会自动测量设备与链路并规划切分。prima.cpp 自带调度器并剔除无益设备。llama.cpp 默认按可用内存切分，用户可手动设定比例。smartphone-llm-cluster 的控制器带有层规划器；其公布的最快三机切分按手机速度分配层数。EdgeVisor、Voltron 与 LOIP 仅读到论文，未发现打包发布版本。",
+      "shipping_refs": [
+        {
+          "label": "exo",
+          "entry": null,
+          "url": "https://github.com/exo-explore/exo"
+        },
+        {
+          "label": "prima.cpp",
+          "entry": null,
+          "url": "https://github.com/OpenCPIL/prima.cpp"
+        },
+        {
+          "label": "llama.cpp RPC README",
+          "entry": null,
+          "url": "https://github.com/ggml-org/llama.cpp/blob/HEAD/tools/rpc/README.md"
+        },
+        {
+          "label": "smartphone-llm-cluster",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No run-time rebalancing result where every link is real Wi-Fi: EdgeVisor has one phone on Wi-Fi and shapes the other links.",
+          "zh": "没有所有链路均为真实 Wi-Fi 的运行时再平衡结果：EdgeVisor 只有一部手机走 Wi-Fi，其余链路为整形。"
+        },
+        {
+          "en": "No LLM result was found for a device leaving a home cluster in the middle of a reply and the reply continuing.",
+          "zh": "未找到家庭集群中设备在回答中途离开而回答继续进行的 LLM 实测。"
+        },
+        {
+          "en": "Placement methods treat the link as a fixed bandwidth and delay per pair; none of the sources models devices sharing one Wi-Fi channel.",
+          "zh": "放置方法把链路视为每对设备固定的带宽与时延；所读来源没有对多设备共享同一 Wi-Fi 信道建模。"
+        },
+        {
+          "en": "The systems are compared by their own authors on different clusters; no shared benchmark was found.",
+          "zh": "各系统由各自作者在不同集群上比较；未找到公共基准。"
+        }
+      ]
+    },
+    {
+      "id": "phones-as-members",
+      "question_en": "What can phones contribute as members of a group that runs one model together?",
+      "question_zh": "手机作为合跑一个模型的成员，能贡献什么？",
+      "summary_en": "Phones add memory, seldom speed. Three phones over Wi-Fi ran a 7B model at about 3.1 tokens/s, while a single Pixel 9 Pro holding the same model did about 3.5 in the app and up to 5.6 outside it. Keeping radios awake moved one three-phone split from 1.0 to 1.4 tokens/s; the 3.1 figure comes from a different set of three phones, with the app in front when the model loaded and layers set by phone speed. Two other uses look more productive in the sources: whole copies on several phones for many small requests, and a phone on a fast cable helping a laptop read long prompts.",
+      "summary_zh": "手机增加的是内存，很少能增加速度。三部手机经 Wi-Fi 合跑 7B 模型约 3.1 token/s，而单部 Pixel 9 Pro 装下同一模型时在应用内约 3.5，在应用外最高 5.6。保持射频唤醒使一组三机切分从 1.0 升到 1.4 token/s；3.1 来自另一组三部手机，加载模型时应用处于前台，并按手机速度分配层。从所读来源看，另有两种用法更有效：在多部手机上各放完整副本来处理大量小请求，以及用高速线缆让手机帮助笔记本读取长提示。",
+      "metrics": [
+        {
+          "id": "gen_speed",
+          "label_en": "Generation speed, one request",
+          "label_zh": "单请求生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        {
+          "id": "total_speed",
+          "label_en": "Total generation speed, many requests",
+          "label_zh": "多请求总生成速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        },
+        {
+          "id": "prompt_speed",
+          "label_en": "Prompt processing speed",
+          "label_zh": "提示处理速度",
+          "unit": "tokens/s",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "gen_speed",
+          "value": 1.01,
+          "value_text": "1.01 tokens/s (run notes, four runs)",
+          "conditions_en": "Mistral 7B, 4-bit; layers over Pixel 9 Pro, Blackview BL8800 Pro and REDMAGIC 6; CPU only; home Wi-Fi, dark screens",
+          "conditions_zh": "Mistral 7B，4 比特；层分布在 Pixel 9 Pro、Blackview BL8800 Pro 与 REDMAGIC 6；仅 CPU；家用 Wi-Fi，熄屏",
+          "evidence": "testbed",
+          "who": "The Geek Freaks",
+          "date": "2026-12-04",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 1.42,
+          "value_text": "1.42 tokens/s (run notes, four runs)",
+          "conditions_en": "Same phones and split, Wi-Fi radios kept awake",
+          "conditions_zh": "相同手机与切分，保持 Wi-Fi 射频唤醒",
+          "evidence": "testbed",
+          "who": "The Geek Freaks",
+          "date": "2026-12-04",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 3.15,
+          "value_text": "3.15 / 3.07 / 3.18 tokens/s (three short probes)",
+          "conditions_en": "Mistral 7B, 4-bit; OnePlus 8 Pro, BL8800 Pro and Galaxy Z Flip4; app in front at load, layers weighted by phone speed; home Wi-Fi",
+          "conditions_zh": "Mistral 7B，4 比特；OnePlus 8 Pro、BL8800 Pro 与 Galaxy Z Flip4；加载时应用在前台，按手机速度分配层；家用 Wi-Fi",
+          "evidence": "testbed",
+          "who": "The Geek Freaks",
+          "date": "2026-12-04",
+          "entry": null,
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster/blob/HEAD/docs/BENCHMARKS.md"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 3.56,
+          "value_text": "3.56 / 3.35 tokens/s (two probes)",
+          "conditions_en": "For comparison, no split: the same Mistral 7B on one Pixel 9 Pro, inside the app, cool phone",
+          "conditions_zh": "对照，不切分：同一 Mistral 7B 在单部 Pixel 9 Pro 应用内运行，手机未发热",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "The Geek Freaks",
+          "date": "2026-12-04",
+          "entry": null,
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster/blob/HEAD/docs/BENCHMARKS.md"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 0.8,
+          "value_text": "0.8 tokens/s",
+          "conditions_en": "7B model at 6-bit (6.3 GB), too large for either phone; Galaxy Note 10 plus Huawei Mate 10 Pro; CPU only; link not stated for this row",
+          "conditions_zh": "7B 模型 6 比特（6.3 GB），任一手机都装不下；Galaxy Note 10 加华为 Mate 10 Pro；仅 CPU；该行未注明链路",
+          "evidence": "testbed",
+          "who": "DistAI project",
+          "date": "2026-10-16",
+          "entry": null,
+          "url": "https://github.com/alex8819/DistAi/blob/HEAD/NOTES.md"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 0.48,
+          "value_text": "2.087 s per token (about 0.48 tokens/s); 2.756 s before load balancing",
+          "conditions_en": "BLOOM 1.7B, 8-bit; two high-end phones and one low-end phone, CPU; link type not stated",
+          "conditions_zh": "BLOOM 1.7B，8 比特；两部高端与一部低端手机，CPU；未说明链路类型",
+          "evidence": "testbed",
+          "who": "LinguaLinked (Zhao et al.)",
+          "date": "2023-12-01",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.00388"
+        },
+        {
+          "metric": "gen_speed",
+          "value": 0.034,
+          "value_text": "0.034 tokens/s (0.020 on the Mac alone while swapping)",
+          "conditions_en": "Qwen 2.5 7B at 16-bit; M1 Pro MacBook 16 GB plus iPhone 13 Pro holding six layers; Wi-Fi, band not stated; the 4-bit model that fits the Mac runs at about 29 tokens/s",
+          "conditions_zh": "Qwen 2.5 7B，16 位；16 GB M1 Pro MacBook 加承载六层的 iPhone 13 Pro；Wi-Fi，未说明频段；Mac 能装下的 4 比特版本约 29 token/s",
+          "evidence": "testbed",
+          "who": "DIM (dannydyl)",
+          "date": "2026-04-27",
+          "entry": null,
+          "url": "https://github.com/dannydyl/DIM/blob/HEAD/PAPER.md"
+        },
+        {
+          "metric": "total_speed",
+          "value": 465,
+          "value_text": "439 to 465 tokens/s in total",
+          "conditions_en": "SmolLM2 135M, 4-bit; five phones each with a whole copy, five or six requests at once; home Wi-Fi; run notes",
+          "conditions_zh": "SmolLM2 135M，4 比特；五部手机各有完整副本，同时五到六个请求；家用 Wi-Fi；来自运行笔记",
+          "evidence": "testbed",
+          "who": "The Geek Freaks",
+          "date": "2026-12-04",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        },
+        {
+          "metric": "prompt_speed",
+          "value": 157,
+          "value_text": "157 tokens/s (13.1 s for a 2,000-token read)",
+          "conditions_en": "Qwen3.8-27B, 4-bit, 16k tokens already in context; M4 Pro MacBook Pro 24 GB runs layers 1-40, iPhone 17 Pro Max layers 41-64; 10 Gb/s USB-C cable, not wireless",
+          "conditions_zh": "Qwen3.8-27B，4 比特，上下文已有 16k token；24 GB M4 Pro MacBook Pro 运行 1-40 层，iPhone 17 Pro Max 运行 41-64 层；10 Gb/s USB-C 线，非无线",
+          "evidence": "testbed",
+          "who": "Backburner (StayLameBro)",
+          "date": "2026-10-01",
+          "entry": null,
+          "url": "https://github.com/StayLameBro/backburner"
+        },
+        {
+          "metric": "prompt_speed",
+          "value": 109,
+          "value_text": "109 tokens/s (18.8 s for 2,000 tokens)",
+          "conditions_en": "For comparison: the same MacBook, model and software without the iPhone",
+          "conditions_zh": "对照：同一 MacBook、模型与软件，不接 iPhone",
+          "evidence": "testbed",
+          "baseline": true,
+          "who": "Backburner (StayLameBro)",
+          "date": "2026-10-01",
+          "entry": null,
+          "url": "https://github.com/StayLameBro/backburner"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Layer split over phones",
+          "name_zh": "跨手机按层切分",
+          "idea_en": "Each phone holds some layers and passes the hidden state on over Wi-Fi.",
+          "idea_zh": "每部手机持有若干层，经 Wi-Fi 传递隐藏状态。",
+          "strength_en": "Runs a model no single phone can hold, on unmodified Android phones.",
+          "strength_zh": "在未改动的安卓手机上运行单机装不下的模型。",
+          "limit_en": "Phones work in turn. In the nine-phone project a fourth phone made the split slower.",
+          "limit_zh": "手机轮流工作。在九手机项目中加入第四部手机反而更慢。",
+          "refs": [
+            {
+              "label": "Nine-phone cluster, 2026",
+              "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+              "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+            },
+            {
+              "label": "DistAI, 2026",
+              "entry": null,
+              "url": "https://github.com/alex8819/DistAi"
+            },
+            {
+              "label": "LinguaLinked, 2023",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2312.00388"
+            }
+          ]
+        },
+        {
+          "name_en": "Mixed layer and tensor split over Wi-Fi Direct",
+          "name_zh": "经 Wi-Fi Direct 混合按层与张量切分",
+          "idea_en": "Voltron chooses the split type and precision for each layer, and lowers the precision of transfers when the signal weakens.",
+          "idea_zh": "Voltron 为每层选择切分方式与精度，信号变弱时降低传输精度。",
+          "strength_en": "The authors report meeting a 400 ms per-token target on three clusters of Android devices with models up to 14B, and up to 16.5% higher accuracy than one device.",
+          "strength_zh": "作者报告在三组安卓设备上、最大 14B 模型时满足每 token 400 ms 目标，精度比单设备最高提升 16.5%。",
+          "limit_en": "Speeds are shown relative to the target, not as absolute numbers; a lost link removes part of the model and lowers accuracy.",
+          "limit_zh": "速度以相对目标值给出，未列绝对值；链路中断会丢失部分模型并降低精度。",
+          "refs": [
+            {
+              "label": "Voltron, 2026",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2607.07046"
+            }
+          ]
+        },
+        {
+          "name_en": "Whole copies behind a load balancer",
+          "name_zh": "完整副本加负载均衡",
+          "idea_en": "Each phone runs the full small model and takes separate requests.",
+          "idea_zh": "每部手机运行完整小模型，各自处理不同请求。",
+          "strength_en": "Total speed grows with the number of phones, and no per-token traffic crosses between phones.",
+          "strength_zh": "总速度随手机数量增长，手机之间没有逐 token 流量。",
+          "limit_en": "Does nothing for one conversation or for a model that does not fit a phone.",
+          "limit_zh": "对单个会话或单机装不下的模型没有帮助。",
+          "refs": [
+            {
+              "label": "Nine-phone cluster, 2026",
+              "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+              "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+            },
+            {
+              "label": "DistAI, 2026",
+              "entry": null,
+              "url": "https://github.com/alex8819/DistAi"
+            }
+          ]
+        },
+        {
+          "name_en": "Phone as a helper to a laptop",
+          "name_zh": "手机作为笔记本的协处理器",
+          "idea_en": "The phone runs some layers during prompt reading, or holds older context; the laptop does the rest.",
+          "idea_zh": "手机在读取提示时运行部分层，或保存较旧的上下文，其余由笔记本完成。",
+          "strength_en": "Backburner reports 29-44% faster prompt reading at 16k-48k context, with identical output.",
+          "strength_zh": "Backburner 报告上下文 16k-48k 时提示读取快 29-44%，输出一致。",
+          "limit_en": "Generation speed is unchanged below 64k context, and it needs a 10 Gb/s cable; the DIM test over Wi-Fi helped only when the laptop was swapping.",
+          "limit_zh": "上下文低于 64k 时生成速度不变，且需要 10 Gb/s 线缆；DIM 的 Wi-Fi 测试仅在笔记本频繁换页时有收益。",
+          "refs": [
+            {
+              "label": "Backburner, 2026",
+              "entry": null,
+              "url": "https://github.com/StayLameBro/backburner"
+            },
+            {
+              "label": "DIM, 2026",
+              "entry": null,
+              "url": "https://github.com/dannydyl/DIM"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-12",
+          "event_en": "LinguaLinked runs BLOOM models of 1.1B to 3B split across Android phones.",
+          "event_zh": "LinguaLinked 在多部安卓手机上切分运行 1.1B 至 3B 的 BLOOM 模型。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2312.00388"
+        },
+        {
+          "date": "2025-04",
+          "event_en": "Prima.cpp includes a Mate40 Pro phone as one of four devices running a 70B model over Wi-Fi.",
+          "event_zh": "Prima.cpp 把一部 Mate40 Pro 手机纳入经 Wi-Fi 运行 70B 模型的四台设备中。",
+          "entry": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+          "url": "https://arxiv.org/abs/2504.08791"
+        },
+        {
+          "date": "2026-04",
+          "event_en": "DIM splits a 7B model between a MacBook and an iPhone over Wi-Fi and documents when this helps.",
+          "event_zh": "DIM 经 Wi-Fi 在 MacBook 与 iPhone 间切分 7B 模型，并说明何时有益。",
+          "entry": null,
+          "url": "https://github.com/dannydyl/DIM"
+        },
+        {
+          "date": "2026-07",
+          "event_en": "Voltron measures layer and tensor splits on Android devices over Wi-Fi Direct, including a scenario where the user walks away from one device.",
+          "event_zh": "Voltron 测量安卓设备经 Wi-Fi Direct 的按层与张量切分，包括用户走离其中一台设备的场景。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2607.07046"
+        },
+        {
+          "date": "2026-10",
+          "event_en": "Backburner uses an iPhone GPU over a USB-C cable to speed up prompt reading on a MacBook.",
+          "event_zh": "Backburner 经 USB-C 线用 iPhone GPU 加快 MacBook 的提示读取。",
+          "entry": null,
+          "url": "https://github.com/StayLameBro/backburner"
+        },
+        {
+          "date": "2026-12",
+          "event_en": "The nine-phone project publishes its measurements of a 7B split over Wi-Fi: 1.0 tokens/s at the start, about 3.1 with a different set of three phones and settings.",
+          "event_zh": "九手机项目公布 7B 模型经 Wi-Fi 切分的实测：起初 1.0 token/s，换用另一组三部手机和设置后约 3.1。",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        }
+      ],
+      "shipping_en": "Open-source apps and prototypes only: DistAI (Android app, llama.cpp RPC), smartphone-llm-cluster (controller plus patched DistAI builds), Backburner (iPhone with a Mac, cable only) and prima.cpp through Termux. The llama.cpp RPC link used by the Android projects has no authentication. No phone maker was found offering split inference across phones as a product feature.",
+      "shipping_zh": "只有开源应用与原型：DistAI（安卓应用，基于 llama.cpp RPC）、smartphone-llm-cluster（控制器加修改版 DistAI）、Backburner（iPhone 配合 Mac，仅支持线缆），以及经 Termux 运行的 prima.cpp。安卓项目使用的 llama.cpp RPC 链路没有认证。未发现有手机厂商把跨手机切分推理作为产品功能提供。",
+      "shipping_refs": [
+        {
+          "label": "DistAI",
+          "entry": null,
+          "url": "https://github.com/alex8819/DistAi"
+        },
+        {
+          "label": "smartphone-llm-cluster",
+          "entry": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster"
+        },
+        {
+          "label": "Backburner",
+          "entry": null,
+          "url": "https://github.com/StayLameBro/backburner"
+        },
+        {
+          "label": "prima.cpp",
+          "entry": null,
+          "url": "https://github.com/OpenCPIL/prima.cpp"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No multi-phone layer split using phone GPUs or neural processing units (NPUs) over Wi-Fi with absolute speeds was found; the Android figures here are CPU only.",
+          "zh": "未找到用手机 GPU 或神经网络处理器（NPU）经 Wi-Fi 多机按层切分并给出绝对速度的结果；此处安卓数据均仅用 CPU。"
+        },
+        {
+          "en": "Battery drain and heat over long split sessions are not reported: the nine-phone authors ran for minutes and did not measure power.",
+          "zh": "长时间切分运行的耗电与发热没有报告：九手机项目只运行数分钟且未测功耗。"
+        },
+        {
+          "en": "Trust between members is open: a simulation shows that a holder of one layer can change outputs while avoiding activation checks, and no phone project read here verifies this case.",
+          "zh": "成员间的信任仍未解决：一项仿真表明仅持有一层的节点可在避开激活检查的同时改变输出，所读手机项目都没有验证过这种情况。"
+        },
+        {
+          "en": "No measurement shows phones joining a split over Wi-Fi 7 multi-link operation.",
+          "zh": "没有手机经 Wi-Fi 7 多链路操作参与切分的测量。"
+        }
+      ]
+    }
+  ]
+}
