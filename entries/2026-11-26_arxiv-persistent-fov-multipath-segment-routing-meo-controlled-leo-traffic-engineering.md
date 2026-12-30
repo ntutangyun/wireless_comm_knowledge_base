@@ -9,7 +9,7 @@ title_zh: "利用持续视场与多路径分段路由实现 LEO 卫星星座流�
 url: "https://arxiv.org/abs/2611.32852"
 source_quality: full
 topics: [segment-routing, traffic-engineering, MEO-controller, field-of-view, virtual-topology, PDHG, Starlink, Kuiper, OneWeb]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [starlink]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.32852v1/SRH.png"

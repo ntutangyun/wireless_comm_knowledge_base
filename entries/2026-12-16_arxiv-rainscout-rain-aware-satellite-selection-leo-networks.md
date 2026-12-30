@@ -9,7 +9,7 @@ title_zh: "RainScout：面向 LEO 网络的雨衰感知卫星选择"
 url: "https://arxiv.org/abs/2612.22020"
 source_quality: full
 topics: [LEO satellite selection, rain attenuation, Ka-band, handover, shared reports, kriging, knowledge gradient]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 ---

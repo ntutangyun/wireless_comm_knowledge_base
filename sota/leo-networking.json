@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "topic": "leo-networking",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Split on 2026-12-30 from the former general LEO page, keeping the questions on routing recovery and handover unchanged. That page was based on a skim of its 176 primary entries, about 60 of them opened, plus a survey of measurement papers, operator announcements and tracker data from 2022 to 2026; press pages that could not be opened were left out.",
+  "coverage_zh": "本页于 2026-12-30 从原低轨综合页面拆分而来，保留其中路由恢复和切换两个问题，内容未改。原页面浏览了 176 篇主条目，其中约 60 篇打开细读，并补充检索了 2022–2026 年的测量论文、运营商公告和卫星跟踪数据；无法打开的新闻页面未采用。",
+  "threads": [
+    {
+      "id": "isl-routing-recovery",
+      "question_en": "How quickly can routes over the inter-satellite mesh be recomputed after a failure or traffic shift, and what does the shortcut cost?",
+      "question_zh": "星间网络在链路故障或业务变化后，多快能重新算出路由，简化计算要付出什么代价？",
+      "summary_en": "All results here are simulations; no operator has published route recovery measurements. One method that exploits the regular grid reports average query times below 2.31 ms per constellation, for constellations of up to 1,600 satellites, where the same authors timed a plain shortest-path search at over 168 ms on 1,600 satellites. The price is slightly longer paths, somewhat more lost traffic, or extra stored state. Topologies, traffic and hardware differ between papers, so the times below are not a ranking.",
+      "summary_zh": "这里的结果全部来自仿真，没有运营商公布过路由恢复的实测。一种利用规则网格的方法报告，在最多 1,600 颗卫星的各星座上平均查询时间低于 2.31 ms；同一作者在 1,600 颗卫星上对普通最短路径搜索的计时超过 168 ms。代价是路径略长、业务损失略增，或需要更多存储。各论文的拓扑、业务和硬件不同，下列时间不构成排名。",
+      "metrics": [
+        {
+          "id": "query-time",
+          "label_en": "Time to obtain one route",
+          "label_zh": "求得一条路由的时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "plan-time",
+          "label_en": "Time to compute a network-wide split",
+          "label_zh": "计算全网分流方案的时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "demand-loss",
+          "label_en": "Demand lost with 5% of links failed",
+          "label_zh": "5% 链路故障时的业务损失",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "path-error",
+          "label_en": "Extra path length against the shortest path",
+          "label_zh": "相对最短路径的长度误差",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "extra-demand",
+          "label_en": "Extra demand served against end-to-end rerouting",
+          "label_zh": "相对端到端重选路多满足的业务量",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "speedup",
+          "label_en": "Speed-up of route computation",
+          "label_zh": "路由计算加速倍数",
+          "unit": "x",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "query-time",
+          "value": 2.31,
+          "value_text": "below 2.31 ms",
+          "conditions_en": "Aqua; average per constellation, seven constellations up to 1,600 satellites, link failure ratios 0–10%; single-threaded Python; precomputation averages below 15 ms.",
+          "conditions_zh": "Aqua；七个星座（最多 1,600 颗）各自的平均值，链路故障比例 0–10%；单线程 Python；预计算平均低于 15 ms。",
+          "evidence": "simulated",
+          "who": "Lin et al.",
+          "date": "2026-12-10",
+          "entry": "2026-12-14_arxiv-aqua-linear-time-fast-reroute-phase-based-leo-satellite-networks",
+          "url": "https://arxiv.org/abs/2612.16756"
+        },
+        {
+          "metric": "query-time",
+          "value": 168,
+          "value_text": "over 168 ms",
+          "conditions_en": "Dijkstra shortest-path search on 1,600 satellites; comparison run by the Aqua authors.",
+          "conditions_zh": "在 1,600 颗卫星上做 Dijkstra 最短路径搜索；由 Aqua 作者运行的对比。",
+          "evidence": "simulated",
+          "who": "Dijkstra, run by Lin et al.",
+          "date": "2026-12-10",
+          "entry": "2026-12-14_arxiv-aqua-linear-time-fast-reroute-phase-based-leo-satellite-networks",
+          "url": "https://arxiv.org/abs/2612.16756",
+          "baseline": true
+        },
+        {
+          "metric": "path-error",
+          "value": 4.89,
+          "value_text": "4.89% on average",
+          "conditions_en": "Aqua; mean over constellations and failure ratios of 0–10%; some cases reach about 14%.",
+          "conditions_zh": "Aqua；对各星座和 0–10% 故障比例取平均；个别情况约 14%。",
+          "evidence": "simulated",
+          "who": "Lin et al.",
+          "date": "2026-12-10",
+          "entry": "2026-12-14_arxiv-aqua-linear-time-fast-reroute-phase-based-leo-satellite-networks",
+          "url": "https://arxiv.org/abs/2612.16756"
+        },
+        {
+          "metric": "extra-demand",
+          "value": 41,
+          "value_text": "8.9%, 15.2% and 41.0% more at 3%, 5% and 10% failed links",
+          "conditions_en": "Caerus local detours against end-to-end rerouting; 1,584-satellite Starlink shell; random failures; simple weighted multipath instead of the learned traffic engine.",
+          "conditions_zh": "Caerus 局部绕行与端到端重选路相比；1,584 颗的 Starlink 星座；随机故障；使用简单加权多路径，而非学习型流量调度；故障比例 3%、5%、10% 时分别多 8.9%、15.2%、41.0%。",
+          "evidence": "simulated",
+          "who": "Zhang et al.",
+          "date": "2026-12-10",
+          "entry": "2026-12-14_arxiv-caerus-data-plane-localized-failure-recovery-leo-traffic-engineering",
+          "url": "https://arxiv.org/abs/2612.16766"
+        },
+        {
+          "metric": "speedup",
+          "value": 48,
+          "value_text": "about 48x against linear programming",
+          "conditions_en": "Caerus; 396-satellite Starlink topology; Intel Core i5-14400F; served demand within 3.3% of the linear program.",
+          "conditions_zh": "Caerus；396 颗 Starlink 拓扑；Intel Core i5-14400F；满足的业务量与线性规划相差 3.3% 以内。",
+          "evidence": "simulated",
+          "who": "Zhang et al.",
+          "date": "2026-12-10",
+          "entry": "2026-12-14_arxiv-caerus-data-plane-localized-failure-recovery-leo-traffic-engineering",
+          "url": "https://arxiv.org/abs/2612.16766"
+        },
+        {
+          "metric": "speedup",
+          "value": 6.12,
+          "value_text": "6.12x for Dijkstra",
+          "conditions_en": "Astraea; 9,602 Starlink satellites reduced to 3,110 key satellites on average; success ratio falls by 0.52 percentage points.",
+          "conditions_zh": "Astraea；9,602 颗 Starlink 卫星平均缩减为 3,110 颗关键卫星；选路成功率下降 0.52 个百分点。",
+          "evidence": "simulated",
+          "who": "Jiang et al. (Fudan University and partners)",
+          "date": "2026-12-11",
+          "entry": "2026-12-15_arxiv-astraea-traffic-aware-topology-reduction-leo-routing",
+          "url": "https://arxiv.org/abs/2612.18034"
+        },
+        {
+          "metric": "demand-loss",
+          "value": 5.2,
+          "value_text": "5.2%",
+          "conditions_en": "Astraea on the 9,602-satellite topology with 5% random link failures.",
+          "conditions_zh": "Astraea，9,602 颗卫星拓扑，5% 链路随机故障。",
+          "evidence": "simulated",
+          "who": "Jiang et al. (Fudan University and partners)",
+          "date": "2026-12-11",
+          "entry": "2026-12-15_arxiv-astraea-traffic-aware-topology-reduction-leo-routing",
+          "url": "https://arxiv.org/abs/2612.18034"
+        },
+        {
+          "metric": "demand-loss",
+          "value": 4.6,
+          "value_text": "4.6%",
+          "conditions_en": "Routing over the full topology, same setup.",
+          "conditions_zh": "相同设置下在完整拓扑上选路。",
+          "evidence": "simulated",
+          "who": "Full-topology routing, run by Jiang et al.",
+          "date": "2026-12-11",
+          "entry": "2026-12-15_arxiv-astraea-traffic-aware-topology-reduction-leo-routing",
+          "url": "https://arxiv.org/abs/2612.18034",
+          "baseline": true
+        },
+        {
+          "metric": "plan-time",
+          "value": 278,
+          "value_text": "278 ms median (about 0.18 ms per satellite)",
+          "conditions_en": "BRACE; all 1,584 split tables computed on one thread of an Apple M5 Pro; in flight each satellite would compute its own.",
+          "conditions_zh": "BRACE；在 Apple M5 Pro 单线程上计算全部 1,584 张分流表；实际部署时由各卫星自行计算。",
+          "evidence": "simulated",
+          "who": "Li et al.",
+          "date": "2026-11-25",
+          "entry": "2026-11-27_arxiv-brace-dual-timescale-traffic-splitting-leo-hotspot-congestion",
+          "url": "https://arxiv.org/abs/2611.34329"
+        },
+        {
+          "metric": "plan-time",
+          "value": 32,
+          "value_text": "32 ms (0.032 s)",
+          "conditions_en": "Sparc; one decision for 198 satellites modelled on public Telesat Lightspeed parameters and 32 demands; one CPU core.",
+          "conditions_zh": "Sparc；依据 Telesat Lightspeed 公开参数建模的 198 颗卫星、32 项业务需求，单次决策；单个 CPU 核。",
+          "evidence": "simulated",
+          "who": "Khodaiemehr et al. (University of British Columbia)",
+          "date": "2026-12-22",
+          "entry": "2026-12-23_arxiv-sparc-priority-safe-sparse-leo-control",
+          "url": "https://arxiv.org/abs/2612.36263"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Exploit the regular grid",
+          "name_zh": "利用规则网格",
+          "idea_en": "Compute routes from the known phase pattern of the constellation instead of a general graph search.",
+          "idea_zh": "根据星座已知的相位规律计算路由，不做通用图搜索。",
+          "strength_en": "Time grows linearly with the number of satellites.",
+          "strength_zh": "计算时间随卫星数线性增长。",
+          "limit_en": "Assumes a regular four-link mesh; irregular failures fall back to a slow search.",
+          "limit_zh": "假设规则的四链路网格；不规则故障会退回到较慢的搜索。",
+          "refs": [
+            {
+              "label": "Aqua",
+              "entry": "2026-12-14_arxiv-aqua-linear-time-fast-reroute-phase-based-leo-satellite-networks",
+              "url": "https://arxiv.org/abs/2612.16756"
+            }
+          ]
+        },
+        {
+          "name_en": "Stored local detours",
+          "name_zh": "预存局部绕行路径",
+          "idea_en": "The satellite next to a failed link forwards around it using a stored path, without asking a controller.",
+          "idea_zh": "故障链路旁的卫星直接按预存路径绕行，不必请求控制器。",
+          "strength_en": "No control round trip, and other traffic keeps its paths.",
+          "strength_zh": "省去与控制器的往返，其他业务路径不变。",
+          "limit_en": "Backup paths use memory on every satellite, and tests used random rather than observed failures.",
+          "limit_zh": "每颗卫星都要存储备份路径；测试采用随机故障，而非实际观测的故障。",
+          "refs": [
+            {
+              "label": "Caerus",
+              "entry": "2026-12-14_arxiv-caerus-data-plane-localized-failure-recovery-leo-traffic-engineering",
+              "url": "https://arxiv.org/abs/2612.16766"
+            }
+          ]
+        },
+        {
+          "name_en": "Shrink the graph",
+          "name_zh": "缩小计算图",
+          "idea_en": "Route over a few thousand demand-critical satellites, then expand to physical paths.",
+          "idea_zh": "先在数千颗承载主要业务的卫星上选路，再展开为物理路径。",
+          "strength_en": "Works with existing routing algorithms.",
+          "strength_zh": "可配合现有选路算法使用。",
+          "limit_en": "Adds path delay and loses slightly more traffic when key satellites fail.",
+          "limit_zh": "路径时延增加，关键卫星故障时业务损失略高。",
+          "refs": [
+            {
+              "label": "Astraea",
+              "entry": "2026-12-15_arxiv-astraea-traffic-aware-topology-reduction-leo-routing",
+              "url": "https://arxiv.org/abs/2612.18034"
+            }
+          ]
+        },
+        {
+          "name_en": "Local queue feedback",
+          "name_zh": "本地队列反馈",
+          "idea_en": "Set traffic splits every half second and adjust them per hop from local queues.",
+          "idea_zh": "每半秒设定一次分流比例，再逐跳按本地队列调整。",
+          "strength_en": "Reacts to hotspots without network-wide traffic data.",
+          "strength_zh": "无需全网业务数据即可应对热点。",
+          "limit_en": "Evaluated in a flow-level model without packets or on-board processing.",
+          "limit_zh": "仅在流级模型中评估，未模拟数据包和星上处理。",
+          "refs": [
+            {
+              "label": "BRACE",
+              "entry": "2026-11-27_arxiv-brace-dual-timescale-traffic-splitting-leo-hotspot-congestion",
+              "url": "https://arxiv.org/abs/2611.34329"
+            }
+          ]
+        },
+        {
+          "name_en": "Control from a higher orbit",
+          "name_zh": "由更高轨道控制",
+          "idea_en": "Medium-orbit satellites compute routes; low-orbit satellites only forward.",
+          "idea_zh": "由中轨卫星计算路由，低轨卫星只负责转发。",
+          "strength_en": "Reported peak link load falls by more than 11–13% against the comparison scheme.",
+          "strength_zh": "报告称链路峰值负载相对对比方案下降超过 11%–13%。",
+          "limit_en": "Needs a second constellation; changes inside a 15-second snapshot are not handled.",
+          "limit_zh": "需要第二个星座；不处理 15 秒快照内的变化。",
+          "refs": [
+            {
+              "label": "Medium-orbit controlled routing",
+              "entry": "2026-11-26_arxiv-persistent-fov-multipath-segment-routing-meo-controlled-leo-traffic-engineering",
+              "url": "https://arxiv.org/abs/2611.32852"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-06-22",
+          "event_en": "A study of 1,156 satellites compares low delay with frequent path changes for three path selection rules.",
+          "event_zh": "一项 1,156 颗卫星的研究比较三种选路规则在低时延与频繁换路之间的取舍。",
+          "entry": "2026-06-23_arxiv-isl-path-selection-walker-delta",
+          "url": "https://arxiv.org/abs/2606.23135"
+        },
+        {
+          "date": "2026-10-02",
+          "event_en": "An emulator of several Starlink shells is checked against real Starlink ping and throughput tests.",
+          "event_zh": "一个多层 Starlink 仿真平台用真实 Starlink 的 ping 和吞吐率测试做了核对。",
+          "entry": "2026-10-14_arxiv-spacenet-multishell-leo-emulation-starlink-validation",
+          "url": "https://arxiv.org/abs/2610.03623"
+        },
+        {
+          "date": "2026-11-25",
+          "event_en": "BRACE combines slow planned splits with fast local queue correction.",
+          "event_zh": "BRACE 将慢速规划分流与快速本地队列修正结合。",
+          "entry": "2026-11-27_arxiv-brace-dual-timescale-traffic-splitting-leo-hotspot-congestion",
+          "url": "https://arxiv.org/abs/2611.34329"
+        },
+        {
+          "date": "2026-12-10",
+          "event_en": "Aqua reports average rerouting queries below 2.31 ms on constellations of up to 1,600 satellites.",
+          "event_zh": "Aqua 报告在最多 1,600 颗卫星的星座上重选路查询平均低于 2.31 ms。",
+          "entry": "2026-12-14_arxiv-aqua-linear-time-fast-reroute-phase-based-leo-satellite-networks",
+          "url": "https://arxiv.org/abs/2612.16756"
+        },
+        {
+          "date": "2026-12-11",
+          "event_en": "Astraea reduces a 9,602-satellite graph to about a third for routing.",
+          "event_zh": "Astraea 将 9,602 颗卫星的计算图缩减到约三分之一。",
+          "entry": "2026-12-15_arxiv-astraea-traffic-aware-topology-reduction-leo-routing",
+          "url": "https://arxiv.org/abs/2612.18034"
+        }
+      ],
+      "shipping_en": "Starlink routes traffic over its laser mesh, but its routing method and recovery times are not published. The sources read name no constellation that has deployed one of the methods above.",
+      "shipping_zh": "Starlink 已通过激光网络转发业务，但未公布其选路方法和恢复时间。所读资料中没有星座部署上述任何一种方法的记载。",
+      "shipping_refs": [
+        {
+          "label": "Starlink laser mesh figures",
+          "entry": null,
+          "url": "https://hackaday.com/2024/02/05/starlinks-inter-satellite-laser-links-are-setting-new-record-with-42-million-gb-per-day/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Failures are drawn at random in these papers; no public record of real inter-satellite link outages exists in the sources read, so failure rates of 3–10% are assumptions.",
+          "zh": "这些论文中的故障是随机生成的；所读资料中没有真实星间链路中断的公开记录，3%–10% 的故障率属于假设。"
+        },
+        {
+          "en": "Where the hardware is stated, run times come from desktop or laptop processors; no result on a radiation-tolerant on-board processor was found.",
+          "zh": "凡说明硬件的，运行时间均来自台式机或笔记本处理器；未找到在抗辐射星载处理器上的结果。"
+        },
+        {
+          "en": "Computation time is reported without failure detection time, so total interruption after a link loss is unknown.",
+          "zh": "论文只给出计算时间，没有计入故障检测时间，因此链路中断后的总业务中断时长未知。"
+        }
+      ]
+    },
+    {
+      "id": "handover-continuity",
+      "question_en": "How often must a broadband LEO terminal change satellite or path, and what does each change cost?",
+      "question_zh": "宽带低轨终端多久需要更换一次卫星或路径，每次更换的代价是多少？",
+      "summary_en": "Measurements show Starlink reconfiguring on a 15-second cycle, with a delay spike at the cycle boundary averaging 74 ms above the mean in one uplink study. On OneWeb the visible cost is a change of ground gateway, which moved round-trip time between about 100 and 50 ms in one example. Simulations suggest that the split of satellites across orbital planes and the choice of target satellite both matter. Handover for ordinary phones is covered under the NTN topic.",
+      "summary_zh": "实测表明 Starlink 以 15 秒为周期重新配置；一项上行研究中，周期边界处的时延尖峰平均比均值高 74 ms。OneWeb 上可见的代价是更换地面关口站：一个实例中往返时延在约 100 ms 与 50 ms 之间变化。仿真表明，卫星在各轨道面的分配方式和目标卫星的选择都有影响。普通手机的切换见 NTN 主题。",
+      "metrics": [
+        {
+          "id": "cycle",
+          "label_en": "Interval between network reconfigurations",
+          "label_zh": "网络重新配置的间隔",
+          "unit": "s",
+          "better": "neutral"
+        },
+        {
+          "id": "spike",
+          "label_en": "Delay peak at the cycle boundary, above the mean",
+          "label_zh": "周期边界时延尖峰（高于均值）",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "spike-length",
+          "label_en": "Length of the delay spike",
+          "label_zh": "时延尖峰持续时间",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "rtt-step",
+          "label_en": "Round-trip time change at a gateway handover",
+          "label_zh": "更换关口站时往返时延的变化",
+          "unit": "ms",
+          "better": "lower"
+        },
+        {
+          "id": "availability",
+          "label_en": "Service availability",
+          "label_zh": "业务可用率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "ho-delay",
+          "label_en": "Total handover delay in 20 minutes",
+          "label_zh": "20 分钟内的切换总时延",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "rate-kept",
+          "label_en": "Data rate kept after handover interruptions",
+          "label_zh": "计入切换中断后保留的速率",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "cycle",
+          "value": 15,
+          "value_text": "15 s",
+          "conditions_en": "Starlink; crowdsourced tests, probes and controlled terminals in two countries; boundaries are synchronised worldwide.",
+          "conditions_zh": "Starlink；众包测速、探针和两国受控终端；边界全球同步。",
+          "evidence": "field",
+          "who": "Mohan et al. (Technical University of Munich and University of Edinburgh)",
+          "date": "2023-10-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2310.09242"
+        },
+        {
+          "metric": "spike",
+          "value": 74,
+          "value_text": "74 ms on average",
+          "conditions_en": "Starlink uplink with 2 ms probes, one site, averaged over many 15-second cycles.",
+          "conditions_zh": "Starlink 上行，2 ms 间隔探测，单一站点，对多个 15 秒周期取平均。",
+          "evidence": "testbed",
+          "who": "Casparsen et al. (Aalborg University)",
+          "date": "2026-01-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.08439"
+        },
+        {
+          "metric": "spike-length",
+          "value": 140,
+          "value_text": "about 140 ms at the start of a cycle, 75 ms at the end",
+          "conditions_en": "Same Starlink measurement.",
+          "conditions_zh": "同一 Starlink 测量；周期起始约 140 ms，结尾约 75 ms。",
+          "evidence": "testbed",
+          "who": "Casparsen et al. (Aalborg University)",
+          "date": "2026-01-13",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.08439"
+        },
+        {
+          "metric": "rtt-step",
+          "value": 50,
+          "value_text": "about 50 ms (derived: about 100 ms to 50 ms)",
+          "conditions_en": "OneWeb terminal in the US Midwest; one satellite handover on 6 December 2024 that also changed the ground gateway.",
+          "conditions_zh": "美国中西部的 OneWeb 终端；2024 年 12 月 6 日的一次换星，同时更换了地面关口站；由约 100 ms 降到 50 ms 推算。",
+          "evidence": "testbed",
+          "who": "Zhao et al. (University of Victoria)",
+          "date": "2025-09-10",
+          "entry": null,
+          "url": "https://blog.apnic.net/2025/09/10/measuring-the-oneweb-satellite-network/"
+        },
+        {
+          "metric": "availability",
+          "value": 99.32,
+          "value_text": "99.32%",
+          "conditions_en": "KTH simulation; 1,584 satellites at 550 km, one urban user, four European ground stations, 1,200 s window; learned handover policy that knows the ground-station topology.",
+          "conditions_zh": "KTH 仿真；1,584 颗 550 km 卫星，单个城区用户，四个欧洲地面站，1,200 s 时间窗；了解地面站拓扑的学习型切换策略。",
+          "evidence": "simulated",
+          "who": "Han et al. (KTH Royal Institute of Technology)",
+          "date": "2026-11-12",
+          "entry": "2026-11-16_arxiv-topology-aware-handover-ppo-leo-service-continuity",
+          "url": "https://arxiv.org/abs/2611.16878"
+        },
+        {
+          "metric": "ho-delay",
+          "value": 5.21,
+          "value_text": "5.21 s",
+          "conditions_en": "KTH simulation; 1,584 satellites at 550 km, one urban user, four European ground stations, 1,200 s window; learned policy; a least-delay rule gave 5.04 s with lower availability.",
+          "conditions_zh": "KTH 仿真；1,584 颗 550 km 卫星，单个城区用户，四个欧洲地面站，1,200 s 时间窗；学习型策略；最小时延规则为 5.04 s，但可用率较低。",
+          "evidence": "simulated",
+          "who": "Han et al. (KTH Royal Institute of Technology)",
+          "date": "2026-11-12",
+          "entry": "2026-11-16_arxiv-topology-aware-handover-ppo-leo-service-continuity",
+          "url": "https://arxiv.org/abs/2611.16878"
+        },
+        {
+          "metric": "ho-delay",
+          "value": 7.14,
+          "value_text": "7.14 s",
+          "conditions_en": "KTH simulation; 1,584 satellites at 550 km, one urban user, four European ground stations, 1,200 s window; threshold rule based on signal strength.",
+          "conditions_zh": "KTH 仿真；1,584 颗 550 km 卫星，单个城区用户，四个欧洲地面站，1,200 s 时间窗；基于信号强度的门限规则。",
+          "evidence": "simulated",
+          "who": "Threshold handover, run by Han et al.",
+          "date": "2026-11-12",
+          "entry": "2026-11-16_arxiv-topology-aware-handover-ppo-leo-service-continuity",
+          "url": "https://arxiv.org/abs/2611.16878",
+          "baseline": true
+        },
+        {
+          "metric": "rate-kept",
+          "value": 98.4,
+          "value_text": "98.4%",
+          "conditions_en": "Analytical model with Monte Carlo checks; 18 planes of 20 satellites at 550 km, user at 25° latitude, 8 s interruption per handover.",
+          "conditions_zh": "解析模型加蒙特卡洛核对；550 km，18 个轨道面、每面 20 颗，用户位于纬度 25°，每次切换中断 8 s。",
+          "evidence": "simulated",
+          "who": "Choi (KAIST)",
+          "date": "2026-12-20",
+          "entry": "2026-12-23_arxiv-walker-handover-process-sojourn-times",
+          "url": "https://arxiv.org/abs/2612.33241"
+        },
+        {
+          "metric": "rate-kept",
+          "value": 87.9,
+          "value_text": "87.9%",
+          "conditions_en": "Same model with 36 planes of 44 satellites: more satellites, more frequent handovers.",
+          "conditions_zh": "同一模型，36 个轨道面、每面 44 颗：卫星更多，切换更频繁。",
+          "evidence": "simulated",
+          "who": "Choi (KAIST)",
+          "date": "2026-12-20",
+          "entry": "2026-12-23_arxiv-walker-handover-process-sojourn-times",
+          "url": "https://arxiv.org/abs/2612.33241"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Fixed global schedule",
+          "name_zh": "全球统一时间表",
+          "idea_en": "Reassign satellites and paths for all users at the same fixed interval.",
+          "idea_zh": "按固定间隔同时为所有用户重新分配卫星和路径。",
+          "strength_en": "Changes are predictable, so applications can prepare.",
+          "strength_zh": "变化可预测，应用可以提前准备。",
+          "limit_en": "Every user sees periodic delay spikes, even with only one candidate satellite.",
+          "limit_zh": "所有用户都会遇到周期性时延尖峰，即使只有一颗候选卫星。",
+          "refs": [
+            {
+              "label": "Multi-country Starlink study",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2310.09242"
+            },
+            {
+              "label": "Starlink delay structure",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2601.08439"
+            }
+          ]
+        },
+        {
+          "name_en": "Topology-aware target choice",
+          "name_zh": "考虑拓扑的目标选择",
+          "idea_en": "Choose the next satellite by its ground station, core connection and remaining visibility as well as signal strength.",
+          "idea_zh": "选择下一颗卫星时，除信号强度外还考虑其地面站、核心网连接和剩余可见时间。",
+          "strength_en": "Avoids satellites whose handover would take longer.",
+          "strength_zh": "避开切换耗时较长的卫星。",
+          "limit_en": "Tested in simulation for one user in one city.",
+          "limit_zh": "仅对一个城市的单个用户做过仿真。",
+          "refs": [
+            {
+              "label": "Topology-aware handover",
+              "entry": "2026-11-16_arxiv-topology-aware-handover-ppo-leo-service-continuity",
+              "url": "https://arxiv.org/abs/2611.16878"
+            }
+          ]
+        },
+        {
+          "name_en": "Predict obstructions",
+          "name_zh": "预测遮挡",
+          "idea_en": "Learn the skyline around the terminal and move before a satellite disappears behind it.",
+          "idea_zh": "学习终端周围的天际线，在卫星被遮挡前先行切换。",
+          "strength_en": "Targets a cause of outages seen in measurements.",
+          "strength_zh": "针对实测中出现的一类中断原因。",
+          "limit_en": "A moving terminal keeps changing its skyline.",
+          "limit_zh": "移动终端的天际线不断变化。",
+          "refs": [
+            {
+              "label": "Skyline-based handover",
+              "entry": "2026-08-04_arxiv-leo-los-skyline-proactive-handover",
+              "url": "https://arxiv.org/abs/2608.00125"
+            },
+            {
+              "label": "Obstructed Starlink terminal",
+              "entry": null,
+              "url": "https://drops.dagstuhl.de/storage/01oasics/oasics-vol139-nines2026/html/OASIcs.NINeS.2026.7/OASIcs.NINeS.2026.7.html"
+            }
+          ]
+        },
+        {
+          "name_en": "Design the constellation for fewer handovers",
+          "name_zh": "从星座设计上减少切换",
+          "idea_en": "Choose the number of planes and satellites per plane with handover rate in mind.",
+          "idea_zh": "确定轨道面数和每面卫星数时考虑切换频率。",
+          "strength_en": "Costs nothing at run time.",
+          "strength_zh": "运行时没有额外开销。",
+          "limit_en": "Fixed once launched, and derived for nearest-satellite association only.",
+          "limit_zh": "发射后无法改变；仅针对选择最近卫星的规则推导。",
+          "refs": [
+            {
+              "label": "Walker handover analysis",
+              "entry": "2026-12-23_arxiv-walker-handover-process-sojourn-times",
+              "url": "https://arxiv.org/abs/2612.33241"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-10-13",
+          "event_en": "A multi-country Starlink study links delay and throughput changes to 15-second reconfiguration intervals.",
+          "event_zh": "一项多国 Starlink 研究将时延和吞吐率变化与 15 秒重配置周期对应起来。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2310.09242"
+        },
+        {
+          "date": "2025-09-10",
+          "event_en": "OneWeb gateway handovers are shown to cause periodic delay steps.",
+          "event_zh": "研究表明 OneWeb 关口站切换造成周期性时延阶跃。",
+          "entry": null,
+          "url": "https://blog.apnic.net/2025/09/10/measuring-the-oneweb-satellite-network/"
+        },
+        {
+          "date": "2026-01-13",
+          "event_en": "Aalborg researchers measure the shape of the Starlink delay spike with 2 ms probes.",
+          "event_zh": "奥尔堡大学用 2 ms 间隔探测测得 Starlink 时延尖峰的形状。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.08439"
+        },
+        {
+          "date": "2026-01-20",
+          "event_en": "A study reports Starlink beam switches outside the 15-second cycle when terminals move or are obstructed.",
+          "event_zh": "一项研究报告，终端移动或受遮挡时，Starlink 会在 15 秒周期之外切换波束。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2601.13790"
+        },
+        {
+          "date": "2026-11-12",
+          "event_en": "KTH simulates handover that takes ground-station topology into account.",
+          "event_zh": "KTH 仿真了考虑地面站拓扑的切换。",
+          "entry": "2026-11-16_arxiv-topology-aware-handover-ppo-leo-service-continuity",
+          "url": "https://arxiv.org/abs/2611.16878"
+        },
+        {
+          "date": "2026-12-20",
+          "event_en": "An exact handover formula for Walker constellations shows the cost of different plane layouts.",
+          "event_zh": "Walker 星座切换频率的精确公式给出不同轨道面布局的代价。",
+          "entry": "2026-12-23_arxiv-walker-handover-process-sojourn-times",
+          "url": "https://arxiv.org/abs/2612.33241"
+        }
+      ],
+      "shipping_en": "Starlink’s 15-second cycle is in service worldwide. First-generation OneWeb hands over between satellites, beams and gateways without links between satellites. The research methods listed above have not been reported in commercial terminals in the sources read.",
+      "shipping_zh": "Starlink 的 15 秒周期已在全球运行。第一代 OneWeb 在没有星间链路的情况下，在卫星、波束和关口站之间切换。所读资料中没有上述研究方法用于商用终端的报道。",
+      "shipping_refs": [
+        {
+          "label": "Multi-country Starlink study",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2310.09242"
+        },
+        {
+          "label": "OneWeb gateway study",
+          "entry": null,
+          "url": "https://blog.apnic.net/2025/09/10/measuring-the-oneweb-satellite-network/"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "Satellite handover and gateway change occur together on OneWeb; published measurements show the delay step but not the packet loss or gap for each handover type.",
+          "zh": "OneWeb 上换星与更换关口站往往同时发生；已发表的测量给出了时延阶跃，但没有给出各类切换的丢包或中断时长。"
+        },
+        {
+          "en": "Simulations assume interruption lengths such as 8 s or 30 s, far from the sub-second spikes measured on Starlink; models need measured interruption distributions.",
+          "zh": "仿真假设 8 s 或 30 s 等中断时长，与 Starlink 上实测的亚秒级尖峰相差很大；模型需要实测的中断分布。"
+        },
+        {
+          "en": "Near 62.5° latitude one model puts 45.4% of handovers between two different constellations; no measured terminal that hands over between operators was found.",
+          "zh": "一个模型显示，在纬度 62.5° 附近，45.4% 的切换发生在两个不同星座之间；未找到能跨运营商切换的终端实测。"
+        }
+      ]
+    }
+  ]
+}

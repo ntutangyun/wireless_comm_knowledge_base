@@ -9,7 +9,7 @@ title_zh: "通过分布式双时间尺度流量拆分缓解大规模低轨卫星
 url: "https://arxiv.org/abs/2611.34329"
 source_quality: full
 topics: [traffic-splitting, inter-satellite-link, congestion, load-balancing, flow-completion-time, Walker-delta, plus-grid]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.34329v1/fig1.png"

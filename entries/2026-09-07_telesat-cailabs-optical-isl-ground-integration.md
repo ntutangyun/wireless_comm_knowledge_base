@@ -9,7 +9,7 @@ title_zh: "Telesat 政府解决方案部门与 Cailabs 拟探索将 Lightspeed �
 url: "https://www.globenewswire.com/news-release/2026/09/01/3354022/0/en/telesat-government-solutions-and-cailabs-collaborate-on-secure-optical-connectivity-for-government-missions.html"
 source_quality: full
 topics: [Telesat, Lightspeed, Cailabs, optical-inter-satellite-link, SCOT80, atmospheric-turbulence-compensation, optical-ground-station, space-data-relay, government-satcom, Mil-Ka-band]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: []
 novelty_score: 2
 ---

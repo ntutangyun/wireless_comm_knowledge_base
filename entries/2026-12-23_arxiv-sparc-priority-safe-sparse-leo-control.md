@@ -9,7 +9,7 @@ title_zh: "带联邦容量预订的稀疏低轨卫星网络优先级安全控制
 url: "https://arxiv.org/abs/2612.36263"
 source_quality: full
 topics: [LEO, inter-satellite links, traffic engineering, gateway diversity, federated learning, topology design]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.36263v1/figs/fig5_map_compare.png"

@@ -9,7 +9,7 @@ title_zh: "混合噪声模型下卫星量子通信的有限码长连续变量量
 url: "https://arxiv.org/abs/2610.28353"
 source_quality: full
 topics: [CV-QKD, finite-size-key, secret-key-rate, hybrid-noise, satellite-quantum-communication, mission-dimensioning]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.28353v1/figs/sat_pass.png"

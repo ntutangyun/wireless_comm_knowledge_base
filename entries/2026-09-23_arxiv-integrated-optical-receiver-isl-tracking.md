@@ -9,7 +9,7 @@ title_zh: "面向星间链路的通信与精跟踪一体化光学接收机"
 url: "https://arxiv.org/abs/2609.25971"
 source_quality: full
 topics: [inter-satellite-link, optical-receiver, fine-tracking, Fresnel-optics, angle-of-arrival]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 novelty_score: 2
 cover: "https://arxiv.org/html/2609.25971v1/fig1.png"
 cover_kind: figure

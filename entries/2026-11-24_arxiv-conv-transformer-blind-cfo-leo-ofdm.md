@@ -9,7 +9,7 @@ title_zh: "面向 LEO 卫星通信系统的卷积增强 Transformer 鲁棒盲载
 url: "https://arxiv.org/abs/2611.23987"
 source_quality: full
 topics: [LEO, CFO, Doppler, OFDM, Transformer, deep-learning, synchronization]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.23987v1/fig1background.jpg"

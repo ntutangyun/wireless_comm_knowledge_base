@@ -9,7 +9,7 @@ title_zh: "LEO 卫星网络中以用户为中心的干扰置零：考虑轨道�
 url: "https://arxiv.org/abs/2612.33259"
 source_quality: full
 topics: [LEO, interference-nulling, Cox-process, stochastic-geometry, Starlink]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [starlink]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.33259v1/fig1.png"

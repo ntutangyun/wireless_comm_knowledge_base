@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "topic": "leo-phy-capacity",
+  "last_reviewed": "2026-12-30",
+  "coverage_en": "Split on 2026-12-30 from the former general LEO page, keeping the question on beam hopping unchanged. That page was based on a skim of its 176 primary entries, about 60 of them opened, plus a survey of measurement papers, operator announcements and tracker data from 2022 to 2026; press pages that could not be opened were left out.",
+  "coverage_zh": "本页于 2026-12-30 从原低轨综合页面拆分而来，保留其中跳波束一个问题，内容未改。原页面浏览了 176 篇主条目，其中约 60 篇打开细读，并补充检索了 2022–2026 年的测量论文、运营商公告和卫星跟踪数据；无法打开的新闻页面未采用。",
+  "threads": [
+    {
+      "id": "beam-hopping-capacity",
+      "question_en": "How much of uneven user demand can a satellite meet by moving its beams between cells, and how fast can the beam plan be computed?",
+      "question_zh": "卫星在小区之间跳动波束，能满足多少不均匀的业务需求，波束计划多快能算出来？",
+      "summary_en": "Beam hopping lights only some cells in each time slot. In a system simulation from 2022, 69.5% of Ka-band demand was satisfied when adjacent beams were never lit together, against 37.3% for a fixed rotation. Later work adds reliability targets, learned scheduling and faster solvers, each on its own small scenario. All performance figures found are simulated; the OneWeb JoeySat test satellite carries the hardware, but no throughput results were found.",
+      "summary_zh": "跳波束是指每个时隙只点亮部分小区。2022 年的一项系统仿真中，不同时点亮相邻波束可满足 69.5% 的 Ka 频段需求，固定轮询为 37.3%。此后的研究加入可靠性目标、学习型调度和更快的求解器，但各自使用不同的小规模场景。找到的性能数字全部来自仿真；OneWeb 的 JoeySat 试验星带有相应硬件，但未找到其吞吐率结果。",
+      "metrics": [
+        {
+          "id": "demand-met",
+          "label_en": "Share of demand satisfied",
+          "label_zh": "业务需求满足率",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "sla-miss",
+          "label_en": "Probability of missing the agreed service level",
+          "label_zh": "未达到约定服务水平的概率",
+          "unit": "%",
+          "better": "lower"
+        },
+        {
+          "id": "plan-time",
+          "label_en": "Time to compute one beam plan",
+          "label_zh": "计算一次波束计划的时间",
+          "unit": "s",
+          "better": "lower"
+        },
+        {
+          "id": "per-beam-gain",
+          "label_en": "Per-beam capacity gain over nearest-satellite choice",
+          "label_zh": "相对选最近卫星的单波束容量增益",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "id": "se-share",
+          "label_en": "Share of full-precoding spectral efficiency kept",
+          "label_zh": "保留的完整预编码频谱效率比例",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "records": [
+        {
+          "metric": "demand-met",
+          "value": 69.5,
+          "value_text": "69.5% (70.1% in S band)",
+          "conditions_en": "Ka band; 4 satellites at 600 km, 1,000 users in part of China, up to 100 beams per satellite, adjacent beams never lit together.",
+          "conditions_zh": "Ka 频段；4 颗 600 km 卫星，中国部分地区 1,000 个用户，每星最多 100 个波束，不同时点亮相邻波束；S 频段为 70.1%。",
+          "evidence": "simulated",
+          "who": "Zhang et al. (Huawei and PengCheng Laboratory)",
+          "date": "2022-05-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2205.10721"
+        },
+        {
+          "metric": "demand-met",
+          "value": 37.3,
+          "value_text": "37.3% (44.9% in S band)",
+          "conditions_en": "Same simulation with a fixed round-robin rotation.",
+          "conditions_zh": "相同仿真，固定轮询；S 频段为 44.9%。",
+          "evidence": "simulated",
+          "who": "Round robin, run by Zhang et al.",
+          "date": "2022-05-22",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2205.10721",
+          "baseline": true
+        },
+        {
+          "metric": "demand-met",
+          "value": 98.4,
+          "value_text": "98.4%",
+          "conditions_en": "One satellite, 8 beams, 32 cells, at most 3 beams active per slot; learned scheduler with an interference graph.",
+          "conditions_zh": "单颗卫星，8 个波束，32 个小区，每时隙最多 3 个波束工作；带干扰图的学习型调度。",
+          "evidence": "simulated",
+          "who": "Yuan et al.",
+          "date": "2026-10-20",
+          "entry": "2026-10-22_arxiv-interference-graph-marl-beam-hopping-leo",
+          "url": "https://arxiv.org/abs/2610.28248"
+        },
+        {
+          "metric": "demand-met",
+          "value": 73.2,
+          "value_text": "73.2%",
+          "conditions_en": "Same scenario with the QMIX learned scheduler.",
+          "conditions_zh": "相同场景，采用 QMIX 学习型调度。",
+          "evidence": "simulated",
+          "who": "QMIX, run by Yuan et al.",
+          "date": "2026-10-20",
+          "entry": "2026-10-22_arxiv-interference-graph-marl-beam-hopping-leo",
+          "url": "https://arxiv.org/abs/2610.28248",
+          "baseline": true
+        },
+        {
+          "metric": "sla-miss",
+          "value": 4.8,
+          "value_text": "4.8% (0.048; target 5%)",
+          "conditions_en": "48 cells, at most 32 active beams, 128 ms cycle, 500 MHz, 40% uncertainty in predicted spectral efficiency; schedule built with a 95% reliability target.",
+          "conditions_zh": "48 个小区，最多 32 个激活波束，周期 128 ms，带宽 500 MHz，频谱效率预测不确定度 40%；调度时设定 95% 的可靠性目标。",
+          "evidence": "simulated",
+          "who": "Ben Yahia et al. (Polytechnique Montréal and MDA)",
+          "date": "2026-11-19",
+          "entry": "2026-11-24_arxiv-chance-constrained-beam-hopping-sla-leo",
+          "url": "https://arxiv.org/abs/2611.26270"
+        },
+        {
+          "metric": "sla-miss",
+          "value": 30.8,
+          "value_text": "30.8% (0.308)",
+          "conditions_en": "48 cells, at most 32 active beams, 128 ms cycle, 500 MHz, 40% uncertainty in predicted spectral efficiency; schedule that trusts the prediction.",
+          "conditions_zh": "48 个小区，最多 32 个激活波束，周期 128 ms，带宽 500 MHz，频谱效率预测不确定度 40%；调度时完全相信预测值。",
+          "evidence": "simulated",
+          "who": "Deterministic schedule, run by Ben Yahia et al.",
+          "date": "2026-11-19",
+          "entry": "2026-11-24_arxiv-chance-constrained-beam-hopping-sla-leo",
+          "url": "https://arxiv.org/abs/2611.26270",
+          "baseline": true
+        },
+        {
+          "metric": "plan-time",
+          "value": 9.3,
+          "value_text": "9.3 s",
+          "conditions_en": "Aidos; 1,127 cells and 96 beams in a Starlink-scale scenario; 50 iterations; hardware not recorded here.",
+          "conditions_zh": "Aidos；Starlink 规模场景，1,127 个小区、96 个波束；50 次迭代；此处未记录硬件。",
+          "evidence": "simulated",
+          "who": "Zhao et al. (Fudan University)",
+          "date": "2026-06-12",
+          "entry": "2026-06-15_arxiv-aidos-beam-hopping-ngso",
+          "url": "https://arxiv.org/abs/2606.14151"
+        },
+        {
+          "metric": "plan-time",
+          "value": 67.8,
+          "value_text": "67.8 s",
+          "conditions_en": "Genetic-algorithm planner used for comparison by the Aidos authors.",
+          "conditions_zh": "Aidos 作者用作对比的遗传算法规划。",
+          "evidence": "simulated",
+          "who": "Genetic algorithm, run by Zhao et al.",
+          "date": "2026-06-12",
+          "entry": "2026-06-15_arxiv-aidos-beam-hopping-ngso",
+          "url": "https://arxiv.org/abs/2606.14151",
+          "baseline": true
+        },
+        {
+          "metric": "per-beam-gain",
+          "value": 27.2,
+          "value_text": "27.2% with 8 beams, 9.8% with 49 beams",
+          "conditions_en": "Several satellites serve one cell together; 24-hour Starlink visibility trace, 11.7 GHz, 250 MHz; handover overhead excluded.",
+          "conditions_zh": "多颗卫星共同服务一个小区；24 小时 Starlink 可见性数据，11.7 GHz，250 MHz；不含切换开销；49 个波束时为 9.8%。",
+          "evidence": "simulated",
+          "who": "Jia et al.",
+          "date": "2026-11-04",
+          "entry": "2026-11-10_arxiv-beam-leakage-aware-scheduling-leo-downlink-spatial-reuse",
+          "url": "https://arxiv.org/abs/2611.06726"
+        },
+        {
+          "metric": "se-share",
+          "value": 92.6,
+          "value_text": "92.6% using 2.84% of the multiplications",
+          "conditions_en": "LaMT layered precoding; 600 km orbit, 2 GHz, 64×64 array, 1,024 beams and users.",
+          "conditions_zh": "LaMT 分层预编码；600 km 轨道，2 GHz，64×64 阵列，1,024 个波束和用户；乘法量为完整预编码的 2.84%。",
+          "evidence": "simulated",
+          "who": "Wang et al. (Southeast University and partners)",
+          "date": "2026-12-03",
+          "entry": "2026-12-07_arxiv-lamt-layered-multibeam-transmission-thousand-beam-leo",
+          "url": "https://arxiv.org/abs/2612.04805"
+        }
+      ],
+      "approaches": [
+        {
+          "name_en": "Demand-driven rules with spacing",
+          "name_zh": "带间隔约束的按需规则",
+          "idea_en": "Light the cells with most waiting traffic, but never two neighbours at once.",
+          "idea_zh": "优先点亮等待业务最多的小区，但不同时点亮相邻小区。",
+          "strength_en": "Simple; avoids most interference between beams.",
+          "strength_zh": "简单，可避免大部分波束间干扰。",
+          "limit_en": "Decides slot by slot without planning for forecast error.",
+          "limit_zh": "逐时隙决策，不考虑预测误差。",
+          "refs": [
+            {
+              "label": "System-level beam hopping study",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2205.10721"
+            }
+          ]
+        },
+        {
+          "name_en": "Search heuristics",
+          "name_zh": "启发式搜索",
+          "idea_en": "Search over whole beam plans with swarm or tabu search, starting from a greedy plan.",
+          "idea_zh": "从贪心方案出发，用粒子群或禁忌搜索优化整套波束计划。",
+          "strength_en": "Handles more than a thousand cells in seconds.",
+          "strength_zh": "可在数秒内处理上千个小区。",
+          "limit_en": "Seconds per plan is still slow against bursty traffic; no optimality guarantee.",
+          "limit_zh": "每次计划需数秒，难以跟上突发业务；不保证最优。",
+          "refs": [
+            {
+              "label": "Aidos",
+              "entry": "2026-06-15_arxiv-aidos-beam-hopping-ngso",
+              "url": "https://arxiv.org/abs/2606.14151"
+            },
+            {
+              "label": "Tabu search scheduling",
+              "entry": null,
+              "url": "https://arxiv.org/abs/2606.22900"
+            }
+          ]
+        },
+        {
+          "name_en": "Learned scheduling",
+          "name_zh": "学习型调度",
+          "idea_en": "Train agents, one per beam, to choose cells and power together.",
+          "idea_zh": "为每个波束训练一个智能体，共同选择小区和功率。",
+          "strength_en": "Fast decisions once trained; can take interference into account.",
+          "strength_zh": "训练后决策快，可考虑干扰。",
+          "limit_en": "Shown on one satellite with 8 beams; larger scenes need new evidence.",
+          "limit_zh": "仅在单颗卫星、8 个波束上验证；更大规模需要新的证据。",
+          "refs": [
+            {
+              "label": "Interference-graph scheduler",
+              "entry": "2026-10-22_arxiv-interference-graph-marl-beam-hopping-leo",
+              "url": "https://arxiv.org/abs/2610.28248"
+            },
+            {
+              "label": "BRIDGE",
+              "entry": "2026-07-07_arxiv-bridge-beam-hopping-leo-drl",
+              "url": "https://arxiv.org/abs/2607.03859"
+            }
+          ]
+        },
+        {
+          "name_en": "Schedule with a reliability margin",
+          "name_zh": "带可靠性余量的调度",
+          "idea_en": "Reserve capacity for channel prediction error so that each cell meets its target with a set probability.",
+          "idea_zh": "为信道预测误差预留容量，使每个小区以设定概率达到目标。",
+          "strength_en": "Missed-target probability stays near the chosen level.",
+          "strength_zh": "未达标概率保持在设定值附近。",
+          "limit_en": "Assumes Gaussian, unbiased error and uses a general-purpose solver.",
+          "limit_zh": "假设误差为无偏高斯分布，并使用通用求解器。",
+          "refs": [
+            {
+              "label": "Chance-constrained beam hopping",
+              "entry": "2026-11-24_arxiv-chance-constrained-beam-hopping-sla-leo",
+              "url": "https://arxiv.org/abs/2611.26270"
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-05-22",
+          "event_en": "A Huawei and PengCheng Laboratory study evaluates beam hopping with 5G New Radio protocols.",
+          "event_zh": "华为与鹏城实验室的论文在 5G 新空口协议下评估跳波束。",
+          "entry": null,
+          "url": "https://arxiv.org/abs/2205.10721"
+        },
+        {
+          "date": "2023-07-30",
+          "event_en": "ESA reports that OneWeb’s JoeySat beam-hopping test satellite passed its initial in-orbit tests.",
+          "event_zh": "欧洲航天局（ESA）报告 OneWeb 跳波束试验星 JoeySat 通过初步在轨测试。",
+          "entry": null,
+          "url": "https://www.esa.int/Applications/Connectivity_and_Secure_Communications/Beam-hopping_JoeySat_passes_in-orbit_tests"
+        },
+        {
+          "date": "2026-06-12",
+          "event_en": "Aidos reports beam plans for over a thousand cells in about 9 seconds.",
+          "event_zh": "Aidos 报告约 9 秒算出上千小区的波束计划。",
+          "entry": "2026-06-15_arxiv-aidos-beam-hopping-ngso",
+          "url": "https://arxiv.org/abs/2606.14151"
+        },
+        {
+          "date": "2026-10-25",
+          "event_en": "Simulations show that 5% extra terminals can distort beam allocation for other users.",
+          "event_zh": "仿真显示，增加 5% 的终端就能干扰其他用户的波束分配。",
+          "entry": "2026-10-28_arxiv-dos-attacks-beam-allocation-large-leo-constellations",
+          "url": "https://arxiv.org/abs/2610.34631"
+        },
+        {
+          "date": "2026-11-19",
+          "event_en": "A beam-hopping scheduler with explicit reliability targets is published.",
+          "event_zh": "带明确可靠性目标的跳波束调度方法发表。",
+          "entry": "2026-11-24_arxiv-chance-constrained-beam-hopping-sla-leo",
+          "url": "https://arxiv.org/abs/2611.26270"
+        },
+        {
+          "date": "2026-12-03",
+          "event_en": "LaMT cuts the computation for 1,024 simultaneous beams.",
+          "event_zh": "LaMT 降低 1,024 个并发波束的计算量。",
+          "entry": "2026-12-07_arxiv-lamt-layered-multibeam-transmission-thousand-beam-leo",
+          "url": "https://arxiv.org/abs/2612.04805"
+        }
+      ],
+      "shipping_en": "JoeySat, launched in May 2023, tests an on-board processor and beam-hopping antennas for OneWeb. IRIS² specifies beamforming antennas that move capacity to where demand is. The sources read do not describe the beam scheduling used by any operating LEO constellation.",
+      "shipping_zh": "2023 年 5 月发射的 JoeySat 为 OneWeb 试验星上处理器和跳波束天线。IRIS² 要求采用波束赋形天线，把容量调配到有需求的地方。所读资料均未说明在运营的低轨星座采用何种波束调度。",
+      "shipping_refs": [
+        {
+          "label": "JoeySat in-orbit tests",
+          "entry": null,
+          "url": "https://www.esa.int/Applications/Connectivity_and_Secure_Communications/Beam-hopping_JoeySat_passes_in-orbit_tests"
+        },
+        {
+          "label": "IRIS² execution phase",
+          "entry": "2026-08-28_eutelsat-iris2-execution-phase-330-satellites",
+          "url": "https://www.eutelsat.com/media-press/media-centre/news/eutelsat-play-central-role-delivering-next-phase-europes-sovereign"
+        }
+      ],
+      "open_problems": [
+        {
+          "en": "No in-orbit beam-hopping throughput was found, although JoeySat has flown since 2023; simulated gains remain unconfirmed.",
+          "zh": "JoeySat 自 2023 年已在轨，但未找到跳波束的在轨吞吐率；仿真增益尚未得到验证。"
+        },
+        {
+          "en": "Better traffic forecasts help little in one study: 14–16% lower forecast error changed delay by less than 1%; which forecast property matters for scheduling is open.",
+          "zh": "一项研究中，更准的业务预测作用有限：预测误差降低 14%–16%，时延变化不足 1%；调度究竟需要预测的哪种特性尚不清楚。"
+        },
+        {
+          "en": "Schedulers trust reported demand; in simulation, 5% extra terminals cut the share of users who receive at least 70% of their requested capacity by 34 points, and the suggested defences were not tested.",
+          "zh": "调度器信任终端上报的需求；仿真中增加 5% 的终端，使获得至少 70% 所需容量的用户比例下降 34 个百分点，所建议的防护措施未经测试。"
+        }
+      ]
+    }
+  ]
+}

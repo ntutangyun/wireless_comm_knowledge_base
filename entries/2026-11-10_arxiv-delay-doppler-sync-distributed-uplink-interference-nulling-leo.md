@@ -9,7 +9,7 @@ title_zh: "LEO 网络分布式上行干扰置零的时延-多普勒同步"
 url: "https://arxiv.org/abs/2611.06719"
 source_quality: full
 topics: [LEO, uplink-interference, interference-nulling, delay-Doppler, synchronization, multi-satellite-cooperation]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn]
 novelty_score: 3
 ---

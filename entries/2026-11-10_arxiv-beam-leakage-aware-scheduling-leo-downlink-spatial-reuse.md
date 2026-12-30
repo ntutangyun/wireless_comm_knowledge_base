@@ -9,7 +9,7 @@ title_zh: "LEO 下行链路的小区内空间复用：感知波束泄漏的卫�
 url: "https://arxiv.org/abs/2611.06726"
 source_quality: full
 topics: [LEO, spatial-reuse, beam-leakage, satellite-scheduling, branch-and-bound, Ku-band]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [starlink]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.06726v1/FinalResultPlot/tn-ntn.png"

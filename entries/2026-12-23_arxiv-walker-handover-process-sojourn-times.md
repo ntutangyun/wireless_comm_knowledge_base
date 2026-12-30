@@ -9,7 +9,7 @@ title_zh: "Walker 卫星网络的切换过程：切换强度、驻留时间与�
 url: "https://arxiv.org/abs/2612.33241"
 source_quality: full
 topics: [LEO, Walker constellation, handover, stochastic geometry, constellation design]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [starlink]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.33241v1/fig1.png"

@@ -9,7 +9,7 @@ title_zh: "面向立方星的全数字相干 AFSK 解调器"
 url: "https://arxiv.org/abs/2611.18509"
 source_quality: abstract-plus-intro
 topics: [CubeSat, AFSK, coherent detection, Kalman filter, Viterbi, Doppler, TT&C, AX.25]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 2
 ---

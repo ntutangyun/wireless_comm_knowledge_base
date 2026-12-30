@@ -9,7 +9,7 @@ title_zh: "感知能量收集的无蜂窝 LEO 卫星网络：面向可持续以�
 url: "https://arxiv.org/abs/2611.11283"
 source_quality: full
 topics: [LEO, cell-free, energy harvesting, battery, Lyapunov, hybrid beamforming, eclipse]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 ---

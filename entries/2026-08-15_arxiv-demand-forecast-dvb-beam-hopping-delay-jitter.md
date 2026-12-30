@@ -9,7 +9,7 @@ title_zh: "需求预测对基于 DVB 的低轨波束跳变网络时延与抖动�
 url: "https://arxiv.org/abs/2608.07901"
 source_quality: full
 topics: [beam-hopping, DVB-S2X, demand-forecasting, FARIMA, fractional-Brownian-motion, delay, jitter, MILCOM, cross-layer]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 2
 cover: "https://arxiv.org/html/2608.07901v2/imgs/try6_.png"

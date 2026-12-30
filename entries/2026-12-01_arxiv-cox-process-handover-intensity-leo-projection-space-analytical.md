@@ -9,7 +9,7 @@ title_zh: "面向低轨卫星网络的以用户为中心的切换解析模型"
 url: "https://arxiv.org/abs/2611.35355"
 source_quality: full
 topics: [LEO, handover, stochastic geometry, Cox process, Palm distribution, constellation design]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.35355v1/satplane.png"

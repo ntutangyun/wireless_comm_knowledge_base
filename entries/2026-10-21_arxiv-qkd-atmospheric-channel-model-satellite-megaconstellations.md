@@ -9,7 +9,7 @@ title_zh: "面向卫星巨型星座量子密钥分发的大气信道模型"
 url: "https://arxiv.org/abs/2610.27856"
 source_quality: abstract-only
 topics: [QKD, quantum-optical-link, atmospheric-channel, Micius, Hispasat, Starlink, turbulence, single-photon-transmittance]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.27856v1/Figures/temperature_pressure_atmosphere.png"

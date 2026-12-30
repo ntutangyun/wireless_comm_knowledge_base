@@ -8,7 +8,7 @@ title_zh: "基于毫米波与亚毫米波星间链路的低轨卫星中继网络
 url: "https://arxiv.org/abs/2605.02061"
 source_quality: full
 topics: [LEO, mmWave, sub-THz, inter-satellite-links, space-economy]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn]
 technology: satellite
 novelty_score: 3

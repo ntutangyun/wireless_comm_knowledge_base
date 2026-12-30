@@ -9,7 +9,7 @@ title_zh: "LEO 卫星单站通信感知一体化的基本极限与联合设计"
 url: "https://arxiv.org/abs/2611.01164"
 source_quality: full
 topics: [LEO, JCAS, ISAC, full-duplex, self-interference, ADC-quantization, beamforming]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn, leo-constellations]
 novelty_score: 3
 ---

@@ -9,7 +9,7 @@ title_zh: "SES 通过 meoSphere Pathfinder 1 演示地面与在轨之间的双�
 url: "https://www.ses.com/news/press-release/ses-achieves-optical-communications-milestone-for-future-meosphere-network"
 source_quality: partial
 topics: [SES, meoSphere, optical-communications, MEO, Mynaric-CONDOR, Cailabs, K2-Space, GRAVITAS]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: []
 novelty_score: 2
 cover: "https://www.ses.com/social-share-default.jpg"

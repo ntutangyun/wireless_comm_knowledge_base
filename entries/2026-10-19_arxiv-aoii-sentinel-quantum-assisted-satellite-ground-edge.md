@@ -9,7 +9,7 @@ title_zh: "卫星-地面集成边缘网络中的分布式量子辅助鲁棒信�
 url: "https://arxiv.org/abs/2610.05651"
 source_quality: full
 topics: [AoII, age-of-incorrect-information, SAGIN, QAOA, QUBO, ADMM, handover, shadowing]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [sat-ai]
 novelty_score: 2
 ---

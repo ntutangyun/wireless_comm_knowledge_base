@@ -9,7 +9,7 @@ title_zh: "全光硬限幅器再生中继在指向误差多跳星间 M-PAM 链�
 url: "https://arxiv.org/abs/2608.28864"
 source_quality: full
 topics: [inter-satellite-link, free-space-optical, optical-hard-limiter, M-PAM, multi-hop-relay, pointing-error, EDFA, Markov-chain, closed-form-SER]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: [sat-ai]
 novelty_score: 2
 cover: "https://arxiv.org/html/2608.28864v1/fig1.png"

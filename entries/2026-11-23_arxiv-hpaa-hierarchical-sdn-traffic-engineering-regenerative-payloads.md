@@ -9,7 +9,7 @@ title_zh: "面向可扩展软件定义卫星网络的分层流量工程"
 url: "https://arxiv.org/abs/2611.24777"
 source_quality: full
 topics: [LEO, regenerative-payload, SDN, traffic-engineering, modem-banks, max-min-fairness]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.24777v1/Figure_1_System_Model_Updated_Grid.png"

@@ -9,7 +9,7 @@ title_zh: "保留、转换还是丢弃：把存储视为卫星系统中的网络
 url: "https://arxiv.org/abs/2612.14772"
 source_quality: full
 topics: [satellite storage, space-time capacity, delay-tolerant networking, inter-satellite links, onboard processing, value decay, orbital edge computing]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [sat-ai]
 novelty_score: 3
 ---

@@ -9,7 +9,7 @@ title_zh: "基于 GEO 中继星座的地月通信：几何覆盖与光链路可�
 url: "https://arxiv.org/abs/2612.23336"
 source_quality: full
 topics: [GEO relay, free-space optical, Earth-Moon link, link budget, atmospheric turbulence, pointing jitter, lunar communications]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: [leo-constellations]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.23336v1/ImgPaper/SchemaSat.png"

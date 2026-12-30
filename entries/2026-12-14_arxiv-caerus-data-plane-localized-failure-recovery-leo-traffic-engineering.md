@@ -9,7 +9,7 @@ title_zh: "Caerus：面向低轨卫星流量工程的数据面本地化故障恢
 url: "https://arxiv.org/abs/2612.16766"
 source_quality: full
 topics: [LEO traffic engineering, inter-satellite link failure, fast reroute, SRv6, local backup paths, multi-agent reinforcement learning, mega-constellation]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.16766v1/fig2_0.png"

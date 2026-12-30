@@ -9,7 +9,7 @@ title_zh: "能量作为第四项 NTN 服务：从轨道为夜间侧 HAPS 供电"
 url: "https://arxiv.org/abs/2611.39496"
 source_quality: full
 topics: [LEO, HAPS, laser power beaming, NTN, handover scheduling, energy service, near-infrared]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: [leo-constellations]
 novelty_score: 3
 ---

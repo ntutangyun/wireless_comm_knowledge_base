@@ -9,7 +9,7 @@ title_zh: "LEO 卫星系统中面向高效资源分配的拓扑感知协作波�
 url: "https://arxiv.org/abs/2610.11103"
 source_quality: abstract-only
 topics: [LEO, beam-hopping, GNN, MAPPO, multi-agent-RL, power-control]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 2
 cover: "https://arxiv.org/html/2610.11103v1/multi_satellite_sce.png"

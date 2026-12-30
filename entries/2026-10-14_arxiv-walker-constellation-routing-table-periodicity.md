@@ -9,7 +9,7 @@ title_zh: "Walker 卫星星座路由表的非周期性"
 url: "https://arxiv.org/abs/2609.36566"
 source_quality: full
 topics: [Walker-constellation, routing-table, torus-flow, ergodicity, periodicity]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 4
 cover: "https://arxiv.org/html/2609.36566v1/fig_route.png"

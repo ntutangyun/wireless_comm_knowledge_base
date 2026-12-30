@@ -9,7 +9,7 @@ title_zh: "免授权 LEO 波束跳变接入中准入控制下的重规划预算"
 url: "https://arxiv.org/abs/2611.07592"
 source_quality: full
 topics: [LEO, beam hopping, grant-free access, admission control, scheduling, renewal process]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-iot]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.07592v1/Fig1.png"

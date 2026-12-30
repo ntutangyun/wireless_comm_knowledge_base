@@ -9,7 +9,7 @@ title_zh: "面向 6G 地面-非地面网络（TN-NTN）业务感知多轨道编�
 url: "https://arxiv.org/abs/2609.14629"
 source_quality: full
 topics: [RSMA, TN-NTN, multi-orbit, GEO, MEO, LEO, orchestration]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.14629v1/System_NTN.png"
 cover_kind: figure

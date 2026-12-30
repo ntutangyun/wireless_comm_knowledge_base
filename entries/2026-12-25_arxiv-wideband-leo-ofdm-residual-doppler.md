@@ -9,7 +9,7 @@ title_zh: "残余多普勒下的宽带低轨卫星系统性能分析：偏离带
 url: "https://arxiv.org/abs/2612.32419"
 source_quality: full
 topics: [LEO, OFDM, Doppler, ICI, Ka-band, performance-analysis]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.32419v1/Figures/SM_all4.jpg"

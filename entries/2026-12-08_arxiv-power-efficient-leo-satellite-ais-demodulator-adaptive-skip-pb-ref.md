@@ -9,7 +9,7 @@ title_zh: "低功耗低轨卫星 AIS 解调器"
 url: "https://arxiv.org/abs/2612.07290"
 source_quality: full
 topics: [LEO, satellite AIS, maritime, onboard receiver, GMSK, adaptive scheduling, parallel demodulator structure, Doppler, SOTDMA]
-topic_primary: leo-constellations
+topic_primary: sat-iot
 topics_secondary: [sat-iot]
 novelty_score: 3
 ---

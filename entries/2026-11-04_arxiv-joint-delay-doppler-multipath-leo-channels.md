@@ -9,7 +9,7 @@ title_zh: "多径 LEO 信道的时延-多普勒联合建模"
 url: "https://arxiv.org/abs/2611.02350"
 source_quality: full
 topics: [LEO, NTN, channel-model, delay-Doppler, K-factor, TR-38.811, QuaDRiGa, geometry-based-stochastic-model]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [leo-constellations]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.02350v1/fig/f1.png"

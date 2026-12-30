@@ -9,7 +9,7 @@ title_zh: "Astraea：面向 LEO 卫星网络可扩展路由的流量感知拓扑
 url: "https://arxiv.org/abs/2612.18034"
 source_quality: full
 topics: [LEO, scalable routing, logical topology, inter-satellite links, Starlink, Qianfan, Telesat]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [starlink]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.18034v1/regional_traffic_distribution.png"

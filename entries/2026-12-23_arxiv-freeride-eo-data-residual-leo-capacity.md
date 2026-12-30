@@ -9,7 +9,7 @@ title_zh: "FreeRide：利用低轨星座剩余服务能力对地观测数据进�
 url: "https://arxiv.org/abs/2612.32881"
 source_quality: full
 topics: [LEO, Earth observation, inter-satellite links, routing, store-carry-forward, Starlink]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [starlink]
 novelty_score: 4
 cover: "https://arxiv.org/html/2612.32881v1/figures/fig10.png"

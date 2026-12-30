@@ -9,7 +9,7 @@ title_zh: "卫星信道中的 RLNC 与 Reed-Solomon：交叉点分析与桥接�
 url: "https://arxiv.org/abs/2610.35649"
 source_quality: full
 topics: [RLNC, Reed-Solomon, erasure-coding, Gilbert-Elliott, burst-loss, inter-satellite-relay, satellite-channel]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn]
 novelty_score: 2
 ---

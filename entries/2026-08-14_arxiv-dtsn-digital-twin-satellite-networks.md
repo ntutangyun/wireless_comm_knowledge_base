@@ -9,7 +9,7 @@ title_zh: "数字孪生卫星网络：面向智能、高效与弹性运行的范
 url: "https://arxiv.org/abs/2608.12865"
 source_quality: full
 topics: [digital-twin, LEO, constellation-operations, ISAC, SDN, O-RAN, resilience, co-simulation]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [sat-ai]
 novelty_score: 2
 cover: "https://arxiv.org/html/2608.12865v1/DTSN_Arch.png"

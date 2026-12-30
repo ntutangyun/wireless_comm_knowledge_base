@@ -9,7 +9,7 @@ title_zh: "面向 NTN-TN 和谐共存的多时间尺度上下文感知无线资�
 url: "https://arxiv.org/abs/2610.32827"
 source_quality: full
 topics: [NTN-TN-coexistence, digital-twin, O-RAN, 28-GHz, aggregate-interference, beam-activation, user-association, channel-knowledge-map, LEO]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn, ngso-regulation]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.32827v1/Figures/opened_final-3.png"

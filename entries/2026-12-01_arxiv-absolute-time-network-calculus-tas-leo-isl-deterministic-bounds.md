@@ -9,7 +9,7 @@ title_zh: "面向时间感知整形低轨卫星网络确定性性能分析的绝
 url: "https://arxiv.org/abs/2611.36953"
 source_quality: full
 topics: [LEO, inter-satellite link, time-sensitive networking, time-aware shaping, network calculus, deterministic latency, gate control list]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.36953v1/system_model.png"

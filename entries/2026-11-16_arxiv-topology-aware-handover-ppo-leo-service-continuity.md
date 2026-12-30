@@ -9,7 +9,7 @@ title_zh: "面向 LEO 卫星网络业务连续性的拓扑感知切换管理"
 url: "https://arxiv.org/abs/2611.16878"
 source_quality: full
 topics: [LEO, handover, PPO, reinforcement learning, feeder link, core network, service continuity]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.16878v1/sys_model.png"

@@ -9,7 +9,7 @@ title_zh: "面向 LEO 卫星功率域频谱共享的基于 AI 的干扰抑制方
 url: "https://arxiv.org/abs/2609.15594"
 source_quality: full
 topics: [PD-NOMA, in-line-events, Starlink, OneWeb, power-control, SIC, Ku-band]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ngso-regulation]
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.15594v1/interference-case1.png"

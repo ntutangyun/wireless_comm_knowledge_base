@@ -9,7 +9,7 @@ title_zh: "预测准确率就够了吗？一项波束跳变 LEO 研究发现，�
 url: "https://arxiv.org/abs/2609.04662"
 source_quality: full
 topics: [beam-hopping, traffic-forecasting, self-similar-traffic, FARIMA, transformer-forecasting, foundation-models, DLinear, Chronos, resource-allocation, illumination-planning]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.04662v1/imgs/syEx.png"

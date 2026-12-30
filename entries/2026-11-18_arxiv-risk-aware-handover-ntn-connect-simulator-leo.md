@@ -9,7 +9,7 @@ title_zh: "基于 NTN-Connect 仿真器的非地面网络风险感知切换管�
 url: "https://arxiv.org/abs/2611.21027"
 source_quality: abstract-only
 topics: [LEO handover, non-terrestrial networks, value-at-risk, Hungarian algorithm, Starlink, OneWeb, power allocation]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.21027v1/System_Model.png"

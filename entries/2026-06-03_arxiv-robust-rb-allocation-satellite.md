@@ -9,7 +9,7 @@ url: "https://arxiv.org/abs/2606.02124"
 source_quality: abstract_only
 technology: satellite
 topics: [resource-allocation, dimensioning, capacity-planning, attenuation, Monte-Carlo]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 2
 cover: "https://arxiv.org/html/2606.02124v1/rb_distribution_mean_m0p5_corr_0p05.png"

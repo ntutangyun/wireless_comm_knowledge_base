@@ -9,7 +9,7 @@ title_zh: "控制链路退化下的低轨波束指向韧性数字孪生框架"
 url: "https://arxiv.org/abs/2612.01643"
 source_quality: full
 topics: [LEO, beam pointing, digital twin, angle of departure, Kalman filter, KalmanNet, GRU, STK, phased array]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.01643v1/Figures/Scenario.png"

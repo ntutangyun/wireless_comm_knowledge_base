@@ -9,7 +9,7 @@ url: "https://arxiv.org/abs/2608.26559"
 technology: satellite
 source_quality: full
 topics: [SAGIN, SDN, NFV, SFC, A2S, NTN, civil-aviation, Iridium]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [sat-ai]
 novelty_score: 3
 ---

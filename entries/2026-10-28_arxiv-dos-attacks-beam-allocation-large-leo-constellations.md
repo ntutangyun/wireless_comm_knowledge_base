@@ -9,7 +9,7 @@ title_zh: "大型 LEO 星座波束分配的拒绝服务攻击"
 url: "https://arxiv.org/abs/2610.34631"
 source_quality: full
 topics: [LEO, beam-allocation, denial-of-service, demand-inflation, max-min-fairness, CosmoSim, security]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [starlink, security-privacy]
 novelty_score: 3
 ---

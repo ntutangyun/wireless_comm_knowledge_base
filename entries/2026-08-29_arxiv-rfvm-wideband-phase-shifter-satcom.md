@@ -9,7 +9,7 @@ title_zh: "面向 S 至 Ku 频段 SATCOM 相控阵、免正交全通滤波网络
 url: "https://arxiv.org/abs/2608.23376"
 source_quality: full
 topics: [phased-array, beamforming, phase-shifter, vector-modulator, SATCOM, FR3, wideband, user-terminal, RF-front-end, beam-squint]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-direct-device]
 novelty_score: 2
 ---

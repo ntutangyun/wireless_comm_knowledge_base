@@ -9,7 +9,7 @@ title_zh: "面向可靠低时延空天地一体化 V2X 网络的分层智能体�
 url: "https://arxiv.org/abs/2611.27659"
 source_quality: full
 topics: [LEO, SAGIN, V2X, FR3, multipath, MARL, age-of-information, UAV-relay]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.27659v1/Fig1-v6.png"

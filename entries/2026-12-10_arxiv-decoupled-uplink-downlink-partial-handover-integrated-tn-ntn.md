@@ -9,7 +9,7 @@ title_zh: "面向地面与非地面融合网络的上下行解耦接入"
 url: "https://arxiv.org/abs/2612.12856"
 source_quality: full
 topics: [TN-NTN, uplink-downlink decoupling, partial handover, utility maximization, NTN usage cost]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 ---

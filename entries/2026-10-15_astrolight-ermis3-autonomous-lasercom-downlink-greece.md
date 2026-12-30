@@ -9,7 +9,7 @@ title_zh: "Astrolight 与希腊高校完成自主空地激光下行链路调试"
 url: "https://satnews.com/2026/10/08/astrolight-and-greek-university-partners-achieve-autonomous-space-to-ground-lasercom-downlink/"
 source_quality: full
 topics: [laser-communication, optical-ground-station, ERMIS-3, Astrolight, free-space-optics]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: []
 novelty_score: 3
 ---

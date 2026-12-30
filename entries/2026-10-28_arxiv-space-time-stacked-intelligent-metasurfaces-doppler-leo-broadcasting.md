@@ -9,7 +9,7 @@ title_zh: "面向抗多普勒 LEO 广播的空时堆叠智能超表面"
 url: "https://arxiv.org/abs/2610.34479"
 source_quality: full
 topics: [stacked-intelligent-metasurface, Doppler, LEO, OFDM, time-modulated-metasurface, phase-only-synthesis]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn]
 novelty_score: 3
 ---

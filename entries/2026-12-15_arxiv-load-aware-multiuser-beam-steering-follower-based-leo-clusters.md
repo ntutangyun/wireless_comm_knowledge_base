@@ -9,7 +9,7 @@ title_zh: "面向跟随星式 LEO 卫星网络的负载感知多用户波束指�
 url: "https://arxiv.org/abs/2612.18052"
 source_quality: partial
 topics: [LEO, leader-follower cluster, stochastic geometry, beam steering, proportional fairness, CVaR, OFDMA]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.18052v1/figures/RundongLi.jpg"

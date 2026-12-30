@@ -9,7 +9,7 @@ title_zh: "亚太赫兹 LEO 卫星通信：多普勒频移是主要挑战吗？"
 url: "https://arxiv.org/abs/2611.01264"
 source_quality: full
 topics: [LEO, sub-THz, OFDM, Doppler-shift, ICI, phase-compensation, 220-GHz]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn]
 novelty_score: 3
 ---

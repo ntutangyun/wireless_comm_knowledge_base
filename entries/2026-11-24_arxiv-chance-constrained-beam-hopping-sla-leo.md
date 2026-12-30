@@ -9,7 +9,7 @@ title_zh: "面向 LEO 卫星的机会约束波束跳变调度与带宽联合分�
 url: "https://arxiv.org/abs/2611.26270"
 source_quality: full
 topics: [LEO, beam-hopping, SLA, chance-constraint, second-order-cone, bandwidth-allocation, multibeam]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.26270v1/beam_hopping_fig_plotcolors.png"

@@ -9,7 +9,7 @@ title_zh: "多载波自由空间光 LEO 链路中的多普勒效应在光电探�
 url: "https://arxiv.org/abs/2608.30794"
 source_quality: full
 topics: [free-space-optical, Doppler, DCO-OFDM, inter-carrier-interference, common-phase-error, pilot-aided-estimation, IM/DD, inter-satellite-link, LEO-to-ground]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: [sat-ai]
 novelty_score: 2
 cover: "https://arxiv.org/html/2608.30794v1/tx_chain_single.png"

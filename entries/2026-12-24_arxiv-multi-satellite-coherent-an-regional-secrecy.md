@@ -9,7 +9,7 @@ title_zh: "采用人工噪声的 LEO 多星相干下行链路的区域保密性�
 url: "https://arxiv.org/abs/2612.32320"
 source_quality: full
 topics: [LEO, physical-layer-security, artificial-noise, coherent-transmission, PFD]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-direct-device, ngso-regulation]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.32320v1/fig1.png"

@@ -9,7 +9,7 @@ title_zh: "OFDM 低轨卫星通信多普勒补偿解析框架：何时需要补�
 url: "https://arxiv.org/abs/2612.38602"
 source_quality: full
 topics: [LEO, OFDM, Doppler, ICI, sub-THz, constellation-design]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-direct-device]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.38602v1/Doppler_mag_vs_elev.png"

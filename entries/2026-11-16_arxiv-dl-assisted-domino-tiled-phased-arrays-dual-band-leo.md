@@ -9,7 +9,7 @@ title_zh: "面向双频段 LEO 卫星通信的大型多米诺拼贴相控阵的�
 url: "https://arxiv.org/abs/2611.15390"
 source_quality: full
 topics: [phased array, domino tiling, sidelobe level, Tabu search, CNN surrogate, Ku-band, user terminal antenna]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.15390v1/Slide0_1.jpg"

@@ -9,7 +9,7 @@ title_zh: "Aidos：面向 NGSO 巨型星座波束跳变调度的混合优化算�
 url: "https://arxiv.org/abs/2606.14151"
 source_quality: full
 topics: [LEO, NGSO, beam-hopping, scheduling, PSO, Starlink, resource-allocation]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2606.14151v1/BH_system.png"

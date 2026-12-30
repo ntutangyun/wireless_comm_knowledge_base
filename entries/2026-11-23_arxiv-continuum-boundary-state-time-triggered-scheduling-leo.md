@@ -9,7 +9,7 @@ title_zh: "Continuum：动态 LEO 网络中感知边界状态的确定性调度"
 url: "https://arxiv.org/abs/2611.24021"
 source_quality: full
 topics: [LEO, time-triggered, deterministic-networking, scheduling, rolling-horizon, jitter, Iridium, Starlink]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.24021v1/continuity.png"

@@ -9,7 +9,7 @@ title_zh: "卫星基础设施共享：面向多运营商非协同低轨星座连
 url: "https://arxiv.org/abs/2608.12265"
 source_quality: full
 topics: [infrastructure-sharing, stochastic-geometry, Cox-process, heterogeneous-constellations, coverage, SIR, multi-operator]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ngso-regulation, starlink]
 novelty_score: 3
 cover: "https://arxiv.org/html/2608.12265v2/fig1.png"

@@ -9,7 +9,7 @@ title_zh: "面向多卫星大规模 MIMO 的稳健去中心化混合知识蒸馏
 url: "https://arxiv.org/abs/2608.29620"
 source_quality: full
 topics: [multi-satellite-MIMO, cooperative-precoding, knowledge-distillation, decentralized-inference, statistical-CSI, angle-error-correction, WMMSE, transformer, Walker-Delta]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2608.29620v1/figs/scenario.png"

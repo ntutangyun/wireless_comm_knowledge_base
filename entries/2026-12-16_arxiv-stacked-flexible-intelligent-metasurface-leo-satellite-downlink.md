@@ -9,7 +9,7 @@ title_zh: "太空中的三维波束成形：面向卫星通信的堆叠柔性智
 url: "https://arxiv.org/abs/2612.20625"
 source_quality: partial
 topics: [stacked flexible intelligent metasurface, SFIM, LEO downlink, Ka-band, max-min energy efficiency, channel aging, meta deep reinforcement learning]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.20625v1/convergence.png"

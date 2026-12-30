@@ -9,7 +9,7 @@ title_zh: "面向星地融合网络的 LLM 辅助分层干扰控制"
 url: "https://arxiv.org/abs/2610.13108"
 source_quality: abstract_only
 topics: [LEO, interference, spectrum-sharing, LLM, satellite-terrestrial]
-topic_primary: leo-constellations
+topic_primary: sat-ai
 topics_secondary: [sat-ai, ngso-regulation]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.13108v1/fig1_scenario.png"

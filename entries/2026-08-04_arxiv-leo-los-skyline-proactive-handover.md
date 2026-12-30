@@ -9,7 +9,7 @@ title_zh: "从 LEO 卫星观测学习视距天际线以实现主动切换"
 url: "https://arxiv.org/abs/2608.00125"
 source_quality: abstract_only
 topics: [LEO, handover, machine-learning, LoS, terminal]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [sat-ai]
 novelty_score: 2
 cover: "https://arxiv.org/html/2608.00125v1/graphs/usecase.png"

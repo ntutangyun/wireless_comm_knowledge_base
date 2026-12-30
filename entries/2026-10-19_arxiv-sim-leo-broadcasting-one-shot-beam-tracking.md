@@ -9,7 +9,7 @@ title_zh: "面向堆叠智能超表面辅助 LEO 广播的单步波束跟踪"
 url: "https://arxiv.org/abs/2610.05520"
 source_quality: full
 topics: [stacked-intelligent-metasurface, SIM, beam-tracking, LEO, Gauss-Newton, orbital-prediction, 44-GHz]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.05520v1/SIM_LEO_scene.png"

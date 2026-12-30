@@ -9,7 +9,7 @@ title_zh: "LaMT：面向千波束低轨卫星通信的分层多波束传输"
 url: "https://arxiv.org/abs/2612.04805"
 source_quality: full
 topics: [LEO, multibeam, precoding, zero-forcing, DFT codebook, statistical CSI, Earth-fixed beams, onboard processing]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.04805v1/lamt_system_overview.png"

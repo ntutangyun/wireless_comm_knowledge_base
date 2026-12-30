@@ -9,7 +9,7 @@ title_zh: "从未发射过的啁啾：用彩虹波束赋形在低轨卫星通感
 url: "https://arxiv.org/abs/2612.42124"
 source_quality: full
 topics: [LEO, ISAC, bistatic-sensing, beam-squint, true-time-delay]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-direct-device]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.42124v1/ppt_arch.png"

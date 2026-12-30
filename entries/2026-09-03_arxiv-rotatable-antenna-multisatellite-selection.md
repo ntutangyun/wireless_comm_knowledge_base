@@ -9,7 +9,7 @@ title_zh: "可旋转天线赋能的多卫星通信：卫星选择与指向轨迹
 url: "https://arxiv.org/abs/2609.00929"
 source_quality: full
 topics: [rotatable-antenna, satellite-selection, submodularity, Minorization-Maximization, Riemannian-optimization, two-timescale, MMSE-SIC, Starlink, interference]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [starlink]
 novelty_score: 2
 cover: "https://arxiv.org/html/2609.00929v1/Fig1_sysMod.png"

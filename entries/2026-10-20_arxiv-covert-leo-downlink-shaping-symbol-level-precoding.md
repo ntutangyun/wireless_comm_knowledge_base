@@ -9,7 +9,7 @@ title_zh: "面向隐蔽 LEO 卫星下行链路的联合概率整形与符号级�
 url: "https://arxiv.org/abs/2610.24800"
 source_quality: abstract-only
 topics: [covert-communication, probabilistic-shaping, symbol-level-precoding, LEO, warden, PSK, constructive-interference]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.24800v1/sys_model.png"

@@ -9,7 +9,7 @@ title_zh: "偏振传信、光功率取能：斯托克斯正交星间链路"
 url: "https://arxiv.org/abs/2609.25986"
 source_quality: full
 topics: [inter-satellite-link, SWIPT, polarization, photovoltaic-harvesting, FSO]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.25986v1/fig1.png"
 cover_kind: figure

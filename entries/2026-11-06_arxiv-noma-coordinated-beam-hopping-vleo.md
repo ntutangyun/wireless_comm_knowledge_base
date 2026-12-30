@@ -9,7 +9,7 @@ title_zh: "面向极低轨（VLEO）卫星通信的 NOMA 辅助协调波束跳�
 url: "https://arxiv.org/abs/2611.08174"
 source_quality: full
 topics: [VLEO, beam-hopping, NOMA, coordinated-beam-hopping, outage-analysis, Doppler, pointing-error]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn]
 novelty_score: 3
 ---

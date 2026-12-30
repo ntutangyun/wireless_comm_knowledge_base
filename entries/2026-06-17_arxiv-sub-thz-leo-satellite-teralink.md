@@ -9,7 +9,7 @@ title_zh: "亚太赫兹 LEO 卫星通信：愿景、机遇与挑战——迈向�
 url: "https://arxiv.org/abs/2606.15410"
 source_quality: full
 topics: [LEO, sub-THz, terahertz, inter-satellite-link, backhaul, mmWave, optical-laser, TeraLink, NASA-CSLI]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-direct-device]
 novelty_score: 3
 cover: "https://arxiv.org/html/2606.15410v2/ChannelCapacity.png"

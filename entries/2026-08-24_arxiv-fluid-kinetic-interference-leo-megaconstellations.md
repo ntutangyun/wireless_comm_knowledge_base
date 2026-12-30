@@ -9,7 +9,7 @@ title_zh: "面向 LEO 巨型星座的流体动力学干扰建模——将星座�
 url: "https://arxiv.org/abs/2608.20651"
 source_quality: full
 topics: [LEO-mega-constellation, interference-modeling, stochastic-geometry, kinetic-field, orbital-caustics, outage-probability, Walker-constellation, inclination-optimization, 6G-NTN]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2608.20651v1/images/System_model.png"

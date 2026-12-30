@@ -9,7 +9,7 @@ title_zh: "面向低轨机载宽带连接网络切换的多准则目标选择"
 url: "https://arxiv.org/abs/2611.40155"
 source_quality: full
 topics: [handover, in-flight connectivity, LEO, NTN, target selection, hysteresis, Monte Carlo]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [sat-direct-device]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.40155v1/Figures/system_model.png"

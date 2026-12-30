@@ -9,7 +9,7 @@ title_zh: "面向通用化 LEO 信道预测：快速自适应时频 Mamba 框架
 url: "https://arxiv.org/abs/2611.04224"
 source_quality: full
 topics: [LEO, channel-prediction, CSI, Mamba, meta-learning, channel-aging, TR-38.821]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai, ntn]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.04224v1/scenario0424.png"

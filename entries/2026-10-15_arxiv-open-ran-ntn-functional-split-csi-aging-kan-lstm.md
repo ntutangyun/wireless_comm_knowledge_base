@@ -9,7 +9,7 @@ title_zh: "面向 Open-RAN NTN 的 CSI 老化感知功能拆分优化与 KAN-LST
 url: "https://arxiv.org/abs/2610.15178"
 source_quality: abstract
 topics: [Open-RAN, NTN, functional-split, CSI-aging, KAN-LSTM]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 ---

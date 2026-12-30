@@ -9,7 +9,7 @@ title_zh: "Starlight：面向星地量子网络的 Whittle 驱动保真度救援
 url: "https://arxiv.org/abs/2611.17865"
 source_quality: abstract-plus-intro
 topics: [quantum internet, entanglement routing, LEO, restless multi-armed bandit, Whittle index, satellite-terrestrial]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.17865v1/overview.png"

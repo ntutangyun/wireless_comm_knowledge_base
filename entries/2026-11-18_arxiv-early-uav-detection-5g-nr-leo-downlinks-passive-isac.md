@@ -9,7 +9,7 @@ title_zh: "利用 5G NR LEO 下行链路进行无源 ISAC 的无人机早期探�
 url: "https://arxiv.org/abs/2611.20859"
 source_quality: full
 topics: [passive-ISAC, 5G-NR-NTN, LEO, UAV-detection, Doppler-rate, keystone, TR-38.821, n256]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 ---

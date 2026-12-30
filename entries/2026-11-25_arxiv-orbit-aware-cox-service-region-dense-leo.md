@@ -9,7 +9,7 @@ title_zh: "从覆盖足迹到服务区域：基于轨道感知 Cox 点过程的�
 url: "https://arxiv.org/abs/2611.29119"
 source_quality: full
 topics: [LEO, Cox-point-process, service-region, Voronoi, stochastic-geometry, Walker-constellation, user-rate]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.29119v1/fig01.png"

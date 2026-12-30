@@ -9,7 +9,7 @@ title_zh: "BRIDGE：数字孪生辅助的 LEO 卫星跳波束深度强化学习�
 url: "https://arxiv.org/abs/2607.03859"
 source_quality: full
 topics: [LEO, beam-hopping, DRL, digital-twin, QoS, adversarial-robustness]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 2
 cover: "https://arxiv.org/html/2607.03859v1/sce_1.png"

@@ -1349,6 +1349,7 @@
   .sota .ev.ev-emu { background: var(--warn-bg); color: var(--warn); }
   .sota .ev.ev-sim { background: var(--mute-bg); color: var(--mute); }
   .sota .ev.ev-claim { background: var(--claim-bg); color: var(--claim); }
+  .sota .ev.ev-new { background: var(--accent); color: var(--accent-fg); margin-left: 4px; }
   .sota .ev.ev-base { background: transparent; color: var(--fg-2); border: 1px dashed var(--border-strong); margin-left: 4px; }
   .sota a { color: var(--link); text-decoration: none; font-weight: 500; }
   .sota a:hover { text-decoration: underline; }
@@ -1378,7 +1379,7 @@
 </head>
 <body>
 
-<script src="kb.js?v=1899d73c" onerror="window.__KB_JS_FAILED=true"></script>
+<script src="kb.js?v=caf55467" onerror="window.__KB_JS_FAILED=true"></script>
 <script src="sources.js?v=c3464d32" onerror="window.__SRC_JS_FAILED=true"></script>
 <script src="taxonomy.js?v=342b2242" onerror="window.__TAX_JS_FAILED=true"></script>
 <!-- Mermaid for per-topic mindmap rendering. Two scripts:
@@ -1770,6 +1771,7 @@ function readUrlState() {
   if (params.has("topics")) state.filters.topics = new Set(params.get("topics").split(",").filter(Boolean));
   if (params.has("lang")) state.lang = params.get("lang");
   if (params.has("entry")) state._pendingEntry = params.get("entry");
+  if (params.has("thread")) state._pendingThread = params.get("thread");
 }
 function writeUrlState() {
   const p = new URLSearchParams();
@@ -1843,7 +1845,7 @@ async function load() {
     state.entries = data.entries || [];
     state.topicCounts = data.topic_counts || {};
     state.topicsVocab = data.topics_vocab || { stacks: [], topics: [] };
-    state.topicsAggregate = data.topics_aggregate || {};
+    state.topicsAggregate = data.topics_aggregate || {}; state.lastScanned = data.last_scanned || "";
     document.getElementById("stats").textContent =
       `${state.entries.length} ${t().entries_label} · ${t().last_updated} ${data.last_updated || "—"}` +
       (data.last_scanned ? ` · ${t().last_scanned} ${data.last_scanned}` : "");
@@ -2231,13 +2233,15 @@ function renderSota(sota, tid) {
     : { head: "State of the art", rev: "reviewed", threads: "questions", res: "Known results", app: "Approaches", tl: "How the frontier moved", ship: "Products and open source", open: "Not yet shown",
         c_res: "Result", c_cond: "Conditions", c_ev: "Evidence", c_who: "Source", a_name: "Approach", a_idea: "Idea", a_plus: "Strength", a_minus: "Limit", a_ref: "Representative work",
         note: "Results read within this knowledge base's coverage; results under different conditions are listed side by side and are not ranked.", nores: "No comparable numeric result for this question yet.", recs: "results" };
+  const scanned = Date.parse(state.lastScanned || "") || Date.now();
+  const isNew = (d) => !!d && (scanned - Date.parse(d)) <= 14 * 864e5;
   const threads = sota.threads.map((th, i) => {
     const metrics = {}; (th.metrics || []).forEach(m => { metrics[m.id] = m; });
     const boards = (th.scoreboard || []).filter(b => (b.records || []).length).map(b => {
       const m = metrics[b.metric] || {};
       const rows = b.records.map(r => {
         const ev = SOTA_EV[r.evidence] || [r.evidence, r.evidence, ""];
-        return `<tr><td class="val">${escHTML(r.value_text || String(r.value))}${r.baseline ? ` <span class="ev ev-base">${zh ? "对照基线" : "baseline"}</span>` : ""}</td>
+        return `<tr><td class="val">${escHTML(r.value_text || String(r.value))}${isNew(r.added) ? ` <span class="ev ev-new">${zh ? "新" : "new"}</span>` : ""}${r.baseline ? ` <span class="ev ev-base">${zh ? "对照基线" : "baseline"}</span>` : ""}</td>
           <td data-l="${L.c_cond}">${escHTML(sotaL(r, "conditions"))}</td>
           <td><span class="ev ${ev[2]}">${escHTML(zh ? ev[0] : ev[1])}</span></td>
           <td class="who">${sotaLink(r, tid, r.who)}<br>${escHTML(r.date || "")}</td></tr>`;
@@ -2279,7 +2283,7 @@ function renderSota(sota, tid) {
       <div class="sota-tile"><b>${nSrc}</b><span>${zh ? "个不同来源" : "distinct sources"}</span></div>
     </div>`;
   return `<section class="sota">
-    <div class="sota-top"><h2>${L.head}</h2><span class="meta">${L.rev} ${escHTML(sota.last_reviewed || "")}</span></div>
+    <div class="sota-top"><h2>${L.head}</h2><span class="meta">${L.rev} ${escHTML(sota.last_reviewed || "")}${sota.last_updated ? ` · ${zh ? "更新于" : "updated"} ${escHTML(sota.last_updated)}` : ""}</span></div>
     <p class="sota-rule">${L.note}</p>
     ${tiles}
     <ol class="sota-index">${index}</ol>

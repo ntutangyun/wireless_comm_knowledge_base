@@ -9,7 +9,7 @@ title_zh: "面向太阳能供电无蜂窝 LEO 卫星的电池感知速率分裂�
 url: "https://arxiv.org/abs/2609.09445"
 source_quality: full
 topics: [rate-splitting-multiple-access, cell-free-satellite, energy-harvesting, battery-management, Lyapunov-optimization, LEO-downlink]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.09445v2/SM1.png"

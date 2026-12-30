@@ -9,7 +9,7 @@ title_zh: "含非互易 BD-RIS 的全双工低轨卫星系统有限码长 URLLC 
 url: "https://arxiv.org/abs/2612.08085"
 source_quality: full
 topics: [LEO, in-band full-duplex, BD-RIS, non-reciprocal, URLLC, finite blocklength, self-interference, beamforming]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn]
 novelty_score: 2
 ---

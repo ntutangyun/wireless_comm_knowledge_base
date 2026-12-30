@@ -9,7 +9,7 @@ title_zh: "面向集成 6G 地面/非地面网络的流量感知 QoS-能耗权�
 url: "https://arxiv.org/abs/2609.22288"
 source_quality: full
 topics: [TN-NTN, HAPS, LEO, BLASTER, resource-allocation, energy-efficiency, base-station-sleep]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn]
 novelty_score: 3
 ---

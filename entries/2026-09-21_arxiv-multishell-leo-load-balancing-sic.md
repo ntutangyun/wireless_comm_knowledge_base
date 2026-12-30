@@ -9,7 +9,7 @@ title_zh: "多壳层 LEO 卫星网络中结合串行干扰消除的负载均衡"
 url: "https://arxiv.org/abs/2609.11033"
 source_quality: full
 topics: [multi-shell-LEO, stochastic-geometry, load-balancing, SIC, full-frequency-reuse]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.11033v1/system_model.png"
 cover_kind: figure

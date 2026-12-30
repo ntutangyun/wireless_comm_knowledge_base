@@ -9,7 +9,7 @@ title_zh: "采用自由空间光星间链路的非地面网络中面向时延敏
 url: "https://arxiv.org/abs/2610.31802"
 source_quality: full
 topics: [resource-slicing, FSO, inter-satellite-link, multi-hop, tail-latency, time-frequency-reservation, GLOBECOM]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [ntn]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.31802v1/system_model.png"

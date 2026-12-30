@@ -9,7 +9,7 @@ title_zh: "面向 LEO 网络的 RSMA 双基地 ISAC：全息孔径与流体天�
 url: "https://arxiv.org/abs/2609.08006"
 source_quality: full
 topics: [ISAC, rate-splitting-multiple-access, reconfigurable-holographic-surface, fluid-antenna-system, bistatic-sensing, LEO-satellite-PHY, ergodic-performance-analysis]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.08006v1/fig1_sysmo1.png"

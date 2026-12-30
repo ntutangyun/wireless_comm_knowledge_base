@@ -9,7 +9,7 @@ title_zh: "BIER-DC：面向低轨星座在轨太空数据中心的无状态组�
 url: "https://arxiv.org/abs/2610.19462"
 source_quality: full
 topics: [space-data-center, multicast, BIER, inter-satellite-link, LEO]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.19462v1/img/named_h3_cells_oneweb_snp_starlink_gateways.png"

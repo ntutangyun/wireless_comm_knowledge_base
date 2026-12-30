@@ -9,7 +9,7 @@ title_zh: "HYDRA：量化针对低轨卫星网络高效链路洪泛攻击所需�
 url: "https://arxiv.org/abs/2609.15693"
 source_quality: full
 topics: [LEO, link-flooding-attack, botnet, DDoS, inter-satellite-links, network-resilience]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.15693v1/forpaper_illustration.png"

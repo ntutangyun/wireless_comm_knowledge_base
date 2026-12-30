@@ -9,7 +9,7 @@ title_zh: "面向混合地面-卫星量子网络的双目标路由框架"
 url: "https://arxiv.org/abs/2609.19561"
 source_quality: full
 topics: [quantum-networking, entanglement-distribution, Pareto-routing, optical-ground-stations, Starlink-TLE]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.19561v1/terres_figx.png"
 cover_kind: figure

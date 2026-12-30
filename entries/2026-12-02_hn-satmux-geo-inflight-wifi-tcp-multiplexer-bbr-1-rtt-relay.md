@@ -9,7 +9,7 @@ title_zh: "Satmux：面向地球静止轨道（GEO）机上 Wi-Fi 的开源 TCP 
 url: https://news.ycombinator.com/item?id=50686422
 source_quality: partial
 topics: [inflight connectivity, GEO satellite, TCP multiplexing, BBR, performance enhancing proxy, Inmarsat GX]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 2
 ---

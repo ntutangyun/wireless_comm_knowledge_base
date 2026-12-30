@@ -9,7 +9,7 @@ title_zh: "低轨卫星光下行地面段：口径与站点分集的取舍"
 url: "https://arxiv.org/abs/2612.26836"
 source_quality: full
 topics: [optical ground station, free-space optics, site diversity, LEO downlink, link budget]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: [ntn]
 novelty_score: 3
 ---

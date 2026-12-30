@@ -9,7 +9,7 @@ title_zh: "卫星网络的软件定义互联网集成（SDISN）"
 url: "https://arxiv.org/abs/2611.25837"
 source_quality: full
 topics: [LEO, inter-satellite-links, IP-routing, SDN, encapsulation, gateways, traffic-engineering]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [starlink]
 novelty_score: 3
 ---

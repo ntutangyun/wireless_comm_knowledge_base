@@ -9,7 +9,7 @@ title_zh: "卫星搭载超表面反射通信网络中基于物理信息深度学
 url: "https://arxiv.org/abs/2611.26068"
 source_quality: full
 topics: [LEO, metasurface, RSMA, outage-probability, physics-informed, deep-learning, stochastic-geometry]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.26068v1/figs/system_model.png"

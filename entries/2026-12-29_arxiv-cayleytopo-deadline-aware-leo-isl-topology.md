@@ -9,7 +9,7 @@ title_zh: "CayleyTopo：面向截止时间的低轨卫星网络星间链路拓�
 url: "https://arxiv.org/abs/2612.44460"
 source_quality: full
 topics: [LEO, ISL, topology-design, in-orbit-computing, OneWeb, Starlink]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.44460v1/figs/fig_polar_mechanism.png"

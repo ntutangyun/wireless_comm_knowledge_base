@@ -9,7 +9,7 @@ title_zh: "Walker-Delta星座中星间路径选择策略的性能评估"
 url: "https://arxiv.org/abs/2606.23135"
 source_quality: abstract_only
 topics: [LEO, inter-satellite-link, routing, Walker-Delta, constellation, path-selection]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 2
 ---

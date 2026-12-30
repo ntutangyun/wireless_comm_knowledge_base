@@ -9,7 +9,7 @@ title_zh: "多 LEO 卫星辅助通信的随机几何分析与优化"
 url: "https://arxiv.org/abs/2610.31373"
 source_quality: full
 topics: [stochastic-geometry, binomial-point-process, shadowed-Rician, serial-transmission, satellite-failure, handover-delay, success-probability]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [ntn]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.31373v1/figure1.png"

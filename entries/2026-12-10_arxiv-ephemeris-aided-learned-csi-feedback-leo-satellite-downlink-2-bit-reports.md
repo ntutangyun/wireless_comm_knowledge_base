@@ -9,7 +9,7 @@ title_zh: "只反馈轨道无法预测的部分：面向低轨卫星下行链路
 url: "https://arxiv.org/abs/2612.14136"
 source_quality: abstract_only
 topics: [LEO, CSI feedback, ephemeris, multi-user precoding, WMMSE, recurrent network, feedback delay]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 ---

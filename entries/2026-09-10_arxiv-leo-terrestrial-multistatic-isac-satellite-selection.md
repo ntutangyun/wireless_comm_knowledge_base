@@ -9,7 +9,7 @@ title_zh: "LEO-地面协同多基地 ISAC：均方根 CRLB 随协作卫星数量
 url: "https://arxiv.org/abs/2609.09784"
 source_quality: full
 topics: [ISAC, multistatic-sensing, Cramer-Rao-lower-bound, stochastic-geometry, Walker-constellation, satellite-selection, 3D-localisation]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.09784v1/sm1.png"

@@ -9,7 +9,7 @@ title_zh: "面向星间光链路的解析信道建模与稳定性感知优化"
 url: "https://arxiv.org/abs/2609.17431"
 source_quality: full
 topics: [optical-ISL, pointing-jitter, free-space-optics, outage-probability]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.17431v1/FFIP_Exact_vs_approximation_Zoomed.png"

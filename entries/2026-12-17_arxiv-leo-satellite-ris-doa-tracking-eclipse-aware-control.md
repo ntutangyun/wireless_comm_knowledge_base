@@ -9,7 +9,7 @@ title_zh: "通过联合波达方向跟踪与日蚀感知控制实现节能的 LE
 url: "https://arxiv.org/abs/2612.20997"
 source_quality: partial
 topics: [reconfigurable intelligent surface, Ka-band, DoA tracking, eclipse battery, Lyapunov optimization, solar-powered RIS, LEO downlink]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-direct-device]
 novelty_score: 3
 ---

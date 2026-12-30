@@ -9,7 +9,7 @@ title_zh: "考虑云衰减的 RIS 辅助光/射频协同卫星连接：可行性
 url: "https://arxiv.org/abs/2612.34672"
 source_quality: full
 topics: [LEO, NTN, free-space-optics, RIS, HAP, Ka-band, resource-allocation]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: []
 novelty_score: 2
 cover: "https://arxiv.org/html/2612.34672v1/SystemModel.png"

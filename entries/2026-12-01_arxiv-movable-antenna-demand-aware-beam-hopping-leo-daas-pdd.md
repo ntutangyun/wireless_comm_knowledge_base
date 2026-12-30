@@ -9,7 +9,7 @@ title_zh: "基于可移动天线的低轨卫星通信需求感知波束跳变设
 url: "https://arxiv.org/abs/2611.36420"
 source_quality: full
 topics: [beam hopping, movable antenna, LEO downlink, beamforming, inter-cell interference, penalty dual decomposition]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.36420v1/fig1_system_model.png"

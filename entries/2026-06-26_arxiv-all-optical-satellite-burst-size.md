@@ -9,7 +9,7 @@ title_zh: "全光卫星网络中可达到的最大突发大小"
 url: "https://arxiv.org/abs/2606.27050"
 source_quality: abstract_only
 topics: [optical-burst-switching, all-optical, inter-satellite-link, WDM, LEO, free-space-optics]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: []
 novelty_score: 2
 cover: "https://arxiv.org/html/2606.27050v1/Figures/Results/Burst_Loss_Curves.png"

@@ -9,7 +9,7 @@ title_zh: "先软后硬：LEO 卫星网络的联合链路关联与预编码优�
 url: "https://arxiv.org/abs/2611.10482"
 source_quality: full
 topics: [LEO, link association, precoding, Sinkhorn, optimal transport, Doppler, multi-satellite MU-MIMO]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.10482v1/fig_system_model.png"

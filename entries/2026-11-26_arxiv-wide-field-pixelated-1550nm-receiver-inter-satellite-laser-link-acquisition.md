@@ -9,7 +9,7 @@ title_zh: "面向星间激光链路的类高能物理 1550 nm 宽视场像素化
 url: "https://arxiv.org/abs/2611.28071"
 source_quality: full
 topics: [inter-satellite-links, optical-ISL, link-acquisition, InGaAs-pixel-array, angle-of-arrival, beacon-detection, radiation-lifetime]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.28071v1/figures_en/figB_concept_receiver.png"

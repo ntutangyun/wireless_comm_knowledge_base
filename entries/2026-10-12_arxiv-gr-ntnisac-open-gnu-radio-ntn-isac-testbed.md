@@ -9,7 +9,7 @@ title_zh: "gr-ntnisac：面向非地面网络集成感知与通信（NTN-ISAC）
 url: "https://arxiv.org/abs/2610.11307"
 source_quality: abstract_only
 topics: [NTN, ISAC, GNU-Radio, LEO, Doppler, testbed]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.11307v1/geometry.png"

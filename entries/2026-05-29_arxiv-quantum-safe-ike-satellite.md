@@ -9,7 +9,7 @@ title_zh: "面向卫星通信的高效抗量子 IKE 协议"
 url: "https://arxiv.org/abs/2605.28660"
 source_quality: abstract_only
 topics: [satellite-security, IKE, IKEv2, post-quantum, PQC, key-exchange, harvest-now-decrypt-later]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [sat-iot]
 novelty_score: 3
 ---

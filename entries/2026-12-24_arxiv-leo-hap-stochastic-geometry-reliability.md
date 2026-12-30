@@ -9,7 +9,7 @@ title_zh: "LEO 卫星与高空平台（HAP）融合网络的大尺度建模与�
 url: "https://arxiv.org/abs/2612.37044"
 source_quality: full
 topics: [LEO, HAPS, NTN, stochastic-geometry, FSO, slotted-ALOHA]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [starlink]
 novelty_score: 2
 cover: "https://arxiv.org/html/2612.37044v1/Fig3.png"

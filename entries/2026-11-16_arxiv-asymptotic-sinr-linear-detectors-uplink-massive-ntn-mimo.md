@@ -9,7 +9,7 @@ title_zh: "上行大规模 NTN MIMO 传输中线性检测器的渐近 SINR 分�
 url: "https://arxiv.org/abs/2611.16851"
 source_quality: full
 topics: [NTN, massive MIMO, random matrix theory, semi-blind channel estimation, MMSE, MRC, LEO uplink]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.16851v1/new_new_fig_NMSE_N.png"

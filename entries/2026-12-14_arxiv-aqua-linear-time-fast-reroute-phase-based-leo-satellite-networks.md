@@ -9,7 +9,7 @@ title_zh: "Aqua：面向卫星网络的线性时间快速重路由框架"
 url: "https://arxiv.org/abs/2612.16756"
 source_quality: full
 topics: [fast reroute, inter-satellite link failure, Walker-Delta constellation, phase-based routing, PB-FRR, recovery path computation]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.16756v1/figures/topo.png"

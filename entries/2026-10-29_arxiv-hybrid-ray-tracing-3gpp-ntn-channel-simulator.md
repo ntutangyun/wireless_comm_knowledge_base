@@ -9,7 +9,7 @@ title_zh: "面向非地面网络的开源射线追踪与 3GPP 混合信道仿真
 url: "https://arxiv.org/abs/2610.37536"
 source_quality: full
 topics: [NTN, channel-model, ray-tracing, Sionna-RT, TR-38.811, OpenNTN, spatial-consistency, Doppler, open-source]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-direct-device]
 novelty_score: 2
 cover: "https://arxiv.org/html/2610.37536v1/figures/software_architecture.png"

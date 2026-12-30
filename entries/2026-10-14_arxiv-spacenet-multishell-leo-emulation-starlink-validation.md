@@ -9,7 +9,7 @@ title_zh: "超越理想化轨道：面向低轨卫星星座的真实网络拓扑
 url: "https://arxiv.org/abs/2610.03623"
 source_quality: full
 topics: [SpaceNet, Mininet, multi-shell, congestion-routing, Starlink, emulation]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [starlink]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.03623v1/figures/total_architecture.png"

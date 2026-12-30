@@ -9,7 +9,7 @@ title_zh: "SpaceX 将其在轨算力星座命名为 \"Starmind\"，并联合英�
 url: "https://docs.fcc.gov/public/attachments/DA-26-113A1.txt"
 source_quality: full
 topics: [orbital-data-center, Starmind, AI1, SpaceX, Nvidia, optical-inter-satellite-links, Ka-band-feeder, NGSO-licensing, in-orbit-compute, Starlink-mesh]
-topic_primary: leo-constellations
+topic_primary: sat-ai
 topics_secondary: [sat-ai, ngso-regulation, starlink]
 novelty_score: 3
 ---

@@ -9,7 +9,7 @@ title_zh: "干扰图辅助的多智能体强化学习用于波束跳变低轨卫
 url: "https://arxiv.org/abs/2610.28248"
 source_quality: full
 topics: [beam-hopping, QMIX, graph-convolution, interference-management, resource-allocation, LEO]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-ai]
 novelty_score: 3
 ---

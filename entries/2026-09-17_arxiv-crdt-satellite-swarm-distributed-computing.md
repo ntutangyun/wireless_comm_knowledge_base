@@ -9,7 +9,7 @@ title_zh: "面向卫星集群的分布式计算框架"
 url: "https://arxiv.org/abs/2609.18839"
 source_quality: full
 topics: [distributed-space-systems, CRDT, satellite-swarms, SSA]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 ---

@@ -9,7 +9,7 @@ title_zh: "面向低轨宽带 LoS-MIMO 系统的硬件友好基带设计与性�
 url: "https://arxiv.org/abs/2610.19639"
 source_quality: full
 topics: [LoS-MIMO, OFDM, effective-channel-throughput, LDPC, space-to-Earth-downlink]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.19639v1/figure_all_1.png"

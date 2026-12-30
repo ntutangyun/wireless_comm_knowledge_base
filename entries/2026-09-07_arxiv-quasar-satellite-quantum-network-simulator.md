@@ -9,7 +9,7 @@ title_zh: "QUASAR：面向卫星量子纠缠分发的轻量级事件驱动仿真
 url: "https://arxiv.org/abs/2609.04920"
 source_quality: full
 topics: [quantum-networking, entanglement-distribution, LEO-constellation-simulator, orbital-propagation, optical-transmittance, quantum-memory-decoherence, spatiotemporal-routing, discrete-event-simulation, SimQN]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.04920v1/overview1.png"

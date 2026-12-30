@@ -9,7 +9,7 @@ title_zh: "面向空间载荷的嵌入式 ARM 平台上开源 O-RAN 与 5G NTN �
 url: "https://arxiv.org/abs/2611.25206"
 source_quality: full
 topics: [NTN, regenerative-payload, O-RAN, near-RT-RIC, OpenAirInterface, srsRAN, FlexRIC, ARM, SWaP]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: [sat-direct-device]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.25206v1/oran_ntn_testbed.png"

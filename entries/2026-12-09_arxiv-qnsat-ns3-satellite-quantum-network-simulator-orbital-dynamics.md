@@ -9,7 +9,7 @@ title_zh: "QNSat：含轨道动力学与完整经典网络协议栈的卫星量�
 url: "https://arxiv.org/abs/2612.09938"
 source_quality: full
 topics: [satellite quantum network, entanglement distribution, entanglement swapping, ns-3, DSS-SIM, discrete-event simulation, LEO]
-topic_primary: leo-constellations
+topic_primary: leo-optical-links
 topics_secondary: []
 novelty_score: 3
 ---

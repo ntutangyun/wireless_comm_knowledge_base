@@ -9,7 +9,7 @@ title_zh: "多 LEO 卫星簇中频谱效率与定位精度的一致性"
 url: "https://arxiv.org/abs/2610.13526"
 source_quality: abstract_only
 topics: [LEO, NTN, positioning, spectral-efficiency, PEB, ISAC]
-topic_primary: leo-constellations
+topic_primary: sat-direct-device
 topics_secondary: [sat-direct-device]
 novelty_score: 3
 ---

@@ -9,7 +9,7 @@ title_zh: "基于强化学习多列选择策略与分支定价的 LEO 卫星网�
 url: "https://arxiv.org/abs/2611.29129"
 source_quality: abstract_only
 topics: [LEO, handover, branch-and-price, column-generation, reinforcement-learning, Starlink-Gen1]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.29129v1/Motiv_1.png"

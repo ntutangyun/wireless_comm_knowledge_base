@@ -9,7 +9,7 @@ title_zh: "分层天地协同网络：架构设计与部署"
 url: "https://arxiv.org/abs/2610.28459"
 source_quality: abstract_only
 topics: [space-ground-integrated-network, 6G, LEO, hierarchical-architecture, service-aware-deployment, IEEE-Network]
-topic_primary: leo-constellations
+topic_primary: leo-networking
 topics_secondary: [ntn]
 novelty_score: 2
 ---

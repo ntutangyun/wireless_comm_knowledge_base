@@ -9,7 +9,7 @@ title_zh: "LEO 卫星网络快速波束布放中天线波束方向图模型的�
 url: "https://arxiv.org/abs/2610.18930"
 source_quality: abstract-only
 topics: [LEO, beam-placement, antenna-pattern, graph-coloring, 3GPP-TR-37.842]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 2
 cover: "https://arxiv.org/html/2610.18930v1/Figure1.png"

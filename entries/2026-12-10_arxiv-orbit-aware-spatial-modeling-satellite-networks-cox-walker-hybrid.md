@@ -9,7 +9,7 @@ title_zh: "面向卫星网络的轨道感知空间建模：从点到轨道"
 url: "https://arxiv.org/abs/2612.11793"
 source_quality: full
 topics: [stochastic geometry, Cox process, Walker constellation, orbital planes, handover, Starlink, OneWeb]
-topic_primary: leo-constellations
+topic_primary: leo-phy-capacity
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2612.11793v1/fig1.png"

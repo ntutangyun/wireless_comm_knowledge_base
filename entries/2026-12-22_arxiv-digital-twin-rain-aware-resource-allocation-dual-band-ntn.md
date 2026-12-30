@@ -9,7 +9,7 @@ title_zh: "利用数字孪生实现多频段非地面网络的雨衰感知资源
 url: "https://arxiv.org/abs/2612.30447"
 source_quality: full
 topics: [LEO, VLEO, NTN, direct-to-device, K-band, S-band, rain attenuation, digital twin, resource allocation, pilot-based sensing]
-topic_primary: leo-constellations
+topic_primary: sat-direct-device
 topics_secondary: [ntn, sat-direct-device]
 novelty_score: 3
 ---
