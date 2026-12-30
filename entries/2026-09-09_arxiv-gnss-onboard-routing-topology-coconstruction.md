@@ -9,7 +9,7 @@ title_zh: "迈向自主 GNSS 组网：低复杂度星上路由与拓扑—路由
 url: "https://arxiv.org/abs/2609.07056"
 source_quality: full
 topics: [GNSS-inter-satellite-links, onboard-routing, contact-graph-routing, topology-routing-co-construction, autonomous-orbit-determination, BeiDou, time-slotted-networking]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.07056v2/System_model.png"

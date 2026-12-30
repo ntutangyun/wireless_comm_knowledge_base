@@ -9,7 +9,7 @@ title_zh: "信号设计对 GNSS 与 LEO-PNT L1 频段捕获复杂度的影响：
 url: "https://arxiv.org/abs/2610.26353"
 source_quality: abstract-only
 topics: [LEO-PNT, GNSS, Xona-Pulsar, signal-acquisition, spreading-code, integration-time, snapshot-receiver, low-power]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: []
 novelty_score: 3
 ---

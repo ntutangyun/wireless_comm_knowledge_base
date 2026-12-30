@@ -5843,7 +5843,7 @@ window.KB_DATA = {
     "home-cluster": 1
   },
   "primary_topic_counts": {
-    "leo-constellations": 180,
+    "leo-constellations": 170,
     "cellular-ai": 99,
     "uwb-ranging": 99,
     "wifi8-uhr": 88,
@@ -5852,19 +5852,20 @@ window.KB_DATA = {
     "6g-vision": 85,
     "open-ran": 82,
     "sensing-csi": 81,
-    "sat-ai": 80,
-    "sat-direct-device": 74,
+    "sat-direct-device": 73,
     "cellular-security": 72,
     "nearlink-sle": 67,
+    "sat-ai": 64,
     "wifi7-deployment": 56,
-    "ngso-regulation": 47,
+    "ngso-regulation": 45,
     "amp-iot": 41,
     "nearlink-slb": 38,
     "spectrum-policy": 38,
-    "starlink": 37,
+    "starlink": 36,
     "cellular-massive-mimo": 34,
     "mapc-cosr": 34,
     "network-slicing": 31,
+    "sat-gnss-pnt": 30,
     "bt-security": 28,
     "compute-offloading": 27,
     "bt-le": 26,
@@ -6060,7 +6061,8 @@ window.KB_DATA = {
           "sat-iot",
           "sat-direct-device",
           "sat-ai",
-          "ngso-regulation"
+          "ngso-regulation",
+          "sat-gnss-pnt"
         ]
       },
       {
@@ -6332,7 +6334,8 @@ window.KB_DATA = {
           "sat-iot",
           "sat-direct-device",
           "sat-ai",
-          "ngso-regulation"
+          "ngso-regulation",
+          "sat-gnss-pnt"
         ]
       },
       "bluetooth": {
@@ -6788,6 +6791,15 @@ window.KB_DATA = {
         "label_zh": "非静止轨道监管与协调",
         "description_en": "ITU/FCC regulatory framework for NGSO systems: spectrum sharing, interference protection, orbit debris mitigation, and multi-administration coordination.",
         "description_zh": "ITU/FCC 对非静止轨道（NGSO）系统的监管框架：频谱共享、干扰保护、轨道碎片减缓及多行政辖区协调。"
+      },
+      {
+        "id": "sat-gnss-pnt",
+        "technology": "satellite",
+        "stack": "sat-cross",
+        "label_en": "GNSS & Satellite PNT",
+        "label_zh": "卫星导航与定位授时 (GNSS / PNT)",
+        "description_en": "Satellite positioning, navigation and timing: GNSS signals and receivers, interference, jamming and spoofing with their detection and localization, integrity monitoring, and LEO-based PNT.",
+        "description_zh": "卫星定位、导航与授时：GNSS 信号与接收机，干扰、压制与欺骗及其检测和定位，完好性监测，以及低轨 PNT。"
       },
       {
         "id": "bt-le",
@@ -11344,7 +11356,6 @@ window.KB_DATA = {
         "2026-12-14_arxiv-national-view-starlink-pricing-affordability-dynamic-pricing-bead",
         "2026-11-30_satnews-starlink-south-africa-icasa-cease-desist-30-percent-equity-licensing-deadlock",
         "2026-11-16_starship-flight15-26-starlink-v3-ship-caught-booster-lost",
-        "2026-11-12_arxiv-starlink-pseudorange-pnt-mock-fused-leo-gnss",
         "2026-11-10_arxiv-starloc-geographic-locator-ipv6-starlink",
         "2026-11-10_arxiv-risk-controlled-throughput-forecasting-reproduction-leo-starlink",
         "2026-11-06_hn-starlink-terminal-80k-hops-per-second-uplink-downlink-channel-pairing",
@@ -11434,7 +11445,6 @@ window.KB_DATA = {
           "2026-12-04_arxiv-starlink-direct-to-cell-beam-reconfigurations-lte-handover-failures",
           "2026-12-02_arxiv-starlink-ku-band-downlink-mcs5-broadcast-control-messages-decoded",
           "2026-12-14_arxiv-national-view-starlink-pricing-affordability-dynamic-pricing-bead",
-          "2026-11-12_arxiv-starlink-pseudorange-pnt-mock-fused-leo-gnss",
           "2026-11-10_arxiv-starloc-geographic-locator-ipv6-starlink",
           "2026-11-10_arxiv-risk-controlled-throughput-forecasting-reproduction-leo-starlink",
           "2026-11-06_arxiv-starworld-cross-layer-world-model-starlink-abr",
@@ -11512,7 +11522,6 @@ window.KB_DATA = {
         "2026-12-09_satnews-amazon-leo-space42-connect-uae-ka-band-leo-broadband",
         "2026-12-09_arxiv-qnsat-ns3-satellite-quantum-network-simulator-orbital-dynamics",
         "2026-12-08_arxiv-power-efficient-leo-satellite-ais-demodulator-adaptive-skip-pb-ref",
-        "2026-12-08_arxiv-volume-greedy-cached-tetrahedral-gdop-gnss-leo-pnt-satellite-selection",
         "2026-12-07_arxiv-lamt-layered-multibeam-transmission-thousand-beam-leo",
         "2026-12-04_arxiv-digital-twin-leo-beam-pointing-control-link-degradation",
         "2026-12-02_hn-satmux-geo-inflight-wifi-tcp-multiplexer-bbr-1-rtt-relay",
@@ -11535,7 +11544,6 @@ window.KB_DATA = {
         "2026-11-23_arxiv-hpaa-hierarchical-sdn-traffic-engineering-regenerative-payloads",
         "2026-11-23_arxiv-continuum-boundary-state-time-triggered-scheduling-leo",
         "2026-12-09_arxiv-fbl-urllc-beamforming-full-duplex-leo-non-reciprocal-bd-ris",
-        "2026-11-30_techtimes-eutelsat-network-solutions-space-force-warrior-plans-oneweb-award-alternative-pnt",
         "2026-11-18_arxiv-risk-aware-handover-ntn-connect-simulator-leo",
         "2026-11-18_arxiv-early-uav-detection-5g-nr-leo-downlinks-passive-isac",
         "2026-11-16_ula-vulcan-leo-1-anomaly-40-amazon-leo-satellites-lost",
@@ -11556,7 +11564,6 @@ window.KB_DATA = {
         "2026-11-05_ses-meosphere-pathfinder-1-bidirectional-optical-link",
         "2026-11-05_arxiv-evo-tfmamba-leo-channel-prediction-rapid-adaptation",
         "2026-11-04_amazon-leo-under-400-satellites-vulcan-return-nov-13",
-        "2026-11-10_arxiv-leo-signals-of-opportunity-doppler-positioning-sionnantn-rt",
         "2026-11-03_mda-space-aurora-phased-array-first-66-iris2-satellites",
         "2026-11-04_arxiv-sub-thz-leo-satellite-doppler-shift-major-challenge",
         "2026-11-02_telesat-lightspeed-delayed-mid-2028-pathfinder-software",
@@ -11568,13 +11575,11 @@ window.KB_DATA = {
         "2026-10-27_arxiv-dt-stable-digital-twin-oran-ntn-tn-coexistence-28ghz",
         "2026-10-26_arxiv-stochastic-geometry-serial-multi-leo-serving-satellites",
         "2026-10-26_arxiv-resource-slicing-time-sensitive-traffic-leo-fso-isl",
-        "2026-10-23_arxiv-half-slot-link-scheduling-open-gnss-multibeam-phased-array",
         "2026-10-22_viasat-maxwell-launch-nasa-csp-relay-demonstration",
         "2026-10-23_arxiv-hierarchical-space-ground-collaborative-network-sgcn-6g",
         "2026-10-22_arxiv-interference-graph-marl-beam-hopping-leo",
         "2026-10-22_arxiv-finite-size-cv-qkd-satellite-hybrid-noise",
         "2026-10-21_arxiv-qkd-atmospheric-channel-model-satellite-megaconstellations",
-        "2026-10-21_arxiv-leo-pnt-l1-acquisition-complexity-xona-pulsar",
         "2026-10-20_arxiv-covert-leo-downlink-shaping-symbol-level-precoding",
         "2026-10-15_hn-starshield-terminal-speed-limit-ukraine-drones",
         "2026-10-15_arxiv-leo-los-mimo-hardware-friendly-baseband",
@@ -11601,7 +11606,6 @@ window.KB_DATA = {
         "2026-09-18_esa-iris2-low-leo-quantum-key-distribution-contracts",
         "2026-09-18_arxiv-bi-objective-quantum-satellite-routing",
         "2026-09-17_arxiv-crdt-satellite-swarm-distributed-computing",
-        "2026-09-17_arxiv-xona-pulsar-spaceborne-gnss-compat",
         "2026-09-17_arxiv-optical-inter-satellite-link-channel-model",
         "2026-09-16_eutelsat-oneweb-1300-satellites-iris2-migration-strategy",
         "2026-09-21_arxiv-ai-interference-mitigation-starlink-oneweb-ile",
@@ -11611,7 +11615,6 @@ window.KB_DATA = {
         "2026-09-14_boeing-ses-o3b-mpower-constellation-complete",
         "2026-09-21_arxiv-multishell-leo-load-balancing-sic",
         "2026-09-17_arxiv-doppler-leo-navigation-gdop-geometry",
-        "2026-09-11_trustpoint-endurosat-cband-pnt-constellation",
         "2026-09-11_eutelsat-skynopy-global-akar-ground-network",
         "2026-09-11_eutelsat-oneweb-iris2-contractor-selection",
         "2026-09-10_arxiv-leo-terrestrial-multistatic-isac-satellite-selection",
@@ -11619,7 +11622,6 @@ window.KB_DATA = {
         "2026-09-09_avl-technologies-wgs-terminals-poland",
         "2026-09-09_att-amazon-leo-fiber-to-space-enterprise",
         "2026-09-09_arxiv-rsma-bistatic-isac-leo-holographic-fas",
-        "2026-09-09_arxiv-gnss-onboard-routing-topology-coconstruction",
         "2026-09-08_kymeta-dod-osprey-u8-multi-orbit-terminals",
         "2026-09-07_arxiv-quasar-satellite-quantum-network-simulator",
         "2026-09-07_arxiv-beam-hopping-traffic-forecaster-comparison",
@@ -11632,13 +11634,11 @@ window.KB_DATA = {
         "2026-09-01_rassvet-bureau1440-orbit-raising-failures",
         "2026-09-01_arxiv-decentralized-multisat-mimo-knowledge-distillation",
         "2026-09-02_arxiv-ohl-alloptical-regenerative-relay-isl",
-        "2026-08-31_arxiv-leo-beam-scheduling-com-pnt-fused",
         "2026-08-28_arxiv-sfc-aware-sagin-datalink-orchestration",
         "2026-08-29_arxiv-open-source-satellite-software-landscape",
         "2026-08-29_arxiv-rfvm-wideband-phase-shifter-satcom",
         "2026-08-25_arxiv-star-gs-truthful-gsaas-scheduling",
         "2026-08-24_arxiv-fluid-kinetic-interference-leo-megaconstellations",
-        "2026-08-20_arxiv-ground-space-gnss-reference-coordination",
         "2026-08-14_arxiv-dtsn-digital-twin-satellite-networks",
         "2026-08-15_arxiv-satellite-infrastructure-sharing-cox-boolean",
         "2026-08-15_arxiv-demand-forecast-dvb-beam-hopping-delay-jitter",
@@ -11852,7 +11852,6 @@ window.KB_DATA = {
           "2026-12-10_arxiv-decoupled-uplink-downlink-partial-handover-integrated-tn-ntn",
           "2026-12-09_arxiv-qnsat-ns3-satellite-quantum-network-simulator-orbital-dynamics",
           "2026-12-08_arxiv-power-efficient-leo-satellite-ais-demodulator-adaptive-skip-pb-ref",
-          "2026-12-08_arxiv-volume-greedy-cached-tetrahedral-gdop-gnss-leo-pnt-satellite-selection",
           "2026-12-07_arxiv-lamt-layered-multibeam-transmission-thousand-beam-leo",
           "2026-12-04_arxiv-digital-twin-leo-beam-pointing-control-link-degradation",
           "2026-12-02_arxiv-multi-criterion-handover-target-selection-leo-in-flight-connectivity",
@@ -11888,7 +11887,6 @@ window.KB_DATA = {
           "2026-11-10_arxiv-delay-doppler-sync-distributed-uplink-interference-nulling-leo",
           "2026-11-10_arxiv-beam-leakage-aware-scheduling-leo-downlink-spatial-reuse",
           "2026-11-05_arxiv-evo-tfmamba-leo-channel-prediction-rapid-adaptation",
-          "2026-11-10_arxiv-leo-signals-of-opportunity-doppler-positioning-sionnantn-rt",
           "2026-11-04_arxiv-sub-thz-leo-satellite-doppler-shift-major-challenge",
           "2026-10-29_arxiv-hybrid-ray-tracing-3gpp-ntn-channel-simulator",
           "2026-10-28_arxiv-rlnc-vs-reed-solomon-satellite-channels-crossover-bridging",
@@ -11897,12 +11895,10 @@ window.KB_DATA = {
           "2026-10-27_arxiv-dt-stable-digital-twin-oran-ntn-tn-coexistence-28ghz",
           "2026-10-26_arxiv-stochastic-geometry-serial-multi-leo-serving-satellites",
           "2026-10-26_arxiv-resource-slicing-time-sensitive-traffic-leo-fso-isl",
-          "2026-10-23_arxiv-half-slot-link-scheduling-open-gnss-multibeam-phased-array",
           "2026-10-23_arxiv-hierarchical-space-ground-collaborative-network-sgcn-6g",
           "2026-10-22_arxiv-interference-graph-marl-beam-hopping-leo",
           "2026-10-22_arxiv-finite-size-cv-qkd-satellite-hybrid-noise",
           "2026-10-21_arxiv-qkd-atmospheric-channel-model-satellite-megaconstellations",
-          "2026-10-21_arxiv-leo-pnt-l1-acquisition-complexity-xona-pulsar",
           "2026-10-20_arxiv-covert-leo-downlink-shaping-symbol-level-precoding",
           "2026-10-15_arxiv-leo-los-mimo-hardware-friendly-baseband",
           "2026-10-15_arxiv-bier-dc-stateless-multicast-space-data-centers",
@@ -11922,7 +11918,6 @@ window.KB_DATA = {
           "2026-09-23_arxiv-integrated-optical-receiver-isl-tracking",
           "2026-09-18_arxiv-bi-objective-quantum-satellite-routing",
           "2026-09-17_arxiv-crdt-satellite-swarm-distributed-computing",
-          "2026-09-17_arxiv-xona-pulsar-spaceborne-gnss-compat",
           "2026-09-17_arxiv-optical-inter-satellite-link-channel-model",
           "2026-09-21_arxiv-ai-interference-mitigation-starlink-oneweb-ile",
           "2026-09-16_arxiv-hydra-leo-link-flooding-botnet-thresholds",
@@ -11933,20 +11928,17 @@ window.KB_DATA = {
           "2026-09-10_arxiv-leo-terrestrial-multistatic-isac-satellite-selection",
           "2026-09-10_arxiv-battery-aware-rsma-solar-cellfree-leo",
           "2026-09-09_arxiv-rsma-bistatic-isac-leo-holographic-fas",
-          "2026-09-09_arxiv-gnss-onboard-routing-topology-coconstruction",
           "2026-09-07_arxiv-quasar-satellite-quantum-network-simulator",
           "2026-09-07_arxiv-beam-hopping-traffic-forecaster-comparison",
           "2026-09-03_arxiv-rotatable-antenna-multisatellite-selection",
           "2026-09-02_arxiv-doppler-fso-multicarrier-leo-ici",
           "2026-09-01_arxiv-decentralized-multisat-mimo-knowledge-distillation",
           "2026-09-02_arxiv-ohl-alloptical-regenerative-relay-isl",
-          "2026-08-31_arxiv-leo-beam-scheduling-com-pnt-fused",
           "2026-08-28_arxiv-sfc-aware-sagin-datalink-orchestration",
           "2026-08-29_arxiv-open-source-satellite-software-landscape",
           "2026-08-29_arxiv-rfvm-wideband-phase-shifter-satcom",
           "2026-08-25_arxiv-star-gs-truthful-gsaas-scheduling",
           "2026-08-24_arxiv-fluid-kinetic-interference-leo-megaconstellations",
-          "2026-08-20_arxiv-ground-space-gnss-reference-coordination",
           "2026-08-14_arxiv-dtsn-digital-twin-satellite-networks",
           "2026-08-15_arxiv-satellite-infrastructure-sharing-cox-boolean",
           "2026-08-15_arxiv-demand-forecast-dvb-beam-hopping-delay-jitter",
@@ -11974,7 +11966,6 @@ window.KB_DATA = {
           "2026-12-18_lightreading-rocket-lab-completes-iridium-acquisition",
           "2026-12-09_satnews-amazon-leo-space42-connect-uae-ka-band-leo-broadband",
           "2026-12-22_qkon-mtc-namibia-oneweb-leo-cellular-backhaul",
-          "2026-11-30_techtimes-eutelsat-network-solutions-space-force-warrior-plans-oneweb-award-alternative-pnt",
           "2026-11-16_ula-vulcan-leo-1-anomaly-40-amazon-leo-satellites-lost",
           "2026-11-19_globalstar-2r-eight-satellites-pass-initial-on-orbit-tests-orbit-raising",
           "2026-11-05_ses-meosphere-pathfinder-1-bidirectional-optical-link",
@@ -11989,7 +11980,6 @@ window.KB_DATA = {
           "2026-09-18_esa-iris2-low-leo-quantum-key-distribution-contracts",
           "2026-09-16_eutelsat-oneweb-1300-satellites-iris2-migration-strategy",
           "2026-09-14_boeing-ses-o3b-mpower-constellation-complete",
-          "2026-09-11_trustpoint-endurosat-cband-pnt-constellation",
           "2026-09-11_eutelsat-skynopy-global-akar-ground-network",
           "2026-09-11_eutelsat-oneweb-iris2-contractor-selection",
           "2026-09-09_avl-technologies-wgs-terminals-poland",
@@ -12105,7 +12095,6 @@ window.KB_DATA = {
       "diagram_mmd_en": "mindmap\n  root((Satellite direct-to-device))\n    Operators\n      Starlink direct-to-cell\n      AST SpaceMobile BlueBird\n      Apple / Globalstar SOS\n    Spectrum\n      EchoStar 65 MHz mid-band (AWS-3/4, H-Block)\n      Earlier FCC D2C spectrum denial\n    Strategy shift 2026\n      Retail Starlink Mobile ambitions\n      Possible terrestrial buildout\n    Hardware\n      Block 2 BlueBird 2,400 sq ft arrays\n      989 Mbps peak D2D measured\n    Watch\n      EchoStar transfer ~Nov 2027\n      Gen2 100x capacity claim\n      AST 45-60 satellites by end-2026\n      3GPP NTN handset support",
       "diagram_mmd_zh": "mindmap\n  root((卫星直连手机))\n    运营方\n      Starlink 直连蜂窝\n      AST SpaceMobile BlueBird\n      Apple / Globalstar 紧急求救\n    频谱\n      EchoStar 65 MHz 中频段（AWS-3/4、H-Block）\n      此前 FCC 否决 D2C 频谱申请\n    2026 战略转向\n      Starlink Mobile 零售野心\n      可能自建地面网络\n    硬件\n      Block 2 BlueBird 2,400 平方英尺阵列\n      实测 989 Mbps 峰值 D2D\n    待关注\n      EchoStar 转让 ~2027 年 11 月\n      Gen2 百倍容量宣称\n      AST 年底 45-60 颗\n      3GPP NTN 终端支持",
       "entries_primary": [
-        "2026-12-30_40c3-bare-metal-gps-jamming-spoofing",
         "2026-12-29_arxiv-ep2d-ntn-channel-prediction-dmrs-overhead",
         "2026-12-26_el-salvador-siget-starlink-direct-to-cell-concession",
         "2026-12-23_carrier-jv-selects-ast-spacemobile-d2d",
@@ -12231,11 +12220,6 @@ window.KB_DATA = {
         "2026-06-01_arxiv-uav-connectivity-cellular-vs-starlink"
       ],
       "by_type_primary": {
-        "community-signal": [
-          "2026-12-30_40c3-bare-metal-gps-jamming-spoofing",
-          "2026-12-07_x-att-fcc-comments-spacex-grain-800mhz-warehousing-question",
-          "2026-10-29_starlink-mobile-vivo-brazil-nationwide-d2d-launch"
-        ],
         "academic-paper": [
           "2026-12-29_arxiv-ep2d-ntn-channel-prediction-dmrs-overhead",
           "2026-12-27_arxiv-satellite-direct-to-smartphone-agentic-ai",
@@ -12312,6 +12296,10 @@ window.KB_DATA = {
           "2026-07-03_starlink-mobile-retail-carrier-plans",
           "2026-06-18_ast-spacemobile-bluebird-block2-launch",
           "2026-07-22_amazon-globalstar-acquisition-apple-satellite"
+        ],
+        "community-signal": [
+          "2026-12-07_x-att-fcc-comments-spacex-grain-800mhz-warehousing-question",
+          "2026-10-29_starlink-mobile-vivo-brazil-nationwide-d2d-launch"
         ]
       }
     },
@@ -12329,7 +12317,6 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
-        "2026-12-30_arxiv-gnss-interference-localization-adsb-lfl",
         "2026-12-30_arxiv-distrimend-llm-repair-orbital-computing",
         "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
         "2026-12-29_arxiv-pcor-collective-routing-space-ai-clusters",
@@ -12348,9 +12335,6 @@ window.KB_DATA = {
         "2026-11-27_arxiv-orbitlock-fuel-as-identity-inter-satellite-laser-link-authentication",
         "2026-11-27_arxiv-decentralized-clustered-federated-learning-cellular-traffic-forecasting-leo",
         "2026-11-25_arxiv-satmend-llm-agents-software-repair-intermittent-ground-contact",
-        "2026-11-26_arxiv-multi-epoch-batch-least-squares-lunar-surface-lugre-gps-l1-ca",
-        "2026-11-23_arxiv-gnss-wasp-uav-swarm-transmitter-parallax-detection",
-        "2026-11-19_arxiv-rotation-enhanced-swn-music-gnss-doa-under-jamming",
         "2026-11-18_arxiv-kan-lut-demapper-apsk-nonlinear-satellite-links",
         "2026-11-18_arxiv-anna-attention-free-channel-estimation-regenerative-ntn-payloads",
         "2026-11-18_arxiv-stargate-cubesat-space-protocol-mission-aware-firewall",
@@ -12367,12 +12351,8 @@ window.KB_DATA = {
         "2026-10-29_arxiv-gnn-precoder-nonlinear-pa-qos-satellite-downlink",
         "2026-10-21_arxiv-forensic-acquisition-wireless-evidence-maritime-gnss-ais",
         "2026-10-27_arxiv-starmind-orbital-computing-five-layer-framework-six-interfaces",
-        "2026-10-19_arxiv-ghostlock-blind-gps-signal-nullification",
-        "2026-10-13_arxiv-receiver-domain-probing-federated-gps-spoofing-uav",
         "2026-10-12_arxiv-satbleed-satellite-com-module-vulnerabilities",
         "2026-10-12_arxiv-scrm-space-cyber-risk-management-framework",
-        "2026-10-12_arxiv-gnss-spoofing-mobile-devices-survey",
-        "2026-10-12_arxiv-maritime-gps-spoofing-measurement-ais",
         "2026-09-25_arxiv-mimicsat-satellite-cyber-physical-testbed",
         "2026-09-25_arxiv-anti-localization-uplink-satellite-terrestrial-jamming",
         "2026-09-21_arxiv-spacediffusion-generate-and-forward-leo",
@@ -12380,28 +12360,20 @@ window.KB_DATA = {
         "2026-09-18_arxiv-str-agent-llm-leo-routing",
         "2026-09-14_loft-orbital-marlan-mistral-ai-satellite-constellation",
         "2026-09-14_arxiv-temporal-multimodal-dl-leo-cyberattack-detection",
-        "2026-09-09_arxiv-zk-trace-federated-gnss-collusion-tracing",
         "2026-09-04_arxiv-ppo-beam-hopping-power-control-ota-fl-leo",
         "2026-09-03_arxiv-space-generative-ai-solar-harvesting",
         "2026-08-31_arxiv-dsss-pseudonymetry-leo-signal-authentication",
-        "2026-08-28_arxiv-jepa-ssl-gnss-pvt-urban-multipath",
         "2026-08-27_arxiv-llm-mission-aware-ris-leo-isac-orchestration",
-        "2026-08-29_arxiv-quantum-secure-time-transfer-satellites",
         "2026-08-29_arxiv-orbitalif-spiking-federated-learning-leo",
         "2026-08-26_arxiv-satdl-joint-data-redistribution-training",
         "2026-08-24_arxiv-ai-infrastructure-in-space-bupt",
         "2026-08-24_arxiv-temporal-risk-satellites-spacesec",
         "2026-08-21_arxiv-quasar-quantum-sar-satellite-authentication",
         "2026-08-20_arxiv-irisig-spoof-satellite-rff-benchmark",
-        "2026-08-20_arxiv-slm-gnss-spoofing-driving-narratives",
         "2026-08-19_arxiv-lcoin-llm-counterfactual-offloading-subthz-leo",
-        "2026-08-18_arxiv-jammertest-2025-gnss-interference-dataset-ml",
         "2026-08-17_arxiv-trust-boundaries-satellite-flight-software",
         "2026-08-17_arxiv-marl-multi-orbit-handover-power",
-        "2026-08-12_arxiv-cors-network-gnss-integrity-monitoring",
-        "2026-08-12_arxiv-rigid-covert-gnss-spoofing-uav-swarms",
         "2026-08-03_arxiv-stride-inorbit-edge-eo",
-        "2026-07-28_arxiv-vlm-gnss-spoofing-detection",
         "2026-07-09_arxiv-slm-bbr-leo-adaptation",
         "2026-07-02_arxiv-neo-gnn-leo-orchestration",
         "2026-06-30_arxiv-leostp-diffusion-traffic-prediction-leo",
@@ -12473,7 +12445,6 @@ window.KB_DATA = {
       ],
       "by_type_primary": {
         "academic-paper": [
-          "2026-12-30_arxiv-gnss-interference-localization-adsb-lfl",
           "2026-12-30_arxiv-distrimend-llm-repair-orbital-computing",
           "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
           "2026-12-29_arxiv-pcor-collective-routing-space-ai-clusters",
@@ -12492,9 +12463,6 @@ window.KB_DATA = {
           "2026-11-27_arxiv-orbitlock-fuel-as-identity-inter-satellite-laser-link-authentication",
           "2026-11-27_arxiv-decentralized-clustered-federated-learning-cellular-traffic-forecasting-leo",
           "2026-11-25_arxiv-satmend-llm-agents-software-repair-intermittent-ground-contact",
-          "2026-11-26_arxiv-multi-epoch-batch-least-squares-lunar-surface-lugre-gps-l1-ca",
-          "2026-11-23_arxiv-gnss-wasp-uav-swarm-transmitter-parallax-detection",
-          "2026-11-19_arxiv-rotation-enhanced-swn-music-gnss-doa-under-jamming",
           "2026-11-18_arxiv-kan-lut-demapper-apsk-nonlinear-satellite-links",
           "2026-11-18_arxiv-anna-attention-free-channel-estimation-regenerative-ntn-payloads",
           "2026-11-18_arxiv-stargate-cubesat-space-protocol-mission-aware-firewall",
@@ -12510,40 +12478,28 @@ window.KB_DATA = {
           "2026-10-29_arxiv-gnn-precoder-nonlinear-pa-qos-satellite-downlink",
           "2026-10-21_arxiv-forensic-acquisition-wireless-evidence-maritime-gnss-ais",
           "2026-10-27_arxiv-starmind-orbital-computing-five-layer-framework-six-interfaces",
-          "2026-10-19_arxiv-ghostlock-blind-gps-signal-nullification",
-          "2026-10-13_arxiv-receiver-domain-probing-federated-gps-spoofing-uav",
           "2026-10-12_arxiv-satbleed-satellite-com-module-vulnerabilities",
           "2026-10-12_arxiv-scrm-space-cyber-risk-management-framework",
-          "2026-10-12_arxiv-gnss-spoofing-mobile-devices-survey",
-          "2026-10-12_arxiv-maritime-gps-spoofing-measurement-ais",
           "2026-09-25_arxiv-mimicsat-satellite-cyber-physical-testbed",
           "2026-09-25_arxiv-anti-localization-uplink-satellite-terrestrial-jamming",
           "2026-09-21_arxiv-spacediffusion-generate-and-forward-leo",
           "2026-09-19_arxiv-janus-dos-beam-hopping-leo",
           "2026-09-18_arxiv-str-agent-llm-leo-routing",
           "2026-09-14_arxiv-temporal-multimodal-dl-leo-cyberattack-detection",
-          "2026-09-09_arxiv-zk-trace-federated-gnss-collusion-tracing",
           "2026-09-04_arxiv-ppo-beam-hopping-power-control-ota-fl-leo",
           "2026-09-03_arxiv-space-generative-ai-solar-harvesting",
           "2026-08-31_arxiv-dsss-pseudonymetry-leo-signal-authentication",
-          "2026-08-28_arxiv-jepa-ssl-gnss-pvt-urban-multipath",
           "2026-08-27_arxiv-llm-mission-aware-ris-leo-isac-orchestration",
-          "2026-08-29_arxiv-quantum-secure-time-transfer-satellites",
           "2026-08-29_arxiv-orbitalif-spiking-federated-learning-leo",
           "2026-08-26_arxiv-satdl-joint-data-redistribution-training",
           "2026-08-24_arxiv-ai-infrastructure-in-space-bupt",
           "2026-08-24_arxiv-temporal-risk-satellites-spacesec",
           "2026-08-21_arxiv-quasar-quantum-sar-satellite-authentication",
           "2026-08-20_arxiv-irisig-spoof-satellite-rff-benchmark",
-          "2026-08-20_arxiv-slm-gnss-spoofing-driving-narratives",
           "2026-08-19_arxiv-lcoin-llm-counterfactual-offloading-subthz-leo",
-          "2026-08-18_arxiv-jammertest-2025-gnss-interference-dataset-ml",
           "2026-08-17_arxiv-trust-boundaries-satellite-flight-software",
           "2026-08-17_arxiv-marl-multi-orbit-handover-power",
-          "2026-08-12_arxiv-cors-network-gnss-integrity-monitoring",
-          "2026-08-12_arxiv-rigid-covert-gnss-spoofing-uav-swarms",
           "2026-08-03_arxiv-stride-inorbit-edge-eo",
-          "2026-07-28_arxiv-vlm-gnss-spoofing-detection",
           "2026-07-09_arxiv-slm-bbr-leo-adaptation",
           "2026-07-02_arxiv-neo-gnn-leo-orchestration",
           "2026-06-30_arxiv-leostp-diffusion-traffic-prediction-leo",
@@ -12607,7 +12563,6 @@ window.KB_DATA = {
         "2026-10-16_spacex-unshared-ephemeris-leo-collision-risk",
         "2026-10-12_fcc-satellite-spectrum-abundance-order-adopted",
         "2026-09-25_itu-wrc27-direct-to-device-spectrum-outlook",
-        "2026-09-16_arxiv-galileo-sas-authenticated-timing",
         "2026-09-15_fcc-satellite-spectrum-abundance-order",
         "2026-09-09_india-dcc-approves-satcom-spectrum-framework",
         "2026-09-03_arxiv-skyshare-leo-ras-coexistence",
@@ -12616,7 +12571,6 @@ window.KB_DATA = {
         "2026-08-28_arxiv-quiet-steve-gnss-scintillation-antarctic",
         "2026-08-18_arxiv-sniffles-leo-satellite-emission-radio-astronomy",
         "2026-08-07_fcc-adopts-unlicensed-d2d-nprm",
-        "2026-08-28_xona-pulsar-fcc-full-constellation-authorization",
         "2026-08-05_fcc-part100-adopted-satellite-licensing",
         "2026-07-11_fcc-part100-space-modernization-order",
         "2026-05-28_eu-2ghz-mss-spectrum-three-way-split",
@@ -12707,7 +12661,6 @@ window.KB_DATA = {
           "2026-09-01_spacex-fcc-petition-block-viasat-interference",
           "2026-08-31_spacex-tristar-aws3-uplink-only-consolidation",
           "2026-08-07_fcc-adopts-unlicensed-d2d-nprm",
-          "2026-08-28_xona-pulsar-fcc-full-constellation-authorization",
           "2026-08-05_fcc-part100-adopted-satellite-licensing",
           "2026-07-11_fcc-part100-space-modernization-order"
         ],
@@ -12726,7 +12679,6 @@ window.KB_DATA = {
           "2026-11-11_arxiv-d2d-satellite-5g-imt-cross-border-interference-saudi-wrc27",
           "2026-11-11_arxiv-leo-coexistence-fcc-throughput-protection-satellite-selection",
           "2026-10-14_arxiv-starlink-dtd-harmonics-radio-astronomy",
-          "2026-09-16_arxiv-galileo-sas-authenticated-timing",
           "2026-09-03_arxiv-skyshare-leo-ras-coexistence",
           "2026-08-28_arxiv-quiet-steve-gnss-scintillation-antarctic",
           "2026-08-18_arxiv-sniffles-leo-satellite-emission-radio-astronomy"
@@ -12735,6 +12687,91 @@ window.KB_DATA = {
           "2026-12-04_hn-eu-council-2ghz-mss-general-approach-three-equal-blocks",
           "2026-11-27_x-fcc-satellite-market-access-reciprocity-rulemaking-vote",
           "2026-11-25_x-ntia-bead-zero-outlay-model-agreement-spacex-declines-subsidy"
+        ]
+      }
+    },
+    "sat-gnss-pnt": {
+      "id": "sat-gnss-pnt",
+      "label_en": "GNSS & Satellite PNT",
+      "label_zh": "卫星导航与定位授时 (GNSS / PNT)",
+      "stack": "sat-cross",
+      "description_en": "Satellite positioning, navigation and timing: GNSS signals and receivers, interference, jamming and spoofing with their detection and localization, integrity monitoring, and LEO-based PNT.",
+      "description_zh": "卫星定位、导航与授时：GNSS 信号与接收机，干扰、压制与欺骗及其检测和定位，完好性监测，以及低轨 PNT。",
+      "narrative_html_en": "",
+      "narrative_html_zh": "",
+      "narrative_last_updated": "",
+      "diagram_mmd": "",
+      "diagram_mmd_en": "",
+      "diagram_mmd_zh": "",
+      "entries_primary": [
+        "2026-12-30_arxiv-gnss-interference-localization-adsb-lfl",
+        "2026-12-30_40c3-bare-metal-gps-jamming-spoofing",
+        "2026-12-08_arxiv-volume-greedy-cached-tetrahedral-gdop-gnss-leo-pnt-satellite-selection",
+        "2026-11-26_arxiv-multi-epoch-batch-least-squares-lunar-surface-lugre-gps-l1-ca",
+        "2026-11-23_arxiv-gnss-wasp-uav-swarm-transmitter-parallax-detection",
+        "2026-11-30_techtimes-eutelsat-network-solutions-space-force-warrior-plans-oneweb-award-alternative-pnt",
+        "2026-11-19_arxiv-rotation-enhanced-swn-music-gnss-doa-under-jamming",
+        "2026-11-12_arxiv-starlink-pseudorange-pnt-mock-fused-leo-gnss",
+        "2026-11-10_arxiv-leo-signals-of-opportunity-doppler-positioning-sionnantn-rt",
+        "2026-10-23_arxiv-half-slot-link-scheduling-open-gnss-multibeam-phased-array",
+        "2026-10-21_arxiv-leo-pnt-l1-acquisition-complexity-xona-pulsar",
+        "2026-10-19_arxiv-ghostlock-blind-gps-signal-nullification",
+        "2026-10-13_arxiv-receiver-domain-probing-federated-gps-spoofing-uav",
+        "2026-10-12_arxiv-gnss-spoofing-mobile-devices-survey",
+        "2026-10-12_arxiv-maritime-gps-spoofing-measurement-ais",
+        "2026-09-17_arxiv-xona-pulsar-spaceborne-gnss-compat",
+        "2026-09-16_arxiv-galileo-sas-authenticated-timing",
+        "2026-09-11_trustpoint-endurosat-cband-pnt-constellation",
+        "2026-09-09_arxiv-zk-trace-federated-gnss-collusion-tracing",
+        "2026-09-09_arxiv-gnss-onboard-routing-topology-coconstruction",
+        "2026-08-31_arxiv-leo-beam-scheduling-com-pnt-fused",
+        "2026-08-28_arxiv-jepa-ssl-gnss-pvt-urban-multipath",
+        "2026-08-29_arxiv-quantum-secure-time-transfer-satellites",
+        "2026-08-20_arxiv-ground-space-gnss-reference-coordination",
+        "2026-08-20_arxiv-slm-gnss-spoofing-driving-narratives",
+        "2026-08-18_arxiv-jammertest-2025-gnss-interference-dataset-ml",
+        "2026-08-12_arxiv-cors-network-gnss-integrity-monitoring",
+        "2026-08-12_arxiv-rigid-covert-gnss-spoofing-uav-swarms",
+        "2026-08-28_xona-pulsar-fcc-full-constellation-authorization",
+        "2026-07-28_arxiv-vlm-gnss-spoofing-detection"
+      ],
+      "entries_secondary": [],
+      "by_type_primary": {
+        "academic-paper": [
+          "2026-12-30_arxiv-gnss-interference-localization-adsb-lfl",
+          "2026-12-08_arxiv-volume-greedy-cached-tetrahedral-gdop-gnss-leo-pnt-satellite-selection",
+          "2026-11-26_arxiv-multi-epoch-batch-least-squares-lunar-surface-lugre-gps-l1-ca",
+          "2026-11-23_arxiv-gnss-wasp-uav-swarm-transmitter-parallax-detection",
+          "2026-11-19_arxiv-rotation-enhanced-swn-music-gnss-doa-under-jamming",
+          "2026-11-12_arxiv-starlink-pseudorange-pnt-mock-fused-leo-gnss",
+          "2026-11-10_arxiv-leo-signals-of-opportunity-doppler-positioning-sionnantn-rt",
+          "2026-10-23_arxiv-half-slot-link-scheduling-open-gnss-multibeam-phased-array",
+          "2026-10-21_arxiv-leo-pnt-l1-acquisition-complexity-xona-pulsar",
+          "2026-10-19_arxiv-ghostlock-blind-gps-signal-nullification",
+          "2026-10-13_arxiv-receiver-domain-probing-federated-gps-spoofing-uav",
+          "2026-10-12_arxiv-gnss-spoofing-mobile-devices-survey",
+          "2026-10-12_arxiv-maritime-gps-spoofing-measurement-ais",
+          "2026-09-17_arxiv-xona-pulsar-spaceborne-gnss-compat",
+          "2026-09-16_arxiv-galileo-sas-authenticated-timing",
+          "2026-09-09_arxiv-zk-trace-federated-gnss-collusion-tracing",
+          "2026-09-09_arxiv-gnss-onboard-routing-topology-coconstruction",
+          "2026-08-31_arxiv-leo-beam-scheduling-com-pnt-fused",
+          "2026-08-28_arxiv-jepa-ssl-gnss-pvt-urban-multipath",
+          "2026-08-29_arxiv-quantum-secure-time-transfer-satellites",
+          "2026-08-20_arxiv-ground-space-gnss-reference-coordination",
+          "2026-08-20_arxiv-slm-gnss-spoofing-driving-narratives",
+          "2026-08-18_arxiv-jammertest-2025-gnss-interference-dataset-ml",
+          "2026-08-12_arxiv-cors-network-gnss-integrity-monitoring",
+          "2026-08-12_arxiv-rigid-covert-gnss-spoofing-uav-swarms",
+          "2026-07-28_arxiv-vlm-gnss-spoofing-detection"
+        ],
+        "community-signal": [
+          "2026-12-30_40c3-bare-metal-gps-jamming-spoofing"
+        ],
+        "satellite-news": [
+          "2026-11-30_techtimes-eutelsat-network-solutions-space-force-warrior-plans-oneweb-award-alternative-pnt",
+          "2026-09-11_trustpoint-endurosat-cband-pnt-constellation",
+          "2026-08-28_xona-pulsar-fcc-full-constellation-authorization"
         ]
       }
     },
@@ -14846,7 +14883,7 @@ window.KB_DATA = {
         "ADS-B",
         "jamming"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [],
       "novelty_score": 3,
       "entry_path": "entries/2026-12-30_arxiv-gnss-interference-localization-adsb-lfl.md",
@@ -15198,7 +15235,7 @@ window.KB_DATA = {
         "SDR",
         "FPGA"
       ],
-      "topic_primary": "sat-direct-device",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [],
       "novelty_score": 3,
       "entry_path": "entries/2026-12-30_40c3-bare-metal-gps-jamming-spoofing.md",
@@ -25527,7 +25564,7 @@ window.KB_DATA = {
         "hypergraph",
         "pseudorange"
       ],
-      "topic_primary": "leo-constellations",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "ntn"
       ],
@@ -31453,7 +31490,7 @@ window.KB_DATA = {
         "space-service-volume",
         "GPS-L1-CA"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [],
       "novelty_score": 3,
       "entry_path": "entries/2026-11-26_arxiv-multi-epoch-batch-least-squares-lunar-surface-lugre-gps-l1-ca.md",
@@ -32096,7 +32133,7 @@ window.KB_DATA = {
         "likelihood-ratio-test",
         "GNSS-WASP"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [],
       "novelty_score": 3,
       "entry_path": "entries/2026-11-23_arxiv-gnss-wasp-uav-swarm-transmitter-parallax-detection.md",
@@ -32686,7 +32723,7 @@ window.KB_DATA = {
         "Iridium STL",
         "military satcom"
       ],
-      "topic_primary": "leo-constellations",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [],
       "novelty_score": 2,
       "entry_path": "entries/2026-11-30_techtimes-eutelsat-network-solutions-space-force-warrior-plans-oneweb-award-alternative-pnt.md",
@@ -32953,7 +32990,7 @@ window.KB_DATA = {
         "antenna array",
         "rotational diversity"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [],
       "novelty_score": 3,
       "entry_path": "entries/2026-11-19_arxiv-rotation-enhanced-swn-music-gnss-doa-under-jamming.md",
@@ -35292,7 +35329,7 @@ window.KB_DATA = {
         "fused LEO GNSS",
         "positioning"
       ],
-      "topic_primary": "starlink",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "leo-constellations"
       ],
@@ -38908,7 +38945,7 @@ window.KB_DATA = {
         "ray-tracing",
         "Sionna"
       ],
-      "topic_primary": "leo-constellations",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "ntn"
       ],
@@ -43463,7 +43500,7 @@ window.KB_DATA = {
         "ranging",
         "half-slot"
       ],
-      "topic_primary": "leo-constellations",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "ngso-regulation"
       ],
@@ -44641,7 +44678,7 @@ window.KB_DATA = {
         "snapshot-receiver",
         "low-power"
       ],
-      "topic_primary": "leo-constellations",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [],
       "novelty_score": 3,
       "entry_path": "entries/2026-10-21_arxiv-leo-pnt-l1-acquisition-complexity-xona-pulsar.md",
@@ -46034,7 +46071,7 @@ window.KB_DATA = {
         "SDR",
         "L1"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "leo-constellations"
       ],
@@ -48695,7 +48732,7 @@ window.KB_DATA = {
         "UAV",
         "backdoor"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "ngso-regulation"
       ],
@@ -50038,7 +50075,7 @@ window.KB_DATA = {
         "countermeasures",
         "survey"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "ngso-regulation"
       ],
@@ -50362,7 +50399,7 @@ window.KB_DATA = {
         "maritime",
         "measurement-study"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "ngso-regulation"
       ],
@@ -53115,7 +53152,7 @@ window.KB_DATA = {
         "ITU-R-M.1831",
         "C/N0-degradation"
       ],
-      "topic_primary": "leo-constellations",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "ngso-regulation"
       ],
@@ -53625,7 +53662,7 @@ window.KB_DATA = {
         "E6-C",
         "PNT-security"
       ],
-      "topic_primary": "ngso-regulation",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [],
       "novelty_score": 3,
       "entry_path": "entries/2026-09-16_arxiv-galileo-sas-authenticated-timing.md",
@@ -54471,7 +54508,7 @@ window.KB_DATA = {
         "TrustPoint",
         "EnduroSat"
       ],
-      "topic_primary": "leo-constellations",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "ngso-regulation"
       ],
@@ -55601,7 +55638,7 @@ window.KB_DATA = {
         "collusion-security",
         "PNT-security"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "ngso-regulation"
       ],
@@ -55993,7 +56030,7 @@ window.KB_DATA = {
         "BeiDou",
         "time-slotted-networking"
       ],
-      "topic_primary": "leo-constellations",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [],
       "novelty_score": 3,
       "entry_path": "entries/2026-09-09_arxiv-gnss-onboard-routing-topology-coconstruction.md",
@@ -59210,7 +59247,7 @@ window.KB_DATA = {
         "availability",
         "in-beam-ranging"
       ],
-      "topic_primary": "leo-constellations",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "sat-direct-device"
       ],
@@ -60037,7 +60074,7 @@ window.KB_DATA = {
         "factor-graph",
         "urban-navigation"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "ngso-regulation"
       ],
@@ -60460,7 +60497,7 @@ window.KB_DATA = {
         "optical-downlink",
         "Micius"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "leo-constellations"
       ],
@@ -62049,7 +62086,7 @@ window.KB_DATA = {
         "inter-satellite-links",
         "ION-GNSS"
       ],
-      "topic_primary": "leo-constellations",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "sat-ai"
       ],
@@ -62423,7 +62460,7 @@ window.KB_DATA = {
         "edge-AI",
         "TraCR"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [],
       "novelty_score": 2,
       "entry_path": "entries/2026-08-20_arxiv-slm-gnss-spoofing-driving-narratives.md",
@@ -62989,7 +63026,7 @@ window.KB_DATA = {
         "RF-DETR",
         "ION-GNSS+"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "sat-iot"
       ],
@@ -64811,7 +64848,7 @@ window.KB_DATA = {
         "TEC",
         "security"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "ngso-regulation"
       ],
@@ -65132,7 +65169,7 @@ window.KB_DATA = {
         "PNT",
         "anchor-recovery"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "sat-direct-device"
       ],
@@ -66125,7 +66162,7 @@ window.KB_DATA = {
         "spectrum",
         "GPS"
       ],
-      "topic_primary": "ngso-regulation",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [
         "leo-constellations"
       ],
@@ -67379,7 +67416,7 @@ window.KB_DATA = {
         "autonomous-vehicles",
         "VLM"
       ],
-      "topic_primary": "sat-ai",
+      "topic_primary": "sat-gnss-pnt",
       "topics_secondary": [],
       "novelty_score": 3,
       "entry_path": "entries/2026-07-28_arxiv-vlm-gnss-spoofing-detection.md",

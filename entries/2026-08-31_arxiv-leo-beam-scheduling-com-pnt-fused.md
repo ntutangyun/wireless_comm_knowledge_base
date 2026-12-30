@@ -9,7 +9,7 @@ url: "https://arxiv.org/abs/2608.28217"
 technology: satellite
 source_quality: full
 topics: [LEO-PNT, fused-PNT, beam-scheduling, multibeam, Walker-constellation, GNSS-free, NTN, availability, in-beam-ranging]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: [sat-direct-device]
 novelty_score: 3
 ---

@@ -9,7 +9,7 @@ url: "https://arxiv.org/abs/2608.25674"
 technology: satellite
 source_quality: full
 topics: [GNSS, PVT, multipath, self-supervised-learning, JEPA, transformer, factor-graph, urban-navigation]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: [ngso-regulation]
 novelty_score: 3
 ---

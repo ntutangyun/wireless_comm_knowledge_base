@@ -9,7 +9,7 @@ title_zh: "TrustPoint 委托 EnduroSat 建造 40 颗低轨卫星，打造独立�
 url: "https://payloadspace.com/trustpoint-taps-endurosat-to-build-40-sat-gnss-constellation/"
 source_quality: full
 topics: [PNT, GNSS-alternative, C-band, LEO-PNT, TrustPoint, EnduroSat]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: [ngso-regulation]
 novelty_score: 2
 ---

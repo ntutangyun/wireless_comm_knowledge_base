@@ -9,7 +9,7 @@ title_zh: "超越 GNSS：利用 LEO 卫星机会信号进行多普勒定位"
 url: "https://arxiv.org/abs/2611.03440"
 source_quality: full
 topics: [LEO, Doppler-positioning, signals-of-opportunity, GNSS-denied, ray-tracing, Sionna]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: [ntn]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.03440v1/DDOP_illustration_v14_con_v9.png"

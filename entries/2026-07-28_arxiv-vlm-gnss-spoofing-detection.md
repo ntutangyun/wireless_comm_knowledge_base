@@ -9,7 +9,7 @@ title_zh: "基于视觉-语言模型的 GNSS 欺骗检测用于自动驾驶导�
 url: "https://arxiv.org/abs/2607.23962"
 source_quality: abstract_only
 topics: [GNSS, spoofing, security, autonomous-vehicles, VLM]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2607.23962v1/images/Experiment_setup.png"

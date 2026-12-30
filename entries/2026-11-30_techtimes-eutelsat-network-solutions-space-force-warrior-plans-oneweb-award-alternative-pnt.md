@@ -9,7 +9,7 @@ title_zh: "Eutelsat Network Solutions 宣布获得美国太空军 Warrior Plans 
 url: "https://www.techtimes.com/articles/330947/20261117/space-force-oneweb-contract-adds-gps-backup-eutelsat-unit-says-june-notice-listed-no-navigation.htm"
 source_quality: full
 topics: [OneWeb, Eutelsat, Warrior Plans, CSCO, PLEO, alternative PNT, Iridium STL, military satcom]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: []
 novelty_score: 2
 cover: "https://d.techtimes.com/en/full/478587/space-force-oneweb.jpg"

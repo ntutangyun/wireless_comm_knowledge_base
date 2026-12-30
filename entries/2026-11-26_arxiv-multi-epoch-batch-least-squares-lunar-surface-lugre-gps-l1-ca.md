@@ -9,7 +9,7 @@ title_zh: "基于 LuGRE GPS L1 C/A 伪距的月面多历元批处理最小二乘
 url: "https://arxiv.org/abs/2611.28385"
 source_quality: full
 topics: [GNSS, lunar-PNT, LuGRE, pseudorange, batch-least-squares, space-service-volume, GPS-L1-CA]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: []
 novelty_score: 3
 ---

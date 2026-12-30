@@ -9,7 +9,7 @@ title_zh: "无人机集群的刚性隐蔽 GNSS 欺骗：结构性盲区、检测
 url: "https://arxiv.org/abs/2608.06885"
 source_quality: full
 topics: [GNSS, spoofing, UAV-swarm, security, PNT, anchor-recovery]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: [sat-direct-device]
 novelty_score: 3
 ---

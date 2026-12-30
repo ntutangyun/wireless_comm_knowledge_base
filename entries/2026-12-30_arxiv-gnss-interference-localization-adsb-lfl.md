@@ -9,7 +9,7 @@ title_zh: "利用 ADS-B 众包数据、以双属性评分定位 GNSS 干扰源"
 url: "https://arxiv.org/abs/2612.46456"
 source_quality: full
 topics: [GNSS, interference-localization, ADS-B, jamming]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: []
 novelty_score: 3
 cover: "assets/2026-12-30_arxiv-gnss-interference-localization-adsb-lfl/cover.png"

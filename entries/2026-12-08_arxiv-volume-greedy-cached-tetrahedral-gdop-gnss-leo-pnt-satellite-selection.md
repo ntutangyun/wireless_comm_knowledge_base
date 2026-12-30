@@ -9,7 +9,7 @@ title_zh: "基于缓存四面体体积几何的快速 GDOP 感知 GNSS/LEO 测�
 url: "https://arxiv.org/abs/2612.06152"
 source_quality: full
 topics: [GNSS, LEO PNT, GDOP, satellite selection, tetrahedral volume, greedy selection, hypergraph, pseudorange]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: [ntn]
 novelty_score: 2
 ---

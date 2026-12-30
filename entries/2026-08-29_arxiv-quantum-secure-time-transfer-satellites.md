@@ -9,7 +9,7 @@ title_zh: "面向卫星的量子安全时间传递（QSTT，UNSW）——在模�
 url: "https://arxiv.org/abs/2608.24092"
 source_quality: full
 topics: [QKD, quantum-secure-time-transfer, entanglement, PNT, time-synchronization, GPS-free, post-quantum-cryptography, spoofing-resistance, optical-downlink, Micius]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: [leo-constellations]
 novelty_score: 3
 cover: "https://arxiv.org/html/2608.24092v1/images/FlowchartQSTT6.png"

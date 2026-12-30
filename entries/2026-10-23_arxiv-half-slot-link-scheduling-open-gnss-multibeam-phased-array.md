@@ -9,7 +9,7 @@ title_zh: "面向开放 GNSS 的 x 发 y 收多波束相控阵半时隙链路调
 url: "https://arxiv.org/abs/2610.30695"
 source_quality: full
 topics: [GNSS, BeiDou, link-scheduling, phased-array, telemetry-telecommand, inter-satellite-link, ranging, half-slot]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: [ngso-regulation]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.30695v1/GNSSCenterService.png"

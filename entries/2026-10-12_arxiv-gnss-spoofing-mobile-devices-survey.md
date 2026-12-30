@@ -9,7 +9,7 @@ title_zh: "移动设备中的 GNSS 欺骗：影响与对策综述"
 url: "https://arxiv.org/abs/2610.01294"
 source_quality: abstract_only
 topics: [GNSS, spoofing, smartphone, countermeasures, survey]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: [ngso-regulation]
 novelty_score: 2
 cover: "https://arxiv.org/html/2610.01294v1/Figure1_overview_v2.png"

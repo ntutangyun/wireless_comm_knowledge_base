@@ -9,7 +9,7 @@ title_zh: "面向无人机网络的抗后门联邦 GPS 欺骗检测：接收机�
 url: "https://arxiv.org/abs/2610.10360"
 source_quality: abstract_only
 topics: [GNSS, GPS-spoofing, federated-learning, UAV, backdoor]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: [ngso-regulation]
 novelty_score: 2
 cover: "https://arxiv.org/html/2610.10360v2/figures/Figure1_Capstone.png"

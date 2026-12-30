@@ -9,7 +9,7 @@ title_zh: "Xona Pulsar 星座与星载 GNSS 接收机的兼容性分析"
 url: "https://arxiv.org/abs/2609.17174"
 source_quality: full
 topics: [LEO-PNT, GNSS-compatibility, ITU-R-M.1831, C/N0-degradation]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: [ngso-regulation]
 novelty_score: 3
 ---

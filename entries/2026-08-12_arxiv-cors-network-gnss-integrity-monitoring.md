@@ -9,7 +9,7 @@ title_zh: "将全州 CORS 网络视作空间分布式传感器以监测非故意
 url: "https://arxiv.org/abs/2608.08831"
 source_quality: full
 topics: [GNSS, integrity-monitoring, spoofing, jamming, CORS, TEC, security]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: [ngso-regulation]
 novelty_score: 3
 ---

@@ -9,7 +9,7 @@ title_zh: "GhostLock：无需受害端信息的学习辅助盲 GPS 信号抵消"
 url: "https://arxiv.org/abs/2610.20831"
 source_quality: full
 topics: [GPS, GNSS-security, signal-nullification, blind-adaptive-filter, CNN, SDR, L1]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: [leo-constellations]
 novelty_score: 3
 cover: "https://arxiv.org/html/2610.20831v1/Images/Intro1.png"

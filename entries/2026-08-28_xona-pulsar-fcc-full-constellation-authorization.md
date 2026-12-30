@@ -9,7 +9,7 @@ url: "https://satnews.com/2026/08/03/fcc-authorizes-xona-space-systems-for-full-
 technology: satellite
 source_quality: full
 topics: [LEO-PNT, GNSS, Xona, Pulsar, FCC, L-band, spectrum, GPS]
-topic_primary: ngso-regulation
+topic_primary: sat-gnss-pnt
 topics_secondary: [leo-constellations]
 novelty_score: 3
 ---

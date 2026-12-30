@@ -9,7 +9,7 @@ title_zh: "Jammertest Norway 2025 多源 GNSS 干扰分析——Fraunhofer IIS �
 url: "https://arxiv.org/abs/2608.15819"
 source_quality: full
 topics: [GNSS, jamming, spoofing, meaconing, interference-classification, Jammertest, dataset, CRPA, domain-shift, spectral-separation-coefficient, YOLOv8, RF-DETR, ION-GNSS+]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: [sat-iot]
 novelty_score: 2
 cover: "https://arxiv.org/html/2608.15819v2/images/multi_intf/image_frame_138769289703249260_bw_125E+6_yolo.png"

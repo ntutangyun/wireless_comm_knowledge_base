@@ -9,7 +9,7 @@ title_zh: "地空 GNSS 参考网协同：KAUST/UAB 去中心化梯度跟踪让 1
 url: "https://arxiv.org/abs/2608.18636"
 source_quality: full
 topics: [GNSS, LEO-PNT, reference-networks, precise-orbit-determination, decentralized-estimation, gradient-tracking, Walker-Delta, inter-satellite-links, ION-GNSS]
-topic_primary: leo-constellations
+topic_primary: sat-gnss-pnt
 topics_secondary: [sat-ai]
 novelty_score: 2
 cover: "https://arxiv.org/html/2608.18636v1/image/overall.png"

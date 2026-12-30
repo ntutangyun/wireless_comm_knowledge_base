@@ -9,7 +9,7 @@ title_zh: "首个基于伽利略 SAS 认证信号的授时方案"
 url: "https://arxiv.org/abs/2609.15824"
 source_quality: full
 topics: [Galileo, SAS, GNSS-authentication, OSNMA, E6-C, PNT-security]
-topic_primary: ngso-regulation
+topic_primary: sat-gnss-pnt
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.15824v2/sas_recs_and_ecs_v2.png"

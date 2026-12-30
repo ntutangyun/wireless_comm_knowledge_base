@@ -9,7 +9,7 @@ title_zh: "干扰环境下类 GNSS 信号的稳健波达方向估计：旋转增
 url: "https://arxiv.org/abs/2611.22574"
 source_quality: full
 topics: [GNSS, DOA estimation, MUSIC, jamming, spoofing detection, antenna array, rotational diversity]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.22574v1/fig1_DIP.png"

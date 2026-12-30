@@ -9,7 +9,7 @@ title_zh: "结构化驾驶状态叙述让 1.7B 小语言模型在自动驾驶 GN
 url: "https://arxiv.org/abs/2608.17092"
 source_quality: full
 topics: [GNSS, spoofing-detection, small-language-models, SLM, LLM, autonomous-vehicles, sensor-fusion, IMU, KITTI, LoRA, edge-AI, TraCR]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: []
 novelty_score: 2
 ---

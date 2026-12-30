@@ -9,7 +9,7 @@ title_zh: "迈向基于伪距的 Starlink PNT：模拟融合式 LEO-GNSS 实现"
 url: "https://arxiv.org/abs/2611.13655"
 source_quality: full
 topics: [Starlink, PNT, pseudorange, time of arrival, Ku-band, fused LEO GNSS, positioning]
-topic_primary: starlink
+topic_primary: sat-gnss-pnt
 topics_secondary: [leo-constellations]
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.13655v1/allocation.png"

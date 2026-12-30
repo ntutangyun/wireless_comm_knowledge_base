@@ -9,7 +9,7 @@ title_zh: "40C3 报告：用 Python 从零搭建 GPS L1 接收机，并展示实
 url: "https://events.ccc.de/congress/2026/hub/event/40c3-3162-bare-metal-gps-hello-satellite-learning-signal-processing-in-python-all-the-way-down-to-the-fpga/"
 source_quality: full
 topics: [GNSS, GPS, jamming, spoofing, SDR, FPGA]
-topic_primary: sat-direct-device
+topic_primary: sat-gnss-pnt
 novelty_score: 3
 cover: "https://raw.githubusercontent.com/meriac/bare-metal-gps/main/docs/images/example_superframe_per_prn.png"
 cover_kind: figure

@@ -9,7 +9,7 @@ title_zh: "利用伪距与多普勒中的发射机视差检测无人机集群的
 url: "https://arxiv.org/abs/2611.26023"
 source_quality: full
 topics: [GNSS, spoofing, UAV-swarm, pseudorange, Doppler, likelihood-ratio-test, GNSS-WASP]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: []
 novelty_score: 3
 cover: "https://arxiv.org/html/2611.26023v2/figures/fig_concept.png"

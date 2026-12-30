@@ -9,7 +9,7 @@ title_zh: "大规模测量全球海运交通中的 GPS 欺骗现象"
 url: "https://arxiv.org/abs/2609.37676"
 source_quality: abstract_only
 topics: [GPS, spoofing, AIS, maritime, measurement-study]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: [ngso-regulation]
 novelty_score: 4
 ---

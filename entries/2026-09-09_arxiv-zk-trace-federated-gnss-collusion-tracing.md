@@ -9,7 +9,7 @@ title_zh: "ZK-Trace：面向联邦 GNSS 干扰监测的零知识凭证可证明�
 url: "https://arxiv.org/abs/2609.08763"
 source_quality: full
 topics: [GNSS-interference-monitoring, federated-learning, model-watermarking, traitor-tracing, zero-knowledge-proof, Tardos-fingerprinting, collusion-security, PNT-security]
-topic_primary: sat-ai
+topic_primary: sat-gnss-pnt
 topics_secondary: [ngso-regulation]
 novelty_score: 3
 cover: "https://arxiv.org/html/2609.08763v1/zktrace_overview.png"
