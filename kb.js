@@ -3,47 +3,47 @@ window.KB_DATA = {
   "last_updated": "2026-12-30",
   "last_scanned": "2026-12-30",
   "topic_counts": {
-    "LEO": 150,
-    "6G": 132,
-    "O-RAN": 123,
-    "UWB": 121,
-    "NearLink": 116,
+    "LEO": 152,
+    "6G": 133,
+    "O-RAN": 126,
+    "UWB": 123,
+    "NearLink": 117,
     "802.11bn": 114,
-    "SparkLink": 105,
+    "SparkLink": 106,
     "Starlink": 80,
     "FCC": 78,
     "CSI": 76,
+    "security": 67,
     "BLE": 66,
-    "security": 66,
     "ISAC": 65,
     "direct-to-device": 60,
     "WiFi-sensing": 59,
     "agentic-AI": 59,
-    "AI-RAN": 55,
-    "NTN": 55,
-    "5G-NR": 50,
+    "NTN": 56,
+    "AI-RAN": 56,
+    "5G-NR": 51,
     "OpenAirInterface": 48,
+    "scheduling": 47,
     "SLE": 47,
     "products": 47,
-    "scheduling": 46,
     "network-slicing": 45,
     "MAPC": 45,
     "mmWave": 44,
     "802.11be": 43,
-    "xApp": 41,
-    "LLM": 40,
+    "xApp": 42,
+    "LLM": 42,
     "MAC-layer": 40,
-    "IoT": 38,
+    "IoT": 39,
+    "handover": 34,
     "spectrum-policy": 34,
+    "5G": 33,
     "spectrum": 33,
-    "handover": 33,
     "TGbn": 33,
     "802.11bf": 32,
-    "5G": 32,
+    "energy-efficiency": 31,
     "digital-twin": 31,
     "Part-15": 30,
     "MLO": 30,
-    "energy-efficiency": 30,
     "Wi-Fi 8": 29,
     "beamforming": 29,
     "automotive": 26,
@@ -61,26 +61,28 @@ window.KB_DATA = {
     "LB296": 23,
     "802.15.4ab": 23,
     "802.11bt": 23,
+    "GNSS": 22,
     "Wi-Fi 7": 22,
     "PQC": 22,
     "802.11ax": 22,
     "802.11bq": 22,
     "802.11bp": 22,
-    "GNSS": 21,
+    "LLM-agent": 21,
     "SLB": 21,
     "Doppler": 21,
     "ranging": 21,
     "ray-tracing": 21,
     "IMMW": 21,
+    "ns-3": 20,
     "Ka-band": 20,
-    "LLM-agent": 20,
     "Open5GS": 20,
     "TGbt": 20,
     "UAV": 20,
-    "ns-3": 19,
+    "Wi-Fi": 19,
     "NGSO": 19,
     "Sionna": 19,
     "TGbp": 19,
+    "QoS": 18,
     "certification": 18,
     "SRS": 18,
     "srsRAN": 18,
@@ -91,16 +93,15 @@ window.KB_DATA = {
     "AMP": 18,
     "FR3": 17,
     "OpenHarmony": 17,
+    "OFDM": 17,
     "localization": 17,
     "resource-allocation": 17,
     "Wi-Fi sensing": 17,
-    "QoS": 17,
     "comment resolution": 17,
     "RIC": 17,
     "TGm": 17,
     "indoor-positioning": 17,
     "802.11ah": 16,
-    "OFDM": 16,
     "D2D": 16,
     "Ericsson": 16,
     "channel-sounding": 16,
@@ -109,7 +110,6 @@ window.KB_DATA = {
     "open-source": 15,
     "OneWeb": 15,
     "edge-AI": 15,
-    "Wi-Fi": 15,
     "stochastic-geometry": 15,
     "5G-core": 15,
     "split-inference": 15,
@@ -119,6 +119,8 @@ window.KB_DATA = {
     "FiRa": 15,
     "Co-SR": 15,
     "PHY-layer": 15,
+    "machine-learning": 14,
+    "KV-cache": 14,
     "WPA3": 14,
     "dApp": 14,
     "spectrum-sharing": 14,
@@ -139,14 +141,16 @@ window.KB_DATA = {
     "deep-learning": 13,
     "5G-Advanced": 13,
     "sidelink": 13,
-    "machine-learning": 13,
     "NearLink-audio": 13,
     "IMT-2030": 13,
+    "reinforcement-learning": 12,
+    "jamming": 12,
+    "inter-satellite-links": 12,
+    "CVE": 12,
     "spoofing": 12,
     "SDR": 12,
     "LDPC": 12,
     "S-band": 12,
-    "KV-cache": 12,
     "LE-Audio": 12,
     "testbed": 12,
     "uplink": 12,
@@ -160,10 +164,9 @@ window.KB_DATA = {
     "TG4ab": 12,
     "SA ballot recirculation": 12,
     "XR": 12,
-    "jamming": 11,
-    "CVE": 11,
+    "near-RT-RIC": 11,
+    "GNN": 11,
     "benchmark": 11,
-    "reinforcement-learning": 11,
     "roaming": 11,
     "private-5G": 11,
     "Verizon": 11,
@@ -180,12 +183,14 @@ window.KB_DATA = {
     "beam-hopping": 11,
     "CEIC2026": 11,
     "ambient-power": 11,
+    "Kubernetes": 10,
     "MediaTek": 10,
     "GPU": 10,
     "HiSilicon": 10,
     "wearables": 10,
     "measurement": 10,
     "HARQ": 10,
+    "speculative-decoding": 10,
     "physical-layer-security": 10,
     "Japan": 10,
     "RTLS": 10,
@@ -193,18 +198,16 @@ window.KB_DATA = {
     "MU-MIMO": 10,
     "multipath": 10,
     "Qualcomm": 10,
-    "near-RT-RIC": 10,
     "backscatter": 10,
     "eMBB": 10,
-    "GNN": 10,
     "post-quantum": 10,
     "PAR": 10,
     "DRU": 10,
     "computation-offloading": 10,
-    "inter-satellite-links": 10,
     "foundation-model": 10,
     "power-control": 10,
     "generative-AI": 10,
+    "security-advisory": 9,
     "channel-estimation": 9,
     "OpenWrt": 9,
     "6 GHz": 9,
@@ -215,7 +218,6 @@ window.KB_DATA = {
     "inter-satellite links": 9,
     "LTE": 9,
     "Amazon-Leo": 9,
-    "speculative-decoding": 9,
     "mid-band": 9,
     "deep-reinforcement-learning": 9,
     "latency": 9,
@@ -236,7 +238,7 @@ window.KB_DATA = {
     "digital-key": 9,
     "AST-SpaceMobile": 9,
     "WIN-SG": 9,
-    "Kubernetes": 9,
+    "5G-LENA": 8,
     "mesh": 8,
     "edge-inference": 8,
     "QoE": 8,
@@ -257,12 +259,15 @@ window.KB_DATA = {
     "telemetry": 8,
     "zero-trust": 8,
     "Transformer": 8,
+    "UWB-radar": 8,
     "RTT": 8,
     "WIN SG": 8,
     "diffusion-model": 8,
     "ML-KEM": 8,
     "P-EDCA": 8,
+    "IR-UWB": 8,
     "sub-GHz": 8,
+    "NLOS": 8,
     "PHY": 8,
     "SMD": 8,
     "SLA": 8,
@@ -273,6 +278,9 @@ window.KB_DATA = {
     "security-privacy": 8,
     "AMP-IoT": 8,
     "edge-computing": 8,
+    "precoding": 7,
+    "GPU-sharing": 7,
+    "LLM-serving": 7,
     "TR-38.901": 7,
     "optical-ISL": 7,
     "smart-home": 7,
@@ -302,12 +310,8 @@ window.KB_DATA = {
     "AI": 7,
     "intrusion-detection": 7,
     "MEO": 7,
-    "UWB-radar": 7,
-    "5G-LENA": 7,
     "HarmonyOS": 7,
     "backhaul": 7,
-    "IR-UWB": 7,
-    "NLOS": 7,
     "QKD": 7,
     "O-Cloud": 7,
     "SMO": 7,
@@ -323,11 +327,9 @@ window.KB_DATA = {
     "energy-harvesting": 7,
     "phased-array": 7,
     "LEO-PNT": 7,
-    "security-advisory": 6,
     "Auracast": 6,
     "GPS": 6,
     "FPGA": 6,
-    "precoding": 6,
     "channel-prediction": 6,
     "PUSCH": 6,
     "satellite-IoT": 6,
@@ -357,8 +359,8 @@ window.KB_DATA = {
     "MAC-randomization": 6,
     "OLLA": 6,
     "gNB": 6,
-    "LLM-serving": 6,
     "VLA": 6,
+    "UWB-ranging": 6,
     "WBA": 6,
     "USRP": 6,
     "NR-NTN": 6,
@@ -384,7 +386,6 @@ window.KB_DATA = {
     "edge AI": 6,
     "ITU": 6,
     "NWDAF": 6,
-    "GPU-sharing": 6,
     "NVIDIA-Aerial": 6,
     "CSI-feedback": 6,
     "Non-RT-RIC": 6,
@@ -394,6 +395,8 @@ window.KB_DATA = {
     "device-authentication": 6,
     "PDT": 6,
     "IAB": 6,
+    "fronthaul": 5,
+    "Bluetooth-Classic": 5,
     "user-terminal": 5,
     "MCX": 5,
     "router-security": 5,
@@ -423,17 +426,19 @@ window.KB_DATA = {
     "semantic-communication": 5,
     "network slicing": 5,
     "PC5": 5,
-    "UWB-ranging": 5,
     "6-GHz": 5,
     "physical AI": 5,
     "SES": 5,
     "RRM": 5,
     "XGBoost": 5,
+    "smartphone": 5,
+    "edge-cloud": 5,
     "TWT": 5,
     "collaborative-inference": 5,
     "network-planning": 5,
     "EDCA": 5,
     "pseudorange": 5,
+    "TTFT": 5,
     "Grain-Management": 5,
     "radar": 5,
     "ITU-R": 5,
@@ -476,8 +481,12 @@ window.KB_DATA = {
     "orchestration": 5,
     "RF-fingerprint": 5,
     "baseband": 4,
+    "HCI": 4,
+    "distributed-inference": 4,
+    "direct-to-satellite": 4,
     "pairing": 4,
     "GATT": 4,
+    "fuzzing": 4,
     "broadcast-audio": 4,
     "802.11mc": 4,
     "China": 4,
@@ -488,7 +497,6 @@ window.KB_DATA = {
     "bistatic-sensing": 4,
     "activity-recognition": 4,
     "knowledge-distillation": 4,
-    "fronthaul": 4,
     "industrial IoT": 4,
     "constellation-deployment": 4,
     "working-group": 4,
@@ -512,7 +520,9 @@ window.KB_DATA = {
     "BBR": 4,
     "HAR": 4,
     "VLEO": 4,
+    "AI-traffic": 4,
     "agentic AI": 4,
+    "underwater-acoustic": 4,
     "Open RAN": 4,
     "spectrum-auction": 4,
     "Rocket Lab": 4,
@@ -542,17 +552,15 @@ window.KB_DATA = {
     "GEO": 4,
     "gesture-recognition": 4,
     "vision-language-model": 4,
-    "smartphone": 4,
     "multi-orbit": 4,
-    "edge-cloud": 4,
     "P2P": 4,
     "SAC": 4,
     "GSO": 4,
     "802.11n": 4,
     "AI Offload SG": 4,
-    "TTFT": 4,
     "replay protection": 4,
     "PCA": 4,
+    "age-of-information": 4,
     "adaptive-bitrate": 4,
     "CubeSat": 4,
     "spectrum sharing": 4,
@@ -630,16 +638,17 @@ window.KB_DATA = {
     "AI-inference": 4,
     "traffic-prediction": 4,
     "802.11az": 4,
-    "HCI": 3,
+    "MIG": 3,
+    "NGAP": 3,
+    "AMF": 3,
     "Zephyr": 3,
-    "Bluetooth-Classic": 3,
+    "L2CAP": 3,
     "RFSoC": 3,
     "power-amplifier": 3,
     "DM-RS": 3,
     "ISL": 3,
     "in-orbit-computing": 3,
     "mt_wifi": 3,
-    "fuzzing": 3,
     "FTM": 3,
     "ESP32-C3": 3,
     "time-of-flight": 3,
@@ -672,7 +681,6 @@ window.KB_DATA = {
     "7125-7400 MHz": 3,
     "reciprocity": 3,
     "pose estimation": 3,
-    "AI-traffic": 3,
     "IMT": 3,
     "two-way ranging": 3,
     "UAV-detection": 3,
@@ -682,6 +690,7 @@ window.KB_DATA = {
     "anchor self-calibration": 3,
     "link budget": 3,
     "Core-7.0": 3,
+    "channel-modeling": 3,
     "measurement study": 3,
     "2 GHz MSS": 3,
     "ray tracing": 3,
@@ -704,9 +713,11 @@ window.KB_DATA = {
     "ML-DSA": 3,
     "energy harvesting": 3,
     "embodied-AI": 3,
+    "UWB-IMU-fusion": 3,
     "OpenRoaming": 3,
     "D-band": 3,
     "channel estimation": 3,
+    "polar-code": 3,
     "XAI": 3,
     "DoS": 3,
     "neutral-host": 3,
@@ -739,7 +750,6 @@ window.KB_DATA = {
     "TCP": 3,
     "Europe": 3,
     "vision-language-action": 3,
-    "age-of-information": 3,
     "angle-of-arrival": 3,
     "16QAM": 3,
     "TWS": 3,
@@ -816,7 +826,6 @@ window.KB_DATA = {
     "physical-layer": 3,
     "monostatic-sensing": 3,
     "spatial-reuse": 3,
-    "direct-to-satellite": 3,
     "anti-interference": 3,
     "MCPTT": 3,
     "public-safety": 3,
@@ -832,6 +841,7 @@ window.KB_DATA = {
     "LPI": 3,
     "full-duplex": 3,
     "SLM": 3,
+    "NearLink audio": 3,
     "Walker-Star": 3,
     "MSS-spectrum": 3,
     "STMicroelectronics": 3,
@@ -907,17 +917,23 @@ window.KB_DATA = {
     "deterministic": 3,
     "cellular-ai": 3,
     "emulation": 2,
+    "Linux-kernel": 2,
+    "BlueZ": 2,
     "RFCOMM": 2,
     "6LoWPAN": 2,
+    "deadline": 2,
+    "cell-free-MIMO": 2,
+    "LoRa": 2,
+    "uplink-access": 2,
     "40C3": 2,
     "continual-learning": 2,
-    "L2CAP": 2,
     "duty-cycle": 2,
     "FRMCS": 2,
     "CVE-2026-79062": 2,
     "fragment reassembly": 2,
     "distance-bounding": 2,
     "EAP-TEAP": 2,
+    "cross-medium": 2,
     "beam-squint": 2,
     "802.11v": 2,
     "band steering": 2,
@@ -942,6 +958,7 @@ window.KB_DATA = {
     "ZigBee": 2,
     "physical layer": 2,
     "NACK-only multicast": 2,
+    "AVRCP": 2,
     "BLE-stack": 2,
     "orbital-debris": 2,
     "Bluetooth-Mesh": 2,
@@ -967,6 +984,8 @@ window.KB_DATA = {
     "rain attenuation": 2,
     "resource allocation": 2,
     "intent-based networking": 2,
+    "covert-communication": 2,
+    "sea-trial": 2,
     "GT-TE": 2,
     "LEO constellation": 2,
     "acquisition": 2,
@@ -1025,7 +1044,6 @@ window.KB_DATA = {
     "SALAD": 2,
     "inter-satellite link failure": 2,
     "fast reroute": 2,
-    "UWB-IMU-fusion": 2,
     "human-pose-estimation": 2,
     "Federal Register": 2,
     "Intel": 2,
@@ -1073,7 +1091,9 @@ window.KB_DATA = {
     "AI agent": 2,
     "link adaptation": 2,
     "BLER": 2,
-    "distributed-inference": 2,
+    "llama.cpp-RPC": 2,
+    "on-device-LLM": 2,
+    "pipeline-parallelism": 2,
     "enterprise-WiFi": 2,
     "SVD-precoding": 2,
     "WIDS": 2,
@@ -1257,8 +1277,6 @@ window.KB_DATA = {
     "channel impulse response": 2,
     "3GPP-SA2": 2,
     "admission control": 2,
-    "MIG": 2,
-    "AMF": 2,
     "SMF": 2,
     "pointing-error": 2,
     "Open-Cosmos": 2,
@@ -1297,6 +1315,7 @@ window.KB_DATA = {
     "frame counter": 2,
     "deferral": 2,
     "narrowband O-QPSK": 2,
+    "MoE": 2,
     "TCP-Cubic": 2,
     "cell-switching": 2,
     "6G-uplink": 2,
@@ -1305,7 +1324,6 @@ window.KB_DATA = {
     "220-GHz": 2,
     "gesture recognition": 2,
     "rank-2": 2,
-    "NearLink audio": 2,
     "Huawei phones": 2,
     "device compatibility": 2,
     "codec": 2,
@@ -1349,6 +1367,7 @@ window.KB_DATA = {
     "transport-block": 2,
     "Ambient-IoT": 2,
     "multi-hop": 2,
+    "market forecast": 2,
     "Keysight": 2,
     "DecoyAuth": 2,
     "BeiDou": 2,
@@ -1423,7 +1442,6 @@ window.KB_DATA = {
     "SATCOM": 2,
     "SPARK-Microsystems": 2,
     "multi-hop-relay": 2,
-    "NGAP": 2,
     "CSMA": 2,
     "child-presence-detection": 2,
     "humanoid-robot": 2,
@@ -1498,6 +1516,7 @@ window.KB_DATA = {
     "E3-interface": 2,
     "Doppler-compensation": 2,
     "airtime-fairness": 2,
+    "memory": 2,
     "private-network": 2,
     "maker": 2,
     "carrier-Wi-Fi": 2,
@@ -1506,7 +1525,6 @@ window.KB_DATA = {
     "small-language-models": 2,
     "telecom-LLM": 2,
     "multi-cell-selection": 2,
-    "channel-modeling": 2,
     "free-space-optical": 2,
     "market-analysis": 2,
     "preamble": 2,
@@ -1531,6 +1549,7 @@ window.KB_DATA = {
     "AoI": 2,
     "evaluation-methodology": 2,
     "800MHz": 2,
+    "FMCW": 2,
     "access-point": 2,
     "CCC Digital Key": 2,
     "car access": 2,
@@ -1599,11 +1618,19 @@ window.KB_DATA = {
     "OsmocomBB": 1,
     "QEMU": 1,
     "DSP": 1,
-    "Linux-kernel": 1,
-    "BlueZ": 1,
+    "integrity": 1,
+    "layer-sharding": 1,
+    "inference-latency": 1,
+    "interference-localization": 1,
+    "ADS-B": 1,
+    "low-resolution-DAC": 1,
+    "satellite-computing": 1,
+    "ground-contact": 1,
+    "fault-repair": 1,
     "OTA-update": 1,
     "firmware-security": 1,
     "voice-remote": 1,
+    "5G-Core": 1,
     "elastic-networks": 1,
     "beam-selection": 1,
     "JieLi": 1,
@@ -1639,6 +1666,11 @@ window.KB_DATA = {
     "wearable-SoC": 1,
     "Wi-Fi-HaLow": 1,
     "safety": 1,
+    "water-to-air": 1,
+    "magnetic-induction": 1,
+    "hydrophone": 1,
+    "IoUT": 1,
+    "river-trial": 1,
     "passive-intermodulation": 1,
     "PIM": 1,
     "neural-networks": 1,
@@ -1661,6 +1693,7 @@ window.KB_DATA = {
     "constellation-design": 1,
     "terminal whitelist": 1,
     "Space Data Network": 1,
+    "SMP": 1,
     "masked autoencoder": 1,
     "channel prediction": 1,
     "beam prediction": 1,
@@ -1768,6 +1801,8 @@ window.KB_DATA = {
     "MANO": 1,
     "3GPP TS 28.312": 1,
     "6G-Bench": 1,
+    "biomimetic": 1,
+    "pulse-position": 1,
     "600 MHz": 1,
     "1Finity": 1,
     "open-source-stack": 1,
@@ -1850,6 +1885,9 @@ window.KB_DATA = {
     "BlueNox": 1,
     "smart glasses": 1,
     "Bluetooth Member Summit": 1,
+    "generative-model": 1,
+    "flow-matching": 1,
+    "Watermark": 1,
     "Wi-Fi Alliance": 1,
     "satellite elevation": 1,
     "timing advance": 1,
@@ -2067,7 +2105,6 @@ window.KB_DATA = {
     "extreme massive MIMO": 1,
     "E-MIMO": 1,
     "AI traffic prediction": 1,
-    "polar-code": 1,
     "TreeSHAP": 1,
     "port-scan": 1,
     "random-forest": 1,
@@ -2163,6 +2200,7 @@ window.KB_DATA = {
     "control-subevent": 1,
     "Galaxy-S27": 1,
     "FCC-listing": 1,
+    "BTstack": 1,
     "CVE-2027-20593": 1,
     "CVE-2027-20602": 1,
     "keyboard": 1,
@@ -2409,6 +2447,9 @@ window.KB_DATA = {
     "robot-fleet": 1,
     "edge-GPU": 1,
     "batching": 1,
+    "256QAM": 1,
+    "turbo-equalization": 1,
+    "lake-trial": 1,
     "GB-SAR": 1,
     "76-81 GHz": 1,
     "stepped-frequency": 1,
@@ -3360,6 +3401,9 @@ window.KB_DATA = {
     "beamforming training": 1,
     "UHR-MCS": 1,
     "enhanced critical update": 1,
+    "air-to-water": 1,
+    "laser-induced-acoustic": 1,
+    "PWM": 1,
     "queue-buildup-indicator": 1,
     "RLC-queue": 1,
     "TCP-BBR": 1,
@@ -3633,7 +3677,6 @@ window.KB_DATA = {
     "AEAD nonce": 1,
     "CPU-GPU-dispatch": 1,
     "workload-aware-monitoring": 1,
-    "uplink-access": 1,
     "scheduling-request": 1,
     "fast-uplink-grant": 1,
     "LENA-NB": 1,
@@ -3650,7 +3693,6 @@ window.KB_DATA = {
     "fault-injection": 1,
     "codelets": 1,
     "jBPF": 1,
-    "market forecast": 1,
     "smart metering": 1,
     "KTL": 1,
     "acceptance-testing": 1,
@@ -3831,7 +3873,6 @@ window.KB_DATA = {
     "deadline-scheduling": 1,
     "SDU": 1,
     "earliest-deadline-first": 1,
-    "covert-communication": 1,
     "symbol-level-precoding": 1,
     "constructive-interference": 1,
     "personal-trackers": 1,
@@ -4234,6 +4275,7 @@ window.KB_DATA = {
     "pricing": 1,
     "store-and-forward": 1,
     "Kineis": 1,
+    "traffic-model": 1,
     "in-cabin-radar": 1,
     "Calterah": 1,
     "green IoT": 1,
@@ -4396,7 +4438,6 @@ window.KB_DATA = {
     "base-stations": 1,
     "PD-NOMA": 1,
     "in-line-events": 1,
-    "underwater-acoustic": 1,
     "sat-iot": 1,
     "contact-plan-queueing": 1,
     "HAUV": 1,
@@ -5048,7 +5089,6 @@ window.KB_DATA = {
     "ICEYE": 1,
     "mission-critical-communications": 1,
     "POLQA": 1,
-    "FMCW": 1,
     "sleep-monitoring": 1,
     "contactless-healthcare": 1,
     "4K-QAM": 1,
@@ -5263,7 +5303,6 @@ window.KB_DATA = {
     "IP-Link": 1,
     "radio-scheduling": 1,
     "GPU-batching": 1,
-    "deadline": 1,
     "network-operations": 1,
     "action-assurance": 1,
     "telemetry-integrity": 1,
@@ -5302,7 +5341,6 @@ window.KB_DATA = {
     "in-orbit-compute": 1,
     "Starlink-mesh": 1,
     "CAN-FD": 1,
-    "cell-free-MIMO": 1,
     "RHS": 1,
     "MDA-AURORA": 1,
     "Arctic": 1,
@@ -5313,7 +5351,6 @@ window.KB_DATA = {
     "Pulsar": 1,
     "sat-IoT": 1,
     "broadcast": 1,
-    "MoE": 1,
     "contention-window": 1,
     "through-wall": 1,
     "packet-loss": 1,
@@ -5393,6 +5430,7 @@ window.KB_DATA = {
     "liaison": 1,
     "laser-ISL": 1,
     "CU-DU-split": 1,
+    "Hi-Fi audio": 1,
     "ETSI-BRAN": 1,
     "O1-interface": 1,
     "inference-time-scaling": 1,
@@ -5489,7 +5527,6 @@ window.KB_DATA = {
     "SD-Core": 1,
     "kernel-bypass": 1,
     "cloud-native-5G": 1,
-    "memory": 1,
     "星闪": 1,
     "path-selection": 1,
     "misconfiguration": 1,
@@ -5621,6 +5658,7 @@ window.KB_DATA = {
     "QPK3000": 1,
     "Qorvo": 1,
     "CES": 1,
+    "network-delay": 1,
     "long-range": 1,
     "BT-6.0": 1,
     "light-comms": 1,
@@ -5683,7 +5721,6 @@ window.KB_DATA = {
     "fall-detection": 1,
     "supplemental-coverage": 1,
     "HiPlay": 1,
-    "LoRa": 1,
     "AODV": 1,
     "emergency-comms": 1,
     "dual-radio": 1,
@@ -5770,6 +5807,8 @@ window.KB_DATA = {
     "substation": 1,
     "switchgear": 1,
     "n252": 1,
+    "gait-analysis": 1,
+    "health-sensing": 1,
     "MSIT": 1,
     "AI-ML-air-interface": 1,
     "BLE-assisted-MMS": 1,
@@ -5798,74 +5837,80 @@ window.KB_DATA = {
     "OT": 1,
     "WiGLE": 1,
     "SSAP": 1,
-    "vulnerability": 1
+    "vulnerability": 1,
+    "llama.cpp": 1,
+    "on-device": 1,
+    "home-cluster": 1
   },
   "primary_topic_counts": {
     "leo-constellations": 180,
-    "cellular-ai": 98,
-    "uwb-ranging": 98,
+    "cellular-ai": 99,
+    "uwb-ranging": 99,
     "wifi8-uhr": 88,
+    "5g-nr": 87,
     "security-privacy": 86,
-    "5g-nr": 86,
     "6g-vision": 85,
-    "open-ran": 81,
+    "open-ran": 82,
     "sensing-csi": 81,
-    "sat-ai": 77,
+    "sat-ai": 80,
     "sat-direct-device": 74,
-    "cellular-security": 71,
-    "nearlink-sle": 66,
+    "cellular-security": 72,
+    "nearlink-sle": 67,
     "wifi7-deployment": 56,
     "ngso-regulation": 47,
     "amp-iot": 41,
     "nearlink-slb": 38,
     "spectrum-policy": 38,
     "starlink": 37,
+    "cellular-massive-mimo": 34,
     "mapc-cosr": 34,
-    "cellular-massive-mimo": 33,
     "network-slicing": 31,
-    "compute-offloading": 26,
+    "bt-security": 28,
+    "compute-offloading": 27,
     "bt-le": 26,
-    "bt-security": 25,
     "ai-for-wifi": 25,
     "ntn": 25,
     "cellular-spectrum": 23,
     "mmwave-bq": 21,
+    "sat-iot": 19,
+    "uwb-radar": 19,
     "uwb-fi-ra": 18,
-    "sat-iot": 18,
-    "uwb-radar": 18,
     "agentic-wifi": 16,
     "nearlink-automotive": 16,
     "bt-channel-sounding": 15,
     "roaming-mobility": 14,
+    "edge-ai-networking": 13,
     "wifi-for-ai": 13,
     "ftm-ranging": 12,
-    "edge-ai-networking": 12,
     "rtwt-latency": 11,
     "bt-le-audio": 9,
     "energy-power-save": 9,
     "mec": 9,
     "home-edge-ai": 8,
+    "distributed-inference": 8,
     "wearable-offload": 7,
     "bt-location": 7,
     "uwb-security": 6,
-    "distributed-inference": 5,
     "bt-mesh": 5,
     "mlo": 5,
     "session-continuity": 4,
     "compute-discovery": 4,
     "4g-lte": 3,
     "redcap-iot": 3,
-    "offload-security": 1,
-    "offload-energy": 1,
-    "on-device-inference": 1
+    "offload-security": 2,
+    "cross-medium-links": 2,
+    "uwa-phy": 2,
+    "on-device-inference": 2,
+    "uwa-channel": 1,
+    "offload-energy": 1
   },
   "type_counts": {
-    "academic-paper": 1118,
-    "industry-news": 379,
+    "academic-paper": 1138,
+    "industry-news": 384,
     "ieee-document": 172,
     "satellite-news": 124,
     "product": 62,
-    "community-signal": 57,
+    "community-signal": 59,
     "nearlink-spec": 14,
     "tutorial": 9,
     "bluetooth-spec": 5,
@@ -5874,8 +5919,8 @@ window.KB_DATA = {
     "3gpp-document": 1
   },
   "category_counts": {
-    "academia": 1127,
-    "industry": 622,
+    "academia": 1147,
+    "industry": 629,
     "standards": 198
   },
   "technologies_vocab": {
@@ -9149,6 +9194,7 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
+        "2026-12-30_arxiv-restricted-ran-control-learning-vs-native-qos",
         "2026-12-25_arxiv-rfdiorama-fpga-channel-emulator-live-5g",
         "2026-12-27_arxiv-conformal-packet-delay-budget-tsn-5g",
         "2026-12-23_arxiv-sc-deeploc-single-cell-5g-ssb-beam-timing-localization",
@@ -9383,6 +9429,7 @@ window.KB_DATA = {
       ],
       "by_type_primary": {
         "academic-paper": [
+          "2026-12-30_arxiv-restricted-ran-control-learning-vs-native-qos",
           "2026-12-25_arxiv-rfdiorama-fpga-channel-emulator-live-5g",
           "2026-12-27_arxiv-conformal-packet-delay-budget-tsn-5g",
           "2026-12-23_arxiv-sc-deeploc-single-cell-5g-ssb-beam-timing-localization",
@@ -9841,6 +9888,7 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
+        "2026-12-30_arxiv-gnn-low-res-dac-precoder-cell-free-ota",
         "2026-12-29_arxiv-rate-invariant-precoding",
         "2026-12-29_arxiv-leanran-path-based-gpu-ran",
         "2026-12-30_arxiv-open-pim-cancellation-benchmark",
@@ -9911,6 +9959,7 @@ window.KB_DATA = {
       ],
       "by_type_primary": {
         "academic-paper": [
+          "2026-12-30_arxiv-gnn-low-res-dac-precoder-cell-free-ota",
           "2026-12-29_arxiv-rate-invariant-precoding",
           "2026-12-29_arxiv-leanran-path-based-gpu-ran",
           "2026-12-30_arxiv-open-pim-cancellation-benchmark",
@@ -10078,6 +10127,7 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
+        "2026-12-30_arxiv-rio-oran-xapp-runtime-orchestration",
         "2026-12-29_arxiv-ravees-ru-aware-energy-scheduler",
         "2026-12-29_arxiv-ran-edge-ai-shared-silicon-oran-aal",
         "2026-12-27_arxiv-ruapps-o-ru-rf-edge-applications",
@@ -10161,6 +10211,8 @@ window.KB_DATA = {
         "2026-07-11_oran-security-update-2026"
       ],
       "entries_secondary": [
+        "2026-12-30_arxiv-restricted-ran-control-learning-vs-native-qos",
+        "2026-12-30_arxiv-arise-ai-ran-gpu-sharing-orchestration",
         "2026-12-25_arxiv-eactrl-oran-cell-free-mimo-energy-orchestration",
         "2026-12-23_arxiv-rfsoc-ue-open-source-self-contained-5g-ue",
         "2026-12-28_arxiv-joint-pilot-data-compression-fronthaul-massive-mimo",
@@ -10263,6 +10315,7 @@ window.KB_DATA = {
       ],
       "by_type_primary": {
         "academic-paper": [
+          "2026-12-30_arxiv-rio-oran-xapp-runtime-orchestration",
           "2026-12-29_arxiv-ravees-ru-aware-energy-scheduler",
           "2026-12-29_arxiv-ran-edge-ai-shared-silicon-oran-aal",
           "2026-12-27_arxiv-ruapps-o-ru-rf-edge-applications",
@@ -10559,6 +10612,7 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
+        "2026-12-30_arxiv-arise-ai-ran-gpu-sharing-orchestration",
         "2026-12-30_arxiv-phyliteadapt-elastic-ran-nn-adaptation",
         "2026-12-27_arxiv-tempowimae-csi-foundation-model",
         "2026-12-26_gsma-otel-2-5-open-telco-ai-att-four-models",
@@ -10659,6 +10713,9 @@ window.KB_DATA = {
         "2026-08-27_etri-ai-ran-neural-receiver-6g"
       ],
       "entries_secondary": [
+        "2026-12-30_arxiv-rio-oran-xapp-runtime-orchestration",
+        "2026-12-30_arxiv-restricted-ran-control-learning-vs-native-qos",
+        "2026-12-30_arxiv-gnn-low-res-dac-precoder-cell-free-ota",
         "2026-12-29_arxiv-leanran-path-based-gpu-ran",
         "2026-12-30_arxiv-open-pim-cancellation-benchmark",
         "2026-12-29_arxiv-ran-edge-ai-shared-silicon-oran-aal",
@@ -10840,6 +10897,7 @@ window.KB_DATA = {
       ],
       "by_type_primary": {
         "academic-paper": [
+          "2026-12-30_arxiv-arise-ai-ran-gpu-sharing-orchestration",
           "2026-12-30_arxiv-phyliteadapt-elastic-ran-nn-adaptation",
           "2026-12-27_arxiv-tempowimae-csi-foundation-model",
           "2026-12-22_arxiv-aion-agentic-intent-driven-orchestration-ai-native-6g",
@@ -11052,6 +11110,7 @@ window.KB_DATA = {
       "diagram_mmd_zh": "",
       "entries_primary": [
         "2026-12-30_40c3-qosmo-gsm-baseband-dsp-emulation",
+        "2026-12-30_arxiv-tesseract-ngap-5g-core-fuzzing",
         "2026-12-30_40c3-gsm-r-railway-radio-lab-frmcs",
         "2026-12-24_ericsson-telefonica-germany-quantum-safe-5g-roaming-poc",
         "2026-12-25_arxiv-pqc-signature-overhead-nr-v2x-sidelink",
@@ -11148,6 +11207,7 @@ window.KB_DATA = {
           "2026-12-30_citizenlab-ss7-diameter-sim-surveillance-40c3"
         ],
         "academic-paper": [
+          "2026-12-30_arxiv-tesseract-ngap-5g-core-fuzzing",
           "2026-12-25_arxiv-pqc-signature-overhead-nr-v2x-sidelink",
           "2026-12-17_arxiv-kavach-subscriber-attributed-threat-detection-private-5g",
           "2026-12-14_arxiv-zt-la-zero-trust-link-adaptation-adversarial-csi-wheatley-csi",
@@ -11603,6 +11663,9 @@ window.KB_DATA = {
         "2026-07-03_eutelsat-airbus-340-oneweb-satellites"
       ],
       "entries_secondary": [
+        "2026-12-30_arxiv-distrimend-llm-repair-orbital-computing",
+        "2026-12-30_arxiv-atlas-agentic-uplink-scheduling-leo-dts-iot",
+        "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
         "2026-12-28_geespace-72-satellite-first-phase-iot-constellation",
         "2026-12-29_arxiv-pcor-collective-routing-space-ai-clusters",
         "2026-12-28_starmind-application-for-review-clarification",
@@ -11966,6 +12029,7 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
+        "2026-12-30_arxiv-atlas-agentic-uplink-scheduling-leo-dts-iot",
         "2026-12-28_geespace-72-satellite-first-phase-iot-constellation",
         "2026-12-16_arxiv-satr-ntn-cross-orbital-recovery-industrial-iot-multi-orbit-6g",
         "2026-12-15_arxiv-age-optimal-transmit-power-control-leo-satellite-iot",
@@ -12002,13 +12066,8 @@ window.KB_DATA = {
         "2026-05-29_arxiv-quantum-safe-ike-satellite"
       ],
       "by_type_primary": {
-        "satellite-news": [
-          "2026-12-28_geespace-72-satellite-first-phase-iot-constellation",
-          "2026-11-19_iridium-ntn-direct-nb-iot-d2d-commercial-activation",
-          "2026-09-25_hubble-network-series-c-60-satellite-bluetooth-constellation",
-          "2026-09-11_iridium-dt-toyota-ntn-direct-voice-messaging"
-        ],
         "academic-paper": [
+          "2026-12-30_arxiv-atlas-agentic-uplink-scheduling-leo-dts-iot",
           "2026-12-16_arxiv-satr-ntn-cross-orbital-recovery-industrial-iot-multi-orbit-6g",
           "2026-12-15_arxiv-age-optimal-transmit-power-control-leo-satellite-iot",
           "2026-11-06_arxiv-cloudy-skies-jamming-detection-iridium-leo-iot",
@@ -12023,6 +12082,12 @@ window.KB_DATA = {
           "2026-08-17_arxiv-dual-layer-ota-fl-leo",
           "2026-08-08_arxiv-aoi-ntn-energy-harvesting-probe",
           "2026-07-22_sigcomm26-satellite-papers"
+        ],
+        "satellite-news": [
+          "2026-12-28_geespace-72-satellite-first-phase-iot-constellation",
+          "2026-11-19_iridium-ntn-direct-nb-iot-d2d-commercial-activation",
+          "2026-09-25_hubble-network-series-c-60-satellite-bluetooth-constellation",
+          "2026-09-11_iridium-dt-toyota-ntn-direct-voice-messaging"
         ]
       }
     },
@@ -12264,6 +12329,9 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
+        "2026-12-30_arxiv-gnss-interference-localization-adsb-lfl",
+        "2026-12-30_arxiv-distrimend-llm-repair-orbital-computing",
+        "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
         "2026-12-29_arxiv-pcor-collective-routing-space-ai-clusters",
         "2026-12-24_arxiv-isl-or-agent-llm-satellite-te-modeling",
         "2026-12-18_arxiv-resource-aware-satellite-federated-learning-compressed-feature-delivery-storage",
@@ -12405,6 +12473,9 @@ window.KB_DATA = {
       ],
       "by_type_primary": {
         "academic-paper": [
+          "2026-12-30_arxiv-gnss-interference-localization-adsb-lfl",
+          "2026-12-30_arxiv-distrimend-llm-repair-orbital-computing",
+          "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
           "2026-12-29_arxiv-pcor-collective-routing-space-ai-clusters",
           "2026-12-24_arxiv-isl-or-agent-llm-satellite-te-modeling",
           "2026-12-18_arxiv-resource-aware-satellite-federated-learning-compressed-feature-delivery-storage",
@@ -12713,6 +12784,7 @@ window.KB_DATA = {
         "2026-12-29_40c3-fire-tv-alexa-remote-ble-microphone",
         "2026-12-29_zephyr-h4-l2cap-advisories-dec-28",
         "2026-12-28_coros-watch-ble-advisories",
+        "2026-12-30_linux-kernel-bluetooth-cve-batch-dec-22",
         "2026-12-28_zephyr-bluetooth-advisories-dec-18-21",
         "2026-12-28_apache-nimble-1-11-bluetooth-cve-batch",
         "2026-12-28_certpl-cgm-ble-sibionics-sinocare",
@@ -12961,11 +13033,14 @@ window.KB_DATA = {
         "2026-12-30_40c3-jieli-bluetooth-speaker-reversing",
         "2026-12-29_zephyr-h4-l2cap-advisories-dec-28",
         "2026-12-28_coros-watch-ble-advisories",
+        "2026-12-30_linux-kernel-bluetooth-cve-batch-dec-22",
+        "2026-12-30_bluez-avrcp-browsing-heap-overflow",
         "2026-12-28_zephyr-bluetooth-advisories-dec-18-21",
         "2026-12-28_apache-nimble-1-11-bluetooth-cve-batch",
         "2026-12-28_certpl-cgm-ble-sibionics-sinocare",
         "2026-12-15_arxiv-pqc-tls-authentication-overhead-bluetooth-br-edr-wifi",
         "2026-12-11_arxiv-ble-advertising-layer-spam-dataset-flipper-zero",
+        "2026-12-30_btstack-avrcp-heap-overflow-cve-2026-146757",
         "2026-12-07_arxiv-eddystone-e2ee-eid-end-to-end-encrypted-ble-item-tracking",
         "2026-11-27_arxiv-entropyverif-low-entropy-keys-bluetooth-classic-umd-attack",
         "2026-11-23_community-vw-perfektblue-bluesdk-infotainment-fix-rollout",
@@ -12999,9 +13074,12 @@ window.KB_DATA = {
           "2026-12-30_40c3-jieli-bluetooth-speaker-reversing",
           "2026-12-29_zephyr-h4-l2cap-advisories-dec-28",
           "2026-12-28_coros-watch-ble-advisories",
+          "2026-12-30_linux-kernel-bluetooth-cve-batch-dec-22",
+          "2026-12-30_bluez-avrcp-browsing-heap-overflow",
           "2026-12-28_zephyr-bluetooth-advisories-dec-18-21",
           "2026-12-28_apache-nimble-1-11-bluetooth-cve-batch",
           "2026-12-28_certpl-cgm-ble-sibionics-sinocare",
+          "2026-12-30_btstack-avrcp-heap-overflow-cve-2026-146757",
           "2026-11-02_zephyr-ble-controller-phy-update-rx-node-leak-cve-2026-19740"
         ],
         "academic-paper": [
@@ -13184,6 +13262,7 @@ window.KB_DATA = {
         "2026-08-19_qorvo-uwb-rtls-enterprise-wifi-access-points",
         "2026-05-24_spark-sr1120-le-uwb-wwc-pitch",
         "2026-08-15_nxp-omlox-uwb-rtls-starter-kit",
+        "2026-12-30_arxiv-aoi-fusionnet-uwb-imu-avalanche",
         "2026-05-26_ceva-waves-uwb-ip-802154ab",
         "2026-05-25_st64uwb-first-802-15-4ab-soc-narrowband-assist",
         "2026-12-30_arxiv-automated-testbed-uwb-localization-ros2",
@@ -13315,6 +13394,7 @@ window.KB_DATA = {
           "2026-06-29_arxiv-ab-sync-uwb-tdoa-clock-sync",
           "2026-08-17_arxiv-radiorange-ranging-simulator",
           "2026-12-30_arxiv-ultra-diffusion-poser-uwb-imu",
+          "2026-12-30_arxiv-aoi-fusionnet-uwb-imu-avalanche",
           "2026-12-30_arxiv-automated-testbed-uwb-localization-ros2",
           "2026-12-30_arxiv-eco-wakeloc-energy-neutral-uwb-rtls"
         ],
@@ -13504,7 +13584,8 @@ window.KB_DATA = {
         "2026-08-17_arxiv-neuromorphic-isac-uwb-ris",
         "2026-08-18_arxiv-mamba-uwb-cir-human-orientation",
         "2026-07-08_arxiv-uwb-radar-phase-multichannel",
-        "2026-05-24_arxiv-uwb-fat-body-composition"
+        "2026-05-24_arxiv-uwb-fat-body-composition",
+        "2026-12-30_arxiv-radar-agnostic-gait-uwb-fmcw"
       ],
       "entries_secondary": [
         "2026-12-29_fcc-uwb-nprm-nativeclaim-reply-rule-text",
@@ -13539,7 +13620,8 @@ window.KB_DATA = {
           "2026-08-17_arxiv-neuromorphic-isac-uwb-ris",
           "2026-08-18_arxiv-mamba-uwb-cir-human-orientation",
           "2026-07-08_arxiv-uwb-radar-phase-multichannel",
-          "2026-05-24_arxiv-uwb-fat-body-composition"
+          "2026-05-24_arxiv-uwb-fat-body-composition",
+          "2026-12-30_arxiv-radar-agnostic-gait-uwb-fmcw"
         ],
         "industry-news": [
           "2026-12-24_fcc-uwb-nprm-reflex-tacit-comments-body-worn-sensing-below-3ghz",
@@ -13764,6 +13846,7 @@ window.KB_DATA = {
         "2026-11-24_nearlink-merics-europe-dependency-risk-comment",
         "2026-12-11_nearlink-sle-vs-ble-through-wall-coverage-measurement-cisr",
         "2026-08-31_s-track-nearlink-classroom-audio-sound-field",
+        "2026-12-30_nearlink-runto-audio-whitepaper-shipment-forecast",
         "2026-07-10_nearlink-matepad-matebook-e2-audio-matrix",
         "2026-11-16_nearlink-nearsense-respiration-sensing-ieee-tmc",
         "2026-08-18_edifier-comfo-clip-q2-first-third-party-nearlink-audio",
@@ -13861,6 +13944,7 @@ window.KB_DATA = {
           "2026-08-29_nearlink-mesh-thousand-node-smart-lighting-waveconn",
           "2026-11-24_nearlink-merics-europe-dependency-risk-comment",
           "2026-08-31_s-track-nearlink-classroom-audio-sound-field",
+          "2026-12-30_nearlink-runto-audio-whitepaper-shipment-forecast",
           "2026-07-10_nearlink-matepad-matebook-e2-audio-matrix",
           "2026-12-04_nearlink-yanlink-joins-eclipse-oniro-nearlink-connectivity",
           "2026-12-22_nearlink-huawei-phone-nearlink-adaptation-list-e1-e2-feature-matrix",
@@ -14029,17 +14113,27 @@ window.KB_DATA = {
         "2026-12-15_arxiv-splitft-split-federated-llm-fine-tuning-80-jetson-wifi",
         "2026-12-14_arxiv-fedvla-resource-aware-sparse-attention-distributed-vla",
         "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
+        "2026-12-30_community-nine-phone-llm-cluster-wifi",
         "2026-11-05_arxiv-replica-aware-split-inference-edge-iot-wifi-ble-esp-now",
-        "2026-10-19_arxiv-trace-codebook-encoding-distributed-edge-inference"
+        "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+        "2026-10-19_arxiv-trace-codebook-encoding-distributed-edge-inference",
+        "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster"
       ],
-      "entries_secondary": [],
+      "entries_secondary": [
+        "2026-12-30_arxiv-trojan-workers-layer-sharded-llm-inference"
+      ],
       "by_type_primary": {
         "academic-paper": [
           "2026-12-15_arxiv-splitft-split-federated-llm-fine-tuning-80-jetson-wifi",
           "2026-12-14_arxiv-fedvla-resource-aware-sparse-attention-distributed-vla",
           "2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache",
           "2026-11-05_arxiv-replica-aware-split-inference-edge-iot-wifi-ble-esp-now",
-          "2026-10-19_arxiv-trace-codebook-encoding-distributed-edge-inference"
+          "2026-10-19_arxiv-trace-codebook-encoding-distributed-edge-inference",
+          "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster"
+        ],
+        "community-signal": [
+          "2026-12-30_community-nine-phone-llm-cluster-wifi",
+          "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet"
         ]
       }
     },
@@ -14082,7 +14176,8 @@ window.KB_DATA = {
         "2026-09-09_arxiv-comvla-channel-adaptive-split-inference-robotics",
         "2026-09-03_arxiv-acespec-edge-cloud-speculative-decoding-wan",
         "2026-09-01_arxiv-multi-spin-wireless-speculative-inference",
-        "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem"
+        "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+        "2026-12-30_arxiv-delay-adaptive-speculative-decoding-jetson-netem"
       ],
       "entries_secondary": [
         "2026-12-24_arxiv-handover-aware-kv-cache-auction-vehicular",
@@ -14099,6 +14194,7 @@ window.KB_DATA = {
         "2026-10-19_arxiv-edgeflow-kv-cache-migration-collaborative-edge",
         "2026-11-06_arxiv-queue-aware-token-communications-adaptive-token-budget",
         "2026-10-14_arxiv-inference-on-demand-split-inference-5g-user-plane",
+        "2026-12-30_arxiv-mint-genai-traffic-model-ethernet-wifi-5g",
         "2026-12-15_arxiv-token-communication-end-edge-cloud-ai-services-wearable-vqa",
         "2026-09-17_arxiv-agentic-ecal-where-agents-live",
         "2026-12-14_arxiv-agent-traffic-6g-workload-real-cellular-telemetry",
@@ -14131,7 +14227,8 @@ window.KB_DATA = {
           "2026-09-09_arxiv-comvla-channel-adaptive-split-inference-robotics",
           "2026-09-03_arxiv-acespec-edge-cloud-speculative-decoding-wan",
           "2026-09-01_arxiv-multi-spin-wireless-speculative-inference",
-          "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem"
+          "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+          "2026-12-30_arxiv-delay-adaptive-speculative-decoding-jetson-netem"
         ]
       }
     },
@@ -14149,7 +14246,8 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
-        "2026-09-17_arxiv-agentic-ecal-where-agents-live"
+        "2026-09-17_arxiv-agentic-ecal-where-agents-live",
+        "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones"
       ],
       "entries_secondary": [
         "2026-12-15_arxiv-rivetar-client-edge-dynamic-anchoring-mobile-ar-offload",
@@ -14163,11 +14261,13 @@ window.KB_DATA = {
         "2026-09-11_arxiv-emmi-edge-multimodal-compression-cloud-mllm",
         "2026-10-13_nvidia-personal-ai-router-pair-home-inference-cluster",
         "2026-09-01_arxiv-multi-spin-wireless-speculative-inference",
-        "2026-11-16_arxiv-openglass-esp32-glasses-wifi-local-mllm-split-acl-demo"
+        "2026-11-16_arxiv-openglass-esp32-glasses-wifi-local-mllm-split-acl-demo",
+        "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster"
       ],
       "by_type_primary": {
         "academic-paper": [
-          "2026-09-17_arxiv-agentic-ecal-where-agents-live"
+          "2026-09-17_arxiv-agentic-ecal-where-agents-live",
+          "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones"
         ]
       }
     },
@@ -14256,6 +14356,7 @@ window.KB_DATA = {
         "2026-12-04_arxiv-channel-aware-upload-scheduling-robot-fleets-shared-wifi-edge-gpu",
         "2026-11-25_oppo-device-network-agent-intent-communication-whitepaper",
         "2026-11-06_arxiv-queue-aware-token-communications-adaptive-token-budget",
+        "2026-12-30_arxiv-mint-genai-traffic-model-ethernet-wifi-5g",
         "2026-12-14_arxiv-agent-traffic-6g-workload-real-cellular-telemetry",
         "2026-08-29_arxiv-goodput-slo-llm-edge-offloading",
         "2026-11-19_arxiv-sgpe-sr-radio-gpu-scheduling-progressive-edge-inference"
@@ -14281,7 +14382,8 @@ window.KB_DATA = {
         "2026-09-03_arxiv-network-aware-ml-forecasting-wireless-aps",
         "2026-09-03_arxiv-acespec-edge-cloud-speculative-decoding-wan",
         "2026-09-01_arxiv-multi-spin-wireless-speculative-inference",
-        "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem"
+        "2026-11-25_arxiv-edge-device-collaborative-llm-inference-6g-ai-edge-hil-netem",
+        "2026-12-30_arxiv-delay-adaptive-speculative-decoding-jetson-netem"
       ],
       "by_type_primary": {
         "academic-paper": [
@@ -14293,6 +14395,7 @@ window.KB_DATA = {
           "2026-12-08_arxiv-ares-agentic-workflow-edge-cloud-microservice-scheduling-cross-tier-context-transfer",
           "2026-12-04_arxiv-channel-aware-upload-scheduling-robot-fleets-shared-wifi-edge-gpu",
           "2026-11-06_arxiv-queue-aware-token-communications-adaptive-token-budget",
+          "2026-12-30_arxiv-mint-genai-traffic-model-ethernet-wifi-5g",
           "2026-12-14_arxiv-agent-traffic-6g-workload-real-cellular-telemetry",
           "2026-08-29_arxiv-goodput-slo-llm-edge-offloading",
           "2026-11-19_arxiv-sgpe-sr-radio-gpu-scheduling-progressive-edge-inference"
@@ -14318,7 +14421,11 @@ window.KB_DATA = {
       "entries_primary": [
         "2026-11-11_arxiv-memory-computing-offloading-joint-optimization-energy-efficient-dnn-inference-jetson"
       ],
-      "entries_secondary": [],
+      "entries_secondary": [
+        "2026-12-30_community-nine-phone-llm-cluster-wifi",
+        "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones",
+        "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster"
+      ],
       "by_type_primary": {
         "academic-paper": [
           "2026-11-11_arxiv-memory-computing-offloading-joint-optimization-energy-efficient-dnn-inference-jetson"
@@ -14349,7 +14456,9 @@ window.KB_DATA = {
         "2026-09-01_asus-rog-rapture-gt-be19000ai-router-compute-node"
       ],
       "entries_secondary": [
-        "2026-12-04_arxiv-channel-aware-upload-scheduling-robot-fleets-shared-wifi-edge-gpu"
+        "2026-12-30_community-nine-phone-llm-cluster-wifi",
+        "2026-12-04_arxiv-channel-aware-upload-scheduling-robot-fleets-shared-wifi-edge-gpu",
+        "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet"
       ],
       "by_type_primary": {
         "academic-paper": [
@@ -14417,11 +14526,13 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [
+        "2026-12-30_arxiv-trojan-workers-layer-sharded-llm-inference",
         "2026-12-21_arxiv-proswiftsnni-distributed-secure-nn-inference-wifi-5g-wan-staging"
       ],
       "entries_secondary": [],
       "by_type_primary": {
         "academic-paper": [
+          "2026-12-30_arxiv-trojan-workers-layer-sharded-llm-inference",
           "2026-12-21_arxiv-proswiftsnni-distributed-secure-nn-inference-wifi-5g-wan-staging"
         ]
       }
@@ -14439,9 +14550,21 @@ window.KB_DATA = {
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
-      "entries_primary": [],
-      "entries_secondary": [],
-      "by_type_primary": {}
+      "entries_primary": [
+        "2026-12-30_uwa-croaker-mimic-covert-sea-trial",
+        "2026-12-30_uwa-256qam-long-range-lake-sea-trials"
+      ],
+      "entries_secondary": [
+        "2026-12-30_arxiv-uwa-flow-channel-replay"
+      ],
+      "by_type_primary": {
+        "industry-news": [
+          "2026-12-30_uwa-croaker-mimic-covert-sea-trial"
+        ],
+        "academic-paper": [
+          "2026-12-30_uwa-256qam-long-range-lake-sea-trials"
+        ]
+      }
     },
     "uwa-channel": {
       "id": "uwa-channel",
@@ -14456,9 +14579,17 @@ window.KB_DATA = {
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
-      "entries_primary": [],
-      "entries_secondary": [],
-      "by_type_primary": {}
+      "entries_primary": [
+        "2026-12-30_arxiv-uwa-flow-channel-replay"
+      ],
+      "entries_secondary": [
+        "2026-12-30_uwa-256qam-long-range-lake-sea-trials"
+      ],
+      "by_type_primary": {
+        "academic-paper": [
+          "2026-12-30_arxiv-uwa-flow-channel-replay"
+        ]
+      }
     },
     "uwa-networking": {
       "id": "uwa-networking",
@@ -14507,9 +14638,17 @@ window.KB_DATA = {
       "diagram_mmd": "",
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
-      "entries_primary": [],
+      "entries_primary": [
+        "2026-12-30_uwa-hydromag-water-to-air-magnetic",
+        "2026-12-30_uwa-laser-acoustic-polar-pwm-air-water"
+      ],
       "entries_secondary": [],
-      "by_type_primary": {}
+      "by_type_primary": {
+        "academic-paper": [
+          "2026-12-30_uwa-hydromag-water-to-air-magnetic",
+          "2026-12-30_uwa-laser-acoustic-polar-pwm-air-water"
+        ]
+      }
     },
     "underwater-nonacoustic": {
       "id": "underwater-nonacoustic",
@@ -14525,7 +14664,9 @@ window.KB_DATA = {
       "diagram_mmd_en": "",
       "diagram_mmd_zh": "",
       "entries_primary": [],
-      "entries_secondary": [],
+      "entries_secondary": [
+        "2026-12-30_uwa-hydromag-water-to-air-magnetic"
+      ],
       "by_type_primary": {}
     }
   },
@@ -14592,6 +14733,272 @@ window.KB_DATA = {
       "search_blob": "linux kernel publishes 11 bluetooth cve records on 29 december covering connection handling, management interface, serial drivers, 6lowpan and rfcomm linux 内核 12 月 29 日发布 11 条蓝牙 cve 记录：涉及连接处理、管理接口、串口驱动、6lowpan 与 rfcomm linux-kernel bluez hci rfcomm 6lowpan security-advisory on 29 december 2026 the kernel.org cve authority published 11 records for flaws already resolved in the linux bluetooth subsystem and drivers. the nvd entries carried status \"received\" and no cvss score when read on 30 december. none of the eleven descriptions reports an observed attack or states a severity. 2026 年 12 月 29 日，kernel.org 的 cve 编号机构发布了 11 条记录，对应 linux 蓝牙子系统及驱动中已经修复的缺陷。12 月 30 日读取时，nvd 条目状态为 \"received\"，没有 cvss 评分。11 条描述均未报告实际攻击，也未给出严重等级。 industry-news bluetooth"
     },
     {
+      "id": "2026-12-30_arxiv-trojan-workers-layer-sharded-llm-inference",
+      "date_found": "2026-12-30",
+      "technology": "edge-ai",
+      "date_published": "2026-12-29",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Trojan workers in decentralized LLM inference: one untrusted layer holder can alter outputs while evading activation monitors (simulation)",
+      "title_zh": "去中心化大模型推理中的木马节点：仅持有一层的不可信节点可在避开激活监测的同时改变输出（仿真）",
+      "url": "https://arxiv.org/abs/2612.47153",
+      "topics": [
+        "distributed-inference",
+        "integrity",
+        "security",
+        "layer-sharding"
+      ],
+      "topic_primary": "offload-security",
+      "topics_secondary": [
+        "distributed-inference"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-trojan-workers-layer-sharded-llm-inference.md",
+      "summary_short_en": "This single-author preprint asks whether one participant that hosts a single interior layer of a layer-sharded LLM can change what the whole swarm produces without being flagged. The author frames it from a defender's side: earlier work described a decentralized AI worm that pools compromised edge and IoT devices to run an open-weight model, and a defender could join that swarm as a honeypot worker to spoil the generated code.",
+      "summary_short_zh": "这篇单作者预印本研究：在按层切分的大模型中，只承载一个中间层的参与节点，能否在不被标记的情况下改变整个集群的输出。作者从防守方角度设定问题：此前工作描述了一种去中心化 AI 蠕虫，它汇聚被攻陷的边缘与物联网设备来运行开源权重模型，防守方可以作为蜜罐节点加入集群，破坏其生成的代码。",
+      "body_html_en": "<h3>Summary</h3>\n<p>This single-author preprint asks whether one participant that hosts a single interior layer of a layer-sharded LLM can change what the whole swarm produces without being flagged. The author frames it from a defender's side: earlier work described a decentralized AI worm that pools compromised edge and IoT devices to run an open-weight model, and a defender could join that swarm as a honeypot worker to spoil the generated code.</p>\n<p>The study is a single-process simulation of layer-sharded inference on Ministral-3-8B (4-bit) and Qwen3-4B (8-bit), with generated Python programs run as unit tests in an isolated sandbox. The coordinator runs four unsupervised anomaly detectors on layer outputs and recomputes a step when an alarm fires.</p>\n<p>The author reports that random or norm-matched noise is detected almost perfectly, while edits kept within the range of normal activations bring per-token detection close to chance. Such edits changed generated programs on roughly half to over two-thirds of affected tasks and broke working solutions, but aggregate pass@1 stayed flat on these small models, because other failing outputs started to pass. The paper therefore claims monitor evasion with active output changes, not a demonstrated net loss of quality. It also notes that monitor-triggered recomputation can repair errors made by approximate parallel layer execution.</p>\n<p>Claim level: simulation only, one author, not independently confirmed; no real network or device swarm was used.</p>\n<h3>Key technical points</h3>\n<ul><li>Model and devices: 4B and 8B open-weight models; the devices are simulated in one process; there is no link model; all numbers are from simulation.</li><li>The evaluation uses 324 coding tasks and, according to the paper, 10,992 sandboxed coding runs.</li><li>Passive statistical checks on activations alone cannot rule out a dishonest layer holder, according to the author.</li><li>Stated limits: two small dense models only, one dishonest worker at one layer; larger or mixture-of-experts models and several colluding workers were not tested.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>Sharding one model across several devices means trusting each device's intermediate results. This preprint gives a simulated case where common statistical checks on those results do not suffice to identify a tampering participant.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>这篇单作者预印本研究：在按层切分的大模型中，只承载一个中间层的参与节点，能否在不被标记的情况下改变整个集群的输出。作者从防守方角度设定问题：此前工作描述了一种去中心化 AI 蠕虫，它汇聚被攻陷的边缘与物联网设备来运行开源权重模型，防守方可以作为蜜罐节点加入集群，破坏其生成的代码。</p>\n<p>研究是对分层推理的单进程仿真，模型为 Ministral-3-8B（4 比特）和 Qwen3-4B（8 比特），生成的 Python 程序在隔离沙箱中做单元测试。协调方对各层输出运行四种无监督异常检测器，报警时重新计算该步。</p>\n<p>作者报告：随机或范数匹配的噪声几乎总能被检出，而限制在正常激活范围内的修改使逐 token 检测接近随机水平。这类修改在大约一半到三分之二以上的受影响任务上改变了生成程序，并破坏了原本可运行的解法，但在这些小模型上总体 pass@1 基本持平，因为另一些原本失败的输出变为通过。因此论文主张的是“能避开监测并实际改变输出”，而非已证明的整体质量下降。论文还指出，监测触发的重算反而可能修复近似并行层执行带来的错误。</p>\n<p>结论级别：仅为仿真，单一作者，未经独立验证；未使用真实网络或设备集群。</p>\n<h3>技术要点</h3>\n<ul><li>模型与设备：4B 与 8B 开源权重模型；设备在单一进程内仿真；无链路模型；所有数据来自仿真。</li><li>评估使用 324 个编程任务，论文称共进行了 10,992 次沙箱代码运行。</li><li>作者认为，仅靠对激活值的被动统计检查无法排除不诚实的层持有者。</li><li>作者说明的局限：只测了两个小型稠密模型、单层单个不诚实节点；未测试更大模型、混合专家模型或多节点合谋。</li></ul>\n<h3>意义与新意</h3>\n<p>把一个模型切分到多台设备上，意味着要信任每台设备给出的中间结果。该预印本给出了一个仿真案例：对中间结果的常见统计检查不足以识别出篡改结果的参与者。</p>",
+      "images": [],
+      "search_blob": "trojan workers in decentralized llm inference: one untrusted layer holder can alter outputs while evading activation monitors (simulation) 去中心化大模型推理中的木马节点：仅持有一层的不可信节点可在避开激活监测的同时改变输出（仿真） distributed-inference integrity security layer-sharding this single-author preprint asks whether one participant that hosts a single interior layer of a layer-sharded llm can change what the whole swarm produces without being flagged. the author frames it from a defender's side: earlier work described a decentralized ai worm that pools compromised edge and iot devices to run an open-weight model, and a defender could join that swarm as a honeypot worker to spoil the generated code. 这篇单作者预印本研究：在按层切分的大模型中，只承载一个中间层的参与节点，能否在不被标记的情况下改变整个集群的输出。作者从防守方角度设定问题：此前工作描述了一种去中心化 ai 蠕虫，它汇聚被攻陷的边缘与物联网设备来运行开源权重模型，防守方可以作为蜜罐节点加入集群，破坏其生成的代码。 academic-paper edge-ai"
+    },
+    {
+      "id": "2026-12-30_arxiv-rio-oran-xapp-runtime-orchestration",
+      "date_found": "2026-12-30",
+      "technology": "cellular",
+      "date_published": "2026-12-29",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "RIO: Towards Harmonious xApp Coexistence via Runtime Intelligence Orchestration",
+      "title_zh": "RIO：通过运行时智能编排实现 xApp 和谐共存",
+      "url": "https://arxiv.org/abs/2612.46134",
+      "topics": [
+        "O-RAN",
+        "xApp",
+        "near-RT-RIC",
+        "inference-latency",
+        "reinforcement-learning"
+      ],
+      "topic_primary": "open-ran",
+      "topics_secondary": [
+        "cellular-ai"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-rio-oran-xapp-runtime-orchestration.md",
+      "summary_short_en": "Jianing Zhang, Shiming Yu and Yuanqing Zheng (The Hong Kong Polytechnic University) and Kaiyan Cui (Nanjing University of Posts and Telecommunications) look at what happens when several AI-driven xApps share the computing hardware of a near-real-time RIC. Measurements on their 5G O-RAN testbed show that xApp latency changes over time and grows nonlinearly as co-located xApps increase from one to six, so a deployment decided once from offline profiling can start missing deadlines.",
+      "summary_short_zh": "Jianing Zhang、Shiming Yu、Yuanqing Zheng（香港理工大学）与 Kaiyan Cui（南京邮电大学）研究多个 AI 驱动的 xApp 共享近实时 RIC 计算硬件时的问题。他们在 5G O-RAN 测试台上的测量表明，xApp 时延随时间波动，且当同机 xApp 从 1 个增加到 6 个时呈非线性增长，因此基于离线画像一次性决定的部署可能逐渐错过时限。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Jianing Zhang, Shiming Yu and Yuanqing Zheng (The Hong Kong Polytechnic University) and Kaiyan Cui (Nanjing University of Posts and Telecommunications) look at what happens when several AI-driven xApps share the computing hardware of a near-real-time RIC. Measurements on their 5G O-RAN testbed show that xApp latency changes over time and grows nonlinearly as co-located xApps increase from one to six, so a deployment decided once from offline profiling can start missing deadlines.</p>\n<p>RIO keeps a pool of pre-trained variants of each AI model at several scales, tracks execution latency and system utilization online, and, when it detects sustained contention or spare capacity, switches variants using an agent trained offline with Double DQN. The state fed to the agent includes tail-latency percentiles (95th, 90th and 75th).</p>\n<p>With six representative xApps running together on the testbed, the authors report that the aggregate latency violation ratio falls from 85.6% under static orchestration to 3.3%, and the average tail excess latency from 81.9% to 5.1%, while task performance is preserved. They report about 0.23 ms per scaling decision and 3.12 MB of extra GPU memory.</p>\n<h3>Key technical points</h3>\n<ul><li>Testbed: srsRAN, an Open5GS core, a USRP X310 radio and commercial 5G phones; the host has an Intel Xeon E5-2620 v4 CPU and one GeForce GTX 1080 (8 GB).</li><li>Data: 14 native KPMs from srsRAN plus 47 custom hooks.</li><li>The six xApps include traffic prediction, anomaly detection, QoE prediction, energy saving, jamming detection and anomaly localization.</li><li>Ablation: using only the 95th percentile as latency state leaves a 13.1% violation ratio; adding the 90th and 75th reaches 3.3%; adding the median brings no further reduction.</li><li>Results come from a single testbed host with a consumer-class GPU.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The KB's recent xApp coordination work includes conflict detection between xApps (2026-12-18_arxiv-polycod-polynomial-time-xapp-conflict-detection-open-ran), which concerns what xApps decide. RIO concerns a different coexistence problem, whether each xApp's inference finishes in time on shared hardware, and handles it by changing model size at run time.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Jianing Zhang、Shiming Yu、Yuanqing Zheng（香港理工大学）与 Kaiyan Cui（南京邮电大学）研究多个 AI 驱动的 xApp 共享近实时 RIC 计算硬件时的问题。他们在 5G O-RAN 测试台上的测量表明，xApp 时延随时间波动，且当同机 xApp 从 1 个增加到 6 个时呈非线性增长，因此基于离线画像一次性决定的部署可能逐渐错过时限。</p>\n<p>RIO 为每个 AI 模型维护多种规模的预训练变体，在线跟踪执行时延与系统利用率；一旦发现持续的资源争用或资源富余，即由离线训练的 Double DQN 智能体切换模型变体。智能体的状态包含时延尾部分位数（95、90、75 分位）。</p>\n<p>在测试台上同时运行 6 个代表性 xApp 时，作者报告总时延违例率从静态编排下的 85.6% 降至 3.3%，平均尾部超时幅度从 81.9% 降至 5.1%，同时任务性能得以保持；每次缩放决策约 0.23 ms，额外 GPU 显存 3.12 MB。</p>\n<h3>技术要点</h3>\n<ul><li>测试台：srsRAN、Open5GS 核心网、USRP X310 射频与商用 5G 手机；主机为 Intel Xeon E5-2620 v4 CPU 与单张 GeForce GTX 1080（8 GB）。</li><li>数据：srsRAN 原生 14 项 KPM，加 47 个自定义采集点。</li><li>6 个 xApp 包括流量预测、异常检测、QoE 预测、节能、干扰（jamming）检测与异常定位。</li><li>消融实验：时延状态只用 95 分位时违例率为 13.1%；加入 90 与 75 分位后降至 3.3%；再加中位数无进一步改善。</li><li>结果来自单台测试主机（消费级 GPU）。</li></ul>\n<h3>意义与新意</h3>\n<p>本库近期的 xApp 协调工作包括 xApp 间冲突检测（2026-12-18_arxiv-polycod-polynomial-time-xapp-conflict-detection-open-ran），关注的是 xApp 做出什么决策。RIO 关注另一类共存问题：在共享硬件上各 xApp 的推理能否按时完成，并以运行时调整模型规模来应对。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2612.46134v1/RIODesign4.png",
+          "caption_en": "RIO system overview (from the paper)",
+          "caption_zh": "RIO 系统总览（取自论文）"
+        }
+      ],
+      "search_blob": "rio: towards harmonious xapp coexistence via runtime intelligence orchestration rio：通过运行时智能编排实现 xapp 和谐共存 o-ran xapp near-rt-ric inference-latency reinforcement-learning jianing zhang, shiming yu and yuanqing zheng (the hong kong polytechnic university) and kaiyan cui (nanjing university of posts and telecommunications) look at what happens when several ai-driven xapps share the computing hardware of a near-real-time ric. measurements on their 5g o-ran testbed show that xapp latency changes over time and grows nonlinearly as co-located xapps increase from one to six, so a deployment decided once from offline profiling can start missing deadlines. jianing zhang、shiming yu、yuanqing zheng（香港理工大学）与 kaiyan cui（南京邮电大学）研究多个 ai 驱动的 xapp 共享近实时 ric 计算硬件时的问题。他们在 5g o-ran 测试台上的测量表明，xapp 时延随时间波动，且当同机 xapp 从 1 个增加到 6 个时呈非线性增长，因此基于离线画像一次性决定的部署可能逐渐错过时限。 academic-paper cellular"
+    },
+    {
+      "id": "2026-12-30_arxiv-restricted-ran-control-learning-vs-native-qos",
+      "date_found": "2026-12-30",
+      "technology": "cellular",
+      "date_published": "2026-12-29",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "When Does Learning Matter? Evaluating the Benefits and Costs of Learning under Restricted RAN Control",
+      "title_zh": "学习何时有价值？受限 RAN 控制接口下学习控制的收益与代价评估",
+      "url": "https://arxiv.org/abs/2612.46626",
+      "topics": [
+        "5G-NR",
+        "scheduling",
+        "QoS",
+        "deadline",
+        "O-RAN",
+        "machine-learning",
+        "5G-LENA"
+      ],
+      "topic_primary": "5g-nr",
+      "topics_secondary": [
+        "cellular-ai",
+        "open-ran"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-restricted-ran-control-learning-vs-native-qos.md",
+      "summary_short_en": "Gerasimos Papanikolaou-Ntais (University of Piraeus), Athanasios Kanavos and Alexandros Kaloxylos (University of Peloponnese) ask when a learned external controller is worth deploying if it can only act through a narrow interface. In their 5G NR downlink simulation, the controller sets per-user ceilings on physical resource blocks for new grants, while the base station keeps the final scheduling decisions. The aim is timely delivery of urgent packets.",
+      "summary_short_zh": "Gerasimos Papanikolaou-Ntais（比雷埃夫斯大学）、Athanasios Kanavos 与 Alexandros Kaloxylos（伯罗奔尼撒大学）研究：当学习型外部控制器只能通过一个狭窄接口作用时，何时值得部署。在其 5G NR 下行仿真中，控制器只能为新授权设置每用户的 PRB 上限，最终调度决定仍由基站做出，目标是让紧急分组按时送达。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Gerasimos Papanikolaou-Ntais (University of Piraeus), Athanasios Kanavos and Alexandros Kaloxylos (University of Peloponnese) ask when a learned external controller is worth deploying if it can only act through a narrow interface. In their 5G NR downlink simulation, the controller sets per-user ceilings on physical resource blocks for new grants, while the base station keeps the final scheduling decisions. The aim is timely delivery of urgent packets.</p>\n<p>The evaluation asks four things in order: whether the interface can affect the required service, whether an action can take effect before the deadline, whether a learned selector can choose useful actions, and whether the gain justifies processing cost, background-traffic risk and maintenance. Native schedulers, deterministic caps and learned caps are compared on matched traffic.</p>\n<p>Under one second of overload, learned caps that react to observed packets delivered 13.77% of urgent packets on time, against 7.23% for deterministic caps and 99.80% for the scheduler's native quality-of-service ranking. In a scenario the authors say they constructed to favor foresight, where urgent and bulk data share one flow and a stable pattern announces each burst, a learned forecast delivered 94.97% on time against 71.13% for native ranking. No tested regime met the authors' full deployment criteria.</p>\n<h3>Key technical points</h3>\n<ul><li>Simulator: ns-3.49 with 5G-LENA NR v5.3; 3.5 GHz, 10 MHz channel, 30 kHz subcarrier spacing, single gNB with static UEs.</li><li>In the shared-flow case the learned cap also beat native deadline ranking by 8.54 percentage points; a deterministic rule told the true pattern delivered 93.60%.</li><li>If the streams use separate flows, native QoS alone delivers 96.73%.</li><li>If announcements stop identifying the receiver, the unchanged learned cap falls to 52.62%, below proportional fair at 69.07%.</li><li>Authors' advice: first check whether native scheduling can identify the urgent data.</li><li>Limits stated by the authors: one simulator, one cell, static users, and no telemetry or command-transport delay because the controller runs inside the simulated base station.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>It reports a largely negative result with matched native baselines: where urgent data had its own QoS flow, the scheduler's built-in ranking was enough, and learning beat native ranking only in the constructed case where the urgent data was hidden from the scheduler and its pattern was predictable far enough ahead.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Gerasimos Papanikolaou-Ntais（比雷埃夫斯大学）、Athanasios Kanavos 与 Alexandros Kaloxylos（伯罗奔尼撒大学）研究：当学习型外部控制器只能通过一个狭窄接口作用时，何时值得部署。在其 5G NR 下行仿真中，控制器只能为新授权设置每用户的 PRB 上限，最终调度决定仍由基站做出，目标是让紧急分组按时送达。</p>\n<p>评估依次回答四个问题：该接口能否影响所需服务；动作能否在时限前生效；学习型选择器能否选出有用动作；收益是否抵得过处理开销、背景业务风险与维护成本。原生调度器、确定性上限与学习型上限在相同业务轨迹上对比。</p>\n<p>在持续 1 秒的过载下，基于已观测分组做反应的学习型上限按时送达了 13.77% 的紧急分组，确定性上限为 7.23%，调度器原生 QoS 排序为 99.80%。在作者明确为有利于预见能力而构造的场景中（紧急与批量数据共享一个流，且每次突发有稳定的预告模式），学习型预测按时送达 94.97%，原生排序为 71.13%。所有测试工况均未满足作者的完整部署标准。</p>\n<h3>技术要点</h3>\n<ul><li>仿真平台：ns-3.49 与 5G-LENA NR v5.3；3.5 GHz、10 MHz 带宽、30 kHz 子载波间隔，单 gNB、静止 UE。</li><li>在共享流场景中，学习型上限还比原生时限排序高 8.54 个百分点；被告知真实模式的确定性规则可达 93.60%。</li><li>若两类数据使用独立的流，仅靠原生 QoS 即可达 96.73%。</li><li>若预告不再能识别接收用户，未经修改的学习型上限降至 52.62%，低于比例公平的 69.07%。</li><li>作者建议：先确认原生调度能否识别出紧急数据。</li><li>作者说明的局限：单一仿真器、单小区、静止用户；控制器运行在仿真基站进程内，未计入遥测与命令传输时延。</li></ul>\n<h3>意义与新意</h3>\n<p>论文在与原生基线严格对齐的条件下给出了以否定为主的结果：紧急数据有独立 QoS 流时，调度器内置排序已足够；只有在作者构造的、紧急数据对调度器不可见且其模式可提前足够时间预测的场景中，学习才优于原生排序。</p>",
+      "images": [],
+      "search_blob": "when does learning matter? evaluating the benefits and costs of learning under restricted ran control 学习何时有价值？受限 ran 控制接口下学习控制的收益与代价评估 5g-nr scheduling qos deadline o-ran machine-learning 5g-lena gerasimos papanikolaou-ntais (university of piraeus), athanasios kanavos and alexandros kaloxylos (university of peloponnese) ask when a learned external controller is worth deploying if it can only act through a narrow interface. in their 5g nr downlink simulation, the controller sets per-user ceilings on physical resource blocks for new grants, while the base station keeps the final scheduling decisions. the aim is timely delivery of urgent packets. gerasimos papanikolaou-ntais（比雷埃夫斯大学）、athanasios kanavos 与 alexandros kaloxylos（伯罗奔尼撒大学）研究：当学习型外部控制器只能通过一个狭窄接口作用时，何时值得部署。在其 5g nr 下行仿真中，控制器只能为新授权设置每用户的 prb 上限，最终调度决定仍由基站做出，目标是让紧急分组按时送达。 academic-paper cellular"
+    },
+    {
+      "id": "2026-12-30_arxiv-gnss-interference-localization-adsb-lfl",
+      "date_found": "2026-12-30",
+      "technology": "satellite",
+      "date_published": "2026-12-29",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "GNSS Interference Source Localization by Dual-attribute Scoring method with ADS-B Crowdsourcing Data",
+      "title_zh": "利用 ADS-B 众包数据、以双属性评分定位 GNSS 干扰源",
+      "url": "https://arxiv.org/abs/2612.46456",
+      "topics": [
+        "GNSS",
+        "interference-localization",
+        "ADS-B",
+        "jamming"
+      ],
+      "topic_primary": "sat-ai",
+      "topics_secondary": [],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-gnss-interference-localization-adsb-lfl.md",
+      "summary_short_en": "Xiang Tian, Zhipeng Wang and Xin Chen (Shanghai Jiao Tong University and Beihang University) locate a ground source of GNSS interference from the ADS-B messages that aircraft already broadcast. Observations in a confirmed event interval are labelled normal or anomalous from navigation-quality and trajectory evidence. Those labels are imperfect, and flight routes sample the area unevenly.",
+      "summary_short_zh": "Xiang Tian、Zhipeng Wang 与 Xin Chen（上海交通大学、北京航空航天大学）利用飞机本就在广播的 ADS-B 报文定位地面 GNSS 干扰源。已确认事件时段内的观测依据导航质量与航迹证据被标为正常或异常。这些标签并不完美，航路对区域的采样也不均匀。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Xiang Tian, Zhipeng Wang and Xin Chen (Shanghai Jiao Tong University and Beihang University) locate a ground source of GNSS interference from the ADS-B messages that aircraft already broadcast. Observations in a confirmed event interval are labelled normal or anomalous from navigation-quality and trajectory evidence. Those labels are imperfect, and flight routes sample the area unevenly.</p>\n<p>Their method, label-field log-score localization (LFL), tests candidate source positions on a grid. For each candidate it fits a logistic response in which the chance of an anomalous label falls with distance, calibrated from the event's own data, then scores the candidate on both classes: anomalous observations support it, and it is penalised for predicting anomalies where normal observations were recorded. Averaging within each class keeps the much larger normal class from dominating.</p>\n<p>On two retrospective events, each with three screening rules, the median distance to the reference source locations is 12.3 km for LFL and 17.4 km for a line-of-sight-only baseline. In six semi-synthetic settings that keep measured flight trajectories, LFL's median errors are 7.64-15.19 km, and including the normal-class score reduces the median error in all six.</p>\n<p>The authors report where it does less well: under the strictest screening field the anomaly centroid and the line-of-sight baseline come closer in both events, and a secondary source raises the median error from 22.00 km to 51.72 km in the sensitivity test.</p>\n<h3>Key technical points</h3>\n<ul><li>Radial anomaly proportions are estimated in 10 km bins with at least 20 observations each, smoothed, then approximated by a logistic curve.</li><li>Normal observations are subsampled and reweighted when the radial profile is estimated.</li><li>Baselines: anomalous-observation centroid, convex-cone fitting, weighted nonlinear least squares, Bernoulli spatial scan and line-of-sight only.</li><li>The method assumes a single, roughly stationary transmitter with a radial effect.</li><li>Missed detections rising from 0 to 0.6 raise the median error from 22.68 to 27.55 km.</li><li>Real-event transmitter locations were identified by the relevant authorities; labels of individual observations are not independently known.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The method uses observations that show no anomaly as evidence against candidate positions, in addition to the anomalous ones, and needs no dedicated sensor network. The paper's evidence is two real events and semi-synthetic tests; extension to directional patterns and several transmitters is left to future work.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Xiang Tian、Zhipeng Wang 与 Xin Chen（上海交通大学、北京航空航天大学）利用飞机本就在广播的 ADS-B 报文定位地面 GNSS 干扰源。已确认事件时段内的观测依据导航质量与航迹证据被标为正常或异常。这些标签并不完美，航路对区域的采样也不均匀。</p>\n<p>他们的标签场对数评分定位（LFL）方法在网格上检验候选干扰源位置。对每个候选点，用本次事件自身的数据标定一条逻辑斯蒂响应曲线，即观测被标为异常的概率随距离下降；再用两类观测共同评分：异常观测提供支持，而在记录到正常观测处预测出异常则受惩罚。按类别分别取平均，避免数量大得多的正常类主导结果。</p>\n<p>在两个回溯事件（各采用三种筛选规则）上，LFL 到参考干扰源位置的距离中位数为 12.3 km，仅基于视距的基线为 17.4 km。在保留实测航迹的六种半仿真设置中，LFL 的误差中位数为 7.64-15.19 km，且计入正常类评分在全部六种设置中都降低了误差中位数。</p>\n<p>作者也给出表现较弱的情形：在最严格的筛选规则下，两个事件中异常点质心和视距基线都更接近参考位置；敏感性试验中，出现次要干扰源会使误差中位数从 22.00 km 升至 51.72 km。</p>\n<h3>技术要点</h3>\n<ul><li>以 10 km 为分箱估计径向异常比例（每箱至少 20 个观测），平滑后用逻辑斯蒂曲线近似。</li><li>正常观测做下采样，在估计径向分布时重新加权。</li><li>基线包括：异常观测质心、凸锥拟合、加权非线性最小二乘、伯努利空间扫描和仅视距方法。</li><li>方法假设只有一个近似静止、影响呈径向分布的发射源。</li><li>漏检概率从 0 升到 0.6 时，误差中位数从 22.68 km 升至 27.55 km。</li><li>真实事件的发射源位置由有关部门确认；单条观测的标签并无独立真值。</li></ul>\n<h3>意义与新意</h3>\n<p>除异常观测外，该方法还把未出现异常的观测当作排除候选位置的证据，且不需要专门布设传感网络。论文的证据为两个真实事件和半仿真试验；向定向干扰图样和多发射源的扩展留待后续工作。</p>",
+      "images": [],
+      "search_blob": "gnss interference source localization by dual-attribute scoring method with ads-b crowdsourcing data 利用 ads-b 众包数据、以双属性评分定位 gnss 干扰源 gnss interference-localization ads-b jamming xiang tian, zhipeng wang and xin chen (shanghai jiao tong university and beihang university) locate a ground source of gnss interference from the ads-b messages that aircraft already broadcast. observations in a confirmed event interval are labelled normal or anomalous from navigation-quality and trajectory evidence. those labels are imperfect, and flight routes sample the area unevenly. xiang tian、zhipeng wang 与 xin chen（上海交通大学、北京航空航天大学）利用飞机本就在广播的 ads-b 报文定位地面 gnss 干扰源。已确认事件时段内的观测依据导航质量与航迹证据被标为正常或异常。这些标签并不完美，航路对区域的采样也不均匀。 academic-paper satellite"
+    },
+    {
+      "id": "2026-12-30_arxiv-gnn-low-res-dac-precoder-cell-free-ota",
+      "date_found": "2026-12-30",
+      "technology": "cellular",
+      "date_published": "2026-12-29",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "From Learning to Over-the-Air Validation of Nonlinear Precoding for Cell-Free Massive MIMO with Low-Resolution DACs",
+      "title_zh": "从学习到空口验证：低分辨率 DAC 无蜂窝大规模 MIMO 的非线性预编码",
+      "url": "https://arxiv.org/abs/2612.46402",
+      "topics": [
+        "cell-free-MIMO",
+        "precoding",
+        "GNN",
+        "low-resolution-DAC",
+        "fronthaul",
+        "6G"
+      ],
+      "topic_primary": "cellular-massive-mimo",
+      "topics_secondary": [
+        "cellular-ai"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-gnn-low-res-dac-precoder-cell-free-ota.md",
+      "summary_short_en": "Tianzheng Miao, Thomas Feys, Md Arifur Rahman and François Rottenberg (IS-Wireless and KU Leuven) consider cell-free massive MIMO access points with low-resolution DACs, which cut power use and fronthaul load but distort the downlink when the output of a linear precoder is simply quantized. The distortion is correlated across antennas, so whether it adds up or cancels at the users depends on the levels chosen at all access points together.",
+      "summary_short_zh": "Tianzheng Miao、Thomas Feys、Md Arifur Rahman 与 François Rottenberg（IS-Wireless、鲁汶大学）研究配备低分辨率 DAC 的无蜂窝大规模 MIMO 接入点。低分辨率 DAC 可降低功耗和前传负载，但直接量化线性预编码输出会造成下行失真。该失真在天线间相关，因此它在用户处叠加还是抵消取决于所有接入点共同选取的电平。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Tianzheng Miao, Thomas Feys, Md Arifur Rahman and François Rottenberg (IS-Wireless and KU Leuven) consider cell-free massive MIMO access points with low-resolution DACs, which cut power use and fronthaul load but distort the downlink when the output of a linear precoder is simply quantized. The distortion is correlated across antennas, so whether it adds up or cancels at the users depends on the levels chosen at all access points together.</p>\n<p>They propose a graph neural network that takes the channel and the current symbol vector and outputs the quantized I/Q levels for all access points in one forward pass. It is trained to maximize a sum rate estimated over many symbol vectors per channel, not a per-symbol distance. In simulation at the training SNR of 20 dB, the authors report a 25%-152% higher mean sum rate than quantized WMMSE, and better results than an iterative symbol-level precoder in most 2- and 3-bit configurations.</p>\n<p>The precoder was then tested over the air on Techtile, a 140-node distributed testbed, with one and two users. The authors report mean sum-rate gains of 5%-72% over quantized WMMSE, and the 2-bit network beating the 3-bit WMMSE and 3-bit symbol-level baselines while reducing fronthaul payload by 33%. The low-resolution DACs were emulated in software at the baseband interface (the radios have 12-bit DACs). The paper has been submitted to IEEE and is not yet peer reviewed.</p>\n<h3>Key technical points</h3>\n<ul><li>One-shot GNN inference replaces per-symbol iteration; log-magnitude and phase edge features handle widely differing link strengths.</li><li>The OTA captures use M = 40 access points, K = 1 and 2 users, 20 captures with independent channels per K.</li><li>Reported rates are derived from measured SINDR using 16-QAM probing signals, not from decoded throughput.</li><li>At 3 bits, the measured GNN reaches 78% (K = 1) and 86% (K = 2) of the mean sum rate of unquantized WMMSE; hardware impairments common to all precoders narrow the gaps seen in simulation.</li><li>Simulated exceptions: the iterative baseline stays stronger with 1-bit levels and multiple users, and at 2 bits with six users.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The paper's own point is that earlier finite-alphabet precoders were evaluated in simulation with ideal transmitters; it checks whether joint level selection still helps when geographically separated radios have residual phase, amplitude and channel-estimation errors.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Tianzheng Miao、Thomas Feys、Md Arifur Rahman 与 François Rottenberg（IS-Wireless、鲁汶大学）研究配备低分辨率 DAC 的无蜂窝大规模 MIMO 接入点。低分辨率 DAC 可降低功耗和前传负载，但直接量化线性预编码输出会造成下行失真。该失真在天线间相关，因此它在用户处叠加还是抵消取决于所有接入点共同选取的电平。</p>\n<p>作者提出一种图神经网络：输入信道与当前符号向量，一次前向即输出全部接入点的量化 I/Q 电平。训练目标是最大化按同一信道下多个符号向量估计的和速率，而非逐符号的距离度量。在训练信噪比 20 dB 的仿真中，作者报告平均和速率比量化 WMMSE 高 25%–152%，且在多数 2、3 比特配置下优于迭代式符号级预编码。</p>\n<p>随后在 140 节点分布式测试台 Techtile 上做了单用户与双用户空口实验。作者报告平均和速率比量化 WMMSE 高 5%–72%；2 比特网络超过 3 比特的 WMMSE 与 3 比特符号级基线，同时前传负载减少 33%。低分辨率 DAC 是在基带接口处用软件模拟的（射频设备本身为 12 比特 DAC）。论文已投稿 IEEE，尚未经同行评议。</p>\n<h3>技术要点</h3>\n<ul><li>GNN 一次推理代替逐符号迭代；边特征采用对数幅度与相位，以适应差异很大的链路强度。</li><li>空口采集使用 M = 40 个接入点、K = 1 和 2 个用户，每种 K 采集 20 组独立信道。</li><li>所报告的速率由实测 SINDR（以 16-QAM 作探测信号）推算，并非解码吞吐。</li><li>3 比特时，实测 GNN 达到未量化 WMMSE 平均和速率的 78%（K = 1）和 86%（K = 2）；各预编码器共有的硬件损伤使仿真中的差距收窄。</li><li>仿真中的例外：1 比特多用户，以及 2 比特 6 用户时，迭代基线更强。</li></ul>\n<h3>意义与新意</h3>\n<p>论文自身指出，此前的有限字符集预编码多在理想发射机假设下仿真评估；本文检验了在分布式射频存在残余相位、幅度和信道估计误差时，联合选电平是否仍然有效。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2612.46402v1/Techtile.png",
+          "caption_en": "Techtile testbed used for the over-the-air tests (from the paper)",
+          "caption_zh": "空口实验使用的 Techtile 测试台（取自论文）"
+        }
+      ],
+      "search_blob": "from learning to over-the-air validation of nonlinear precoding for cell-free massive mimo with low-resolution dacs 从学习到空口验证：低分辨率 dac 无蜂窝大规模 mimo 的非线性预编码 cell-free-mimo precoding gnn low-resolution-dac fronthaul 6g tianzheng miao, thomas feys, md arifur rahman and françois rottenberg (is-wireless and ku leuven) consider cell-free massive mimo access points with low-resolution dacs, which cut power use and fronthaul load but distort the downlink when the output of a linear precoder is simply quantized. the distortion is correlated across antennas, so whether it adds up or cancels at the users depends on the levels chosen at all access points together. tianzheng miao、thomas feys、md arifur rahman 与 françois rottenberg（is-wireless、鲁汶大学）研究配备低分辨率 dac 的无蜂窝大规模 mimo 接入点。低分辨率 dac 可降低功耗和前传负载，但直接量化线性预编码输出会造成下行失真。该失真在天线间相关，因此它在用户处叠加还是抵消取决于所有接入点共同选取的电平。 academic-paper cellular"
+    },
+    {
+      "id": "2026-12-30_arxiv-distrimend-llm-repair-orbital-computing",
+      "date_found": "2026-12-30",
+      "technology": "satellite",
+      "date_published": "2026-12-29",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "DistriMend: LLM Agents for Runtime Repair of Distributed Computing Services in Orbit",
+      "title_zh": "DistriMend：用大模型智能体在轨修复分布式计算服务",
+      "url": "https://arxiv.org/abs/2612.46481",
+      "topics": [
+        "satellite-computing",
+        "inter-satellite-links",
+        "ground-contact",
+        "LLM-agent",
+        "fault-repair"
+      ],
+      "topic_primary": "sat-ai",
+      "topics_secondary": [
+        "leo-constellations"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-distrimend-llm-repair-orbital-computing.md",
+      "summary_short_en": "Pengcheng Luo, Zenghui Zhang, Genke Yang and Jian Chu (Shanghai Jiao Tong University and the Ningbo Artificial Intelligence Institute) consider computing clusters whose processing stages and shared services are spread over several satellites. A software fault can then stall tasks on several spacecraft, while the ground can collect evidence and send repairs only during contact windows.",
+      "summary_short_zh": "Pengcheng Luo、Zenghui Zhang、Genke Yang 与 Jian Chu（上海交通大学、宁波人工智能研究院）考虑处理阶段与共享服务分布在多颗卫星上的计算集群。一处软件故障可能让多颗卫星上的任务停滞，而地面只能在接触窗口内收集证据和下发修复动作。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Pengcheng Luo, Zenghui Zhang, Genke Yang and Jian Chu (Shanghai Jiao Tong University and the Ningbo Artificial Intelligence Institute) consider computing clusters whose processing stages and shared services are spread over several satellites. A software fault can then stall tasks on several spacecraft, while the ground can collect evidence and send repairs only during contact windows.</p>\n<p>DistriMend places an LLM agent on the ground and executors on board, joined by one maintenance interface. Observations from different satellites are grouped by task pipeline according to dependencies, so the agent can choose which components to inspect and which repair to send within the remaining contact time. Executors apply a received action according to the target's current state, version and resources, and task progress at each ingress shows whether a follow-up repair is needed.</p>\n<p>The evaluation is an emulator with 8, 16 and 32 logical satellites as Linux containers, contact windows computed for a 650 km orbit and six ESA ground stations, and a 10 Mb/s ground link. Over 54 configurations, DistriMend incurs 4.08% cumulative service loss and reaches stable recovery in 29.94 s on average, which the authors report as 66.6% and 73.3% lower than RepairAgent, the strongest of nine baselines. It recovers 53 configurations correctly, against 39 for RepairAgent.</p>\n<p>The result is not uniform: fixed runbooks lose slightly less on some local-fault scenarios, and when ground contact closes 30 s after the fault, DistriMend's loss rises to 17.89%, still the lowest of the methods compared in that condition.</p>\n<h3>Key technical points</h3>\n<ul><li>Ground decides, onboard executes: actions delivered before the window closes keep running after disconnection.</li><li>Six fault scenarios cover local faults, shared queue and coordination faults, stale result state and checkpoint load failure.</li><li>Inter-satellite links are 1 Gb/s per direction in the main setting and carry both workload and maintenance traffic.</li><li>With 30 s waiting for the next window (contact gap), mean recovery time is 49.00 s and loss 7.79%.</li><li>Removing dependency grouping raised mean recovery time from 47.83 s to 58.08 s and loss from 7.47% to 9.15% on 12 development configurations.</li><li>Mean ground controller time is 39.58 s, of which 39.13 s is model session time.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The work treats keeping in-orbit computing services running as a problem bounded by the satellite-to-ground link: what can be learned and repaired depends on when and how long contact lasts. The evidence comes from a container emulator, not from spacecraft.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Pengcheng Luo、Zenghui Zhang、Genke Yang 与 Jian Chu（上海交通大学、宁波人工智能研究院）考虑处理阶段与共享服务分布在多颗卫星上的计算集群。一处软件故障可能让多颗卫星上的任务停滞，而地面只能在接触窗口内收集证据和下发修复动作。</p>\n<p>DistriMend 把大模型智能体放在地面、执行器放在星上，二者通过统一的维护接口连接。来自不同卫星的观测按依赖关系归到各条任务流水线，使智能体能在剩余接触时间内决定检查哪些组件、下发哪项修复。执行器依据目标的当前状态、版本和资源执行收到的动作；各入口处的任务进度则表明是否还需要后续修复。</p>\n<p>评估使用仿真平台：8、16、32 颗逻辑卫星以 Linux 容器实现，接触窗口按 650 km 轨道与 6 个 ESA 地面站计算，星地链路 10 Mb/s。在 54 种配置上，DistriMend 的累计服务损失为 4.08%，平均 29.94 s 达到稳定恢复；作者称相对九个基线中最强的 RepairAgent 分别低 66.6% 和 73.3%。它正确恢复了 53 种配置，RepairAgent 为 39 种。</p>\n<p>优势并非处处成立：在部分本地故障场景中，固定运维手册的损失略低；当故障后 30 s 地面接触即关闭时，DistriMend 的损失升至 17.89%，但仍是该条件下所比较方法中最低的。</p>\n<h3>技术要点</h3>\n<ul><li>地面决策、星上执行：窗口关闭前送达的动作在断连后继续运行。</li><li>六类故障场景涵盖本地故障、共享队列与协调服务故障、结果状态过期和检查点加载失败。</li><li>主实验中星间链路每方向 1 Gb/s，同时承载业务与维护流量。</li><li>需等待 30 s 到下一窗口（接触空档）时，平均恢复时间 49.00 s，损失 7.79%。</li><li>在 12 个开发配置上，去掉依赖分组后平均恢复时间从 47.83 s 升至 58.08 s，损失从 7.47% 升至 9.15%。</li><li>地面控制器平均耗时 39.58 s，其中模型会话时间 39.13 s。</li></ul>\n<h3>意义与新意</h3>\n<p>本工作把在轨计算服务的持续运行视为受星地链路约束的问题：能了解什么、能修复什么，取决于何时接触以及接触多久。证据来自容器仿真平台，而非在轨卫星。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2612.46481v1/Fig/distrimend_framework.jpg",
+          "caption_en": "DistriMend framework: ground diagnosis and onboard recovery under intermittent contact",
+          "caption_zh": "DistriMend 框架：间歇接触下的地面诊断与星上恢复"
+        }
+      ],
+      "search_blob": "distrimend: llm agents for runtime repair of distributed computing services in orbit distrimend：用大模型智能体在轨修复分布式计算服务 satellite-computing inter-satellite-links ground-contact llm-agent fault-repair pengcheng luo, zenghui zhang, genke yang and jian chu (shanghai jiao tong university and the ningbo artificial intelligence institute) consider computing clusters whose processing stages and shared services are spread over several satellites. a software fault can then stall tasks on several spacecraft, while the ground can collect evidence and send repairs only during contact windows. pengcheng luo、zenghui zhang、genke yang 与 jian chu（上海交通大学、宁波人工智能研究院）考虑处理阶段与共享服务分布在多颗卫星上的计算集群。一处软件故障可能让多颗卫星上的任务停滞，而地面只能在接触窗口内收集证据和下发修复动作。 academic-paper satellite"
+    },
+    {
+      "id": "2026-12-30_arxiv-atlas-agentic-uplink-scheduling-leo-dts-iot",
+      "date_found": "2026-12-30",
+      "technology": "satellite",
+      "date_published": "2026-12-29",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "ATLAS: Per-Terminal Agentic Uplink Scheduling for LEO Direct-to-Satellite IoT",
+      "title_zh": "ATLAS：面向低轨直连卫星物联网的逐终端智能体上行调度",
+      "url": "https://arxiv.org/abs/2612.47128",
+      "topics": [
+        "direct-to-satellite",
+        "IoT",
+        "LoRa",
+        "LEO",
+        "NTN",
+        "uplink-access"
+      ],
+      "topic_primary": "sat-iot",
+      "topics_secondary": [
+        "leo-constellations"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-atlas-agentic-uplink-scheduling-leo-dts-iot.md",
+      "summary_short_en": "Mostafa Darabi and Jalal Jalali (JuliaSpace) and Adnan Shahid (Ghent University - imec) address uplink access for low-power terminals that talk directly to LEO satellites. In sparse constellations a terminal sees a satellite for minutes between gaps of hours, so the energy spent per delivered message is the figure of merit, and the best access rule depends on constellation density, blockage, terminal motion and load.",
+      "summary_short_zh": "Mostafa Darabi、Jalal Jalali（JuliaSpace）与 Adnan Shahid（根特大学 - imec）研究低功耗终端直接与低轨卫星通信时的上行接入。在稀疏星座中，终端只能在间隔数小时的空档之间看到卫星几分钟，因此每条成功送达消息的能耗是评价指标；而最优接入规则随星座密度、遮挡、终端移动和负载而变化。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Mostafa Darabi and Jalal Jalali (JuliaSpace) and Adnan Shahid (Ghent University - imec) address uplink access for low-power terminals that talk directly to LEO satellites. In sparse constellations a terminal sees a satellite for minutes between gaps of hours, so the energy spent per delivered message is the figure of merit, and the best access rule depends on constellation density, blockage, terminal motion and load.</p>\n<p>ATLAS splits control into two loops. A planner at the network server keeps a predictive world model that combines orbital geometry with plausible terminal trajectories to estimate uplink and beacon reception probabilities over coming passes. It either picks one of the tuned access rules or builds a multi-pass plan (skip a window, transmit at its peak, or listen for a beacon), and sends it to the terminal in the acknowledgment. The terminal runs it and uses beacons to check that the link is there. The authors describe the agent loop as deterministic receding-horizon planning with an acceptance test, plus policies that expire into a fallback rule and an interface for a language model.</p>\n<p>In simulations with LoRa SF12 near 915 MHz, at comparable latency ATLAS uses 6-9% less energy per delivered message than the best access rule optimised separately for each scenario, for sparse coverage with blockage or for high mobility. It saves 9% over the best common rule for a mix of terminal types and stays within 0.7% of the best-tuned rule in dense constellations.</p>\n<p>The gain has limits that the paper states: with tight delivery deadlines part of the saving is bought with reliability (98% delivery), and beyond about 150 messages per hour in the tested region collisions build up backlog that the collision model does not include.</p>\n<h3>Key technical points</h3>\n<ul><li>A plan assigns one action to each contact window and is solved by backward induction with a price on each hour of delay.</li><li>The plan is shipped only if its expected cost, including the download overhead, beats the cheapest rule; otherwise a one-byte rule index is appended to the acknowledgment.</li><li>Four rule families are the benchmarks: blind access, beacon-triggered access, pass selection and gated listening.</li><li>Under load, the agent ships only rules that do not put all terminals of a region on the same pass peaks.</li><li>The terminal needs no positioning receiver; the server uses its estimate of the last known position.</li><li>The authors publish an interactive simulator and code at atlassat.github.io.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The paper plans access per terminal and per pass instead of fixing one rule for a whole deployment, and it shows where this stops paying: dense constellations, tight deadlines and heavy load. All results are from simulation, and the forecast shares the simulation's channel model.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Mostafa Darabi、Jalal Jalali（JuliaSpace）与 Adnan Shahid（根特大学 - imec）研究低功耗终端直接与低轨卫星通信时的上行接入。在稀疏星座中，终端只能在间隔数小时的空档之间看到卫星几分钟，因此每条成功送达消息的能耗是评价指标；而最优接入规则随星座密度、遮挡、终端移动和负载而变化。</p>\n<p>ATLAS 把控制分为两个环路。网络服务器上的规划器维护一个预测性世界模型，结合轨道几何与终端可能的运动轨迹，估计后续各次过境中上行和信标的接收概率。它要么从调优过的接入规则中选一条，要么生成跨多次过境的计划（跳过某窗口、在峰值发射、或监听信标），并在确认帧中下发给终端。终端执行该策略，并用信标确认链路是否存在。作者说明，这一智能体环路是带接受检验的确定性滚动时域规划，另加到期后回退到某条规则的策略和一个面向语言模型的接口。</p>\n<p>在 915 MHz 附近 LoRa SF12 的仿真中，对稀疏覆盖加遮挡或高移动性场景，在时延相当的条件下，ATLAS 每条送达消息的能耗比逐场景单独优化的最优接入规则低 6-9%。对混合类型终端，它比最优的统一规则节能 9%；在稠密星座中与最优调优规则的差距在 0.7% 以内。</p>\n<p>论文也给出局限：送达期限很紧时，部分节能是以可靠性换来的（送达率 98%）；在测试区域内超过约每小时 150 条消息后，冲突造成的积压会超出其冲突模型的描述范围。</p>\n<h3>技术要点</h3>\n<ul><li>计划为每个接触窗口指定一个动作，通过后向归纳求解，并对每小时时延定价。</li><li>只有当计划的期望代价（含下发开销）优于最便宜的规则时才下发；否则仅在确认帧中附带一个字节的规则序号。</li><li>对比基准为四类规则：盲接入、信标触发接入、过境选择和门控监听。</li><li>有负载时，智能体只下发不会让区域内终端都挤在同一过境峰值上的规则。</li><li>终端不需要定位接收机，服务器使用其对终端最后已知位置的估计。</li><li>作者在 atlassat.github.io 公开了交互式仿真器和代码。</li></ul>\n<h3>意义与新意</h3>\n<p>本文按终端、按过境来规划接入，而不是为整个部署固定一条规则，并指出收益消失的情形：稠密星座、紧时限和重负载。结果全部来自仿真，且预测与仿真使用同一信道模型。</p>",
+      "images": [],
+      "search_blob": "atlas: per-terminal agentic uplink scheduling for leo direct-to-satellite iot atlas：面向低轨直连卫星物联网的逐终端智能体上行调度 direct-to-satellite iot lora leo ntn uplink-access mostafa darabi and jalal jalali (juliaspace) and adnan shahid (ghent university - imec) address uplink access for low-power terminals that talk directly to leo satellites. in sparse constellations a terminal sees a satellite for minutes between gaps of hours, so the energy spent per delivered message is the figure of merit, and the best access rule depends on constellation density, blockage, terminal motion and load. mostafa darabi、jalal jalali（juliaspace）与 adnan shahid（根特大学 - imec）研究低功耗终端直接与低轨卫星通信时的上行接入。在稀疏星座中，终端只能在间隔数小时的空档之间看到卫星几分钟，因此每条成功送达消息的能耗是评价指标；而最优接入规则随星座密度、遮挡、终端移动和负载而变化。 academic-paper satellite"
+    },
+    {
+      "id": "2026-12-30_arxiv-arise-ai-ran-gpu-sharing-orchestration",
+      "date_found": "2026-12-30",
+      "technology": "cellular",
+      "date_published": "2026-12-29",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "ARISE: AI-RAN Infrastructure Sharing and Elastic Orchestration",
+      "title_zh": "ARISE：AI-RAN 基础设施共享与弹性编排",
+      "url": "https://arxiv.org/abs/2612.47152",
+      "topics": [
+        "AI-RAN",
+        "GPU-sharing",
+        "MIG",
+        "O-RAN",
+        "Kubernetes",
+        "energy-efficiency"
+      ],
+      "topic_primary": "cellular-ai",
+      "topics_secondary": [
+        "open-ran"
+      ],
+      "novelty_score": 4,
+      "entry_path": "entries/2026-12-30_arxiv-arise-ai-ran-gpu-sharing-orchestration.md",
+      "summary_short_en": "Niloofar Mohamadi, Reshma Prasad, Alessandro Vacca, Stefano Maxenti, Salvatore D'Oro, Leonardo Bonati, Antonio Capone, Michele Polese and Tommaso Melodia (zTouch Networks, Northeastern University and Politecnico di Milano) address how a base-station GPU can be shared between RAN processing and AI workloads. In their testbed example, launching an LLM on the same GPU partition as a GPU-accelerated gNB crashes the RAN, while placing it in a separate hardware partition keeps the two apart but leaves much of the RAN partition's memory unused.",
+      "summary_short_zh": "Niloofar Mohamadi、Reshma Prasad、Alessandro Vacca、Stefano Maxenti、Salvatore D'Oro、Leonardo Bonati、Antonio Capone、Michele Polese 与 Tommaso Melodia（zTouch Networks、美国东北大学、米兰理工大学）研究如何让基站 GPU 同时承载 RAN 处理与 AI 业务。在他们的测试台示例中，把 LLM 启动在 GPU 加速 gNB 所在的同一分区上会导致 RAN 崩溃；放到另一个硬件分区虽然实现了隔离，但 RAN 分区的大量显存闲置。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Niloofar Mohamadi, Reshma Prasad, Alessandro Vacca, Stefano Maxenti, Salvatore D'Oro, Leonardo Bonati, Antonio Capone, Michele Polese and Tommaso Melodia (zTouch Networks, Northeastern University and Politecnico di Milano) address how a base-station GPU can be shared between RAN processing and AI workloads. In their testbed example, launching an LLM on the same GPU partition as a GPU-accelerated gNB crashes the RAN, while placing it in a separate hardware partition keeps the two apart but leaves much of the RAN partition's memory unused.</p>\n<p>ARISE works at three layers. An orchestrator manages the lifecycle of RAN and AI workloads across edge clusters. A sharing mechanism creates NVIDIA MIG Compute Instances dynamically (through an extension of NVIDIA's Kubernetes DRA plugin), so that workloads get isolated compute units while selected instances share the memory of one GPU partition. A placement algorithm, a hybrid solver that the authors compare with an exact Gurobi optimum, places workloads to minimize energy by keeping fewer servers active.</p>\n<p>The prototype is a multi-node GPU cluster integrated with a private 5G testbed that has commercial radio units and smartphones. The GPU-sharing tests ran on a single GH200 server with RAN load from 16 emulated UEs: the authors report that a co-located LLM gets a 6.3 times larger KV cache and sustains 64 concurrent inference users where baseline MIG sharing saturates beyond 16, with a 4 times larger context window and no degradation of RAN performance. In a separate three-scenario test on the prototype, power consumption falls by 28-44% relative to the Kubernetes MostAllocated scheduler. In simulation, the number of active servers drops by 13-76% relative to an always-on deployment, depending on the load.</p>\n<h3>Key technical points</h3>\n<ul><li>GPU sharing uses MIG Compute Instances: dedicated streaming multiprocessors per instance, shared memory within one GPU Instance.</li><li>Testbed motivation: an OpenAirInterface / NVIDIA Aerial gNB on a 3g.48gb partition uses 15 GiB of the 48 GiB to deliver 1.2 Gbps end-to-end throughput.</li><li>Context window: 32K tokens against 8K with classic MIG sharing.</li><li>The hybrid placement solver averages an optimality gap of about 5.3% (worst case 10.67%) where Gurobi reaches optimality, and in the densest scenario cuts solve time from over 300 s to about 14 s.</li><li>Server-reduction results come from simulation; the power and LLM results come from the prototype.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>An earlier KB entry measured how much GPU capacity is left spare at AI-RAN cell sites (2026-10-12_arxiv-weaver-ai-ran-gpu-sharing-fm-training). ARISE addresses a different question: how to hand part of that capacity to inference workloads while keeping compute isolation for the RAN, and how to place both kinds of workload across a cluster.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Niloofar Mohamadi、Reshma Prasad、Alessandro Vacca、Stefano Maxenti、Salvatore D'Oro、Leonardo Bonati、Antonio Capone、Michele Polese 与 Tommaso Melodia（zTouch Networks、美国东北大学、米兰理工大学）研究如何让基站 GPU 同时承载 RAN 处理与 AI 业务。在他们的测试台示例中，把 LLM 启动在 GPU 加速 gNB 所在的同一分区上会导致 RAN 崩溃；放到另一个硬件分区虽然实现了隔离，但 RAN 分区的大量显存闲置。</p>\n<p>ARISE 覆盖三个层次。编排器管理跨边缘集群的 RAN 与 AI 负载全生命周期；共享机制通过扩展 NVIDIA 的 Kubernetes DRA 插件动态创建 MIG Compute Instance，使各负载获得隔离的计算单元，同时让指定实例共享同一 GPU 分区的显存；放置算法是一个混合求解器（作者将其与 Gurobi 最优解比较），通过减少活跃服务器数量来降低能耗。</p>\n<p>原型为多节点 GPU 集群，并接入带商用射频单元与智能手机的私有 5G 测试网。GPU 共享实验在单台 GH200 服务器上进行，RAN 负载由 16 个仿真 UE 产生：作者报告，同机部署的 LLM 获得 6.3 倍的 KV 缓存，可支撑 64 个并发推理用户（基线 MIG 共享超过 16 个即饱和），上下文窗口扩大 4 倍且 RAN 性能不下降。在原型上另做的三个场景测试中，相对 Kubernetes 的 MostAllocated 调度器，功耗降低 28–44%。仿真中，相对常开部署，活跃服务器数量按负载高低减少 13–76%。</p>\n<h3>技术要点</h3>\n<ul><li>GPU 共享基于 MIG Compute Instance：每个实例独占流处理器，同一 GPU Instance 内共享显存。</li><li>测试台动机实验：运行在 3g.48gb 分区上的 OpenAirInterface / NVIDIA Aerial gNB 仅用 48 GiB 中的 15 GiB 即可达到 1.2 Gbps 端到端吞吐。</li><li>上下文窗口：32K token，对比传统 MIG 共享的 8K。</li><li>在 Gurobi 可求得最优解的场景中，混合放置求解器的平均最优性差距约 5.3%（最差 10.67%）；在最密集场景中求解时间由 300 s 以上降至约 14 s。</li><li>服务器缩减数据来自仿真；功耗与 LLM 数据来自原型系统。</li></ul>\n<h3>意义与新意</h3>\n<p>本库此前有条目测量过 AI-RAN 站点的 GPU 闲置容量（2026-10-12_arxiv-weaver-ai-ran-gpu-sharing-fm-training）。ARISE 回答的是另一个问题：如何在保持 RAN 计算隔离的前提下把部分容量交给推理业务，以及如何在集群中放置两类负载。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2612.47152v1/arise_architecture9.png",
+          "caption_en": "ARISE architecture (from the paper)",
+          "caption_zh": "ARISE 架构（取自论文）"
+        }
+      ],
+      "search_blob": "arise: ai-ran infrastructure sharing and elastic orchestration arise：ai-ran 基础设施共享与弹性编排 ai-ran gpu-sharing mig o-ran kubernetes energy-efficiency niloofar mohamadi, reshma prasad, alessandro vacca, stefano maxenti, salvatore d'oro, leonardo bonati, antonio capone, michele polese and tommaso melodia (ztouch networks, northeastern university and politecnico di milano) address how a base-station gpu can be shared between ran processing and ai workloads. in their testbed example, launching an llm on the same gpu partition as a gpu-accelerated gnb crashes the ran, while placing it in a separate hardware partition keeps the two apart but leaves much of the ran partition's memory unused. niloofar mohamadi、reshma prasad、alessandro vacca、stefano maxenti、salvatore d'oro、leonardo bonati、antonio capone、michele polese 与 tommaso melodia（ztouch networks、美国东北大学、米兰理工大学）研究如何让基站 gpu 同时承载 ran 处理与 ai 业务。在他们的测试台示例中，把 llm 启动在 gpu 加速 gnb 所在的同一分区上会导致 ran 崩溃；放到另一个硬件分区虽然实现了隔离，但 ran 分区的大量显存闲置。 academic-paper cellular"
+    },
+    {
       "id": "2026-12-29_40c3-fire-tv-alexa-remote-ble-microphone",
       "date_found": "2026-12-29",
       "technology": "bluetooth",
@@ -14628,6 +15035,71 @@ window.KB_DATA = {
         }
       ],
       "search_blob": "40c3 talk: a researcher turns the fire tv alexa voice remote into a microphone that streams audio over bluetooth le 40c3 演讲：研究者将 fire tv 的 alexa 语音遥控器变为经低功耗蓝牙外传音频的麦克风 ble pairing gatt ota-update firmware-security voice-remote 40c3 the 40th chaos communication congress programme lists a talk on 29 december 2026 by independent security researcher gian carlo martinelli (hexpwn) on the alexa voice remote that ships with fire tv devices. the remote has a microphone and a bluetooth radio, talks to the fire tv stick over bluetooth low energy, and is built on a cypress/infineon cyw20735 bluetooth 5.0 system-on-chip. the published slides describe two separate attack chains, from 2021 and 2026, both ending in the researcher's own code running on the remote. the findings below are the researcher's claims. 第 40 届混沌通信大会（40c3）日程列有独立安全研究者 gian carlo martinelli（hexpwn）2026 年 12 月 29 日的演讲，对象是随 fire tv 设备附带的 alexa 语音遥控器。该遥控器带有麦克风和蓝牙射频，通过低功耗蓝牙与 fire tv stick 通信，主控为 cypress/infineon 的 cyw20735 蓝牙 5.0 单芯片。公开的幻灯片介绍了 2021 年和 2026 年两条相互独立的攻击链，结果都是让研究者自己的代码在遥控器上运行。以下发现均为研究者本人的说法。 industry-news bluetooth"
+    },
+    {
+      "id": "2026-12-30_arxiv-tesseract-ngap-5g-core-fuzzing",
+      "date_found": "2026-12-30",
+      "technology": "cellular",
+      "date_published": "2026-12-28",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Well-Formed Enough to Reach, Malformed Enough to Break: Implementation-Aware, Black-Box Fuzzing of 5G Core NGAP Implementations",
+      "title_zh": "TESSERACT：面向 5G 核心网 NGAP 实现的实现感知型黑盒模糊测试",
+      "url": "https://arxiv.org/abs/2612.45682",
+      "topics": [
+        "5G",
+        "5G-Core",
+        "NGAP",
+        "AMF",
+        "fuzzing",
+        "CVE"
+      ],
+      "topic_primary": "cellular-security",
+      "topics_secondary": [],
+      "novelty_score": 4,
+      "entry_path": "entries/2026-12-30_arxiv-tesseract-ngap-5g-core-fuzzing.md",
+      "summary_short_en": "G M Tasnim Alam and Omar Chowdhury (Stony Brook University) study how to test the NGAP handling of the 5G core's Access and Mobility Management Function (AMF), the control-plane entry point that base stations talk to over the N2 interface. Their threat model is a base station that has been compromised (or an attacker with equivalent access to the RAN side): because it holds an authorized transport connection, a bug triggered by its messages can affect users served through other base stations too.",
+      "summary_short_zh": "G M Tasnim Alam 与 Omar Chowdhury（石溪大学）研究如何测试 5G 核心网接入与移动性管理功能（AMF）对 NGAP 的处理。AMF 是控制面入口，基站经 N2 接口与其通信。论文的威胁模型是被攻陷的基站（或在 RAN 侧具有同等权限的攻击者）：由于它持有经授权的传输连接，其消息触发的漏洞也可能影响经由其他基站接入的用户。",
+      "body_html_en": "<h3>Summary</h3>\n<p>G M Tasnim Alam and Omar Chowdhury (Stony Brook University) study how to test the NGAP handling of the 5G core's Access and Mobility Management Function (AMF), the control-plane entry point that base stations talk to over the N2 interface. Their threat model is a base station that has been compromised (or an attacker with equivalent access to the RAN side): because it holds an authorized transport connection, a bug triggered by its messages can affect users served through other base stations too.</p>\n<p>The authors argue that a black-box fuzzer has to split its effort between two kinds of input: messages that break the syntax (which a lenient decoder may wrongly accept and pass on) and well-formed messages with contextually wrong field values (which exercise the protocol logic). Their study of five open-source implementations finds that the most productive balance differs from target to target. TESSERACT therefore allocates the test budget across &quot;mutation profiles&quot; and updates the allocation at run time (Thompson sampling), using crashes, violations of assertions derived from the specification, and differences from a reference decoder as feedback.</p>\n<p>On Open5GS, OpenAirInterface, Magma, free5GC and SD-Core, the authors report 45 previously unknown bugs: 22 crashes, 9 decoder bugs and 14 protocol violations. They state that all were reported to the developers, 42 have been confirmed, 14 fixed and 26 assigned CVEs. These are the authors' figures; developer confirmations and CVE assignments are reported by the paper and were not checked separately for this entry. The targets are open-source cores; the paper notes that production AMFs are closed-source, and it reports no test of a commercial AMF.</p>\n<h3>Key technical points</h3>\n<ul><li>Targets: the AMFs of five open-source 5G cores (Open5GS, OpenAirInterface, Magma, free5GC, SD-Core); UERANSIM is extended as the test executor.</li><li>Mutation profiles combine value, structure and encoding mutations; a custom APER encoder produces encoding-level mutations.</li><li>Across five trials of 32,000 inputs per configuration and target, message mutations found 34 distinct bugs against 25 for the best fixed profile selected separately per target; TESSERACT found more on three targets and matched it on the other two.</li><li>A further 11 bugs came from changing which message was sent and when.</li><li>Per-target totals: SD-Core 17, free5GC 9, OpenAirInterface 9, Magma 7, Open5GS 3.</li><li>Stated scope limits: downlink handling is not tested, seed sequences cover NG Setup, UE registration and PDU session establishment, and only the last message of each input is mutated.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The KB already covers auditing of open-source 5G core code (2026-09-08_arxiv-drishti-5g-core-vulnerability-auditing). This paper approaches the same kind of software from outside, through the N2 interface, without source instrumentation, and argues that the split between malformed and well-formed test input should be chosen per implementation. Operators running these open-source cores can check the upstream projects for fixes.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>G M Tasnim Alam 与 Omar Chowdhury（石溪大学）研究如何测试 5G 核心网接入与移动性管理功能（AMF）对 NGAP 的处理。AMF 是控制面入口，基站经 N2 接口与其通信。论文的威胁模型是被攻陷的基站（或在 RAN 侧具有同等权限的攻击者）：由于它持有经授权的传输连接，其消息触发的漏洞也可能影响经由其他基站接入的用户。</p>\n<p>作者认为黑盒模糊测试器必须在两类输入之间分配资源：一类是破坏语法的消息（宽松的解码器可能错误地接受并继续传递），另一类是格式正确但字段值与上下文不符的消息（用于测试协议逻辑）。对五个开源实现的研究表明，最有效的配比因目标而异。为此 TESSERACT 把测试预算分配给若干“变异配置”，并在运行中用 Thompson 采样调整分配，反馈信号来自崩溃、由规范推导的断言违例，以及与参考解码器的行为差异。</p>\n<p>在 Open5GS、OpenAirInterface、Magma、free5GC 和 SD-Core 上，作者报告发现 45 个此前未知的漏洞：22 个崩溃、9 个解码器缺陷、14 个协议违例。作者称全部已报告给开发者，其中 42 个获确认、14 个已修复、26 个获分配 CVE。以上均为作者给出的数字，开发者确认与 CVE 分配情况以论文所述为准，本条目未另行核实。测试对象为开源核心网；论文指出生产环境的 AMF 是闭源的，未报告对商用 AMF 的测试。</p>\n<h3>技术要点</h3>\n<ul><li>测试目标：五个开源 5G 核心网（Open5GS、OpenAirInterface、Magma、free5GC、SD-Core）的 AMF；以扩展的 UERANSIM 作为测试执行器。</li><li>变异配置由取值、结构、编码三类变异组合而成；作者自研 APER 编码器以实现编码层变异。</li><li>每个配置与目标各做 5 次、每次 32,000 个输入的试验：消息变异发现 34 个不同漏洞，而按目标分别选取的最优固定配置为 25 个；TESSERACT 在三个目标上更多，另两个持平。</li><li>另有 11 个漏洞来自改变所发送消息的种类与时机。</li><li>按实现统计：SD-Core 17、free5GC 9、OpenAirInterface 9、Magma 7、Open5GS 3。</li><li>作者说明的范围限制：不测试下行处理；种子序列覆盖 NG Setup、UE 注册和 PDU 会话建立；每个输入只变异最后一条消息。</li></ul>\n<h3>意义与新意</h3>\n<p>本库此前收录过对开源 5G 核心网代码的审计工作（2026-09-08_arxiv-drishti-5g-core-vulnerability-auditing）。本文则从外部经 N2 接口测试同类软件，无需源码插桩，并指出畸形输入与合法输入的配比应按实现分别确定。运行这些开源核心网的部署方可查看上游项目的修复情况。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2612.45682v1/NGAPFuzz.png",
+          "caption_en": "TESSERACT overview (from the paper)",
+          "caption_zh": "TESSERACT 总体框架（取自论文）"
+        }
+      ],
+      "search_blob": "well-formed enough to reach, malformed enough to break: implementation-aware, black-box fuzzing of 5g core ngap implementations tesseract：面向 5g 核心网 ngap 实现的实现感知型黑盒模糊测试 5g 5g-core ngap amf fuzzing cve g m tasnim alam and omar chowdhury (stony brook university) study how to test the ngap handling of the 5g core's access and mobility management function (amf), the control-plane entry point that base stations talk to over the n2 interface. their threat model is a base station that has been compromised (or an attacker with equivalent access to the ran side): because it holds an authorized transport connection, a bug triggered by its messages can affect users served through other base stations too. g m tasnim alam 与 omar chowdhury（石溪大学）研究如何测试 5g 核心网接入与移动性管理功能（amf）对 ngap 的处理。amf 是控制面入口，基站经 n2 接口与其通信。论文的威胁模型是被攻陷的基站（或在 ran 侧具有同等权限的攻击者）：由于它持有经授权的传输连接，其消息触发的漏洞也可能影响经由其他基站接入的用户。 academic-paper cellular"
+    },
+    {
+      "id": "2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo",
+      "date_found": "2026-12-30",
+      "technology": "satellite",
+      "date_published": "2026-12-28",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Where Conversations Wait: Return-Aware KV Cache Placement for LLM Serving in LEO Networks",
+      "title_zh": "对话在哪里等待：面向低轨网络大模型服务的回访感知 KV 缓存放置",
+      "url": "https://arxiv.org/abs/2612.45497",
+      "topics": [
+        "LEO",
+        "inter-satellite-links",
+        "handover",
+        "LLM-serving",
+        "KV-cache"
+      ],
+      "topic_primary": "sat-ai",
+      "topics_secondary": [
+        "leo-constellations"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-rasp-kv-cache-placement-llm-serving-leo.md",
+      "summary_short_en": "Shuyang Li, Qiang Wu, Ran Wang and co-authors (Nanjing University of Aeronautics and Astronautics, Zhejiang University and others) study where to keep the key-value (KV) cache of a conversation when satellites with onboard computing serve large language model requests. Between two turns of a conversation the user's access satellite can change. Migrating the cache at every handover may move it several times before it is reused, while fetching it only when the follow-up arrives adds to the time to first token (TTFT).",
+      "summary_short_zh": "Shuyang Li、Qiang Wu、Ran Wang 等人（南京航空航天大学、浙江大学等）研究：当带星上算力的卫星处理大语言模型请求时，一段对话的键值（KV）缓存应放在哪里。两轮对话之间，用户的接入卫星可能已经改变。每次切换都迁移缓存，可能在被复用前搬运多次；等后续请求到达时再拉取，则会增加首 token 时延（TTFT）。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Shuyang Li, Qiang Wu, Ran Wang and co-authors (Nanjing University of Aeronautics and Astronautics, Zhejiang University and others) study where to keep the key-value (KV) cache of a conversation when satellites with onboard computing serve large language model requests. Between two turns of a conversation the user's access satellite can change. Migrating the cache at every handover may move it several times before it is reused, while fetching it only when the follow-up arrives adds to the time to first token (TTFT).</p>\n<p>Their method, Return-Aware State Placement (RASP), works at the end of each turn. It predicts the return time by adding the median of the last 512 completed pauses to the turn's end, looks up which satellite will serve the user's cell then (the access timeline follows from ephemeris and the selection rule), and uses load forecasts to choose that satellite or an eligible one-hop inter-satellite-link neighbour. The cache is then transferred once, directly, skipping the intermediate access satellites.</p>\n<p>The evaluation is a trace-driven, flow-level simulation of the first Starlink shell (72 planes of 22 satellites at 550 km), with each satellite running Llama-3-8B on an 80 GiB A100, under two access models: re-selection every 15 s and sticky handover. Against migration at every handover, RASP moves 58.0% and 10.2% less idle-cache data under the two models and raises the share of requests meeting the service-level objective from 85.08% to 99.15% and from 85.84% to 99.08%.</p>\n<p>The authors also report costs. Compared with fetching on arrival, RASP lowers median follow-up TTFT but raises TTFT at the 75th to 95th percentiles and moves more idle-cache data. Keeping the cache on the original satellite and relaying output tokens meets the objective for 99.11% and 98.84% of requests with no idle-cache transfer, at more GPU time per request.</p>\n<h3>Key technical points</h3>\n<ul><li>Return time is estimated from a rolling median of observed pauses (default 120 s before any observation); no client typing hint is needed.</li><li>A neighbour qualifies if it lends at least half its GPU time and KV memory at the relevant instants; the default overflow load threshold is 2 arrivals/s.</li><li>At most one cache transfer succeeds per idle period; if admission fails, the host keeps the cache and can retry at a later handover.</li><li>With overflow, follow-up P99 TTFT falls by 14.5 ms and 6.7 ms under the two access models, at added GPU time and cache traffic.</li><li>RASP with overflow predicts the access satellite at return correctly in 35.8% and 57.5% of measured cases.</li><li>Limits named by the authors: return-time prediction, demand confined to one study region, no energy or thermal model, and hardware and partial-state assumptions.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The KB already covers multi-turn LLM serving across orbital data-center satellites (2026-12-02_arxiv-astrallm-multi-turn-llm-serving-orbital-data-center-satellites). This paper addresses the idle cache between turns when the access satellite changes: it ties the placement decision to the predicted return time and the future access window. The results are simulation only, and the manuscript states it has been submitted to the IEEE.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Shuyang Li、Qiang Wu、Ran Wang 等人（南京航空航天大学、浙江大学等）研究：当带星上算力的卫星处理大语言模型请求时，一段对话的键值（KV）缓存应放在哪里。两轮对话之间，用户的接入卫星可能已经改变。每次切换都迁移缓存，可能在被复用前搬运多次；等后续请求到达时再拉取，则会增加首 token 时延（TTFT）。</p>\n<p>他们提出的回访感知状态放置（RASP）在每轮结束时执行：用最近 512 次已完成停顿的中位数加到本轮结束时刻，预测用户返回时间；查出届时服务该用户小区的卫星（接入时间表可由星历和选星规则算出）；再依据负载预测，选择该卫星或满足条件的一跳星间链路邻居。随后缓存直接传输一次，跳过中间的接入卫星。</p>\n<p>评估采用由请求轨迹驱动的流级仿真：Starlink 第一壳层（72 个轨道面、每面 22 颗、550 km），每颗卫星在 80 GiB 的 A100 上运行 Llama-3-8B，接入模型有两种，即每 15 s 重选和黏性切换。与每次切换都迁移相比，RASP 在两种模型下搬运的空闲缓存数据分别少 58.0% 和 10.2%，满足服务等级目标的请求占比分别从 85.08% 提高到 99.15%、从 85.84% 提高到 99.08%。</p>\n<p>作者同时给出代价：与到达时拉取相比，RASP 降低了后续轮次 TTFT 的中位数，但 75 至 95 分位的 TTFT 更高，空闲缓存流量也更大。把缓存留在原卫星、仅转发输出 token 的做法可让 99.11% 和 98.84% 的请求达标且不传输空闲缓存，但每个请求占用的 GPU 时间更多。</p>\n<h3>技术要点</h3>\n<ul><li>返回时间由已观测停顿的滚动中位数估计（尚无观测时默认 120 s），不需要客户端的输入提示。</li><li>邻居须在相关时刻出借至少一半的 GPU 时间和 KV 内存才算合格；默认溢出负载阈值为每秒 2 个到达。</li><li>每个空闲期至多成功传输一次缓存；若准入失败，当前持有者保留缓存，可在之后的切换时重试。</li><li>启用溢出后，两种接入模型下后续轮次的 P99 TTFT 分别降低 14.5 ms 和 6.7 ms，代价是更多的 GPU 时间和缓存流量。</li><li>启用溢出的 RASP 对返回时接入卫星的预测正确率分别为 35.8% 和 57.5%。</li><li>作者指出的局限：返回时间预测、需求仅来自一个研究区域、未建模能耗与热约束，以及硬件与部分状态传输方面的假设。</li></ul>\n<h3>意义与新意</h3>\n<p>知识库此前已收录面向在轨数据中心卫星的多轮大模型服务研究（2026-12-02_arxiv-astrallm-multi-turn-llm-serving-orbital-data-center-satellites）。本文针对接入卫星变化时两轮之间的空闲缓存：把放置决策与预测的返回时间和未来接入窗口挂钩。结果均来自仿真，稿件注明已投往 IEEE。</p>",
+      "images": [],
+      "search_blob": "where conversations wait: return-aware kv cache placement for llm serving in leo networks 对话在哪里等待：面向低轨网络大模型服务的回访感知 kv 缓存放置 leo inter-satellite-links handover llm-serving kv-cache shuyang li, qiang wu, ran wang and co-authors (nanjing university of aeronautics and astronautics, zhejiang university and others) study where to keep the key-value (kv) cache of a conversation when satellites with onboard computing serve large language model requests. between two turns of a conversation the user's access satellite can change. migrating the cache at every handover may move it several times before it is reused, while fetching it only when the follow-up arrives adds to the time to first token (ttft). shuyang li、qiang wu、ran wang 等人（南京航空航天大学、浙江大学等）研究：当带星上算力的卫星处理大语言模型请求时，一段对话的键值（kv）缓存应放在哪里。两轮对话之间，用户的接入卫星可能已经改变。每次切换都迁移缓存，可能在被复用前搬运多次；等后续请求到达时再拉取，则会增加首 token 时延（ttft）。 academic-paper satellite"
     },
     {
       "id": "2026-12-30_arxiv-phyliteadapt-elastic-ran-nn-adaptation",
@@ -15469,6 +15941,37 @@ window.KB_DATA = {
       "search_blob": "road work zone system uses wi-fi halow to alert workers' wearables when a vehicle breaches the protected area 道路施工区安全系统用 wi-fi halow 在车辆闯入时向工人的可穿戴设备告警 wi-fi-halow 802.11ah iot edge-ai safety wi-fi now reported on 26 december 2026 on clearworkzone, a work zone safety system from clearobject that warns road workers when a stray vehicle breaches a protective zone ahead of or around the roadworks. clearobject says the new york state thruway authority (nysta) is piloting it in its albany division and has so far equipped ten trucks. wi-fi now 2026 年 12 月 26 日报道了 clearobject 的施工区安全系统 clearworkzone：当有车辆闯入施工区前方或周围的防护区时，系统向道路工人发出警告。clearobject 称，纽约州高速公路管理局（nysta）正在其奥尔巴尼分部试点，目前已为十辆卡车装备该系统。 industry-news wifi"
     },
     {
+      "id": "2026-12-30_uwa-hydromag-water-to-air-magnetic",
+      "date_found": "2026-12-30",
+      "technology": "underwater",
+      "date_published": "2026-12-25",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "HydroMag: Cross-Medium Communication via Piezoelectric Hydrophone's Magnetic Signal",
+      "title_zh": "HydroMag：利用压电水听器磁信号实现跨介质通信",
+      "url": "https://doi.org/10.1109/icpads70961.2026.00154",
+      "topics": [
+        "cross-medium",
+        "water-to-air",
+        "magnetic-induction",
+        "hydrophone",
+        "IoUT",
+        "river-trial"
+      ],
+      "topic_primary": "cross-medium-links",
+      "topics_secondary": [
+        "underwater-nonacoustic"
+      ],
+      "novelty_score": 4,
+      "entry_path": "entries/2026-12-30_uwa-hydromag-water-to-air-magnetic.md",
+      "summary_short_en": "Peichen Zhao, Dan Xia, Hengbin Wang, Liang Liu, Huadong Ma and Xiaolong Zheng (Beijing University of Posts and Telecommunications) present HydroMag at IEEE ICPADS 2026 (Tokyo, 22 to 26 November; added to IEEE Xplore on 25 December). This entry is based on the abstract.",
+      "summary_short_zh": "北京邮电大学 Peichen Zhao、Dan Xia、Hengbin Wang、Liang Liu、Huadong Ma、Xiaolong Zheng 在 IEEE ICPADS 2026（东京，11 月 22–26 日；12 月 25 日收录至 IEEE Xplore）发表 HydroMag。本条目依据摘要撰写。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Peichen Zhao, Dan Xia, Hengbin Wang, Liang Liu, Huadong Ma and Xiaolong Zheng (Beijing University of Posts and Telecommunications) present HydroMag at IEEE ICPADS 2026 (Tokyo, 22 to 26 November; added to IEEE Xplore on 25 December). This entry is based on the abstract.</p>\n<p>The system reuses one commercial off-the-shelf piezoelectric hydrophone for both underwater acoustic communication and water-to-air magnetic transmission. The authors observe that such hydrophones generate magnetic signals at several resonant frequencies because of high-order vibration modes, and use multiple bands to raise the data rate: multi-band joint chirp encoding with chirp segmentation, a multi-band impedance-matching circuit for a broadband receiving coil, and Top-K adaptive notch filtering against narrowband interference from AM broadcasts.</p>\n<p>A prototype evaluated in a real river reached a peak goodput of 149 bps at 5 m and maintained 132 bps at 14 m.</p>\n<h3>Key technical points</h3>\n<ul><li>Link: water-to-air by the hydrophone's magnetic signal, received by a coil; the same transducer also serves underwater acoustic communication.</li><li>Test environment: real river; goodput 149 bps (peak) at 5 m and 132 bps at 14 m.</li><li>Carrier frequencies and depth are not given in the abstract.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The authors position it against acoustic reflection loss at the water–air interface, wave-sensitive floating relays, the alignment needs of optical links and the dedicated hardware of conventional magnetic communication: the transmitter is a hydrophone that an underwater node may already carry.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>北京邮电大学 Peichen Zhao、Dan Xia、Hengbin Wang、Liang Liu、Huadong Ma、Xiaolong Zheng 在 IEEE ICPADS 2026（东京，11 月 22–26 日；12 月 25 日收录至 IEEE Xplore）发表 HydroMag。本条目依据摘要撰写。</p>\n<p>该系统复用同一个商用压电水听器，既做水下声通信，又做水到空气的磁信号发射。作者观察到，这类水听器因高阶振动模态会在多个谐振频率上产生磁信号，因此采用多频段提升速率：带 chirp 分段的多频段联合 chirp 编码、面向宽带接收线圈的多频段阻抗匹配电路，以及抑制调幅广播窄带干扰的 Top-K 自适应陷波滤波。</p>\n<p>原型系统在真实河流环境中测试，5 米处峰值有效吞吐 149 bps，14 米处保持 132 bps。</p>\n<h3>技术要点</h3>\n<ul><li>链路：利用水听器磁信号实现水到空气传输，由线圈接收；同一换能器兼作水下声通信。</li><li>测试环境：真实河流；5 米处峰值有效吞吐 149 bps，14 米处 132 bps。</li><li>摘要未给出载波频率与深度。</li></ul>\n<h3>意义与新意</h3>\n<p>作者针对的问题是：声信号在水—气界面的反射损耗、浮标中继易受波浪影响、光通信的对准要求，以及传统磁通信需要专用硬件。其发射端是水下节点可能本已搭载的水听器。</p>",
+      "images": [],
+      "search_blob": "hydromag: cross-medium communication via piezoelectric hydrophone's magnetic signal hydromag：利用压电水听器磁信号实现跨介质通信 cross-medium water-to-air magnetic-induction hydrophone iout river-trial peichen zhao, dan xia, hengbin wang, liang liu, huadong ma and xiaolong zheng (beijing university of posts and telecommunications) present hydromag at ieee icpads 2026 (tokyo, 22 to 26 november; added to ieee xplore on 25 december). this entry is based on the abstract. 北京邮电大学 peichen zhao、dan xia、hengbin wang、liang liu、huadong ma、xiaolong zheng 在 ieee icpads 2026（东京，11 月 22–26 日；12 月 25 日收录至 ieee xplore）发表 hydromag。本条目依据摘要撰写。 academic-paper underwater"
+    },
+    {
       "id": "2026-12-30_arxiv-open-pim-cancellation-benchmark",
       "date_found": "2026-12-30",
       "technology": "cellular",
@@ -16199,6 +16702,36 @@ window.KB_DATA = {
       "search_blob": "spacex describes its terminal whitelist and 80 mph speed limit for starlink service in ukraine spacex 公开说明乌克兰 starlink 服务的终端白名单与 80 英里/小时速度限制 starlink starshield terminal whitelist terminal speed limit in-motion terminals space data network a hacker news thread (44 points, 11 comments when read) links a [statement spacex published on 2026-12-23](https://www.spacex.com/updates) about starlink and starshield in ukraine, together with its two-page [congressional briefing dated december 2026](https://content.spacex.com/cms-assets/assets/2026_ukraine_space_x_briefing_509b51b920.pdf). everything below is spacex's own account. 一条 hacker news 帖子（读取时 44 分、11 条评论）链接了 [spacex 于 2026-12-23 发布的声明](https://www.spacex.com/updates)，内容涉及乌克兰的 starlink 与 starshield，并附两页的[国会简报（2026 年 12 月）](https://content.spacex.com/cms-assets/assets/2026_ukraine_space_x_briefing_509b51b920.pdf)。以下内容均为 spacex 单方说法。 community-signal satellite"
     },
     {
+      "id": "2026-12-30_linux-kernel-bluetooth-cve-batch-dec-22",
+      "date_found": "2026-12-30",
+      "technology": "bluetooth",
+      "date_published": "2026-12-22",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "Linux kernel publishes 12 Bluetooth CVE records on 22 December, including an SMP public-key check and an L2CAP use-after-free",
+      "title_zh": "Linux 内核 12 月 22 日发布 12 条蓝牙 CVE 记录：包括 SMP 公钥检查与一处 L2CAP 释放后使用",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157569",
+      "topics": [
+        "Linux-kernel",
+        "SMP",
+        "L2CAP",
+        "HCI",
+        "security-advisory"
+      ],
+      "topic_primary": "bt-security",
+      "topics_secondary": [
+        "bt-le"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_linux-kernel-bluetooth-cve-batch-dec-22.md",
+      "summary_short_en": "On 22 December 2026 the kernel.org CVE authority published 12 records for flaws already resolved in the Linux Bluetooth subsystem and drivers. The NVD entries carried status \"Received\" and no CVSS score when read on 30 December. None of the descriptions reports an observed attack or states a severity.",
+      "summary_short_zh": "2026 年 12 月 22 日，kernel.org 的 CVE 编号机构发布了 12 条记录，对应 Linux 蓝牙子系统及驱动中已经修复的缺陷。12 月 30 日读取时，NVD 条目状态为 \"Received\"，没有 CVSS 评分。各描述均未报告实际攻击，也未给出严重等级。",
+      "body_html_en": "<h3>Summary</h3>\n<p>On 22 December 2026 the kernel.org CVE authority published 12 records for flaws already resolved in the Linux Bluetooth subsystem and drivers. The NVD entries carried status &quot;Received&quot; and no CVSS score when read on 30 December. None of the descriptions reports an observed attack or states a severity.</p>\n<p>Two records concern protocol behaviour over the link. CVE-2026-157569 is in the Security Manager (SMP): the earlier check rejected a remote public key only when the full 64-byte key equalled the local one, while the Core Specification requires pairing to fail when the two keys share the same X coordinate and neither is the debug key. The fix compares the 32-byte X coordinate in both pairing roles; the record says this mitigates CVE-2021-37577, a man-in-the-middle issue in Passkey entry pairing. CVE-2026-157558 is a use-after-free in L2CAP: the reassembled data unit stayed referenced after the receive callback had taken ownership of it, which KASAN reported on the 6LoWPAN channel for multi-frame units. A related L2CAP record (157567) fixes a receive-buffer space check that could let credits run out before a data unit completed, with a possible deadlock in some configurations.</p>\n<p>The other nine concern the host and drivers: a connection published before its device object was initialised, giving a use-after-free when an incoming connection overlaps controller power-off (157574); a leaked connection handle (157544); a leaked socket and module reference that prevented the module from being unloaded (157568); two NULL pointer dereferences in the Realtek setup code (157457, 157458); two use-after-free races in the virtual HCI driver (157572, 157573); and two teardown races in the serial HCI driver (146252, 157689).</p>\n<h3>Key technical points</h3>\n<ul><li><strong>SMP check (157569)</strong>: compare only the X coordinate, for initiator and responder; affected code dates from 5.13, with older stable branches also listed.</li><li><strong>L2CAP use-after-free (157558)</strong>: reassembly state is now cleared before the receive callback; only multi-frame data units are affected.</li><li><strong>Fixed releases differ by record.</strong> For example, 157569 and 157558 list 6.1.196, 6.6.166, 6.12.123, 6.18.69, 7.3.10 and 7.4; 157574 starts at 6.12.123.</li><li><strong>How some were found</strong>: 157544 credits the Sashiko AI reviewer; 146252 says it was found by code review and only compile-tested.</li><li><strong>Attack conditions</strong>: the records give no severity rating, and apart from the SMP record's reference to the earlier man-in-the-middle issue they set out no attacker model.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The SMP change brings the pairing check in the Linux host into line with the Core Specification rule the record quotes. Integrators can check their kernel against the fixed release in each record. These are separate records from the 29 December batch in 2026-12-30_linux-kernel-bluetooth-cve-batch-dec-29.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>2026 年 12 月 22 日，kernel.org 的 CVE 编号机构发布了 12 条记录，对应 Linux 蓝牙子系统及驱动中已经修复的缺陷。12 月 30 日读取时，NVD 条目状态为 &quot;Received&quot;，没有 CVSS 评分。各描述均未报告实际攻击，也未给出严重等级。</p>\n<p>两条涉及链路上的协议行为。CVE-2026-157569 位于安全管理器（SMP）：原有检查仅在对端 64 字节公钥与本地公钥完全相同时拒绝，而核心规范要求两个公钥的 X 坐标相同且均非调试密钥时配对即应失败。修复方式是在两种配对角色中比较 32 字节的 X 坐标；记录称这可缓解 CVE-2021-37577（Passkey 配对方式中的一个中间人问题）。CVE-2026-157558 是 L2CAP 中的释放后使用：接收回调接管重组完成的数据单元后，该数据单元仍被引用，KASAN 在 6LoWPAN 信道的多帧数据单元上报告了该问题。另一条 L2CAP 记录（157567）修复了接收缓冲区空间检查，原检查可能使信用在数据单元完成前耗尽，在某些配置下可能造成死锁。</p>\n<p>其余九条涉及主机与驱动：连接在其设备对象初始化之前即被发布，当传入连接与控制器断电重叠时出现释放后使用（157574）；连接句柄泄漏（157544）；套接字与模块引用泄漏导致模块无法卸载（157568）；Realtek 初始化代码中的两处空指针解引用（157457、157458）；虚拟 HCI 驱动中的两处释放后使用竞争（157572、157573）；串口 HCI 驱动中的两处拆除阶段竞争（146252、157689）。</p>\n<h3>技术要点</h3>\n<ul><li><strong>SMP 检查（157569）</strong>：发起方与响应方均只比较 X 坐标；相关代码可追溯到 5.13，更早的稳定分支也在列表中。</li><li><strong>L2CAP 释放后使用（157558）</strong>：现在在调用接收回调之前清除重组状态；仅多帧数据单元受影响。</li><li><strong>各记录的修复版本不同。</strong> 例如 157569 与 157558 列出 6.1.196、6.6.166、6.12.123、6.18.69、7.3.10 和 7.4；157574 的修复版本从 6.12.123 起。</li><li><strong>部分缺陷的发现方式</strong>：157544 称由 Sashiko AI 审查工具发现；146252 称经代码审查发现，且仅做了编译测试。</li><li><strong>攻击条件</strong>：记录未给出严重等级；除 SMP 记录提及此前的中间人问题外，未描述攻击者模型。</li></ul>\n<h3>意义与新意</h3>\n<p>SMP 的修改使 Linux 主机协议栈的配对检查与记录所引用的核心规范条款一致。集成方可对照每条记录中的修复版本核查自己的内核。这批记录与 2026-12-30_linux-kernel-bluetooth-cve-batch-dec-29 中 12 月 29 日的批次不同。</p>",
+      "images": [],
+      "search_blob": "linux kernel publishes 12 bluetooth cve records on 22 december, including an smp public-key check and an l2cap use-after-free linux 内核 12 月 22 日发布 12 条蓝牙 cve 记录：包括 smp 公钥检查与一处 l2cap 释放后使用 linux-kernel smp l2cap hci security-advisory on 22 december 2026 the kernel.org cve authority published 12 records for flaws already resolved in the linux bluetooth subsystem and drivers. the nvd entries carried status \"received\" and no cvss score when read on 30 december. none of the descriptions reports an observed attack or states a severity. 2026 年 12 月 22 日，kernel.org 的 cve 编号机构发布了 12 条记录，对应 linux 蓝牙子系统及驱动中已经修复的缺陷。12 月 30 日读取时，nvd 条目状态为 \"received\"，没有 cvss 评分。各描述均未报告实际攻击，也未给出严重等级。 industry-news bluetooth"
+    },
+    {
       "id": "2026-12-27_arxiv-tempowimae-csi-foundation-model",
       "date_found": "2026-12-27",
       "technology": "cellular",
@@ -16881,6 +17414,33 @@ window.KB_DATA = {
         }
       ],
       "search_blob": "key physical-layer technologies for low-power short-range wireless communications (applied and computational engineering) 低功耗短距无线通信的关键物理层技术（applied and computational engineering） sparklink low energy ble zigbee uwb physical layer nack-only multicast isac reference sequences xiongjie lin (wuhan textile university) published this paper online on 21 december 2026 in applied and computational engineering (ewa publishing, vol. 296, pages 161-173). it reviews the physical layer of four low-power short-range technologies, ble, zigbee, sparklink sle and uwb, along two lines: reliable multicast transmission, and physical-layer sensing measurement. the author describes the comparison as qualitative and semi-quantitative. 武汉纺织大学的 xiongjie lin 于 2026 年 12 月 21 日在 applied and computational engineering（ewa publishing，第 296 卷，第 161-173 页）在线发表本文。论文综述了四种低功耗短距技术（ble、zigbee、星闪 sle 与 uwb）的物理层，主线有二：可靠组播传输与物理层感知测量。作者称所做比较为定性和半定量比较。 academic-paper nearlink"
+    },
+    {
+      "id": "2026-12-30_bluez-avrcp-browsing-heap-overflow",
+      "date_found": "2026-12-30",
+      "technology": "bluetooth",
+      "date_published": "2026-12-21",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "Red Hat rates a BlueZ AVRCP browsing heap overflow Important (CVE-2026-156494)",
+      "title_zh": "Red Hat 将 BlueZ AVRCP 浏览功能堆溢出评为重要级别（CVE-2026-156494）",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-156494",
+      "topics": [
+        "BlueZ",
+        "AVRCP",
+        "Bluetooth-Classic",
+        "security-advisory"
+      ],
+      "topic_primary": "bt-security",
+      "topics_secondary": [],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_bluez-avrcp-browsing-heap-overflow.md",
+      "summary_short_en": "Red Hat's record for CVE-2026-156494, public on 21 December 2026, describes a heap-based buffer overflow in BlueZ, in Audio/Video Remote Control Profile (AVRCP) browsing: the response handling lacks a buffer size check. Red Hat says an unauthenticated attacker within Bluetooth range can crash the Bluetooth service and potentially execute code. It rates the flaw Important, with a draft CVSS 3.1 score of 8.1, and lists the bluez package in Red Hat Enterprise Linux as affected.",
+      "summary_short_zh": "Red Hat 的 CVE-2026-156494 记录于 2026 年 12 月 21 日公开，描述了 BlueZ 在音视频远程控制配置文件（AVRCP）浏览功能中的堆缓冲区溢出：响应处理缺少缓冲区大小检查。Red Hat 称，处于蓝牙通信范围内的未认证攻击者可使蓝牙服务崩溃，并可能执行代码。其评级为重要（Important），CVSS 3.1 草案得分 8.1，并将 Red Hat Enterprise Linux 中的 bluez 软件包列为受影响。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Red Hat's record for CVE-2026-156494, public on 21 December 2026, describes a heap-based buffer overflow in BlueZ, in Audio/Video Remote Control Profile (AVRCP) browsing: the response handling lacks a buffer size check. Red Hat says an unauthenticated attacker within Bluetooth range can crash the Bluetooth service and potentially execute code. It rates the flaw Important, with a draft CVSS 3.1 score of 8.1, and lists the bluez package in Red Hat Enterprise Linux as affected.</p>\n<p>The report attached to Red Hat's bug tracker places the fault in the code that builds the browsing response in profiles/audio/avrcp.c, which appends media player entries without checking the remaining space. The reporter states that denial of service was confirmed with a memory checker and that code execution was not demonstrated. The bug points to an upstream BlueZ advisory that was not publicly readable on 30 December. No independent confirmation or upstream fix was identified.</p>\n<h3>Key technical points</h3>\n<ul><li><strong>Component</strong>: BlueZ AVRCP browsing channel, media player list response.</li><li><strong>Claim level</strong>: crash confirmed by the reporter; code execution possible but not demonstrated.</li><li><strong>Rating</strong>: Important; CVSS 3.1 8.1 (draft), adjacent attack vector, no privileges or user interaction.</li><li><strong>Status on 30 December</strong>: Red Hat Enterprise Linux packages listed as affected; upstream advisory not yet readable.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>BlueZ is the Bluetooth stack on Linux, so systems that expose AVRCP browsing should watch for a distribution update.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Red Hat 的 CVE-2026-156494 记录于 2026 年 12 月 21 日公开，描述了 BlueZ 在音视频远程控制配置文件（AVRCP）浏览功能中的堆缓冲区溢出：响应处理缺少缓冲区大小检查。Red Hat 称，处于蓝牙通信范围内的未认证攻击者可使蓝牙服务崩溃，并可能执行代码。其评级为重要（Important），CVSS 3.1 草案得分 8.1，并将 Red Hat Enterprise Linux 中的 bluez 软件包列为受影响。</p>\n<p>Red Hat 缺陷跟踪系统所附报告将问题定位在 profiles/audio/avrcp.c 中构造浏览响应的代码：追加媒体播放器条目时未检查剩余空间。报告者称已用内存检查工具确认拒绝服务，但未演示代码执行。该缺陷单指向一则上游 BlueZ 公告，12 月 30 日时无法公开读取。未见独立确认或上游修复。</p>\n<h3>技术要点</h3>\n<ul><li><strong>组件</strong>：BlueZ AVRCP 浏览信道，媒体播放器列表响应。</li><li><strong>结论强度</strong>：报告者确认可导致崩溃；代码执行可能性存在但未经演示。</li><li><strong>评级</strong>：重要；CVSS 3.1 8.1 分（草案），邻近攻击向量，无需权限和用户交互。</li><li><strong>12 月 30 日状态</strong>：Red Hat Enterprise Linux 软件包列为受影响；上游公告尚不可读。</li></ul>\n<h3>意义与新意</h3>\n<p>BlueZ 是 Linux 上的蓝牙协议栈，开放 AVRCP 浏览功能的系统应关注发行版更新。</p>",
+      "images": [],
+      "search_blob": "red hat rates a bluez avrcp browsing heap overflow important (cve-2026-156494) red hat 将 bluez avrcp 浏览功能堆溢出评为重要级别（cve-2026-156494） bluez avrcp bluetooth-classic security-advisory red hat's record for cve-2026-156494, public on 21 december 2026, describes a heap-based buffer overflow in bluez, in audio/video remote control profile (avrcp) browsing: the response handling lacks a buffer size check. red hat says an unauthenticated attacker within bluetooth range can crash the bluetooth service and potentially execute code. it rates the flaw important, with a draft cvss 3.1 score of 8.1, and lists the bluez package in red hat enterprise linux as affected. red hat 的 cve-2026-156494 记录于 2026 年 12 月 21 日公开，描述了 bluez 在音视频远程控制配置文件（avrcp）浏览功能中的堆缓冲区溢出：响应处理缺少缓冲区大小检查。red hat 称，处于蓝牙通信范围内的未认证攻击者可使蓝牙服务崩溃，并可能执行代码。其评级为重要（important），cvss 3.1 草案得分 8.1，并将 red hat enterprise linux 中的 bluez 软件包列为受影响。 industry-news bluetooth"
     },
     {
       "id": "2026-12-28_zephyr-bluetooth-advisories-dec-18-21",
@@ -18609,6 +19169,40 @@ window.KB_DATA = {
       "search_blob": "aion: agentic intent-driven orchestration for ai-native 6g aion：面向 ai 原生 6g 的智能体式意图驱动编排 agentic ai intent-based networking zero-touch management mano 3gpp ts 28.312 mcp a2a 6g-bench 6g aion (termaat, avgeris and papagianni, informatics institute, university of amsterdam; supported by the eu horizon europe sns ju project prime-6g and the dutch \"future network services\" flagship; arxiv v1 submitted 18 december 2026) is an agentic intent-driven orchestration framework for zero-touch management of ai-native 6g services. it translates heterogeneous stakeholder intents into measurable objectives grounded in 3gpp intent models, kpi definitions and service requirements, and coordinates their fulfilment with a fabric of specialised agents that separate generative reasoning from execution on established platforms, accessed through the model context protocol (mcp). aion（termaat、avgeris、papagianni，阿姆斯特丹大学信息学研究所；由欧盟 horizon europe sns ju 项目 prime-6g 和荷兰\"future network services\"旗舰项目资助；arxiv v1 提交于 2026 年 12 月 18 日）是一个面向 ai 原生 6g 服务零接触管理的智能体式意图驱动编排框架。它把异构利益相关方的意图转换为以 3gpp 意图模型、kpi 定义和业务需求为依据的可度量目标，并通过一组专门化智能体来协调目标的达成；这些智能体把生成式推理与执行分开，执行由既有平台完成，并通过模型上下文协议（mcp）访问。 academic-paper cellular"
     },
     {
+      "id": "2026-12-30_uwa-croaker-mimic-covert-sea-trial",
+      "date_found": "2026-12-30",
+      "technology": "underwater",
+      "date_published": "2026-12-17",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "Covert underwater acoustic communication using reproduced small yellow croaker sounds, tried at sea beyond 450 m",
+      "title_zh": "模仿小黄鱼叫声的隐蔽水声通信：海上试验距离超过 450 米",
+      "url": "https://www.eurekalert.org/news-releases/1155587",
+      "topics": [
+        "underwater-acoustic",
+        "covert-communication",
+        "biomimetic",
+        "pulse-position",
+        "sea-trial"
+      ],
+      "topic_primary": "uwa-phy",
+      "topics_secondary": [],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_uwa-croaker-mimic-covert-sea-trial.md",
+      "summary_short_en": "The Acoustical Society of America reports work by Beomsik Kim of Hanyang University, presented at its 191st meeting (15 to 17 December 2026). The team reproduced the sounds of the small yellow croaker (Larimichthys polyactis), which consist of short repeated pulses, and embedded digital data by varying the intervals between pulses while keeping the sound's basic acoustic character.",
+      "summary_short_zh": "美国声学学会报道了汉阳大学 Beomsik Kim 在其第 191 届会议（2026 年 12 月 15–17 日）上发布的工作。团队复现小黄鱼（Larimichthys polyactis）由短促重复脉冲组成的叫声，并在保持其基本声学特征的同时，通过改变脉冲间隔嵌入数字信息。",
+      "body_html_en": "<h3>Summary</h3>\n<p>The Acoustical Society of America reports work by Beomsik Kim of Hanyang University, presented at its 191st meeting (15 to 17 December 2026). The team reproduced the sounds of the small yellow croaker (Larimichthys polyactis), which consist of short repeated pulses, and embedded digital data by varying the intervals between pulses while keeping the sound's basic acoustic character.</p>\n<p>In field experiments at Tongyeong, South Korea, the calls were accurately reproduced over more than 450 m and the embedded data were transmitted and recovered. The bit error rate fell as the spacing between possible pulse positions became smaller; the author attributes this to noise from nearby vessels, which caused more errors during longer pauses.</p>\n<p>This is a conference presentation and press release, not a journal paper. It gives no bit rate, frequency band, depth or numeric error rate, and the author says further quantitative analysis under varied conditions is needed for a practical system.</p>\n<h3>Key technical points</h3>\n<ul><li>Medium: acoustic; data carried in the variable inter-pulse intervals of mimicked croaker calls.</li><li>Test environment: sea, Tongyeong, South Korea; range beyond 450 m.</li><li>Band, bit rate, depth and error figures are not stated.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>Biomimetic covert signalling here uses a fish species that lives in the target environment rather than marine mammals, which the release says were the focus of prior research, and it was tried at sea. The evidence published so far is qualitative.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>美国声学学会报道了汉阳大学 Beomsik Kim 在其第 191 届会议（2026 年 12 月 15–17 日）上发布的工作。团队复现小黄鱼（Larimichthys polyactis）由短促重复脉冲组成的叫声，并在保持其基本声学特征的同时，通过改变脉冲间隔嵌入数字信息。</p>\n<p>在韩国统营的实地试验中，团队在超过 450 米的距离上准确复现了鱼叫声，并完成了嵌入数据的发送与恢复。可选脉冲位置的间距越小，误码率反而越低；作者将其归因于附近船只噪声——更长的停顿期间产生了更多错误。</p>\n<p>该成果为会议报告与新闻稿，并非期刊论文；未给出比特率、频段、深度或误码率数值。作者称，要形成实用系统还需在多种环境条件下做进一步定量分析。</p>\n<h3>技术要点</h3>\n<ul><li>介质：声学；数据承载于仿小黄鱼叫声的可变脉冲间隔中。</li><li>测试环境：韩国统营海域；距离超过 450 米。</li><li>未给出频段、比特率、深度与误码数值。</li></ul>\n<h3>意义与新意</h3>\n<p>新闻稿指出此前研究主要集中于海洋哺乳动物的声音，本工作改用目标海域中实际存在的鱼类叫声做仿生隐蔽通信，并在海上做了尝试。目前公开的证据仅为定性描述。</p>",
+      "images": [
+        {
+          "url": "https://mediasvc.eurekalert.org/Api/v1/Multimedia/915a9413-7252-4f91-b0f7-245a50dc5a40/Rendition/low-res/Content/Public",
+          "caption_en": "At sea, researchers attempt to transmit and recover information encoded in fish sounds (photo: Beomsik Kim)",
+          "caption_zh": "研究人员在海上发送并恢复编码于鱼叫声中的信息（摄影：Beomsik Kim）"
+        }
+      ],
+      "search_blob": "covert underwater acoustic communication using reproduced small yellow croaker sounds, tried at sea beyond 450 m 模仿小黄鱼叫声的隐蔽水声通信：海上试验距离超过 450 米 underwater-acoustic covert-communication biomimetic pulse-position sea-trial the acoustical society of america reports work by beomsik kim of hanyang university, presented at its 191st meeting (15 to 17 december 2026). the team reproduced the sounds of the small yellow croaker (larimichthys polyactis), which consist of short repeated pulses, and embedded digital data by varying the intervals between pulses while keeping the sound's basic acoustic character. 美国声学学会报道了汉阳大学 beomsik kim 在其第 191 届会议（2026 年 12 月 15–17 日）上发布的工作。团队复现小黄鱼（larimichthys polyactis）由短促重复脉冲组成的叫声，并在保持其基本声学特征的同时，通过改变脉冲间隔嵌入数字信息。 industry-news underwater"
+    },
+    {
       "id": "2026-12-26_lightreading-att-nokia-600mhz-open-ran-radios-ericsson-baseband",
       "date_found": "2026-12-26",
       "technology": "cellular",
@@ -19563,6 +20157,43 @@ window.KB_DATA = {
       "body_html_zh": "<h3>摘要</h3>\n<p>2026 年 12 月 16 日，蓝牙技术联盟发布了一份 14 页的“市场研究简报”，主题为高数据吞吐（HDT），作者为 ABI Research 高级研究总监 Andrew Zignani（PDF 链接见联盟资源页）。章节包括：执行摘要、市场背景、高数据吞吐为蓝牙带来什么、主要用例，以及为何 HDT 是新的基础。简报称 HDT 随蓝牙 Core 7.0 引入，是一种新的 LE PHY（此前有 LE 1M、LE 2M/Coded，以及 Core 6.0 面向信道探测的 2BT PHY），采用更高阶调制、前向纠错与打孔，并配以新的数据包格式和链路层更新，支持自适应调制与链路自适应。</p>\n<p>简报中的技术表述：HDT 支持五档比特率，其中 2、3、4 Mbps 为必选，6 与 7.5 Mbps 为可选，称接近 LE 2M 最高 2 Mbps 的 4 倍；按环境条件选择速率被作为可靠性机制介绍；并举例说明固件升级可由 20 秒缩短到 5 秒。简报称 HDT 目前尚未定义新的无损音频编解码器，联盟正在开展相关工作，预计 2027 年内完成。</p>\n<p>归于 ABI Research 的市场数据：蓝牙 LE 设备 2026 年年出货量预计超过 56 亿，到 2031 年接近 90 亿；纯 LE 设备增长最快（2026-2031 年复合增长率 22%，2031 年年出货量超过 57 亿）；蓝牙设备安装基数到 2031 年接近 260 亿；2031 年每年出货超过 8.13 亿副耳机、1.36 亿台音箱、1.38 亿个语音控制前端和 3700 万台助听器；到 2030 年，商用楼宇自动化与安防设备年出货 2.18 亿，资产管理与定位服务设备年出货 5.5 亿（2026-2030 年复合增长率 24%）；到 2031 年蓝牙智能眼镜年出货超过 7800 万台（2026-2031 年复合增长率 41%）。</p>\n<p>用例章节涵盖增强型无线音频（无损、高解析度、多声道、空间音频）、商用与工业物联网（更快的传感器数据采集、零售货架相机与电子标牌的图像传输、机器人领域的概念性去线缆）、智能眼镜与个人 AI 设备（将计算与推理卸载到智能手机）、日常物联网（可穿戴、固件升级、外设），以及关于边缘 AI 的结尾章节。简报中若干表述被注明为概念性，或各市场的采纳时间与规模难以预测。</p>\n<h3>技术要点</h3>\n<ul><li><strong>作者/形式</strong>：ABI Research（Andrew Zignani）撰写的市场简报，由联盟发布，2026 年 12 月 16 日，共 14 页；属宣传性分析，并非规范文本。</li><li><strong>HDT 速率</strong>：五档比特率；2、3、4 Mbps 必选；6、7.5 Mbps 可选；约为 LE 2M 最高速率的“近 4 倍”。</li><li><strong>提及的机制</strong>：高阶调制配合 FEC 与打孔；新数据包格式；链路层自适应调制与链路自适应；部分格式可在一个数据包中承载多个负载。</li><li><strong>音频</strong>：HDT 尚未定义新的无损编解码器；联盟相关工作进行中，预计 2027 年内完成。</li><li><strong>预测（ABI Research）</strong>：BLE 出货 2026 年超过 56 亿，2031 年接近 90 亿；2031 年智能眼镜超过 7800 万台（复合增长率 41%）；耳机 8.13 亿、音箱 1.36 亿、助听器 3700 万。</li><li><strong>算力卸载表述</strong>：简报讨论将智能眼镜等设备的计算与推理卸载到手机，需要更快、更高效的链路。</li></ul>\n<h3>意义与新意</h3>\n<p>这是知识库中提供 HDT 市场规模视角的材料（此前的 HDT 条目涵盖采纳公告、草案规范、原型芯片和理论吞吐计算）。其中 PHY 层表述与联盟及行业媒体此前报道一致；新增内容为 ABI Research 的预测与用例框架。预测为第三方推算并由联盟转发，简报本身也将若干用例标注为概念性。</p>",
       "images": [],
       "search_blob": "bluetooth sig publishes abi research market note on high data throughput (hdt): five phy rates, shipment forecasts and use-case outlook 蓝牙技术联盟发布 abi research 关于高数据吞吐（hdt）的市场研究简报：五档 phy 速率、出货预测与用例展望 ble hdt core-7.0 market-forecast le-audio lossless-audio smart-glasses edge-ai industrial-iot on 16 december 2026 the bluetooth sig posted a 14-page \"market research note\" on high data throughput (hdt), authored by andrew zignani, senior research director at abi research (pdf linked from the sig resources page). sections are: executive summary, market context, what high data throughput brings to bluetooth technology, key use cases, and why hdt is the new foundation. the note describes hdt as introduced in bluetooth core 7.0, as a new le phy (after le 1m, le 2m/coded and the core 6.0 2bt phy for channel sounding) with higher-order modulation, forward error correction and puncturing, plus new packet formats and link-layer updates for adaptive modulation and link adaptation. 2026 年 12 月 16 日，蓝牙技术联盟发布了一份 14 页的“市场研究简报”，主题为高数据吞吐（hdt），作者为 abi research 高级研究总监 andrew zignani（pdf 链接见联盟资源页）。章节包括：执行摘要、市场背景、高数据吞吐为蓝牙带来什么、主要用例，以及为何 hdt 是新的基础。简报称 hdt 随蓝牙 core 7.0 引入，是一种新的 le phy（此前有 le 1m、le 2m/coded，以及 core 6.0 面向信道探测的 2bt phy），采用更高阶调制、前向纠错与打孔，并配以新的数据包格式和链路层更新，支持自适应调制与链路自适应。 industry-news bluetooth"
+    },
+    {
+      "id": "2026-12-30_arxiv-uwa-flow-channel-replay",
+      "date_found": "2026-12-30",
+      "technology": "underwater",
+      "date_published": "2026-12-15",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Delay-Doppler-Aware Latent Flow Matching for Time-Varying Underwater Acoustic Channel Generation and Replay",
+      "title_zh": "面向时变水声信道生成与回放的时延—多普勒感知潜空间流匹配",
+      "url": "https://arxiv.org/abs/2612.24006",
+      "topics": [
+        "underwater-acoustic",
+        "channel-modeling",
+        "generative-model",
+        "flow-matching",
+        "OFDM",
+        "Watermark"
+      ],
+      "topic_primary": "uwa-channel",
+      "topics_secondary": [
+        "uwa-phy"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-uwa-flow-channel-replay.md",
+      "summary_short_en": "Wenxu Bi, Peng Chen and Xin Hu (Chang'an University) propose UWA-Flow, a lightweight latent flow-matching model that generates and replays time-varying, doubly dispersive underwater acoustic channel impulse responses at native resolution, motivated by the cost and scarcity of sea-trial recordings.",
+      "summary_short_zh": "长安大学 Wenxu Bi、Peng Chen、Xin Hu 提出 UWA-Flow：一种轻量潜空间流匹配模型，以原始分辨率生成并回放时变双扩散水声信道冲激响应，动机是海试录制数据昂贵且稀缺。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Wenxu Bi, Peng Chen and Xin Hu (Chang'an University) propose UWA-Flow, a lightweight latent flow-matching model that generates and replays time-varying, doubly dispersive underwater acoustic channel impulse responses at native resolution, motivated by the cost and scarcity of sea-trial recordings.</p>\n<p>A channel-folded autoencoder compresses the delay axis; a velocity network with flow-time-annealed delay conditioning generates samples with a second-order Heun solver; an offline calibration step corrects statistical drift. Evaluation uses record-level 5-fold cross-validation on the measured Watermark channels NCS1 (Norwegian continental shelf, 60 recordings) and NOF1 (Oslofjord, 10 m depth), with a time-varying OFDM replay receiver.</p>\n<p>No new sea trial was run: the results are obtained on replayed measured channels. On NCS1 at 32 solver evaluations, the generated channels give 8.92% OFDM bit error rate at 25 dB SNR (8.87% at 16 evaluations) against 8.94% for the measured ones.</p>\n<h3>Key technical points</h3>\n<ul><li>Medium: acoustic; Watermark NCS1 replay at 16 kHz complex baseband sampling with 8 kHz active bandwidth; link range is not stated in the paper text used.</li><li>Test environment: replayed measured sea channels, not a new trial.</li><li>Model size: about 2.43 M training and 2.22 M inference parameters.</li><li>The authors report consistent neural channel-estimation gains on unseen recordings when measured data are scarce.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>It targets a practical bottleneck for learned underwater receivers, the small number of measured channel recordings, and evaluates generated channels by communication metrics (OFDM bit error rate, downstream channel estimation) as well as channel statistics.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>长安大学 Wenxu Bi、Peng Chen、Xin Hu 提出 UWA-Flow：一种轻量潜空间流匹配模型，以原始分辨率生成并回放时变双扩散水声信道冲激响应，动机是海试录制数据昂贵且稀缺。</p>\n<p>信道折叠自编码器压缩时延轴；带流时间退火时延条件的速度网络用二阶 Heun 求解器生成样本；离线标定步骤校正统计漂移。评测在 Watermark 实测信道 NCS1（挪威大陆架，60 条记录）和 NOF1（奥斯陆峡湾，水深 10 m）上做记录级五折交叉验证，并使用时变 OFDM 回放接收机。</p>\n<p>本文未开展新的海试，结果均来自实测信道回放。在 NCS1 上，求解器求值 32 次时，生成信道在信噪比 25 dB 下的 OFDM 误码率为 8.92%（求值 16 次时为 8.87%），实测信道为 8.94%。</p>\n<h3>技术要点</h3>\n<ul><li>介质：声学；Watermark NCS1 回放采用 16 kHz 复基带采样、8 kHz 有效带宽；所读正文未给出链路距离。</li><li>测试环境：实测海洋信道回放，非新海试。</li><li>模型规模：训练约 2.43 M、推理约 2.22 M 参数。</li><li>作者报告在实测数据稀缺时，未见过记录上的神经信道估计性能稳定提升。</li></ul>\n<h3>意义与新意</h3>\n<p>该工作针对学习型水声接收机的实际瓶颈——实测信道记录数量有限，并且除信道统计量外，还用通信指标（OFDM 误码率、下游信道估计）评价生成信道。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2612.24006v1/fig0_uwaflow_architecture_v2_refstyle.png",
+          "caption_en": "UWA-Flow architecture and synthesis pipeline",
+          "caption_zh": "UWA-Flow 架构与生成流程"
+        }
+      ],
+      "search_blob": "delay-doppler-aware latent flow matching for time-varying underwater acoustic channel generation and replay 面向时变水声信道生成与回放的时延—多普勒感知潜空间流匹配 underwater-acoustic channel-modeling generative-model flow-matching ofdm watermark wenxu bi, peng chen and xin hu (chang'an university) propose uwa-flow, a lightweight latent flow-matching model that generates and replays time-varying, doubly dispersive underwater acoustic channel impulse responses at native resolution, motivated by the cost and scarcity of sea-trial recordings. 长安大学 wenxu bi、peng chen、xin hu 提出 uwa-flow：一种轻量潜空间流匹配模型，以原始分辨率生成并回放时变双扩散水声信道冲激响应，动机是海试录制数据昂贵且稀缺。 academic-paper underwater"
     },
     {
       "id": "2026-12-28_wfa-first-wifi8-interop-event-27-members",
@@ -23448,6 +24079,33 @@ window.KB_DATA = {
       "search_blob": "dell'oro 3q 2026 wlan report: record quarterly revenue, ap shipments above 10 million for a second quarter, wi-fi 7 over 50% of indoor ap shipments dell'oro 2026 年第三季度 wlan 报告：季度收入创纪录，ap 出货量连续第二个季度超过 1000 万台，wi-fi 7 占室内 ap 出货量逾 50% 802.11be wi-fi-7 wi-fi-8 enterprise-wlan market-data in a press release dated 8 december 2026, dell'oro group describes highlights of its 3q 2026 wireless lan (wlan) quarterly report. access point (ap) shipments surpassed 10 million for the second consecutive quarter in 3q 2026, despite market-wide list price increases. sian morgan, senior director at dell'oro group, attributes the result to \"a triple play of high shipment volumes, high ap prices, and elevated license revenue\", which she says pushed wlan revenue to the highest quarterly level ever and will contribute to making 2026 a high-water mark for worldwide wlan revenue. dell'oro group 在 2026 年 12 月 8 日的新闻稿中介绍了其 2026 年第三季度无线局域网（wlan）季度报告的要点。2026 年第三季度接入点（ap）出货量连续第二个季度超过 1000 万台，尽管市场范围内标价上涨。dell'oro group 高级总监 sian morgan 将这一结果归因于\"高出货量、高 ap 价格和高许可证收入\"的\"三重叠加\"，并称其把 wlan 收入推高到有史以来最高的季度水平，并将有助于使 2026 年成为全球 wlan 收入的高水位年。 industry-news wifi"
     },
     {
+      "id": "2026-12-30_btstack-avrcp-heap-overflow-cve-2026-146757",
+      "date_found": "2026-12-30",
+      "technology": "bluetooth",
+      "date_published": "2026-12-07",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "BlueKitchen BTstack: heap buffer overflow in the AVRCP controller parser reported by VulnCheck (CVE-2026-146757)",
+      "title_zh": "BlueKitchen BTstack：VulnCheck 通报 AVRCP 控制器解析器堆缓冲区溢出（CVE-2026-146757）",
+      "url": "https://www.vulncheck.com/advisories/bluekitchen-btstack-through-1.8.3-heap-overflow-via-avrcp-get-element-attributes-parser",
+      "topics": [
+        "BTstack",
+        "AVRCP",
+        "Bluetooth-Classic",
+        "security-advisory"
+      ],
+      "topic_primary": "bt-security",
+      "topics_secondary": [],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_btstack-avrcp-heap-overflow-cve-2026-146757.md",
+      "summary_short_en": "A VulnCheck advisory dated 7 December 2026 reports a heap-based buffer overflow in BlueKitchen BTstack 1.8.3 and earlier, in the AVRCP controller parser (src/classic/avrcp_controller.c). According to the advisory, resetting the parser did not clear the attribute value offset, so a paired Bluetooth Classic peer could send crafted GET_ELEMENT_ATTRIBUTES responses that write past a 130-byte array, causing a crash or potentially code execution.",
+      "summary_short_zh": "VulnCheck 于 2026 年 12 月 7 日发布公告，称 BlueKitchen BTstack 1.8.3 及更早版本的 AVRCP 控制器解析器（src/classic/avrcp_controller.c）存在堆缓冲区溢出。公告称，解析器复位时未清除属性值偏移量，因此已配对的经典蓝牙对端可发送构造的 GET_ELEMENT_ATTRIBUTES 响应，越过 130 字节数组写入，导致崩溃或可能执行代码。",
+      "body_html_en": "<h3>Summary</h3>\n<p>A VulnCheck advisory dated 7 December 2026 reports a heap-based buffer overflow in BlueKitchen BTstack 1.8.3 and earlier, in the AVRCP controller parser (src/classic/avrcp_controller.c). According to the advisory, resetting the parser did not clear the attribute value offset, so a paired Bluetooth Classic peer could send crafted GET_ELEMENT_ATTRIBUTES responses that write past a 130-byte array, causing a crash or potentially code execution.</p>\n<p>VulnCheck rates it High, CVSS 4.0 score 8.6, with adjacent-network access and low privileges (a paired peer). It credits Aleksandr Vasilega. The linked repository commit, dated 2 December 2026, clears the offset in the parser reset and adds an assertion on the array bound. On 30 December the newest tag in the BTstack repository was still v1.8.3, so no tagged release containing the change was seen. The entry relays the advisory's claim; no independent reproduction was found.</p>\n<h3>Key technical points</h3>\n<ul><li><strong>Component</strong>: AVRCP controller, parsing of GET_ELEMENT_ATTRIBUTES responses.</li><li><strong>Cause stated</strong>: avrcp_parser_reset() did not clear attribute_value_offset.</li><li><strong>Precondition</strong>: a paired Bluetooth Classic peer.</li><li><strong>Fix</strong>: commit 80847419689c627717684551d3dde0e8c47299cf in bluekitchen/btstack; integrators on 1.8.3 or earlier need the commit, as no newer tag was seen.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>It is a concrete fix for products that build on BTstack's AVRCP controller role. The advisory is three weeks old and is recorded here as a backfill.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>VulnCheck 于 2026 年 12 月 7 日发布公告，称 BlueKitchen BTstack 1.8.3 及更早版本的 AVRCP 控制器解析器（src/classic/avrcp_controller.c）存在堆缓冲区溢出。公告称，解析器复位时未清除属性值偏移量，因此已配对的经典蓝牙对端可发送构造的 GET_ELEMENT_ATTRIBUTES 响应，越过 130 字节数组写入，导致崩溃或可能执行代码。</p>\n<p>VulnCheck 评级为高危，CVSS 4.0 得分 8.6，条件为邻近网络访问和低权限（已配对对端）。公告署名发现者为 Aleksandr Vasilega。所链接的代码提交日期为 2026 年 12 月 2 日，在解析器复位时清零该偏移量，并增加了数组边界断言。12 月 30 日时 BTstack 仓库的最新标签仍为 v1.8.3，未见包含该修改的带标签版本。本条目转述公告内容，未发现独立复现。</p>\n<h3>技术要点</h3>\n<ul><li><strong>组件</strong>：AVRCP 控制器，对 GET_ELEMENT_ATTRIBUTES 响应的解析。</li><li><strong>公告所述原因</strong>：avrcp_parser_reset() 未清除 attribute_value_offset。</li><li><strong>前提条件</strong>：已配对的经典蓝牙对端。</li><li><strong>修复</strong>：bluekitchen/btstack 中的提交 80847419689c627717684551d3dde0e8c47299cf；由于未见更新的标签，使用 1.8.3 及更早版本的集成方需要合入该提交。</li></ul>\n<h3>意义与新意</h3>\n<p>对基于 BTstack AVRCP 控制器角色的产品而言，这是一项具体修复。该公告发布于三周前，此处作为补录。</p>",
+      "images": [],
+      "search_blob": "bluekitchen btstack: heap buffer overflow in the avrcp controller parser reported by vulncheck (cve-2026-146757) bluekitchen btstack：vulncheck 通报 avrcp 控制器解析器堆缓冲区溢出（cve-2026-146757） btstack avrcp bluetooth-classic security-advisory a vulncheck advisory dated 7 december 2026 reports a heap-based buffer overflow in bluekitchen btstack 1.8.3 and earlier, in the avrcp controller parser (src/classic/avrcp_controller.c). according to the advisory, resetting the parser did not clear the attribute value offset, so a paired bluetooth classic peer could send crafted get_element_attributes responses that write past a 130-byte array, causing a crash or potentially code execution. vulncheck 于 2026 年 12 月 7 日发布公告，称 bluekitchen btstack 1.8.3 及更早版本的 avrcp 控制器解析器（src/classic/avrcp_controller.c）存在堆缓冲区溢出。公告称，解析器复位时未清除属性值偏移量，因此已配对的经典蓝牙对端可发送构造的 get_element_attributes 响应，越过 130 字节数组写入，导致崩溃或可能执行代码。 industry-news bluetooth"
+    },
+    {
       "id": "2026-12-29_mediatek-dec-bulletin-wlan-cves-ap-chipsets",
       "date_found": "2026-12-29",
       "technology": "wifi",
@@ -24228,6 +24886,42 @@ window.KB_DATA = {
       "body_html_zh": "<h3>摘要</h3>\n<p>电子科技大学（UESTC）团队与 MBZUAI、北京邮电大学和北京交通大学的合作者提出 EdgeVisor，一个面向异构边缘/移动设备集群的分布式大模型推理运行时。论文的出发点是：推理过程中设备能力（如热降频）和无线连接都会变化，使现有系统陷入其所称的“优化死锁”：静态划分使慢节点成为拖尾者，而动态卸载则会在链路上引发 KV-Cache 迁移风暴。EdgeVisor 把易变的物理设备归并为虚拟组（VG），用任务、Token、层三级粒度的即时（JIT）编排器重新编译执行计划，并维护影子 KV-Cache——设备保存的注意力头缓存多于当前实际计算的头，因此在虚拟组内重新平衡时只需交换指针，无需在网络上搬移缓存。</p>\n<p>所经链路：一个真实 Wi-Fi 跳加若干仿真链路。测试平台中，一部小米 13 手机通过 2.4 GHz 的 Wi-Fi 6 路由器接入；2 台 Jetson Orin NX、2 台 Jetson Orin Nano 和 3 台树莓派 4B 经千兆交换机连接，有线节点的带宽等条件用 Linux tc 整形以注入波动。基于 Llama-3.1-8B 的动机测量（论文表 1，分布式运行）显示：带宽从 20 Mbps 降到 5 Mbps 时时延上升；丢包率上升时时延急剧增加（1% 丢包为 356 ms/token，20% 丢包约 63 s，论文归因于 KV-Cache 状态的 TCP 重传）；对照为单设备 402.7 ms/token，以及稳定 30 Mbps 下理想分布式的 325.3 ms/token。</p>\n<p>评估使用 ShareGPT、8192 token 预填充、128 token 解码、批大小 1、llama.cpp 后端 INT4，对比 Prima.cpp、EXO、Dllama 和 LinguaLinked。EdgeVisor 的稳态吞吐排第二，仅次于 Prima.cpp；摘要报告其整体推理吞吐相对最先进基线的提升为 1.65×，尾部时延降低 46% 至 60%。在注入波动时，LinguaLinked 在异常后停滞约 224 s（8B 模型）和 158 s（3B），EdgeVisor 约需 2 s 检测、4 s 切换策略；论文报告其收敛速度最高比 LinguaLinked 快 70 倍。影子 KV-Cache 带来 7.8% 至 15.7% 的额外计算时延和 12.9% 至 21.5% 的额外内存。</p>\n<h3>技术要点</h3>\n<ul><li>虚拟组抽象把逻辑执行流水线与物理设备解耦；组内结合张量并行与流水线并行，拓扑规划器按带宽贪心收缩链路。</li><li>JIT 编排器按层、Token、任务级逐级升级（分片控制器、流水线平衡器、拓扑规划器），使局部抖动在局部处理。</li><li>缓存迁移代价是设计动机：按论文，在限速到 3 MB/s 时，为 6 层各迁移约 8 MB KV-Cache（共 48 MB），每次重新分配约需 16 s。</li><li>测试平台中只有手机处于真实 Wi-Fi 链路，其余节点的波动来自 tc 整形和 cpulimit，因此 Wi-Fi 自身行为没有被单独隔离或作为独立结果测量。</li></ul>\n<h3>意义与新意</h3>\n<p>该工作把手机与边缘开发板之间的协同大模型推理表述为设备易变性与链路易变性的联合问题，并通过测量给出分布式推理时延如何随带宽下降和丢包增加而上升。它为 KB 的拆分推理条目增加了一个运行时层面的示例。其链路证据只有一部 Wi-Fi 6 手机加上整形的有线链路，因此属于仿真波动下的系统结果，而非 Wi-Fi 测量研究。</p>",
       "images": [],
       "search_blob": "edgevisor: breaking the optimization deadlock in collaborative llm inference across mobile devices edgevisor：打破移动设备间协同大模型推理的优化死锁 collaborative-inference llm kv-cache distributed-inference wi-fi-6 network-volatility edge-cluster a team from the university of electronic science and technology of china (uestc), with co-authors at mbzuai, beijing university of posts and telecommunications and beijing jiaotong university, presents edgevisor, a distributed llm inference runtime for clusters of heterogeneous edge and mobile devices. the paper's starting point is that device capability (for example thermal throttling) and wireless connectivity both change during inference, which traps existing systems in what it calls an optimization deadlock: static partitioning leaves slow nodes as stragglers, while dynamic offloading triggers kv-cache migration storms over the links. edgevisor groups volatile physical devices into virtual groups (vg), uses a three-granularity just-in-time orchestrator (task, token, layer) to recompile the execution plan, and keeps a shadow kv-cache in which devices hold the cache for more attention heads than they currently compute, so a rebalance inside a virtual group only swaps pointers and moves no cache over the network. 电子科技大学（uestc）团队与 mbzuai、北京邮电大学和北京交通大学的合作者提出 edgevisor，一个面向异构边缘/移动设备集群的分布式大模型推理运行时。论文的出发点是：推理过程中设备能力（如热降频）和无线连接都会变化，使现有系统陷入其所称的“优化死锁”：静态划分使慢节点成为拖尾者，而动态卸载则会在链路上引发 kv-cache 迁移风暴。edgevisor 把易变的物理设备归并为虚拟组（vg），用任务、token、层三级粒度的即时（jit）编排器重新编译执行计划，并维护影子 kv-cache——设备保存的注意力头缓存多于当前实际计算的头，因此在虚拟组内重新平衡时只需交换指针，无需在网络上搬移缓存。 academic-paper edge-ai"
+    },
+    {
+      "id": "2026-12-30_community-nine-phone-llm-cluster-wifi",
+      "date_found": "2026-12-30",
+      "technology": "edge-ai",
+      "date_published": "2026-12-04",
+      "type": "community-signal",
+      "category": "industry",
+      "title_en": "Nine old Android phones as an LLM cluster over Wi-Fi: a published project reports split-model speeds and Wi-Fi power-save latency",
+      "title_zh": "九部旧安卓手机经 Wi-Fi 组成大模型集群：开源项目公布模型切分速度与 Wi-Fi 省电时延实测",
+      "url": "https://github.com/The-Geek-Freaks/smartphone-llm-cluster",
+      "topics": [
+        "Wi-Fi",
+        "llama.cpp-RPC",
+        "on-device-LLM",
+        "pipeline-parallelism"
+      ],
+      "topic_primary": "distributed-inference",
+      "topics_secondary": [
+        "offload-energy",
+        "home-edge-ai"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_community-nine-phone-llm-cluster-wifi.md",
+      "summary_short_en": "The open-source project smartphone-llm-cluster, published on GitHub by The Geek Freaks, runs nine unrooted Android phones as a language-model cluster over Wi-Fi. A model that does not fit one phone is split by layers across several using llama.cpp's RPC backend; a model that fits runs as whole copies behind a load balancer. A small controller on the home network plans the layers. The authors publish raw logs for most of the tests; some figures, including the 1.01 and 1.42 tokens/s rows, come from their run notes; the figures were measured on 4 December 2026 on one home router with two 5 GHz radios, CPU only, and most rows are two or three short probes.",
+      "summary_short_zh": "The Geek Freaks 在 GitHub 发布的开源项目 smartphone-llm-cluster，把九部未 root 的安卓手机经 Wi-Fi 组成大语言模型集群。单机装不下的模型用 llama.cpp 的 RPC 后端按层切分到多部手机；装得下的模型则以完整副本运行在负载均衡器之后，由家庭网络上的一台小型控制器规划层分配。作者公开了大部分测试的原始日志，部分数字（包括 1.01 与 1.42 token/s 两行）来自其运行笔记；数据于 2026 年 12 月 4 日在一台带两个 5 GHz 射频的家用路由器上测得，仅用 CPU，多数行是两到三次短请求。",
+      "body_html_en": "<h3>Summary</h3>\n<p>The open-source project smartphone-llm-cluster, published on GitHub by The Geek Freaks, runs nine unrooted Android phones as a language-model cluster over Wi-Fi. A model that does not fit one phone is split by layers across several using llama.cpp's RPC backend; a model that fits runs as whole copies behind a load balancer. A small controller on the home network plans the layers. The authors publish raw logs for most of the tests; some figures, including the 1.01 and 1.42 tokens/s rows, come from their run notes; the figures were measured on 4 December 2026 on one home router with two 5 GHz radios, CPU only, and most rows are two or three short probes.</p>\n<p>For Mistral 7B (Q4_K_M) split over three phones, decode speed rose from 1.01 tokens per second with dark screens to 1.42 with the Wi-Fi radios kept awake; a different set of three phones, with the app in the foreground at load time and more layers on the faster phones, reached about 3.1. A single Pixel 9 Pro holding the whole model was faster, so the authors advise splitting only what does not fit. A fourth phone made the split slower because each phone in the chain adds a network hop per token.</p>\n<p>On an idle link with dark screens, some phones answered after a median of 30 to 270 ms; a keepalive of 20 small packets per second brought this to 8 to 11 ms. At 3.19 tokens per second with three phones, the authors estimate that 18 to 54 % of the token time is spent waiting for the network. Wi-Fi Direct between two phones alongside the home network gave no gain.</p>\n<h3>Key technical points</h3>\n<ul><li>Layer split over llama.cpp RPC (through the DistAI app); whole-model copies for throughput.</li><li>Mistral 7B split: 1.01 → 1.42 (Wi-Fi kept awake) → about 3.1 tokens/s (last figure on a different set of three phones).</li><li>Idle-link latency 30–270 ms on some phones under power save, 8–11 ms with a 20 packet/s keepalive.</li><li>Five SmolLM2 135M copies with five or six simultaneous requests: 439–465 tokens/s in total.</li><li>Limits stated by the authors: short runs only, power draw not measured, no authentication anywhere.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>A community measurement, with logs, of how Wi-Fi power save and per-hop round trips affect a layer-split model on consumer phones. It is one rack measured by its own builders and has not been independently reproduced. It entered this knowledge base as a late pickup, 26 days after the measurement date.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>The Geek Freaks 在 GitHub 发布的开源项目 smartphone-llm-cluster，把九部未 root 的安卓手机经 Wi-Fi 组成大语言模型集群。单机装不下的模型用 llama.cpp 的 RPC 后端按层切分到多部手机；装得下的模型则以完整副本运行在负载均衡器之后，由家庭网络上的一台小型控制器规划层分配。作者公开了大部分测试的原始日志，部分数字（包括 1.01 与 1.42 token/s 两行）来自其运行笔记；数据于 2026 年 12 月 4 日在一台带两个 5 GHz 射频的家用路由器上测得，仅用 CPU，多数行是两到三次短请求。</p>\n<p>Mistral 7B（Q4_K_M）切分到三部手机时，熄屏状态下解码速度为每秒 1.01 个 token，保持 Wi-Fi 射频唤醒后为 1.42；换用另一组三部手机，在应用处于前台时加载模型并给较快手机分配更多层后约为 3.1。装得下整个模型的单部 Pixel 9 Pro 更快，因此作者建议只切分单机装不下的模型。加入第四部手机反而使切分变慢，因为链路上每部手机每个 token 都多一个网络跳。</p>\n<p>熄屏且链路空闲时，部分手机的响应时延中位数为 30 至 270 ms；每秒发送 20 个小保活包后降到 8 至 11 ms。三部手机以每秒 3.19 个 token 运行时，作者估算 18% 至 54% 的 token 时间用于等待网络。在保留家庭网络连接的同时让两部手机走 Wi-Fi Direct，没有带来收益。</p>\n<h3>技术要点</h3>\n<ul><li>经 llama.cpp RPC（借助 DistAI 应用）按层切分；以完整副本换吞吐。</li><li>Mistral 7B 切分：1.01 → 1.42（Wi-Fi 保持唤醒）→ 约 3.1 token/s（最后一项为另一组三部手机）。</li><li>省电状态下部分手机空闲链路时延 30–270 ms，用每秒 20 个包的保活后为 8–11 ms。</li><li>五个 SmolLM2 135M 副本并发处理五到六个请求：总计 439–465 token/s。</li><li>作者声明的局限：仅短时运行、未测功耗、全系统无认证。</li></ul>\n<h3>意义与新意</h3>\n<p>这是一份附日志的社区实测，展示 Wi-Fi 省电和逐跳往返时延如何影响消费级手机上的按层切分推理。它是项目作者对自家一套设备的测量，尚无独立复现。本条为迟收录，距测量日期 26 天。</p>",
+      "images": [
+        {
+          "url": "https://raw.githubusercontent.com/The-Geek-Freaks/smartphone-llm-cluster/HEAD/docs/img/dashboard.png",
+          "caption_en": "Cluster dashboard with the phone rack and split models",
+          "caption_zh": "集群控制台：手机机架与切分模型"
+        }
+      ],
+      "search_blob": "nine old android phones as an llm cluster over wi-fi: a published project reports split-model speeds and wi-fi power-save latency 九部旧安卓手机经 wi-fi 组成大模型集群：开源项目公布模型切分速度与 wi-fi 省电时延实测 wi-fi llama.cpp-rpc on-device-llm pipeline-parallelism the open-source project smartphone-llm-cluster, published on github by the geek freaks, runs nine unrooted android phones as a language-model cluster over wi-fi. a model that does not fit one phone is split by layers across several using llama.cpp's rpc backend; a model that fits runs as whole copies behind a load balancer. a small controller on the home network plans the layers. the authors publish raw logs for most of the tests; some figures, including the 1.01 and 1.42 tokens/s rows, come from their run notes; the figures were measured on 4 december 2026 on one home router with two 5 ghz radios, cpu only, and most rows are two or three short probes. the geek freaks 在 github 发布的开源项目 smartphone-llm-cluster，把九部未 root 的安卓手机经 wi-fi 组成大语言模型集群。单机装不下的模型用 llama.cpp 的 rpc 后端按层切分到多部手机；装得下的模型则以完整副本运行在负载均衡器之后，由家庭网络上的一台小型控制器规划层分配。作者公开了大部分测试的原始日志，部分数字（包括 1.01 与 1.42 token/s 两行）来自其运行笔记；数据于 2026 年 12 月 4 日在一台带两个 5 ghz 射频的家用路由器上测得，仅用 cpu，多数行是两到三次短请求。 community-signal edge-ai"
     },
     {
       "id": "2026-12-15_arxiv-anyamber-plusplus-diffusion-filter-uwb-range-anonymous-bearing-localization",
@@ -26387,6 +27081,43 @@ window.KB_DATA = {
         }
       ],
       "search_blob": "feed the hungriest robot first, but not all at once: de-synchronising uploads for robot fleets sharing wi-fi and an edge gpu 先喂最饿的机器人，但别一拥而上：共享 wi-fi 与边缘 gpu 的机器人集群上传错峰调度 vla robot-fleet 802.11ax edge-gpu batching tcp upload-scheduling offloading aun, li, zhou and liew study robot fleets that offload vision-language-action (vla) inference to one shared edge gpu over one shared wi-fi channel. gpu batching can make the robots' action buffers run empty at about the same time, so their next observation uploads coincide. on a shared wi-fi channel these bursts create correlated transfer delays that a fixed per-robot network model does not capture. aun、li、zhou 和 liew 研究多机器人集群通过同一 wi-fi 信道，把视觉-语言-动作（vla）推理卸载到同一块共享边缘 gpu 的场景。gpu 批处理可能使各机器人的动作缓冲区几乎同时耗尽，导致下一次观测上传同时发生；在共享 wi-fi 信道上，这些突发会造成相关的传输时延，而固定的单机器人网络模型无法刻画这一点。 academic-paper edge-ai"
+    },
+    {
+      "id": "2026-12-30_uwa-256qam-long-range-lake-sea-trials",
+      "date_found": "2026-12-30",
+      "technology": "underwater",
+      "date_published": "2026-12-01",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "High-rate long-range 256QAM underwater acoustic communication via cascaded soft-information-guided Turbo equalization",
+      "title_zh": "基于级联软信息引导 Turbo 均衡的高速远距离 256QAM 水声通信",
+      "url": "https://doi.org/10.1093/nsr/nwag745",
+      "topics": [
+        "underwater-acoustic",
+        "256QAM",
+        "turbo-equalization",
+        "polar-code",
+        "lake-trial",
+        "sea-trial"
+      ],
+      "topic_primary": "uwa-phy",
+      "topics_secondary": [
+        "uwa-channel"
+      ],
+      "novelty_score": 4,
+      "entry_path": "entries/2026-12-30_uwa-256qam-long-range-lake-sea-trials.md",
+      "summary_short_en": "Haoci Zheng, Feng Tong and colleagues at Xiamen University report, in National Science Review, a receiver for horizontal long-range underwater acoustic communication with 256QAM. The figures below are taken from the publisher's press release (Science China Press, 10 December 2026, https://www.eurekalert.org/news-releases/1155420); the article PDF was not read.",
+      "summary_short_zh": "厦门大学 Haoci Zheng、童峰（Feng Tong）等在《National Science Review》报告了一种面向水平远距离水声通信的 256QAM 接收机。下列数字取自出版方新闻稿（Science China Press，2026 年 12 月 10 日，https://www.eurekalert.org/news-releases/1155420），未阅读论文 PDF。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Haoci Zheng, Feng Tong and colleagues at Xiamen University report, in National Science Review, a receiver for horizontal long-range underwater acoustic communication with 256QAM. The figures below are taken from the publisher's press release (Science China Press, 10 December 2026, https://www.eurekalert.org/news-releases/1155420); the article PDF was not read.</p>\n<p>The receiver has two stages. A frequency-domain pre-equalizer shortens the multipath spread, and a lower-complexity post-equalizer then recovers the signal using soft feedback from a polar-code decoder, which from the second iteration guides the correction of phase offsets between hydrophone channels and the cancellation of remaining interference. A phase-tracking loop handles residual drift.</p>\n<p>Both field tests used a polar-coded 256QAM system on a 10 kHz carrier with 5 kHz bandwidth, at an effective rate of 17.32 kbps. In Fuxian Lake (12.22 km, average depth about 78 m, three-hydrophone array, SNR 11.3 to 21.1 dB, delay spread about 4 ms) and off Xiamen (5 km, average depth about 20 m, four-hydrophone array under a moored buoy, SNR 18.3 to 20.1 dB, multipath spread about 7 ms), all 10 data blocks in each test were recovered without bit errors.</p>\n<h3>Key technical points</h3>\n<ul><li>Medium: acoustic; 10 kHz carrier, 5 kHz bandwidth; polar-coded 256QAM; 17.32 kbps effective rate.</li><li>Test environment: lake (12.22 km, about 78 m average depth) and shallow sea (5 km, about 20 m average depth).</li><li>Error result: 10 of 10 data blocks with zero bit errors in each test (25,600 information bits in the lake test).</li><li>The release says none of the four mainstream methods compared recovered all 10 blocks in either test.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>According to the release, earlier 256QAM underwater studies were largely limited to short horizontal ranges or deep-sea vertical links with SNR above 35 dB and slight multipath; this work reports error-free blocks on horizontal links of 5 km and 12 km at much lower SNR. The evidence is 10 data blocks per site.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>厦门大学 Haoci Zheng、童峰（Feng Tong）等在《National Science Review》报告了一种面向水平远距离水声通信的 256QAM 接收机。下列数字取自出版方新闻稿（Science China Press，2026 年 12 月 10 日，https://www.eurekalert.org/news-releases/1155420），未阅读论文 PDF。</p>\n<p>接收机分两级：频域预均衡器先缩短多径时延扩展，随后由复杂度较低的后均衡器利用极化码译码器的软反馈恢复信号；从第二次迭代起，软反馈用于校正各水听器通道之间的相位偏差并对消残余干扰，另有相位跟踪环处理残余漂移。</p>\n<p>两次外场试验均采用极化码编码的 256QAM 系统，载频 10 kHz、带宽 5 kHz，有效速率 17.32 kbps。抚仙湖试验距离 12.22 km、平均水深约 78 m、三元水听器阵、信噪比 11.3–21.1 dB、多径时延扩展约 4 ms；厦门近海试验距离 5 km、平均水深约 20 m、锚系浮标下挂四元水听器阵、信噪比 18.3–20.1 dB、多径扩展约 7 ms。两次试验的 10 个数据块均无误码恢复。</p>\n<h3>技术要点</h3>\n<ul><li>介质：声学；载频 10 kHz，带宽 5 kHz；极化码 256QAM；有效速率 17.32 kbps。</li><li>测试环境：湖试（12.22 km，平均水深约 78 m）与浅海试验（5 km，平均水深约 20 m）。</li><li>误码结果：两次试验的 10 个数据块均零误码（湖试共 25,600 个信息比特）。</li><li>新闻稿称，对比的四种主流方法在两次试验中均未能恢复全部 10 个数据块。</li></ul>\n<h3>意义与新意</h3>\n<p>新闻稿称，此前的 256QAM 水声研究大多限于较短的水平距离，或信噪比高于 35 dB、多径轻微的深海垂直链路；本工作在低得多的信噪比下于 5 km 与 12 km 水平链路上实现了数据块无误码。其证据为每个场地 10 个数据块。</p>",
+      "images": [
+        {
+          "url": "https://mediasvc.eurekalert.org/Api/v1/Multimedia/425c9242-91cb-4a12-a709-f3b0884f8662/Rendition/low-res/Content/Public",
+          "caption_en": "Conceptual illustration of the communication system and receiver (Xiamen University)",
+          "caption_zh": "通信系统与接收机示意图（厦门大学）"
+        }
+      ],
+      "search_blob": "high-rate long-range 256qam underwater acoustic communication via cascaded soft-information-guided turbo equalization 基于级联软信息引导 turbo 均衡的高速远距离 256qam 水声通信 underwater-acoustic 256qam turbo-equalization polar-code lake-trial sea-trial haoci zheng, feng tong and colleagues at xiamen university report, in national science review, a receiver for horizontal long-range underwater acoustic communication with 256qam. the figures below are taken from the publisher's press release (science china press, 10 december 2026, https://www.eurekalert.org/news-releases/1155420); the article pdf was not read. 厦门大学 haoci zheng、童峰（feng tong）等在《national science review》报告了一种面向水平远距离水声通信的 256qam 接收机。下列数字取自出版方新闻稿（science china press，2026 年 12 月 10 日，https://www.eurekalert.org/news-releases/1155420），未阅读论文 pdf。 academic-paper underwater"
     },
     {
       "id": "2026-12-26_fcc-uwb-nprm-ids-georadar-petitions-gpr-gbsar",
@@ -38703,6 +39434,63 @@ window.KB_DATA = {
       "search_blob": "ieee 802.15 tg4ab mentor digest — 2026-11-03 (sa-ballot recirculation: compact-frame replay protection, one-to-many final compact frame, optional nb channel deferral, sor message control 2) ieee 802.15 tg4ab mentor 当日摘要 — 2026-11-03（sa 投票再循环：紧凑帧重放保护、一对多 final 紧凑帧、可选 nb 信道推迟、sor 消息控制值 2） tg4ab 802.15.4ab sa ballot recirculation nba mms compact frames frame counter replay protection ds-twr deferral narrowband o-qpsk four tg4ab documents were uploaded on 2 november 2026 (et), all comment-resolution or text-change proposals on p802.15.4ab d05 sa-ballot comments (r1-numbered). each carries the standard notice that it does not represent agreed views of the 802.15 wg or tg4ab. ig fg uwb had no new uploads (latest remains dcn 15-26-0445r0, 18 october). 2026 年 11 月 2 日（美东时间）新上传 4 份 tg4ab 文档，均为针对 p802.15.4ab d05 sa 投票意见（r1 编号）的处理或文本修改提案，各文档均声明不代表 802.15 工作组或 tg4ab 的一致意见。ig fg uwb 无新上传（最新仍为 10 月 18 日的 dcn 15-26-0445r0）。 ieee-document uwb"
     },
     {
+      "id": "2026-12-30_uwa-laser-acoustic-polar-pwm-air-water",
+      "date_found": "2026-12-30",
+      "technology": "underwater",
+      "date_published": "2026-11-01",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Performance optimization method of laser-induced acoustic communication based on polar codes and PWM",
+      "title_zh": "基于极化码和PWM的激光致声通信性能优化方法",
+      "url": "https://doi.org/10.13682/j.issn.2095-6533.2026.06.002",
+      "topics": [
+        "cross-medium",
+        "air-to-water",
+        "laser-induced-acoustic",
+        "polar-code",
+        "PWM"
+      ],
+      "topic_primary": "cross-medium-links",
+      "topics_secondary": [],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_uwa-laser-acoustic-polar-pwm-air-water.md",
+      "summary_short_en": "Zhao Guikan, Sun Yang, Yang Xinghai, Wang Ruikun and Guo Ying (Qingdao University of Science and Technology) address bit errors caused by inter-pulse interference in air-to-water laser-induced acoustic communication with high-repetition-rate pulsed lasers (Journal of Xi'an University of Posts and Telecommunications, vol. 31 no. 6, issue dated November 2026).",
+      "summary_short_zh": "青岛科技大学赵桂侃、孙洋、杨星海、王瑞坤、郭瑛针对高重复频率脉冲激光在空—水激光致声通信中脉冲间干扰引起的误码问题开展研究（《西安邮电大学学报》第 31 卷第 6 期，2026 年 11 月）。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Zhao Guikan, Sun Yang, Yang Xinghai, Wang Ruikun and Guo Ying (Qingdao University of Science and Technology) address bit errors caused by inter-pulse interference in air-to-water laser-induced acoustic communication with high-repetition-rate pulsed lasers (Journal of Xi'an University of Posts and Telecommunications, vol. 31 no. 6, issue dated November 2026).</p>\n<p>Data are polar-coded and carried by pulse-width modulation realised as a mapping between the number of laser pulses and an equivalent pulse width; the receiver processes the hydrophone signal, decides pulse widths and decodes.</p>\n<p>The hardware experiment is a tank test: a 1064 nm pulsed laser (up to 10 mJ, 10 to 50 kHz repetition) fired at the surface of a 160 cm by 50 cm tank with 50 cm water depth, received by a hydrophone (2 to 200 kHz). The coding comparisons (bit error rate and spectral efficiency against SNR) are MATLAB simulations over an AWGN channel model.</p>\n<h3>Key technical points</h3>\n<ul><li>Link: air-to-water, laser-induced (thermoelastic) sound received under water.</li><li>Test environment: tank (50 cm water depth) for the hardware link; coding gains from AWGN simulation.</li><li>Simulated spectral efficiency at 10 dB SNR: 3.46 bit/s/Hz against 1.73 bit/s/Hz for PWM alone.</li><li>With CRC-aided decoding, the SNR at which coding gain sets in moves from 14 dB to 8 dB (simulation).</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>It combines polar coding with a PWM scheme for laser-generated underwater sound. The evidence for the gains is simulation; the tank experiment supplies the physical signal and shows the transmission chain.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>青岛科技大学赵桂侃、孙洋、杨星海、王瑞坤、郭瑛针对高重复频率脉冲激光在空—水激光致声通信中脉冲间干扰引起的误码问题开展研究（《西安邮电大学学报》第 31 卷第 6 期，2026 年 11 月）。</p>\n<p>信息先经极化码编码，再通过脉冲数量与等效脉宽的映射实现脉冲宽度调制；接收端处理水听器信号、判决脉宽后译码。</p>\n<p>硬件实验为水槽试验：1064 nm 脉冲激光器（单脉冲能量最大 10 mJ，重复频率 10–50 kHz）向长 160 cm、宽 50 cm、水深 50 cm 的水箱水面发射，由频带 2–200 kHz 的水听器接收。编码方案对比（误码率、频谱效率随信噪比变化）为 AWGN 信道模型下的 MATLAB 仿真。</p>\n<h3>技术要点</h3>\n<ul><li>链路：空对水，激光热膨胀致声、水下接收。</li><li>测试环境：硬件链路为水箱试验（水深 50 cm）；编码增益来自 AWGN 仿真。</li><li>仿真中信噪比 10 dB 时频谱效率 3.46 bit/s/Hz，单一 PWM 为 1.73 bit/s/Hz。</li><li>引入 CRC 辅助后，获得有效编码增益的起始信噪比由 14 dB 降至 8 dB（仿真）。</li></ul>\n<h3>意义与新意</h3>\n<p>该工作将极化编码与激光致声的 PWM 方案结合。增益证据来自仿真；水箱实验提供物理信号并展示收发链路。</p>",
+      "images": [],
+      "search_blob": "performance optimization method of laser-induced acoustic communication based on polar codes and pwm 基于极化码和pwm的激光致声通信性能优化方法 cross-medium air-to-water laser-induced-acoustic polar-code pwm zhao guikan, sun yang, yang xinghai, wang ruikun and guo ying (qingdao university of science and technology) address bit errors caused by inter-pulse interference in air-to-water laser-induced acoustic communication with high-repetition-rate pulsed lasers (journal of xi'an university of posts and telecommunications, vol. 31 no. 6, issue dated november 2026). 青岛科技大学赵桂侃、孙洋、杨星海、王瑞坤、郭瑛针对高重复频率脉冲激光在空—水激光致声通信中脉冲间干扰引起的误码问题开展研究（《西安邮电大学学报》第 31 卷第 6 期，2026 年 11 月）。 academic-paper underwater"
+    },
+    {
+      "id": "2026-12-30_community-llama-rpc-two-machines-wifi-ethernet",
+      "date_found": "2026-12-30",
+      "technology": "edge-ai",
+      "date_published": "2026-11-01",
+      "type": "community-signal",
+      "category": "industry",
+      "title_en": "One model on two home machines with llama.cpp RPC: a user compares Wi-Fi and Ethernet for a dense and a mixture-of-experts model",
+      "title_zh": "用 llama.cpp RPC 让两台家用电脑合跑一个模型：用户对比稠密与 MoE 模型在 Wi-Fi 和以太网上的速度",
+      "url": "https://balpars.com/posts/one-model-two-machines/",
+      "topics": [
+        "Wi-Fi",
+        "llama.cpp-RPC",
+        "MoE",
+        "pipeline-parallelism"
+      ],
+      "topic_primary": "distributed-inference",
+      "topics_secondary": [
+        "home-edge-ai"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_community-llama-rpc-two-machines-wifi-ethernet.md",
+      "summary_short_en": "A blog post by the author balpars splits one model across a 16 GB M4 Mac mini (host) and a Windows PC with a 12 GB Intel Arc B580 (worker) using llama.cpp's RPC backend, so that each machine holds part of the layers. Neither could hold the tested models on its own.",
+      "summary_short_zh": "作者 balpars 的博客文章用 llama.cpp 的 RPC 后端，把一个模型切分到 16 GB 的 M4 Mac mini（主机端）和装有 12 GB Intel Arc B580 的 Windows PC（工作端）上，两机各持一部分层。所测模型任何一台机器单独都装不下。",
+      "body_html_en": "<h3>Summary</h3>\n<p>A blog post by the author balpars splits one model across a 16 GB M4 Mac mini (host) and a Windows PC with a 12 GB Intel Arc B580 (worker) using llama.cpp's RPC backend, so that each machine holds part of the layers. Neither could hold the tested models on its own.</p>\n<p>Over Wi-Fi, the dense model Qwen3.8-27B (15.3 GiB, split 65/35) generated 8.5 tokens per second and the mixture-of-experts model Qwen3.6-35B-A3B (18.3 GiB, split 50/50) 28.3. With a direct Ethernet cable the figures were 9.4 and 39.4. Connection latency was 8.2 ms on Wi-Fi and 1.2 ms on the cable. Prompt processing rose from 92.7 to 141.6 tokens per second for the dense model and from 319.6 to 571.7 for the mixture-of-experts model; the author reports that the Wi-Fi link was moving only 12 to 21 MB/s.</p>\n<p>The author explains that about 10 KB of hidden state crosses the network per token, so generation depends mainly on latency. For the dense model, memory reads dominate, and the author estimates the network cost only about 12 ms per token. Pipeline splitting adds memory capacity, not speed.</p>\n<h3>Key technical points</h3>\n<ul><li>llama.cpp build b11960 on both machines; RPC worker over Vulkan, host on Metal.</li><li>Generation, Wi-Fi vs Ethernet: dense 8.5 vs 9.4 tokens/s; MoE 28.3 vs 39.4 tokens/s (+39 %).</li><li>Prompt processing (512 tokens), Wi-Fi vs Ethernet: dense 92.7 vs 141.6; MoE 319.6 vs 571.7.</li><li>The RPC server has no authentication; the author restricted the firewall port to one address.</li><li>First model load over Wi-Fi took about 10 minutes; later loads used the worker's disk cache.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The same hardware was measured over Wi-Fi and over a cable, which separates the link's share of the time for generation and for prompt processing. It is a single user's test on one pair of machines, with no repeat counts given. It entered this knowledge base as a late pickup, two months after publication.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>作者 balpars 的博客文章用 llama.cpp 的 RPC 后端，把一个模型切分到 16 GB 的 M4 Mac mini（主机端）和装有 12 GB Intel Arc B580 的 Windows PC（工作端）上，两机各持一部分层。所测模型任何一台机器单独都装不下。</p>\n<p>经 Wi-Fi 时，稠密模型 Qwen3.8-27B（15.3 GiB，按 65/35 切分）生成速度为每秒 8.5 个 token，混合专家模型 Qwen3.6-35B-A3B（18.3 GiB，按 50/50 切分）为 28.3。改用直连网线后分别为 9.4 和 39.4。连接时延在 Wi-Fi 上为 8.2 ms，网线上为 1.2 ms。提示处理速度方面，稠密模型从每秒 92.7 升到 141.6 个 token，MoE 模型从 319.6 升到 571.7；作者称该 Wi-Fi 链路实际只传输 12 至 21 MB/s。</p>\n<p>作者解释说，每个 token 跨网络传输约 10 KB 隐藏状态，因此生成速度主要取决于时延。稠密模型以内存读取为主，作者估计网络每个 token 只花约 12 ms。流水线切分增加的是内存容量，不是速度。</p>\n<h3>技术要点</h3>\n<ul><li>两机均用 llama.cpp b11960；RPC 工作端用 Vulkan，主机端用 Metal。</li><li>生成速度（Wi-Fi 对以太网）：稠密 8.5 对 9.4 token/s；MoE 28.3 对 39.4 token/s（+39%）。</li><li>提示处理（512 token，Wi-Fi 对以太网）：稠密 92.7 对 141.6；MoE 319.6 对 571.7。</li><li>RPC 服务端无认证；作者把防火墙端口限定为单一地址。</li><li>首次经 Wi-Fi 加载模型约需 10 分钟；之后使用工作端磁盘缓存。</li></ul>\n<h3>意义与新意</h3>\n<p>同一套硬件分别在 Wi-Fi 和网线上测量，从而分清链路在生成和提示处理中各占多少时间。这是单个用户在一对机器上的测试，未给出重复次数。本条为迟收录，距发布已两个月。</p>",
+      "images": [],
+      "search_blob": "one model on two home machines with llama.cpp rpc: a user compares wi-fi and ethernet for a dense and a mixture-of-experts model 用 llama.cpp rpc 让两台家用电脑合跑一个模型：用户对比稠密与 moe 模型在 wi-fi 和以太网上的速度 wi-fi llama.cpp-rpc moe pipeline-parallelism a blog post by the author balpars splits one model across a 16 gb m4 mac mini (host) and a windows pc with a 12 gb intel arc b580 (worker) using llama.cpp's rpc backend, so that each machine holds part of the layers. neither could hold the tested models on its own. 作者 balpars 的博客文章用 llama.cpp 的 rpc 后端，把一个模型切分到 16 gb 的 m4 mac mini（主机端）和装有 12 gb intel arc b580 的 windows pc（工作端）上，两机各持一部分层。所测模型任何一台机器单独都装不下。 community-signal edge-ai"
+    },
+    {
       "id": "2026-11-05_arxiv-queuetrack-end-host-queue-onset-detection-oai-5g",
       "date_found": "2026-11-05",
       "technology": "cellular",
@@ -49588,6 +50376,47 @@ window.KB_DATA = {
       "search_blob": "she spoofed sea ships by the sea shore: measuring large-scale gps spoofing in global maritime traffic 大规模测量全球海运交通中的 gps 欺骗现象 gps spoofing ais maritime measurement-study raymaker, von brock, pickren, chhotaray, li, zonouz and beyah present what the paper describes as \"the first large-scale measurement study of maritime gps spoofing,\" using global automatic identification system (ais) vessel-tracking data, submitted 2026-09-29 and accepted at ieee s&p 2027. analyzing vessel data from late november 2024 through early february 2025, the authors identify 31 persistent anomalous location hotspots across high-traffic maritime regions worldwide, of which at least 22 show strong evidence of gps spoofing. among the findings: the authors detected spoofing activity in the red sea months before the container ship msc antonia grounded there, and found persistent spoofing activity in the strait of hormuz. the paper's framing is that gps spoofing is a widespread, recurring, and measurable threat to global maritime navigation. raymaker、von brock、pickren、chhotaray、li、zonouz 与 beyah 发表了论文自称的\"首个针对海运 gps 欺骗的大规模测量研究\"，利用全球船舶自动识别系统（ais）跟踪数据完成，论文提交于 2026 年 9 月 29 日，已被 ieee s&p 2027 接收。作者分析了 2024 年 11 月下旬至 2025 年 2 月初期间的船舶数据，在全球高流量海运区域中识别出 31 个持续性异常位置热点，其中至少 22 个显示出明确的 gps 欺骗证据。主要发现包括：作者在集装箱船 msc antonia 在红海搁浅事件发生前数月，就已在该海域检测到欺骗活动；此外，在霍尔木兹海峡也发现了持续性的欺骗活动。论文的论述是：gps 欺骗是对全球海运导航而言广泛存在、反复发生且可被测量的威胁。 academic-paper satellite"
     },
     {
+      "id": "2026-12-30_arxiv-mint-genai-traffic-model-ethernet-wifi-5g",
+      "date_found": "2026-12-30",
+      "technology": "edge-ai",
+      "date_published": "2026-09-28",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "MINT: a measurement-driven model of generative AI network traffic across Ethernet, Wi-Fi and 5G",
+      "title_zh": "MINT：覆盖以太网、Wi-Fi 与 5G 的生成式 AI 网络流量实测建模",
+      "url": "https://arxiv.org/abs/2609.35742",
+      "topics": [
+        "AI-traffic",
+        "traffic-model",
+        "Wi-Fi",
+        "ns-3",
+        "LLM"
+      ],
+      "topic_primary": "edge-ai-networking",
+      "topics_secondary": [
+        "compute-offloading"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-mint-genai-traffic-model-ethernet-wifi-5g.md",
+      "summary_short_en": "MINT is a measurement and modelling framework for the network traffic of generative AI services, by authors at Rensselaer Polytechnic Institute and Samsung Research America, accepted to ACM WiNTECH 2026 according to the paper. It responds to the lack of measurement-driven AI traffic models in packet-level simulators.",
+      "summary_short_zh": "MINT 是面向生成式 AI 服务网络流量的测量与建模框架，作者来自伦斯勒理工学院和三星美国研究院，论文注明已被 ACM WiNTECH 2026 接收。它针对的问题是包级仿真器缺少基于实测的 AI 流量模型。",
+      "body_html_en": "<h3>Summary</h3>\n<p>MINT is a measurement and modelling framework for the network traffic of generative AI services, by authors at Rensselaer Polytechnic Institute and Samsung Research America, accepted to ACM WiNTECH 2026 according to the paper. It responds to the lack of measurement-driven AI traffic models in packet-level simulators.</p>\n<p>The authors call provider APIs directly from a Python client and capture each session inside a dedicated Linux network namespace, so that browser and background traffic is excluded (the code-generation traces come from Claude Code and Codex, and the burst models are fitted on ChatGPT data). They report nearly 10,000 client-side session traces over four modalities (text to text, text to image, image to text, code generation), three providers (OpenAI, Anthropic, Qwen), cloud servers and an edge vLLM server, and Ethernet, Wi-Fi and 5G access. Packet inter-arrival times are grouped into time-scale burst regimes, fitted to distributions and reproduced as an ns-3 client/server application pair.</p>\n<p>Findings reported: the uplink/downlink mix changes by modality and by phase of a session; streamed text has a median burst inter-arrival time of 10 ms, well below the 100 ms token rate used by a simple token generator in earlier work; and the largest-scale burst timing is consistent across Ethernet, Wi-Fi and 5G, which the authors read as a property of the application rather than the access network. Simulated traffic matches measured burst inter-arrival distributions within 2-25% normalised Wasserstein distance, against deviations of up to 491% for the constant-rate baseline.</p>\n<p>Limitations stated by the authors: the model covers single-shot text and image API calls, not browser or app traffic, multi-turn use with think time, or agentic workloads, and stage boundaries are inferred from encrypted packets. Dataset, capture framework and ns-3 code are released.</p>\n<h3>Key technical points</h3>\n<ul><li>Workloads and links: large commercial and open models (including Qwen 3.5 122B) served in the cloud or on an edge server; client access over real Ethernet, Wi-Fi and a 5G modem; traces are measured, the reproduction is simulated in ns-3.</li><li>Over Wi-Fi and 5G the sub-burst and serialisation regimes are blurred, so the authors use a throughput-based burst extraction there.</li><li>Text modalities transfer far less data than image modalities; image-to-text is upload-heavy followed by a small text response.</li><li>A multi-turn code-generation run is shown qualitatively and not modelled.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>It provides an open, reusable traffic source for simulating AI sessions on a WLAN. It complements 2026-12-14_arxiv-agent-traffic-6g-workload-real-cellular-telemetry, which measured agent traffic on a cellular link.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>MINT 是面向生成式 AI 服务网络流量的测量与建模框架，作者来自伦斯勒理工学院和三星美国研究院，论文注明已被 ACM WiNTECH 2026 接收。它针对的问题是包级仿真器缺少基于实测的 AI 流量模型。</p>\n<p>作者用 Python 客户端直接调用各服务商 API，并在独立的 Linux 网络命名空间中抓取每个会话，以排除浏览器和后台流量（代码生成轨迹来自 Claude Code 和 Codex，突发模型以 ChatGPT 数据拟合）。数据包括近 10,000 条客户端会话轨迹，覆盖四种模态（文本到文本、文本到图像、图像到文本、代码生成）、三家服务商（OpenAI、Anthropic、Qwen）、云端服务器和一台边缘 vLLM 服务器，以及以太网、Wi-Fi 和 5G 三种接入。包到达间隔按时间尺度划分为不同突发层级，拟合分布后在 ns-3 中实现为一对客户端/服务器应用。</p>\n<p>论文报告的发现：上下行比例随模态和会话阶段变化；流式文本的突发到达间隔中位数为 10 ms，远小于此前一种简单 token 生成器采用的 100 ms token 速率；最大尺度的突发时序在以太网、Wi-Fi 和 5G 上一致，作者据此认为它取决于应用而非接入网络。仿真流量与实测突发间隔分布的归一化 Wasserstein 距离为 2-25%，恒定速率基线的偏差最高达 491%。</p>\n<p>作者说明的局限：模型只覆盖单轮文本与图像 API 调用，不含浏览器或应用流量、带思考时间的多轮使用和智能体负载；阶段边界由加密报文推断。数据集、抓取框架和 ns-3 代码已公开。</p>\n<h3>技术要点</h3>\n<ul><li>负载与链路：大型商用与开源模型（含 Qwen 3.5 122B），部署在云端或边缘服务器；客户端经真实的以太网、Wi-Fi 和 5G 模组接入；轨迹为实测，复现部分为 ns-3 仿真。</li><li>在 Wi-Fi 和 5G 上，子突发与串行化层级变得模糊，作者改用基于吞吐量的突发提取方法。</li><li>文本类模态的传输数据量远小于图像类；图像到文本表现为较大的上传后接小的文本响应。</li><li>多轮代码生成只做定性展示，未建模。</li></ul>\n<h3>意义与新意</h3>\n<p>它提供了可复用的开源流量源，可用于在 WLAN 仿真中模拟 AI 会话。与在蜂窝链路上测量智能体流量的条目 2026-12-14_arxiv-agent-traffic-6g-workload-real-cellular-telemetry 互补。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2609.35742v1/title_diagram.png",
+          "caption_en": "MINT pipeline: measurements, models and simulation",
+          "caption_zh": "MINT 流程：测量、建模与仿真"
+        },
+        {
+          "url": "https://arxiv.org/html/2609.35742v1/testbench.png",
+          "caption_en": "Measurement testbed",
+          "caption_zh": "测量测试床"
+        }
+      ],
+      "search_blob": "mint: a measurement-driven model of generative ai network traffic across ethernet, wi-fi and 5g mint：覆盖以太网、wi-fi 与 5g 的生成式 ai 网络流量实测建模 ai-traffic traffic-model wi-fi ns-3 llm mint is a measurement and modelling framework for the network traffic of generative ai services, by authors at rensselaer polytechnic institute and samsung research america, accepted to acm wintech 2026 according to the paper. it responds to the lack of measurement-driven ai traffic models in packet-level simulators. mint 是面向生成式 ai 服务网络流量的测量与建模框架，作者来自伦斯勒理工学院和三星美国研究院，论文注明已被 acm wintech 2026 接收。它针对的问题是包级仿真器缺少基于实测的 ai 流量模型。 academic-paper edge-ai"
+    },
+    {
       "id": "2026-11-19_calterah-uwb-digital-key-anchors-multistatic-in-cabin-radar",
       "date_found": "2026-11-19",
       "technology": "uwb",
@@ -56928,6 +57757,47 @@ window.KB_DATA = {
       "body_html_zh": "<h3>摘要</h3>\n<p>TGbn（超高可靠性）本轮上传了一份新贡献：DCN 11-26-1583r0《Consideration on Dual Carrier Modulation for ELR for 11bn》（Lei Zhou，新华三）。标题表明这是一项面向 802.11bn 扩展/增强远距离（ELR）工作模式的 PHY 层鲁棒性提案——双载波调制是一种分集技术，将一个符号的信息分散到两个相隔较远的载波上，以提升对深度频率选择性衰落的抵御能力。文档正文受 Mentor 权限限制（.docx 下载仅限已登录成员），目前只有标题和作者信息公开。</p>\n<h3>技术要点</h3>\n<ul><li><strong>DCN 11-26-1583r0 · TGbn</strong> — &quot;802.11bn ELR 双载波调制方案考虑&quot;。Lei Zhou（新华三）。 <a href=\"https://mentor.ieee.org/802.11/documents?is_dcn=1583&amp;is_year=2026\" target=\"_blank\" rel=\"noopener\">文档链接</a></li></ul>\n<h3>意义与新意</h3>\n<p>这是本 KB 首次记录到针对 802.11bn ELR 模式的双载波调制提案。相较于目前摘要中占主导的 MLO、Co-SR、P-EDCA、NPCA 等 TGbn 主线讨论，ELR 鲁棒性机制此前覆盖相对薄弱——随着更多 PHY 层 ELR 相关贡献在 D2.0 SA 投票周期前陆续出现，这是一个值得持续关注的子方向。</p>",
       "images": [],
       "search_blob": "ieee 802.11 tgbn mentor digest — 2026-09-02 ieee 802.11 tgbn mentor 当日摘要 — 2026-09-02 tgbn uhr phy elr tgbn (ultra high reliability) uploaded one new contribution this run: dcn 11-26-1583r0 \"consideration on dual carrier modulation for elr for 11bn\" (lei zhou, new h3c). the title indicates a phy-layer robustness proposal — dual carrier modulation, a diversity technique that spreads a symbol's information across two separated carriers to improve resilience against deep frequency-selective fades — targeted at 802.11bn's extended/enhanced long range (elr) operating mode. the document body is mentor-gated (docx download restricted to logged-in members), so only the title and authorship are public at this time. tgbn（超高可靠性）本轮上传了一份新贡献：dcn 11-26-1583r0《consideration on dual carrier modulation for elr for 11bn》（lei zhou，新华三）。标题表明这是一项面向 802.11bn 扩展/增强远距离（elr）工作模式的 phy 层鲁棒性提案——双载波调制是一种分集技术，将一个符号的信息分散到两个相隔较远的载波上，以提升对深度频率选择性衰落的抵御能力。文档正文受 mentor 权限限制（.docx 下载仅限已登录成员），目前只有标题和作者信息公开。 ieee-document wifi"
+    },
+    {
+      "id": "2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones",
+      "date_found": "2026-12-30",
+      "technology": "edge-ai",
+      "date_published": "2026-09-01",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "mzCache: keeping an on-device LLM responsive when a multitasking phone evicts its memory",
+      "title_zh": "mzCache：多任务手机回收内存时保持端侧大模型的响应速度",
+      "url": "https://arxiv.org/abs/2609.01338",
+      "topics": [
+        "on-device-LLM",
+        "KV-cache",
+        "memory",
+        "smartphone",
+        "TTFT"
+      ],
+      "topic_primary": "on-device-inference",
+      "topics_secondary": [
+        "offload-energy"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-mzcache-on-device-llm-memory-multitasking-phones.md",
+      "summary_short_en": "mzCache is an on-device LLM inference system from Seoul National University and UC Berkeley, presented at MobiCom 2026 according to the paper. It addresses what happens when a user switches apps: the phone's operating system evicts the idle model weights and KV cache, and the next request must reload them from storage or recompute the cache. The paper's example shows time to first token rising from 0.8 s to 16 s.",
+      "summary_short_zh": "mzCache 是首尔大学与加州大学伯克利分校提出的端侧大模型推理系统，论文注明发表于 MobiCom 2026。它针对用户切换应用时的情况：手机操作系统回收闲置的模型权重和 KV 缓存，下一次请求必须从存储重新加载或重新计算缓存。论文示例中首 token 时间从 0.8 秒升至 16 秒。",
+      "body_html_en": "<h3>Summary</h3>\n<p>mzCache is an on-device LLM inference system from Seoul National University and UC Berkeley, presented at MobiCom 2026 according to the paper. It addresses what happens when a user switches apps: the phone's operating system evicts the idle model weights and KV cache, and the next request must reload them from storage or recompute the cache. The paper's example shows time to first token rising from 0.8 s to 16 s.</p>\n<p>The system splits LLM memory into fine-grained shared buffers so that it can be evicted and restored partially, uses the unified memory of the mobile SoC so that GPU inference proceeds while the CPU restores, and combines a hybrid swap for the KV cache with a backward-out, forward-in eviction order. It is implemented on llama.cpp and deployed as an Android app.</p>\n<p>On a Galaxy S25+ and a OnePlus 12 running Qwen3-0.6B and EXAONE-4.0-1.2B with 8k-32k token contexts, the authors report 2.1-5.5 times lower time to first token than storage-backed partial offload. In a session of about 45 minutes and ten rounds of everyday app use on the S25+, the default OS paging configuration was killed by Android's low-memory killer, mzCache evicting 25 percentage points per pressure callback survived all ten rounds, and the 15-point setting was terminated in four of them.</p>\n<h3>Key technical points</h3>\n<ul><li>Model and devices: 0.6B and 1.2B models on two commercial phones; no network link is involved; numbers are measured on the phones.</li><li>The paper puts weights plus KV cache of a small mobile model at 5-7 GB in long interactions, against typical 12 GB of phone RAM.</li><li>General-purpose zRAM compression (lz4, zstd) saves only 0.2-9.3% on the KV cache in the authors' test.</li><li>On the S25+, peak power during restoration is higher (19.2 W against 14.6 W for partial offload), but the authors report lower total energy because it finishes sooner.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>It measures a limit on what a phone can offer as an inference provider or local fallback: a resident model does not stay resident while the user does other things, and the restore cost shows up in time to first token.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>mzCache 是首尔大学与加州大学伯克利分校提出的端侧大模型推理系统，论文注明发表于 MobiCom 2026。它针对用户切换应用时的情况：手机操作系统回收闲置的模型权重和 KV 缓存，下一次请求必须从存储重新加载或重新计算缓存。论文示例中首 token 时间从 0.8 秒升至 16 秒。</p>\n<p>系统把大模型内存划分为细粒度共享缓冲区，使其可部分回收和部分恢复；利用移动 SoC 的统一内存，让 GPU 在 CPU 恢复数据的同时开始推理；对 KV 缓存采用混合交换，并按“从后向前换出、从前向后换入”的顺序管理。系统基于 llama.cpp 实现，以 Android 应用部署。</p>\n<p>在运行 Qwen3-0.6B 和 EXAONE-4.0-1.2B、上下文 8k-32k token 的 Galaxy S25+ 与 OnePlus 12 上，作者报告首 token 时间比基于存储的部分卸载低 2.1-5.5 倍。在 S25+ 上约 45 分钟、十轮日常应用使用的会话中，默认的系统换页配置被 Android 低内存终止机制杀掉；每次内存压力回调回收 25 个百分点的 mzCache 十轮全部存活，回收 15 个百分点的配置在其中四轮被终止。</p>\n<h3>技术要点</h3>\n<ul><li>模型与设备：两款商用手机上的 0.6B 与 1.2B 模型；不涉及网络链路；数据为手机实测。</li><li>论文称长交互下小型移动模型的权重加 KV 缓存可达 5-7 GB，而手机内存通常为 12 GB。</li><li>在作者测试中，通用的 zRAM 压缩（lz4、zstd）对 KV 缓存仅节省 0.2-9.3%。</li><li>S25+ 上恢复阶段峰值功耗更高（19.2 W，对比部分卸载的 14.6 W），但作者报告因完成更快，总能耗更低。</li></ul>\n<h3>意义与新意</h3>\n<p>它测量了手机作为推理提供方或本地兜底时的一个限制：用户使用其他应用时模型无法一直驻留内存，恢复代价会直接体现在首 token 时间上。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2609.01338v1/1.png",
+          "caption_en": "Memory pressure under multitasking raises response time",
+          "caption_zh": "多任务内存压力导致响应时间上升"
+        },
+        {
+          "url": "https://arxiv.org/html/2609.01338v1/2.png",
+          "caption_en": "Process memory trace on a Galaxy S25+",
+          "caption_zh": "Galaxy S25+ 上的进程内存轨迹"
+        }
+      ],
+      "search_blob": "mzcache: keeping an on-device llm responsive when a multitasking phone evicts its memory mzcache：多任务手机回收内存时保持端侧大模型的响应速度 on-device-llm kv-cache memory smartphone ttft mzcache is an on-device llm inference system from seoul national university and uc berkeley, presented at mobicom 2026 according to the paper. it addresses what happens when a user switches apps: the phone's operating system evicts the idle model weights and kv cache, and the next request must reload them from storage or recompute the cache. the paper's example shows time to first token rising from 0.8 s to 16 s. mzcache 是首尔大学与加州大学伯克利分校提出的端侧大模型推理系统，论文注明发表于 mobicom 2026。它针对用户切换应用时的情况：手机操作系统回收闲置的模型权重和 kv 缓存，下一次请求必须从存储重新加载或重新计算缓存。论文示例中首 token 时间从 0.8 秒升至 16 秒。 academic-paper edge-ai"
     },
     {
       "id": "2026-12-28_arxiv-ir-uwb-implant-wearable-bci-layered-protocol",
@@ -68220,6 +69090,40 @@ window.KB_DATA = {
       "search_blob": "ieee 802.11 ai offload sg mentor digest — 2026-07-11: oppo on ai service coordination, uc3m sensing use case ieee 802.11 ai offload sg mentor 摘要——2026-07-11：oppo 谈 ai 服务协调，uc3m 感知用例 ai offload sg ai-inference computation-offloading sensing the ai offload study group uploaded 2 new contributions on the eve of the montreal plenary (july 10-11). theme: broadening the sg's use-case base beyond raw compute offload — oppo raises the question of how ai services themselves are coordinated across the wlan, and uc3m contributes a sensing-driven use case. ai offload 研究组于蒙特利尔全会前夕（7 月 10-11 日）上传 2 份新贡献。主题：将研究组的用例基础从单纯算力卸载拓宽——oppo 提出 ai 服务本身如何在 wlan 内协调的问题，uc3m 则贡献了一个感知驱动的用例。 ieee-document wifi"
     },
     {
+      "id": "2026-12-30_nearlink-runto-audio-whitepaper-shipment-forecast",
+      "date_found": "2026-12-30",
+      "technology": "nearlink",
+      "date_published": "2026-07-10",
+      "type": "industry-news",
+      "category": "industry",
+      "title_en": "RUNTO white paper forecasts China's NearLink audio terminal shipments above 180 million units in 2030",
+      "title_zh": "洛图科技白皮书预测：2030 年中国星闪音频终端出货量将突破 1.8 亿台",
+      "url": "https://www.ithome.com/0/974/823.htm",
+      "topics": [
+        "NearLink",
+        "SparkLink",
+        "NearLink audio",
+        "market forecast",
+        "Hi-Fi audio"
+      ],
+      "topic_primary": "nearlink-sle",
+      "topics_secondary": [],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_nearlink-runto-audio-whitepaper-shipment-forecast.md",
+      "summary_short_en": "IT之家 reported on 2026-07-10 that the research firm RUNTO (洛图科技) had released that day a white paper on NearLink's role in the audio industry (《星闪赋能音频产业发展白皮书》). Its medium- to long-term forecast is that China's shipments of NearLink audio terminals will exceed 180 million units in 2030, with penetration of the overall market above 50%.",
+      "summary_short_zh": "IT之家 2026 年 7 月 10 日报道，科技产业研究机构洛图科技当天发布《星闪赋能音频产业发展白皮书》。其中长期预测为：2030 年中国星闪音频终端设备出货量将突破 1.8 亿台，在整体市场的渗透率超 50%。",
+      "body_html_en": "<h3>Summary</h3>\n<p>IT之家 reported on 2026-07-10 that the research firm RUNTO (洛图科技) had released that day a white paper on NearLink's role in the audio industry (《星闪赋能音频产业发展白皮书》). Its medium- to long-term forecast is that China's shipments of NearLink audio terminals will exceed 180 million units in 2030, with penetration of the overall market above 50%.</p>\n<p>A chart from the white paper, reproduced in the report, gives yearly figures for 2023 to 2032. It puts NearLink audio at 200,000 units (0.1% penetration) in 2025, 24.68 million (8.3%) in 2026, 183.82 million (53.9%) in 2030 and 273.70 million (75.4%) in 2032. Figures from 2026 on are forecasts made in July 2026.</p>\n<p>The white paper expects consumer NearLink audio terminals to approach 100 million units in 2028, with NearLink plus Bluetooth dual-mode terminals largely widespread, and to pass 200 million in 2031, when NearLink, Bluetooth and Wi-Fi dual- or tri-mode terminals are expected to be maturing. The IT之家 report also states that the NearLink audio solution reaches up to 16 Mbps of physical-layer bandwidth, enough to carry the 2.3 Mbps that 48 kHz / 24-bit lossless audio needs.</p>\n<h3>Key technical points</h3>\n<ul><li>RUNTO forecast as reported: China NearLink audio terminal shipments above 180 million units in 2030, penetration above 50%.</li><li>Chart values, NearLink audio (penetration): 2025 0.2 million (0.1%); 2026 24.68 million (8.3%); 2027 52.85 million (17.2%); 2028 90.64 million (28.5%); 2029 130.58 million (39.6%); 2030 183.82 million (53.9%); 2031 229.40 million (65.4%); 2032 273.70 million (75.4%).</li><li>Overall audio market in the same chart: 289.20 million units in 2025, 341.28 million in 2030, 362.95 million in 2032.</li><li>The chart labels 2023-2025 as the introduction phase, 2026-2028 as development and 2029-2032 as rapid growth.</li><li>These are one research firm's projections; the report does not describe the method behind them.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>This is a backfill: the report dates from 10 July 2026 and the white paper was not yet covered in this knowledge base. It adds a year-by-year market forecast specific to NearLink audio. The figures are projections by RUNTO, not measured shipments; the white paper itself was not read, only the IT之家 report and the charts it reproduces.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>IT之家 2026 年 7 月 10 日报道，科技产业研究机构洛图科技当天发布《星闪赋能音频产业发展白皮书》。其中长期预测为：2030 年中国星闪音频终端设备出货量将突破 1.8 亿台，在整体市场的渗透率超 50%。</p>\n<p>报道转载的白皮书图表给出了 2023 至 2032 年的逐年数据：星闪音频 2025 年为 20 万台（渗透率 0.1%），2026 年 2468 万台（8.3%），2030 年 18382 万台（53.9%），2032 年 27370 万台（75.4%）。2026 年及以后的数字为 2026 年 7 月时作出的预测。</p>\n<p>白皮书预计，2028 年星闪音频消费级终端接近 1 亿台，星闪-蓝牙双模终端基本普及；2031 年突破 2 亿台，届时星闪-蓝牙-WiFi 双模或三模终端趋于成熟。IT之家报道还称，星闪音频方案物理层带宽最高可达 16 Mbps，可稳定承载 48 kHz / 24 bit 无损音频所需的 2.3 Mbps 码率。</p>\n<h3>技术要点</h3>\n<ul><li>报道中的洛图预测：2030 年中国星闪音频终端出货量突破 1.8 亿台，渗透率超 50%。</li><li>图表中的星闪音频数值（渗透率）：2025 年 20 万台（0.1%）；2026 年 2468 万台（8.3%）；2027 年 5285 万台（17.2%）；2028 年 9064 万台（28.5%）；2029 年 13058 万台（39.6%）；2030 年 18382 万台（53.9%）；2031 年 22940 万台（65.4%）；2032 年 27370 万台（75.4%）。</li><li>同一图表中的整体音频市场：2025 年 28920 万台，2030 年 34128 万台，2032 年 36295 万台。</li><li>图表将 2023-2025 年划为导入期，2026-2028 年为发展期，2029-2032 年为高速发展期。</li><li>以上是一家研究机构的预测；报道未说明其测算方法。</li></ul>\n<h3>意义与新意</h3>\n<p>本条为补录：报道日期为 2026 年 7 月 10 日，该白皮书此前未进入本知识库。它提供了一份专门针对星闪音频的逐年市场预测。这些数字是洛图科技的预测而非实测出货量；本条未读到白皮书原文，仅依据 IT之家报道及其转载的图表。</p>",
+      "images": [
+        {
+          "url": "https://img.ithome.com/newsuploadfiles/2026/7/56f8d2a6-8935-427e-b609-cd2ebd4deb7c.png",
+          "caption_en": "RUNTO chart: overall audio and NearLink audio shipments, 2023-2032 (10,000 units)",
+          "caption_zh": "洛图图表：2023-2032 年整体音频与星闪音频出货预测（万台）"
+        }
+      ],
+      "search_blob": "runto white paper forecasts china's nearlink audio terminal shipments above 180 million units in 2030 洛图科技白皮书预测：2030 年中国星闪音频终端出货量将突破 1.8 亿台 nearlink sparklink nearlink audio market forecast hi-fi audio it之家 reported on 2026-07-10 that the research firm runto (洛图科技) had released that day a white paper on nearlink's role in the audio industry (《星闪赋能音频产业发展白皮书》). its medium- to long-term forecast is that china's shipments of nearlink audio terminals will exceed 180 million units in 2030, with penetration of the overall market above 50%. it之家 2026 年 7 月 10 日报道，科技产业研究机构洛图科技当天发布《星闪赋能音频产业发展白皮书》。其中长期预测为：2030 年中国星闪音频终端设备出货量将突破 1.8 亿台，在整体市场的渗透率超 50%。 industry-news nearlink"
+    },
+    {
       "id": "2026-07-13_arxiv-mappo-sla-uav-mec-slicing",
       "date_found": "2026-07-13",
       "technology": "cellular",
@@ -74508,6 +75412,41 @@ window.KB_DATA = {
       "search_blob": "janus: enabling agile ambient iot networking via a parameterized hybrid radio janus：通过参数化混合无线电实现敏捷环境 iot 组网 802.11bp ambient-iot backscatter janus is the first hybrid active-passive configurable radio architecture purpose-built for ambient iot (a-iot) protocol research and standardization. developed by researchers at shanghai jiao tong university, the work addresses a fundamental barrier in the a-iot space: current testbeds use decoupled active and passive radio paths with high static power consumption and cumbersome fpga-level reconfiguration, making it nearly impossible to rapidly prototype and compare emerging a-iot protocols across different standards bodies. janus 是首个专为环境物联网（a-iot）协议研究与标准化打造的混合主动-被动可配置无线电架构，由上海交通大学研究团队开发。该工作解决了 a-iot 领域的一个根本性障碍：现有测试平台使用解耦的主动和被动射频路径，静态功耗高，且需要 fpga 级别的重配置，几乎不可能在 3gpp、ieee 802.11 和蓝牙 sig 等不同标准体系之间快速原型化和对比新兴 a-iot 协议。 academic-paper wifi"
     },
     {
+      "id": "2026-12-30_arxiv-delay-adaptive-speculative-decoding-jetson-netem",
+      "date_found": "2026-12-30",
+      "technology": "edge-ai",
+      "date_published": "2026-05-17",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Delay-adaptive control of draft length for edge-cloud speculative decoding, tested on a Jetson with injected network delay",
+      "title_zh": "面向端云推测解码的时延自适应草稿长度控制：Jetson 测试床与注入网络时延验证",
+      "url": "https://arxiv.org/abs/2606.20591",
+      "topics": [
+        "speculative-decoding",
+        "edge-cloud",
+        "network-delay",
+        "LLM"
+      ],
+      "topic_primary": "compute-offloading",
+      "topics_secondary": [
+        "edge-ai-networking"
+      ],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-delay-adaptive-speculative-decoding-jetson-netem.md",
+      "summary_short_en": "In distributed speculative decoding a small model on an edge device drafts several tokens and a larger remote model verifies them. Longer drafts spread the communication delay over more tokens but are accepted less often. This paper, from Shanghai Jiao Tong University and CUHK-Shenzhen and stated to be under submission to an IEEE journal, treats the choice of draft length as an optimal stopping problem.",
+      "summary_short_zh": "分布式推测解码中，端侧设备上的小模型起草若干 token，远端大模型进行验证。草稿越长，通信时延分摊到的 token 越多，但接受率越低。本文作者来自上海交通大学和香港中文大学（深圳），论文注明已投稿 IEEE 期刊，把草稿长度选择建模为最优停止问题。",
+      "body_html_en": "<h3>Summary</h3>\n<p>In distributed speculative decoding a small model on an edge device drafts several tokens and a larger remote model verifies them. Longer drafts spread the communication delay over more tokens but are accepted less often. This paper, from Shanghai Jiao Tong University and CUHK-Shenzhen and stated to be under submission to an IEEE journal, treats the choice of draft length as an optimal stopping problem.</p>\n<p>The authors prove that the best draft length is a threshold that does not decrease with delay, that below a critical delay single-token speculation is best, and that the optimal length grows only logarithmically with delay. For unknown conditions they propose an online algorithm, UCB-SpecStop.</p>\n<p>The testbed is a Jetson Orin Nano Super (8 GB) running the draft model and a server with an RTX 3090 Ti running the target model, with pairs Qwen2.5-0.5B with Qwen2.5-7B-Instruct and Llama-3.2-1B-Instruct with Llama-3.1-8B-Instruct. The two are joined by a LAN with a measured baseline round trip of about 9-10 ms, and extra one-way delay is injected with tc netem. The authors report transition points near 83 ms and 111 ms, per-token latency up to 22.4% lower than SpecDec++ (Qwen pair at 20 ms), results within 0.2-2.4% of an offline oracle when communication dominates, and a 14.0-18.7% penalty for a draft length tuned once and kept while delay drifts.</p>\n<h3>Key technical points</h3>\n<ul><li>Model and devices: 0.5B/1B draft models on a Jetson, 7B/8B targets on an RTX 3090 Ti; link: a LAN through a local router (the paper likens it to a lightly loaded gigabit link; the medium is not stated) with emulated delay; latency numbers are measured on real hardware under emulated delay.</li><li>The Qwen pair matches the geometric acceptance model; the Llama pair needs calibration from measured acceptance data.</li><li>A contextual variant that uses channel-state information gains a further 3.0-6.8% on a modelled two-state channel.</li><li>Code is public.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>It gives a measured way to set draft length from the delay between drafting and verifying devices. Related KB work includes 2026-10-28_arxiv-disco-distributed-speculative-decoding-server-side-draft-replica (device-server speculative decoding) and 2026-12-07_arxiv-queuespec-speculative-action-execution-edge-cloud-ai-glasses-wifi (speculative execution of tools, not of tokens).</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>分布式推测解码中，端侧设备上的小模型起草若干 token，远端大模型进行验证。草稿越长，通信时延分摊到的 token 越多，但接受率越低。本文作者来自上海交通大学和香港中文大学（深圳），论文注明已投稿 IEEE 期刊，把草稿长度选择建模为最优停止问题。</p>\n<p>作者证明：最优草稿长度是随时延单调不减的阈值策略；低于某个临界时延时单 token 推测最优；最优长度随时延仅呈对数增长。针对未知环境，作者提出在线算法 UCB-SpecStop。</p>\n<p>测试床由运行草稿模型的 Jetson Orin Nano Super（8 GB）和运行目标模型的 RTX 3090 Ti 服务器组成，模型对为 Qwen2.5-0.5B 与 Qwen2.5-7B-Instruct、Llama-3.2-1B-Instruct 与 Llama-3.1-8B-Instruct。两者经局域网连接，实测基线往返时延约 9-10 ms，额外的单向时延由 tc netem 注入。作者报告：转变点约在 83 ms 和 111 ms；每 token 时延比 SpecDec++ 最多低 22.4%（Qwen 组合、20 ms）；通信占主导时与离线最优差距在 0.2-2.4% 以内；一次调定后在时延漂移中保持不变的草稿长度会带来 14.0-18.7% 的损失。</p>\n<h3>技术要点</h3>\n<ul><li>模型与设备：Jetson 上的 0.5B/1B 草稿模型与 RTX 3090 Ti 上的 7B/8B 目标模型；链路为经本地路由器的局域网（论文称与轻载千兆链路相符，未说明介质），时延为仿真注入；时延数据是在仿真网络时延下于真实硬件上实测。</li><li>Qwen 组合与几何接受率模型吻合；Llama 组合需要用实测接受率校准。</li><li>利用信道状态信息的上下文版本在建模的两状态信道上再获得 3.0-6.8% 增益。</li><li>代码已公开。</li></ul>\n<h3>意义与新意</h3>\n<p>它给出了根据起草端与验证端之间时延设置草稿长度的实测依据。知识库中相关工作包括 2026-10-28_arxiv-disco-distributed-speculative-decoding-server-side-draft-replica（端—服务器推测解码）和 2026-12-07_arxiv-queuespec-speculative-action-execution-edge-cloud-ai-glasses-wifi（对工具调用而非 token 的推测执行）。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2606.20591v1/ex.png",
+          "caption_en": "Experimental setup: Jetson edge node and GPU server",
+          "caption_zh": "实验环境：Jetson 端节点与 GPU 服务器"
+        }
+      ],
+      "search_blob": "delay-adaptive control of draft length for edge-cloud speculative decoding, tested on a jetson with injected network delay 面向端云推测解码的时延自适应草稿长度控制：jetson 测试床与注入网络时延验证 speculative-decoding edge-cloud network-delay llm in distributed speculative decoding a small model on an edge device drafts several tokens and a larger remote model verifies them. longer drafts spread the communication delay over more tokens but are accepted less often. this paper, from shanghai jiao tong university and cuhk-shenzhen and stated to be under submission to an ieee journal, treats the choice of draft length as an optimal stopping problem. 分布式推测解码中，端侧设备上的小模型起草若干 token，远端大模型进行验证。草稿越长，通信时延分摊到的 token 越多，但接受率越低。本文作者来自上海交通大学和香港中文大学（深圳），论文注明已投稿 ieee 期刊，把草稿长度选择建模为最优停止问题。 academic-paper edge-ai"
+    },
+    {
       "id": "2026-05-22_arxiv-halow-field-characterization",
       "date_found": "2026-05-22",
       "technology": "wifi",
@@ -77697,6 +78636,45 @@ window.KB_DATA = {
       "search_blob": "blade: adaptive wi-fi contention control for next-generation real-time communication blade：面向下一代实时通信的自适应 wi-fi 竞争控制 802.11be 802.11bn mac-layer scheduling xr guo, zhou, jiang, miao and a 10-author team (march 2026) ran a large-scale measurement campaign on commercial wi-fi access points and identified the ap — specifically the legacy contention-window control inside csma/ca — as the primary tail-latency bottleneck for next-generation real-time applications like cloud gaming and xr. even with edge servers and modern transport-layer congestion control already in place, the measurement traces show recurring \"short-term packet delivery droughts\" that originate at the wi-fi contention layer. guo、zhou、jiang、miao 等 10 位作者（2026 年 3 月）在大量商用 wi-fi ap 上做了大规模测量，发现 ap —— 具体来说 csma/ca 内的传统竞争窗口控制 —— 才是云游戏、xr 等下一代实时应用的**尾时延瓶颈**。即便边缘服务器与现代传输层拥塞控制都已经到位，测量数据仍然显示反复出现的\"短期分组投递断流\"，且根因在 wi-fi 竞争层。 academic-paper wifi"
     },
     {
+      "id": "2026-12-30_arxiv-aoi-fusionnet-uwb-imu-avalanche",
+      "date_found": "2026-12-30",
+      "technology": "uwb",
+      "date_published": "2026-03-13",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "AoI-FusionNet: Age-Aware Tightly Coupled Fusion of UWB-IMU under Sparse Ranging Conditions",
+      "title_zh": "AoI-FusionNet：稀疏测距条件下感知信息年龄的 UWB-IMU 紧耦合融合",
+      "url": "https://arxiv.org/abs/2603.12849",
+      "topics": [
+        "UWB",
+        "UWB-ranging",
+        "UWB-IMU-fusion",
+        "age-of-information",
+        "NLOS"
+      ],
+      "topic_primary": "uwb-ranging",
+      "topics_secondary": [],
+      "novelty_score": 3,
+      "entry_path": "entries/2026-12-30_arxiv-aoi-fusionnet-uwb-imu-avalanche.md",
+      "summary_short_en": "Tehmina Bibi and Falko Dressler (TU Berlin) and Anselm Köhler and Jan-Thomas Fischer (Austrian Research Centre for Forests) present AoI-FusionNet, a deep-learning model that fuses raw UWB time-of-flight ranges with IMU data to estimate a 3D trajectory. The application is tracking sensor nodes that stand in for snow particles in avalanches, where satellite navigation is unreliable and often fewer than four UWB anchors are visible. The arXiv version was submitted on 13 March 2026.",
+      "summary_short_zh": "Tehmina Bibi 与 Falko Dressler（柏林工业大学）以及 Anselm Köhler 与 Jan-Thomas Fischer（奥地利森林研究中心）提出 AoI-FusionNet：一个把 UWB 原始飞行时间测距与 IMU 数据融合、估计三维轨迹的深度学习模型。应用场景是跟踪雪崩中模拟雪粒的传感节点，那里卫星导航不可靠，可见的 UWB 锚节点经常少于四个。arXiv 版本提交于 2026 年 3 月 13 日。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Tehmina Bibi and Falko Dressler (TU Berlin) and Anselm Köhler and Jan-Thomas Fischer (Austrian Research Centre for Forests) present AoI-FusionNet, a deep-learning model that fuses raw UWB time-of-flight ranges with IMU data to estimate a 3D trajectory. The application is tracking sensor nodes that stand in for snow particles in avalanches, where satellite navigation is unreliable and often fewer than four UWB anchors are visible. The arXiv version was submitted on 13 March 2026.</p>\n<p>Rather than trilaterating first and fusing positions afterwards, the network takes the ranges directly. It tracks the age of information (AoI) of each anchor's last range, down-weights stale values with a learned per-anchor decay, and uses a learned attention gate to balance inertial and ranging features before an LSTM predicts incremental motion.</p>\n<p>The data come from a field experiment in the Austrian Alps: a node with a Decawave DW1000 radio and an MPU9250 IMU rode the counterweight of a cable car on the Innsbruck Nordkettenbahn, with six static anchors and RTK GNSS as ground truth. In offline processing the authors report an RMSE of 0.136 m for AoI-FusionNet and 0.129 m with diffusion-based training augmentation, against 0.312 m for a loosely coupled Bi-LSTM, 1.701 m for a loosely coupled adaptive Kalman filter and 1.954 m for UWB-only multilateration.</p>\n<h3>Key technical points</h3>\n<ul><li>UWB ranges use alternative double-sided two-way ranging (AltDS-TWR) at 20 Hz; the IMU samples at 400 Hz.</li><li>Missing ranges are filled causally with the last valid observation; a mask, an age counter and a learned anchor embedding accompany each range.</li><li>Reported P95 / P99 errors: 0.276 / 0.383 m (AoI-FusionNet), 0.259 / 0.355 m (with diffusion augmentation), 0.416 / 0.439 m (Bi-LSTM baseline).</li><li>Ablation: with both modules the RMSE is 0.136 m; without the AoI decay 0.165 m; without the attention gate 0.223 m; without both 0.189 m.</li><li>The diffusion model generates UWB range residuals used to perturb about 10% of valid points during training only.</li><li>Authors' stated limitations: one fixed anchor deployment, so cross-environment generalization is untested, and LOS / NLOS is not modelled explicitly. They also note that the field campaign is limited to one trajectory.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The work treats the staleness of each range, not only its presence, as an input to fusion, and uses it in a setting where standalone trilateration is frequently infeasible. The results come from offline processing of a single field trajectory, so they show behaviour on that route and anchor layout.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Tehmina Bibi 与 Falko Dressler（柏林工业大学）以及 Anselm Köhler 与 Jan-Thomas Fischer（奥地利森林研究中心）提出 AoI-FusionNet：一个把 UWB 原始飞行时间测距与 IMU 数据融合、估计三维轨迹的深度学习模型。应用场景是跟踪雪崩中模拟雪粒的传感节点，那里卫星导航不可靠，可见的 UWB 锚节点经常少于四个。arXiv 版本提交于 2026 年 3 月 13 日。</p>\n<p>该网络不先做三边定位再融合位置，而是直接输入测距值。它记录每个锚节点最近一次测距的信息年龄（AoI），用按锚节点学习的衰减降低陈旧数值的权重，再由学习得到的注意力门在惯性特征与测距特征之间取舍，最后由 LSTM 预测增量运动。</p>\n<p>数据来自奥地利阿尔卑斯山的一次外场实验：搭载 Decawave DW1000 射频芯片和 MPU9250 IMU 的节点安装在 Innsbruck Nordkettenbahn 缆车的配重上，沿途布置六个静态锚节点，以 RTK GNSS 作为真值。作者在离线处理中报告：AoI-FusionNet 的 RMSE 为 0.136 m，加入基于扩散模型的训练增强后为 0.129 m；对比基线中松耦合 Bi-LSTM 为 0.312 m，松耦合自适应卡尔曼滤波为 1.701 m，纯 UWB 多边定位为 1.954 m。</p>\n<h3>技术要点</h3>\n<ul><li>UWB 测距采用交替双边双向测距（AltDS-TWR），频率 20 Hz；IMU 采样率 400 Hz。</li><li>缺失的测距用最近一次有效观测做因果填补；每个测距值附带可用性掩码、年龄计数和学习得到的锚节点嵌入。</li><li>报告的 P95 / P99 误差：AoI-FusionNet 为 0.276 / 0.383 m，加扩散增强后 0.259 / 0.355 m，Bi-LSTM 基线 0.416 / 0.439 m。</li><li>消融：两个模块齐全时 RMSE 0.136 m；去掉 AoI 衰减 0.165 m；去掉注意力门 0.223 m；两者都去掉 0.189 m。</li><li>扩散模型生成 UWB 测距残差，仅在训练时扰动约 10% 的有效测点。</li><li>作者自述局限：只有一种固定的锚节点布局，跨环境泛化未经验证；未显式建模 LOS / NLOS。作者还指出外场实验只包含一条轨迹。</li></ul>\n<h3>意义与新意</h3>\n<p>该工作不仅把每个测距值是否存在、还把它有多陈旧作为融合输入，并用于单靠三边定位经常无法解算的场景。结果来自单条外场轨迹的离线处理，反映的是在这条路线和这种锚节点布局上的表现。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2603.12849v1/new-model.png",
+          "caption_en": "System model and data flow for UWB-IMU fusion",
+          "caption_zh": "UWB-IMU 融合的系统模型与数据流"
+        },
+        {
+          "url": "https://arxiv.org/html/2603.12849v1/cable_car_view.png",
+          "caption_en": "Tracking experiment at the Innsbruck Nordkettenbahn cable car",
+          "caption_zh": "Innsbruck Nordkettenbahn 缆车跟踪实验"
+        }
+      ],
+      "search_blob": "aoi-fusionnet: age-aware tightly coupled fusion of uwb-imu under sparse ranging conditions aoi-fusionnet：稀疏测距条件下感知信息年龄的 uwb-imu 紧耦合融合 uwb uwb-ranging uwb-imu-fusion age-of-information nlos tehmina bibi and falko dressler (tu berlin) and anselm köhler and jan-thomas fischer (austrian research centre for forests) present aoi-fusionnet, a deep-learning model that fuses raw uwb time-of-flight ranges with imu data to estimate a 3d trajectory. the application is tracking sensor nodes that stand in for snow particles in avalanches, where satellite navigation is unreliable and often fewer than four uwb anchors are visible. the arxiv version was submitted on 13 march 2026. tehmina bibi 与 falko dressler（柏林工业大学）以及 anselm köhler 与 jan-thomas fischer（奥地利森林研究中心）提出 aoi-fusionnet：一个把 uwb 原始飞行时间测距与 imu 数据融合、估计三维轨迹的深度学习模型。应用场景是跟踪雪崩中模拟雪粒的传感节点，那里卫星导航不可靠，可见的 uwb 锚节点经常少于四个。arxiv 版本提交于 2026 年 3 月 13 日。 academic-paper uwb"
+    },
+    {
       "id": "2026-08-28_oneconnect-smart-home-unified-interconnect-nearlink",
       "date_found": "2026-08-28",
       "technology": "nearlink",
@@ -79527,6 +80505,46 @@ window.KB_DATA = {
       "search_blob": "wi-fi alliance launches wi-fi certified 7 for 20 mhz-only client devices (ces 2026) wi-fi 联盟为仅 20 mhz 客户端设备推出 wi-fi certified 7（ces 2026） 802.11be iot products wi-fi alliance announced at ces 2026 (january 2026) a new wi-fi certified 7 certification track specifically for **client devices that operate only on 20 mhz channels**. the certification carves a low-complexity, low-power iot-friendly path into the otherwise wideband-centric wi-fi 7 ecosystem. it targets battery-powered sensors, smart-home devices, wearables, and other low-data-rate endpoints that don't need the 320 mhz / multi-band capability the rest of the standard is built around but still want the modern feature set (improved scheduling, mlo awareness, security). wi-fi 联盟在 2026 年 1 月的 ces 2026 上发布了一项新的 wi-fi certified 7 认证子类，**专为仅在 20 mhz 信道工作的客户端设备**而设。该认证在以宽带为中心的 wi-fi 7 生态中开辟出一条低复杂度、低功耗、对 iot 友好的路径，目标对象是电池供电传感器、智能家居设备、可穿戴设备以及其他低数据率终端 —— 它们用不上标准本身围绕的 320 mhz / 多频段能力，但仍希望享受现代特性（更好的调度、mlo 意识、安全性）。 industry-news wifi"
     },
     {
+      "id": "2026-12-30_arxiv-radar-agnostic-gait-uwb-fmcw",
+      "date_found": "2026-12-30",
+      "technology": "uwb",
+      "date_published": "2026-01-07",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Towards Radar-Agnostic Gait Analysis Across UWB and FMCW Systems",
+      "title_zh": "迈向与雷达体制无关的步态分析：UWB 与 FMCW 系统对比",
+      "url": "https://arxiv.org/abs/2601.04415",
+      "topics": [
+        "UWB",
+        "UWB-radar",
+        "IR-UWB",
+        "FMCW",
+        "gait-analysis",
+        "health-sensing"
+      ],
+      "topic_primary": "uwb-radar",
+      "topics_secondary": [],
+      "novelty_score": 2,
+      "entry_path": "entries/2026-12-30_arxiv-radar-agnostic-gait-uwb-fmcw.md",
+      "summary_short_en": "Charalambos Hadjipanayi, Maowen Yin, Alan Bannon, Ziwei Chen and Timothy G. Constandinou (Imperial College London and the UK Dementia Research Institute Care Research and Technology Centre) ask whether one processing framework can extract gait parameters from both an impulse-radio UWB radar and an FMCW radar. The arXiv version was submitted on 7 January 2026.",
+      "summary_short_zh": "Charalambos Hadjipanayi、Maowen Yin、Alan Bannon、Ziwei Chen 与 Timothy G. Constandinou（伦敦帝国理工学院及英国痴呆症研究所护理研究与技术中心）研究同一套处理框架能否同时从脉冲 UWB 雷达和 FMCW 雷达中提取步态参数。arXiv 版本提交于 2026 年 1 月 7 日。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Charalambos Hadjipanayi, Maowen Yin, Alan Bannon, Ziwei Chen and Timothy G. Constandinou (Imperial College London and the UK Dementia Research Institute Care Research and Technology Centre) ask whether one processing framework can extract gait parameters from both an impulse-radio UWB radar and an FMCW radar. The arXiv version was submitted on 7 January 2026.</p>\n<p>The two radars were mounted side by side and recorded simultaneously: a Novelda XeThru X4M03 IR-UWB radar (7.29 GHz centre, 1.4 GHz bandwidth) and an Infineon BGT60TR13C FMCW radar at 60 GHz using one of its three receive antennas. After sensor-specific early processing, both data streams pass through the same clutter removal, Doppler analysis and gait-event detection, without per-modality tuning. A marker-based motion-capture system with 28 cameras provides ground truth.</p>\n<p>With 10 healthy participants, 46 walking recordings and 56 minutes of radar data, the authors report mean gait-parameter accuracy of 85-98% for both radars, with differences between them of at most 4.1%. They conclude that there is no practically meaningful performance difference between the two modalities under the shared pipeline.</p>\n<h3>Key technical points</h3>\n<ul><li>Both radars were configured for 9 m maximum range, 5 cm range resolution and Doppler coverage up to 5.15 m/s, mounted 1 m high and 0.5 m from the walking path.</li><li>Walking segments are detected automatically from each radar's feet-speed trajectory with a short-time autocorrelation method.</li><li>Mean accuracy, FMCW / UWB: stride time 97.8 / 97.5%, stride length 91.3 / 92.3%, walking velocity 97.3 / 93.3%, swing time 84.8 / 87.9%, stance time 90.8 / 92.6%.</li><li>Heel-strike and toe-off timing accuracy exceeds 99.7% for both radars.</li><li>Agreement between the two radars is highest for walking speed (r about 0.98) and lower for stride length and stance time.</li><li>Authors' stated limitations: young healthy participants, straight-line walking in a laboratory, one commercial device per modality and settings not optimised for each sensor.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The comparison holds the processing pipeline, placement and settings constant, so it speaks to whether a gait algorithm developed on IR-UWB radar carries over to FMCW hardware. The authors say the in-home case and clinical populations still need validation.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Charalambos Hadjipanayi、Maowen Yin、Alan Bannon、Ziwei Chen 与 Timothy G. Constandinou（伦敦帝国理工学院及英国痴呆症研究所护理研究与技术中心）研究同一套处理框架能否同时从脉冲 UWB 雷达和 FMCW 雷达中提取步态参数。arXiv 版本提交于 2026 年 1 月 7 日。</p>\n<p>两台雷达并排安装、同步采集：Novelda XeThru X4M03 脉冲 UWB 雷达（中心频率 7.29 GHz，带宽 1.4 GHz），以及 60 GHz 的英飞凌 BGT60TR13C FMCW 雷达（三根接收天线只用一根）。在各自的前端处理之后，两路数据经过相同的杂波抑制、多普勒分析和步态事件检测，不做针对单一体制的调参。真值由含 28 个相机的标记点动作捕捉系统提供。</p>\n<p>在 10 名健康受试者、46 段步行记录、共 56 分钟雷达数据上，作者报告两种雷达的步态参数平均准确率均在 85-98% 之间，两者差异最多 4.1%，并认为在共享处理流程下两种体制没有实际意义上的性能差别。</p>\n<h3>技术要点</h3>\n<ul><li>两台雷达均配置为最大距离 9 m、距离分辨率 5 cm、多普勒速度覆盖最高 5.15 m/s，安装高度 1 m，距步行通道 0.5 m。</li><li>用短时自相关方法从每台雷达的脚部速度轨迹中自动检测步行片段。</li><li>平均准确率（FMCW / UWB）：步周期时间 97.8 / 97.5%，步长（stride length）91.3 / 92.3%，步行速度 97.3 / 93.3%，摆动期时间 84.8 / 87.9%，支撑期时间 90.8 / 92.6%。</li><li>两种雷达的足跟着地与足尖离地时刻准确率均超过 99.7%。</li><li>两台雷达之间在步行速度上一致性最高（r 约 0.98），步长与支撑期时间上较低。</li><li>作者自述局限：受试者均为年轻健康人，在实验室中直线行走，每种体制只评测一款商用器件，且参数未针对各传感器优化。</li></ul>\n<h3>意义与新意</h3>\n<p>该对比固定了处理流程、摆放位置和参数设置，回答的是在脉冲 UWB 雷达上开发的步态算法能否迁移到 FMCW 硬件。作者表示居家场景和临床人群仍需验证。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2601.04415v1/set-up_with_figure_new_6.png",
+          "caption_en": "Experimental setup with the collocated radars and motion capture",
+          "caption_zh": "并排雷达与动作捕捉的实验布置"
+        },
+        {
+          "url": "https://arxiv.org/html/2601.04415v1/flowchart_5_crop.png",
+          "caption_en": "Data processing pipeline for the UWB and FMCW radars",
+          "caption_zh": "UWB 与 FMCW 雷达的数据处理流程"
+        }
+      ],
+      "search_blob": "towards radar-agnostic gait analysis across uwb and fmcw systems 迈向与雷达体制无关的步态分析：uwb 与 fmcw 系统对比 uwb uwb-radar ir-uwb fmcw gait-analysis health-sensing charalambos hadjipanayi, maowen yin, alan bannon, ziwei chen and timothy g. constandinou (imperial college london and the uk dementia research institute care research and technology centre) ask whether one processing framework can extract gait parameters from both an impulse-radio uwb radar and an fmcw radar. the arxiv version was submitted on 7 january 2026. charalambos hadjipanayi、maowen yin、alan bannon、ziwei chen 与 timothy g. constandinou（伦敦帝国理工学院及英国痴呆症研究所护理研究与技术中心）研究同一套处理框架能否同时从脉冲 uwb 雷达和 fmcw 雷达中提取步态参数。arxiv 版本提交于 2026 年 1 月 7 日。 academic-paper uwb"
+    },
+    {
       "id": "2026-05-30_nordic-nrf54lm20b-npu-ble-soc",
       "date_found": "2026-05-30",
       "technology": "bluetooth",
@@ -80822,6 +81840,48 @@ window.KB_DATA = {
       "body_html_zh": "<h3>摘要</h3>\n<p>Bellalta、Wilhelmi、Galati-Giordano、Geraci（arXiv 2504.15774，v1 2025 年 4 月 22 日；v2 2025 年 8 月 7 日）为 802.11bn 引入的<strong>非主信道接入（NPCA）</strong>建立<strong>连续时间马尔可夫链（CTMC）</strong>模型，并刻画其在密集 WLAN 部署中的收益与权衡。</p>\n<p>NPCA 是 802.11bn 较具影响的 MAC 改动之一。在传统 802.11 中，若 BSS 的主信道被 OBSS 占用，则该 BSS 的所有 STA 必须等待 —— 即便整体信道的次 20/40/80 MHz 子信道空闲。NPCA 显式允许一个 BSS <strong>在主信道被 OBSS 占用时，到次信道上竞争并发送</strong>，从而回收原本闲置的频谱。</p>\n<p>论文的 CTMC 跟踪 NPCA 相关状态（主信道被占、次信道竞争中、NPCA TXOP 活跃等），覆盖多个共存 BSS。两个解析结论是要点：(1) 在 OBSS 密度中等以下、次信道有空余容量时，NPCA 带来显著吞吐提升与接入时延降低；(2) NPCA 缓解了著名的 <strong>OBSS 性能异常</strong> —— 即一个慢速 OBSS 传输拖累附近共主信道所有 BSS。权衡在于：NPCA 把竞争转移到次信道；在极密集部署中，若参数选择不当，会形成新的竞争热点。</p>\n<h3>技术要点</h3>\n<ul><li>机制：当主信道被 OBSS 占用时，BSS 转到次信道竞争。</li><li>模型：CTMC、多 BSS，刻画 NPCA 相关状态。</li><li>在适度密度下提升吞吐 + 降低接入时延。</li><li>缓解 OBSS 性能异常（低速 OBSS 不再垄断相邻 BSS）。</li><li>权衡：竞争转到次信道 → 极密集部署中可能形成新热点。</li><li>提供 AP 侧 NPCA 参数选择的可调解析框架。</li></ul>\n<h3>意义与新意</h3>\n<p>NPCA 是 802.11bn 中少数几个<strong>可在空口直接观察</strong>的 MAC 新特性（STA 在 OBSS PPDU 持续期间在次信道发送，相对传统是空口可见的行为变化）。它与本 KB 跟踪的 MAPC + 协同空间复用线（<code>arxiv-co-tdma-802-11bn</code>、<code>arxiv-hmab-co-sr</code>、<code>arxiv-ml-co-sr-scheduling</code>、<code>arxiv-wifi8-latency-co-sr</code>）互补 —— 两者都瞄准 OBSS 竞争，但路径相反：C-SR 是多 AP 协同，NPCA 是单 AP 本地。本文是首个让 AP 在部署前能解析地规划 NPCA 参数（而非在线整定）的模型。同时也给标准侧 TGbn 的评论决议工作提供了可引用的具体模型，可在 2026 年 5 月 / 7 月会议中支持 NPCA 相关 CID 辩论（参 <code>ieee-mentor-may-2026-pre-interim-digest</code>）。</p>",
       "images": [],
       "search_blob": "modelling and performance analysis of non-primary channel access (npca) in ieee 802.11bn ieee 802.11bn 非主信道接入（npca）的建模与性能分析 802.11bn mac-layer scheduling bellalta, wilhelmi, galati-giordano, and geraci (arxiv 2504.15774, v1 22 april 2025; v2 7 august 2025) build a **continuous-time markov chain (ctmc)** model of the **non-primary channel access (npca)** mechanism that 802.11bn introduces, and use it to characterise npca's gains and trade-offs in dense wlan deployments. bellalta、wilhelmi、galati-giordano、geraci（arxiv 2504.15774，v1 2025 年 4 月 22 日；v2 2025 年 8 月 7 日）为 802.11bn 引入的**非主信道接入（npca）**建立**连续时间马尔可夫链（ctmc）**模型，并刻画其在密集 wlan 部署中的收益与权衡。 academic-paper wifi"
+    },
+    {
+      "id": "2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster",
+      "date_found": "2026-12-30",
+      "technology": "edge-ai",
+      "date_published": "2025-04-07",
+      "type": "academic-paper",
+      "category": "academia",
+      "title_en": "Prima.cpp: fast 30-70B LLM inference on heterogeneous, low-resource home clusters over Wi-Fi",
+      "title_zh": "Prima.cpp：在 Wi-Fi 连接的异构低资源家庭设备集群上快速运行 30-70B 大模型",
+      "url": "https://arxiv.org/abs/2504.08791",
+      "topics": [
+        "distributed-inference",
+        "Wi-Fi",
+        "llama.cpp",
+        "on-device",
+        "home-cluster"
+      ],
+      "topic_primary": "distributed-inference",
+      "topics_secondary": [
+        "on-device-inference",
+        "offload-energy"
+      ],
+      "novelty_score": 4,
+      "entry_path": "entries/2026-12-30_arxiv-prima-cpp-distributed-llm-home-wifi-cluster.md",
+      "summary_short_en": "Prima.cpp is a distributed on-device inference system, built on llama.cpp, for running 30-70B LLMs on home devices that have mixed CPUs and GPUs, too little RAM or VRAM, slow disks, Wi-Fi links and different operating systems. The paper was first submitted to arXiv on 7 April 2025; the version read here is v3 of 4 July 2026. Code is public.",
+      "summary_short_zh": "Prima.cpp 是基于 llama.cpp 的分布式端侧推理系统，目标是在 CPU/GPU 混合、内存或显存不足、磁盘慢、经 Wi-Fi 连接、操作系统各异的家用设备上运行 30-70B 大模型。论文于 2025 年 4 月 7 日首次提交 arXiv，本条阅读的是 2026 年 7 月 4 日的 v3 版本，代码已公开。",
+      "body_html_en": "<h3>Summary</h3>\n<p>Prima.cpp is a distributed on-device inference system, built on llama.cpp, for running 30-70B LLMs on home devices that have mixed CPUs and GPUs, too little RAM or VRAM, slow disks, Wi-Fi links and different operating systems. The paper was first submitted to arXiv on 7 April 2025; the version read here is v3 of 4 July 2026. Code is public.</p>\n<p>The design has two parts. Pipelined-ring parallelism overlaps disk loading with computation and communication and addresses a conflict between prefetching and page release in memory-mapped (mmap) offloading. A heterogeneity-aware scheduler called Halda splits layers across devices under RAM and VRAM limits and also chooses which devices to use.</p>\n<p>Measurements are on a real testbed connected through a local Wi-Fi router (320-610 Mbps between devices, 3-7 ms link latency): a Mac M1, two Linux machines with GPUs, a Huawei Mate40 Pro phone (HarmonyOS), an Honor Pad and a Mac Air, with four devices (37 GiB of combined RAM and VRAM) used by default, on Llama models of 8B to 70B with Q4K quantisation. The authors report 674 ms per output token for the 70B model with under 6% memory pressure, and 5-17 times lower time per token than llama.cpp, exo and dllama. On a separate appendix testbed of four Linux devices, two with a VRAM-limited RTX 4090, they report 26 tokens/s for Qwen 2.5-32B with speculative decoding.</p>\n<p>In a separate appendix test with shaped bandwidth and latency on Wi-Fi-connected devices, the authors report that time per token is insensitive to bandwidth except below about 50 Mbps, and that latency matters more: raising round-trip time from 100 ms to 200 ms raises time per token by 68%.</p>\n<h3>Key technical points</h3>\n<ul><li>Model and devices: Llama 8B-70B (Q4K) on consumer laptops, desktops, a phone and a tablet; link: real Wi-Fi through a home-type router; numbers are measured.</li><li>70B: 674 ms/token and 1793 ms time to first token for prima.cpp, against 10120 ms/token for llama.cpp; exo and dllama ran out of memory.</li><li>The paper reports that tensor parallelism suffers on Wi-Fi because every layer needs all-reduce exchanges; pipeline-style rings need less device-to-device communication.</li><li>Energy test (Mac M1 Pro, Mac M3 Pro, a Linux laptop with an RTX 4090, Honor Pad): against single-device llama.cpp, total energy per 1K tokens falls by 57-90%.</li><li>The bandwidth and latency sweep uses shaped links (Network Link Conditioner and tc), not natural Wi-Fi variation.</li></ul>\n<h3>Why it matters / what's new</h3>\n<p>The KB's entry 2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache covers collaborative inference with one Wi-Fi phone hop. This work adds measurements of a multi-device ring whose links are all Wi-Fi, with a scheduler that accounts for memory and disk limits. It is an earlier preprint recorded now as backfill.</p>",
+      "body_html_zh": "<h3>摘要</h3>\n<p>Prima.cpp 是基于 llama.cpp 的分布式端侧推理系统，目标是在 CPU/GPU 混合、内存或显存不足、磁盘慢、经 Wi-Fi 连接、操作系统各异的家用设备上运行 30-70B 大模型。论文于 2025 年 4 月 7 日首次提交 arXiv，本条阅读的是 2026 年 7 月 4 日的 v3 版本，代码已公开。</p>\n<p>设计分两部分。流水线环形并行（pipelined-ring parallelism）让磁盘加载与计算、通信重叠进行，并解决内存映射（mmap）卸载中预取与页面回收之间的冲突。异构感知调度器 Halda 在内存与显存限制下分配各设备的层数，同时决定使用哪些设备。</p>\n<p>实测在经本地 Wi-Fi 路由器互联的真实测试床上完成（设备间带宽 320-610 Mbps，链路时延 3-7 ms）：包括一台 Mac M1、两台带 GPU 的 Linux 机器、一部华为 Mate40 Pro 手机（HarmonyOS）、一台荣耀平板和一台 Mac Air，默认使用四台设备（内存与显存合计 37 GiB），模型为 Q4K 量化的 Llama 8B 至 70B。作者报告：70B 模型每个输出 token 用时 674 ms，内存压力低于 6%；每 token 时间比 llama.cpp、exo 和 dllama 低 5-17 倍。在附录中另一套由四台 Linux 设备（其中两台带限制显存的 RTX 4090）组成的测试床上，Qwen 2.5-32B 配合推测解码达到 26 tokens/s。</p>\n<p>附录中另一组在 Wi-Fi 设备上限制带宽与时延的测试显示：除带宽低于约 50 Mbps 外，每 token 时间对带宽不敏感；时延影响更大，往返时延从 100 ms 增至 200 ms 时每 token 时间上升 68%。</p>\n<h3>技术要点</h3>\n<ul><li>模型与设备：Llama 8B-70B（Q4K），运行于消费级笔记本、台式机、手机和平板；链路为经家用类路由器的真实 Wi-Fi；数据为实测。</li><li>70B 模型：prima.cpp 为 674 ms/token、首 token 时间 1793 ms，llama.cpp 为 10120 ms/token；exo 和 dllama 内存不足。</li><li>论文指出张量并行在 Wi-Fi 上代价高，因为每层都需要 all-reduce 交换；流水线环形结构的设备间通信更少。</li><li>能耗测试（Mac M1 Pro、Mac M3 Pro、带 RTX 4090 的 Linux 笔记本、荣耀平板）：与单机 llama.cpp 相比，每 1K token 总能耗下降 57-90%。</li><li>带宽与时延扫描使用人为整形的链路（Network Link Conditioner 和 tc），并非 Wi-Fi 的自然波动。</li></ul>\n<h3>意义与新意</h3>\n<p>知识库已有条目 2026-12-09_arxiv-edgevisor-collaborative-llm-inference-mobile-devices-shadow-kv-cache 涉及含一跳 Wi-Fi 手机链路的协同推理。本工作补充了全部链路均为 Wi-Fi 的多设备环形推理实测，调度器同时考虑内存与磁盘限制。它是较早的预印本，现作为补录收入。</p>",
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2504.08791v3/prima-framework-overview.png",
+          "caption_en": "Prima.cpp framework overview",
+          "caption_zh": "Prima.cpp 框架概览"
+        },
+        {
+          "url": "https://arxiv.org/html/2504.08791v3/piped-ring-parallelism.png",
+          "caption_en": "Pipelined-ring parallelism across devices",
+          "caption_zh": "多设备流水线环形并行"
+        }
+      ],
+      "search_blob": "prima.cpp: fast 30-70b llm inference on heterogeneous, low-resource home clusters over wi-fi prima.cpp：在 wi-fi 连接的异构低资源家庭设备集群上快速运行 30-70b 大模型 distributed-inference wi-fi llama.cpp on-device home-cluster prima.cpp is a distributed on-device inference system, built on llama.cpp, for running 30-70b llms on home devices that have mixed cpus and gpus, too little ram or vram, slow disks, wi-fi links and different operating systems. the paper was first submitted to arxiv on 7 april 2025; the version read here is v3 of 4 july 2026. code is public. prima.cpp 是基于 llama.cpp 的分布式端侧推理系统，目标是在 cpu/gpu 混合、内存或显存不足、磁盘慢、经 wi-fi 连接、操作系统各异的家用设备上运行 30-70b 大模型。论文于 2025 年 4 月 7 日首次提交 arxiv，本条阅读的是 2026 年 7 月 4 日的 v3 版本，代码已公开。 academic-paper edge-ai"
     },
     {
       "id": "2026-05-01_arxiv-bf-ax-coexistence-ns3",
