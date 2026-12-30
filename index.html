@@ -794,6 +794,99 @@
     background: var(--bg-3); color: var(--fg-3);
   }
 
+  /* ---- 2026-12-30 redesign: frontier strip, compact topic cards, reading layout for SOTA ---- */
+  .frontier { margin: 4px 0 28px; }
+  .frontier-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 4px; }
+  .frontier-head h2 { font-size: 20px; font-weight: 700; margin: 0; color: var(--fg); letter-spacing: -0.01em; }
+  .frontier-head .sub { font-size: 13px; color: var(--fg-2); }
+  .frontier-note { font-size: 13px; color: var(--fg-2); margin: 0 0 12px; max-width: 72ch; }
+  .frontier-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+  .frontier-card {
+    border: 1px solid var(--border); border-top: 3px solid var(--fg); border-radius: var(--radius);
+    background: var(--bg); padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .frontier-card[data-tech="wifi"] { border-top-color: var(--col-wifi); }
+  .frontier-card[data-tech="edge-ai"] { border-top-color: var(--col-edge-ai); }
+  .frontier-card[data-tech="underwater"] { border-top-color: var(--col-underwater); }
+  .frontier-card[data-tech="cellular"] { border-top-color: var(--col-cellular); }
+  .frontier-card[data-tech="satellite"] { border-top-color: var(--col-satellite); }
+  .frontier-card[data-tech="bluetooth"] { border-top-color: var(--col-bluetooth); }
+  .frontier-card[data-tech="uwb"] { border-top-color: var(--col-uwb); }
+  .frontier-card[data-tech="nearlink"] { border-top-color: var(--col-nearlink); }
+  .frontier-card .fc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .frontier-card .fc-tech { font-size: 11px; font-family: var(--mono); color: var(--fg-2); text-transform: uppercase; letter-spacing: 0.04em; }
+  .frontier-card .fc-meta { font-size: 11px; font-family: var(--mono); color: var(--fg-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .frontier-card button.fc-title {
+    all: unset; cursor: pointer; font-size: 16px; font-weight: 700; color: var(--fg); line-height: 1.3;
+  }
+  .frontier-card button.fc-title:hover, .frontier-card button.fc-q:hover { text-decoration: underline; }
+  .frontier-card button.fc-title:focus-visible, .frontier-card button.fc-q:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .frontier-card ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+  .frontier-card li { border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: baseline; padding: 6px 0; }
+  .frontier-card li .num { font-family: var(--mono); font-size: 11px; color: var(--fg-2); min-width: 14px; }
+  .frontier-card button.fc-q { all: unset; cursor: pointer; font-size: 13px; line-height: 1.45; color: var(--fg); flex: 1; }
+  .frontier-card li .n { font-family: var(--mono); font-size: 11px; color: var(--fg-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .all-topics-head { font-size: 20px; font-weight: 700; margin: 0 0 14px; color: var(--fg); letter-spacing: -0.01em; }
+  .topic-card { min-height: 0; padding: 12px 14px; gap: 6px; }
+  .topic-card .topic-head { margin-bottom: 0; align-items: flex-start; }
+  .topic-card .topic-desc {
+    margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  }
+  .topic-card .topic-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+  .topic-card .topic-counts { align-items: center; }
+  .sota-badge { background: var(--fg); color: var(--bg); border-color: var(--fg); margin-left: 0; white-space: nowrap; }
+  /* SOTA section on a topic page */
+  .sota { margin: 14px 0 0; }
+  .sota-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid var(--fg); padding-bottom: 6px; margin-bottom: 10px; }
+  .sota-top h2 { font-size: 20px; font-weight: 700; margin: 0; color: var(--fg); letter-spacing: -0.01em; }
+  .sota-top .meta { font-size: 12px; font-family: var(--mono); color: var(--fg-2); font-variant-numeric: tabular-nums; }
+  .sota-rule { font-size: 13px; color: var(--fg-2); margin: 0 0 12px; max-width: 80ch; }
+  .sota-index { list-style: none; margin: 0 0 16px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
+  .sota-index li { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; border-top: 1px solid var(--border); }
+  .sota-index li:first-child { border-top: 0; }
+  .sota-index .num { font-family: var(--mono); font-size: 12px; color: var(--fg-2); min-width: 16px; }
+  .sota-index button { all: unset; cursor: pointer; flex: 1; font-size: 14px; font-weight: 600; color: var(--fg); line-height: 1.4; }
+  .sota-index button:hover { text-decoration: underline; }
+  .sota-index button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sota-index .n { font-family: var(--mono); font-size: 11.5px; color: var(--fg-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sota-thread { background: var(--bg); padding: 0; margin: 0 0 12px; scroll-margin-top: 12px; }
+  .sota-thread > summary { padding: 12px 14px; font-size: 16px; line-height: 1.35; display: flex; gap: 10px; align-items: baseline; list-style: none; }
+  .sota-thread > summary::-webkit-details-marker { display: none; }
+  .sota-thread > summary .num { font-family: var(--mono); font-size: 13px; color: var(--fg-2); font-weight: 400; min-width: 16px; }
+  .sota-thread > summary .q { flex: 1; }
+  .sota-thread > summary .n { margin-left: 0; white-space: nowrap; font-family: var(--mono); font-size: 11.5px; }
+  .sota-thread > summary::after { content: "+"; font-family: var(--mono); font-weight: 400; color: var(--fg-2); }
+  .sota-thread[open] > summary::after { content: "\2212"; }
+  .sota-thread[open] > summary { border-bottom: 1px solid var(--border); }
+  .sota-thread > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .sota-body { padding: 4px 14px 14px; }
+  .sota-summary { font-size: 14.5px; line-height: 1.65; max-width: 78ch; }
+  .sota-lead { border-left: 3px solid var(--fg); padding: 2px 0 2px 12px; margin: 12px 0 4px; }
+  .sota h4 { margin: 20px 0 8px; font-weight: 700; }
+  .sota td, .sota th { font-variant-numeric: tabular-nums; }
+  .sota td.val { min-width: 170px; max-width: 260px; }
+  .sota ul { max-width: 86ch; }
+  .sota li { line-height: 1.55; }
+  .sota-coverage-box { border: 1px dashed var(--border-strong, var(--border)); border-radius: var(--radius); padding: 8px 12px; margin: 0 0 4px; }
+  .sota-coverage-box > summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--fg-2); }
+  .sota-coverage-box p { font-size: 13px; line-height: 1.6; color: var(--fg-2); margin: 8px 0 2px; max-width: 86ch; }
+  .entries-head { font-size: 20px; font-weight: 700; margin: 26px 0 0; padding-bottom: 6px; border-bottom: 2px solid var(--fg); color: var(--fg); letter-spacing: -0.01em; }
+  .entries-head .meta { font-size: 12px; font-family: var(--mono); color: var(--fg-2); font-weight: 400; margin-left: 8px; }
+  @media (max-width: 760px) {
+    .frontier-grid { grid-template-columns: 1fr; }
+    .sota table, .sota thead, .sota tbody, .sota tr, .sota td { display: block; width: auto; }
+    .sota thead { position: absolute; left: -9999px; }
+    .sota tr { border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; margin: 0 0 8px; }
+    .sota td { border: 0; padding: 2px 0; max-width: none; }
+    .sota td.val { min-width: 0; max-width: none; font-size: 14px; }
+    .sota td[data-l]::before { content: attr(data-l) "  "; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg-2); }
+    .sota td.who br { display: none; }
+    .sota td.who { white-space: normal; }
+    .sota-thread > summary { font-size: 15px; padding: 10px 12px; }
+    .sota-body { padding: 4px 12px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .topic-card { transition: none; } .topic-card:hover { transform: none; } }
+
   /* Topic-detail breadcrumb (shown above the 3-column layout
      when a specific topic is open). */
   .topic-breadcrumb {
@@ -1729,21 +1822,48 @@ function renderTopicsLanding() {
     const desc  = state.lang === "zh" ? (t.description_zh || t.description_en) : t.description_en;
     const counts =
       `<span class="pri">${labels.topic_count_primary(nPri)}</span>` +
-      (nSec ? `<span class="sec">${labels.topic_count_secondary(nSec)}</span>` : "") +
-      (a.sota && (a.sota.threads || []).length ? `<span class="sota-badge" title="${state.lang === "zh" ? "本主题有技术前沿页" : "This topic has a state-of-the-art page"}">SOTA · ${a.sota.threads.length}</span>` : "");
+      (nSec ? `<span class="sec">${labels.topic_count_secondary(nSec)}</span>` : "");
+    const sotaBadge = a.sota && (a.sota.threads || []).length
+      ? `<span class="sota-badge" title="${state.lang === "zh" ? "本主题有技术前沿页" : "This topic has a state-of-the-art page"}">${state.lang === "zh" ? "前沿" : "SOTA"} · ${a.sota.threads.length}</span>` : "";
     const mix = mixLine(t.id);
     return `<article class="topic-card${empty}" data-topic="${escAttr(t.id)}">
       <div class="topic-head">
         <div class="topic-label">${escHTML(label)}</div>
         <div class="topic-counts">${counts}</div>
       </div>
-      <p class="topic-desc">${escHTML(desc || "")}</p>
-      <div class="topic-mix">${mix || `<span class="mix-pill">${labels.topic_no_entries}</span>`}</div>
+      <p class="topic-desc" title="${escAttr(desc || "")}">${escHTML(desc || "")}</p>
+      <div class="topic-foot"><div class="topic-mix">${mix || `<span class="mix-pill">${labels.topic_no_entries}</span>`}</div>${sotaBadge}</div>
     </article>`;
   }
 
   // Build HTML: technology sections, each with stack sub-sections.
-  let html = `<p class="intro" style="font-size:13px;color:var(--fg-2);max-width:900px;margin:6px 0 16px">${escHTML(labels.topics_intro)}</p>`;
+  let html = "";
+  // Frontier strip: topics that have a state-of-the-art page, with their questions.
+  const zhF = state.lang === "zh";
+  const techOf = {};
+  for (const tech of techVocab) for (const t of (byTech[tech.id]?.topics || [])) techOf[t.id] = tech;
+  const frontier = Object.keys(agg).filter(id => agg[id].sota && (agg[id].sota.threads || []).length && techOf[id]);
+  if (frontier.length) {
+    const cards = frontier.map(id => {
+      const a = agg[id], tech = techOf[id], s = a.sota;
+      const tl = zhF ? (a.label_zh || a.label_en) : a.label_en;
+      const techLabel = zhF ? (tech.label_zh || tech.label_en) : tech.label_en;
+      const nRec = s.threads.reduce((x, th) => x + (th.records || []).length, 0);
+      const qs = s.threads.map((th, i) =>
+        `<li><span class="num">${i + 1}</span><button type="button" class="fc-q" data-topic="${escAttr(id)}" data-thread="${escAttr(th.id)}">${escHTML(sotaL(th, "question"))}</button><span class="n">${(th.records || []).length}</span></li>`).join("");
+      return `<article class="frontier-card" data-tech="${escAttr(tech.id)}">
+        <div class="fc-top"><span class="fc-tech">${escHTML(techLabel)}</span><span class="fc-meta">${nRec} ${zhF ? "条结果" : "results"} · ${escHTML(s.last_reviewed || "")}</span></div>
+        <button type="button" class="fc-title" data-topic="${escAttr(id)}">${escHTML(tl)}</button>
+        <ol>${qs}</ol>
+      </article>`;
+    }).join("");
+    html += `<section class="frontier">
+      <div class="frontier-head"><h2>${zhF ? "技术前沿" : "State of the art"}</h2><span class="sub">${frontier.length} ${zhF ? "个主题已有前沿页" : "topics have a page so far"}</span></div>
+      <p class="frontier-note">${zhF ? "每个问题列出已知结果及其条件、技术路线、前沿变化和尚未解决的问题，每个数字都链接到来源。" : "Each question lists the known results with their conditions, the approaches, how the frontier moved and what is not yet shown. Every number links to its source."}</p>
+      <div class="frontier-grid">${cards}</div>
+    </section>
+    <h2 class="all-topics-head">${zhF ? "全部主题" : "All topics"}</h2>`;
+  }
 
   for (const tech of techVocab) {
     const entry = byTech[tech.id];
@@ -1776,6 +1896,15 @@ function renderTopicsLanding() {
 
   target.innerHTML = html;
   // Wire topic-card clicks → topic-detail view.
+  target.querySelectorAll(".frontier-card button").forEach(el => {
+    el.addEventListener("click", () => {
+      state.filters.topicPrimary = el.dataset.topic;
+      state._pendingThread = el.dataset.thread || null;
+      state.focusIdx = -1;
+      render(); writeUrlState();
+      if (!el.dataset.thread) window.scrollTo({ top: 0 });
+    });
+  });
   target.querySelectorAll(".topic-card").forEach(el => {
     el.addEventListener("click", () => {
       const tid = el.dataset.topic;
@@ -1824,7 +1953,7 @@ function renderSota(sota, tid) {
       const rows = b.records.map(r => {
         const ev = SOTA_EV[r.evidence] || [r.evidence, r.evidence, ""];
         return `<tr><td class="val">${escHTML(r.value_text || String(r.value))}${r.baseline ? ` <span class="ev claim">${zh ? "对照基线" : "baseline"}</span>` : ""}</td>
-          <td>${escHTML(sotaL(r, "conditions"))}</td>
+          <td data-l="${L.c_cond}">${escHTML(sotaL(r, "conditions"))}</td>
           <td><span class="ev ${ev[2]}">${escHTML(zh ? ev[0] : ev[1])}</span></td>
           <td class="who">${sotaLink(r, tid, r.who)}<br>${escHTML(r.date || "")}</td></tr>`;
       }).join("");
@@ -1832,7 +1961,7 @@ function renderSota(sota, tid) {
         <div class="sota-table-wrap"><table><thead><tr><th>${L.c_res}</th><th>${L.c_cond}</th><th>${L.c_ev}</th><th>${L.c_who}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     }).join("");
     const apps = (th.approaches || []).map(a =>
-      `<tr><td class="val">${escHTML(sotaL(a, "name"))}</td><td>${escHTML(sotaL(a, "idea"))}</td><td>${escHTML(sotaL(a, "strength"))}</td><td>${escHTML(sotaL(a, "limit"))}</td>
+      `<tr><td class="val">${escHTML(sotaL(a, "name"))}</td><td data-l="${L.a_idea}">${escHTML(sotaL(a, "idea"))}</td><td data-l="${L.a_plus}">${escHTML(sotaL(a, "strength"))}</td><td data-l="${L.a_minus}">${escHTML(sotaL(a, "limit"))}</td>
        <td>${(a.refs || []).map(x => sotaLink(x, tid)).join("<br>")}</td></tr>`).join("");
     const tl = (th.timeline || []).map(e =>
       `<li><span class="tl-date">${escHTML(e.date || "")}</span>${escHTML(sotaL(e, "event"))} ${sotaLink(e, tid, zh ? "来源" : "source")}</li>`).join("");
@@ -1840,20 +1969,27 @@ function renderSota(sota, tid) {
     const ship = sotaL(th, "shipping");
     const shipRefs = (th.shipping_refs || []).map(x => sotaLink(x, tid)).join(" · ");
     const n = (th.records || []).length;
-    return `<details class="sota-thread"${i === 0 ? " open" : ""}>
-      <summary>${escHTML(sotaL(th, "question"))}<span class="n">${n} ${L.recs}</span></summary>
-      <p class="sota-summary">${escHTML(sotaL(th, "summary"))}</p>
+    return `<details class="sota-thread" id="sota-th-${escAttr(th.id)}"${i === 0 ? " open" : ""}>
+      <summary><span class="num">${i + 1}</span><span class="q">${escHTML(sotaL(th, "question"))}</span><span class="n">${n} ${L.recs}</span></summary>
+      <div class="sota-body">
+      <p class="sota-summary sota-lead">${escHTML(sotaL(th, "summary"))}</p>
       <h4>${L.res}</h4>${boards || `<p class="sota-coverage">${L.nores}</p>`}
       ${apps ? `<h4>${L.app}</h4><div class="sota-table-wrap"><table><thead><tr><th>${L.a_name}</th><th>${L.a_idea}</th><th>${L.a_plus}</th><th>${L.a_minus}</th><th>${L.a_ref}</th></tr></thead><tbody>${apps}</tbody></table></div>` : ""}
       ${tl ? `<h4>${L.tl}</h4><ul>${tl}</ul>` : ""}
       ${ship ? `<h4>${L.ship}</h4><p class="sota-summary">${escHTML(ship)}${shipRefs ? "<br>" + shipRefs : ""}</p>` : ""}
       ${open ? `<h4>${L.open}</h4><ul>${open}</ul>` : ""}
+      </div>
     </details>`;
   }).join("");
+  const nRec = sota.threads.reduce((a, th) => a + (th.records || []).length, 0);
+  const index = sota.threads.map((th, i) =>
+    `<li><span class="num">${i + 1}</span><button type="button" data-sota-thread="${escAttr(th.id)}">${escHTML(sotaL(th, "question"))}</button><span class="n">${(th.records || []).length} ${L.recs}</span></li>`).join("");
   return `<section class="sota">
-    <div class="sota-head">${L.head} · ${L.rev} ${escHTML(sota.last_reviewed || "")} · ${sota.threads.length} ${L.threads}</div>
-    <p class="sota-coverage">${L.note} ${escHTML(sotaL(sota, "coverage"))}</p>
+    <div class="sota-top"><h2>${L.head}</h2><span class="meta">${sota.threads.length} ${L.threads} · ${nRec} ${L.recs} · ${L.rev} ${escHTML(sota.last_reviewed || "")}</span></div>
+    <p class="sota-rule">${L.note}</p>
+    <ol class="sota-index">${index}</ol>
     ${threads}
+    <details class="sota-coverage-box"><summary>${zh ? "覆盖范围与盲区" : "What was read, and blind spots"}</summary><p>${escHTML(sotaL(sota, "coverage"))}</p></details>
   </section>`;
 }
 function renderTopicBreadcrumb() {
@@ -1920,7 +2056,16 @@ function renderTopicBreadcrumb() {
     <p class="topic-detail-desc">${escHTML(desc || "")}</p>
     ${renderSota(agg.sota, tid)}
     ${narrativeBlock}
-    ${diagramBlock}`;
+    ${diagramBlock}
+    <h2 class="entries-head">${state.lang === "zh" ? "本主题条目" : "Entries in this topic"}<span class="meta">${(agg.entries_primary || []).length}</span></h2>`;
+  const openThread = (id, smooth) => {
+    const el = document.getElementById("sota-th-" + id);
+    if (!el) return;
+    el.open = true;
+    el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  };
+  bc.querySelectorAll("[data-sota-thread]").forEach(b => b.addEventListener("click", () => openThread(b.dataset.sotaThread, true)));
+  if (state._pendingThread) { const id = state._pendingThread; state._pendingThread = null; setTimeout(() => openThread(id, false), 60); }
   document.getElementById("topic-back-btn").addEventListener("click", () => {
     state.filters.topicPrimary = "";
     state.focusIdx = -1;
