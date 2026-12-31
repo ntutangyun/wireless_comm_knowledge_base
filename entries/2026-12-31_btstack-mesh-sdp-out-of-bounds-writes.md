@@ -28,7 +28,7 @@ The fixing commits named by the advisories are dated 15 September 2026 and are c
 
 ## Summary (ZH)
 
-VulnCheck 于 2026 年 12 月 30 日发布两份公告，称 BlueKitchen BTstack 1.8.3 之前版本存在越界写。两份公告两份公告均将 Eun0us / Espilon 列为发现者、Matthias Ringwald 列为修复开发者。
+VulnCheck 于 2026 年 12 月 30 日发布两份公告，称 BlueKitchen BTstack 1.8.3 之前版本存在越界写。两份公告均将 Eun0us / Espilon 列为发现者、Matthias Ringwald 列为修复开发者。
 
 CVE-2026-162575 涉及蓝牙 Mesh 分段 PDU 重组，分段长度处理不一致。公告称，持有子网 NetKey 且处于蓝牙通信范围内的攻击者，可发送乱序的短分段或不一致的控制标志，越过缓冲区写入受控字节，导致节点崩溃或执行代码。评级为高危，CVSS 4.0 得分 8.6，条件为邻近访问和低权限。
 
